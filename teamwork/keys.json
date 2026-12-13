@@ -1,5 +1,5 @@
 {
-  "jira-blocker-cycle": {
+  "jira-ticket-blocker-cycle": {
     "gap": "P3 waits downstream. Only P1 and P2 form the loop.",
     "check": "Removing the reverse edge lets both dependants proceed after P2."
   },

@@ -9,9 +9,9 @@
       "non-drag-task-equivalence"
     ],
     "mcp": [
+      "jira-ticket-blocker-cycle",
       "paused-ticket-clock",
-      "ticket-reproduction-window",
-      "fx-variance-bridge"
+      "ticket-reproduction-window"
     ]
   },
   {
@@ -250,7 +250,7 @@
     ],
     "mcp": [
       "ai-contestability-drill",
-      "jira-blocker-cycle",
+      "jira-ticket-blocker-cycle",
       "vendor-security-rfp"
     ]
   },

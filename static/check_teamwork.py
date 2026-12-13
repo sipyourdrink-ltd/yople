@@ -367,7 +367,7 @@ def circulation(current, sends, required):
 
 
 CHECKS = {
-    "jira-blocker-cycle": blockers,
+    "jira-ticket-blocker-cycle": blockers,
     "ticket-reproduction-window": versions,
     "section-review-expiry": sections,
     "milestone-slack": slack,

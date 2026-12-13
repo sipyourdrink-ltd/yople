@@ -1,6 +1,6 @@
 [
   {
-    "id": "jira-blocker-cycle",
+    "id": "jira-ticket-blocker-cycle",
     "title": "Jira blocker loops",
     "department": "product",
     "sop": "SOP-OPS-02",

@@ -129,7 +129,7 @@ class TeamworkTests(unittest.TestCase):
 
     def test_graph_scope_and_unresolved_ancestry(self):
         edges = [["a", "b"], ["b", "c"], ["c", "b"]]
-        self.assertEqual(CHECKS["jira-blocker-cycle"](["a", "b", "c"], edges)["loop_members"], ["b", "c"])
+        self.assertEqual(CHECKS["jira-ticket-blocker-cycle"](["a", "b", "c"], edges)["loop_members"], ["b", "c"])
         for reports in [edges, [["a", "b"]], [["a", "x"], ["a", "y"]], [["x", "y"]]]:
             self.assertEqual(evaluate("syndicated-source-count",
                                       dict(fictional=True, reports=reports, roots=["x", "y"], minimum=1)),

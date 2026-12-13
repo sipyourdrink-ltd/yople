@@ -1,5 +1,5 @@
 {
-  "jira-blocker-cycle": {
+  "jira-ticket-blocker-cycle": {
     "case": {
       "fictional": true,
       "tickets": [

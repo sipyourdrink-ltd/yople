@@ -14,7 +14,7 @@ The [task statements](https://www.onetcenter.org/dl_files/database/db_31_0_csv/t
 
 | Exercise | Occupation / task | DWA | Evidence |
 |---|---|---|---|
-| [Find circular Jira blockers before sprint planning](https://yople.org/workflows/jira-blocker-cycle) | 13-1082.00 / 21464 | 4.A.4.b.1.a.3 | Theme |
+| [Find circular Jira blockers before sprint planning](https://yople.org/workflows/jira-ticket-blocker-cycle) | 13-1082.00 / 21464 | 4.A.4.b.1.a.3 | Theme |
 | [Narrow a reported regression to a release interval](https://yople.org/workflows/ticket-reproduction-window) | 15-1211.00 / 3465 | 4.A.1.a.2.j.3, 4.A.1.b.2.h.3, 4.A.4.b.4.e.4 | Theme |
 | [Identify which document sections need fresh sign-off](https://yople.org/workflows/section-review-expiry) | 27-3042.00 / 3967 | 4.A.3.b.6.h.9 | Theme |
 | [Work backward from a fixed milestone](https://yople.org/workflows/milestone-slack) | 13-1082.00 / 21473 | 4.A.2.b.4.a.2, 4.A.4.b.4.i.7 | Activity |
