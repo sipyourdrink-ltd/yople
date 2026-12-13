@@ -42,6 +42,7 @@ Which drafts can run in parallel once their inputs are available?
 List evidence, acceptance checks and the first stop for human review.
 Cite the graph. Keep drafts local and take no external action.</pre></section>
 <section><h2>1. Look up a case</h2>
+<p>Browser clients can read public JSON records across origins. The API returns <code>Access-Control-Allow-Origin: *</code> for public GET requests. Send no credentials. The <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.sipyourdrink-ltd%2Fyople/versions/latest">official MCP Registry entry</a> lists the hosted transport and version.</p>
 <p>Start with the <a href="departments.json">directory</a>. Follow a department path to its scenarios and open one workflow. Here is a <a href="workflows/seed-to-news-draft.html">newsroom example</a> and its <a href="workflows/seed-to-news-draft.md">Markdown file</a>.</p>
 <pre>curl -fsS https://yople.org/departments.json
 curl -fsS https://yople.org/workflows/seed-to-news-draft.json</pre>
