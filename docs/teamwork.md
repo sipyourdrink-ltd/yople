@@ -327,6 +327,6 @@ Validate every folder relationship. Every selected ancestor must cover every reg
 ## Publishing checks
 
 - [Review tentative translations](https://yople.org/workflows/fuzzy-translation-review). Supply active singular messages for one locale as triples of context-aware ID, `filled` or `empty`, and `fuzzy` or `clear`. Empty takes precedence over fuzzy. The editor retains approval.
-- [Compare EPUB reading order](https://yople.org/workflows/epub-spine-resolution). Use unique ID and resource token pairs, ordered references with explicit `yes` or `no` flags, and the approved primary tokens. Differences use one-based positions. The exercise checks normalized metadata only.
+- [Compare EPUB reading order](https://yople.org/workflows/epub-spine-resolution). Use unique ID and resource token pairs, ordered references with explicit `yes` or `no` flags, and the approved primary tokens. Hold on repeated references across either list or duplicate approved tokens. Differences use one-based positions. The exercise checks normalized metadata only.
 
 These are original examples. The references document terminology and diagnostics. They do not measure demand.

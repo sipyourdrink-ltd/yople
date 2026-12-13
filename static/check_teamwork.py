@@ -546,12 +546,14 @@ def spine_check(manifest, spine, approved):
     """Compare resolved resource tokens, without opening book files."""
     resources = pairs(manifest)
     require(len(set(resources.values())) == len(resources))
-    order, auxiliary = [], []
+    order, auxiliary, seen = [], [], set()
     for ref, linear in table(spine, label, label):
-        require(linear in ("yes", "no"))
+        require(ref not in seen and linear in ("yes", "no"))
+        seen.add(ref)
         (order if linear == "yes" else auxiliary).append(resources[ref])
     require(order)
     expected = labels(approved)
+    require(len(set(expected)) == len(expected))
     differences = [i + 1 for i in range(max(len(order), len(expected)))
                    if order[i:i + 1] != expected[i:i + 1]]
     return result(bool(differences), order=order, auxiliary=auxiliary, differences=differences)

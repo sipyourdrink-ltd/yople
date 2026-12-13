@@ -14,16 +14,20 @@ class PublishingChecks(unittest.TestCase):
             self.assertEqual(evaluate("fuzzy-translation-review", dict(fictional=True, entries=entries)),
                              dict(status="hold"))
 
-    def test_repeated_positions_and_tail(self):
-        data = dict(fictional=True, manifest=[["a", "X"], ["b", "Y"]],
-                    spine=[["a", "yes"], ["b", "no"], ["a", "yes"]], approved=["X"])
+    def test_unique_references_and_tail(self):
+        data = dict(fictional=True, manifest=[["a", "X"], ["b", "Y"], ["c", "Z"]],
+                    spine=[["a", "yes"], ["b", "no"], ["c", "yes"]], approved=["X"])
         check = lambda: evaluate("epub-spine-resolution", data)
-        self.assertEqual(check(), dict(status="review", order=["X", "X"], auxiliary=["Y"], differences=[2]))
-        data.update(approved=["X", "X", "Y"])
+        self.assertEqual(check(), dict(status="review", order=["X", "Z"], auxiliary=["Y"], differences=[2]))
+        data.update(approved=["X", "Z", "Y"])
         self.assertEqual(check()["differences"], [3])
-        data.update(approved=["X", "X"])
+        data.update(approved=["X", "Z"])
         self.assertEqual(check()["status"], "match")
-        for spine in ([["b", "no"]], [["a", "yes"], ["z", "no"]], [["a", "true"]]):
+        data.update(approved=["X", "X"])
+        self.assertEqual(check(), dict(status="hold"))
+        data.update(approved=["X", "Z"])
+        for spine in ([["a", "yes"], ["a", "yes"]], [["a", "yes"], ["a", "no"]],
+                      [["a", "no"], ["a", "yes"]], [["b", "no"]], [["a", "yes"], ["z", "no"]], [["a", "true"]]):
             data.update(spine=spine)
             self.assertEqual(check(), dict(status="hold"))
         data.update(spine=[["a", "yes"]])
