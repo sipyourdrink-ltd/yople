@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import site from "../edge/site.mjs";
+import api from "../build/api.mjs";
 import { translationsByLanguage } from "../src/i18n/text.js";
 
 const host = "https://yople.org";
@@ -55,6 +56,7 @@ test("Eight self-canonical entry points with reciprocal language links and expli
       assert.equal(metadata.url, host + route);
       if (lang !== "en") assert.match(html, /<span lang="en">English<\/span>/);
       if (suffix) {
+        assert(html.includes(translationsByLanguage[lang].search.agentHelp));
         assert.deepEqual(commands(html), commands(en), route);
         assert.deepEqual(hrefs(html), hrefs(en), route);
       } else {
@@ -94,6 +96,32 @@ test("UI coverage follows the English labels, departments and MCP identifiers", 
     for (const token of ["search_library","get_record","https://yople.org/library.json"]) {
       assert(labels.quick.prompt.includes(token), lang + " prompt lacks " + token);
     }
-    assert(labels.search.help.includes("AI news"));
+    assert(labels.search.help.includes("news draft"));
+    assert(labels.search.agentHelp.includes("news draft"));
   }
+});
+
+test("The English search example resolves to the same workflow over REST and MCP", async t => {
+  const requests = [];
+  t.mock.method(globalThis, "fetch", async url => {
+    requests.push(url);
+    return new Response(read("library.json"));
+  });
+  const query = "news draft";
+  const id = "seed-to-news-draft";
+  const rest = await api.fetch(new Request("https://api.yople.org/v1/search?q=" + encodeURIComponent(query),
+    {headers: {"CF-Connecting-IP":"192.0.2.42"}}), {RATE:{limit:async () => ({success:true})}});
+  assert.equal(rest.status, 200);
+  const {items, snapshot} = await rest.json();
+  assert.equal(snapshot, JSON.parse(read("library.json")).snapshot);
+  assert.equal(items[0].id, id);
+  const mcp = await site.fetch(new Request(host + "/mcp", {
+    method:"POST", headers:{"Content-Type":"application/json", Accept:"application/json, text/event-stream",
+      "MCP-Protocol-Version":"2025-11-25"},
+    body:JSON.stringify({jsonrpc:"2.0", id:1, method:"tools/call",
+      params:{name:"search_library", arguments:{query}}})
+  }));
+  assert.equal(mcp.status, 200);
+  assert.deepEqual(requests, ["https://sipyourdrink-ltd.github.io/yople/library.json"]);
+  assert.equal((await mcp.json()).result.structuredContent.rows[0].id, id);
 });

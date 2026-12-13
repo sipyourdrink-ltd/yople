@@ -89,7 +89,8 @@
     "empty": "No workflows match these filters.",
     "reset": "Clear filters",
     "more": "Show more",
-    "help": "Try an English keyword like “AI news” or choose a department."
+    "help": "Try an English keyword like “news draft” or choose a department.",
+    "agentHelp": "Use English keywords such as “news draft” for API and MCP searches."
   },
   "departments": {}
 }

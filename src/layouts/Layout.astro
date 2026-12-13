@@ -7,7 +7,7 @@ import {entryURL,languages,locales} from "../i18n/routes.js";
 import Connect from "../components/Connect.jsx";
 const { title, description, kind = "WebPage", dataPath, markdown, listings=[], lang="en" } = Astro.props;
 const root = "https://yople.org/";
-const {nav,quick,connect} = translationsByLanguage[lang];
+const {nav,quick,connect,search} = translationsByLanguage[lang];
 const homeURL = entryURL(lang);
 const agentsURL = entryURL(lang,true);
 const path = Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "").replace(/\/$/, "") || "/";
@@ -72,7 +72,10 @@ const resources = [["/about",nav.about],["https://docs.yople.org/",nav.docs],["h
       </div>
     </div></header>
     <main id="content" class="wrap">
-      {translated && <p class="english-note"><span lang="en">English</span> {nav.notice}</p>}
+      {(translated || path === agentsURL) && <p class="english-note">
+        {translated && <Fragment><span lang="en">English</span> {nav.notice} </Fragment>}
+        {path === agentsURL && search.agentHelp}
+      </p>}
       <slot/>{path==="/attribution" && <p class="licenses"><a href="/THIRD-PARTY.txt">Font and software license notices</a></p>}</main>
     <footer class="wrap colophon">
       <div><strong>Yople.</strong> {nav.tag}</div>

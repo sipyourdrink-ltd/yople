@@ -37,7 +37,11 @@ def search(page, query):
     page.keyboard.press("/")
     field = page.locator("#query")
     expect(field).to_be_focused()
-    for text in [query, "AI news"]:
+    requests = []
+    def observe(request):
+        requests.append(request.url)
+    page.on("request", observe)
+    for text in [query, "news draft", "seed-to-news-draft"]:
         field.fill(text)
         expect(page.locator("#results a").first).to_have_attribute("href", "/workflows/seed-to-news-draft")
     field.press("Escape")
@@ -54,6 +58,9 @@ def search(page, query):
     expect(department).to_have_value("")
     expect(field).to_be_focused()
     expect(page.locator("#results a")).to_have_count(12)
+    page.remove_listener("request", observe)
+    assert requests == [], requests
+    assert page.evaluate("!localStorage.length && !sessionStorage.length")
 
 
 def quick(page, base):

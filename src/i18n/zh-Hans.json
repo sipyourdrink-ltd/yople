@@ -90,7 +90,8 @@
     "empty": "没有符合筛选条件的工作流。",
     "reset": "清除筛选条件",
     "more": "显示更多",
-    "help": "输入英文关键词（如“AI news”），或选择一个部门。"
+    "help": "输入英文关键词（如“news draft”），或选择一个部门。",
+    "agentHelp": "使用 API 和 MCP 搜索时，请输入英文关键词，如“news draft”。"
   },
   "departments": {
     "accessibility": "无障碍",
