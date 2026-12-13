@@ -8,6 +8,7 @@ from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
 ORIGIN = "http://127.0.0.1:4321"
+SUGGEST = "https://github.com/sipyourdrink-ltd/yople/issues/new?template=suggest-workflow.yml"
 COMMAND = "claude mcp add --transport http yople https://yople.org/mcp"
 LANGUAGES = {
     "en": ("/", "AI news"),
@@ -20,17 +21,32 @@ WIDTHS = (320, 390, 768, 1024, 1440)
 
 def load(page, route):
     page.goto(ORIGIN + route)
-    page.wait_for_function("!document.querySelector('astro-island[ssr]')")
+    expect(page.locator("astro-island[ssr]")).to_have_count(0)
     page.evaluate("document.fonts.ready")
     expect(page).to_have_url(ORIGIN + route)
 
 
 def fits(page):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), page.url
-    for item in page.locator(".bar, .quick, .dir-list, .prose, .connect-panel, .language-menu div").all():
+    for item in page.locator(".bar, .quick, .library-heading, .suggestion, .dir-list, .prose, .connect-panel, .language-menu div").all():
         if item.is_visible():
             assert item.evaluate("""el => el.scrollWidth <= el.clientWidth + 1 &&
                el.getBoundingClientRect().left >= 0 && el.getBoundingClientRect().right <= innerWidth+1"""), item
+
+
+def suggestion(page):
+    link = page.locator(".suggestion a")
+    expect(link).to_have_attribute("href", SUGGEST)
+    expect(link).to_have_accessible_description(page.locator("#suggest-note").inner_text())
+    page.locator(".quick-action").focus()
+    page.keyboard.press("Tab")
+    expect(link).to_be_focused()
+    assert link.evaluate("el => el.matches(':focus-visible') && getComputedStyle(el).outlineStyle !== 'none'")
+    for activate in (lambda: page.keyboard.press("Enter"), link.click):
+        with page.expect_request(SUGGEST) as request:
+            activate()
+        assert request.value.method == "GET"
+        assert "referer" not in request.value.headers
 
 
 def search(page, query):
@@ -86,6 +102,8 @@ def check(browser):
     context = browser.new_context(locale="de-DE", permissions=["clipboard-read", "clipboard-write"])
     page = context.new_page()
     page.set_default_timeout(4000)
+    # Inspect suggestion links without contacting GitHub or filing an issue.
+    page.route("https://github.com/**", lambda route: route.fulfill(status=204))
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
@@ -119,6 +137,7 @@ def check(browser):
             page.keyboard.press("Escape")
             expect(trigger).to_be_focused()
             if not suffix:
+                suggestion(page)
                 search(page, query)
                 quick(page, base)
             print("OK", base + suffix, query if not suffix else "setup")

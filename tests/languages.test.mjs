@@ -17,6 +17,23 @@ const commands = html => [...html.matchAll(/<pre>([\s\S]*?)<\/pre>/g)]
 const hrefs = html => [...html.match(/<article class="prose">([\s\S]*?)<\/article>/)[1]
   .matchAll(/href="(.*?)"/g)].map(m => m[1]).sort();
 
+test("Each home links to the public workflow form without passing search data", () => {
+  const template = "suggest-workflow.yml";
+  const form = readFileSync(new URL("../.github/ISSUE_TEMPLATE/" + template, import.meta.url), "utf8");
+  assert.match(form, /This issue will be public/);
+  const url = "https://github.com/sipyourdrink-ltd/yople/issues/new?template=" + template;
+  for (const [lang, base] of Object.entries(roots)) {
+    const html = read(base.slice(1) + "index.html");
+    const {home, search} = translationsByLanguage[lang];
+    const links = [...html.matchAll(/<a\b[^>]*href="([^"]*\/issues\/new[^"]*)"[^>]*>/g)];
+    assert.deepEqual(links.map(link => link[1]), [url], lang);
+    assert.match(links[0][0], /aria-describedby="suggest-note"/);
+    const header = html.slice(html.indexOf('class="library-heading"'), html.indexOf('id="search-scope"'));
+    for (const text of [search.directory, home.suggest, home.suggestNote, 'id="suggest-note"', url])
+      assert(header.includes(text), lang + " missing " + text);
+  }
+});
+
 test("Eight self-canonical entry points with reciprocal language links and explicit URLs", async t => {
   const upstream = "https://sipyourdrink-ltd.github.io/yople/";
   t.mock.method(globalThis, "fetch", async url => {

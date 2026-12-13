@@ -1,0 +1,20 @@
+name: Suggest a workflow
+description: Describe a recurring task you would like to see in the Yople library.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue will be public.** Use a fictional example. Leave out client data,
+        private documents and confidential links. You can write in your own language.
+  - type: input
+    id: task
+    attributes:
+      label: What task do you repeat?
+      placeholder: Every Friday we check which meeting decisions still need an owner.
+    validations:
+      required: true
+  - type: input
+    id: result
+    attributes:
+      label: What would a useful result look like?
+      placeholder: A list of unassigned decisions to review at the next meeting.
