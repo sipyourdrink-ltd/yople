@@ -39,6 +39,74 @@ const compare = (a,b) => a < b ? -1 : a > b ? 1 : 0;
 // No substring search: "ai" does not occur in "claims" and "back" cannot hit "feedback".
 const noise = new Set("a an the of for and on with to in is how do i does can my our this that before after what when using from needs".split(" "));
 
+// Expand long questions only. These groups never affect document frequencies or ranking.
+// The first prefix in each group identifies the concept in English catalog metadata.
+const cues = `ticket task задач заявк
+blocker блокир
+cycle loop круг цикл
+build сборк
+failure bug ошиб
+section раздел
+sign согласов
+paragraph абзац
+edit правк
+reply ответ
+question вопрос
+enclosure attach вложен
+file файл
+folder subfolder папк подпап
+collision clash совпад
+news новост
+reprint перепечат
+independent независим
+version edition верси
+citation цитир
+link ссылк
+move перенос
+proof коррект
+word слов
+localization translat перев
+page страниц
+blank пуст
+print печат
+image photo фото
+resolution разрешен
+pixel пиксел
+order заказ
+pack упаков
+supplier поставщик
+box короб
+projector проектор
+overlap одновремен
+agenda повестк
+minute минут
+revision редакция редакцию редакции редакций редакцие
+send рассыл разосла отправ
+obsolete outdated устар`.split("\n").map(line => line.split(" "));
+
+// Shared nouns are weak evidence when someone is shopping for goods or local services.
+const commercial = /^(?:buy|bought|shop|pric(?:e|ing)|cost|rent|hire|book(?:ing|ed)?$|reserv|purchas|deliver(?:ed|y)?$|nearby|store$|sale$|discount|coupon|sell|купи|купл|стоим|стоит|цена|цену|покуп|аренд|прокат|заказа|закаж|магазин|наличи|брони|заброни|достав|прода|скидк|расцен|поблизости)/u;
+
+function supplement(partial, terms, pool) {
+  if (partial.length >= 3 || terms.some(term => commercial.test(term))) return;
+  const groups = cues.filter(group => group.some(prefix => terms.some(term => term.startsWith(prefix))));
+  if (groups.length < 2) return;
+  let best, high = 1;
+  for (const doc of pool) {
+    const matches = ([prefix]) => doc.heading.some(w => w.startsWith(prefix)) ||
+      doc.description.some(w => w.startsWith(prefix));
+    const count = groups.filter(matches).length;
+    if (count > high) {
+      high = count;
+      best = doc;
+    } else if (count === high) {
+      best = undefined;
+    }
+  }
+  if (best && !partial.some(({doc}) => doc.row.kind === best.row.kind && doc.row.id === best.row.id))
+    partial.push({doc:best});
+}
+
 export function createSearch(records, workflows = []) {
   const vocabulary = new Map(workflows.map(w => [w.id,w]));
   function heading(row) {
@@ -106,6 +174,7 @@ export function createSearch(records, workflows = []) {
       }
       partial.sort((a,b) => b.score - a.score || compare(a.doc.id,b.doc.id) ||
         compare(a.doc.row.kind,b.doc.row.kind));
+      supplement(partial, terms, pool);
       if (partial.length) return {rows:partial.map(hit => hit.doc.row), fallback:"partial"};
     }
     return {rows};
