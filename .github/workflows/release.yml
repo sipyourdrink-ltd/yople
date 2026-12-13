@@ -151,6 +151,7 @@ jobs:
           package-manager-cache: false
       - name: Publish only the approved tarball and verify registry bytes
         env:
+          GH_TOKEN: ${{ github.token }}
           NODE_AUTH_TOKEN: ${{ github.token }}
         run: python -B -m scripts.release_npm
 

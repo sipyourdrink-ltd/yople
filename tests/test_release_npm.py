@@ -19,6 +19,7 @@ from scripts.release_npm import main, publish_or_verify
 
 VERSION = "1.0.0"
 SPEC = f"{NAME}@{VERSION}"
+SHA = "a"*40
 
 
 def result(payload=None, code=None, stderr=""):
@@ -54,6 +55,8 @@ class NpmReleaseTests(unittest.TestCase):
         ))
         build_package(self.dist, self.tarball, VERSION)
         self.bind_release()
+        self.approval = self.enterContext(patch("scripts.release_npm.approved_checkout",
+                                                return_value=(VERSION, SHA, True)))
         self.run_npm = self.enterContext(patch("scripts.release_npm.subprocess.run"))
         self.enterContext(patch("scripts.release_npm.time.sleep"))
 
@@ -63,7 +66,7 @@ class NpmReleaseTests(unittest.TestCase):
         self.remote = {"name": NAME, "version": VERSION,
                        "dist": {"integrity": "sha512-" + base64.b64encode(hashlib.sha512(contents).digest()).decode()}}
         (self.release / "SHA256SUMS").write_text(f"{checksum}  {self.tarball.name}\n")
-        (self.release / "release.json").write_text(json.dumps({"version": VERSION, "repository": REPO,
+        (self.release / "release.json").write_text(json.dumps({"version": VERSION, "repository": REPO, "commit": SHA,
                                                               "package": NAME, "snapshot": self.snapshot,
                                                               "files": {self.tarball.name: checksum}}))
 
@@ -96,6 +99,21 @@ class NpmReleaseTests(unittest.TestCase):
         self.run_npm.side_effect = npm
         self.publish()
         self.assertEqual(self.actions(), ["view", "publish", "view", "view"])
+
+    def test_main_advanced_between_draft_and_package_never_writes(self):
+        self.run_npm.return_value = result(code="E404")
+        self.approval.side_effect = ValueError("main has advanced")
+        with self.assertRaisesRegex(ValueError, "main has advanced"):
+            self.publish()
+        self.assertEqual(self.actions(), ["view"])
+
+    def test_missing_tag_or_changed_approval_never_writes(self):
+        self.run_npm.return_value = result(code="E404")
+        for approval in ((VERSION, SHA, False), (VERSION, "b"*40, True), ("2.0.0", SHA, True)):
+            self.approval.return_value = approval
+            with self.subTest(approval), self.assertRaisesRegex(ValueError, "approved release"):
+                self.publish()
+        self.assertEqual(self.actions(), ["view"] * 3)
 
     def test_access_denied_cannot_publish(self):
         self.run_npm.return_value = result(code="E403", stderr="secret diagnostic")

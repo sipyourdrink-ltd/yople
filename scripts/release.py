@@ -113,10 +113,7 @@ def publish_step(mode, version, sha, tagged, folder=Path("release")):
         print(public["html_url"])
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=["check", "stage", "finish"])
-    args = parser.parse_args()
+def approved_checkout():
     version, _ = metadata()
     sha = os.environ["GITHUB_SHA"]
     require(re.fullmatch("[0-9a-f]{40}", sha) and sha != "0"*40, "Invalid commit")
@@ -126,6 +123,14 @@ def main():
             "Dispatch from main with the exact version and full reviewed commit")
     check_main(sha)
     tagged = check_version(all_pages("git/matching-refs/tags/v"), version, sha)
+    return version, sha, tagged
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mode", choices=["check", "stage", "finish"])
+    args = parser.parse_args()
+    version, sha, tagged = approved_checkout()
     if args.mode == "check":
         check_ci(os.environ["CI_RUN"], sha)
     else:

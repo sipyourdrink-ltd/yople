@@ -14,6 +14,7 @@ import tempfile
 import time
 
 from scripts.catalog_package import ATTRIBUTION, NAME, RECORD_DIRECTORIES, REGISTRY
+from scripts.release import approved_checkout
 from scripts.release_assets import REPO, require, semver
 
 
@@ -66,7 +67,7 @@ def validate(folder, version):
             require(hashlib.sha256(archive.extractfile(member).read()).hexdigest() == row["sha256"],
                     "Package record checksum mismatch")
         require(allowed == names, "Unexpected package files")
-    return path.name, contents
+    return path.name, contents, release["commit"]
 
 
 class RegistryError(ValueError):
@@ -130,7 +131,7 @@ def verify_remote(record, spec, contents):
 
 def publish_or_verify(folder, version):
     semver(version)
-    filename, contents = validate(folder, version)
+    filename, contents, commit = validate(folder, version)
     spec = f"{NAME}@{version}"
     with tempfile.TemporaryDirectory(prefix="yople-npm-release-") as scratch:
         root = Path(scratch)
@@ -149,6 +150,10 @@ def publish_or_verify(folder, version):
             # One write attempt. The registry decides if another writer won the race.
             path = root / filename
             path.write_bytes(contents)
+            # A retry can resume much later than the draft job.
+            approved_version, sha, tagged = approved_checkout()
+            require(tagged and (approved_version, sha) == (version, commit),
+                    "Expected the approved release commit and tag")
             try:
                 npm(cache, "publish", path)
             except RegistryError as exc:
