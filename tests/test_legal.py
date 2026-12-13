@@ -44,9 +44,7 @@ class LegalPages(unittest.TestCase):
                     if tag == "a" and url.scheme in {"https", "mailto"}:
                         continue
                     if tag == "link" and attrs.get("rel") == "canonical":
-                        expected = "https://yople.org/legal/" + name.removesuffix(
-                            "index.html"
-                        )
+                        expected = "https://yople.org/" + file.parent.name
                         self.assertEqual(attrs["href"], expected)
                         continue
                     self.assertFalse(

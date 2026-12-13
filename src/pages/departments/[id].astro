@@ -1,0 +1,13 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import {departments} from "../../lib/catalog.js";
+export function getStaticPaths() { return departments.map(dept=>({params:{id:dept.id},props:{dept}})); }
+const {dept} = Astro.props;
+const dataPath="/departments/"+dept.id+".json";
+---
+<Layout title={dept.title+" workflows"} description={"Explore "+dept.title+" workflows, responsibilities and review examples in Yople."} kind="CollectionPage" dataPath={dataPath} listings={dept.rows.map(row=>({title:row.title,path:"workflows/"+row.id}))}>
+  <div class="heading"><a class="eyebrow" href="/departments">← Departments</a><h1>{dept.title}</h1>
+  <a href={dataPath}>Department JSON <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" style="vertical-align:middle"><path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
+  <div class="catalog-grid single">{dept.rows.map(row=>
+    <a href={"/workflows/"+row.id}><span>{row.title}</span><small>{row.stages} steps <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" style="vertical-align:middle"><path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="1.5"/></svg></small></a>)}</div>
+</Layout>

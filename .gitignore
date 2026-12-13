@@ -11,3 +11,7 @@ __pycache__/
 .ruff_cache/
 .coverage
 .DS_Store
+
+/node_modules/
+/.astro/
+/site/

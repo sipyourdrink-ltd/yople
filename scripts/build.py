@@ -51,7 +51,7 @@ def reader(out):
     (out / "index.html").write_text(template, encoding="utf8")
     catalog = {"linkset": [{"anchor": BASE,
         "service-desc": [{"href": BASE + "openapi.json", "type": "application/json"}],
-        "service-doc": [{"href": BASE + "agents.html", "type": "text/html"}]}]}
+        "service-doc": [{"href": BASE + "agents", "type": "text/html"}]}]}
     (out / ".well-known").mkdir()
     for name in (".well-known/api-catalog", "api-catalog.json"):
         (out / name).write_text(json.dumps(catalog, indent=2) + "\n", encoding="utf8")

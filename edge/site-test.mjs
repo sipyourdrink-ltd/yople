@@ -1,27 +1,91 @@
 import assert from "node:assert/strict";
 import service from "./site.mjs";
+
+const host = "https://yople.org";
+const mirror = "https://sipyourdrink-ltd.github.io/yople/";
 const calls = [];
 globalThis.fetch = async (url, options) => {
   calls.push([url, options]);
+  assert.equal(options.redirect, "manual");
+  assert.equal(options.headers, undefined);
   return new Response("test", { headers: { "set-cookie": "unused" } });
 };
-const visit = (path, options) => service.fetch(new Request("https://yople.org" + path, options));
-const directory = await visit("/.well-known/api-catalog?q=fiction", {headers: {cookie: "unused"}});
+const visit = (path, options) => service.fetch(new Request(host + path, options));
+async function expectAsset(path, file, options) {
+  const before = calls.length;
+  const response = await visit(path, options);
+  assert.equal(response.status, 200, path);
+  assert.equal(calls.length, before + 1, path);
+  assert.equal(calls.at(-1)[0], mirror + file, path);
+  assert.equal(response.headers.get("location"), null);
+  assert.match(response.headers.get("cache-control"), /no-transform/);
+  return response;
+}
+
+const routes = [
+  ["/", "index.html", ["/index.html"]],
+  ["/departments", "departments/index.html", ["/departments/", "/departments/index.html"]],
+  ["/departments/privacy", "departments/privacy.html", ["/departments/privacy.html", "/departments/privacy/"]],
+  ["/workflows/seed-to-news-draft", "workflows/seed-to-news-draft.html", ["/workflows/seed-to-news-draft.html", "/workflows/seed-to-news-draft/"]],
+  ["/agents", "agents.html", ["/agents.html", "/agents/"]],
+  ["/about", "about.html", ["/about.html", "/about/"]],
+  ["/legal", "legal/index.html", ["/legal/", "/legal/index.html", "/legal.html"]],
+  ...["privacy", "terms", "attribution"].map(id => [
+    "/" + id, "legal/" + id + "/index.html",
+    ["/legal/" + id, "/legal/" + id + "/", "/legal/" + id + "/index.html", "/" + id + "/", "/" + id + ".html"]
+  ])
+];
+for (const [clean, file, aliases] of routes) {
+  const page = await expectAsset(clean + "?view=public", file);
+  assert.match(page.headers.get("content-type"), /^text\/html/);
+  const before = calls.length;
+  for (const origin of [host, "https://www.yople.org", "http://www.yople.org", "http://yople.org"]) {
+    for (const route of origin === host ? aliases : [...aliases, clean]) {
+      const response = await service.fetch(new Request(origin + route + "?q=one%20two"));
+      assert.equal(response.status, 308, route);
+      assert.equal(response.headers.get("location"), host + clean + "?q=one%20two", route);
+    }
+  }
+  assert.equal(calls.length, before);
+}
+
+const detail = "/workflows/seed-to-news-draft";
+for (const [accept, format] of [
+  ["text/markdown", "md"],
+  ["*/*, text/markdown; charset=utf-8", "md"],
+  ["text/html, text/markdown;q=0.5", "html"],
+  ["text/markdown;q=0", "html"],
+  ["*/*", "html"],
+]) {
+  const page = await expectAsset(detail, detail.slice(1) + "." + format, { headers: { accept } });
+  assert.equal(page.headers.get("vary"), "Accept");
+  assert.match(page.headers.get("link"), /rel="api-catalog"/);
+  assert.match(page.headers.get("link"), /rel="alternate"/);
+  assert.equal(page.headers.get("content-type"), format === "md" ? "text/markdown; charset=utf-8" : "text/html; charset=utf-8");
+  assert(page.headers.get("link").includes(host + detail + (format === "md" ? ">" : ".md>")));
+}
+const direct = await expectAsset(detail + ".md", detail.slice(1) + ".md");
+assert.match(direct.headers.get("content-type"), /text\/markdown/);
+assert.equal(direct.headers.get("vary"), null);
+const api = await expectAsset(detail + ".json", detail.slice(1) + ".json", { headers: { accept: "text/markdown" } });
+assert.match(api.headers.get("content-type"), /application\/json/);
+for (const file of ["legal/legal.css", "discovery.css", "index.json", "departments.json", "departments/privacy.json", "openapi.json", "sitemap.xml"])
+  await expectAsset("/" + file, file);
+const directory = await expectAsset("/.well-known/api-catalog?q=fiction", "api-catalog.json", {headers: {cookie: "unused"}});
 assert.equal(directory.headers.get("content-type"), "application/linkset+json");
 assert.equal(directory.headers.get("set-cookie"), null);
 assert.equal(directory.headers.get("access-control-allow-origin"), "*");
-assert.equal(calls[0][0], "https://sipyourdrink-ltd.github.io/yople/api-catalog.json");
-assert.equal(calls[0][1].headers, undefined);
-assert.equal((await visit("/legal")).headers.get("location"), "https://yople.org/legal/");
+const before = calls.length;
 assert.equal((await visit("//other.example/")).status, 404);
 assert.equal((await visit("/", {method: "POST"})).status, 405);
 assert.equal((await visit("/mcp")).status, 405);
+const rpc = await visit("/mcp", { method: "POST", headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }) });
+assert.equal((await rpc.json()).result.tools.length, 2);
 assert.equal((await visit("/index.json", {method: "OPTIONS"})).status, 204);
-assert.equal((await service.fetch(new Request("https://www.yople.org/agents.html"))).headers.get("location"),
-  "https://yople.org/agents.html");
-assert.equal(calls.length, 1);
+assert.equal(calls.length, before);
 assert.equal((await visit("/yople.zip", {method:"HEAD"})).body, null);
 assert.match((await visit("/llms.txt")).headers.get("x-robots-tag"), /noindex/);
 globalThis.fetch = async () => new Response(null, { status: 404 });
 assert.equal((await visit("/missing")).status, 404);
-console.log("PASS site routing");
+console.log("PASS site routing, redirects, HTML and Markdown negotiation, assets and MCP");

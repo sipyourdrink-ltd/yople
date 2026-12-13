@@ -1,34 +1,59 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Using Yople with agents · API, MCP and offline access</title>
 <meta name="description" content="Find a workflow, inspect its prerequisites, verify its digest and keep approval decisions with people.">
-<link rel="canonical" href="https://yople.org/agents.html">
-<link rel="icon" href="favicon.svg"><link rel="service-desc" href="openapi.json">
-<style>
-body{margin:3rem auto;max-width:44rem;padding:0 5%;font:18px/1.55 system-ui;color:#1f242b;overflow-wrap:anywhere}
-a{color:#984526;text-underline-offset:.15em}h1,h2{font-family:Georgia,serif;line-height:1.13}h1{font-size:clamp(2rem,6vw,3.4rem)}h2{margin-top:2rem}
-pre{font-size:.9em;white-space:pre-wrap;overflow-wrap:anywhere;border-left:3px solid #984526;padding:1em;background:#f5f7f9}
-footer{border-top:1px solid #d5d8db;margin:3rem 0;padding-top:1rem}
-</style></head><body>
-<nav><a href="index.html">Yople.</a> &nbsp; / &nbsp; <a href="departments/index.html">Departments</a></nav>
-<main><h1>Give your agent a workflow.</h1>
+<link rel="canonical" href="https://yople.org/agents">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="discovery.css">
+<link rel="service-desc" href="openapi.json">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yople">
+<meta property="og:title" content="Using Yople with agents · API, MCP and offline access">
+<meta property="og:description" content="Find a workflow, inspect its prerequisites, verify its digest and keep approval decisions with people.">
+<meta property="og:url" content="https://yople.org/agents">
+<meta property="og:image" content="https://yople.org/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Yople. Your people. Human or otherwise.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Using Yople with agents · API, MCP and offline access">
+<meta name="twitter:description" content="Find a workflow, inspect its prerequisites, verify its digest and keep approval decisions with people.">
+<meta name="twitter:image" content="https://yople.org/social.png">
+<meta name="twitter:image:alt" content="Yople. Your people. Human or otherwise.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://yople.org/agents#page", "name": "Using Yople with agents · API, MCP and offline access", "url": "https://yople.org/agents", "description": "Find a workflow, inspect its prerequisites, verify its digest and keep approval decisions with people.", "isPartOf": {"@id": "https://yople.org/#website"}, "inLanguage": "en"}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><a class="brand" href="index.html"><img src="favicon.svg" width="32" height="32" alt="">Yople<span>.</span></a>
+<span>Your people. Human or otherwise.</span></header>
+<main id="content">
+<nav aria-label="Library"><a href="index.html">Yople</a> <span aria-hidden="true">/</span> <a href="departments/index.html">Departments</a></nav>
+<h1>Give your agent a workflow.</h1>
 <p>Find a relevant case, read the steps and agree on the decisions a person must make. Every interface is read-only. No account or API key is needed.</p>
-<h2>1. Look up a case</h2>
-<p>Start with the <a href="departments.json">directory</a>. Follow a department path to its scenarios and open one workflow. Here is a <a href="workflows/seed-to-news-draft.html">newsroom example</a>.</p>
+<section><h2>1. Look up a case</h2>
+<p>Start with the <a href="departments.json">directory</a>. Follow a department path to its scenarios and open one workflow. Here is a <a href="workflows/seed-to-news-draft.html">newsroom example</a> and its <a href="workflows/seed-to-news-draft.md">Markdown file</a>.</p>
 <pre>curl -fsS https://yople.org/departments.json
 curl -fsS https://yople.org/workflows/seed-to-news-draft.json</pre>
-<p>For bulk use, download the <a href="https://yople.org/yople.zip">offline archive</a>. The <a href="index.json">index</a> lists each file's SHA-256 digest. The <a href="openapi.json">OpenAPI document</a> describes the JSON routes.</p>
-<h2>2. Connect an MCP client</h2>
+<p>For bulk use, download the <a href="https://yople.org/yople.zip">offline archive</a>. The <a href="index.json">index</a> lists SHA-256 digests for catalog records. Use <a href="SHA256SUMS">SHA256SUMS</a> for the distribution. The <a href="openapi.json">OpenAPI document</a> describes the JSON routes.</p>
+</section>
+<section><h2>2. Connect an MCP client</h2>
 <p>Choose Streamable HTTP and enter <code>https://yople.org/mcp</code>. Use generic terms only. Leave names, documents and confidential details out of requests.</p>
 <pre>search_workflows  {"query":"news","limit":3}
 get_workflow      {"id":"seed-to-news-draft"}</pre>
-<p>For private work, extract the ZIP and use a local stdio process. In a clean Python 3.12 virtual environment, from the extracted Yople directory, run</p>
+<p>To keep searches on your device, check your client’s privacy settings, extract the ZIP and use a local stdio process. In a clean Python 3.12 virtual environment, from the extracted Yople directory, run</p>
 <pre>python -m pip install -r requirements-test.txt
 python -B verify.py --mcp
 python -B catalog_mcp.py</pre>
 <p>Set the command in your client to the absolute path of the environment's Python interpreter and pass the absolute path to <code>catalog_mcp.py</code> as an argument.</p>
-<h2>3. Check the handoff</h2>
-<p>Compare the downloaded bytes with the digest from your pinned index. Read the required inputs, stage dependencies and stop conditions. Keep practice answers separate until the first review is complete. A card grants no authority to act, spend or publish.</p>
-</main><footer><a href="llms.txt">Agent guide</a> · <a href="legal/privacy/index.html">Privacy</a> · <a href="legal/index.html">Site notes</a> · <a href="https://github.com/sipyourdrink-ltd/yople">Source</a></footer>
-</body></html>
+</section>
+<section><h2>3. Check the handoff</h2>
+<p>Compare the downloaded bytes with the digest from your pinned index. Read the required inputs, stage dependencies and stop conditions. Keep practice answers separate until the first review is complete. A card grants no authority to act, spend or publish.</p></section>
+</main>
+<footer><a href="about.html">About</a><a href="llms.txt">Agent guide</a>
+<a href="legal/privacy/index.html">Privacy</a> <a href="legal/index.html">Site notes</a>
+<a href="https://github.com/sipyourdrink-ltd/yople">Source</a></footer>
+</body>
+</html>

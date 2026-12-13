@@ -1,0 +1,61 @@
+---
+import "../styles/base.css";
+import Connect from "../components/Connect.jsx";
+const { title, description, kind = "WebPage", dataPath, markdown, listings=[] } = Astro.props;
+const root = "https://yople.org/";
+const path = Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "").replace(/\/$/, "") || "/";
+const url = new URL(path, root).href;
+const full = path === "/" ? title : title + " · Yople";
+const site = {"@type":"WebSite", "@id":root+"#website", name:"Yople", url:root, inLanguage:"en"};
+const page = {"@type":kind,"@id":url+"#page",url,name:title,headline:title,description,
+  isPartOf:{"@id":site["@id"]},image:root+"social.png",
+  ...(listings.length ? {mainEntity:{"@type":"ItemList",itemListElement:listings.map((row,i)=>({"@type":"ListItem",position:i+1,name:row.title,url:root+row.path}))}} : {})};
+const graph = [site,page];
+if(path === "/") graph.push({"@type":"Dataset",name:"Yople workflow library",description,url,license:"https://www.apache.org/licenses/LICENSE-2.0",distribution:[{"@type":"DataDownload",encodingFormat:"application/zip",contentUrl:root+"yople.zip"}]});
+const schema = JSON.stringify({"@context":"https://schema.org","@graph":graph}).replaceAll("<","\\u003c");
+const legal = ["/legal","/privacy","/terms","/attribution"].includes(path);
+const menu = [["/","Workflows"],["/departments","Departments"],["/agents","API & MCP"],["/about","About"]];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <meta name="referrer" content="no-referrer"/>
+    <title>{full}</title>
+    <meta name="description" content={description}/>
+    <link rel="canonical" href={url}/>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+    <link rel="api-catalog" type="application/linkset+json" href="/.well-known/api-catalog"/>
+    <link rel="service-desc" type="application/json" href="/openapi.json"/>
+    <link rel="service-doc" href="/agents"/>
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml"/>
+    {dataPath && <link rel="alternate" type="application/json" href={dataPath}/>}
+    {markdown && <link rel="alternate" type="text/markdown" href={markdown}/>}
+    <meta property="og:type" content={kind==="Article"?"article":"website"}/>
+    <meta property="og:title" content={full}/><meta property="og:url" content={url}/>
+    <meta property="og:site_name" content="Yople"/><meta property="og:description" content={description}/>
+    <meta property="og:image" content={root+"social.png"}/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <script type="application/ld+json" set:html={schema}></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="mast"><div class="wrap bar">
+      <a class="brand" href="/" aria-label="Yople home"><img src="/favicon.svg" alt="" width="32" height="32"/>Yople<span>.</span></a>
+      <nav aria-label="Site navigation">{menu.map(([href,name])=><a href={href} aria-current={path===href?"page":undefined}>{name}</a>)}</nav>
+      <div class="actions-bar">
+        <a class="download" href="/yople.zip" download>Download ZIP <span aria-hidden="true">↓</span></a>
+        {!legal && <Connect client:load/>}
+      </div>
+    </div></header>
+    <main id="content" class="wrap"><slot/>{path==="/attribution" && <p class="licenses"><a href="/THIRD-PARTY.txt">Font and software license notices</a></p>}</main>
+    <footer class="wrap colophon">
+      <div><strong>Yople.</strong> Your people. Human or otherwise.</div>
+      <nav aria-label="Resources">
+        <a href="/roles">Roles</a><a href="/legal">Legal</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/attribution">Credits</a>
+        <a href="https://github.com/sipyourdrink-ltd/yople">GitHub <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" style="vertical-align:middle"><path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="1.5"/></svg></a>
+      </nav>
+    </footer>
+  </body>
+</html>

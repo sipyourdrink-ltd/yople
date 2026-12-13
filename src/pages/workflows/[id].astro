@@ -1,0 +1,197 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Practice from '../../components/Practice.jsx';
+import { cards, label } from '../../lib/catalog.js';
+
+export function getStaticPaths() {
+  return cards.map(card => ({ params: { id: card.id }, props: { card } }));
+}
+
+const { card } = Astro.props;
+const { id, brief, stages, scenarios } = card;
+const [primary, ...others] = scenarios;
+const dataPath = `/workflows/${id}.json`;
+const markdown = `/workflows/${id}.md`;
+const kind = brief ? 'Detailed brief' : 'Role graph only';
+const description = `${primary.title.replace(/\.$/, '')}. ${kind} with ${stages.length} stages, human review and a fictional case.`;
+const roles = new Map(stages.map(stage => [stage.role, stage.approval_gates]));
+const numbers = new Map(stages.map((stage, i) => [stage.id, String(i + 1).padStart(2, '0')]));
+const procedures = [...new Set(scenarios.map(s => s.sop).filter(Boolean))];
+---
+
+<Layout title={label(id)} description={description} kind="Article" dataPath={dataPath} markdown={markdown}>
+  <article class="workflow">
+    <nav aria-label="Breadcrumb" class="trail">
+      <a href="/departments">Departments</a>
+      <span aria-hidden="true">/</span>
+      <a href={`/departments/${primary.department}`}>{label(primary.department)}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{label(id)}</span>
+    </nav>
+
+    <p class="meta">{kind} · {stages.length} stages · {roles.size} {roles.size === 1 ? 'role' : 'roles'}</p>
+    <h1>{primary.title}</h1>
+    <div class="actions">
+      <a href={`/summaries/${id}.json`} download={`${id}.json`} class="save">Save summary <span aria-hidden="true">↓</span></a>
+      <a href={dataPath}>Original JSON</a>
+      <a href={markdown}>Markdown</a>
+      <a href={`#practice-${id}`}>Try the case</a>
+    </div>
+
+    {brief ? (
+      <dl class="brief">
+        <div><dt>Deliverable</dt><dd>{brief.deliverable}</dd></div>
+        <div><dt>Inputs</dt><dd>{brief.inputs}</dd></div>
+        <div><dt class="stop">Stop if</dt><dd>{brief.blocked_if}</dd></div>
+      </dl>
+    ) : (
+      <p class="graph-note">This graph lists roles and prerequisites only. Agree on inputs,
+        instructions, the deliverable and stop conditions with your reviewer before using it.</p>
+    )}
+
+    <section aria-labelledby="stages">
+      <h2 id="stages">Stages</h2>
+      <p class="hint">Follow the prerequisites below. Select a role to see its responsibilities and limits.</p>
+      <ol class="steps" role="list">
+        {stages.map(stage => (
+          <li id={`stage-${stage.id}`}>
+            <span class="num" aria-hidden="true">{numbers.get(stage.id)}</span>
+            <div>
+              <h3>{label(stage.id)}</h3>
+              <p class="byline">
+                <a href={`/roles/${stage.role}`}>{label(stage.role)}</a>
+                <span>
+                  {stage.depends_on.length ? 'After ' : 'No prerequisites'}
+                  {stage.depends_on.map((dep, i) => (
+                    <>{i > 0 && ', '}<a href={`#stage-${dep}`} aria-label={`Stage ${numbers.get(dep)}, ${label(dep)}`}>{numbers.get(dep)}</a></>
+                  ))}
+                </span>
+                <span>{stage.timeout_seconds} s limit</span>
+                {card.completion_nodes.includes(stage.id) && <strong>Final stage</strong>}
+              </p>
+              {stage.instruction && <p>{stage.instruction}</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section aria-labelledby="approval">
+      <h2 id="approval">Human approval</h2>
+      <p>Each role needs human approval for the actions listed below, even if they come up
+        outside this workflow. A reference page grants no permission to act.</p>
+      <dl class="limits">
+        {[...roles].map(([role, gates]) => (
+          <div><dt><a href={`/roles/${role}.json`}>{label(role)} JSON</a></dt><dd>{gates.map(g => g.replaceAll('-', ' ')).join(', ') || 'None listed'}</dd></div>
+        ))}
+      </dl>
+      {procedures.length > 0 && (
+        <p class="procedures">Related procedures (JSON)
+          {procedures.map(sop => <a href={`/sops/${sop}.json`}>{sop}</a>)}
+        </p>
+      )}
+    </section>
+
+    <div class="exercise">
+      <Practice client:visible id={card.id} example={card.case} />
+    </div>
+
+    {others.length > 0 && (
+      <section aria-labelledby="scenarios">
+        <h2 id="scenarios">Other scenarios</h2>
+        <ul>
+          {others.map(s => (
+            <li>{s.title} · <a href={`/departments/${s.department}`}>{label(s.department)}</a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+    <details>
+      <summary>Source and file details</summary>
+      <p>Compare the original JSON with the <a href="/index.json">catalog index</a>.
+        The summary contains selected fields and has a different checksum.</p>
+      <dl>
+        <div><dt>Workflow ID</dt><dd><code>{id}</code></dd></div>
+        <div><dt>File SHA-256</dt><dd><code>{card.sha256}</code></dd></div>
+        <div><dt>Plan hash</dt><dd><code>{card.plan_hash}</code></dd></div>
+      </dl>
+      <a href={card.source}>View the source revision on GitHub</a>
+    </details>
+  </article>
+</Layout>
+
+<style>
+  .workflow {
+    width: min(780px, 100% - 2.5rem);
+    margin: clamp(1.5rem, 4vw, 3rem) auto 5rem;
+    color: var(--ink);
+    font: 1rem/1.6 var(--sans);
+    overflow-wrap: anywhere;
+  }
+  h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
+  a { color: var(--accent); text-underline-offset: .2em; }
+  a:hover { text-decoration-thickness: 2px; }
+  :is(a, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .trail, .actions, .byline, .procedures {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .3rem .85rem;
+  }
+  .trail, .byline, .hint, .procedures { color: var(--muted); font-size: .9rem; }
+  .trail { gap: .25rem .6rem; margin-bottom: clamp(1.75rem, 5vw, 3.5rem); }
+  .meta {
+    color: var(--accent);
+    font: 500 .78rem/1.5 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: .045em;
+  }
+  h1, h2 { text-wrap: pretty; letter-spacing: -.03em; }
+  h1 { font: 500 clamp(2.1rem, 5vw, 3.35rem)/1.1 var(--serif); margin: .8rem 0 1.3rem; }
+  h2 { font: 500 clamp(1.75rem, 3vw, 2.1rem)/1.2 var(--serif); margin-bottom: .6rem; }
+  h3 { font: 650 1.1rem/1.35 var(--sans); letter-spacing: -.015em; }
+  .actions { gap: .35rem 1.4rem; margin-bottom: 1.55rem; font-size: .92rem; }
+  .actions a { padding-block: .55rem; }
+  .save { font-weight: 650; }
+  dl, .steps { border-top: 1px solid var(--line); }
+  dl > div, .steps li {
+    display: grid;
+    grid-template-columns: 8.25rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  dt { font-size: .92rem; font-weight: 640; }
+  .stop, .num { color: var(--accent); }
+  .graph-note { padding-block: 1rem; border-block: 1px solid var(--line); }
+  section, .exercise, details { margin-top: clamp(2.25rem, 5vw, 3rem); }
+  .steps { padding: 0; margin-top: 1.2rem; list-style: none; }
+  .steps li { grid-template-columns: 2rem minmax(0, 1fr); padding-block: 1.35rem; scroll-margin-top: 5rem; }
+  .steps li:target { background: var(--wash); }
+  .num { font: 500 .95rem/1.6 var(--mono); }
+  .byline { margin-top: .25rem; font-size: .85rem; }
+  .byline + p { margin-top: .7rem; }
+  .limits { margin-top: 1.2rem; font-size: .95rem; }
+  .limits > div { grid-template-columns: minmax(10rem, 29%) minmax(0, 1fr); padding-block: .85rem; }
+  .procedures { margin-top: .85rem; }
+  .exercise :global(.practice) { max-inline-size: none; }
+  ul { padding-inline-start: 1.2rem; }
+  ul li { margin-block: .5rem; }
+  details { border-block: 1px solid var(--line); font-size: .93rem; }
+  summary { cursor: pointer; font-weight: 620; padding-block: 1rem; }
+  details[open] { padding-bottom: 1rem; }
+  details dl { margin-block: 1rem; }
+  code { font: .83rem/1.6 var(--mono); }
+  @media (max-width: 560px) {
+    dl > div, .limits > div { grid-template-columns: 1fr; gap: .3rem; }
+    .steps li { grid-template-columns: 1.5rem minmax(0, 1fr); gap: .55rem; }
+    .actions { gap: .15rem 1rem; }
+    .byline { gap: .2rem .7rem; }
+  }
+  @media print {
+    .trail, .actions { display: none; }
+    .workflow { width: 100%; margin: 0; }
+    dl > div, .steps li { break-inside: avoid; }
+    h2 { break-after: avoid; }
+  }
+</style>

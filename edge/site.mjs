@@ -6,25 +6,60 @@ const allow = "GET, HEAD, OPTIONS";
 const short = (status, message, headers = {}) =>
   new Response(message, { status, headers: { "Cache-Control": "no-store", ...headers } });
 
+// Human URLs are extensionless. Keep Pages filenames out of public redirects.
+const pages = new Map([
+  ["/", "index.html"],
+  ["/agents", "agents.html"],
+  ["/roles", "roles/index.html"],
+  ["/about", "about.html"],
+  ["/departments", "departments/index.html"],
+  ["/legal", "legal/index.html"],
+  ["/privacy", "legal/privacy/index.html"],
+  ["/terms", "legal/terms/index.html"],
+  ["/attribution", "legal/attribution/index.html"],
+]);
+
+function pageFor(path) {
+  // Only normalize known page names. Dotted assets and JSON APIs stay literal.
+  let clean = path.replace(/\/$/, "").replace(/\.html$/, "").replace(/\/index$/, "");
+  clean = clean.replace(/^\/legal\/(privacy|terms|attribution)$/, "/$1") || "/";
+  if (pages.has(clean)) return [clean, pages.get(clean)];
+  if (/^\/(departments|workflows|roles)\/[a-z0-9]+(-[a-z0-9]+)*$/.test(clean))
+    return [clean, clean.slice(1) + ".html"];
+  return [path, path.slice(1)];
+}
+
+// Wildcards retain the browser default. Markdown requires an explicit preference.
+function prefersMarkdown(accept) {
+  let html = 0, markdown = 0;
+  for (const range of (accept || "").toLowerCase().split(",")) {
+    const [mime, ...params] = range.trim().split(/\s*;\s*/);
+    const q = Number(params.find(s => s.startsWith("q="))?.slice(2) ?? "1");
+    if (!(q > 0 && q <= 1)) continue;
+    if (mime === "text/markdown") markdown = Math.max(markdown, q);
+    if (mime === "text/html") html = Math.max(html, q);
+  }
+  return markdown > 0 && markdown >= html;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
-    if (url.hostname === "www.yople.org" || url.protocol !== "https:") {
-      return Response.redirect(canonical + path, 308);
-    }
+    if (path.length > 240 || !/^\/[a-zA-Z0-9._/-]*$/.test(path) || path.includes("//") ||
+        path.includes("..")) return short(404, "Unknown path");
+    const [clean, file] = pageFor(path);
+    if (url.hostname === "www.yople.org" || url.protocol !== "https:" || clean !== path)
+      return Response.redirect(canonical + clean + url.search, 308);
     if (path === "/mcp") return mcp.fetch(request, env);
     if (request.method === "OPTIONS") {
       return short(204, null, { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": allow });
     }
     if (!["HEAD", "GET"].includes(request.method)) return short(405, null, { Allow: allow });
-    if (path.length > 240 || !/^\/[a-zA-Z0-9._/-]*$/.test(path) || path.includes("//") ||
-        path.includes("..")) return short(404, "Unknown path");
-    if (/^\/(departments|legal(?:\/(privacy|terms|attribution))?)$/.test(path))
-      return Response.redirect(url.origin + path + "/", 308);
-
     const catalog = path === "/.well-known/api-catalog";
-    const key = catalog ? "api-catalog.json" : path.slice(1);
+    const detail = /^\/workflows\/[a-z0-9]+(-[a-z0-9]+)*$/.test(path);
+    const markdown = detail && prefersMarkdown(request.headers.get("Accept"));
+    const key = catalog ? "api-catalog.json" : markdown ? path.slice(1) + ".md" : file;
     const target = mirror + key;
     let upstream;
     try {
@@ -37,12 +72,21 @@ export default {
     if (!upstream.ok) return short(502, "Origin unavailable");
     const headers = new Headers({
       "Access-Control-Allow-Origin": "*", "X-Content-Type-Options": "nosniff",
-      "Cache-Control": "public, max-age=120", "Referrer-Policy": "no-referrer",
+      "Cache-Control": "public, max-age=120, no-transform", "Referrer-Policy": "no-referrer",
       "Content-Security-Policy": "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
       "Content-Type": catalog ? "application/linkset+json" :
         upstream.headers.get("content-type") || "application/octet-stream",
       "Link": '<https://yople.org/.well-known/api-catalog>; rel="api-catalog"'
     });
+    if (detail) headers.set("Vary", "Accept");
+    if (detail && !markdown)
+      headers.append("Link", '<' + canonical + path + '.md>; rel="alternate"; type="text/markdown"');
+    if (key.endsWith(".md")) {
+      headers.set("Content-Type", "text/markdown; charset=utf-8");
+      if (key.startsWith("workflows/"))
+        headers.append("Link", '<' + canonical + '/' + key.slice(0, -3) + '>; rel="alternate"; type="text/html"');
+    }
+    if (key.endsWith(".html")) headers.set("Content-Type", "text/html; charset=utf-8");
     if (key.endsWith(".json") && !catalog) headers.set("content-type", "application/json; charset=utf-8");
     if (key.endsWith(".zip")) headers.set("Content-Disposition", 'attachment; filename="yople.zip"');
     if (url.hostname !== "yople.org" || path.startsWith("/answers/") ||

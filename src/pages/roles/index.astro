@@ -1,0 +1,36 @@
+---
+import { readFileSync } from "node:fs";
+import Layout from "../../layouts/Layout.astro";
+import { index, items, label } from "../../lib/catalog.js";
+
+const roles = index.roles.map(({ id, path }) => {
+  const role = JSON.parse(readFileSync("data/" + path, "utf8"));
+  return {
+    title: role.title,
+    path: "roles/" + id,
+    department: label(role.department),
+    count: items.filter(item => item.roles.includes(id)).length,
+  };
+}).sort((a, b) => a.title.localeCompare(b.title, "en"));
+---
+
+<Layout title="Roles" kind="CollectionPage" listings={roles}
+  description={`Explore ${roles.length} roles in Yople. Find each role’s responsibilities, approval requirements and workflows.`}>
+  <div class="heading">
+    <p class="eyebrow">Workflow library</p>
+    <h1>Roles</h1>
+    <p>Choose one of {roles.length} roles to see what it owns, when to ask for human approval and which tasks it handles.</p>
+  </div>
+  <div class="catalog-grid">
+    {roles.map(role => (
+      <a href={"/" + role.path}>
+        <span>{role.title}<small class="department">{role.department}</small></span>
+        <small>{role.count ? role.count + (role.count === 1 ? " workflow" : " workflows") : "Charter only"}</small>
+      </a>
+    ))}
+  </div>
+</Layout>
+
+<style>
+  .department { display: block; margin-top: .25rem; white-space: normal; }
+</style>

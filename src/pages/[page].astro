@@ -1,0 +1,15 @@
+---
+import Layout from "../layouts/Layout.astro";
+import {documents, documentFor} from "../lib/catalog.js";
+export function getStaticPaths() { return Object.keys(documents).map(page=>({params:{page}})); }
+const {page} = Astro.params;
+const {main,title,desc} = documentFor(page);
+---
+<Layout title={title} description={desc} kind={page==="about"?"AboutPage":"WebPage"}>
+  <article class="prose">
+    {["legal","terms","privacy","attribution"].includes(page) && <nav aria-label="Site information">
+      <a href="/legal">Site notes</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/attribution">Credits</a>
+    </nav>}
+    <Fragment set:html={main}/>
+  </article>
+</Layout>

@@ -1,0 +1,11 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import {departments} from "../../lib/catalog.js";
+---
+<Layout title="Departments" description="Browse the complete Yople library by department. Explore human and agent workflows, from accessibility to space research." kind="CollectionPage" dataPath="/departments.json" listings={departments.map(d=>({title:d.title,path:"departments/"+d.id}))}>
+  <div class="heading"><p class="eyebrow">Workflow library</p><h1>Departments</h1>
+  <p>Choose a department to explore its workflows and practice cases.</p></div>
+  <div class="catalog-grid">{departments.map(d=>
+    <a href={"/departments/"+d.id}><span>{d.title}</span><small>{d.rows.length} {d.rows.length===1?"workflow":"workflows"} <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" style="vertical-align:middle"><path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="1.5"/></svg></small></a>)}
+  </div>
+</Layout>

@@ -51,13 +51,18 @@ const { source, workflows } = bundle(path => dir ? readFileSync(join(dir, path),
 assert(!source.includes("NEVER_EXPOSE"));
 const frozen = await import("data:text/javascript;base64," + Buffer.from(source).toString("base64"));
 const calls = [];
+let redirectPath;
 globalThis.fetch = async (url, init) => {
   calls.push(url);
-  assert.equal(init.redirect, "error");
+  assert.equal(init.redirect, "manual");
   assert.equal(init.headers, undefined);
   const base = "https://sipyourdrink-ltd.github.io/yople/";
   assert(url.startsWith(base));
-  return new Response(files[url.slice(base.length)]);
+  const path = url.slice(base.length);
+  if (path === redirectPath) return new Response(files[path], {
+    status: 302, headers: { Location: "https://example.org/redirected" }
+  });
+  return new Response(files[path]);
 };
 
 async function send(server, method, params = {}, options = {}) {
@@ -107,6 +112,15 @@ assert.equal((await get(worker, "unknown")).result.isError, true);
 assert.equal((await get(worker, id, modern)).result.structuredContent.id, id);
 assert.equal(calls.length, 5);
 assert(!calls.some(url => url.includes("xqxz") || url.includes("unknown")));
+// Reject a redirect even with a valid JSON body and never follow its Location.
+for (const [path, expectedCalls] of [["index.json", 1], [row.path, 2]]) {
+  redirectPath = path;
+  calls.length = 0;
+  assert.equal((await get(worker, id)).result.isError, true);
+  assert.equal(calls.length, expectedCalls);
+}
+redirectPath = undefined;
+assert.equal((await get(worker, id)).result.structuredContent.id, id);
 files[row.path] += " ";
 assert.equal((await get(worker, id)).result.isError, true);
 assert.throws(() => bundle(path => files[path]));

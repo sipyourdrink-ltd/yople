@@ -1,0 +1,28 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Directory from "../components/Directory.jsx";
+import {items,index} from "../lib/catalog.js";
+---
+<Layout title="Yople. Your people. Human or otherwise." description="Find an open workflow for people and AI agents. Browse 161 workflows across 32 departments with handoffs, stop conditions and practice cases." dataPath="/index.json" kind="CollectionPage">
+  <section class="intro">
+    <div>
+      <p class="eyebrow"><span class="stamp"></span>Open workflow library</p>
+      <h1>Your people.<br/><em>Human or otherwise.</em></h1>
+      <p class="lede">Find a process for your team. See who does what, what to check and when to stop.</p>
+    </div>
+    <aside class="register" aria-label="Library totals">
+      {[[items.length,"Workflows","#query"],[index.roles.length,"Roles","/roles"],[index.departments.length,"Departments","/departments"]].map(([n,text,href])=><a href={href}><b>{n}</b><span>{text}</span><span aria-hidden="true"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" style="vertical-align:middle"><path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="1.5"/></svg></span></a>)}
+    </aside>
+  </section>
+  <noscript><p>Search needs JavaScript. All records are available in the <a href="/departments">department directory</a>.</p></noscript>
+  <Directory client:load items={items}/>
+  <script>
+    // Continue to support bookmarks created by the original offline reader.
+    const id = location.hash.slice(1);
+    if (id && !document.getElementById(id) && /^[a-z0-9-]+$/.test(id)) {
+      const r = await fetch("/index.json").catch(() => null);
+      if (r?.ok && (await r.json()).workflows.some((row:{id:string})=>row.id===id))
+        location.replace("/workflows/"+id);
+    }
+  </script>
+</Layout>

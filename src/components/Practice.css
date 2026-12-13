@@ -1,0 +1,101 @@
+.practice {
+  box-sizing: border-box;
+  max-inline-size: 736px;
+  padding: clamp(1rem, 3vw, 1.65rem);
+  border-inline-start: 2px solid var(--accent);
+  background: var(--wash);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  font: 1rem/1.6 var(--sans);
+}
+
+.practice :is(h2, h3, p) {
+  margin: 0;
+}
+
+.practice .practice__heading,
+.practice .practice__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .25rem 1.25rem;
+}
+
+.practice .practice__heading {
+  justify-content: space-between;
+  margin-block-end: .7rem;
+}
+
+.practice h2 {
+  font: 500 clamp(1.45rem, 3vw, 1.8rem)/1.2 var(--serif);
+  letter-spacing: -.02em;
+}
+
+.practice .practice__example {
+  white-space: pre-wrap;
+  user-select: text;
+}
+
+.practice .practice__question {
+  margin-block: .85rem .45rem;
+  color: var(--muted);
+}
+
+.practice button,
+.practice a {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-block-size: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  font: 600 .925rem/1.35 var(--sans);
+  text-underline-offset: .2em;
+}
+
+.practice a {
+  font: .82rem/1.4 var(--mono);
+  text-decoration: underline;
+}
+
+.practice button:hover {
+  text-decoration: underline;
+}
+
+.practice :is(button, a):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  background: var(--paper);
+}
+
+.practice button[aria-disabled="true"] {
+  cursor: progress;
+}
+
+.practice button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.practice .practice__message:not(:empty) {
+  margin-block-start: .45rem;
+  font-size: .9rem;
+  color: var(--muted);
+}
+
+.practice .practice__answer {
+  margin-block-start: .75rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.practice h3 {
+  margin-block-end: .3rem;
+  font: 650 1rem/1.4 var(--sans);
+}
+
+.practice .practice__answer p + h3 {
+  margin-block-start: .9rem;
+}

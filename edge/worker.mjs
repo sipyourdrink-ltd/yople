@@ -51,7 +51,8 @@ async function boundedBody(message, max) {
 async function asset(base, path, max) {
   const url = new URL(path, base);
   if (url.protocol !== "https:" || url.username || url.password) throw Error("Bad source");
-  const response = await fetch(url.href, { redirect: "error", signal: AbortSignal.timeout(6000) });
+  // This Workers compatibility date supports manual redirects. Reject any 3xx below.
+  const response = await fetch(url.href, { redirect: "manual", signal: AbortSignal.timeout(6000) });
   if (!response.ok) throw Error("Unavailable");
   return boundedBody(response, max);
 }

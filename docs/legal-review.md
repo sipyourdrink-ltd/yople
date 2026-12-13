@@ -1,6 +1,6 @@
 # Reviewing Yople’s site notices
 
-The [English pages](../static/legal/index.html) are local static files. Copy the complete `static/legal/` directory to `legal/` under the published site root. Keep `index.html`, `LICENSE`, `NOTICE` and `NOTICE-org-kit` at that root. Include all files before calculating release checksums. Navigation and assets use relative links for extracted archives. Canonical URLs point to `https://yople.org/legal/` and its subpages.
+The [English pages](../static/legal/index.html) are local static files. Copy the complete `static/legal/` directory to `legal/` under the published site root. Keep `index.html`, `LICENSE`, `NOTICE` and `NOTICE-org-kit` at that root. Include all files before calculating release checksums. Navigation and assets use relative links for extracted archives. Canonical URLs point to `https://yople.org/legal` and its subpages.
 
 ## Check before publishing a new build
 

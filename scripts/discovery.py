@@ -59,16 +59,25 @@ def link(path, text):
     return f'<a href="../{escape(path)}">{escape(text)}</a>'
 
 
+def canonical(root, path):
+    """Keep the archive filename separate from the public page URL."""
+    return root + path.removesuffix("/index.html").removesuffix(".html")
+
+
 def page(root, trail, json_path, description, body, entries=None):
     """One level below the site root. Navigation is local, metadata is absolute."""
     name, path = trail[-1]
     title = name + " · Yople"
-    url = root + path.replace("/index.html", "/")
+    url = canonical(root, path)
+    markdown = ""
+    if path.startswith("workflows/"):
+        md = path.removesuffix(".html") + ".md"
+        markdown = f'<link rel="alternate" type="text/markdown" href="../{escape(md)}">'
     crumbs = [("Yople", ""), *trail]
     nav = ' <span aria-hidden="true">/</span> '.join(
         link(href or "index.html", text) for text, href in crumbs[:-1]
     )
-    items = [{"@type": "ListItem", "position": i, "name": text, "item": root + href.replace("/index.html", "/")}
+    items = [{"@type": "ListItem", "position": i, "name": text, "item": canonical(root, href)}
              for i, (text, href) in enumerate(crumbs, 1)]
     entity = {
         "@type": "CollectionPage" if entries else "WebPage",
@@ -83,7 +92,7 @@ def page(root, trail, json_path, description, body, entries=None):
             "@type": "ItemList",
             "numberOfItems": len(entries),
             "itemListElement": [
-                {"@type": "ListItem", "position": i, "name": text, "url": root + href}
+                {"@type": "ListItem", "position": i, "name": text, "url": canonical(root, href)}
                 for i, (text, href) in enumerate(entries, 1)
             ],
         }
@@ -112,6 +121,7 @@ def page(root, trail, json_path, description, body, entries=None):
 <meta name="description" content="{escape(description)}">
 <link rel="canonical" href="{escape(url)}">
 <link rel="alternate" type="application/json" href="../{escape(json_path)}">
+{markdown}
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../discovery.css">
 {tags}
@@ -126,6 +136,7 @@ def page(root, trail, json_path, description, body, entries=None):
 {body}
 </main>
 <footer><a href="../departments/index.html">All departments</a>
+<a href="../about.html">About</a>
 <a href="../agents.html">Connect an agent</a><a href="../openapi.json">OpenAPI</a>
 <a href="../llms.txt">AI reading guide</a>
 <a href="{SOURCE}">Source on GitHub</a><a href="../legal/index.html">Legal</a></footer>
@@ -242,7 +253,8 @@ Agree on inputs, deliverable, instructions and stop conditions with the reviewer
     )
     body = f"""<p class="eyebrow">{kind} · Reference only</p>
 <h1>{escape(title)}</h1>{also}
-<p class="actions">{link(f"index.html#{wid}", "Open in Yople")} {link(data, "Workflow JSON")}</p>
+<p class="actions">{link(f"index.html#{wid}", "Open in Yople")} {link(data, "Workflow JSON")}
+{link(f"workflows/{wid}.md", "Markdown")}</p>
 {summary}
 <section><h2>{count(len(stages), "stage")}</h2>
 <p>Follow the prerequisites. Stages with the same prerequisites can be reviewed together.
@@ -270,53 +282,66 @@ def guide(root, groups, cards):
         "The plan hash covers a different object. Neither establishes trust in the source.", "",
         "## Catalogue", "",
         f"- [Search Yople]({root})",
-        f"- [Browse by department]({root}departments/)",
+        f"- [About Yople]({root}about)",
+        f"- [Browse by department]({root}departments)",
         f"- [Department index]({root}departments.json)",
         f"- [File index and digests]({root}index.json)",
-        f"- [Connect an agent]({root}agents.html)",
+        f"- [Connect an agent]({root}agents)",
         f"- [Hosted MCP endpoint]({root}mcp) for read-only catalogue access with an MCP client.",
         f"- [Read-only OpenAPI description]({root}openapi.json)",
         f"- [Workflow text without answer keys]({root}llms-full.txt)",
         f"- [Project source]({SOURCE})",
-        f"- [Legal and attribution]({root}legal/)", "",
+        f"- [Site notes]({root}legal) · [Privacy]({root}privacy) · "
+        f"[Terms]({root}terms) · [Attribution]({root}attribution)", "",
         "## Departments", "",
     ]
     for d, entries in groups.items():
-        lines.append(f"- [{label(d)}]({root}departments/{d}.html) · {count(len(entries), 'workflow')}")
+        lines.append(f"- [{label(d)}]({root}departments/{d}) · {count(len(entries), 'workflow')}")
     return "\n".join(lines)
 
 
-def full_text(root, cards):
+def workflow_text(root, card):
+    """One workflow, shared between the Markdown export and the complete guide."""
+    wid = card["id"]
+    lines = [
+        f"[{wid} JSON]({root}workflows/{wid}.json)", "",
+        "Reference only. A person must authorize any action separately.", "",
+    ]
+    for scenario in card["scenarios"]:
+        dept = scenario["department"]
+        lines.append(f"- [{label(dept)}]({root}departments/{dept}) · {scenario['title']}")
+    brief = card["brief"]
+    if brief:
+        lines += ["", "Inputs — " + brief["inputs"], "", "Deliverable — " + brief["deliverable"],
+                  "", "Stop if " + brief["blocked_if"]]
+    else:
+        lines += ["", "Graph only. Define inputs, deliverable, instructions and stop rules before use."]
+    lines += ["", "**Stages**", ""]
+    for i, s in enumerate(card["stages"], 1):
+        deps = "after " + ", ".join(s["depends_on"]) if s["depends_on"] else "no prerequisites"
+        role = s["role"]
+        step = f"{i}. {s['id']} · [{role}]({root}roles/{role}.json) · {deps} · {s['timeout_seconds']} s limit."
+        if s["instruction"]:
+            step += " " + s["instruction"]
+        if s["approval_gates"]:
+            step += " Human approval required for " + ", ".join(s["approval_gates"]) + "."
+        lines.append(step)
+    lines += ["", "Fictional case — " + card["case"]]
+    return "\n".join(lines)
+
+
+def full_text(root, texts):
     lines = [
         "# Yople", "", "> Your people. Human or otherwise.", "",
         "Read-only workflow references. Each case is fictional. No section grants permission "
         "to perform actions. Human reviewers decide whether the evidence supports a draft. "
         "Follow each scope limit, stop condition and approval requirement.", "",
         f"[Catalogue guide]({root}llms.txt) · [Index with file digests]({root}index.json) · "
-        f"[Agent setup]({root}agents.html) · [Read-only MCP]({root}mcp)",
+        f"[Agent setup]({root}agents) · [Read-only MCP]({root}mcp)",
     ]
-    for wid, card in cards.items():
-        lines += ["", f"## [{label(wid)}]({root}workflows/{wid}.html)", "",
-                  f"[{wid} JSON]({root}workflows/{wid}.json)", ""]
-        for scenario in card["scenarios"]:
-            lines.append(f"- {label(scenario['department'])} · {scenario['title']}")
-        brief = card["brief"]
-        if brief:
-            lines += ["", "Inputs — " + brief["inputs"], "", "Deliverable — " + brief["deliverable"],
-                      "", "Stop if " + brief["blocked_if"]]
-        else:
-            lines += ["", "Graph only. Define inputs, deliverable, instructions and stop rules before use."]
-        lines += ["", "### Stages", ""]
-        for i, s in enumerate(card["stages"], 1):
-            deps = "after " + ", ".join(s["depends_on"]) if s["depends_on"] else "no prerequisites"
-            role = s["role"]
-            steps = f"{i}. {s['id']} · [{role}]({root}roles/{role}.json) · {deps}."
-            if s["instruction"]:
-                steps += " " + s["instruction"]
-            if s["approval_gates"]:
-                steps += " Human approval required for " + ", ".join(s["approval_gates"]) + "."
-            lines.append(steps)
-        lines += ["", "Fictional case — " + card["case"]]
+    for wid, text in texts.items():
+        lines += ["", f"## [{label(wid)}]({root}workflows/{wid})", "",
+                  f"[Markdown]({root}workflows/{wid}.md) · " + text]
     return "\n".join(lines)
 
 
@@ -343,18 +368,23 @@ def build(dist: Path, base_url: str) -> None:
 
     write(dist, "discovery.css", CSS)
     write(dist, "departments/index.html", directory(root, groups, len(cards)))
-    urls = [root, root + "agents.html", root + "departments/"]
+    urls = [root + path for path in ("", "about", "agents", "legal", "privacy",
+                                     "terms", "attribution", "departments")]
     for dept, records in groups.items():
         path = f"departments/{dept}.html"
         write(dist, path, department(root, dept, records, cards))
-        urls.append(root + path)
+        urls.append(canonical(root, path))
+    texts = {}
     for wid, card in cards.items():
         path = f"workflows/{wid}.html"
         write(dist, path, workflow(root, card))
-        urls.append(root + path)
+        url = canonical(root, path)
+        urls.append(url)
+        texts[wid] = workflow_text(root, card)
+        write(dist, f"workflows/{wid}.md", f"# [{label(wid)}]({url})\n\n{texts[wid]}")
 
     write(dist, "llms.txt", guide(root, groups, cards))
-    write(dist, "llms-full.txt", full_text(root, cards))
+    write(dist, "llms-full.txt", full_text(root, texts))
     policy = f"Content-Signal: {SIGNAL}\nAllow: /"
     agents = "\n".join("User-agent: " + name for name in CRAWLERS)
     write(dist, "robots.txt", f"User-agent: *\n{policy}\n\n{agents}\n{policy}\n\nSitemap: {root}sitemap.xml")
@@ -405,6 +435,8 @@ dl>div{display:grid;grid-template-columns:152px 1fr;gap:12px}
 dt{font-size:15px;font-weight:650}dd{margin:0}
 .stop dt,.steps li::marker{color:var(--red)}
 section{margin-top:42px}
+pre{font-size:.9em;white-space:pre-wrap;overflow-wrap:anywhere;border-left:3px solid var(--red);padding:1em;background:var(--soft)}
+.lead{font-size:1.16rem;max-width:62ch}
 .steps{padding-left:26px}
 .steps li{padding-left:7px}
 .steps li::marker{font-weight:650}

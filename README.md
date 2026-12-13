@@ -4,15 +4,15 @@
 
 An open library of **161 workflows, 50 roles, 16 operating procedures and 173 scenarios** across **32 departments**. Pick a task, see who owns each step, check what should stop the work and try a fictional case before giving it to a team. Use one file, keep a complete offline copy or connect an AI client.
 
-[Browse Yople](https://yople.org/) · [Download ZIP](https://yople.org/yople.zip) · [API & MCP](https://yople.org/agents.html) · [Source and credits](ATTRIBUTION.md)
+[Browse Yople](https://yople.org/) · [Download ZIP](https://yople.org/yople.zip) · [API & MCP](https://yople.org/agents) · [Source and credits](ATTRIBUTION.md)
 
 ## Try one task
 
-- [Check an agent delegation](https://yople.org/workflows/agent-delegation-boundaries.html). Compare the proposed scope with every parent mandate.
-- [Turn a short lead into a sourced news draft](https://yople.org/workflows/seed-to-news-draft.html). Follow the evidence through the headline and body.
-- [Browse astronomy](https://yople.org/departments/astronomy.html). Choose a case, step through the work, then compare your assessment with the reference answer.
+- [Check an agent delegation](https://yople.org/workflows/agent-delegation-boundaries). Compare the proposed scope with every parent mandate.
+- [Turn a short lead into a sourced news draft](https://yople.org/workflows/seed-to-news-draft). Follow the evidence through the headline and body.
+- [Browse astronomy](https://yople.org/departments/astronomy). Choose a case, step through the work, then compare your assessment with the reference answer.
 
-The [directory](https://yople.org/departments/) works without JavaScript. Browser search runs locally. The reader includes the answers for offline use, so cases are for practice, not secure exams. A workflow does not execute a task, grant permission, provide professional advice or remove any human approval requirement.
+The [directory](https://yople.org/departments) works without JavaScript. Browser search runs locally. The reader includes the answers for offline use, so cases are for practice, not secure exams. A workflow does not execute a task, grant permission, provide professional advice or remove any human approval requirement.
 
 ## For agents
 
@@ -24,7 +24,23 @@ Start with [departments.json](https://yople.org/departments.json), select a depa
 
 The site and adapters rank short queries differently. The two included 24-query pilot sets are regression examples for local search. Check the suggested case before relying on it. No model subscription or Bernstein installation is required.
 
-## Build from source
+## Hosted site
+
+[Browse the 50 roles](https://yople.org/roles) or [open a workflow](https://yople.org/workflows/seed-to-news-draft). Each page is rendered by Astro at build time. React adds local search, the MCP connection dialog and a practice answer requested on demand. To fetch a task in Markdown use the same address with the request header `Accept: text/markdown` or add `.md`. JSON and Markdown have separate URLs. Old HTML links redirect in one hop.
+
+Use Node 24.24 and Python 3.12 to build the complete site.
+
+```sh
+npm ci --ignore-scripts
+npm run build
+npm test
+python -B scripts/verify_dist.py
+npm run preview
+```
+
+The Worker maps clean public URLs to the physical Pages files. The ZIP keeps ordinary relative file links and runs without a server. The bundled web dependencies are credited in [third-party notices](https://yople.org/THIRD-PARTY.txt).
+
+## Build the portable reader separately
 
 Use Python 3.12. Building the reader requires only its standard library. The HTTP tests use Node.js 24.
 
@@ -46,7 +62,7 @@ python -B dist/verify.py --mcp
 python -B dist/smoke_mcp.py
 ```
 
-This edition is an independent snapshot of Bernstein org-kit. Upstream code and executable plugins stay in [bernstein-addons](https://github.com/sipyourdrink-ltd/bernstein-addons). The library packages reference material only. See [operations](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/operations.md), [contributing](https://github.com/sipyourdrink-ltd/yople/blob/main/CONTRIBUTING.md), [private reporting](https://github.com/sipyourdrink-ltd/yople/blob/main/SECURITY.md) and [site terms](https://yople.org/legal/terms/).
+This edition is an independent snapshot of Bernstein org-kit. Upstream code and executable plugins stay in [bernstein-addons](https://github.com/sipyourdrink-ltd/bernstein-addons). The library packages reference material only. See [operations](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/operations.md), [contributing](https://github.com/sipyourdrink-ltd/yople/blob/main/CONTRIBUTING.md), [private reporting](https://github.com/sipyourdrink-ltd/yople/blob/main/SECURITY.md) and [site terms](https://yople.org/terms).
 
 ## License
 

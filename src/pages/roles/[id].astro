@@ -1,0 +1,91 @@
+---
+import { readFileSync } from "node:fs";
+import Layout from "../../layouts/Layout.astro";
+import { index, items, label } from "../../lib/catalog.js";
+
+export function getStaticPaths() {
+  return index.roles.map(({ id, path }) => ({
+    params: { id },
+    props: { role: JSON.parse(readFileSync("data/" + path, "utf8")), dataPath: "/" + path },
+  }));
+}
+
+const { role, dataPath } = Astro.props;
+const workflows = items.filter(item => item.roles.includes(role.role));
+const knownRoles = new Set(index.roles.map(row => row.id));
+const manager = role.reports_to;
+const department = index.departments.find(row => row.id === role.department);
+
+// Charters have a title, section headings, paragraphs and simple bullet lists.
+// Keep every line as text, including any unrecognized Markdown or HTML.
+const sections = role.body.replaceAll("\r\n", "\n").split(/^## /m).slice(1).map(part => {
+  const [heading, ...lines] = part.trim().split("\n");
+  const blocks = lines.join("\n").trim().split(/\n\s*\n/).map(text => {
+    const rows = text.split("\n");
+    return rows.every(line => line.startsWith("- "))
+      ? { bullets: rows.map(line => line.slice(2)) }
+      : { paragraph: text };
+  });
+  return { heading, blocks };
+});
+const mission = sections.find(section => section.heading === "Mission").blocks[0].paragraph;
+const description = mission.length <= 160 ? mission : mission.slice(0, 157).replace(/\s+\S*$/, "") + "…";
+---
+
+<Layout title={role.title} description={description} dataPath={dataPath}>
+  <article class="prose">
+    <nav aria-label="Role navigation">
+      <a href="/roles">All roles</a>
+      {department && <a href={"/departments/" + department.id}>{label(department.id)}</a>}
+      {workflows.length > 0 && <a href="#workflows">Workflows ({workflows.length})</a>}
+      <a href={dataPath}>Role JSON</a>
+    </nav>
+    <p class="eyebrow">{label(role.department)} · {label(role.level)}</p>
+    <h1>{role.title}</h1>
+    <p class="lead">{mission}</p>
+    {manager && (
+      <p>Reports to {knownRoles.has(manager)
+        ? <a href={"/roles/" + manager}>{label(manager)}</a>
+        : label(manager)}.</p>
+    )}
+    {role.approval_gates.length > 0 && (
+      <p class="gates"><strong>Human approval required</strong> for {role.approval_gates.map(g => g.replaceAll("-", " ")).join(", ")}.</p>
+    )}
+
+    {sections.filter(section => section.heading !== "Mission").map(section => (
+      <section>
+        <h2>{section.heading}</h2>
+        {section.blocks.map(block => block.bullets ? (
+          <ul>
+            {block.bullets.map(line => (
+              <li>{line.split("`").map((part, i) => i % 2 === 0 ? part :
+                knownRoles.has(part) ? <a href={"/roles/" + part}>{label(part)}</a> : <code>{part}</code>
+              )}</li>
+            ))}
+          </ul>
+        ) : <p>{block.paragraph}</p>)}
+      </section>
+    ))}
+
+    <section aria-labelledby="workflows">
+      <h2 id="workflows">Workflows for this role</h2>
+      {workflows.length ? (
+        <div class="catalog-grid single">
+          {workflows.map(item => (
+            <a href={"/workflows/" + item.id}>
+              <span>{item.title}</span><small>{item.stages} stages</small>
+            </a>
+          ))}
+        </div>
+      ) : <p>No workflow currently assigns this role. <a href="/departments">Browse departments</a>.</p>}
+    </section>
+  </article>
+</Layout>
+
+<style>
+  .gates { border-block: 1px solid var(--line); padding-block: 1rem; }
+  ul { padding-left: 1.3rem; }
+  li { margin: .45rem 0; }
+  li::marker { color: var(--accent); }
+  #workflows { scroll-margin-top: 3rem; }
+</style>
