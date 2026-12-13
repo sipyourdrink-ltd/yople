@@ -1,0 +1,1 @@
+{"check":"The interface reviewer compares visible, copied and assistive output with the original AB-17 fixture.","gap":"The display looks right, but copied digits are reversed. The reference fails round-trip parity.","id":"bidi-reading-order"}

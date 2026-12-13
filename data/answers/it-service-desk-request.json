@@ -1,0 +1,1 @@
+{"check":"The service owner checks the exact workspace against an independently confirmed request and leaves the proposed change pending.","gap":"The approval refers to a different resource. Matching requester and role names cannot transfer that authority.","id":"it-service-desk-request"}

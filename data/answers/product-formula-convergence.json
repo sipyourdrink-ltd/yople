@@ -1,0 +1,1 @@
+{"check":"Fix the eight-step size at 0.125 and request a matched local replay with the same observable and factor order.","gap":"The finer row stops at 0.8, so the reported differences mix time evolution with approximation error.","id":"product-formula-convergence"}

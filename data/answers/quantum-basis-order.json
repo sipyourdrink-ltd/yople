@@ -1,0 +1,1 @@
+{"check":"Write the mapping for all four indices, then verify the marginal for q0 on the asymmetric control.","gap":"The label assigns the excitation to opposite logical qubits under the two readings. Total probability is one in both.","id":"quantum-basis-order"}

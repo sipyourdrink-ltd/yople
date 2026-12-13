@@ -1,0 +1,1 @@
+{"check":"Ask the release owner to verify both regional denominators and record a hold or rollback recommendation without changing traffic.","gap":"Both regions meet the volume floor. West reaches 5%, exceeding its own limit despite the 0.5% aggregate.","id":"canary-rollback-decision"}

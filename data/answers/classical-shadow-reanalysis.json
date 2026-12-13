@@ -1,0 +1,1 @@
+{"check":"Join by shot ID and confirm the three contributions are 0, -3 and 0. Divide their sum by all three shots to recover -1.","gap":"A positional join puts the wrong sign on the only matching shot. The estimate depends on how rows were arranged.","id":"classical-shadow-reanalysis"}

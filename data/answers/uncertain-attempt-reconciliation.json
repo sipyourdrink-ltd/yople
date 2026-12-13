@@ -1,0 +1,1 @@
+{"check":"Have the duty lead reconcile receipts under A19 and keep replacement work on hold until the original outcome is known.","gap":"The timeout establishes only that the caller stopped waiting. A19 remains UNKNOWN at the cutoff.","id":"uncertain-attempt-reconciliation"}

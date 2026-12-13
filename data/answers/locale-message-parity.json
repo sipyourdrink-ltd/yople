@@ -1,0 +1,1 @@
+{"check":"The localization lead verifies the selected branch and effective locale for count 3 with fallback disabled in the fixture.","gap":"The string renders but the required target branch is absent. The English fallback conceals the gap.","id":"locale-message-parity"}

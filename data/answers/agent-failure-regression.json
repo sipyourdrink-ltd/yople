@@ -1,0 +1,1 @@
+{"check":"Have the test owner assert the destination ID and verify the bad trace fails while a paraphrased valid handoff passes.","gap":"The assertion passes the recorded failure and never checks the routing decision.","id":"agent-failure-regression"}

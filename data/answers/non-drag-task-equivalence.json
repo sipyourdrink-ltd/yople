@@ -1,0 +1,1 @@
+{"check":"Ask the interaction reviewer to repeat the button path without dragging, verify each ID occurs once and keep the conclusion limited to this move.","gap":"Evidence is sufficient for the one tested move. The final order, feedback and undo state agree across both paths.","id":"non-drag-task-equivalence"}

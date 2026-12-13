@@ -1,0 +1,1 @@
+{"check":"Have the evaluation lead reconstruct the negative-class denominator and review both incorrect accepts before considering the grader update.","gap":"Overall accuracy is 98%, but the false-accept rate is 2 of 20, or 10%, above the ceiling.","id":"grader-calibration"}

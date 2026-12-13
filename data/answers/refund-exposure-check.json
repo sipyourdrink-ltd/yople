@@ -1,0 +1,1 @@
+{"check":"Have the refund supervisor verify the pending reference and reconcile offsets without submitting another transaction.","gap":"Only 30 remains unreserved. Including the new request brings combined exposure to 120, exceeding capture by 20.","id":"refund-exposure-check"}

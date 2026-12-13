@@ -1,0 +1,1 @@
+{"check":"Have the returns coordinator trace the second parcel to its last documented handoff and name an exception owner.","gap":"Three units have a carrier delivery record but no warehouse receipt. Delivery alone cannot establish inspection or receipt.","id":"returns-custody-reconciliation"}

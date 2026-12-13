@@ -1,0 +1,1 @@
+{"check":"Ask the invoicing lead to rerun I9 and a corrected 50-unit control against both pinned rule bundles.","gap":"The lines sum to 50. A known negative control passes under V2 with no documented arithmetic rule change.","id":"einvoice-rule-regression"}

@@ -1,0 +1,1 @@
+{"check":"Have the API owner compare the full sequence A, B, B, C with the contract and replay the page boundary before accepting compatibility.","gap":"The unique ID set looks complete but B appears twice in the ordered traversal.","id":"consumer-contract-replay"}

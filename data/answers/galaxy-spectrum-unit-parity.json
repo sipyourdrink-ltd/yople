@@ -1,0 +1,1 @@
+{"check":"Ask the spectroscopy reviewer to check the transformed widths and uncertainty scaling on an unequal adjacent bin.","gap":"Copying density 4 doubles the integrated value from 12 to 24. A bin-average of 2 preserves the specified integral.","id":"galaxy-spectrum-unit-parity"}

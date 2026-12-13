@@ -1,0 +1,1 @@
+{"check":"Have billing verify B's event identity and reproduce the allowance calculation before reviewing the disputed line.","gap":"Unique usage is 13 units, of which 3 are chargeable. The reconstructed charge is 6. Counting the retry explains the extra 10.","id":"usage-billing-replay"}

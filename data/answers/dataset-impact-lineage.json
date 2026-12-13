@@ -1,0 +1,1 @@
+{"check":"Ask the data owner to trace the first missing conversion, reproduce 2.5 on the fixture and verify that the historical control stays unchanged.","gap":"The type matches but the units differ. The combined value should be 2.5 seconds.","id":"dataset-impact-lineage"}

@@ -1,0 +1,1 @@
+{"check":"Ask the integration lead to assign one catalog producer after both edits and check the combined output against both source changes.","gap":"The batch fits its worker limit but both writers can replace catalog.json.","id":"parallel-work-scope-plan"}

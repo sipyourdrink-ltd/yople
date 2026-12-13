@@ -1,0 +1,1 @@
+{"check":"Ask the data owner to identify the applicable index rule and its start event before assigning a date to the copy.","gap":"The log expires Wednesday at 09:00 UTC. The index has no documented rule or clock origin.","id":"inference-retention-map"}

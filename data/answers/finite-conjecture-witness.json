@@ -1,0 +1,1 @@
+{"check":"Recheck n = 1 with exact arithmetic, retain the counterexample and mark the original claim false.","gap":"The lower endpoint is absent. At n = 1 both sides equal one.","id":"finite-conjecture-witness"}

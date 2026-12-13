@@ -1,0 +1,1 @@
+{"check":"Ask group accounting to trace X and Y separately to their original invoices and reversals.","gap":"Both totals are 100, but the reference differences are +10 and -10. Netting conceals two breaks.","id":"intercompany-breaks"}

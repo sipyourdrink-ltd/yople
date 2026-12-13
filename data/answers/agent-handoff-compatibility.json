@@ -1,0 +1,1 @@
+{"check":"Ask the integration owner to replay the partial fixture on both readers and require explicit rejection or faithful preservation of its state.","gap":"The task ID survived. The receiver incorrectly treats two unfinished sections as complete.","id":"agent-handoff-compatibility"}

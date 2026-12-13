@@ -1,0 +1,1 @@
+{"check":"Ask the feature owner to replay v2 offline startup with and without F and keep the older reader in the migration plan.","gap":"The proposed removal preserves v3 behavior but changes the experience for v2.","id":"feature-flag-sunset"}

@@ -1,0 +1,1 @@
+{"check":"Compare clause digests, verify both truth-table rows and request the certificate paired to the intended instance.","gap":"The submitted instance is satisfiable at p = true. It cannot inherit a contradiction from a different instance.","id":"finite-proof-certificate-replay"}

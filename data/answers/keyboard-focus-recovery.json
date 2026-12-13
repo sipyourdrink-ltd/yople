@@ -1,0 +1,1 @@
+{"check":"Have the accessibility reviewer replay dismissal using the keyboard and check that the returned target is visible at the recorded viewport.","gap":"The expected button has keyboard focus but is fully hidden behind the header.","id":"keyboard-focus-recovery"}

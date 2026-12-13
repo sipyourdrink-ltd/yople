@@ -1,0 +1,1 @@
+{"check":"Ask the run owner to reconstruct the reservation ledger and mark enrichment deferred in the partial-result plan.","gap":"All five slots are committed. Starting the optional call would raise total use to six.","id":"agent-budget-exhaustion"}

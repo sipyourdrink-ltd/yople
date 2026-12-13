@@ -1,0 +1,1 @@
+{"check":"The production editor checks both navigation routes after the proposed fix and compares the chapter text to the original.","gap":"Chapter three exists but is unreachable. The c3 link misses c03 and the spine omits it.","id":"ebook-navigation-audit"}

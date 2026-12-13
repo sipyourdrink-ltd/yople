@@ -1,0 +1,1 @@
+{"check":"Have the model owner reconstruct the join using availability at 09:00 and compare the corrected row with the original serving snapshot.","gap":"The training join used occurrence time and included a value unavailable for another four minutes at prediction time.","id":"feature-time-parity"}

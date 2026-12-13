@@ -1,0 +1,1 @@
+{"check":"The release manager checks both platform digests against their own test records before the package returns for review.","gap":"Two successful reports do not demonstrate coverage of Y. The release roster and tested artifact set differ.","id":"release-pipeline"}

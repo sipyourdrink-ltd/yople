@@ -1,0 +1,1 @@
+{"check":"Trace out the second qubit, recover reduced purity 1/2 and check that the base-two entropy equals one bit.","gap":"The reduced eigenvalues are 1/2 and 1/2. Joint purity does not determine the subsystem entropy.","id":"reduced-state-entropy"}

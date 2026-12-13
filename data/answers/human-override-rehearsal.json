@@ -1,0 +1,1 @@
+{"check":"Ask the operator to mark the stop and start events on one timeline and hold the restart decision pending a corrected simulation.","gap":"The acknowledgment took only 5 ms, but the queued job began 2 ms after the effective stop.","id":"human-override-rehearsal"}

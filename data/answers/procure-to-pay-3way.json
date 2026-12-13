@@ -1,0 +1,1 @@
+{"check":"The controller verifies the unit conversion, duplicate checks and remaining approval conditions before a human payment decision.","gap":"The three quantities reconcile at 120 units. This establishes quantity parity only. It cannot authorize payment.","id":"procure-to-pay-3way"}

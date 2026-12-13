@@ -1,0 +1,1 @@
+{"check":"The migration reviewer requests a corrected offline rehearsal with key and value comparisons and retains both snapshots for the independent check.","gap":"Row totals match despite the duplicate 12 and missing 13. Key parity fails.","id":"zero-downtime-migration"}

@@ -1,0 +1,1 @@
+{"check":"Have the workflow owner compare the proposed interval with every ancestor and require a corrected trace before proceeding.","gap":"The last interval fits the root mandate but extends five minutes beyond the immediate parent. The effective chain ends at 09:20.","id":"agent-delegation-boundaries"}

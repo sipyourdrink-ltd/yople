@@ -1,0 +1,1 @@
+{"check":"Have treasury trace the receipt into week 2 exactly once and flag the week-1 reserve gap.","gap":"Week 1 closes at 60 in the base case and 20 under delay. The stressed balance is 10 below the floor.","id":"cash-forecast-stress"}

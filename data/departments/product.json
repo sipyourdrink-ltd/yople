@@ -1,0 +1,1 @@
+{"scenarios":[{"kind":"graph","path":"workflows/spec-to-release.json","sha256":"91d2eff2e526428bdc7b592a3975b7328f7d8a54951780965a475c23ddc1146a","title":"New customer-facing feature moves from PRD through UX, QA and security gates","workflow":"spec-to-release"}]}

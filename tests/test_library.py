@@ -1,0 +1,42 @@
+"""Contract checks for the generated library. Run scripts/build.py first."""
+import json
+import hashlib
+import unittest
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DIST = ROOT / "dist"
+
+
+class LibraryTests(unittest.TestCase):
+    def test_reader(self):
+        html=(DIST/'index.html').read_text()
+        self.assertIn('Your people. Human or otherwise.',html)
+        self.assertNotIn('For Ye,', html)
+        self.assertIn('departments/index.html',html)
+        self.assertNotIn('@@',html)
+        self.assertIn('application/ld+json',html)
+
+    def test_integrity(self):
+        data=json.loads((DIST/'index.json').read_text())
+        self.assertEqual(len(data['workflows']),161)
+        self.assertEqual(len(data['roles']),50)
+        self.assertEqual(len(data['sops']),16)
+        self.assertEqual(len(data['departments']),32)
+        self.assertEqual(sum(len(w['scenarios']) for w in data['workflows']),173)
+        for entry in data['workflows']:
+            raw=(DIST/entry['path']).read_bytes()
+            self.assertEqual(hashlib.sha256(raw).hexdigest(),entry['sha256'])
+            self.assertNotIn('gap',json.loads(raw))
+            page=(DIST/'workflows'/(entry['id']+'.html')).read_text()
+            self.assertIn(entry['id'], page)
+
+    def test_offline_and_discovery(self):
+        with zipfile.ZipFile(DIST/'yople.zip') as z:
+            self.assertIsNone(z.testzip())
+            for path in ('index.html','departments.json','openapi.json','LICENSE','NOTICE','NOTICE-org-kit','verify.py'):
+                self.assertEqual(z.read('Yople/'+path),(DIST/path).read_bytes())
+        self.assertEqual(json.loads((DIST/'.well-known/api-catalog').read_text())['linkset'][0]['service-desc'][0]['href'].split('/')[-1],'openapi.json')
+        for fn in ('llms.txt','llms-full.txt','ai.txt','sitemap.xml','robots.txt','social.png'):
+            self.assertGreater((DIST/fn).stat().st_size,50)

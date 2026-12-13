@@ -1,0 +1,1 @@
+{"check":"Ask the dataset owner to trace both parent IDs, propose a single split for P3 and recount the remaining held-out slice.","gap":"The exact duplicate check passes but family P3 crosses the split.","id":"evaluation-split-integrity"}

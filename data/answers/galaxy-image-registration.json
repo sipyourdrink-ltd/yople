@@ -1,0 +1,1 @@
+{"check":"Ask the imaging lead to verify the independent anchors, pixel origins and edge coverage before comparing the mock overlays.","gap":"Every corner fails although forward and inverse transforms return identical starting pixels. Internal reversibility misses a field-dependent discrepancy.","id":"galaxy-image-registration"}

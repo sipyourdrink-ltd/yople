@@ -1,0 +1,1 @@
+{"check":"Inspect L, request a complete proof and repeat the axiom report on T under the same toolchain.","gap":"The permitted assumption list excludes sorryAx. A passing build does not resolve the missing proof of L.","id":"proof-assumption-closure"}

@@ -1,0 +1,1 @@
+{"check":"Have the maintainer compare the resumed next action against turn 5 and require the outstanding review to survive compaction.","gap":"The summary lost the later hold and now suggests an action outside the approved task.","id":"agent-context-compaction-check"}

@@ -1,0 +1,1 @@
+{"check":"Have the simulator maintainer verify iteration IDs and recover the matching synthetic B export before comparing releases.","gap":"Equal six-second averages hide an ambiguous A and a missing B. No unambiguous pair remains.","id":"mobility-simulator-comparison"}

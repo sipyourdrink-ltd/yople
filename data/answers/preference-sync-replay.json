@@ -1,0 +1,1 @@
+{"check":"Have the privacy engineer replay both arrival orders locally and verify suppression in each mock destination.","gap":"Arrival order overwrote a later withdrawal. The expected final state is suppressed.","id":"preference-sync-replay"}

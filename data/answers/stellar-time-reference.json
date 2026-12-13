@@ -1,0 +1,1 @@
+{"check":"Ask the time-series reviewer to check the independent epoch and confirm the offset is applied exactly once.","gap":"One transformed row reads 100000.25. A second reference addition introduced a 50000-day offset despite a successful inverse round trip.","id":"stellar-time-reference"}
