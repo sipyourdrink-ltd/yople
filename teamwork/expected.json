@@ -1,0 +1,504 @@
+{
+  "jira-blocker-cycle": {
+    "case": {
+      "status": "review",
+      "loop_members": [
+        "P1",
+        "P2"
+      ]
+    },
+    "control": {
+      "status": "match",
+      "loop_members": []
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "ticket-reproduction-window": {
+    "case": {
+      "status": "review",
+      "candidates": [
+        "b9",
+        "b10",
+        "b11"
+      ]
+    },
+    "control": {
+      "status": "match",
+      "candidates": [
+        "b11"
+      ]
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "section-review-expiry": {
+    "case": {
+      "status": "review",
+      "recheck_sections": [
+        "map"
+      ]
+    },
+    "control": {
+      "status": "match",
+      "recheck_sections": []
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "milestone-slack": {
+    "case": {
+      "status": "review",
+      "latest_start": 7,
+      "slack": -1
+    },
+    "control": {
+      "status": "match",
+      "latest_start": 8,
+      "slack": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "backup-owner-coverage": {
+    "case": {
+      "status": "review",
+      "uncovered_count": 1
+    },
+    "control": {
+      "status": "match",
+      "uncovered_count": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "document-branch-conflict": {
+    "case": {
+      "status": "review",
+      "conflicts": [
+        "lead"
+      ]
+    },
+    "control": {
+      "status": "match",
+      "conflicts": []
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "conversation-reopen": {
+    "case": {
+      "status": "review",
+      "reopen_times": [
+        9
+      ],
+      "final_state": "open"
+    },
+    "control": {
+      "status": "match",
+      "reopen_times": [
+        9
+      ],
+      "final_state": "closed"
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "correspondence-reply-chain": {
+    "case": {
+      "status": "review",
+      "unanswered": [
+        "Q8"
+      ]
+    },
+    "control": {
+      "status": "match",
+      "unanswered": []
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "enclosure-omission": {
+    "case": {
+      "status": "review",
+      "missing_files": [
+        "pass"
+      ]
+    },
+    "control": {
+      "status": "match",
+      "missing_files": []
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "nested-folder-alias": {
+    "case": {
+      "status": "review",
+      "collisions": [
+        "cover.pdf"
+      ]
+    },
+    "control": {
+      "status": "match",
+      "collisions": []
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "syndicated-source-count": {
+    "case": {
+      "status": "review",
+      "distinct_roots": 1,
+      "families": {
+        "wire": [
+          "daily",
+          "digest",
+          "local"
+        ]
+      }
+    },
+    "control": {
+      "status": "match",
+      "distinct_roots": 2,
+      "families": {
+        "wire": [
+          "daily",
+          "digest"
+        ],
+        "field": [
+          "local"
+        ]
+      }
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "version-citation-target": {
+    "case": {
+      "status": "review",
+      "expected_record": "item-2"
+    },
+    "control": {
+      "status": "match",
+      "expected_record": "item-2"
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "moved-section-links": {
+    "case": {
+      "status": "review",
+      "unresolved_destinations": [
+        "manual#totals"
+      ]
+    },
+    "control": {
+      "status": "match",
+      "unresolved_destinations": []
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "proof-mark-closure": {
+    "case": {
+      "status": "review",
+      "open_marks": [
+        "p9"
+      ]
+    },
+    "control": {
+      "status": "match",
+      "open_marks": []
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "translation-context-split": {
+    "case": {
+      "status": "review",
+      "wrong_sense": [
+        "A"
+      ]
+    },
+    "control": {
+      "status": "match",
+      "wrong_sense": []
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "print-signature-padding": {
+    "case": {
+      "status": "review",
+      "blank_pages": 6,
+      "bound_total": 40
+    },
+    "control": {
+      "status": "match",
+      "blank_pages": 0,
+      "bound_total": 40
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "effective-image-density": {
+    "case": {
+      "status": "review",
+      "effective_ppi_floor": 299
+    },
+    "control": {
+      "status": "match",
+      "effective_ppi_floor": 300
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "column-inch-budget": {
+    "case": {
+      "status": "review",
+      "total_free": 16,
+      "starts": []
+    },
+    "control": {
+      "status": "match",
+      "total_free": 16,
+      "starts": [
+        1
+      ]
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "figure-credit-match": {
+    "case": {
+      "status": "review",
+      "miscredited_slots": [
+        "hero"
+      ]
+    },
+    "control": {
+      "status": "match",
+      "miscredited_slots": []
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "issue-content-rotation": {
+    "case": {
+      "status": "review",
+      "repeat_positions": [
+        3
+      ]
+    },
+    "control": {
+      "status": "match",
+      "repeat_positions": []
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "purchase-pack-rounding": {
+    "case": {
+      "status": "review",
+      "whole_boxes": 3,
+      "surplus": 11
+    },
+    "control": {
+      "status": "match",
+      "whole_boxes": 3,
+      "surplus": 11
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "quote-window-gap": {
+    "case": {
+      "status": "review",
+      "active_quotes": 0
+    },
+    "control": {
+      "status": "match",
+      "active_quotes": 1
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "stock-promise-curve": {
+    "case": {
+      "status": "review",
+      "first_breach": [
+        1,
+        "retail"
+      ],
+      "combined_close": 4
+    },
+    "control": {
+      "status": "match",
+      "first_breach": null,
+      "combined_close": 4
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "carton-cube-limit": {
+    "case": {
+      "status": "review",
+      "unused_cm3": -20
+    },
+    "control": {
+      "status": "match",
+      "unused_cm3": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "shipment-tare-check": {
+    "case": {
+      "status": "review",
+      "count_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    "control": {
+      "status": "match",
+      "count_pairs": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "parcel-number-coverage": {
+    "case": {
+      "status": "review",
+      "missing": [
+        [
+          "A",
+          2
+        ]
+      ],
+      "repeated": [
+        [
+          "A",
+          1
+        ]
+      ],
+      "misrouted": [
+        [
+          "B",
+          2
+        ]
+      ]
+    },
+    "control": {
+      "status": "match",
+      "missing": [],
+      "repeated": [],
+      "misrouted": []
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "room-turnover-gap": {
+    "case": {
+      "status": "review",
+      "feasible_assignments": []
+    },
+    "control": {
+      "status": "match",
+      "feasible_assignments": [
+        {
+          "A": "rows",
+          "B": "circle"
+        }
+      ]
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "projector-overlap": {
+    "case": {
+      "status": "review",
+      "peak_units": 3
+    },
+    "control": {
+      "status": "match",
+      "peak_units": 2
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "agenda-timebox": {
+    "case": {
+      "status": "review",
+      "first_overrun": "wrap",
+      "free_minutes": -3
+    },
+    "control": {
+      "status": "match",
+      "first_overrun": null,
+      "free_minutes": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "revision-distribution-recall": {
+    "case": {
+      "status": "review",
+      "stale_channels": [
+        "desk"
+      ],
+      "never_sent": [
+        "print"
+      ]
+    },
+    "control": {
+      "status": "match",
+      "stale_channels": [],
+      "never_sent": []
+    },
+    "hold": {
+      "status": "hold"
+    }
+  }
+}

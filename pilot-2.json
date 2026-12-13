@@ -55,8 +55,8 @@
     ],
     "mcp": [
       "poll-reporting-check",
-      "finite-proof-certificate-replay",
-      "clinical-data-interoperability-preflight"
+      "clinical-data-interoperability-preflight",
+      "medtech-ai-disclosure-map"
     ]
   },
   {
@@ -130,8 +130,8 @@
     ],
     "mcp": [
       "mobility-help-continuity",
-      "it-service-desk-request",
-      "seed-to-news-draft"
+      "issue-content-rotation",
+      "it-service-desk-request"
     ]
   },
   {
@@ -340,8 +340,8 @@
     ],
     "mcp": [
       "period-cutoff-review",
-      "form-error-routing",
-      "classical-shadow-reanalysis"
+      "parcel-number-coverage",
+      "form-error-routing"
     ]
   },
   {
@@ -355,8 +355,8 @@
     ],
     "mcp": [
       "caption-track-review",
-      "teacher-ai-practicum",
-      "theorem-statement-correspondence"
+      "theorem-statement-correspondence",
+      "teacher-ai-practicum"
     ]
   }
 ]

@@ -1,0 +1,1423 @@
+{
+  "jira-blocker-cycle": {
+    "case": {
+      "fictional": true,
+      "tickets": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "waits_for": [
+        [
+          "P1",
+          "P2"
+        ],
+        [
+          "P2",
+          "P1"
+        ],
+        [
+          "P3",
+          "P2"
+        ]
+      ]
+    },
+    "control": {
+      "fictional": true,
+      "tickets": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "waits_for": [
+        [
+          "P1",
+          "P2"
+        ],
+        [
+          "P3",
+          "P2"
+        ]
+      ]
+    },
+    "hold": {
+      "fictional": true,
+      "tickets": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "waits_for": [
+        [
+          "P2",
+          "X"
+        ]
+      ]
+    }
+  },
+  "ticket-reproduction-window": {
+    "case": {
+      "fictional": true,
+      "builds": [
+        "b8",
+        "b9",
+        "b10",
+        "b11"
+      ],
+      "last_good": "b8",
+      "first_bad": "b11"
+    },
+    "control": {
+      "fictional": true,
+      "builds": [
+        "b8",
+        "b9",
+        "b10",
+        "b11"
+      ],
+      "last_good": "b10",
+      "first_bad": "b11"
+    },
+    "hold": {
+      "fictional": true,
+      "builds": [
+        "b8",
+        "b9",
+        "b10",
+        "b11"
+      ],
+      "last_good": "b8",
+      "first_bad": "b6"
+    }
+  },
+  "section-review-expiry": {
+    "case": {
+      "fictional": true,
+      "current": {
+        "map": "C",
+        "intro": "A"
+      },
+      "signed": {
+        "map": "B",
+        "intro": "A"
+      }
+    },
+    "control": {
+      "fictional": true,
+      "current": {
+        "map": "C",
+        "intro": "A"
+      },
+      "signed": {
+        "map": "C",
+        "intro": "A"
+      }
+    },
+    "hold": {
+      "fictional": true,
+      "current": null,
+      "signed": {
+        "map": "B",
+        "intro": "A"
+      }
+    }
+  },
+  "milestone-slack": {
+    "case": {
+      "fictional": true,
+      "now": 8,
+      "due": 14,
+      "durations": [
+        2,
+        4,
+        1
+      ]
+    },
+    "control": {
+      "fictional": true,
+      "now": 8,
+      "due": 15,
+      "durations": [
+        2,
+        4,
+        1
+      ]
+    },
+    "hold": {
+      "fictional": true,
+      "now": 8,
+      "due": 14,
+      "durations": [
+        2,
+        -1
+      ]
+    }
+  },
+  "backup-owner-coverage": {
+    "case": {
+      "fictional": true,
+      "roster": [
+        [
+          "copy",
+          [
+            "north",
+            "west"
+          ]
+        ],
+        [
+          "art",
+          [
+            "east",
+            "west"
+          ]
+        ]
+      ],
+      "unavailable": [
+        "east",
+        "north"
+      ]
+    },
+    "control": {
+      "fictional": true,
+      "roster": [
+        [
+          "copy",
+          [
+            "north",
+            "west"
+          ]
+        ],
+        [
+          "art",
+          [
+            "east",
+            "west"
+          ]
+        ]
+      ],
+      "unavailable": [
+        "north"
+      ]
+    },
+    "hold": {
+      "fictional": true,
+      "roster": [
+        [
+          "art",
+          []
+        ]
+      ],
+      "unavailable": [
+        "east",
+        "north"
+      ]
+    }
+  },
+  "document-branch-conflict": {
+    "case": {
+      "fictional": true,
+      "base": {
+        "lead": "lime",
+        "end": "oak"
+      },
+      "left": {
+        "lead": "ash",
+        "end": "oak"
+      },
+      "right": {
+        "lead": "elm",
+        "end": "fig"
+      }
+    },
+    "control": {
+      "fictional": true,
+      "base": {
+        "lead": "lime",
+        "end": "oak"
+      },
+      "left": {
+        "lead": "ash",
+        "end": "oak"
+      },
+      "right": {
+        "lead": "ash",
+        "end": "fig"
+      }
+    },
+    "hold": {
+      "fictional": true,
+      "base": {
+        "lead": "lime",
+        "end": "oak"
+      },
+      "left": {
+        "lead": "elm"
+      },
+      "right": {
+        "lead": "elm",
+        "end": "fig"
+      }
+    }
+  },
+  "conversation-reopen": {
+    "case": {
+      "fictional": true,
+      "events": [
+        [
+          4,
+          "closed"
+        ],
+        [
+          5,
+          "note"
+        ],
+        [
+          9,
+          "incoming"
+        ]
+      ]
+    },
+    "control": {
+      "fictional": true,
+      "events": [
+        [
+          4,
+          "closed"
+        ],
+        [
+          5,
+          "note"
+        ],
+        [
+          9,
+          "incoming"
+        ],
+        [
+          12,
+          "closed"
+        ]
+      ]
+    },
+    "hold": {
+      "fictional": true,
+      "events": [
+        [
+          4,
+          "closed"
+        ],
+        [
+          4,
+          "incoming"
+        ]
+      ]
+    }
+  },
+  "correspondence-reply-chain": {
+    "case": {
+      "fictional": true,
+      "questions": [
+        "Q7",
+        "Q8"
+      ],
+      "replies_to": [
+        "Q7",
+        "Q7"
+      ]
+    },
+    "control": {
+      "fictional": true,
+      "questions": [
+        "Q7",
+        "Q8"
+      ],
+      "replies_to": [
+        "Q8",
+        "Q7"
+      ]
+    },
+    "hold": {
+      "fictional": true,
+      "questions": [
+        "Q7",
+        "Q8"
+      ],
+      "replies_to": [
+        "Q9"
+      ]
+    }
+  },
+  "enclosure-omission": {
+    "case": {
+      "fictional": true,
+      "promised": [
+        "map",
+        "pass",
+        "pass"
+      ],
+      "attached": [
+        "map",
+        "pass",
+        "flyer"
+      ]
+    },
+    "control": {
+      "fictional": true,
+      "promised": [
+        "map",
+        "pass",
+        "pass"
+      ],
+      "attached": [
+        "pass",
+        "map",
+        "pass"
+      ]
+    },
+    "hold": {
+      "fictional": true,
+      "promised": [],
+      "attached": [
+        "map",
+        "pass",
+        "flyer"
+      ]
+    }
+  },
+  "nested-folder-alias": {
+    "case": {
+      "fictional": true,
+      "paths": [
+        "Blue/Cover.pdf",
+        "Red/cover.PDF"
+      ]
+    },
+    "control": {
+      "fictional": true,
+      "paths": [
+        "Blue/blue-cover.pdf",
+        "Red/cover.PDF"
+      ]
+    },
+    "hold": {
+      "fictional": true,
+      "paths": [
+        "Blue/../cover.PDF"
+      ]
+    }
+  },
+  "syndicated-source-count": {
+    "case": {
+      "fictional": true,
+      "reports": [
+        [
+          "daily",
+          "wire"
+        ],
+        [
+          "local",
+          "wire"
+        ],
+        [
+          "digest",
+          "daily"
+        ]
+      ],
+      "roots": [
+        "wire",
+        "field"
+      ],
+      "minimum": 2
+    },
+    "control": {
+      "fictional": true,
+      "reports": [
+        [
+          "daily",
+          "wire"
+        ],
+        [
+          "local",
+          "field"
+        ],
+        [
+          "digest",
+          "daily"
+        ]
+      ],
+      "roots": [
+        "wire",
+        "field"
+      ],
+      "minimum": 2
+    },
+    "hold": {
+      "fictional": true,
+      "reports": [
+        [
+          "daily",
+          "digest"
+        ],
+        [
+          "digest",
+          "daily"
+        ]
+      ],
+      "roots": [
+        "wire",
+        "field"
+      ],
+      "minimum": 2
+    }
+  },
+  "version-citation-target": {
+    "case": {
+      "fictional": true,
+      "used": "r2",
+      "cited": "series",
+      "releases": [
+        [
+          "r1",
+          "item-1"
+        ],
+        [
+          "r2",
+          "item-2"
+        ]
+      ]
+    },
+    "control": {
+      "fictional": true,
+      "used": "r2",
+      "cited": "item-2",
+      "releases": [
+        [
+          "r1",
+          "item-1"
+        ],
+        [
+          "r2",
+          "item-2"
+        ]
+      ]
+    },
+    "hold": {
+      "fictional": true,
+      "used": "r3",
+      "cited": "series",
+      "releases": [
+        [
+          "r1",
+          "item-1"
+        ],
+        [
+          "r2",
+          "item-2"
+        ]
+      ]
+    }
+  },
+  "moved-section-links": {
+    "case": {
+      "fictional": true,
+      "links": [
+        "guide#start",
+        "guide#totals"
+      ],
+      "moves": {
+        "guide": "manual"
+      },
+      "anchors": [
+        "manual#start",
+        "manual#summary"
+      ]
+    },
+    "control": {
+      "fictional": true,
+      "links": [
+        "guide#start",
+        "guide#totals"
+      ],
+      "moves": {
+        "guide": "manual"
+      },
+      "anchors": [
+        "manual#start",
+        "manual#totals"
+      ]
+    },
+    "hold": {
+      "fictional": true,
+      "links": [
+        "guide#start",
+        "guide#totals"
+      ],
+      "moves": {
+        "notes": "manual"
+      },
+      "anchors": [
+        "manual#start",
+        "manual#summary"
+      ]
+    }
+  },
+  "proof-mark-closure": {
+    "case": {
+      "fictional": true,
+      "requests": [
+        [
+          "p4",
+          "fern",
+          "iris"
+        ],
+        [
+          "p9",
+          "lily",
+          "lilac"
+        ]
+      ],
+      "observed": [
+        [
+          "p4",
+          [
+            "iris"
+          ]
+        ],
+        [
+          "p9",
+          [
+            "lily",
+            "lilac"
+          ]
+        ]
+      ]
+    },
+    "control": {
+      "fictional": true,
+      "requests": [
+        [
+          "p4",
+          "fern",
+          "iris"
+        ],
+        [
+          "p9",
+          "lily",
+          "lilac"
+        ]
+      ],
+      "observed": [
+        [
+          "p4",
+          [
+            "iris"
+          ]
+        ],
+        [
+          "p9",
+          [
+            "lilac"
+          ]
+        ]
+      ]
+    },
+    "hold": {
+      "fictional": true,
+      "requests": [
+        [
+          "p4",
+          "fern",
+          "iris"
+        ],
+        [
+          "p9",
+          "lily",
+          "lilac"
+        ]
+      ],
+      "observed": [
+        [
+          "p4",
+          [
+            "iris"
+          ]
+        ]
+      ]
+    }
+  },
+  "translation-context-split": {
+    "case": {
+      "fictional": true,
+      "glossary": {
+        "edge": "rive",
+        "lender": "banque"
+      },
+      "uses": [
+        [
+          "A",
+          "edge",
+          "banque"
+        ],
+        [
+          "B",
+          "lender",
+          "banque"
+        ]
+      ]
+    },
+    "control": {
+      "fictional": true,
+      "glossary": {
+        "edge": "rive",
+        "lender": "banque"
+      },
+      "uses": [
+        [
+          "A",
+          "edge",
+          "rive"
+        ],
+        [
+          "B",
+          "lender",
+          "banque"
+        ]
+      ]
+    },
+    "hold": {
+      "fictional": true,
+      "glossary": {
+        "edge": "rive",
+        "lender": "banque"
+      },
+      "uses": [
+        [
+          "C",
+          "turn",
+          "rive"
+        ]
+      ]
+    }
+  },
+  "print-signature-padding": {
+    "case": {
+      "fictional": true,
+      "pages": 34,
+      "group": 8
+    },
+    "control": {
+      "fictional": true,
+      "pages": 40,
+      "group": 8
+    },
+    "hold": {
+      "fictional": true,
+      "pages": 34,
+      "group": 0
+    }
+  },
+  "effective-image-density": {
+    "case": {
+      "fictional": true,
+      "pixels": 1199,
+      "width_inches": 4,
+      "floor_ppi": 300
+    },
+    "control": {
+      "fictional": true,
+      "pixels": 1200,
+      "width_inches": 4,
+      "floor_ppi": 300
+    },
+    "hold": {
+      "fictional": true,
+      "pixels": 1199,
+      "width_inches": 0,
+      "floor_ppi": 300
+    }
+  },
+  "column-inch-budget": {
+    "case": {
+      "fictional": true,
+      "free_depths": [
+        7,
+        2,
+        7
+      ],
+      "span": 2,
+      "height": 6
+    },
+    "control": {
+      "fictional": true,
+      "free_depths": [
+        7,
+        7,
+        2
+      ],
+      "span": 2,
+      "height": 6
+    },
+    "hold": {
+      "fictional": true,
+      "free_depths": [
+        7,
+        2,
+        7
+      ],
+      "span": 0,
+      "height": 6
+    }
+  },
+  "figure-credit-match": {
+    "case": {
+      "fictional": true,
+      "credits": {
+        "fox": "studio-a",
+        "owl": "studio-b"
+      },
+      "placements": [
+        [
+          "hero",
+          "fox",
+          "studio-b"
+        ],
+        [
+          "tile",
+          "owl",
+          "studio-b"
+        ]
+      ]
+    },
+    "control": {
+      "fictional": true,
+      "credits": {
+        "fox": "studio-a",
+        "owl": "studio-b"
+      },
+      "placements": [
+        [
+          "hero",
+          "fox",
+          "studio-a"
+        ],
+        [
+          "tile",
+          "owl",
+          "studio-b"
+        ]
+      ]
+    },
+    "hold": {
+      "fictional": true,
+      "credits": {
+        "fox": "studio-a",
+        "owl": "studio-b"
+      },
+      "placements": [
+        [
+          "hero",
+          "dog",
+          "studio-a"
+        ]
+      ]
+    }
+  },
+  "issue-content-rotation": {
+    "case": {
+      "fictional": true,
+      "topics": [
+        "trees",
+        "sand",
+        "trees",
+        "ice"
+      ],
+      "min_distance": 3
+    },
+    "control": {
+      "fictional": true,
+      "topics": [
+        "trees",
+        "sand",
+        "ice",
+        "trees"
+      ],
+      "min_distance": 3
+    },
+    "hold": {
+      "fictional": true,
+      "topics": [
+        "trees",
+        "sand",
+        "trees",
+        "ice"
+      ],
+      "min_distance": 0
+    }
+  },
+  "purchase-pack-rounding": {
+    "case": {
+      "fictional": true,
+      "units": 25,
+      "per_box": 12,
+      "proposed_boxes": 2
+    },
+    "control": {
+      "fictional": true,
+      "units": 25,
+      "per_box": 12,
+      "proposed_boxes": 3
+    },
+    "hold": {
+      "fictional": true,
+      "units": 25,
+      "per_box": 0,
+      "proposed_boxes": 2
+    }
+  },
+  "quote-window-gap": {
+    "case": {
+      "fictional": true,
+      "day": 11,
+      "windows": [
+        [
+          2,
+          10
+        ],
+        [
+          12,
+          16
+        ]
+      ]
+    },
+    "control": {
+      "fictional": true,
+      "day": 12,
+      "windows": [
+        [
+          2,
+          10
+        ],
+        [
+          12,
+          16
+        ]
+      ]
+    },
+    "hold": {
+      "fictional": true,
+      "day": 11,
+      "windows": [
+        [
+          12,
+          2
+        ]
+      ]
+    }
+  },
+  "stock-promise-curve": {
+    "case": {
+      "fictional": true,
+      "opening": [
+        [
+          "retail",
+          2
+        ],
+        [
+          "reserved",
+          4
+        ]
+      ],
+      "events": [
+        [
+          1,
+          "retail",
+          0,
+          3
+        ],
+        [
+          2,
+          "retail",
+          2,
+          1
+        ]
+      ]
+    },
+    "control": {
+      "fictional": true,
+      "opening": [
+        [
+          "retail",
+          2
+        ],
+        [
+          "reserved",
+          4
+        ]
+      ],
+      "events": [
+        [
+          1,
+          "retail",
+          2,
+          3
+        ],
+        [
+          2,
+          "retail",
+          0,
+          1
+        ]
+      ]
+    },
+    "hold": {
+      "fictional": true,
+      "opening": [
+        [
+          "retail",
+          2
+        ],
+        [
+          "reserved",
+          4
+        ]
+      ],
+      "events": [
+        [
+          1,
+          "other",
+          4,
+          3
+        ]
+      ]
+    }
+  },
+  "carton-cube-limit": {
+    "case": {
+      "fictional": true,
+      "capacity_cm3": 980,
+      "lines": [
+        [
+          2,
+          10,
+          5,
+          10
+        ]
+      ]
+    },
+    "control": {
+      "fictional": true,
+      "capacity_cm3": 1000,
+      "lines": [
+        [
+          2,
+          10,
+          5,
+          10
+        ]
+      ]
+    },
+    "hold": {
+      "fictional": true,
+      "capacity_cm3": 980,
+      "lines": [
+        [
+          2,
+          10,
+          0,
+          10
+        ]
+      ]
+    }
+  },
+  "shipment-tare-check": {
+    "case": {
+      "fictional": true,
+      "gross_g": 1200,
+      "net_g": 1100,
+      "stock": [
+        [
+          50,
+          2
+        ],
+        [
+          100,
+          1
+        ]
+      ],
+      "tolerance_g": 0
+    },
+    "control": {
+      "fictional": true,
+      "gross_g": 1200,
+      "net_g": 1100,
+      "stock": [
+        [
+          50,
+          1
+        ],
+        [
+          100,
+          1
+        ]
+      ],
+      "tolerance_g": 0
+    },
+    "hold": {
+      "fictional": true,
+      "gross_g": 1200,
+      "net_g": 1100,
+      "stock": [
+        [
+          50,
+          2
+        ],
+        [
+          50,
+          1
+        ]
+      ],
+      "tolerance_g": 0
+    }
+  },
+  "parcel-number-coverage": {
+    "case": {
+      "fictional": true,
+      "ranges": [
+        [
+          "A",
+          1,
+          2
+        ],
+        [
+          "B",
+          3,
+          4
+        ]
+      ],
+      "scans": [
+        [
+          "A",
+          1
+        ],
+        [
+          "B",
+          3
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "B",
+          4
+        ],
+        [
+          "B",
+          2
+        ]
+      ]
+    },
+    "control": {
+      "fictional": true,
+      "ranges": [
+        [
+          "A",
+          1,
+          2
+        ],
+        [
+          "B",
+          3,
+          4
+        ]
+      ],
+      "scans": [
+        [
+          "A",
+          2
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "B",
+          4
+        ],
+        [
+          "B",
+          3
+        ]
+      ]
+    },
+    "hold": {
+      "fictional": true,
+      "ranges": [
+        [
+          "A",
+          1,
+          3
+        ],
+        [
+          "B",
+          3,
+          4
+        ]
+      ],
+      "scans": [
+        [
+          "A",
+          1
+        ],
+        [
+          "B",
+          3
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "B",
+          4
+        ],
+        [
+          "B",
+          2
+        ]
+      ]
+    }
+  },
+  "room-turnover-gap": {
+    "case": {
+      "fictional": true,
+      "finish": 50,
+      "restart": 60,
+      "layouts": [
+        "circle",
+        "rows"
+      ],
+      "transitions": [
+        [
+          "A",
+          18,
+          8
+        ],
+        [
+          "B",
+          12,
+          6
+        ]
+      ]
+    },
+    "control": {
+      "fictional": true,
+      "finish": 50,
+      "restart": 62,
+      "layouts": [
+        "circle",
+        "rows"
+      ],
+      "transitions": [
+        [
+          "A",
+          18,
+          8
+        ],
+        [
+          "B",
+          12,
+          6
+        ]
+      ]
+    },
+    "hold": {
+      "fictional": true,
+      "finish": 50,
+      "restart": 60,
+      "layouts": [
+        "circle",
+        "rows"
+      ],
+      "transitions": [
+        [
+          "A",
+          5,
+          6
+        ]
+      ]
+    }
+  },
+  "projector-overlap": {
+    "case": {
+      "fictional": true,
+      "bookings": [
+        [
+          0,
+          30,
+          2
+        ],
+        [
+          29,
+          50,
+          1
+        ]
+      ],
+      "available": 2
+    },
+    "control": {
+      "fictional": true,
+      "bookings": [
+        [
+          0,
+          30,
+          2
+        ],
+        [
+          30,
+          50,
+          1
+        ]
+      ],
+      "available": 2
+    },
+    "hold": {
+      "fictional": true,
+      "bookings": [
+        [
+          30,
+          29,
+          1
+        ]
+      ],
+      "available": 2
+    }
+  },
+  "agenda-timebox": {
+    "case": {
+      "fictional": true,
+      "minutes": 40,
+      "slots": [
+        [
+          "intro",
+          5
+        ],
+        [
+          "demo",
+          30
+        ],
+        [
+          "wrap",
+          8
+        ]
+      ]
+    },
+    "control": {
+      "fictional": true,
+      "minutes": 40,
+      "slots": [
+        [
+          "intro",
+          5
+        ],
+        [
+          "demo",
+          27
+        ],
+        [
+          "wrap",
+          8
+        ]
+      ]
+    },
+    "hold": {
+      "fictional": true,
+      "minutes": 40,
+      "slots": [
+        [
+          "test",
+          -1
+        ]
+      ]
+    }
+  },
+  "revision-distribution-recall": {
+    "case": {
+      "fictional": true,
+      "current": "R3",
+      "required": [
+        "desk",
+        "portal",
+        "print"
+      ],
+      "sends": [
+        [
+          1,
+          "desk",
+          "R2"
+        ],
+        [
+          2,
+          "portal",
+          "R3"
+        ],
+        [
+          3,
+          "desk",
+          "R1"
+        ]
+      ]
+    },
+    "control": {
+      "fictional": true,
+      "current": "R3",
+      "required": [
+        "desk",
+        "portal",
+        "print"
+      ],
+      "sends": [
+        [
+          1,
+          "desk",
+          "R2"
+        ],
+        [
+          2,
+          "portal",
+          "R3"
+        ],
+        [
+          3,
+          "desk",
+          "R3"
+        ],
+        [
+          4,
+          "print",
+          "R3"
+        ]
+      ]
+    },
+    "hold": {
+      "fictional": true,
+      "current": "R3",
+      "required": [
+        "desk",
+        "portal",
+        "print"
+      ],
+      "sends": [
+        [
+          1,
+          "desk",
+          "R2"
+        ],
+        [
+          1,
+          "portal",
+          "R3"
+        ]
+      ]
+    }
+  }
+}

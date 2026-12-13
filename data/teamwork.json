@@ -1,0 +1,1480 @@
+[
+  {
+    "id": "jira-blocker-cycle",
+    "title": "Jira blocker loops",
+    "department": "product",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Ticket IDs and directed dependency pairs.",
+      "deliverable": "One cycle witness or a clear graph.",
+      "blocked_if": "an endpoint is absent from the roster."
+    },
+    "stages": [
+      {
+        "id": "compare",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Draw an arrow from the dependent ticket to its prerequisite. Distinguish an item behind the loop from an item on it. Peel off ready tickets. If a cycle survives, isolate one closed path and list its members once in identifier order. Stop if an endpoint is absent from the roster.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "product-manager",
+        "depends_on": [
+          "compare"
+        ],
+        "instruction": "The sprint lead decides whether a dependency is real. Never edit Jira.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "public-post",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "P1 needs P2, P2 needs P1 and P3 also needs P2. Which pair needs discussion?",
+    "references": [
+      "https://www.onetonline.org/link/details/13-1082.00"
+    ],
+    "nearest_id": "jira-intake-dry-run",
+    "delta": "Isolate a loop after queue routing."
+  },
+  {
+    "id": "ticket-reproduction-window",
+    "title": "Regression release window",
+    "department": "support",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Ordered builds, last pass and first failure.",
+      "deliverable": "Candidate builds for a reproduction check.",
+      "blocked_if": "the test settings differ or either boundary is missing or reversed."
+    },
+    "stages": [
+      {
+        "id": "compare",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Use the supplied sequence even if names look numeric. Mark the two observed boundaries. Exclude the passing build and include the failing one. If multiple builds remain, request the smallest additional reproduction comparison that splits the interval. Stop if the test settings differ or either boundary is missing or reversed.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "technical-duty",
+        "depends_on": [
+          "compare"
+        ],
+        "instruction": "The engineer confirms reproducibility before assigning cause. No software is run.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "credentials"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "One check passes on b8 and fails on b11. The list includes b9 and b10. What would a pass on b10 change?",
+    "references": [
+      "https://www.onetonline.org/link/details/15-1211.00"
+    ],
+    "nearest_id": "support-resolution",
+    "delta": "Bounds a release interval before diagnosis."
+  },
+  {
+    "id": "section-review-expiry",
+    "title": "Section sign-off expiry",
+    "department": "operations",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Current and signed section tags.",
+      "deliverable": "Sections needing fresh review.",
+      "blocked_if": "revision tags are unreliable or part of the current list is missing."
+    },
+    "stages": [
+      {
+        "id": "compare",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Pair stable section IDs across the two lists. Use only the revision tag for the same section. Mark each new or changed section for another look. Leave unchanged tags off the request. Removed sections need separate editorial handling. Stop if revision tags are unreliable or part of the current list is missing.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "chief-of-staff",
+        "depends_on": [
+          "compare"
+        ],
+        "instruction": "The document owner decides whether to reopen review. A matching tag grants no approval.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "money",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "The introduction remains A and the map moves from B to C. Where should a reviewer spend time?",
+    "references": [
+      "https://www.onetonline.org/link/details/27-3042.00"
+    ],
+    "nearest_id": "document-review",
+    "delta": "Checks stale approvals, not prose quality."
+  },
+  {
+    "id": "milestone-slack",
+    "title": "Latest milestone start",
+    "department": "product",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Due hour, present hour and serial durations.",
+      "deliverable": "Latest start and signed slack.",
+      "blocked_if": "stages overlap, a duration is unknown or clock units differ."
+    },
+    "stages": [
+      {
+        "id": "compare",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Confirm a common time origin and list only mandatory stages on this one sequential path. Subtract total duration from the due hour. Compare that latest start with the current hour and retain negative slack. Stop if stages overlap, a duration is unknown or clock units differ.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "product-manager",
+        "depends_on": [
+          "compare"
+        ],
+        "instruction": "The delivery owner decides which scope or date to renegotiate. Do not promise a delivery.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "public-post",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "It is hour 8. A handoff needs 2, 4 and 1 hours before hour 14. What changes if the client offers another hour?",
+    "references": [
+      "https://www.onetonline.org/link/details/13-1082.00"
+    ],
+    "nearest_id": "plan-then-execute",
+    "delta": "Works backward through a fixed chain."
+  },
+  {
+    "id": "backup-owner-coverage",
+    "title": "Shared backup owners",
+    "department": "operations",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Duty options and unavailable desk IDs.",
+      "deliverable": "Uncovered duty count.",
+      "blocked_if": "a duty has no recorded eligibility list or the one-duty-per-desk rule is disputed."
+    },
+    "stages": [
+      {
+        "id": "compare",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Drop unavailable desks. Retain the alternatives for every simultaneous duty, even when two duties name the same backup. Test a one-to-one matching. Try reassigning a tentative match before counting a duty as uncovered. Report the shortfall only. Stop if a duty has no recorded eligibility list or the one-duty-per-desk rule is disputed.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "chief-of-staff",
+        "depends_on": [
+          "compare"
+        ],
+        "instruction": "The coordinator checks the roster and assigns people separately. Never assign a real person.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "money",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "Copy can use north or west. Art can use east or west. North and east are out. Why do two backup lists fall short?",
+    "references": [
+      "https://www.onetonline.org/link/details/43-1011.00",
+      "https://github.com/github/opensource.guide/blob/e7ac98e94600c5eea834f9a026c000d26b28df24/_articles/maintaining-balance-for-open-source-maintainers.md"
+    ],
+    "nearest_id": "volunteer-service-capacity",
+    "delta": "Tests competing claims on one backup."
+  },
+  {
+    "id": "document-branch-conflict",
+    "title": "Concurrent draft edits",
+    "department": "editorial",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Base text and two revisions by paragraph.",
+      "deliverable": "Conflicting paragraph IDs.",
+      "blocked_if": "the editions have different paragraph keys or no common baseline."
+    },
+    "stages": [
+      {
+        "id": "compare",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Align all three texts by paragraph key without normalizing away punctuation. Flag missing keys as an unhandled structural edit. When both variants differ from the base and from each other, put the paragraph on the conflict list. Exclude identical changes and single-sided edits. Stop if the editions have different paragraph keys or no common baseline.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "newsroom-editor",
+        "depends_on": [
+          "compare"
+        ],
+        "instruction": "The editor chooses the final wording. Do not merge or overwrite a file.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "public-post",
+          "external-send",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "The lead changes from lime to ash and elm. Only one editor changes the ending. Which paragraph needs a joint decision?",
+    "references": [
+      "https://www.onetonline.org/link/details/27-3042.00"
+    ],
+    "nearest_id": "document-review",
+    "delta": "Uses a common ancestor to distinguish edits."
+  },
+  {
+    "id": "conversation-reopen",
+    "title": "Reopened support threads",
+    "department": "support",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Timed closures, notes and incoming messages.",
+      "deliverable": "Reopen history and final state.",
+      "blocked_if": "two events tie, order is unknown or an event type is unrecognized."
+    },
+    "stages": [
+      {
+        "id": "compare",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Begin in the open state. Walk the log in timestamp order and keep internal notes separate from incoming messages. Record each closed-to-open transition on an incoming message. Retain the reopen history even when a later closure resolves the alert. Stop if two events tie, order is unknown or an event type is unrecognized.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "technical-duty",
+        "depends_on": [
+          "compare"
+        ],
+        "instruction": "A support lead reads the conversation before reopening any real ticket.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "credentials"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "Close at minute 4, add an internal note at 5 and receive a message at 9. What if another closure occurs at 12?",
+    "references": [
+      "https://www.onetonline.org/link/details/43-4051.00"
+    ],
+    "nearest_id": "paused-ticket-clock",
+    "delta": "Replays state, without timing support work."
+  },
+  {
+    "id": "correspondence-reply-chain",
+    "title": "Unanswered questions",
+    "department": "support",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Question IDs and reply references.",
+      "deliverable": "Questions still awaiting a reply.",
+      "blocked_if": "a reply points outside the known question set or the original list is incomplete."
+    },
+    "stages": [
+      {
+        "id": "compare",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Link responses by their referenced question. Do not rely on reply count or position. Collapse duplicate response references and subtract the covered questions from the original set. Isolate each unanswered ID. Stop if a reply points outside the known question set or the original list is incomplete.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "communications-controller",
+        "depends_on": [
+          "compare"
+        ],
+        "instruction": "The editor judges the substance of each answer before any further correspondence.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "public-post",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "Two responses reference Q7. The incoming note contained Q7 and Q8. Is everything covered?",
+    "references": [
+      "https://www.onetonline.org/link/details/43-4021.00"
+    ],
+    "nearest_id": "support-resolution",
+    "delta": "Tests the coverage of individual questions."
+  },
+  {
+    "id": "enclosure-omission",
+    "title": "Missing enclosures",
+    "department": "operations",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Promised and staged enclosure codes.",
+      "deliverable": "Missing copies by code.",
+      "blocked_if": "the manifest or the promised quantities are not available."
+    },
+    "stages": [
+      {
+        "id": "compare",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Count required and attached instances separately. Preserve duplicates, including two copies under the same code. Subtract attached quantities by code, flooring negative differences at zero. Keep repeated shortages on the pickup list. Stop if the manifest or the promised quantities are not available.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "communications-controller",
+        "depends_on": [
+          "compare"
+        ],
+        "instruction": "The desk checks the physical or digital packet. No file is opened and no message is sent.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "public-post",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "A packet promises a map and two passes. A map, one pass and one flyer are staged. What is missing?",
+    "references": [
+      "https://www.onetonline.org/link/details/43-4021.00"
+    ],
+    "nearest_id": "customer-exit-handoff",
+    "delta": "Checks quantities within one packet."
+  },
+  {
+    "id": "nested-folder-alias",
+    "title": "Flattened filename collisions",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Distinct relative paths for a single folder.",
+      "deliverable": "Colliding destination names.",
+      "blocked_if": "a path is ambiguous, contains traversal segments or the naming policy differs."
+    },
+    "stages": [
+      {
+        "id": "compare",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Extract the final component from each distinct path. Normalize to Unicode NFC and apply case folding for this exercise. Group by destination name. List only names with multiple source paths. Preserve the original paths for a renaming decision. Stop if a path is ambiguous, contains traversal segments or the naming policy differs.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "money",
+          "personal-data",
+          "production-change"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "data-steward",
+        "depends_on": [
+          "compare"
+        ],
+        "instruction": "The archive editor selects replacement names. No filesystem action is permitted.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "Blue/Cover.pdf and Red/cover.PDF enter one folder. Can both retain their original names under the proposed rule?",
+    "references": [
+      "https://www.onetonline.org/link/details/43-4071.00"
+    ],
+    "nearest_id": "identifier-roundtrip-loss",
+    "delta": "Simulates a namespace change before export."
+  },
+  {
+    "id": "syndicated-source-count",
+    "title": "Independent news sources",
+    "department": "editorial",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Parent links, verified roots and minimum count.",
+      "deliverable": "Reprint families and root count.",
+      "blocked_if": "a trace loops, ends at an unknown root or has ambiguous parentage."
+    },
+    "stages": [
+      {
+        "id": "compare",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Follow every parent link until a verified reporting root is reached. Keep intermediate reprints in the same family. Group all report IDs by terminal root and compare the family count with the minimum. List each family separately. Stop if a trace loops, ends at an unknown root or has ambiguous parentage.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "newsroom-editor",
+        "depends_on": [
+          "compare"
+        ],
+        "instruction": "The editor verifies independence and the underlying claims before publication. Hostnames alone are insufficient.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "public-post",
+          "external-send",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "A digest quotes a daily that credits a wire. A local outlet also credits the wire. Does the group meet a two-root minimum?",
+    "references": [
+      "https://www.onetonline.org/link/details/27-3023.00"
+    ],
+    "nearest_id": "agent-result-arbitration",
+    "delta": "Traces multi-hop syndication before arbitration."
+  },
+  {
+    "id": "version-citation-target",
+    "title": "Release-specific citations",
+    "department": "research",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Run version, citation token and release index.",
+      "deliverable": "Expected version locator.",
+      "blocked_if": "the release tag is absent or the mapping is ambiguous."
+    },
+    "stages": [
+      {
+        "id": "compare",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Read the tag from the analysis log, not from the latest release. Require a single listed record for that tag. Compare the cited token with the release-specific token. Return the record to inspect even if the citation already matches. Stop if the release tag is absent or the mapping is ambiguous.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "deep-research",
+        "depends_on": [
+          "compare"
+        ],
+        "instruction": "The editor verifies the actual DOI and archived contents. Tokens here are fictional and no resolver is contacted.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "The run used r2. Its notes cite the series, while the lookup lists item-1 and item-2. Which token identifies the run?",
+    "references": [
+      "https://www.onetonline.org/link/details/25-4031.00",
+      "https://github.com/The-Turing-Way/the-turing-way/blob/c87d68e7b345958453d5752fa01740d7222a1fd4/book/website/communication/citable/citable-versioning.md"
+    ],
+    "nearest_id": "citation-status-sweep",
+    "delta": "Identifies a run's release before citation review."
+  },
+  {
+    "id": "moved-section-links",
+    "title": "Moved chapter anchors",
+    "department": "publishing",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Local fragment links, page moves and live anchors.",
+      "deliverable": "Broken destination fragments.",
+      "blocked_if": "a move is unmapped or the original fragment is missing."
+    },
+    "stages": [
+      {
+        "id": "compare",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Split each old reference at its fragment separator. Apply the page move and retain the old fragment exactly. Test the resulting page and fragment together. List unresolved destinations even when the replacement page exists. Stop if a move is unmapped or the original fragment is missing.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "writer-prompter",
+        "depends_on": [
+          "compare"
+        ],
+        "instruction": "The maintainer verifies the destination content before changing links. Use local identifiers only.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "Guide moves to manual. Its start anchor survives but totals is now summary. Which destination still needs attention?",
+    "references": [
+      "https://www.onetonline.org/link/details/43-9081.00",
+      "https://github.com/The-Turing-Way/the-turing-way/blob/c87d68e7b345958453d5752fa01740d7222a1fd4/book/website/community-handbook/style/style-crossref.md"
+    ],
+    "nearest_id": "ebook-navigation-audit",
+    "delta": "Replays chapter moves with stable fragments."
+  },
+  {
+    "id": "proof-mark-closure",
+    "title": "Proof correction remnants",
+    "department": "publishing",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Old and new words by mark and observed tokens.",
+      "deliverable": "Unfinished proof marks.",
+      "blocked_if": "positions differ between the mark sheet and proof or the old and new tokens are identical."
+    },
+    "stages": [
+      {
+        "id": "compare",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Locate each mark once and confirm its original token. A missing marked location makes the comparison incomplete. Require the approved replacement at the marked position and zero remnants of the old token there. Report the IDs of all failed marks. Stop if positions differ between the mark sheet and proof or the old and new tokens are identical.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "newsroom-editor",
+        "depends_on": [
+          "compare"
+        ],
+        "instruction": "The proofreader inspects adjacent text and layout before clearing a proof. Do not alter the source.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "public-post",
+          "external-send",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "Mark p4 changes fern to iris and p9 changes lily to lilac. Both replacements appear, but lily remains beside lilac at p9. What stays open?",
+    "references": [
+      "https://www.onetonline.org/link/details/43-9081.00"
+    ],
+    "nearest_id": "document-review",
+    "delta": "Finds leftover text after replacement."
+  },
+  {
+    "id": "translation-context-split",
+    "title": "Translation by word sense",
+    "department": "localization",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Occurrence IDs, sense tags and approved glossary.",
+      "deliverable": "Mistranslated occurrences.",
+      "blocked_if": "a sense has no approved rendering or a context is contested."
+    },
+    "stages": [
+      {
+        "id": "compare",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Bind each occurrence to its assigned meaning. Never choose a meaning from the candidate translation itself. Compare the actual rendering to the entry for that sense. Preserve each occurrence ID where the translation fits another sense. Stop if a sense has no approved rendering or a context is contested.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "localization-editor",
+        "depends_on": [
+          "compare"
+        ],
+        "instruction": "A fluent reviewer confirms each meaning and idiomatic choice. Do not substitute words automatically.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "The word bank refers first to a river edge and then to a lender. Both occurrences say banque. Which one needs a second reading?",
+    "references": [
+      "https://www.onetonline.org/link/details/27-3091.00",
+      "https://github.com/The-Turing-Way/the-turing-way/blob/c87d68e7b345958453d5752fa01740d7222a1fd4/book/website/community-handbook/translation/translation-workflow.md"
+    ],
+    "nearest_id": "term-bank-reconciliation",
+    "delta": "Applies an existing sense map in context."
+  },
+  {
+    "id": "print-signature-padding",
+    "title": "Booklet signature padding",
+    "department": "publishing",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Interior pages and pages per signature.",
+      "deliverable": "Blank count and bound total.",
+      "blocked_if": "the group size is missing or multiple binding schemes are mixed."
+    },
+    "stages": [
+      {
+        "id": "compare",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Separate covers and inserts from the stated interior total. Count intentionally blank pages already present. Find the smallest nonnegative addition that makes the total divisible by the signature size. Report both the addition and bound count. Stop if the group size is missing or multiple binding schemes are mixed.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "writer-prompter",
+        "depends_on": [
+          "compare"
+        ],
+        "instruction": "The printer confirms the imposition and the editor chooses blank positions. No print job is placed.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "A 34-page interior uses groups of eight. Would a 40-page interior require another group?",
+    "references": [
+      "https://www.onetonline.org/link/details/27-3041.00"
+    ],
+    "nearest_id": "reflow-breakpoint-loss",
+    "delta": "Checks divisibility before binding."
+  },
+  {
+    "id": "effective-image-density",
+    "title": "Effective print resolution",
+    "department": "publishing",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Usable pixels, placed width in inches and minimum ppi.",
+      "deliverable": "Effective density floor.",
+      "blocked_if": "the units, post-crop dimensions or agreed threshold are missing."
+    },
+    "stages": [
+      {
+        "id": "compare",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Use the placed size rather than embedded resolution metadata. Exclude any pixels cropped away. Divide available pixels by width and round down. Compare the integer density with the specified floor and report the limiting value. Stop if the units, post-crop dimensions or agreed threshold are missing.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "ux-design-reviewer",
+        "depends_on": [
+          "compare"
+        ],
+        "instruction": "The designer inspects actual detail and print quality separately. Do not resample the artwork.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "A four-inch placement has 1199 usable pixels. The job requests 300 ppi. Is rounding to the nearest whole number appropriate?",
+    "references": [
+      "https://www.onetonline.org/link/details/51-5111.00"
+    ],
+    "nearest_id": "reversible-photo-edit",
+    "delta": "Tests final physical placement."
+  },
+  {
+    "id": "column-inch-budget",
+    "title": "Contiguous ad columns",
+    "department": "publishing",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Free depths in inches at a common baseline, span and height.",
+      "deliverable": "Valid starting columns and total area.",
+      "blocked_if": "columns have different widths, unknown baselines or nonpositive ad dimensions."
+    },
+    "stages": [
+      {
+        "id": "compare",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "List columns in page order. Free space on opposite sides of an occupied column cannot be combined. Slide a window of the requested width. Keep every one-based start where the shallowest column reaches the required height. Record the total free area separately. Stop if columns have different widths, unknown baselines or nonpositive ad dimensions.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "newsroom-editor",
+        "depends_on": [
+          "compare"
+        ],
+        "instruction": "The layout editor checks visual balance, legibility and actual placement. No advertisement is accepted.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "public-post",
+          "external-send",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "Three equal columns have free depths 7, 2 and 7 inches. Can a two-column rectangle six inches deep fit?",
+    "references": [
+      "https://www.onetonline.org/link/details/27-3041.00"
+    ],
+    "nearest_id": "reflow-breakpoint-loss",
+    "delta": "Checks adjacency within a page."
+  },
+  {
+    "id": "figure-credit-match",
+    "title": "Figure credit after a swap",
+    "department": "editorial",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Credit register and figure slots with captions.",
+      "deliverable": "Miscredited slot IDs.",
+      "blocked_if": "a displayed asset is missing from the approved register."
+    },
+    "stages": [
+      {
+        "id": "compare",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Join each slot to the approved credit by the figure currently in that slot. Preserve repeated uses of the same figure. Compare each displayed credit token with the register. List the affected slots individually even if another slot is correct. Stop if a displayed asset is missing from the approved register.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "newsroom-editor",
+        "depends_on": [
+          "compare"
+        ],
+        "instruction": "The picture editor must check wording and permissions. Matching tokens do not establish publication rights.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "public-post",
+          "external-send",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "The hero now shows fox, credited to studio-a in the register. Both hero and owl tile display studio-b. Which label should be checked?",
+    "references": [
+      "https://www.onetonline.org/link/details/43-9081.00",
+      "https://github.com/The-Turing-Way/the-turing-way/blob/c87d68e7b345958453d5752fa01740d7222a1fd4/book/website/community-handbook/style/style-figures.md"
+    ],
+    "nearest_id": "media-provenance-brief",
+    "delta": "Reconciles credits after a layout change."
+  },
+  {
+    "id": "issue-content-rotation",
+    "title": "Editorial topic spacing",
+    "department": "editorial",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Ordered topics and minimum issue distance.",
+      "deliverable": "Positions to reconsider.",
+      "blocked_if": "topic codes are disputed or issue order is incomplete."
+    },
+    "stages": [
+      {
+        "id": "compare",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Number slots from one. For each topic remember the most recent prior appearance and include planned issues. Subtract the last position from the current one. Flag the later position only when the distance is strictly below the chosen threshold. Stop if topic codes are disputed or issue order is incomplete.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "newsroom-editor",
+        "depends_on": [
+          "compare"
+        ],
+        "instruction": "The editor decides whether a deliberate sequel warrants a repeat. Do not reschedule an issue.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "public-post",
+          "external-send",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "Trees appears in issues 1 and 3. The desk asks for a minimum distance of three. Does swapping issues 3 and 4 help?",
+    "references": [
+      "https://www.onetonline.org/link/details/27-3041.00"
+    ],
+    "nearest_id": "seed-to-news-draft",
+    "delta": "Tests topic rotation across issues."
+  },
+  {
+    "id": "purchase-pack-rounding",
+    "title": "Whole supplier packs",
+    "department": "procurement",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Piece demand, pieces per box and proposed boxes.",
+      "deliverable": "Minimum boxes and surplus.",
+      "blocked_if": "the unit conversion is disputed or partial packs are allowed."
+    },
+    "stages": [
+      {
+        "id": "compare",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Keep the requested unit and order unit separate. Check that a single fixed pack size applies and loose units are unavailable. Round required boxes upward, multiply back to pieces and report the excess. Compare the proposed count with the smallest sufficient whole-pack quantity. Stop if the unit conversion is disputed or partial packs are allowed.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "procurement-analyst",
+        "depends_on": [
+          "compare"
+        ],
+        "instruction": "The buyer checks whether any excess is acceptable. Do not create a purchase order.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "money",
+          "legal-commitment",
+          "personal-data",
+          "external-send"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "The team needs 25 pieces. The draft lists two boxes of 12. How many pieces would the smallest sufficient order leave over?",
+    "references": [
+      "https://www.onetonline.org/link/details/43-5061.00"
+    ],
+    "nearest_id": "bundle-component-ceiling",
+    "delta": "Converts a single request to whole packs."
+  },
+  {
+    "id": "quote-window-gap",
+    "title": "Quote validity gap",
+    "department": "procurement",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Order day and inclusive offer windows.",
+      "deliverable": "Count of active offers.",
+      "blocked_if": "a start exceeds an end, an endpoint is missing or the terms are ambiguous."
+    },
+    "stages": [
+      {
+        "id": "compare",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Confirm that all windows refer to the same order event. Do not substitute a delivery or approval date. Count intervals containing the proposed day, including both endpoints. Flag zero coverage without ranking vendors or prices. Stop if a start exceeds an end, an endpoint is missing or the terms are ambiguous.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "procurement-analyst",
+        "depends_on": [
+          "compare"
+        ],
+        "instruction": "The coordinator seeks updated evidence and the buyer decides how to proceed. No order or commitment is made.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "money",
+          "legal-commitment",
+          "personal-data",
+          "external-send"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "The offers cover days 2 through 10 and 12 through 16. What is available on day 11 and day 12?",
+    "references": [
+      "https://www.onetonline.org/link/details/43-3061.00"
+    ],
+    "nearest_id": "bid-scope-comparison",
+    "delta": "Checks temporal coverage before comparison."
+  },
+  {
+    "id": "stock-promise-curve",
+    "title": "Reserved stock shortfall",
+    "department": "logistics",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Opening pools and ordered receipts and promises.",
+      "deliverable": "First pool deficit and combined close.",
+      "blocked_if": "pool assignments are unclear, events share an order number or transfers are allowed."
+    },
+    "stages": [
+      {
+        "id": "compare",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Keep pools separate. Each event names one pool and an observation number. Apply its receipts before its commitments. Record the first negative pool balance even if later receipts repair it. Show the combined close separately. Never borrow from reserved inventory. Stop if pool assignments are unclear, events share an order number or transfers are allowed.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "procurement-analyst",
+        "depends_on": [
+          "compare"
+        ],
+        "instruction": "The stock coordinator verifies allocation rules. Do not reserve goods or confirm a delivery.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "money",
+          "legal-commitment",
+          "personal-data",
+          "external-send"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "Retail starts with two units and a separate reserve holds four. Retail promises three before receiving two and promising one more. Does a positive close clear the first promise?",
+    "references": [
+      "https://www.onetonline.org/link/details/43-4151.00"
+    ],
+    "nearest_id": "inbound-delay-impact",
+    "delta": "Checks isolated bins at fixed total stock."
+  },
+  {
+    "id": "carton-cube-limit",
+    "title": "Carton volume bound",
+    "department": "logistics",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Capacity in cm³ and counts with dimensions in cm.",
+      "deliverable": "Unused volume or deficit.",
+      "blocked_if": "units are mixed, contents can nest or any dimension is unknown."
+    },
+    "stages": [
+      {
+        "id": "compare",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Use rectangular bounding boxes for this fictional rigid stock. Confirm consistent dimensions and exclude nesting. Multiply each line's dimensions by quantity, sum the line volumes and subtract from usable capacity. A negative balance rules out the proposal. A nonnegative balance leaves fit unresolved. Stop if units are mixed, contents can nest or any dimension is unknown.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "procurement-analyst",
+        "depends_on": [
+          "compare"
+        ],
+        "instruction": "A packing specialist checks orientation, clearance and packaging separately. A volume match is never permission to ship.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "money",
+          "legal-commitment",
+          "personal-data",
+          "external-send"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "Two rigid boxes each measure 10 by 5 by 10 cm. Would a carton with 980 cubic centimetres suffice on volume alone?",
+    "references": [
+      "https://www.onetonline.org/link/details/43-5071.00"
+    ],
+    "nearest_id": "shipment-document-check",
+    "delta": "Tests a necessary bound on rigid contents."
+  },
+  {
+    "id": "shipment-tare-check",
+    "title": "Missing tare counts",
+    "department": "logistics",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Gross, net and tolerance in grams, two tare weights and stock limits.",
+      "deliverable": "Feasible container counts.",
+      "blocked_if": "net exceeds gross, weights coincide or either stock limit exceeds 50."
+    },
+    "stages": [
+      {
+        "id": "compare",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Subtract net from gross. Enumerate nonempty mixtures within both stock limits, in the supplied size order. Keep count pairs within inclusive tolerance. Flag no solution or several possibilities for recount. Stop if net exceeds gross, weights coincide or either stock limit exceeds 50.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "money",
+          "personal-data",
+          "production-change"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "data-steward",
+        "depends_on": [
+          "compare"
+        ],
+        "instruction": "The supervisor verifies the packaging and decides whether to reweigh. Never accept a consignment.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "Gross is 1200 g and net is 1100 g. There are up to two 50 g trays and one 100 g box. Which mixtures fit exactly?",
+    "references": [
+      "https://www.onetonline.org/link/details/43-5011.01"
+    ],
+    "nearest_id": "shipment-document-check",
+    "delta": "Infers counts from missing packaging records."
+  },
+  {
+    "id": "parcel-number-coverage",
+    "title": "Split carton scans",
+    "department": "logistics",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Allocated ranges and scans by delivery.",
+      "deliverable": "Missing, repeated or misrouted labels.",
+      "blocked_if": "ranges overlap, any label is outside 1 to 1000 or a scan has no allocation."
+    },
+    "stages": [
+      {
+        "id": "compare",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Expand disjoint ranges. Keep each scan with its arrival group even when the same label is due elsewhere. Report missing and repeated labels per group plus misrouted labels. Keep an expected label missing until scanned in its assigned group. Stop if ranges overlap, any label is outside 1 to 1000 or a scan has no allocation.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "money",
+          "personal-data",
+          "production-change"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "data-steward",
+        "depends_on": [
+          "compare"
+        ],
+        "instruction": "The clerk checks the actual labels before altering any receipt.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "A expects 1 and 2. B expects 3 and 4. A scans 1 twice and B scans 2, 3 and 4. Where does 2 belong?",
+    "references": [
+      "https://www.onetonline.org/link/details/43-5071.00"
+    ],
+    "nearest_id": "shipment-document-check",
+    "delta": "Detects labels in the wrong delivery."
+  },
+  {
+    "id": "room-turnover-gap",
+    "title": "Room reset assignments",
+    "department": "operations",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Two rooms, layout reset times and session boundaries in minutes.",
+      "deliverable": "Feasible room pairs.",
+      "blocked_if": "a room is missing, crews are shared or any transition time is unknown."
+    },
+    "stages": [
+      {
+        "id": "compare",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Verify that columns follow the given layout order and each room has its own reset crew. Calculate the shared gap. Test both one-to-one assignments. In each assignment compare the slower room with the gap. Keep every arrangement that fits, including exact ties. Stop if a room is missing, crews are shared or any transition time is unknown.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "chief-of-staff",
+        "depends_on": [
+          "compare"
+        ],
+        "instruction": "The organizer checks suitability and chooses an arrangement. No room booking is changed.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "money",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "Rooms A and B have ten minutes. Circle and rows need 18 and 8 minutes in A, 12 and 6 in B. What does a two-minute extension buy?",
+    "references": [
+      "https://www.onetonline.org/link/details/13-1151.00"
+    ],
+    "nearest_id": "interchange-minimum-replay",
+    "delta": "Tests both assignments under parallel setup."
+  },
+  {
+    "id": "projector-overlap",
+    "title": "Projector demand peak",
+    "department": "operations",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Start and end minutes, quantities and available units.",
+      "deliverable": "Peak simultaneous demand.",
+      "blocked_if": "an interval has no positive length, quantities are uncertain or turnaround time has not been included."
+    },
+    "stages": [
+      {
+        "id": "compare",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Treat reservations as half-open intervals. Use one clock and record releases and requests at each boundary. Net releases against starts at the same instant, accumulate quantities and retain the maximum. Compare it with available equipment. Stop if an interval has no positive length, quantities are uncertain or turnaround time has not been included.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "chief-of-staff",
+        "depends_on": [
+          "compare"
+        ],
+        "instruction": "The technician verifies compatibility and turnaround. Do not place an order or alter reservations.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "money",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "Two projectors are booked until minute 30. A third request starts at 29. Only two units exist. What changes at a start of 30?",
+    "references": [
+      "https://www.onetonline.org/link/details/13-1121.00"
+    ],
+    "nearest_id": "volunteer-service-capacity",
+    "delta": "Counts concurrent equipment reservations."
+  },
+  {
+    "id": "agenda-timebox",
+    "title": "Agenda overrun",
+    "department": "operations",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Block length and ordered timed slots in minutes.",
+      "deliverable": "First overrun and time balance.",
+      "blocked_if": "the order is unresolved, durations overlap or breaks have no allotted time."
+    },
+    "stages": [
+      {
+        "id": "compare",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Retain agenda order and include transition time in each duration. Start an elapsed-time total at zero. Record the first slot that takes elapsed time over the limit, then continue to compute total spare or excess minutes. Stop if the order is unresolved, durations overlap or breaks have no allotted time.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "chief-of-staff",
+        "depends_on": [
+          "compare"
+        ],
+        "instruction": "The chair chooses any cuts. No agenda or calendar is changed.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "money",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "A 40-minute block has 5 minutes of introduction, 30 of demonstration and 8 of closing. Which named slot first crosses the limit?",
+    "references": [
+      "https://www.onetonline.org/link/details/13-1121.00"
+    ],
+    "nearest_id": "plan-then-execute",
+    "delta": "Locates the displaced slot in a running order."
+  },
+  {
+    "id": "revision-distribution-recall",
+    "title": "Obsolete document deliveries",
+    "department": "operations",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Required channels, target revision and ordered sends.",
+      "deliverable": "Stale and unsent destinations.",
+      "blocked_if": "the log is empty, ordering is tied or the destination roster is uncertain."
+    },
+    "stages": [
+      {
+        "id": "compare",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Use the most recent delivery per destination, including later deliveries of an older revision. Keep never-contacted destinations separate. Compare each final tag with the target tag. Produce distinct lists for stale destinations and channels with no observed send. Stop if the log is empty, ordering is tied or the destination roster is uncertain.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "communications-controller",
+        "depends_on": [
+          "compare"
+        ],
+        "instruction": "The controller checks acknowledgments and decides whether to contact anyone. No recall or message is sent.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "public-post",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "The desk gets R2 then R1. The portal gets R3. Print is required but has no entry. How should a controller distinguish the two gaps?",
+    "references": [
+      "https://www.onetonline.org/link/details/27-3042.00"
+    ],
+    "nearest_id": "medtech-revision-propagation",
+    "delta": "Detects reversions in delivery history."
+  }
+]

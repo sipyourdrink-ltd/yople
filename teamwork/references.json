@@ -1,0 +1,797 @@
+{
+  "jira-blocker-cycle": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "use": "Original fictional comparison. Source identifiers trace the occupational context.",
+    "support": "theme",
+    "scope": "Project issue resolution",
+    "soc": "13-1082.00",
+    "task": "21464",
+    "dwa": [
+      "4.A.4.b.1.a.3"
+    ],
+    "sources": [
+      {
+        "url": "https://www.onetonline.org/link/details/13-1082.00",
+        "observed": "2026-12-13T13:50:13.813736+00:00",
+        "sha256": "2b99474ebe0cd17b6e106e6023434b9937428471bf92f156923a64ad5fa5e427"
+      },
+      {
+        "url": "https://www.onetcenter.org/dictionary/31.0/csv/tasks_to_dwas.html",
+        "observed": "2026-12-13T13:49:53.344658+00:00",
+        "sha256": "46f0585c70f12c16a1da52fab3964499b536d5e64068e3dc0b223ffe278bc8b6"
+      }
+    ]
+  },
+  "ticket-reproduction-window": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "use": "Original fictional comparison. Source identifiers trace the occupational context.",
+    "support": "theme",
+    "scope": "Testing computer programs",
+    "soc": "15-1211.00",
+    "task": "3465",
+    "dwa": [
+      "4.A.1.a.2.j.3",
+      "4.A.1.b.2.h.3",
+      "4.A.4.b.4.e.4"
+    ],
+    "sources": [
+      {
+        "url": "https://www.onetonline.org/link/details/15-1211.00",
+        "observed": "2026-12-13T13:50:21.085238+00:00",
+        "sha256": "e4cbec1f7eca3c59ce3c8582655c63a9479ddd690acb8ca5de9d856e655a1885"
+      },
+      {
+        "url": "https://www.onetcenter.org/dictionary/31.0/csv/tasks_to_dwas.html",
+        "observed": "2026-12-13T13:49:53.344658+00:00",
+        "sha256": "46f0585c70f12c16a1da52fab3964499b536d5e64068e3dc0b223ffe278bc8b6"
+      }
+    ]
+  },
+  "section-review-expiry": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "use": "Original fictional comparison. Source identifiers trace the occupational context.",
+    "support": "theme",
+    "scope": "Tracking document revisions",
+    "soc": "27-3042.00",
+    "task": "3967",
+    "dwa": [
+      "4.A.3.b.6.h.9"
+    ],
+    "sources": [
+      {
+        "url": "https://www.onetonline.org/link/details/27-3042.00",
+        "observed": "2026-12-13T13:50:27.916798+00:00",
+        "sha256": "d74bf3ce6c25a958631a16c7a5c05749f6fc4b9262f4410c31d779d2057c68a1"
+      },
+      {
+        "url": "https://www.onetcenter.org/dictionary/31.0/csv/tasks_to_dwas.html",
+        "observed": "2026-12-13T13:49:53.344658+00:00",
+        "sha256": "46f0585c70f12c16a1da52fab3964499b536d5e64068e3dc0b223ffe278bc8b6"
+      }
+    ]
+  },
+  "milestone-slack": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "use": "Original fictional comparison. Source identifiers trace the occupational context.",
+    "support": "activity",
+    "scope": "Scheduling work to meet a deadline",
+    "soc": "13-1082.00",
+    "task": "21473",
+    "dwa": [
+      "4.A.2.b.4.a.2",
+      "4.A.4.b.4.i.7"
+    ],
+    "sources": [
+      {
+        "url": "https://www.onetonline.org/link/details/13-1082.00",
+        "observed": "2026-12-13T13:50:13.813736+00:00",
+        "sha256": "2b99474ebe0cd17b6e106e6023434b9937428471bf92f156923a64ad5fa5e427"
+      },
+      {
+        "url": "https://www.onetcenter.org/dictionary/31.0/csv/tasks_to_dwas.html",
+        "observed": "2026-12-13T13:49:53.344658+00:00",
+        "sha256": "46f0585c70f12c16a1da52fab3964499b536d5e64068e3dc0b223ffe278bc8b6"
+      }
+    ]
+  },
+  "backup-owner-coverage": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "use": "Original fictional comparison. Source identifiers trace the occupational context.",
+    "support": "theme",
+    "scope": "Preparing duty schedules and spreading support responsibilities",
+    "soc": "43-1011.00",
+    "task": "9713",
+    "dwa": [
+      "4.A.4.b.1.f.4"
+    ],
+    "sources": [
+      {
+        "url": "https://www.onetonline.org/link/details/43-1011.00",
+        "observed": "2026-12-13T13:50:35.806889+00:00",
+        "sha256": "e66bc85f30a65cb4f088e362e5838de28cf778078a57d719bf4a0056bb39e941"
+      },
+      {
+        "url": "https://www.onetcenter.org/dictionary/31.0/csv/tasks_to_dwas.html",
+        "observed": "2026-12-13T13:49:53.344658+00:00",
+        "sha256": "46f0585c70f12c16a1da52fab3964499b536d5e64068e3dc0b223ffe278bc8b6"
+      },
+      {
+        "url": "https://github.com/github/opensource.guide/blob/e7ac98e94600c5eea834f9a026c000d26b28df24/_articles/maintaining-balance-for-open-source-maintainers.md",
+        "observed": "2026-12-13T13:49:52.306125+00:00",
+        "sha256": "9259a76eda185b391789d44ffc6cea867070d05476137c86175a70d612d024db"
+      }
+    ],
+    "supplement": {
+      "credit": "Open Source Guides authors, https://github.com/github/opensource.guide",
+      "license": "CC-BY-4.0",
+      "source_url": "https://github.com/github/opensource.guide/blob/e7ac98e94600c5eea834f9a026c000d26b28df24/_articles/maintaining-balance-for-open-source-maintainers.md",
+      "revision": "e7ac98e94600c5eea834f9a026c000d26b28df24",
+      "sha256": "6e0f5b32133d60b9e735548db7ab1e20b1f8fccb0f8b52acef66f4526d3cacb2",
+      "use_scope": "Evidence metadata and independent analysis only. Human review before any reuse. No upstream instructions included.",
+      "rights_url": "https://github.com/github/opensource.guide/blob/e7ac98e94600c5eea834f9a026c000d26b28df24/LICENSE"
+    }
+  },
+  "document-branch-conflict": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "use": "Original fictional comparison. Source identifiers trace the occupational context.",
+    "support": "theme",
+    "scope": "Editing someone else’s material and tracking changes",
+    "soc": "27-3042.00",
+    "task": "3968",
+    "dwa": [
+      "4.A.2.b.1.g.1"
+    ],
+    "sources": [
+      {
+        "url": "https://www.onetonline.org/link/details/27-3042.00",
+        "observed": "2026-12-13T13:50:27.916798+00:00",
+        "sha256": "d74bf3ce6c25a958631a16c7a5c05749f6fc4b9262f4410c31d779d2057c68a1"
+      },
+      {
+        "url": "https://www.onetcenter.org/dictionary/31.0/csv/tasks_to_dwas.html",
+        "observed": "2026-12-13T13:49:53.344658+00:00",
+        "sha256": "46f0585c70f12c16a1da52fab3964499b536d5e64068e3dc0b223ffe278bc8b6"
+      }
+    ]
+  },
+  "conversation-reopen": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "use": "Original fictional comparison. Source identifiers trace the occupational context.",
+    "support": "theme",
+    "scope": "Recording customer interactions",
+    "soc": "43-4051.00",
+    "task": "2578",
+    "dwa": [
+      "4.A.3.b.6.j.3"
+    ],
+    "sources": [
+      {
+        "url": "https://www.onetonline.org/link/details/43-4051.00",
+        "observed": "2026-12-13T13:50:40.422610+00:00",
+        "sha256": "2d404088b02ff2ee5dae9628f3bb4b525d865287105cfc23ccd47cf6ca3eb364"
+      },
+      {
+        "url": "https://www.onetcenter.org/dictionary/31.0/csv/tasks_to_dwas.html",
+        "observed": "2026-12-13T13:49:53.344658+00:00",
+        "sha256": "46f0585c70f12c16a1da52fab3964499b536d5e64068e3dc0b223ffe278bc8b6"
+      }
+    ]
+  },
+  "correspondence-reply-chain": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "use": "Original fictional comparison. Source identifiers trace the occupational context.",
+    "support": "theme",
+    "scope": "Controlling correspondence records",
+    "soc": "43-4021.00",
+    "task": "11276",
+    "dwa": [
+      "4.A.3.b.6.h.5"
+    ],
+    "sources": [
+      {
+        "url": "https://www.onetonline.org/link/details/43-4021.00",
+        "observed": "2026-12-13T13:50:35.139147+00:00",
+        "sha256": "69e3b0377a4553cc823b5b8f5a96a53fb960bb0949f7881a2cde326cdad6882f"
+      },
+      {
+        "url": "https://www.onetcenter.org/dictionary/31.0/csv/tasks_to_dwas.html",
+        "observed": "2026-12-13T13:49:53.344658+00:00",
+        "sha256": "46f0585c70f12c16a1da52fab3964499b536d5e64068e3dc0b223ffe278bc8b6"
+      }
+    ]
+  },
+  "enclosure-omission": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "use": "Original fictional comparison. Source identifiers trace the occupational context.",
+    "support": "activity",
+    "scope": "Reviewing the completeness of supporting records attached to correspondence",
+    "soc": "43-4021.00",
+    "task": "11277",
+    "dwa": [
+      "4.A.2.a.2.a.8",
+      "4.A.2.a.2.c.3"
+    ],
+    "sources": [
+      {
+        "url": "https://www.onetonline.org/link/details/43-4021.00",
+        "observed": "2026-12-13T13:50:35.139147+00:00",
+        "sha256": "69e3b0377a4553cc823b5b8f5a96a53fb960bb0949f7881a2cde326cdad6882f"
+      },
+      {
+        "url": "https://www.onetcenter.org/dictionary/31.0/csv/tasks_to_dwas.html",
+        "observed": "2026-12-13T13:49:53.344658+00:00",
+        "sha256": "46f0585c70f12c16a1da52fab3964499b536d5e64068e3dc0b223ffe278bc8b6"
+      }
+    ]
+  },
+  "nested-folder-alias": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "use": "Original fictional comparison. Source identifiers trace the occupational context.",
+    "support": "theme",
+    "scope": "Changes to a digital filing system",
+    "soc": "43-4071.00",
+    "task": "2603",
+    "dwa": [
+      "4.A.3.b.2.f.10"
+    ],
+    "sources": [
+      {
+        "url": "https://www.onetonline.org/link/details/43-4071.00",
+        "observed": "2026-12-13T13:50:37.719945+00:00",
+        "sha256": "7241f76ac598da5f3c1b7903cb7ff3b82760b0ee99acfbefb7bee93f1ba958ff"
+      },
+      {
+        "url": "https://www.onetcenter.org/dictionary/31.0/csv/tasks_to_dwas.html",
+        "observed": "2026-12-13T13:49:53.344658+00:00",
+        "sha256": "46f0585c70f12c16a1da52fab3964499b536d5e64068e3dc0b223ffe278bc8b6"
+      }
+    ]
+  },
+  "syndicated-source-count": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "use": "Original fictional comparison. Source identifiers trace the occupational context.",
+    "support": "theme",
+    "scope": "Assessing news from multiple sources",
+    "soc": "27-3023.00",
+    "task": "22626",
+    "dwa": [
+      "4.A.2.b.2.r.1"
+    ],
+    "sources": [
+      {
+        "url": "https://www.onetonline.org/link/details/27-3023.00",
+        "observed": "2026-12-13T13:50:24.060986+00:00",
+        "sha256": "2c137fac3d9595b56fab0be6a0b0af53bba4df1e3f0b7e94f1e25ad3b63a684a"
+      },
+      {
+        "url": "https://www.onetcenter.org/dictionary/31.0/csv/tasks_to_dwas.html",
+        "observed": "2026-12-13T13:49:53.344658+00:00",
+        "sha256": "46f0585c70f12c16a1da52fab3964499b536d5e64068e3dc0b223ffe278bc8b6"
+      }
+    ]
+  },
+  "version-citation-target": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "use": "Original fictional comparison. Source identifiers trace the occupational context.",
+    "support": "theme",
+    "scope": "Reference lookup and the distinction between release and collection identifiers",
+    "soc": "25-4031.00",
+    "task": "1695",
+    "dwa": [
+      "4.A.1.a.1.d.3"
+    ],
+    "sources": [
+      {
+        "url": "https://www.onetonline.org/link/details/25-4031.00",
+        "observed": "2026-12-13T13:50:16.967143+00:00",
+        "sha256": "f74c3ab5ad5d646f61782b45d99dc191943328034a19fd16ca02b08d7d210d49"
+      },
+      {
+        "url": "https://www.onetcenter.org/dictionary/31.0/csv/tasks_to_dwas.html",
+        "observed": "2026-12-13T13:49:53.344658+00:00",
+        "sha256": "46f0585c70f12c16a1da52fab3964499b536d5e64068e3dc0b223ffe278bc8b6"
+      },
+      {
+        "url": "https://github.com/The-Turing-Way/the-turing-way/blob/c87d68e7b345958453d5752fa01740d7222a1fd4/book/website/communication/citable/citable-versioning.md",
+        "observed": "2026-12-13T13:49:51.402489+00:00",
+        "sha256": "e3d93fe963d770e4dedc9535c96d90d3557138e0f7158e78d3015723f39d9f46"
+      }
+    ],
+    "supplement": {
+      "credit": "The Turing Way Community, https://github.com/the-turing-way/the-turing-way",
+      "license": "CC-BY-4.0",
+      "source_url": "https://github.com/The-Turing-Way/the-turing-way/blob/c87d68e7b345958453d5752fa01740d7222a1fd4/book/website/communication/citable/citable-versioning.md",
+      "revision": "c87d68e7b345958453d5752fa01740d7222a1fd4",
+      "sha256": "7f52051c986340d0345db7d45e2009af47f50bd664eed323bfcba4671a8f35e9",
+      "use_scope": "Evidence metadata and independent analysis only. Human review before any reuse. No upstream instructions included.",
+      "rights_url": "https://github.com/The-Turing-Way/the-turing-way/blob/c87d68e7b345958453d5752fa01740d7222a1fd4/LICENSE.md"
+    }
+  },
+  "moved-section-links": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "use": "Original fictional comparison. Source identifiers trace the occupational context.",
+    "support": "theme",
+    "scope": "Editorial error recording and label stability after a move",
+    "soc": "43-9081.00",
+    "task": "5158",
+    "dwa": [
+      "4.A.2.a.3.a.8"
+    ],
+    "sources": [
+      {
+        "url": "https://www.onetonline.org/link/details/43-9081.00",
+        "observed": "2026-12-13T13:50:47.228541+00:00",
+        "sha256": "599e1b4247b976b997532babb7eca9d149eba2f98120f72847f717c70fbdb6ec"
+      },
+      {
+        "url": "https://www.onetcenter.org/dictionary/31.0/csv/tasks_to_dwas.html",
+        "observed": "2026-12-13T13:49:53.344658+00:00",
+        "sha256": "46f0585c70f12c16a1da52fab3964499b536d5e64068e3dc0b223ffe278bc8b6"
+      },
+      {
+        "url": "https://github.com/The-Turing-Way/the-turing-way/blob/c87d68e7b345958453d5752fa01740d7222a1fd4/book/website/community-handbook/style/style-crossref.md",
+        "observed": "2026-12-13T13:49:51.557950+00:00",
+        "sha256": "08db1eb15444a142338a37993f64c61cd89aa0b4baf8ceaf9040d8b730bd1533"
+      }
+    ],
+    "supplement": {
+      "credit": "The Turing Way Community, https://github.com/the-turing-way/the-turing-way",
+      "license": "CC-BY-4.0",
+      "source_url": "https://github.com/The-Turing-Way/the-turing-way/blob/c87d68e7b345958453d5752fa01740d7222a1fd4/book/website/community-handbook/style/style-crossref.md",
+      "revision": "c87d68e7b345958453d5752fa01740d7222a1fd4",
+      "sha256": "48fcc9a3ae50679c3427c7a22ac5a6c8d57a9d6bf9edb499ac79bff464a156f8",
+      "use_scope": "Evidence metadata and independent analysis only. Human review before any reuse. No upstream instructions included.",
+      "rights_url": "https://github.com/The-Turing-Way/the-turing-way/blob/c87d68e7b345958453d5752fa01740d7222a1fd4/LICENSE.md"
+    }
+  },
+  "proof-mark-closure": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "use": "Original fictional comparison. Source identifiers trace the occupational context.",
+    "support": "activity",
+    "scope": "Checking completion of marked proof corrections",
+    "soc": "43-9081.00",
+    "task": "5160",
+    "dwa": [
+      "4.A.2.a.3.a.8"
+    ],
+    "sources": [
+      {
+        "url": "https://www.onetonline.org/link/details/43-9081.00",
+        "observed": "2026-12-13T13:50:47.228541+00:00",
+        "sha256": "599e1b4247b976b997532babb7eca9d149eba2f98120f72847f717c70fbdb6ec"
+      },
+      {
+        "url": "https://www.onetcenter.org/dictionary/31.0/csv/tasks_to_dwas.html",
+        "observed": "2026-12-13T13:49:53.344658+00:00",
+        "sha256": "46f0585c70f12c16a1da52fab3964499b536d5e64068e3dc0b223ffe278bc8b6"
+      }
+    ]
+  },
+  "translation-context-split": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "use": "Original fictional comparison. Source identifiers trace the occupational context.",
+    "support": "activity",
+    "scope": "Reviewing terminology consistency and local language rules",
+    "soc": "27-3091.00",
+    "task": "9330",
+    "dwa": [
+      "4.A.2.a.2.a.7"
+    ],
+    "sources": [
+      {
+        "url": "https://www.onetonline.org/link/details/27-3091.00",
+        "observed": "2026-12-13T13:50:30.127233+00:00",
+        "sha256": "ae6e1ac121e0d90dec8235eb3f9aa073693a3e08a9f1d2afed2aa833e51eb4cd"
+      },
+      {
+        "url": "https://www.onetcenter.org/dictionary/31.0/csv/tasks_to_dwas.html",
+        "observed": "2026-12-13T13:49:53.344658+00:00",
+        "sha256": "46f0585c70f12c16a1da52fab3964499b536d5e64068e3dc0b223ffe278bc8b6"
+      },
+      {
+        "url": "https://github.com/The-Turing-Way/the-turing-way/blob/c87d68e7b345958453d5752fa01740d7222a1fd4/book/website/community-handbook/translation/translation-workflow.md",
+        "observed": "2026-12-13T13:50:04.386178+00:00",
+        "sha256": "8e10d8d42796db2173c110645e92995f82d272fa8afe225a5c855e8794564754"
+      }
+    ],
+    "supplement": {
+      "credit": "The Turing Way Community, https://github.com/the-turing-way/the-turing-way",
+      "license": "CC-BY-4.0",
+      "source_url": "https://github.com/The-Turing-Way/the-turing-way/blob/c87d68e7b345958453d5752fa01740d7222a1fd4/book/website/community-handbook/translation/translation-workflow.md",
+      "revision": "c87d68e7b345958453d5752fa01740d7222a1fd4",
+      "sha256": "d4e376698a58a0250cb0fe9c240bbec8e8cac6813c151a41aef5035096dfbca3",
+      "use_scope": "Evidence metadata and independent analysis only. Human review before any reuse. No upstream instructions included.",
+      "rights_url": "https://github.com/The-Turing-Way/the-turing-way/blob/c87d68e7b345958453d5752fa01740d7222a1fd4/LICENSE.md"
+    }
+  },
+  "print-signature-padding": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "use": "Original fictional comparison. Source identifiers trace the occupational context.",
+    "support": "theme",
+    "scope": "Publication and print production",
+    "soc": "27-3041.00",
+    "task": "1783",
+    "dwa": [
+      "4.A.4.b.4.j.19"
+    ],
+    "sources": [
+      {
+        "url": "https://www.onetonline.org/link/details/27-3041.00",
+        "observed": "2026-12-13T13:50:22.812198+00:00",
+        "sha256": "710933b15fa7c96d3a8f4e48503b0a1a88cc441fe9aaa761af2dd4bd57f0af15"
+      },
+      {
+        "url": "https://www.onetcenter.org/dictionary/31.0/csv/tasks_to_dwas.html",
+        "observed": "2026-12-13T13:49:53.344658+00:00",
+        "sha256": "46f0585c70f12c16a1da52fab3964499b536d5e64068e3dc0b223ffe278bc8b6"
+      }
+    ]
+  },
+  "effective-image-density": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "use": "Original fictional comparison. Source identifiers trace the occupational context.",
+    "support": "theme",
+    "scope": "Image quality control before print",
+    "soc": "51-5111.00",
+    "task": "20928",
+    "dwa": [
+      "4.A.1.b.2.f.16"
+    ],
+    "sources": [
+      {
+        "url": "https://www.onetonline.org/link/details/51-5111.00",
+        "observed": "2026-12-13T13:50:46.852806+00:00",
+        "sha256": "d1515309500c4b20de20f3f125ba9a83315e259f302acd9c7fa20a9ba49d4cf0"
+      },
+      {
+        "url": "https://www.onetcenter.org/dictionary/31.0/csv/tasks_to_dwas.html",
+        "observed": "2026-12-13T13:49:53.344658+00:00",
+        "sha256": "46f0585c70f12c16a1da52fab3964499b536d5e64068e3dc0b223ffe278bc8b6"
+      }
+    ]
+  },
+  "column-inch-budget": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "use": "Original fictional comparison. Source identifiers trace the occupational context.",
+    "support": "activity",
+    "scope": "Allocation of print space",
+    "soc": "27-3041.00",
+    "task": "1778",
+    "dwa": [
+      "4.A.2.b.2.o.12"
+    ],
+    "sources": [
+      {
+        "url": "https://www.onetonline.org/link/details/27-3041.00",
+        "observed": "2026-12-13T13:50:22.812198+00:00",
+        "sha256": "710933b15fa7c96d3a8f4e48503b0a1a88cc441fe9aaa761af2dd4bd57f0af15"
+      },
+      {
+        "url": "https://www.onetcenter.org/dictionary/31.0/csv/tasks_to_dwas.html",
+        "observed": "2026-12-13T13:49:53.344658+00:00",
+        "sha256": "46f0585c70f12c16a1da52fab3964499b536d5e64068e3dc0b223ffe278bc8b6"
+      }
+    ]
+  },
+  "figure-credit-match": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "use": "Original fictional comparison. Source identifiers trace the occupational context.",
+    "support": "theme",
+    "scope": "Record comparison and figure creator attribution",
+    "soc": "43-9081.00",
+    "task": "5161",
+    "dwa": [
+      "4.A.2.a.2.a.9"
+    ],
+    "sources": [
+      {
+        "url": "https://www.onetonline.org/link/details/43-9081.00",
+        "observed": "2026-12-13T13:50:47.228541+00:00",
+        "sha256": "599e1b4247b976b997532babb7eca9d149eba2f98120f72847f717c70fbdb6ec"
+      },
+      {
+        "url": "https://www.onetcenter.org/dictionary/31.0/csv/tasks_to_dwas.html",
+        "observed": "2026-12-13T13:49:53.344658+00:00",
+        "sha256": "46f0585c70f12c16a1da52fab3964499b536d5e64068e3dc0b223ffe278bc8b6"
+      },
+      {
+        "url": "https://github.com/The-Turing-Way/the-turing-way/blob/c87d68e7b345958453d5752fa01740d7222a1fd4/book/website/community-handbook/style/style-figures.md",
+        "observed": "2026-12-13T13:49:51.849252+00:00",
+        "sha256": "9e3749be09c98788d2117b8e1f4d13ceb0b5cd8c720598f26cc3389db4e00f72"
+      }
+    ],
+    "supplement": {
+      "credit": "The Turing Way Community, https://github.com/the-turing-way/the-turing-way",
+      "license": "CC-BY-4.0",
+      "source_url": "https://github.com/The-Turing-Way/the-turing-way/blob/c87d68e7b345958453d5752fa01740d7222a1fd4/book/website/community-handbook/style/style-figures.md",
+      "revision": "c87d68e7b345958453d5752fa01740d7222a1fd4",
+      "sha256": "ca105afad394c557152f8a040b9f372980535ecea449c4ceea3363393f674afe",
+      "use_scope": "Evidence metadata and independent analysis only. Human review before any reuse. No upstream instructions included.",
+      "rights_url": "https://github.com/The-Turing-Way/the-turing-way/blob/c87d68e7b345958453d5752fa01740d7222a1fd4/LICENSE.md"
+    }
+  },
+  "issue-content-rotation": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "use": "Original fictional comparison. Source identifiers trace the occupational context.",
+    "support": "theme",
+    "scope": "Planning publication contents",
+    "soc": "27-3041.00",
+    "task": "1779",
+    "dwa": [
+      "4.A.2.b.2.o.12"
+    ],
+    "sources": [
+      {
+        "url": "https://www.onetonline.org/link/details/27-3041.00",
+        "observed": "2026-12-13T13:50:22.812198+00:00",
+        "sha256": "710933b15fa7c96d3a8f4e48503b0a1a88cc441fe9aaa761af2dd4bd57f0af15"
+      },
+      {
+        "url": "https://www.onetcenter.org/dictionary/31.0/csv/tasks_to_dwas.html",
+        "observed": "2026-12-13T13:49:53.344658+00:00",
+        "sha256": "46f0585c70f12c16a1da52fab3964499b536d5e64068e3dc0b223ffe278bc8b6"
+      }
+    ]
+  },
+  "purchase-pack-rounding": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "use": "Original fictional comparison. Source identifiers trace the occupational context.",
+    "support": "theme",
+    "scope": "Computing required quantities for procurement",
+    "soc": "43-5061.00",
+    "task": "11369",
+    "dwa": [
+      "4.A.2.b.1.a.7"
+    ],
+    "sources": [
+      {
+        "url": "https://www.onetonline.org/link/details/43-5061.00",
+        "observed": "2026-12-13T13:50:42.327387+00:00",
+        "sha256": "6ad26160518fe89618dda663b64745f555ef68d0fa26d89510902a713718f5af"
+      },
+      {
+        "url": "https://www.onetcenter.org/dictionary/31.0/csv/tasks_to_dwas.html",
+        "observed": "2026-12-13T13:49:53.344658+00:00",
+        "sha256": "46f0585c70f12c16a1da52fab3964499b536d5e64068e3dc0b223ffe278bc8b6"
+      }
+    ]
+  },
+  "quote-window-gap": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "use": "Original fictional comparison. Source identifiers trace the occupational context.",
+    "support": "theme",
+    "scope": "Review of purchasing and supplier records",
+    "soc": "43-3061.00",
+    "task": "2537",
+    "dwa": [
+      "4.A.2.a.2.a.8",
+      "4.A.3.b.6.m.5"
+    ],
+    "sources": [
+      {
+        "url": "https://www.onetonline.org/link/details/43-3061.00",
+        "observed": "2026-12-13T13:50:32.494807+00:00",
+        "sha256": "f31f0361c4b1cf107c10c5e55fd6975969f4b313bb6566bac20f61f2caca726a"
+      },
+      {
+        "url": "https://www.onetcenter.org/dictionary/31.0/csv/tasks_to_dwas.html",
+        "observed": "2026-12-13T13:49:53.344658+00:00",
+        "sha256": "46f0585c70f12c16a1da52fab3964499b536d5e64068e3dc0b223ffe278bc8b6"
+      }
+    ]
+  },
+  "stock-promise-curve": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "use": "Original fictional comparison. Source identifiers trace the occupational context.",
+    "support": "activity",
+    "scope": "Detecting orders that deplete available stock",
+    "soc": "43-4151.00",
+    "task": "2684",
+    "dwa": [
+      "4.A.4.a.2.c.2"
+    ],
+    "sources": [
+      {
+        "url": "https://www.onetonline.org/link/details/43-4151.00",
+        "observed": "2026-12-13T13:50:44.859923+00:00",
+        "sha256": "e22f533239f67466299c9ea28f6167685a48680349925f5ded0ac5214664c459"
+      },
+      {
+        "url": "https://www.onetcenter.org/dictionary/31.0/csv/tasks_to_dwas.html",
+        "observed": "2026-12-13T13:49:53.344658+00:00",
+        "sha256": "46f0585c70f12c16a1da52fab3964499b536d5e64068e3dc0b223ffe278bc8b6"
+      }
+    ]
+  },
+  "carton-cube-limit": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "use": "Original fictional comparison. Source identifiers trace the occupational context.",
+    "support": "activity",
+    "scope": "Computing available space in shipping",
+    "soc": "43-5071.00",
+    "task": "4744",
+    "dwa": [
+      "4.A.2.b.1.a.5"
+    ],
+    "sources": [
+      {
+        "url": "https://www.onetonline.org/link/details/43-5071.00",
+        "observed": "2026-12-13T13:50:44.477321+00:00",
+        "sha256": "31cfcecd9aebfdc5517e9cdc2c5138cda44801a46067e5e3f79e9595fea4e01e"
+      },
+      {
+        "url": "https://www.onetcenter.org/dictionary/31.0/csv/tasks_to_dwas.html",
+        "observed": "2026-12-13T13:49:53.344658+00:00",
+        "sha256": "46f0585c70f12c16a1da52fab3964499b536d5e64068e3dc0b223ffe278bc8b6"
+      }
+    ]
+  },
+  "shipment-tare-check": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "use": "Original fictional comparison. Source identifiers trace the occupational context.",
+    "support": "activity",
+    "scope": "Freight weight calculations",
+    "soc": "43-5011.01",
+    "task": "17686",
+    "dwa": [
+      "4.A.2.b.1.a.5"
+    ],
+    "sources": [
+      {
+        "url": "https://www.onetonline.org/link/details/43-5011.01",
+        "observed": "2026-12-13T13:50:46.196486+00:00",
+        "sha256": "eae4a218cc7d31cf0665ed450954df6185857ed425d39c3572b9de8a8dbef1db"
+      },
+      {
+        "url": "https://www.onetcenter.org/dictionary/31.0/csv/tasks_to_dwas.html",
+        "observed": "2026-12-13T13:49:53.344658+00:00",
+        "sha256": "46f0585c70f12c16a1da52fab3964499b536d5e64068e3dc0b223ffe278bc8b6"
+      }
+    ]
+  },
+  "parcel-number-coverage": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "use": "Original fictional comparison. Source identifiers trace the occupational context.",
+    "support": "activity",
+    "scope": "Reconciling received contents with shipment records",
+    "soc": "43-5071.00",
+    "task": "20276",
+    "dwa": [
+      "4.A.1.b.2.j.3"
+    ],
+    "sources": [
+      {
+        "url": "https://www.onetonline.org/link/details/43-5071.00",
+        "observed": "2026-12-13T13:50:44.477321+00:00",
+        "sha256": "31cfcecd9aebfdc5517e9cdc2c5138cda44801a46067e5e3f79e9595fea4e01e"
+      },
+      {
+        "url": "https://www.onetcenter.org/dictionary/31.0/csv/tasks_to_dwas.html",
+        "observed": "2026-12-13T13:49:53.344658+00:00",
+        "sha256": "46f0585c70f12c16a1da52fab3964499b536d5e64068e3dc0b223ffe278bc8b6"
+      }
+    ]
+  },
+  "room-turnover-gap": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "use": "Original fictional comparison. Source identifiers trace the occupational context.",
+    "support": "theme",
+    "scope": "Scheduling around room availability",
+    "soc": "13-1151.00",
+    "task": "95",
+    "dwa": [
+      "4.A.4.b.4.f.1"
+    ],
+    "sources": [
+      {
+        "url": "https://www.onetonline.org/link/details/13-1151.00",
+        "observed": "2026-12-13T13:50:14.936838+00:00",
+        "sha256": "a602469539cc24ea652e099971f0347eb66b2ade5f1c1c6030303185fce4b54c"
+      },
+      {
+        "url": "https://www.onetcenter.org/dictionary/31.0/csv/tasks_to_dwas.html",
+        "observed": "2026-12-13T13:49:53.344658+00:00",
+        "sha256": "46f0585c70f12c16a1da52fab3964499b536d5e64068e3dc0b223ffe278bc8b6"
+      }
+    ]
+  },
+  "projector-overlap": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "use": "Original fictional comparison. Source identifiers trace the occupational context.",
+    "support": "activity",
+    "scope": "Planning audiovisual equipment availability",
+    "soc": "13-1121.00",
+    "task": "1215",
+    "dwa": [
+      "4.A.4.b.1.e.5"
+    ],
+    "sources": [
+      {
+        "url": "https://www.onetonline.org/link/details/13-1121.00",
+        "observed": "2026-12-13T13:50:12.160243+00:00",
+        "sha256": "9d031d92eb8ad403a618d5c51946a9fc99eb10b4b9dedea4a79e909c7a18e403"
+      },
+      {
+        "url": "https://www.onetcenter.org/dictionary/31.0/csv/tasks_to_dwas.html",
+        "observed": "2026-12-13T13:49:53.344658+00:00",
+        "sha256": "46f0585c70f12c16a1da52fab3964499b536d5e64068e3dc0b223ffe278bc8b6"
+      }
+    ]
+  },
+  "agenda-timebox": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "use": "Original fictional comparison. Source identifiers trace the occupational context.",
+    "support": "activity",
+    "scope": "Setting an event agenda",
+    "soc": "13-1121.00",
+    "task": "1213",
+    "dwa": [
+      "4.A.2.b.2.h.2"
+    ],
+    "sources": [
+      {
+        "url": "https://www.onetonline.org/link/details/13-1121.00",
+        "observed": "2026-12-13T13:50:12.160243+00:00",
+        "sha256": "9d031d92eb8ad403a618d5c51946a9fc99eb10b4b9dedea4a79e909c7a18e403"
+      },
+      {
+        "url": "https://www.onetcenter.org/dictionary/31.0/csv/tasks_to_dwas.html",
+        "observed": "2026-12-13T13:49:53.344658+00:00",
+        "sha256": "46f0585c70f12c16a1da52fab3964499b536d5e64068e3dc0b223ffe278bc8b6"
+      }
+    ]
+  },
+  "revision-distribution-recall": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "use": "Original fictional comparison. Source identifiers trace the occupational context.",
+    "support": "theme",
+    "scope": "Distribution of material across channels",
+    "soc": "27-3042.00",
+    "task": "3975",
+    "dwa": [
+      "4.A.4.b.4.j.20"
+    ],
+    "sources": [
+      {
+        "url": "https://www.onetonline.org/link/details/27-3042.00",
+        "observed": "2026-12-13T13:50:27.916798+00:00",
+        "sha256": "d74bf3ce6c25a958631a16c7a5c05749f6fc4b9262f4410c31d779d2057c68a1"
+      },
+      {
+        "url": "https://www.onetcenter.org/dictionary/31.0/csv/tasks_to_dwas.html",
+        "observed": "2026-12-13T13:49:53.344658+00:00",
+        "sha256": "46f0585c70f12c16a1da52fab3964499b536d5e64068e3dc0b223ffe278bc8b6"
+      }
+    ]
+  }
+}

@@ -2,7 +2,7 @@
 
 ## Scope
 
-The upstream catalog is a pinned export. The local extensions in data/pilot.json, data/practice.json, practice/, data/fieldwork.json, fieldwork/ and data/organizations.json are maintained separately. Preserve them during upstream refreshes. Review the data revision and converter in [the attribution file](../ATTRIBUTION.md) before updating. Replace the complete upstream snapshot together, preserve the original notices, check IDs and update counts, pilots and tests if the layout changes. Do not publish real user inputs, notes from reviews or local configuration.
+The upstream catalog is a pinned export. The local extensions in data/pilot.json, data/practice.json, practice/, data/fieldwork.json, fieldwork/, data/teamwork.json, teamwork/ and data/organizations.json are maintained separately. Preserve them during upstream refreshes. Review the data revision and converter in [the attribution file](../ATTRIBUTION.md) before updating. Replace the complete upstream snapshot together, preserve the original notices, check IDs and update counts, pilots and tests if the layout changes. Do not publish real user inputs, notes from reviews or local configuration.
 
 ## Release path
 

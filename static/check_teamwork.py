@@ -1,0 +1,428 @@
+"""Replay bounded fictional comparisons. No service calls, writes or approvals."""
+from collections import Counter, defaultdict
+from graphlib import CycleError, TopologicalSorter
+import json
+from pathlib import Path
+import unicodedata
+
+
+def require(ok):
+    if not ok:
+        raise ValueError("Missing or inconsistent evidence")
+
+
+def label(s):
+    require(isinstance(s, str) and s.strip() == s and 0 < len(s) <= 200)
+    return s
+
+
+def count(n):
+    require(type(n) is int and 0 <= n <= 10**7)
+    return n
+
+
+def positive(n):
+    require(count(n) > 0)
+    return n
+
+
+def sequence(a):
+    require(type(a) is list and 1 <= len(a) <= 200)
+    return a
+
+
+def labels(a):
+    return [label(s) for s in sequence(a)]
+
+
+def unique(a):
+    items = labels(a)
+    require(len(set(items)) == len(items))
+    return set(items)
+
+
+def table(a, *types):
+    for row in sequence(a):
+        require(type(row) is list and len(row) == len(types))
+        yield tuple(check(x) for check, x in zip(types, row))
+
+
+def mapping(d):
+    require(type(d) is dict and 0 < len(d) <= 200)
+    return {label(k): label(v) for k, v in d.items()}
+
+
+def pairs(a):
+    rows = list(table(a, label, label))
+    require(len(dict(rows)) == len(rows))
+    return dict(rows)
+
+
+def result(issue, **facts):
+    return dict(status="review" if issue else "match", **facts)
+
+
+def missing(items, field):
+    return result(bool(items), **{field: sorted(items)})
+
+
+def blockers(tickets, waits_for):
+    ids = unique(tickets)
+    graph = TopologicalSorter()
+    for ticket, blocker in table(waits_for, label, label):
+        require({ticket, blocker} <= ids)
+        graph.add(ticket, blocker)
+    try:
+        graph.prepare()
+    except CycleError as cycle:
+        return result(True, loop_members=sorted(set(cycle.args[1])))
+    return result(False, loop_members=[])
+
+
+def versions(builds, last_good, first_bad):
+    unique(builds)
+    start, end = builds.index(label(last_good)), builds.index(label(first_bad))
+    require(start < end)
+    return result(end - start > 1, candidates=builds[start + 1:end + 1])
+
+
+def sections(current, signed):
+    a, b = mapping(current), mapping(signed)
+    return missing([k for k in a if b.get(k) != a[k]], "recheck_sections")
+
+
+def slack(due, now, durations):
+    start = count(due) - sum(positive(n) for n in sequence(durations))
+    margin = start - count(now)
+    return result(margin < 0, latest_start=start, slack=margin)
+
+
+def coverage(roster, unavailable):
+    away = unique(unavailable)
+    tasks = list(table(roster, label, unique))
+    require(len(dict(tasks)) == len(tasks))
+    options = {job: sorted(owners - away) for job, owners in tasks}
+    # Maximum simultaneous coverage, with one assignment per available desk.
+    taken = {}
+
+    def augment(job, seen):
+        for desk in options[job]:
+            if desk in seen:
+                continue
+            seen.add(desk)
+            if desk not in taken or augment(taken[desk], seen):
+                taken[desk] = job
+                return True
+        return False
+
+    for job in sorted(options):
+        augment(job, set())
+    gap = len(options) - len(taken)
+    return result(gap > 0, uncovered_count=gap)
+
+
+def merge(base, left, right):
+    a, b, c = mapping(base), mapping(left), mapping(right)
+    require(a.keys() == b.keys() == c.keys())
+    return missing([k for k in a if len({a[k], b[k], c[k]}) == 3], "conflicts")
+
+
+def reopen(events):
+    state, reopened, last = "open", [], -1
+    for t, event in table(events, count, label):
+        require(t > last and event in {"closed", "incoming", "note"})
+        last = t
+        if event == "closed":
+            state = "closed"
+        elif event == "incoming" and state == "closed":
+            reopened.append(t)
+            state = "open"
+    return result(bool(reopened) and state == "open", reopen_times=reopened, final_state=state)
+
+
+def replies(questions, replies_to):
+    required, observed = unique(questions), set(labels(replies_to))
+    require(observed <= required)
+    return missing(required - observed, "unanswered")
+
+
+def enclosure(promised, attached):
+    a, b = Counter(labels(promised)), Counter(labels(attached))
+    return missing(list((a - b).elements()), "missing_files")
+
+
+def flatten(paths):
+    unique(paths)
+    by_name = defaultdict(list)
+    for path in paths:
+        parts = path.split("/")
+        require(all(p not in {"", ".", ".."} for p in parts))
+        by_name[unicodedata.normalize("NFC", parts[-1]).casefold()].append(path)
+    return missing([k for k, v in by_name.items() if len(v) > 1], "collisions")
+
+
+def origins(reports, roots, minimum):
+    parents, verified = pairs(reports), unique(roots)
+    require(verified.isdisjoint(parents))
+    families = defaultdict(list)
+    for report in sorted(parents):
+        node, visited = report, set()
+        while node not in verified:
+            require(node in parents and node not in visited)
+            visited.add(node)
+            node = parents[node]
+        families[node].append(report)
+    return result(len(families) < positive(minimum),
+                  distinct_roots=len(families), families=dict(families))
+
+
+def citation(used, cited, releases):
+    ids = pairs(releases)
+    require(label(used) in ids)
+    return result(ids[used] != label(cited), expected_record=ids[used])
+
+
+def links(links, moves, anchors):
+    targets = mapping(moves)
+    live = unique(anchors)
+    broken = []
+    for old in unique(links):
+        page, sep, frag = old.partition("#")
+        require(page in targets and sep and frag and "#" not in frag)
+        new = targets[page] + "#" + frag
+        if new not in live:
+            broken.append(new)
+    return missing(broken, "unresolved_destinations")
+
+
+def proofs(requests, observed):
+    changes = list(table(requests, label, label, label))
+    text = {k: labels(v) for k, v in table(observed, label, labels)}
+    require(len(text) == len(observed) == len(changes))
+    require({k for k, _, _ in changes} == text.keys())
+    open_marks = []
+    for k, old, new in changes:
+        require(old != new)
+        if old in text[k] or new not in text[k]:
+            open_marks.append(k)
+    return missing(open_marks, "open_marks")
+
+
+def terminology(glossary, uses):
+    terms = mapping(glossary)
+    issues = []
+    for position, sense, rendering in table(uses, label, label, label):
+        require(sense in terms)
+        if rendering != terms[sense]:
+            issues.append(position)
+    return missing(issues, "wrong_sense")
+
+
+def signatures(pages, group):
+    gap = (-positive(pages)) % positive(group)
+    return result(gap > 0, blank_pages=gap, bound_total=pages + gap)
+
+
+def density(pixels, width_inches, floor_ppi):
+    ratio = positive(pixels) // positive(width_inches)
+    return result(ratio < positive(floor_ppi), effective_ppi_floor=ratio)
+
+
+def layout(free_depths, span, height):
+    free = [count(n) for n in sequence(free_depths)]
+    positive(span)
+    positive(height)
+    slots = [i + 1 for i in range(len(free) - span + 1)
+             if min(free[i:i + span]) >= height]
+    return result(not slots, total_free=sum(free), starts=slots)
+
+
+def credit(credits, placements):
+    source = mapping(credits)
+    mismatch = []
+    for slot, figure, tag in table(placements, label, label, label):
+        require(figure in source)
+        if source[figure] != tag:
+            mismatch.append(slot)
+    return missing(mismatch, "miscredited_slots")
+
+
+def rotation(topics, min_distance):
+    previous, hits = {}, []
+    for i, topic in enumerate(labels(topics), 1):
+        if topic in previous and i - previous[topic] < positive(min_distance):
+            hits.append(i)
+        previous[topic] = i
+    positive(min_distance)
+    return missing(hits, "repeat_positions")
+
+
+def packs(units, per_box, proposed_boxes):
+    ideal = (positive(units) + positive(per_box) - 1) // per_box
+    return result(count(proposed_boxes) != ideal, whole_boxes=ideal, surplus=ideal * per_box - units)
+
+
+def validity(day, windows):
+    spans = list(table(windows, count, count))
+    require(all(a <= b for a, b in spans))
+    active = sum(a <= count(day) <= b for a, b in spans)
+    return result(active == 0, active_quotes=active)
+
+
+def stock(opening, events):
+    streams = list(table(opening, label, count))
+    balances = dict(streams)
+    require(len(balances) == len(streams))
+    last, first = -1, None
+    for date, pool, supply, promise in table(events, count, label, count, count):
+        require(date > last and pool in balances)
+        last = date
+        balances[pool] += supply - promise
+        if balances[pool] < 0 and first is None:
+            first = [date, pool]
+    return result(first is not None, first_breach=first, combined_close=sum(balances.values()))
+
+
+def volume(capacity_cm3, lines):
+    remaining = positive(capacity_cm3) - sum(q * x * y * z for q, x, y, z in
+        table(lines, positive, positive, positive, positive))
+    return result(remaining < 0, unused_cm3=remaining)
+
+
+def tare(gross_g, net_g, stock, tolerance_g):
+    delta = positive(gross_g) - count(net_g)
+    require(delta >= 0)
+    limit = count(tolerance_g)
+    (x, nx), (y, ny) = table(stock, positive, count)
+    require(x != y and max(nx, ny) <= 50)
+    possible = [[i, j] for i in range(nx + 1) for j in range(ny + 1)
+                if i + j > 0 and abs(delta - i*x - j*y) <= limit]
+    return result(len(possible) != 1, count_pairs=possible)
+
+
+def parcels(ranges, scans):
+    owners = {}
+    for group, start, end in table(ranges, label, positive, positive):
+        require(start <= end <= 1000)
+        for number in range(start, end + 1):
+            require(number not in owners)
+            owners[number] = group
+    groups = set(owners.values())
+    actual = Counter(table(scans, label, positive))
+    require(all(g in groups and n in owners for g, n in actual))
+    lost = sorted([[g, n] for n, g in owners.items() if (g, n) not in actual])
+    twice = sorted([[g, n] for (g, n), freq in actual.items() if freq > 1])
+    misplaced = sorted([[g, n] for g, n in actual if owners[n] != g])
+    return result(bool(lost or twice or misplaced), missing=lost, repeated=twice, misrouted=misplaced)
+
+
+def turnover(finish, restart, transitions, layouts):
+    # The two rooms may exchange assignments. Display every feasible pairing.
+    available = count(restart) - count(finish)
+    require(available >= 0 and len(unique(layouts)) == 2)
+    times = list(table(transitions, label, count, count))
+    require(len(times) == 2 and times[0][0] != times[1][0])
+    (a, ax, ay), (b, bx, by) = times
+    x, y = layouts
+    possible = []
+    if max(ax, by) <= available:
+        possible.append({a: x, b: y})
+    if max(ay, bx) <= available:
+        possible.append({a: y, b: x})
+    return result(not possible, feasible_assignments=possible)
+
+
+def equipment(bookings, available):
+    pulses = Counter()
+    for start, end, n in table(bookings, count, count, positive):
+        require(start < end)
+        pulses[start] += n
+        pulses[end] -= n
+    peak = allocated = 0
+    for t in sorted(pulses):
+        allocated += pulses[t]
+        peak = max(peak, allocated)
+    return result(peak > count(available), peak_units=peak)
+
+
+def agenda(minutes, slots):
+    elapsed, over = 0, None
+    for name, duration in table(slots, label, positive):
+        elapsed += duration
+        if elapsed > positive(minutes) and over is None:
+            over = name
+    return result(over is not None, first_overrun=over, free_minutes=minutes - elapsed)
+
+
+def circulation(current, sends, required):
+    channels = unique(required)
+    last, previous = {}, -1
+    for stamp, channel, revision in table(sends, count, label, label):
+        require(stamp > previous and channel in channels)
+        last[channel], previous = revision, stamp
+    label(current)
+    late = sorted(k for k in last if last[k] != current)
+    absent = sorted(channels - last.keys())
+    return result(bool(late or absent), stale_channels=late, never_sent=absent)
+
+
+CHECKS = {
+    "jira-blocker-cycle": blockers,
+    "ticket-reproduction-window": versions,
+    "section-review-expiry": sections,
+    "milestone-slack": slack,
+    "backup-owner-coverage": coverage,
+    "document-branch-conflict": merge,
+    "conversation-reopen": reopen,
+    "correspondence-reply-chain": replies,
+    "enclosure-omission": enclosure,
+    "nested-folder-alias": flatten,
+    "syndicated-source-count": origins,
+    "version-citation-target": citation,
+    "moved-section-links": links,
+    "proof-mark-closure": proofs,
+    "translation-context-split": terminology,
+    "print-signature-padding": signatures,
+    "effective-image-density": density,
+    "column-inch-budget": layout,
+    "figure-credit-match": credit,
+    "issue-content-rotation": rotation,
+    "purchase-pack-rounding": packs,
+    "quote-window-gap": validity,
+    "stock-promise-curve": stock,
+    "carton-cube-limit": volume,
+    "shipment-tare-check": tare,
+    "parcel-number-coverage": parcels,
+    "room-turnover-gap": turnover,
+    "projector-overlap": equipment,
+    "agenda-timebox": agenda,
+    "revision-distribution-recall": circulation,
+}
+
+
+def evaluate(slug, data):
+    """Hold on missing, extra or inconsistent inputs. Match never grants permission."""
+    try:
+        require(type(data) is dict and data.get("fictional") is True)
+        return CHECKS[slug](**{k: v for k, v in data.items() if k != "fictional"})
+    except (KeyError, ValueError, TypeError):
+        return {"status": "hold"}
+
+
+def main():
+    root = Path(__file__).resolve().parent
+    data = json.loads((root / "teamwork/inputs.json").read_bytes())
+    keys = json.loads((root / "answers/teamwork.json").read_bytes())
+    if set(data) != set(CHECKS) or data.keys() != keys.keys():
+        raise SystemExit("Unexpected exercise roster")
+    for slug, cases in data.items():
+        if set(cases) != {"case", "control", "hold"} or cases.keys() != keys[slug].keys():
+            raise SystemExit(f"Unexpected variants for {slug}")
+        for name, payload in cases.items():
+            if json.dumps(evaluate(slug, payload), sort_keys=True) != json.dumps(keys[slug][name], sort_keys=True):
+                raise SystemExit(f"Mismatch for {slug}/{name}")
+    print(f"Verified {len(data)} teamwork exercises and {3 * len(data)} fictional outcomes.")
+
+
+if __name__ == "__main__":
+    main()

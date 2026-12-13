@@ -1,0 +1,122 @@
+{
+  "jira-blocker-cycle": {
+    "gap": "P3 waits downstream. Only P1 and P2 form the loop.",
+    "check": "Removing the reverse edge lets both dependants proceed after P2."
+  },
+  "ticket-reproduction-window": {
+    "gap": "The first observation does not clear b9 or b10.",
+    "check": "A confirmed b10 pass leaves b11 as the sole release in the window. It does not prove root cause."
+  },
+  "section-review-expiry": {
+    "gap": "The map carries an older review tag.",
+    "check": "Only the map needs another reading. A signed C tag clears the mechanical discrepancy."
+  },
+  "milestone-slack": {
+    "gap": "The present deadline required work to begin at hour 7.",
+    "check": "A deadline at 15 permits a start at 8 with zero reserve."
+  },
+  "backup-owner-coverage": {
+    "gap": "Both lists lead to the same remaining desk.",
+    "check": "Only one duty fits. Restoring east frees west for copy and covers both."
+  },
+  "document-branch-conflict": {
+    "gap": "The lead has two incompatible replacements.",
+    "check": "The ending is a one-sided edit. Matching replacements for the lead remove the conflict."
+  },
+  "conversation-reopen": {
+    "gap": "The internal note does not reopen the thread. The incoming message does.",
+    "check": "Both histories contain a reopen at 9. Only the longer history ends closed."
+  },
+  "correspondence-reply-chain": {
+    "gap": "The second Q7 reference increases the count without covering another question.",
+    "check": "A response explicitly tied to Q8 restores reference coverage, not proof of answer quality."
+  },
+  "enclosure-omission": {
+    "gap": "The flyer cannot substitute for a second pass.",
+    "check": "Two pass entries and a map cover the stated quantities even in a different order."
+  },
+  "nested-folder-alias": {
+    "gap": "Their destination keys both reduce to cover.pdf.",
+    "check": "A distinct prefix on the first name separates the two keys. Destination rules still need confirmation."
+  },
+  "syndicated-source-count": {
+    "gap": "Both the digest and daily lead to the same wire as the local outlet.",
+    "check": "Changing the local parent to a separate field report leaves the digest with the daily and adds one root."
+  },
+  "version-citation-target": {
+    "gap": "A series-level citation can silently resolve to a later release.",
+    "check": "The r2 row points to item-2. A record match establishes locator agreement only."
+  },
+  "moved-section-links": {
+    "gap": "Page-level redirection leaves manual#totals unresolved.",
+    "check": "The original link works only if that fragment exists or the author updates the link after a content check."
+  },
+  "proof-mark-closure": {
+    "gap": "The second location contains a leftover token despite showing the replacement.",
+    "check": "Removing the old token closes p9 for this comparison. The location at p4 already passes."
+  },
+  "translation-context-split": {
+    "gap": "Occurrence A names the edge but uses the lender rendering.",
+    "check": "The sample glossary uses rive for A and banque for B. The editor still checks the surrounding prose."
+  },
+  "print-signature-padding": {
+    "gap": "Thirty-four leaves a remainder of two when divided by eight.",
+    "check": "Six additional blanks reach 40. An existing 40-page interior needs zero extra pages."
+  },
+  "effective-image-density": {
+    "gap": "Rounding to nearest would conceal the one-pixel deficit.",
+    "check": "The floor is 299 ppi. With 1200 usable pixels the calculation reaches exactly 300."
+  },
+  "column-inch-budget": {
+    "gap": "There are 16 free column-inches but each adjacent pair includes the shallow middle column.",
+    "check": "Moving the shallow column to the right gives the same total and a valid start at column one."
+  },
+  "figure-credit-match": {
+    "gap": "The hero retained the credit for a different asset.",
+    "check": "Only the hero needs review. The owl tile already carries its own approved token."
+  },
+  "issue-content-rotation": {
+    "gap": "The second appearance is two positions after the first.",
+    "check": "A move to issue 4 creates a distance of three, which meets the local rule."
+  },
+  "purchase-pack-rounding": {
+    "gap": "Two boxes provide 24 pieces, one short.",
+    "check": "Three boxes provide 36 pieces, leaving 11 extra. The control changes the box count only."
+  },
+  "quote-window-gap": {
+    "gap": "Day 11 falls in the gap between the offers.",
+    "check": "The second window starts on day 12, so exactly one covers that date."
+  },
+  "stock-promise-curve": {
+    "gap": "The retail pool drops below zero at the first event despite four reserved units.",
+    "check": "Receiving the two units first removes the breach. Both histories close at four combined units."
+  },
+  "carton-cube-limit": {
+    "gap": "The contents require at least 1000 cubic centimetres.",
+    "check": "The first carton is short by 20. A 1000-unit carton clears only the volume bound."
+  },
+  "shipment-tare-check": {
+    "gap": "A single box and a pair of trays each explain the difference. The slip alone cannot distinguish them.",
+    "check": "When only one tray was available, the box is the only fit. A unique numerical fit still needs inspection."
+  },
+  "parcel-number-coverage": {
+    "gap": "Number 2 is missing from A despite a scan in B. Only A has a repeated number.",
+    "check": "Grouping 1 and 2 with A and 3 and 4 with B clears the discrepancy regardless of scan order."
+  },
+  "room-turnover-gap": {
+    "gap": "Both rooms can prepare rows quickly, but neither can prepare the circle in ten minutes.",
+    "check": "With twelve minutes A can take rows while B takes the circle. The reverse assignment still misses."
+  },
+  "projector-overlap": {
+    "gap": "One minute of overlap raises peak demand to three.",
+    "check": "A start at 30 reuses released capacity. The peak falls to two under the stated convention."
+  },
+  "agenda-timebox": {
+    "gap": "The demonstration finishes at minute 35. The closing slot crosses the boundary.",
+    "check": "The complete block runs three minutes over. A 27-minute demonstration lets the closing slot finish exactly on time."
+  },
+  "revision-distribution-recall": {
+    "gap": "The desk is stale while print has no delivery evidence. The portal is current.",
+    "check": "A final R3 to both desk and print clears both lists. A send log still cannot establish receipt."
+  }
+}

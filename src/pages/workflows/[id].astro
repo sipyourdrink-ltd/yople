@@ -13,7 +13,7 @@ const { card } = Astro.props;
 const { id, brief, stages, scenarios } = card;
 const related = usesWorkflow(id);
 const [primary, ...others] = scenarios;
-const exercise = ['practice', 'fieldwork'].find(group => primary.id === `${group}-${id}`);
+const exercise = ['practice', 'fieldwork', 'teamwork'].find(group => primary.id === `${group}-${id}`);
 const dataPath = `/workflows/${id}.json`;
 const markdown = `/workflows/${id}.md`;
 const kind = brief ? 'Detailed brief' : 'Role graph only';
@@ -104,7 +104,7 @@ const procedures = [...new Set(scenarios.map(s => s.sop).filter(Boolean))];
           <h3 id="replay">Replay the case</h3>
           <p>Compare the <a href={`/${exercise}/${id}.json`}>case and control inputs (JSON)</a>.
             Which change affects your conclusion?</p>
-          <p>To check all ten exercises offline, extract the <a href="/yople.zip">library ZIP</a> and run
+          <p>To check this collection offline, extract the <a href="/yople.zip">library ZIP</a> and run
             {' '}<code>python3 check_{exercise}.py</code> in the Yople folder.</p>
         </section>
       )}

@@ -252,7 +252,7 @@ Agree on inputs, deliverable, instructions and stop conditions with the reviewer
         f"{title.rstrip('.')}. {kind} with {count(len(stages), 'stage')}, human review and a fictional case."
     )
     practice = ""
-    for group in ("practice", "fieldwork"):
+    for group in ("practice", "fieldwork", "teamwork"):
         if scenarios[0]["id"] == f"{group}-{wid}":
             practice = f'<p>{link(f"{group}/{wid}.json", "Open the case and control inputs (JSON)")}</p>'
     body = f"""<p class="eyebrow">{kind} · Reference only</p>
@@ -342,7 +342,7 @@ def workflow_text(root, card):
     if card.get("references"):
         lines += ["", "Supporting references", *["- " + url for url in card["references"]]]
     lines += ["", "Fictional case — " + card["case"]]
-    for group in ("practice", "fieldwork"):
+    for group in ("practice", "fieldwork", "teamwork"):
         if card["scenarios"][0]["id"] == f"{group}-{wid}":
             lines += ["", f"[Case and control inputs (JSON)]({root}{group}/{wid}.json)",
                       "Compare the outcomes before checking the answer. For an offline replay, "
