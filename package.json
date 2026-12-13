@@ -8,10 +8,10 @@
     "node": ">=24.14.0"
   },
   "scripts": {
-    "prepare:data": "python3 -B scripts/build.py",
+    "prepare:data": "python3 -B scripts/build.py && python3 -B scripts/press.py",
     "dev": "npm run prepare:data && astro dev",
     "build": "npm run prepare:data && astro build && python3 -B scripts/publish.py && node api/build.mjs",
-    "test": "node --test tests/*.test.mjs && node edge/site-test.mjs && node edge/test.mjs dist",
+    "test": "python3 -B tests/press_check.py && node --test tests/*.test.mjs && node edge/site-test.mjs && node edge/test.mjs dist",
     "preview": "node scripts/preview.mjs"
   },
   "dependencies": {

@@ -10,6 +10,7 @@ from build import ROOT, manifest
 dist = ROOT / "dist"
 site = ROOT / "site"
 pages = {
+    "press.html": "press/index.html",
     **{f"{name}.html": f"{name}/index.html" for name in ("roles", "companies", "enterprises", "graphs", "sops")},
     "departments.html": "departments/index.html",
     "legal.html": "legal/index.html",
@@ -18,9 +19,11 @@ pages = {
 sources = {p.relative_to(site).as_posix(): p for p in site.rglob("*") if p.is_file()}
 expected = {p.relative_to(dist).as_posix() for p in dist.rglob("*.html")}
 index = json.loads((dist / "index.json").read_bytes())
+expected.add("press/index.html")
 extra_paths = ["roles"] + ["roles/" + r["id"] for r in index["roles"]]
 expected.add("roles/index.html")
 expected.update(path + ".html" for path in extra_paths[1:])
+extra_paths.append("press/")
 for name in ("companies", "enterprises", "graphs", "sops"):
     rows = json.loads((dist / f"{name}.json").read_bytes())[name]
     expected.add(name + "/index.html")

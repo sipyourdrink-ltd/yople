@@ -1,0 +1,154 @@
+---
+import {readFileSync, statSync} from "node:fs";
+import Layout from "../layouts/Layout.astro";
+import copy from "../../press/copy.json";
+const folder = "dist/press/";
+const kit = "yople-press-kit.zip";
+const {counts, screens, links, contact, snapshot, mcp_version} =
+  JSON.parse(readFileSync(folder+"manifest.json", "utf8"));
+const size = Math.ceil(statSync(folder+kit).size / 1024);
+const facts = [
+  ["workflow","Workflows","Процессы"], ["scenarios","Scenarios","Сценарии"],
+  ["role","Roles","Роли"], ["sop","SOPs","Регламенты"], ["company","Companies","Компании"],
+  ["graph","Graphs","Графы"], ["enterprise","Enterprises","Объединения"]
+];
+const logoFiles = [
+  ["yople-wordmark.svg", "Yople wordmark", "SVG", "yople-wordmark.png"],
+  ["yople-mark.svg", "Yople symbol", "SVG"],
+  ["yople-reversed.svg", "Reversed symbol", "SVG"]
+];
+const path = (name: string) => "/press/"+name;
+---
+<Layout title="Press kit" description={copy.en.summary} dataPath="/press/manifest.json">
+  <article class="press">
+    <header class="cover">
+      <div>
+        <nav aria-label="Press notes by language">
+          <a href="#english" lang="en">English</a>
+          <a href="#russian" lang="ru">По-русски</a>
+        </nav>
+        <h1>Yople press kit<span>.</span></h1>
+        <p class="summary">{copy.en.summary}</p>
+      </div>
+      <aside aria-label="Press downloads">
+        <a class="cta" href={path(kit)} download>Download press kit <span aria-hidden="true">↓</span></a>
+        <p>ZIP · {size} KiB · English and Russian<br/><span lang="ru">Справки, логотипы и снимки экрана</span></p>
+        <a href={path(kit+".sha256")}>ZIP checksum</a> · <a href="/press/manifest.json">Asset manifest</a>
+      </aside>
+    </header>
+    <div class="byline">
+      <span>Alex Chernysh · <a href={links.Studio}>Sip Your Drink</a> · Haifa, Israel</span>
+      <a href={"mailto:"+contact}>{contact}</a>
+    </div>
+    <div class="reports">
+      {(["en","ru"] as const).map(lang => {
+        const ru = lang === "ru";
+        const text = copy[lang];
+        return <section id={ru ? "russian" : "english"} lang={lang}>
+          <h2>{ru ? "Для редакций" : "For editors"}</h2>
+          {ru && <p>{text.summary}</p>}
+          <p>{text.description}</p>
+          <p>{text.scope}</p>
+          <a href={path("yople-"+lang+".md")} download>{ru ? "Скачать справку на русском" : "Download English notes"} <small>MD ↓</small></a>
+        </section>
+      })}
+    </div>
+    <section class="stats">
+      <h2>Library facts <span lang="ru">Состав библиотеки</span></h2>
+      <dl>{facts.map(([key,en,ru])=><div><dt>{en}<span lang="ru">{ru}</span></dt><dd>{counts[key]}</dd></div>)}</dl>
+      <p><a href={links.Catalog}>{counts.records} catalog records</a> · <a href={links.Index}>Scenario index</a> · MCP {mcp_version} · Snapshot <code title={snapshot}>{snapshot.slice(0,12)}</code></p>
+    </section>
+    <section class="identity">
+      <h2>Logos <span lang="ru">Логотипы</span></h2>
+      <div class="marks">
+        {logoFiles.map(([file,label,format,second])=><figure>
+          <div class="plate"><img src={path(file)} alt={label} width={second ? 316 : 90} height={second ? 124 : 90}/></div>
+          <figcaption>{label} · <a href={path(file)} download aria-label={"Download "+label+" as SVG"}>{format}</a>
+          {second && <Fragment> · <a href={path(second)} download aria-label={"Download "+label+" as PNG"}>PNG</a></Fragment>}</figcaption>
+        </figure>)}
+      </div>
+    </section>
+    <section class="examples">
+      <h2>Screenshots <span lang="ru">Снимки экрана</span></h2>
+      <div class="shots">
+        {screens.items.map((shot: {name:string, en:string, ru:string, width:number, height:number}, i:number)=><figure>
+          <a href={path(shot.name)} class="shot"><img src={path(shot.name)} width={shot.width} height={shot.height}
+            alt={shot.en} aria-describedby={"caption-"+i} loading="lazy"/></a>
+          <figcaption>
+            <a href={path(shot.name)} download>{i===0 ? "Desktop" : "Mobile"} · {shot.width} × {shot.height} · WebP ↓</a>
+            <span>{shot.en}</span><span id={"caption-"+i} lang="ru">{shot.ru}</span>
+          </figcaption>
+        </figure>)}
+      </div>
+      <p class="credit">Yople · yople.org · <time datetime={screens.date}>{screens.date}</time> · <a href={links.GitHub+"/tree/"+screens.revision}>Source revision</a></p>
+    </section>
+    <section class="example">
+      <h2><a href={links["Harvest Network"]}>Harvest Network</a></h2>
+      <div class="pair"><p>{copy.en.example}</p><p lang="ru">{copy.ru.example}</p></div>
+      <nav aria-label="Product resources">
+        <a href={links.GitHub}>GitHub</a>
+        <a href={links.ZIP} download>Offline library ZIP</a>
+        <a href={links.API}>Public API</a>
+        <a href={links.Docs}>Documentation</a>
+        <a href="/agents">Connect via MCP</a>
+      </nav>
+      <p class="endpoint-note">MCP · Streamable HTTP · <code>{links.MCP}</code></p>
+    </section>
+    <section class="permissions">
+      <h2>Contact <span lang="ru">Связь со студией</span></h2>
+      <p><a href={"mailto:"+contact}>{contact}</a> · <a href="/legal">Studio details</a> · <a href={links.Credits}>Credits</a></p>
+      <div class="pair"><p>{copy.en.rights}</p><p lang="ru">{copy.ru.rights}</p></div>
+    </section>
+  </article>
+</Layout>
+<style>
+  .press {--gap:clamp(1.25rem,4vw,3.75rem);overflow-wrap:anywhere}
+  .press nav,.byline {display:flex;gap:.55rem 1.4rem;flex-wrap:wrap;font-size:.94rem}
+  .cover,.pair,.reports {display:grid;gap:var(--gap);grid-template-columns:1fr 1fr}
+  .cover {grid-template-columns:minmax(0,1fr) minmax(270px,32%);padding:clamp(2.4rem,5vw,4.2rem) 0 2.1rem;align-items:center}
+  h1 {margin:1.2rem 0 .8rem;font-size:clamp(3rem,6vw,5.1rem);line-height:1.02;letter-spacing:-.054em}
+  h1 span {color:var(--accent)}
+  h2 {font-size:clamp(1.8rem,3vw,2.35rem);margin-bottom:1.2rem}
+  h2 span {font:500 1rem/1.5 var(--sans);letter-spacing:0;color:var(--muted);display:inline-block;margin-left:.4em}
+  .summary {font:400 clamp(1.25rem,2.15vw,1.54rem)/1.4 var(--serif);max-width:34em;margin:0}
+  aside {border:1px solid var(--line);background:var(--wash);border-radius:6px;padding:1.25rem;color:var(--muted);font-size:.87rem}
+  aside p {margin:.85rem 0 .45rem}
+  .cta {background:var(--accent);color:white;display:flex;justify-content:space-between;align-items:center;border-radius:4px;padding:.76rem 1rem;font-size:1rem;text-decoration:none;font-weight:600}
+  .cta:hover {background:var(--ink);color:white}
+  .cta span {font-size:1.35rem;line-height:1}
+  .byline {border-top:1px solid var(--line);justify-content:space-between;padding:1rem 0}
+  .reports,.press>section {padding:2.4rem 0;border-top:1px solid var(--line)}
+  .reports section {scroll-margin:2rem}
+  .reports p,.pair p {max-width:64ch}
+  .reports section:target h2 {text-decoration:underline;text-underline-offset:.16em;text-decoration-color:var(--accent)}
+  .stats p,.credit,.endpoint-note {font-size:.9rem;color:var(--muted);margin:1.25rem 0 0}
+  dl {display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:.75rem;margin:0}
+  dl div {display:flex;flex-direction:column-reverse;padding:.7rem .8rem;background:var(--wash);border-radius:4px}
+  dt,figcaption {font-size:.88rem}
+  dt span,figcaption span {display:block;color:var(--muted);font-size:.84rem}
+  dd {font:500 2rem/1.4 var(--serif);margin:0;color:var(--accent)}
+  .marks,.shots {display:grid;grid-template-columns:2fr 1fr 1fr;gap:1.3rem}
+  figure {margin:0;min-width:0}
+  .plate,.shot {border:1px solid var(--line);border-radius:5px;display:flex;align-items:center;justify-content:center}
+  .plate {height:170px}
+  .marks figure:last-child .plate {background:#a05a41}
+  img {max-width:100%;height:auto;display:block}
+  .shots {grid-template-columns:minmax(0,2.37fr) minmax(0,1fr)}
+  .shot {overflow:hidden}
+  figcaption {margin-top:.8rem}
+  figcaption span {margin-top:.4rem}
+  @media(max-width:760px){
+    .cover,.reports,.pair,.shots {grid-template-columns:1fr}
+    .pair {gap:0}
+    .marks {grid-template-columns:1fr 1fr;gap:.85rem}
+    .marks figure:first-child {grid-column:1/-1}
+    .shot {max-width:100%}
+    .shots figure:last-child .shot {max-width:300px;margin:auto}
+    .plate {height:130px}
+    .reports,.press>section {padding:1.8rem 0}
+    .reports section+section {padding-top:1rem}
+    .press .permissions {padding-bottom:0}
+    h2 span {display:block;margin:.4rem 0 0}
+    .press nav {gap:.9rem 1.1rem}
+  }
+</style>

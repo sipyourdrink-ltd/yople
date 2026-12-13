@@ -28,6 +28,7 @@ const routes = [
   ["/departments/privacy", "departments/privacy.html", ["/departments/privacy.html", "/departments/privacy/"]],
   ["/workflows/seed-to-news-draft", "workflows/seed-to-news-draft.html", ["/workflows/seed-to-news-draft.html", "/workflows/seed-to-news-draft/"]],
   ["/agents", "agents.html", ["/agents.html", "/agents/"]],
+  ["/press/", "press/index.html", ["/press", "/press.html", "/press/index.html"]],
   ["/about", "about.html", ["/about.html", "/about/"]],
   ["/legal", "legal/index.html", ["/legal/", "/legal/index.html", "/legal.html"]],
   ...["privacy", "terms", "attribution"].map(id => [

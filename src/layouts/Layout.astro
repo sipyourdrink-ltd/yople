@@ -4,7 +4,7 @@ import Connect from "../components/Connect.jsx";
 const { title, description, kind = "WebPage", dataPath, markdown, listings=[] } = Astro.props;
 const root = "https://yople.org/";
 const path = Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "").replace(/\/$/, "") || "/";
-const url = new URL(path, root).href;
+const url = new URL(path === "/press" ? "/press/" : path, root).href;
 const full = path === "/" ? title : title + " · Yople";
 const site = {"@type":"WebSite", "@id":root+"#website", name:"Yople", url:root, inLanguage:"en"};
 const page = {"@type":kind,"@id":url+"#page",url,name:title,headline:title,description,
@@ -54,7 +54,7 @@ const menu = [["/","Workflows"],["/departments","Departments"],["/companies","Co
     <footer class="wrap colophon">
       <div><strong>Yople.</strong> Your people. Human or otherwise.</div>
       <nav aria-label="Resources">
-        <a href="/about">About</a><a href="https://docs.yople.org/">Docs</a><a href="https://api.yople.org/">Public API</a><a href="/graphs">Graphs</a><a href="/sops">SOPs</a><a href="/enterprises">Enterprises</a><a href="/roles">Roles</a><a href="/legal">Legal</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/attribution">Credits</a>
+        <a href="/about">About</a><a href="/press/">Press kit</a><a href="https://docs.yople.org/">Docs</a><a href="https://api.yople.org/">Public API</a><a href="/graphs">Graphs</a><a href="/sops">SOPs</a><a href="/enterprises">Enterprises</a><a href="/roles">Roles</a><a href="/legal">Legal</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/attribution">Credits</a>
         <a href="https://github.com/sipyourdrink-ltd/yople">GitHub <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" style="vertical-align:middle"><path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="1.5"/></svg></a>
       </nav>
     </footer>

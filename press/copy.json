@@ -1,0 +1,18 @@
+{
+  "en": {
+    "title": "Yople press kit",
+    "summary": "Yople is an open library of workflows, roles and task graphs for people and AI agents.",
+    "description": "Choose a task to see who handles each step, what evidence they need and when a person must review the work. Readers can try a fictional case, copy a prompt into an assistant or download the library for offline use.",
+    "example": "A grower splits a harvest across several shipments. A buyer checks what arrived. A food bank needs evidence for a public appeal. The Harvest Network graph shows which checks can happen at the same time and who reviews each handoff.",
+    "scope": "Alex Chernysh created Yople at Sip Your Drink in Haifa, Israel. The library is free to read without an account. Yople supplies reference material. Your team or assistant performs the work.",
+    "rights": "Credit Yople · yople.org. The repository contains the license and notices for the software and catalog. Contact the studio about use of logos, screenshots or third-party artwork."
+  },
+  "ru": {
+    "title": "Пресс-кит Yople",
+    "summary": "Yople — открытая библиотека рабочих процессов, ролей и графов задач для людей и ИИ-агентов.",
+    "description": "Выберите задачу, чтобы узнать, кто отвечает за каждый шаг, чем подтвердить результат и когда нужна проверка человеком. Можно разобрать учебный пример, скопировать промпт в своего ИИ-помощника или скачать библиотеку для работы без интернета.",
+    "example": "Фермер распределил урожай по нескольким партиям. Покупатель сверяет поставки. Продовольственному банку нужны подтверждённые данные для сбора пожертвований. Граф Harvest Network показывает, какие проверки можно вести параллельно и кто принимает результат на каждом этапе.",
+    "scope": "Yople создал Алекс Черныш в студии Sip Your Drink в Хайфе, Израиль. Библиотека доступна бесплатно и без регистрации. В ней описан порядок действий. Работу выполняет ваша команда или ваш ИИ-помощник.",
+    "rights": "Подпись к материалам — Yople · yople.org. Лицензия и уведомления для кода и каталога находятся в репозитории. По вопросам использования логотипов, снимков экрана и сторонних иллюстраций обращайтесь в студию."
+  }
+}

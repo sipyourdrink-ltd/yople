@@ -1,0 +1,23 @@
+{
+  "revision": "53270b4db7b76847c6252ff5bd0ee32ca46d0de5",
+  "snapshot": "4382ab0764a4588b3762eb7ce13fc61c14c7829302f0585a11f397a157aeebf4",
+  "date": "2026-12-13",
+  "items": [
+    {
+      "name": "yople-desktop.webp",
+      "source": "https://yople.org/graphs/harvest-network",
+      "width": 1440,
+      "height": 1280,
+      "en": "Harvest Network connects nine steps. People review the output at steps 3, 6 and 9.",
+      "ru": "В графе Harvest Network девять связанных шагов. На шагах 3, 6 и 9 результат проверяет человек."
+    },
+    {
+      "name": "yople-mobile.webp",
+      "source": "https://yople.org/",
+      "width": 780,
+      "height": 1640,
+      "en": "Yople on mobile shows the library counts and a Quick start panel with a Copy prompt button.",
+      "ru": "На мобильной странице Yople видны размеры каталога и панель быстрого старта с кнопкой копирования промпта."
+    }
+  ]
+}

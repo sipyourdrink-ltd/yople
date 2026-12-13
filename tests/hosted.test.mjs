@@ -38,6 +38,7 @@ test("Hosted pages, legacy URLs and referenced files via the production Worker",
   const index = json("index.json");
   const pages = new Map([
     ["/", "index.html"], ["/about", "about.html"], ["/agents", "agents.html"],
+    ["/press/", "press/index.html"],
     ["/roles","roles/index.html"], ["/departments", "departments/index.html"], ["/legal", "legal/index.html"],
     ...["terms", "privacy", "attribution"].map(id => ["/" + id, "legal/" + id + "/index.html"]),
   ]);
@@ -54,7 +55,7 @@ test("Hosted pages, legacy URLs and referenced files via the production Worker",
   }
   const sitemap = await (await get("/sitemap.xml")).text();
   const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]);
-  assert.equal(urls.length, 312);
+  assert.equal(urls.length, 313);
   assert.deepEqual(urls.sort(), [...pages.keys()].map(path => host + path).sort());
   const links = new Map();
   const assets = new Set();
@@ -65,7 +66,7 @@ test("Hosted pages, legacy URLs and referenced files via the production Worker",
     return [plain(gap), plain(check)];
   });
 
-  await t.test("312 canonical HTML responses, static headings and clean local links", async () => {
+  await t.test("313 canonical HTML responses, static headings and clean local links", async () => {
     for (const [path, file] of pages) {
       const response = await get(path);
       assert.equal(response.status, 200, path);
@@ -111,7 +112,7 @@ test("Hosted pages, legacy URLs and referenced files via the production Worker",
   await t.test("every physical HTML and legacy directory URL redirects in one hop", async () => {
     for (const [path, file] of pages) {
       const aliases = new Set(["/" + file]);
-      if (path !== "/") aliases.add(path + "/");
+      if (!path.endsWith("/")) aliases.add(path + "/");
       if (file.endsWith("/index.html")) {
         aliases.add("/" + file.slice(0, -10));
         aliases.add("/" + file.slice(0, -11));

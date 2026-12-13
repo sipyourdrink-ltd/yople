@@ -21,6 +21,8 @@ const pages = new Map([
 ]);
 
 function pageFor(path) {
+  if (["/press", "/press/", "/press.html", "/press/index.html"].includes(path))
+    return ["/press/", "press/index.html"];
   // Only normalize known page names. Dotted assets and JSON APIs stay literal.
   let clean = path.replace(/\/$/, "").replace(/\.html$/, "").replace(/\/index$/, "");
   clean = clean.replace(/^\/legal\/(privacy|terms|attribution)$/, "/$1") || "/";
@@ -103,11 +105,18 @@ export default {
       headers.append("Link", '<' + canonical + path + '.md>; rel="alternate"; type="text/markdown"');
     if (key.endsWith(".md")) {
       headers.set("Content-Type", "text/markdown; charset=utf-8");
-      if (key.includes("/"))
+      if (key.includes("/") && !key.startsWith("press/"))
         headers.append("Link", '<' + canonical + '/' + key.slice(0, -3) + '>; rel="alternate"; type="text/html"');
     }
     if (key.endsWith(".html")) headers.set("Content-Type", "text/html; charset=utf-8");
     if (key.endsWith(".json") && !catalog) headers.set("content-type", "application/json; charset=utf-8");
+    if (key.startsWith("press/")) {
+      if (key.endsWith(".webp")) headers.set("Content-Type", "image/webp");
+      if (key.endsWith(".svg")) headers.set("Content-Type", "image/svg+xml");
+      if (key.endsWith(".png")) headers.set("Content-Type", "image/png");
+      if (key.endsWith(".zip")) headers.set("Content-Type", "application/zip");
+      if (key.endsWith(".sha256") || key.endsWith("SHA256SUMS")) headers.set("Content-Type", "text/plain; charset=utf-8");
+    }
     if (key.endsWith(".zip")) headers.set("Content-Disposition", 'attachment; filename="' + key.split("/").pop() + '"');
     if (key.startsWith("_astro/")) headers.set("Cache-Control", "public, max-age=31536000, immutable, no-transform");
     if (url.hostname !== "yople.org" || path.startsWith("/answers/") ||
