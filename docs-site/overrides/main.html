@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block extrahead %}
+  {{ super() }}
+  <link rel="service-desc" type="application/json" href="https://api.yople.org/openapi.json">
+  <link rel="index" type="text/plain" href="{{ 'llms.txt' | url }}">
+  {% if page and page.file and page.file.src_uri %}
+    <link rel="alternate" type="text/markdown" href="{{ page.file.src_uri | url }}">
+  {% endif %}
+{% endblock %}
+{% block content %}
+  {% if page and page.file and page.file.src_uri %}
+    <div class="manual-meta">
+      <a href="https://yople.org/">Yople library</a>
+      <a href="{{ page.file.src_uri | url }}">View Markdown</a>
+    </div>
+  {% endif %}
+  {{ super() }}
+{% endblock %}

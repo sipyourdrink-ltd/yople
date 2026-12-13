@@ -1,0 +1,11 @@
+{
+  "name": "yople-api",
+  "main": "../build/api.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "no_bundle": true,
+  "observability": { "enabled": false },
+  "routes": [{ "pattern": "api.yople.org", "custom_domain": true }],
+  "ratelimits": [{ "name": "RATE", "namespace_id": "120171", "simple": { "limit": 60, "period": 60 } }]
+}

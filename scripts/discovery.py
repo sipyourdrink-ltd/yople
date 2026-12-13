@@ -288,6 +288,8 @@ def guide(root, groups, cards):
         f"- [File index and digests]({root}index.json)",
         f"- [Connect an agent]({root}agents)",
         f"- [Hosted MCP endpoint]({root}mcp) for read-only catalogue access with an MCP client.",
+        "- [Documentation](https://docs.yople.org/llms.txt)",
+        "- [Public search, bundles and graph plans](https://api.yople.org/openapi.json)",
         f"- [Read-only OpenAPI description]({root}openapi.json)",
         f"- [Workflow text without answer keys]({root}llms-full.txt)",
         f"- [Project source]({SOURCE})",

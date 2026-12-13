@@ -18,8 +18,12 @@ const totals = [
       <p class="lede">Choose a workflow or build a team. See who does what, what to check and when to stop.</p>
     </div>
     <aside class="register" aria-label="Library totals">
-      {totals.map(([n,text,href])=><a href={href}><b>{n}</b><span>{text}</span><span aria-hidden="true"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" style="vertical-align:middle"><path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="1.5"/></svg></span></a>)}
+      {totals.map(([n,text,href])=><a href={href}><b>{n}</b>{text}</a>)}
     </aside>
+    <figure class="briefing">
+      <img src="/illustrations/the-briefing.svg" width="529" height="402" loading="eager" fetchpriority="high"
+        alt="Alice and a circle of birds listen as the Mouse presents a two-branch workflow."/>
+    </figure>
   </section>
   <QuickStart client:load/>
   <noscript><p>Search needs JavaScript. All records are available in the <a href="/departments">department directory</a>.</p></noscript>

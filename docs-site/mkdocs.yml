@@ -1,0 +1,70 @@
+site_name: Yople
+site_url: https://docs.yople.org/
+site_author: Alex Chernysh
+site_description: Find a workflow, assemble a team and check what an AI agent can draft before human review.
+docs_dir: content
+use_directory_urls: true
+copyright: Yople &middot; <a href="https://yople.org/attribution">Apache 2.0 and credits</a>
+theme:
+  name: material
+  language: en
+  custom_dir: overrides
+  logo: assets/yople.svg
+  favicon: assets/yople.svg
+  font: false
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Use dark theme
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Use light theme
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+extra_css:
+  - assets/guide.css
+plugins:
+  - search:
+      lang: en
+hooks:
+  - publish.py
+markdown_extensions:
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+nav:
+  - Home: index.md
+  - Get started:
+      - First workflow: start.md
+      - Claude and MCP: agents.md
+      - Offline use: offline.md
+  - Teams:
+      - Compose an enterprise: compose.md
+      - Check the next task: readiness.md
+  - Reference:
+      - Public API: api.md
+      - Catalog records: records.md
+      - Verification and limits: verification.md
+  - Open Yople: https://yople.org/
+  - API explorer: https://api.yople.org/
+  - GitHub: https://github.com/sipyourdrink-ltd/yople

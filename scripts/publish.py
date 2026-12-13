@@ -2,6 +2,7 @@
 import json
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 from build import ROOT, manifest
@@ -43,5 +44,6 @@ for name, src in sources.items():
     dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(src, dest)
 subprocess.run(["node", "scripts/notices.mjs"], check=True, cwd=ROOT)
+subprocess.run([sys.executable, "-B", "docs-site/build.py", str(dist / "manual")], check=True, cwd=ROOT)
 manifest(dist)
 print(f"Published {len(actual)} pages alongside the offline ZIP")

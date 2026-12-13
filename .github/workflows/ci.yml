@@ -56,6 +56,8 @@ jobs:
           python -m pip check
       - name: Check the offline reader before replacing it with the hosted site
         run: python -B -m unittest discover -s tests -v
+      - name: Install the documentation toolchain
+        run: python -m pip install -r docs-site/requirements.txt
       - name: Install locked site dependencies
         run: npm ci --ignore-scripts
       - name: Build and test the Astro site and Worker
@@ -94,6 +96,8 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: "24.24.0"
+      - name: Install the documentation toolchain
+        run: python -m pip install -r docs-site/requirements.txt
       - name: Install locked site dependencies
         run: npm ci --ignore-scripts
       - name: Compare clean builds under different hash seeds
@@ -102,12 +106,14 @@ jobs:
         run: |
           PYTHONHASHSEED=1 npm run build
           python -B scripts/verify_dist.py
+          mv build/api.mjs "$RUNNER_TEMP/first-api.mjs"
           mv dist "$RUNNER_TEMP/first-build"
           rm -rf -- .astro site
           PYTHONHASHSEED=2 npm run build
           digest=$(python -B scripts/verify_dist.py)
           test "$digest" = "$TESTED"
           diff -qr "$RUNNER_TEMP/first-build" dist
+          cmp "$RUNNER_TEMP/first-api.mjs" build/api.mjs
           git diff --exit-code HEAD
       - name: Archive only verified output including .well-known metadata
         id: archive

@@ -4,7 +4,7 @@
 
 An open library of **171 workflows, 50 roles, 16 operating procedures and 183 scenarios** across **32 departments**. Pick a task, see who owns each step, check what should stop the work and try a fictional case before giving it to a team. Use one file, keep a complete offline copy or connect an AI client.
 
-[Browse Yople](https://yople.org/) · [Download ZIP](https://yople.org/yople.zip) · [API & MCP](https://yople.org/agents) · [Source and credits](ATTRIBUTION.md)
+[Browse Yople](https://yople.org/) · [Documentation](https://docs.yople.org/) · [Public API](https://api.yople.org/) · [Download ZIP](https://yople.org/yople.zip) · [API & MCP](https://yople.org/agents) · [Source and credits](ATTRIBUTION.md)
 
 ## Start with a team
 
@@ -13,6 +13,15 @@ Choose one of [seven virtual companies](https://yople.org/companies) or [build a
 For Claude, add a custom connector with the public URL `https://yople.org/mcp` and no sign-in. In Claude Code run `claude mcp add --transport http yople https://yople.org/mcp`. The optional [Yople skill](https://yople.org/yople-skill.zip) contains [instructions only](https://yople.org/SKILL.md). Yople is an independent project.
 
 Try asking your assistant to find the Harvest Network graph, identify the first parallel steps, name the expected evidence and stop before the first review. No installation is needed for clients that can read the [public library](https://yople.org/library.json). The [ten pilot workflows](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/pilot.md) include paired synthetic checks.
+
+## Read a graph over HTTP
+
+The [public API](https://api.yople.org/) serves a verified snapshot at the edge. Search all six collections and read a graph plan or its full bundle without a key. Use public keywords only. See [examples and limits](https://docs.yople.org/api/) or import [OpenAPI](https://api.yople.org/openapi.json).
+
+```sh
+curl -fsS 'https://api.yople.org/v1/search?q=harvest&kind=graph'
+curl -fsS https://api.yople.org/v1/graphs/harvest-network/plan
+```
 
 ## Try one task
 
@@ -51,6 +60,7 @@ The site and adapters rank short queries differently. The two included 24-query 
 Use Node 24.24 and Python 3.12 to build the complete site.
 
 ```sh
+python -m pip install -r docs-site/requirements.txt
 npm ci --ignore-scripts
 npm run build
 npm test

@@ -1,0 +1,77 @@
+# Read the public API
+
+[Open the API in a browser](https://api.yople.org/) for help or import the [OpenAPI description](https://api.yople.org/openapi.json). The service is read-only and requires no API key. Use public search terms and IDs. Keep project data on your own machine.
+
+## Find a graph
+
+```sh
+curl -fsS 'https://api.yople.org/v1/search?q=harvest&kind=graph&limit=5&offset=0'
+```
+
+Choose the entry with ID `harvest-network`. Use its canonical `url` to cite the source. For a schedule, fetch the plan.
+
+```sh
+curl -fsS https://api.yople.org/v1/graphs/harvest-network/plan
+```
+
+Read `local_draft_waves` alongside `requires_review_or_waits`. The plan describes dependencies assuming required inputs are present. [Check actual readiness locally](readiness.md).
+
+## Choose a response
+
+| GET path | Result |
+| --- | --- |
+| `/` | Browser help or discovery with `Accept: application/json` |
+| `/v1` | Versioned entry point |
+| `/v1/health` | Service status |
+| `/v1/search` | Search across the library with optional `kind` |
+| `/v1/{collection}` | Browse a single collection |
+| `/v1/{collection}/{id}` | One record with metadata, or Markdown on request |
+| `/v1/{collection}/{id}/bundle` | Record with related material in one response |
+| `/v1/graphs/{id}/plan` | Draft schedule, inputs, nodes and reviews |
+
+Use a [singular kind and plural collection](records.md). To read a single card as text, request Markdown explicitly.
+
+```sh
+curl -fsS -H 'Accept: text/markdown' \
+  https://api.yople.org/v1/workflows/lot-trace-reconstruction
+```
+
+## Fetch a complete example
+
+This Python example requests the graph once and prints references to the material it uses.
+
+```python
+import json
+from urllib.request import urlopen
+
+url = "https://api.yople.org/v1/graphs/harvest-network/bundle"
+with urlopen(url, timeout=15) as response:
+    bundle = json.load(response)
+print(bundle["snapshot"], bundle["url"])
+for item in bundle["related"]:
+    print(item["kind"], item["id"], item["url"])
+```
+
+JSON detail responses include `kind`, `id`, `data`, `url`, `sha256` and `snapshot`. The digest identifies the [underlying source file](verification.md). Preserve the source URL and snapshot when saving results.
+
+## Page through results
+
+List responses include `items`, `total`, `limit`, `offset`, `next_offset` and `snapshot`. Keep your filters fixed, follow `next_offset` until it is null and restart if the snapshot changes.
+
+- Keep `q` to 120 characters or fewer.
+- Request 1 to 25 items per page. The default is 10.
+- Use an offset from 0 to 1000. For bulk access, [download the archive](offline.md).
+
+## Handle limits
+
+Use GET, HEAD or OPTIONS. For MCP requests, use the [separate connector](agents.md). Cache repeated reads locally. Plan for approximately 60 requests per minute per IP at each edge location. Clients on a shared network may share the limit.
+
+On HTTP 429, wait for `Retry-After` before trying again. For a 400, check the query and bounds. For a 404, copy the ID and collection from the current catalog. Avoid repeated retries on persistent failures.
+
+## Read these docs programmatically
+
+Fetch the [page directory](https://docs.yople.org/llms.txt) or the [full manual](https://docs.yople.org/llms-full.txt) as plain text. Each page links to its original Markdown. Request a single guide directly if you only need one example.
+
+```sh
+curl -fsS -H 'Accept: text/markdown' https://docs.yople.org/readiness/
+```
