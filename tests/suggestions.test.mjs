@@ -7,7 +7,7 @@ const entry = (id, title, kind = "workflow") => ({ id, title, kind });
 const blue = entry("tulip", "Azure");
 const red = entry("iris", "Coral");
 const green = entry("fern", "Green");
-const suggestion = entry("file-review", "Folder collision");
+const suggestion = entry("delta", "Folder collision");
 const ask = "Compare azure coral green папки совпадение";
 
 test("partial additions preserve original order, stop at three and abstain on ties", () => {
@@ -43,7 +43,10 @@ test("do not expand shopping, rentals or editorial adjectives into unrelated pro
     "Which venue has a free проектор for twenty минут",
     "Как поменять название папки при совпадении имен",
     "Где искать проектор на несколько минут",
-    "Сколько стоит сравнить две папки на совпадение имен"
+    "Сколько стоит сравнить две папки на совпадение имен",
+    "Сравнить две папки на совпадение расцветки при наличии товара",
+    "Сравнить две папки на совпадение рисунка и проверить скидки",
+    "Compare nearby suppliers for папки with совпадающими labels"
   ]) assert.deepEqual(find(question).rows, [], question);
 });
 
@@ -52,4 +55,9 @@ test("object overlap needs a comparison and transaction cues veto additional sug
   assert.deepEqual(find("У папки есть совпадение в журнале").rows, []);
   assert.deepEqual(find("Сравнить две папки на совпадение имен").rows, [suggestion]);
   assert.deepEqual(find("Сколько стоит сравнить две папки на совпадение имен").rows, []);
+});
+
+test("a generic comparison of related objects does not imply a procedure", () => {
+  const find = createSearch([entry("storage","File folder")]);
+  assert.deepEqual(find("Сравнить файлы и папки по размеру").rows, []);
 });

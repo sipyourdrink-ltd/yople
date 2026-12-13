@@ -69,17 +69,8 @@ localization translat перев
 page страниц
 blank пуст
 print печат
-image photo фото
-resolution разрешен
-pixel пиксел
-order заказ
-pack упаков
-supplier поставщик
-box короб
 projector проектор
 overlap одновремен
-agenda повестк
-minute минут
 revision редакция редакцию редакции редакций редакцие
 send рассыл разосла отправ
 obsolete outdated устар`.split("\n").map(line => line.split(" "));
@@ -95,7 +86,11 @@ const checkIntent = [
 const transaction = [
   "buy", "rent", "book", "reserv", "purchas", "price", "cost", "hire", "order", "shop",
   "купи", "купл", "покуп", "стоит", "стоим", "аренд", "прокат", "заказа", "закаж",
-  "достав", "брони", "магазин", "прода", "курьер", "плату"
+  "bought", "discount", "coupon", "retail", "sale", "sell", "stock", "available", "availability",
+  "near", "local", "venue", "where", "provider", "pickup", "deliver", "service", "supplier", "vendor",
+  "достав", "брони", "магазин", "прода", "курьер", "плату", "цен", "расцен", "платн",
+  "скид", "наличи", "акци", "заброни", "поблизости", "рядом", "ближайш", "где", "город",
+  "район", "местн", "услуг", "пункт", "салон", "выгод", "дешев", "дорог", "предложен"
 ];
 function containsPrefix(terms, prefixes) {
   return prefixes.some(prefix => terms.some(term => term.startsWith(prefix)));
@@ -105,11 +100,17 @@ function supplement(partial, terms, pool) {
   if (partial.length >= 3 || !containsPrefix(terms, checkIntent) || containsPrefix(terms, transaction)) return;
   const groups = cues.filter(group => containsPrefix(terms, group));
   if (groups.length < 2) return;
+  // Require evidence of the specific operation beyond a pair of generic nouns.
+  // A comparison verb says nothing about what kind of comparison is needed.
+  const evidence = ["blocker", "cycle", "failure", "sign", "edit", "collision", "independent",
+    "reprint", "move", "proof", "localization", "blank", "overlap", "obsolete", "revision"];
   let best, high = 1;
   for (const doc of pool) {
     const matches = ([prefix]) => doc.heading.some(w => w.startsWith(prefix)) ||
       doc.description.some(w => w.startsWith(prefix));
-    const count = groups.filter(matches).length;
+    const shared = groups.filter(matches);
+    if (!shared.some(([key]) => evidence.includes(key))) continue;
+    const count = shared.length;
     if (count > high) {
       high = count;
       best = doc;
