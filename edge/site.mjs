@@ -24,6 +24,12 @@ function pageFor(path) {
   // Only normalize known page names. Dotted assets and JSON APIs stay literal.
   let clean = path.replace(/\/$/, "").replace(/\.html$/, "").replace(/\/index$/, "");
   clean = clean.replace(/^\/legal\/(privacy|terms|attribution)$/, "/$1") || "/";
+  const localized = /^\/(ru|zh-hans|hi)(\/agents)?$/i.exec(clean);
+  if (localized) {
+    const prefix = localized[1].toLowerCase();
+    return localized[2] ? ["/" + prefix + "/agents", prefix + "/agents.html"] :
+      ["/" + prefix + "/", prefix + "/index.html"];
+  }
   if (pages.has(clean)) return [clean, pages.get(clean)];
   if (/^\/(departments|workflows|roles|graphs|sops|companies|enterprises)\/[a-z0-9]+(-[a-z0-9]+)*$/.test(clean))
     return [clean, clean.slice(1) + ".html"];

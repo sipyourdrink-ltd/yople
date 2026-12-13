@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Check, Copy, ArrowUpRight } from "lucide-react";
 import "./QuickStart.css";
+import en from "../i18n/en.json";
 
 const endpoint = "https://yople.org/mcp";
 const command = "claude mcp add --transport http yople " + endpoint;
-const tabs = ["Agent prompt", "Claude Code", "MCP URL"];
+
 
 function promptFor(section, id) {
   const kind = {roles:"role", workflows:"workflow", companies:"company", enterprises:"enterprise", graphs:"graph", sops:"sop"}[section];
@@ -23,7 +24,7 @@ function promptFor(section, id) {
   ].join("\n\n");
 }
 
-function CopyPanel({ text, label, hint, prompt = false }) {
+function CopyPanel({ text, label, hint, prompt = false, labels }) {
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState("");
   const field = useRef(null);
@@ -52,15 +53,15 @@ function CopyPanel({ text, label, hint, prompt = false }) {
     {hint && <div className="quick-hint">{hint}</div>}
     {prompt && <button type="button" className="quick-view" aria-expanded={open}
       aria-controls="quick-text" onClick={() => {setOpen(!open); setStatus("");}}>
-      {open ? "Hide prompt" : "View prompt"}
+      {open ? labels.hide : labels.view}
     </button>}
     <button type="button" className="quick-action" onClick={copy}>
       {status === "copied" ? <Check size={16} aria-hidden/> : <Copy size={16} aria-hidden/>}
-      <span role="status">{status === "copied" ? "Copied" : label}</span>
+      <span role="status">{status === "copied" ? labels.copied : label}</span>
     </button>
     <div id="quick-text" hidden={!open} className="quick-full">
-      {status === "manual" && <p role="status">Copy the selected text with Ctrl+C or ⌘C.</p>}
-      <textarea ref={field} aria-label={prompt ? "Agent prompt" : label} value={text} spellCheck={false}
+      {status === "manual" && <p role="status">{labels.manual}</p>}
+      <textarea ref={field} aria-label={prompt ? labels.tabs[0] : label} value={text} spellCheck={false}
         rows={prompt ? 11 : 2} readOnly onFocus={e => e.target.select()}/>
     </div>
   </div>;
@@ -68,11 +69,12 @@ function CopyPanel({ text, label, hint, prompt = false }) {
 
 export function RecordPrompt({section, id}) {
   return <div className="quick-record">
-    <CopyPanel prompt text={promptFor(section, id)} label="Copy prompt"/>
+    <CopyPanel prompt text={promptFor(section, id)} labels={en.quick} label={en.quick.actions[0]}/>
   </div>;
 }
 
-export default function QuickStart() {
+export default function QuickStart({labels, guide}) {
+  const tabs = labels.tabs;
   const [tab, setTab] = useState(0);
   const refs = useRef([]);
   function navigate(event) {
@@ -83,21 +85,21 @@ export default function QuickStart() {
     refs.current[next].focus();
     setTab(next);
   }
-  const values = [promptFor(), command, endpoint];
+  const values = [labels.prompt || promptFor(), command, endpoint];
   return <section className="quick" aria-labelledby="quick-heading">
     <div className="quick-top">
-      <h2 id="quick-heading">Quick start</h2>
-      <div role="tablist" aria-label="How to use Yople" onKeyDown={navigate}>
+      <h2 id="quick-heading">{labels.start}</h2>
+      <div role="tablist" aria-label={labels.usage} onKeyDown={navigate}>
         {tabs.map((name, i) => <button key={name} type="button" id={"quick-tab-" + i} role="tab"
           ref={el => { refs.current[i] = el; }} aria-controls="quick-panel" aria-selected={tab === i}
           tabIndex={tab === i ? 0 : -1} onClick={() => setTab(i)}>{name}</button>)}
       </div>
-      <a href="/agents">Setup guide <ArrowUpRight size={14} aria-hidden/></a>
+      <a href={guide}>{labels.guide} <ArrowUpRight size={14} aria-hidden/></a>
     </div>
     <div id="quick-panel" role="tabpanel" aria-labelledby={"quick-tab-" + tab}>
-      <CopyPanel key={tab} prompt={tab === 0} text={values[tab]} label={["Copy prompt", "Copy command", "Copy URL"][tab]}
-        hint={tab === 0 ? "Paste into Claude, ChatGPT or another assistant with web access. No setup required." :
-          <code>{values[tab]}</code>}/>
+      <CopyPanel key={tab} prompt={tab === 0} text={values[tab]} labels={labels} label={labels.actions[tab]}
+        hint={tab === 0 ? labels.hint :
+          <code lang="en">{values[tab]}</code>}/>
     </div>
     <noscript><pre>{values[0]}</pre></noscript>
   </section>;

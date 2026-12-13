@@ -29,6 +29,10 @@ for name in ("companies", "enterprises", "graphs", "sops"):
         slug = name + "/" + row["id"].lower()
         expected.add(slug + ".html")
         extra_paths.append(slug)
+for prefix in ("ru", "zh-hans", "hi"):
+    pages[prefix + ".html"] = prefix + "/index.html"
+    expected.update((prefix + "/index.html", prefix + "/agents.html"))
+    extra_paths.extend((prefix + "/", prefix + "/agents"))
 sitemap = dist / "sitemap.xml"
 extra = "".join(f"  <url><loc>https://yople.org/{path}</loc></url>\n" for path in extra_paths)
 sitemap.write_text(sitemap.read_text().replace("</urlset>", extra + "</urlset>"))

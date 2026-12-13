@@ -1,0 +1,45 @@
+---
+import Layout from "../layouts/Layout.astro";
+import QuickStart from "../components/QuickStart.jsx";
+import Directory from "../components/Directory.jsx";
+import {items,index} from "../lib/catalog.js";
+import {companies, enterprises, graphs} from "../lib/organizations.js";
+import {entryURL} from "../i18n/routes.js";
+import {translationsByLanguage} from "../i18n/text.js";
+const {lang="en"} = Astro.props;
+const {nav,home,quick,search,departments} = translationsByLanguage[lang];
+const description = home.description.replace("{workflows}", String(items.length)).replace("{departments}",String(index.departments.length));
+const totals = [
+  [items.length,nav.workflows,"#query"], [companies.length,nav.companies,"/companies"],
+  [index.roles.length,nav.roles,"/roles"], [enterprises.length,nav.enterprises,"/enterprises"],
+  [index.sops.length,nav.sops,"/sops"], [graphs.length,nav.graphs,"/graphs"],
+];
+---
+<Layout {lang} title={home.title} {description} dataPath="/index.json" kind="CollectionPage">
+  <section class="intro">
+    <div>
+      <p class="eyebrow"><span class="stamp"></span>{home.eyebrow}</p>
+      <h1>{home.headline}<br/><em>{home.second}</em></h1>
+      <p class="lede">{home.lede}</p>
+    </div>
+    <aside class="register" aria-label={home.totals}>
+      {totals.map(([n,text,href])=><a href={href}>{lang==="en" ? <Fragment><b>{n}</b>{text}</Fragment> : <Fragment>{text}<b>{n}</b></Fragment>}</a>)}
+    </aside>
+    <figure class="briefing">
+      <img src="/illustrations/the-briefing.svg" width="529" height="402" loading="eager" fetchpriority="high"
+        alt={home.alt}/>
+    </figure>
+  </section>
+  <QuickStart client:load labels={quick} guide={entryURL(lang,true)}/>
+  <noscript><p>{home.noscript} <a href="/departments" hreflang="en">{home.directory}</a>.</p></noscript>
+  <Directory client:load {items} labels={search} {lang} {departments}/>
+  <script>
+    // Continue to support bookmarks created by the original offline reader.
+    const id = location.hash.slice(1);
+    if (id && !document.getElementById(id) && /^[a-z0-9-]+$/.test(id)) {
+      const r = await fetch("/index.json").catch(() => null);
+      if (r?.ok && (await r.json()).workflows.some((row:{id:string})=>row.id===id))
+        location.replace("/workflows/"+id);
+    }
+  </script>
+</Layout>

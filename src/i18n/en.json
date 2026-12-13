@@ -1,0 +1,95 @@
+{
+  "nav": {
+    "skip": "Skip to content",
+    "home": "Yople home",
+    "sections": "Site navigation",
+    "workflows": "Workflows",
+    "departments": "Departments",
+    "companies": "Companies",
+    "agents": "API & MCP",
+    "zip": "Download ZIP",
+    "resources": "Resources",
+    "about": "About",
+    "docs": "Docs",
+    "api": "Public API",
+    "graphs": "Graphs",
+    "sops": "SOPs",
+    "enterprises": "Enterprises",
+    "roles": "Roles",
+    "legal": "Legal",
+    "terms": "Terms",
+    "privacy": "Privacy",
+    "credits": "Credits",
+    "language": "Language",
+    "remember": "Saved language",
+    "tag": "Your people. Human or otherwise.",
+    "notice": "Catalog entries, downloads and documentation are in English."
+  },
+  "home": {
+    "title": "Yople. Your people. Human or otherwise.",
+    "description": "Browse {workflows} workflows across {departments} departments. Build a virtual company with people, AI agents, procedures and dependency graphs.",
+    "eyebrow": "Open workflow library",
+    "headline": "Your people.",
+    "second": "Human or otherwise.",
+    "lede": "Choose a workflow or build a team. See who does what, what to check and when to stop.",
+    "totals": "Library totals",
+    "alt": "Alice and a circle of birds listen as the Mouse presents a two-branch workflow.",
+    "noscript": "Search needs JavaScript. All records are available in the",
+    "directory": "department directory"
+  },
+  "quick": {
+    "start": "Quick start",
+    "tabs": [
+      "Agent prompt",
+      "Claude Code",
+      "MCP URL"
+    ],
+    "usage": "How to use Yople",
+    "guide": "Setup guide",
+    "actions": [
+      "Copy prompt",
+      "Copy command",
+      "Copy URL"
+    ],
+    "hint": "Paste into Claude, ChatGPT or another assistant with web access. No setup required.",
+    "view": "View prompt",
+    "hide": "Hide prompt",
+    "copied": "Copied",
+    "manual": "Copy the selected text with Ctrl+C or ⌘C."
+  },
+  "connect": {
+    "connect": "Connect",
+    "close": "Close",
+    "notice": "Read-only · No API key",
+    "title": "Connect your agent",
+    "body": "Add a custom connector in Claude or use Streamable HTTP in another MCP client.",
+    "try": "Try “Find the Harvest Network graph. Which steps need a person?” Use public keywords only.",
+    "skill": "Download the Claude skill",
+    "setup": "API and offline setup",
+    "manual": "Select the text to copy"
+  },
+  "search": {
+    "directory": "Workflow directory",
+    "submit": "Open first result",
+    "label": "Search workflows",
+    "placeholder": "Search workflows or roles",
+    "clear": "Clear search",
+    "filter": "Filter by department",
+    "all": "All departments",
+    "count": {
+      "one": "{n} workflow",
+      "other": "{n} workflows"
+    },
+    "department": "Department",
+    "steps": "Steps",
+    "stepCount": {
+      "one": "{n} step",
+      "other": "{n} steps"
+    },
+    "empty": "No workflows match these filters.",
+    "reset": "Clear filters",
+    "more": "Show more",
+    "help": "Try an English keyword like “AI news” or choose a department."
+  },
+  "departments": {}
+}

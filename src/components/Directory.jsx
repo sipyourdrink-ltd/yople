@@ -6,7 +6,7 @@ const pageSize = 12;
 const featured = ["agent-delegation-boundaries", "seed-to-news-draft"];
 const aliases = new Map();
 for (const group of [
-  "ai ии בינה מלאכותית", "news article новости новость статья статью статьи חדשות כתבה",
+  "ai ии एआई 人工智能 בינה מלאכותית", "news समाचार 新闻 article новости новость статья статью статьи חדשות כתבה",
   "agent agents agentic multiagent multiagents агент агенты агентов мультиагенты סוכן סוכנים",
   "governance oversight управление надзор ממשל פיקוח", "draft черновик טיוטה",
   "review reviews проверка проверить בדיקה", "legal law право юристы юридический משפטי משפט",
@@ -22,7 +22,9 @@ for (const group of [
 }
 
 function terms(text) {
-  return new Set((text.toLowerCase().match(/[\p{L}\p{N}]+/gu) || []).map(w => aliases.get(w) ?? w));
+  // Chinese keywords may have no spaces. Keep Devanagari vowel marks attached.
+  const separated = text.toLowerCase().replace(/(人工智能|新闻)/gu, " $1 ");
+  return new Set((separated.match(/[\p{L}\p{M}\p{N}]+/gu) || []).map(w => aliases.get(w) ?? w));
 }
 
 function label(id) {
@@ -59,7 +61,10 @@ function matches(index, query, department) {
   return hits.sort((a, b) => b.score - a.score).map(hit => hit.item);
 }
 
-export default function Directory({ items }) {
+export default function Directory({ items, labels, lang, departments }) {
+  const plural = useMemo(() => new Intl.PluralRules(lang), [lang]);
+  const phrase = (forms, n) => (forms[plural.select(n)] || forms.other).replace("{n}", String(n));
+  const departmentName = id => departments[id] || label(id);
   const input = useRef(null);
   const [query, setQuery] = useState("");
   const [department, setDepartment] = useState("");
@@ -92,15 +97,16 @@ export default function Directory({ items }) {
   }
 
   return (
-    <section className="directory" aria-label="Workflow directory">
+    <section className="directory" aria-label={labels.directory}>
+      {lang!=="en" && <p className="search-hint"><span lang="en">English</span> {labels.help}</p>}
       <form className="dir-filters" role="search" onSubmit={submit}>
         <div className="dir-search">
-          <button type="submit" aria-label="Open first result" disabled={!results.length}>
+          <button type="submit" aria-label={labels.submit} disabled={!results.length}>
             <Search size={21} strokeWidth={1.6} aria-hidden="true" />
           </button>
-          <input id="query" type="search" dir="auto" aria-label="Search workflows"
+          <input id="query" type="search" dir="auto" aria-label={labels.label}
             autoComplete="off" aria-keyshortcuts="/" aria-controls="results"
-            placeholder="Search workflows or roles" value={query}
+            placeholder={labels.placeholder} value={query}
             onChange={event => { setQuery(event.target.value); setLimit(pageSize); }}
             onKeyDown={event => {
               if (event.key !== "Escape" || event.nativeEvent.isComposing) return;
@@ -109,44 +115,44 @@ export default function Directory({ items }) {
               else input.current.blur();
             }}
             ref={input} />
-          {query ? <button type="button" aria-label="Clear search" onClick={clear}>
+          {query ? <button type="button" aria-label={labels.clear} onClick={clear}>
             <X size={17} aria-hidden="true" />
           </button> : <kbd aria-hidden="true">/</kbd>}
         </div>
         <div className="dir-dept">
-          <select id="department" aria-label="Filter by department" aria-controls="results" value={department}
+          <select id="department" aria-label={labels.filter} aria-controls="results" value={department}
             onChange={event => { setDepartment(event.target.value); setLimit(pageSize); }}>
-            <option value="">All departments</option>
-            {index.departments.map(d => <option key={d} value={d}>{label(d)}</option>)}
+            <option value="">{labels.all}</option>
+            {index.departments.map(d => <option key={d} value={d}>{departmentName(d)}</option>)}
           </select>
           <ChevronDown size={16} strokeWidth={1.7} aria-hidden="true" />
         </div>
       </form>
 
       <div className="dir-head">
-        <span role="status" aria-live="polite">{results.length} {results.length === 1 ? "workflow" : "workflows"}</span>
-        <span>Department</span><span>Steps</span>
+        <span role="status" aria-live="polite">{phrase(labels.count, results.length)}</span>
+        <span>{labels.department}</span><span>{labels.steps}</span>
       </div>
       <ol id="results" className="dir-list">
         {results.slice(0, limit).map((item, i) => (
           <li key={item.id}>
-            <a href={"/workflows/" + item.id}>
+            <a href={"/workflows/" + item.id} hrefLang="en">
               <span className="dir-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-              <span className="dir-title">{item.title}</span>
-              <span className="dir-area">{label(department || item.departments[0])}</span>
-              <span className="dir-count">{item.stages}<span> steps</span></span>
+              <span className="dir-title" lang="en">{item.title}</span>
+              <span className="dir-area">{departmentName(department || item.departments[0])}</span>
+              <span className="dir-count"><b aria-hidden="true">{item.stages}</b><span>{phrase(labels.stepCount,item.stages)}</span></span>
               <ArrowUpRight size={17} strokeWidth={1.6} aria-hidden="true" />
             </a>
           </li>
         ))}
       </ol>
       {!results.length && <div className="dir-empty">
-        No workflows match these filters.{" "}
-        <button type="button" onClick={() => { setDepartment(""); clear(); }}>Clear filters</button>
+        {labels.empty} {labels.help}{" "}
+        <button type="button" onClick={() => { setDepartment(""); clear(); }}>{labels.reset}</button>
       </div>}
       {limit < results.length && <button type="button" className="dir-more" aria-controls="results"
         onClick={() => setLimit(limit + pageSize)}>
-        Show more <ArrowDown size={15} aria-hidden="true" />
+        {labels.more} <ArrowDown size={15} aria-hidden="true" />
       </button>}
     </section>
   );

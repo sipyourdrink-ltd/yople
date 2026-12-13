@@ -1,0 +1,59 @@
+---
+import {entryURL, languages, locales} from "../i18n/routes.js";
+const {lang,agents,labels} = Astro.props;
+---
+<details class="language-menu">
+  <summary aria-label={labels.language+" · "+languages[lang].name}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="17" height="17" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>
+    </svg>
+    {languages[lang].name}
+  </summary>
+  <div>
+    {locales.map(key => <a href={entryURL(key,agents)} data-language={key} lang={key} hreflang={key}
+      aria-current={key===lang?"page":undefined}>{languages[key].name}<span hidden lang={lang}>{labels.remember}</span></a>)}
+  </div>
+</details>
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>(".language-menu");
+  if (menu) {
+    const key = "yople.language";
+    const links = Array.from(menu.querySelectorAll<HTMLAnchorElement>("a[data-language]"));
+    function displayChoice() {
+      let chosen = "";
+      try { chosen = localStorage.getItem(key) || ""; } catch { /* Browsing without storage is supported. */ }
+      for (const link of links) {
+        link.querySelector("span")!.hidden = chosen !== link.dataset.language;
+      }
+    }
+    displayChoice();
+    window.addEventListener("pageshow", displayChoice);
+    for (const link of links) link.addEventListener("click", () => {
+      try { localStorage.setItem(key,link.dataset.language!); } catch { /* Keep native navigation. */ }
+    });
+    menu.addEventListener("keydown",event => {
+      if (event.key === "Escape" && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary")?.focus();
+      }
+    });
+    document.addEventListener("click",event => {
+      if (menu.open && !menu.contains(event.target as Node)) menu.open = false;
+    });
+    menu.addEventListener("focusout",event => {
+      if (event.relatedTarget && !menu.contains(event.relatedTarget as Node)) menu.open = false;
+    });
+  }
+</script>
+<style>
+  .language-menu {position:relative;flex:none;font-size:.85rem}
+  summary {list-style:none;cursor:pointer;display:flex;align-items:center;gap:.35rem;min-height:40px;color:var(--ink)}
+  summary::-webkit-details-marker {display:none}
+  summary:after {content:"";width:5px;height:5px;transform:rotate(45deg);border-right:1px solid;border-bottom:1px solid;margin:-3px 3px 0 1px}
+  .language-menu div {position:absolute;top:100%;right:0;z-index:30;width:max-content;max-width:min(240px,80vw);min-width:160px;background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:0 .4rem 1.5rem #1f242b16;padding:.35rem}
+  .language-menu a {display:block;color:var(--ink);text-decoration:none;padding:.7rem .9rem;border-radius:.2rem}
+  .language-menu a[aria-current] {font-weight:650;color:var(--accent);background:var(--wash)}
+  .language-menu a:hover {text-decoration:underline}
+  .language-menu span {margin-inline-start:.6rem;color:var(--muted);font:400 .72rem/1.4 var(--sans)}
+  @media(max-width:600px){.language-menu{font-size:.78rem}.language-menu div{right:0}}
+</style>

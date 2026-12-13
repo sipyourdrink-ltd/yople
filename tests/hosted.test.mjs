@@ -52,10 +52,19 @@ test("Hosted pages, legacy URLs and referenced files via the production Worker",
       pages.set("/" + slug, slug + ".html");
     }
   }
-  const sitemap = await (await get("/sitemap.xml")).text();
+  const translated = new Map();
+  for (const prefix of ["ru","zh-hans","hi"]) {
+    translated.set("/"+prefix+"/",prefix+"/index.html");
+    translated.set("/"+prefix+"/agents",prefix+"/agents.html");
+  }
+  // Keep the English page inventory separate from its translated entry points.
+  const all = await (await get("/sitemap.xml")).text();
+  const sitemap = all.replace(/<loc>([^<]+)<\/loc>/g, (tag, url) =>
+    translated.has(new URL(url).pathname) ? "" : tag);
   const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]);
   assert.equal(urls.length, 312);
   assert.deepEqual(urls.sort(), [...pages.keys()].map(path => host + path).sort());
+  for (const route of translated.keys()) assert(all.includes("<loc>" + host + route + "</loc>"));
   const links = new Map();
   const assets = new Set();
   const ids = new Map();
@@ -90,6 +99,7 @@ test("Hosted pages, legacy URLs and referenced files via the production Worker",
           assert.equal(url.origin, host, path);
           const dest = url.pathname;
           assert(!dest.endsWith(".html"), path + " links to " + dest);
+          if (translated.has(dest)) continue; // Validated separately by languages.test.mjs
           if (pages.has(dest)) {
             local.add(dest);
             if (url.hash) fragments.push([dest, url.hash.slice(1)]);

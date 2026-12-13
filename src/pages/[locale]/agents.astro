@@ -1,0 +1,15 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import {documentFor} from "../../lib/catalog.js";
+import {languages,translations} from "../../i18n/routes.js";
+import {translateGuide} from "../../i18n/text.js";
+
+export function getStaticPaths() {
+  return translations.map(lang => ({params:{locale:languages[lang].prefix.slice(1)},props:{lang}}));
+}
+const {lang} = Astro.props;
+const {main,title,desc} = translateGuide(documentFor("agents"),lang);
+---
+<Layout {lang} {title} description={desc}>
+  <article class="prose"><Fragment set:html={main}/></article>
+</Layout>
