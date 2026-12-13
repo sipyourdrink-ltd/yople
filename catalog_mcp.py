@@ -115,6 +115,9 @@ def get_workflow(id: str) -> dict[str, Any]:
             "mode",
             "kind",
             "completion_nodes",
+            "references",
+            "nearest_id",
+            "delta",
         )
         if k in card
     }
@@ -231,6 +234,76 @@ def search_workflows(query: str, limit: int = 3) -> dict[str, Any]:
         }
         ranked.append((not exact, -score, slug, row))
     return {"rows": [row for *_, row in sorted(ranked)[: max(0, min(limit, 3))]]}
+
+
+FOLDERS = {"company": "companies", "enterprise": "enterprises", "graph": "graphs",
+           "role": "roles", "workflow": "workflows", "sop": "sops"}
+
+
+LIBRARY_ALIASES = {
+    term: words.split()[0]
+    for words in (
+        "company companies organization organizations virtual компания компании",
+        "workflow workflows", "graph graphs граф графы", "enterprise enterprises объединение",
+        "sop sops procedure procedures регламент регламенты", "role roles роли",
+        "medical medicine health healthcare медицина", "nonprofit charity некоммерческая",
+        "agriculture farming farm урожай", "space astronomy космос",
+    )
+    for term in words.split()
+}
+
+
+def library_terms(text):
+    text = re.sub(r"non[- ]profit", "nonprofit", text.casefold())
+    return {LIBRARY_ALIASES.get(w, ALIASES.get(w, w)) for w in re.findall(r"[^\W_]+", text)
+            if w not in {"the", "a", "in", "of", "and", "for"}}
+
+
+def library_rows(kind: str):
+    if kind and kind not in FOLDERS:
+        raise ResourceError("Unknown record type")
+    library = json.loads((ROOT / "library.json").read_bytes(), object_hook=_public)
+    return (r for r in library["records"] if not kind or r["kind"] == kind)
+
+
+@SERVER.tool(annotations=READ_ONLY)
+def search_library(query: str = "", kind: str = "", limit: int = 5) -> dict[str, Any]:
+    """Find public records. Kinds include company, enterprise, graph, workflow, sop and role."""
+    if not 1 <= limit <= 10 or len(query) > 400:
+        raise ResourceError("Invalid limit or query")
+    words = library_terms(query)
+    hits = []
+    for r in library_rows(kind):
+        text = " ".join([r["id"], r["title"], r.get("description", ""), r["kind"], *r.get("topics", [])])
+        domain = library_terms(r.get("domain", ""))
+        keys = library_terms(text)
+        score = sum(1.5 if w in domain else 1 if w in keys else 0 for w in words)
+        if query.strip().casefold() == r["id"].casefold():
+            score = 1000
+        if score or not query.strip():
+            hits.append((score, r))
+    hits.sort(key=lambda item: (-item[0], item[1]["id"]))
+    return {"rows": [r for _, r in hits[:limit]]}
+
+
+@SERVER.tool(annotations=READ_ONLY)
+def get_record(kind: str, id: str) -> dict[str, Any]:
+    """Get one catalog record and canonical URL. Use graph for schedules. No authority to act."""
+    if kind not in FOLDERS or len(id) > 128 or not re.fullmatch("[a-zA-Z0-9]+(?:-[a-zA-Z0-9]+)*", id):
+        raise ResourceError("Invalid record")
+    r = next((r for r in library_rows(kind) if r["id"].casefold() == id.casefold()), None)
+    if r is None or r["path"] != f"{FOLDERS[kind]}/{r['id']}.json":
+        raise ResourceError("Unknown record")
+    path = ROOT / r["path"]
+    if path.resolve() != path or not path.is_file():
+        raise ResourceError("Invalid local file")
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != r["sha256"]:
+        raise ResourceError("Record digest mismatch")
+    data = json.loads(raw, object_hook=_public)
+    if data.get("role" if kind == "role" else "id") != r["id"]:
+        raise ResourceError("Record ID mismatch")
+    return {**{k: r[k] for k in ("kind", "id", "url", "sha256")}, "data": data}
 
 
 @SERVER.resource("catalog://index", mime_type="application/json")

@@ -34,15 +34,16 @@ h1{font-size:clamp(2.45rem,5.2vw,4rem);margin-bottom:1rem}
 .connect-panel svg{vertical-align:middle}
 .close-btn{background:none;border:0;padding:10px;position:absolute;right:8px;top:8px}
 .endpoint{background:var(--wash);gap:.6rem;padding:.9rem;margin:1.15rem 0;flex-wrap:wrap;justify-content:space-between}
-.endpoint code{user-select:all}
-.intro{display:grid;grid-template-columns:1fr 245px;align-items:center;gap:3rem;padding:clamp(3rem,6vw,5.25rem) 0 clamp(2.5rem,5vw,4rem)}
+.endpoint code{user-select:all;overflow-wrap:anywhere}
+.intro{display:grid;grid-template-columns:1fr 370px;align-items:center;gap:3rem;padding:clamp(3rem,6vw,5.25rem) 0 clamp(2.5rem,5vw,4rem)}
 .eyebrow,.prose nav{font:650 .76rem/1.45 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 .stamp{display:inline-block;margin:0 .7rem .16rem 0;width:24px;height:2px;background:currentColor}
 .intro h1{font:480 clamp(3.2rem,6.3vw,5rem)/1.02 var(--serif);letter-spacing:-.058em;margin:.95rem 0 1.25rem}
 .intro em{font-weight:410;color:var(--accent)}
 .lede,.heading p:not(.eyebrow),.prose .lead{color:var(--muted);font-size:1.09rem;line-height:1.55;margin:0;max-width:32rem}
-.register{border-top:1px solid var(--ink);font-variant-numeric:tabular-nums}
-.register a{display:grid;grid-template-columns:4.2rem 1fr auto;align-items:center;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;padding:.63rem 0;font-size:.93rem}
+.register{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.4rem;font-variant-numeric:tabular-nums}
+.register a{display:grid;grid-template-columns:3.5rem 1fr auto;align-items:center;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;padding:.63rem 0;font-size:.93rem}
+.register a:nth-child(-n+2){border-top:1px solid var(--ink)}
 .register a:hover,.register span:last-child{color:var(--accent)}
 .register b{font:480 2rem/1.35 var(--serif);letter-spacing:-.035em}
 .heading,.prose{padding:clamp(2.6rem,6vw,5rem) 0 2rem}
@@ -64,15 +65,18 @@ h1{font-size:clamp(2.45rem,5.2vw,4rem);margin-bottom:1rem}
 .colophon nav{flex-wrap:wrap;gap:.7rem 1.2rem}
 @media(max-width:960px){
  .bar,.actions-bar,.bar nav{gap:1rem}
- .intro{grid-template-columns:1fr 195px;gap:2rem}
- .register a{grid-template-columns:3.6rem 1fr auto}
+ .intro{grid-template-columns:1fr 325px;gap:2rem}
+ .register a{grid-template-columns:3rem 1fr auto;font-size:.85rem}
+ .register b{font-size:1.6rem}
+ .register{gap:0 .9rem}
 }
 @media(max-width:820px){
  .bar{flex-wrap:wrap;padding:1rem 0;row-gap:.9rem}
  .bar nav{order:3;width:100%;justify-content:space-between;max-width:440px}
  .intro{grid-template-columns:1fr;gap:1.5rem;padding:2.6rem 0 1.75rem}
  .intro h1{font-size:clamp(2rem,9.3vw,4.15rem)}
- .register{display:flex;border:0;gap:1rem;flex-wrap:wrap}
+ .register{grid-template-columns:repeat(3,max-content);gap:.55rem 1.3rem}
+ .register a:nth-child(-n+2){border:0}
  .register a{display:flex;gap:.36rem;font-size:.82rem;padding:0;border:0}
  .register b{font:650 .86rem var(--sans)}
  .register span:last-child{display:none}
@@ -81,7 +85,7 @@ h1{font-size:clamp(2.45rem,5.2vw,4rem);margin-bottom:1rem}
 @media(max-width:500px){
  .wrap{width:91%}
  .bar,.actions-bar,.bar nav{gap:.6rem}
- .bar nav{margin-top:.38rem}
+ .bar nav{margin-top:.38rem;flex-wrap:wrap}
  .brand{font-size:1.72rem}
  .brand img{width:25px;margin-right:.25rem}
  .connect-button{padding:.56rem .72rem;font-size:.8rem}

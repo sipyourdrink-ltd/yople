@@ -1,0 +1,64 @@
+---
+import Record from "../../components/Record.astro";
+import {index, items, label} from "../../lib/catalog.js";
+import {paths, usesSop} from "../../lib/organizations.js";
+export function getStaticPaths() { return paths("sops"); }
+const {record: sop} = Astro.props;
+const workflow = items.find(item => item.id === sop.workflow);
+const companies = usesSop(sop.id);
+const roles = new Set(index.roles.map(row => row.id));
+// Render the snapshot's headings, lists and responsibility tables as escaped
+// text. Unknown inline tokens stay literal, including any markup in new SOPs.
+const parts = sop.body.trim().split(/^## /m).slice(1).map(part => {
+  const [heading, ...lines] = part.trim().split("\n");
+  const blocks = [];
+  for (const line of lines) {
+    if (!line.trim()) { blocks.push({type:"break"}); continue; }
+    if (/^ +-[ ]/.test(line) && blocks.at(-1)?.type === "ordered") {
+      const list = blocks.at(-1).rows;
+      list[list.length - 1] += " • " + line.trim().slice(2);
+      continue;
+    }
+    const type = line.startsWith("|") ? "table" : /^\d+\. /.test(line) ? "ordered" :
+      line.startsWith("- ") ? "bullets" : "text";
+    if (blocks.at(-1)?.type !== type) blocks.push({type, rows:[]});
+    const content = line.replace(/^(?:\d+\.|-) /,"");
+    blocks.at(-1).rows.push(type === "table" ? line.slice(1,-1).split("|").map(cell=>cell.trim()) : content);
+  }
+  return {heading, blocks, text: lines.join(" ").trim()};
+});
+const purpose = parts.find(section => section.heading === "Purpose");
+---
+<Record section="sops" record={sop} tag={sop.id} description={purpose.text}>
+  <dl>
+    <div><dt>Owner</dt><dd><a href={"/roles/" + sop.owner_role}>{label(sop.owner_role)}</a></dd></div>
+    <div><dt class="review">Human approval</dt><dd>{sop.approval_gates.map(g=>g.replaceAll("-"," ")).join(", ")}</dd></div>
+    {workflow && <div><dt>Workflow</dt><dd><a href={"/workflows/" + workflow.id}>{workflow.title}</a></dd></div>}
+  </dl>
+  {parts.filter(part => part !== purpose).map(({heading,blocks}) => <section>
+    <h2>{heading}</h2>
+    {blocks.map(({type,rows}) => type === "break" ? null : type === "table" ?
+      <div class="scroll" tabindex="0" role="region" aria-label="Role responsibilities">
+        <table>
+          <thead><tr>{rows[0].map(cell => <th scope="col">{cell}</th>)}</tr></thead>
+          <tbody>{rows.slice(2).map(row => <tr>{row.map((cell) =>
+            <td>{cell.split("`").map((token,j) => j%2 === 0 ? token : roles.has(token) ?
+              <a href={"/roles/" + token}>{label(token)}</a> : <code>{token}</code>)}</td>)}</tr>)}</tbody>
+        </table>
+      </div> : type === "text" ? <p>{rows.join(" ").replaceAll("`","")}</p> :
+      type === "ordered" ? <ol>{rows.map(line => <li>{line.replaceAll("`","")}</li>)}</ol> :
+      <ul>{rows.map(line => <li>{line.replaceAll("`","")}</li>)}</ul>)}
+  </section>)}
+  {companies.length > 0 && <section>
+    <h2>Companies using this procedure</h2>
+    <div class="catalog-grid single">
+      {companies.map(c => <a href={"/companies/" + c.id}>{c.title}<small>{c.domain}</small></a>)}
+    </div>
+  </section>}
+</Record>
+<style>
+  .scroll { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; min-width:34rem; text-align:left; font-size:.95rem; }
+  th,td { padding:.75rem .8rem .75rem 0; vertical-align:top; border-bottom:1px solid var(--line); }
+  th:first-child { width:24%; }
+</style>

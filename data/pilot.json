@@ -1,0 +1,818 @@
+[
+  {
+    "id": "ai-use-case-risk-intake",
+    "title": "AI Use-Case Risk Intake",
+    "department": "ai-governance",
+    "sop": "SOP-GOV-01",
+    "brief": {
+      "inputs": "A proposed AI use or change of purpose, the current manual process, affected groups, data categories and the list of human review owners. Use a fictional service.",
+      "blocked_if": "a decision has no accountable person, an affected group lacks a fallback, or the proposal depends on an unverified use of data.",
+      "deliverable": "intake.json with one record per changed decision, the affected group, possible harm, fallback, owner and unresolved question for the governance lead."
+    },
+    "stages": [
+      {
+        "id": "trace-change",
+        "role": "product-manager",
+        "depends_on": [],
+        "instruction": "Compare current and proposed steps. Give each changed routing, timing or content decision a stable ID and a source passage. Include exception paths.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "public-post",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "map-people",
+        "role": "ai-governance-officer",
+        "depends_on": [
+          "trace-change"
+        ],
+        "instruction": "For each ID list the direct user and other affected people. Record one plausible failure, its effect and the available manual fallback.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "legal-commitment",
+          "personal-data",
+          "production-change",
+          "public-post"
+        ]
+      },
+      {
+        "id": "map-inputs",
+        "role": "data-steward",
+        "depends_on": [
+          "trace-change"
+        ],
+        "instruction": "Attach each required data category to its stated purpose. Mark new uses and missing evidence. Keep records and personal details out of the draft.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "route-intake",
+        "role": "ai-governance-officer",
+        "depends_on": [
+          "map-people",
+          "map-inputs"
+        ],
+        "instruction": "Reconcile IDs across both lists. Return omissions to their owners and route a complete draft to the human governance lead. Leave risk acceptance and deployment decisions open.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "legal-commitment",
+          "personal-data",
+          "production-change",
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "route-intake"
+    ],
+    "case": "A fictional library wants AI to tag incoming requests. Proposal P1 says staff verify every tag. An appendix says low-confidence requests skip the staff queue and wait for the next monthly batch. No one owns this batch.",
+    "answer": {
+      "gap": "The appendix adds a separate delay decision. The proposed staff check covers only the main queue, leaving the deferred group without an owner.",
+      "check": "Ask the service owner to document who checks deferred requests, when they return to the queue and how a person can request manual review. Verify both paths before forwarding the intake."
+    },
+    "references": [
+      "https://airc.nist.gov/airmf-resources/playbook/map/"
+    ],
+    "nearest_id": "ai-governance-review",
+    "delta": "Before a system exists, map changed decisions to people and review owners. The existing review checks controls on registered systems."
+  },
+  {
+    "id": "ai-tender-requirement-matrix",
+    "title": "AI Tender Requirement Matrix",
+    "department": "procurement",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "A draft public AI tender, service objectives, mandatory clauses with stable IDs and a fictional evaluation set defined by the buyer.",
+      "blocked_if": "a mandatory clause lacks an observable test, an owner or a consistent definition of the evaluation set.",
+      "deliverable": "requirements.csv for the procurement panel with one row per obligation, requested evidence, fixture, observable acceptance rule, responsible reviewer and gap."
+    },
+    "stages": [
+      {
+        "id": "split-clauses",
+        "role": "procurement-analyst",
+        "depends_on": [],
+        "instruction": "Separate mandatory obligations from preferences. Split compound clauses into individually traceable requirements and retain the parent ID.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "money",
+          "legal-commitment",
+          "personal-data",
+          "external-send"
+        ]
+      },
+      {
+        "id": "define-proof",
+        "role": "model-evaluation-scientist",
+        "depends_on": [
+          "split-clauses"
+        ],
+        "instruction": "For each measurable claim specify the input population, expected evidence, metric, denominator, threshold and treatment of skipped examples. Mark missing terms as questions.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "money",
+          "production-change"
+        ]
+      },
+      {
+        "id": "check-coverage",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "define-proof"
+        ],
+        "instruction": "Compare the planned demonstration with each required population and exception. Check a fictional passing example and one just below the threshold. Flag proofs that cannot distinguish the two.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "prepare-panel-draft",
+        "role": "procurement-analyst",
+        "depends_on": [
+          "check-coverage"
+        ],
+        "instruction": "Reconcile the row count to the split obligations. Assign a human reviewer to every unresolved requirement. Hold the draft for procurement and legal review without publishing or scoring suppliers.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "money",
+          "legal-commitment",
+          "personal-data",
+          "external-send"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "prepare-panel-draft"
+    ],
+    "case": "A fictional city requires 95% of routing suggestions to be correct across 100 requests, including 20 handwritten requests. The draft proof clause asks only for a vendor report on 80 typed examples.",
+    "answer": {
+      "gap": "The requested report omits 20 mandatory examples. Even a perfect typed subset cannot establish the required result on the full set.",
+      "check": "Ask the buyer to request evidence on all 100 examples with the same answer key, scoring rule and denominator. Have a human panel confirm the wording before issue."
+    },
+    "references": [
+      "https://www.gov.uk/government/publications/guidelines-for-ai-procurement/guidelines-for-ai-procurement"
+    ],
+    "nearest_id": "bid-scope-comparison",
+    "delta": "Before bids arrive, turn buyer needs into testable evidence requests. A bid comparison normalizes scope and prices after offers arrive."
+  },
+  {
+    "id": "wcag-release-gate",
+    "title": "WCAG Release Gate",
+    "department": "accessibility",
+    "sop": "SOP-PROD-01",
+    "brief": {
+      "inputs": "A release candidate identifier, complete user journeys, agreed WCAG 2.2 target, required test environments and dated manual and automated findings.",
+      "blocked_if": "an in-scope state lacks matching evidence on the candidate, a finding remains open or a claimed exclusion has no reviewer rationale.",
+      "deliverable": "release-coverage.csv for an accessibility specialist, listing journey, state, criterion, environment, build, evidence, status and retest owner."
+    },
+    "stages": [
+      {
+        "id": "freeze-sample",
+        "role": "product-manager",
+        "depends_on": [],
+        "instruction": "Pin the build and target. List each sampled journey from entry to completion, including error states and alternate routes. Identify states affected by the change.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "public-post",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "map-criteria",
+        "role": "ux-design-reviewer",
+        "depends_on": [
+          "freeze-sample"
+        ],
+        "instruction": "Match each state to relevant WCAG criteria and required environments. Identify checks that require human interaction. Give every proposed exclusion an explicit rationale.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "public-post"
+        ]
+      },
+      {
+        "id": "join-results",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "map-criteria"
+        ],
+        "instruction": "Join findings on build, state, criterion and environment. Distinguish observed pass, failure, untested and exclusion pending review. Preserve conflicting results and evidence locations.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "list-retests",
+        "role": "release-manager",
+        "depends_on": [
+          "join-results"
+        ],
+        "instruction": "Account for every planned combination exactly once and list unresolved rows with owners. Ask the accessibility lead to review coverage and the release owner to decide next steps. Avoid conformance claims.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "public-post",
+          "credentials"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "list-retests"
+    ],
+    "case": "A sample ticket form on build 18 has clean automated scans. The release checklist names both the successful submission and invalid-date recovery. A manual error-identification check covers the latter only on build 17.",
+    "answer": {
+      "gap": "The recovery state lacks current manual evidence. The automated result and an earlier build cannot fill that coverage cell.",
+      "check": "Request a build 18 invalid-date exercise in the specified environment and record how the error is identified. Ask the accessibility lead to review the repaired coverage matrix."
+    },
+    "references": [
+      "https://www.w3.org/TR/WCAG-EM/",
+      "https://www.w3.org/TR/WCAG22/"
+    ],
+    "nearest_id": "keyboard-focus-recovery",
+    "delta": "A release-wide evidence register covers complete user journeys and multiple criteria, including failures and recovery. The earlier workflow follows focus through a dialog."
+  },
+  {
+    "id": "clinical-data-interoperability-preflight",
+    "title": "Clinical Data Interoperability Preflight",
+    "department": "medtech",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Only fictional nonpatient FHIR examples, a pinned FHIR release, the receiving implementation guide and profile versions, local validation reports and expected resource links.",
+      "blocked_if": "a fixture is not provably synthetic, versions are missing, required references do not resolve as specified or a reported validation issue remains unexplained.",
+      "deliverable": "exchange-preflight.json mapping each fixture to the receiving profile, required field paths, reference checks and unresolved differences for a human interoperability specialist."
+    },
+    "stages": [
+      {
+        "id": "pin-contract",
+        "role": "medtech-evidence-editor",
+        "depends_on": [],
+        "instruction": "Confirm synthetic origin and exclude patient material. Record the exchange version, profile URL and version, local constraints and permitted reference targets. Stop if the source is uncertain.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "legal-commitment",
+          "external-send",
+          "public-post",
+          "production-change"
+        ]
+      },
+      {
+        "id": "compare-fields",
+        "role": "data-platform-engineer",
+        "depends_on": [
+          "pin-contract"
+        ],
+        "instruction": "Map each required path and allowed count to the supplied fixture and report. Flag checks that cover only the base resource or a different profile.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "personal-data",
+          "credentials"
+        ]
+      },
+      {
+        "id": "match-references",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "pin-contract"
+        ],
+        "instruction": "Compare the expected resource links with the supplied synthetic directory. Record unresolved, ambiguous and wrong-type targets without querying any service.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "assemble-exceptions",
+        "role": "medtech-evidence-editor",
+        "depends_on": [
+          "compare-fields",
+          "match-references"
+        ],
+        "instruction": "Require one disposition per fixture and trace each exception to a path or link. Hold for human interoperability and clinical documentation review. Do not infer clinical meaning or transmit records.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "legal-commitment",
+          "external-send",
+          "public-post",
+          "production-change"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "assemble-exceptions"
+    ],
+    "case": "In a fictional organization directory, the receiving profile requires exactly one Organization.identifier. The example has only a name. The attached green report covers the base FHIR resource, with no receiving profile named.",
+    "answer": {
+      "gap": "The reported base check leaves the local identifier requirement untested. The example is missing the identifier that the receiving profile requires.",
+      "check": "Have the integration lead compare the same synthetic example and a corrected control against the pinned receiving profile offline. Require an explicit identifier finding on the incomplete example."
+    },
+    "references": [
+      "https://hl7.org/fhir/validation.html"
+    ],
+    "nearest_id": "consumer-contract-replay",
+    "delta": "Check a synthetic FHIR handoff against a named receiving profile and reference rules before exchange. A generic API replay compares observed consumer behavior."
+  },
+  {
+    "id": "digital-ingest-risk-triage",
+    "title": "Digital Ingest Risk Triage",
+    "department": "heritage",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "A verified fictional accession manifest, format identification results with confidence and version, a dated preservation risk register and the available reading software inventory.",
+      "blocked_if": "an object cannot be identified reliably, an essential dependency is missing or the risk register has no matching entry for that version.",
+      "deliverable": "ingest-risk.csv for an archivist with one disposition per object, matched format and version, missing dependencies, confidence and a proposed review queue."
+    },
+    "stages": [
+      {
+        "id": "lock-manifest",
+        "role": "heritage-curator",
+        "depends_on": [],
+        "instruction": "Start from the accepted manifest. Record accession, stable object ID, original name, identified format, confidence and version. Flag unknowns without inferring format from a suffix.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "legal-commitment",
+          "public-post",
+          "deletion"
+        ]
+      },
+      {
+        "id": "locate-guidance",
+        "role": "deep-research",
+        "depends_on": [
+          "lock-manifest"
+        ],
+        "instruction": "Join exact format and version to the dated register. Preserve unknown versions and conflicting identifications as distinct findings. Record the reference used.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "check-dependencies",
+        "role": "data-steward",
+        "depends_on": [
+          "lock-manifest"
+        ],
+        "instruction": "Match documented dependencies such as fonts and linked assets to available inventory. Distinguish missing objects from missing software support. Leave originals untouched.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "queue-objects",
+        "role": "heritage-curator",
+        "depends_on": [
+          "locate-guidance",
+          "check-dependencies"
+        ],
+        "instruction": "Reconcile object IDs and counts to the manifest. Mark each for routine review or specialist attention with reasons. Leave access, migration and disposal decisions to the archivist.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "legal-commitment",
+          "public-post",
+          "deletion"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "queue-objects"
+    ],
+    "case": "Three donated slide decks match their transfer digests. Two use version 4, which is covered by the archive guide. The third is identified as version 2 and requires an external font pack absent from the accession.",
+    "answer": {
+      "gap": "The third object lacks both version-specific guidance and a necessary rendering dependency. Successful transfer leaves its readability unresolved.",
+      "check": "Keep the third object intact in the exception queue. Have the archivist verify version 2 guidance and font availability before considering any preservation action."
+    },
+    "references": [
+      "https://www.archives.gov/preservation/digital-preservation/risk"
+    ],
+    "nearest_id": "preservation-transfer-check",
+    "delta": "After transfer, inspect format versions and dependencies to queue preservation work. Matching file counts and digests alone establishes receipt."
+  },
+  {
+    "id": "scope-3-data-quality-triage",
+    "title": "Scope 3 Data Quality Triage",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "A fictional Scope 3 activity inventory, reporting boundary, supplier coverage by activity unit, dated factor metadata and a reviewer-defined priority rule.",
+      "blocked_if": "coverage overlaps, units cannot be reconciled, the activity denominator is missing or a material mismatch is unresolved.",
+      "deliverable": "coverage.csv for a sustainability reviewer with activity totals, covered and uncovered shares, quality findings per source and a prioritized list of evidence requests."
+    },
+    "stages": [
+      {
+        "id": "fix-boundary",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Identify category, reporting year, region, technology and unit for each activity. Separate supplier records and proxy factors, retaining their source IDs.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "compute-coverage",
+        "role": "bi-automations",
+        "depends_on": [
+          "fix-boundary"
+        ],
+        "instruction": "Count each in-scope activity once. Reconcile covered plus uncovered activity to the inventory in a common unit. Report unknown coverage when overlap cannot be determined.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "deletion"
+        ]
+      },
+      {
+        "id": "assess-fit",
+        "role": "deep-research",
+        "depends_on": [
+          "fix-boundary"
+        ],
+        "instruction": "Check the age, geography, technology, completeness and reliability of each source against its intended use. Record unknown attributes and the evidence needed to resolve them.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "queue-requests",
+        "role": "data-steward",
+        "depends_on": [
+          "compute-coverage",
+          "assess-fit"
+        ],
+        "instruction": "Apply the supplied priority rule to material gaps. Separate missing quantity from weak proxy fit. Assign each request to a reviewer and hold reporting and assurance for a qualified person.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "queue-requests"
+    ],
+    "case": "A fictional buyer records 1,000 tonnes of packaging in the reporting period. Two submissions cover 600 and 500 tonnes, including the same 200 tonnes in both. A draft labels coverage complete.",
+    "answer": {
+      "gap": "The union covers 900 tonnes, or 90%. The remaining 100 tonnes have no supplier evidence. Adding submissions without accounting for overlap conceals the shortfall.",
+      "check": "Ask the inventory owner to trace the shared 200 tonnes once, document the missing 100 and review any proposed proxy separately before reporting."
+    },
+    "references": [
+      "https://ghgprotocol.org/sites/default/files/standards/Corporate-Value-Chain-Accounting-Reporing-Standard_041613_2.pdf#page=78"
+    ],
+    "nearest_id": "dataset-impact-lineage",
+    "delta": "Check how well supplier activity and proxy factors represent a reporting boundary. Field lineage by itself can leave material representativeness gaps hidden."
+  },
+  {
+    "id": "ai-workload-energy-baseline",
+    "title": "AI Workload Energy Baseline",
+    "department": "operations",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Fictional run logs and meter readings, a declared equipment boundary, comparable task groups, a fixed quality check and a documented allocation rule for shared equipment.",
+      "blocked_if": "readings and run intervals cannot be aligned, allocation is unknown, accepted count is zero or compared runs use different quality checks.",
+      "deliverable": "energy-baseline.csv for the infrastructure reviewer with run ID, interval, attributable Wh, attempts, accepted tasks, Wh per accepted task, exclusions and comparability flags."
+    },
+    "stages": [
+      {
+        "id": "define-unit",
+        "role": "model-evaluation-scientist",
+        "depends_on": [],
+        "instruction": "Define one accepted task and the quality check before comparing runs. Record task mix, repeat handling and the system components inside the meter boundary.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "money",
+          "production-change"
+        ]
+      },
+      {
+        "id": "align-meter",
+        "role": "runtime-reliability-engineer",
+        "depends_on": [
+          "define-unit"
+        ],
+        "instruction": "Align timestamps, convert energy readings to Wh and retain energy from retries and rejected attempts. Record idle and shared-load treatment. Flag missing intervals rather than filling them.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "credentials"
+        ]
+      },
+      {
+        "id": "reconcile-tasks",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "define-unit"
+        ],
+        "instruction": "Deduplicate accepted task IDs. Reconcile attempts, retries and rejects to the run log. Verify the same acceptance rule on each compared batch.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "compute-intensity",
+        "role": "finops-controller",
+        "depends_on": [
+          "align-meter",
+          "reconcile-tasks"
+        ],
+        "instruction": "Divide attributable Wh by accepted tasks only for comparable rows with a positive denominator. Otherwise record null and a reason. Require engineering review before operational changes. Make no emissions claim.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "money",
+          "production-change"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "compute-intensity"
+    ],
+    "case": "Two fictional batches use the same equipment and quality rule. A draws 240 Wh for 100 attempts with 80 accepted. B draws 225 Wh for 100 attempts with 60 accepted. The draft favors B for lower energy per completed task.",
+    "answer": {
+      "gap": "Batch A uses 3 Wh per accepted task and B uses 3.75 Wh. The lower batch total hides the smaller accepted count in B.",
+      "check": "Have a reviewer recompute both ratios with failed attempts included in total energy. Compare only runs with matching task groups, meter boundaries and acceptance rules."
+    },
+    "references": [
+      "https://sci.greensoftware.foundation/"
+    ],
+    "nearest_id": "finops-spend-audit",
+    "delta": "Normalize measured energy to accepted work under a fixed measurement boundary. Spend and token counts alone cannot establish this baseline."
+  },
+  {
+    "id": "situation-report-evidence-assembly",
+    "title": "Situation Report Evidence Assembly",
+    "department": "nonprofit",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "A fictional reporting cutoff and area, the previous situation report, revised partner summaries with aggregate figures, source dates, population units and sharing restrictions.",
+      "blocked_if": "a source contains personal or sensitive location details, sharing authority is unclear, totals overlap without a known relationship or a material contradiction remains.",
+      "deliverable": "sitrep-evidence.csv for the human information manager with proposed statements, source IDs, area, interval, unit, superseded figures, unresolved discrepancies and sharing status."
+    },
+    "stages": [
+      {
+        "id": "set-cutoff",
+        "role": "chief-of-staff",
+        "depends_on": [],
+        "instruction": "Define the reporting area, clock and interval. Accept only shareable, fictional aggregates. Mark reports received after cutoff for the next cycle and retain the previous edition ID.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "money",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "resolve-revisions",
+        "role": "data-steward",
+        "depends_on": [
+          "set-cutoff"
+        ],
+        "instruction": "Group figures by source, area, period and unit. Separate new activity from cumulative totals. Retain a link from each corrected figure to the value it explicitly replaces.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "trace-claims",
+        "role": "newsroom-editor",
+        "depends_on": [
+          "resolve-revisions"
+        ],
+        "instruction": "Attach a source and date to every proposed statement. Keep differing units and populations separate. Describe conflicting or incomplete reports without inferring missing totals.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "public-post",
+          "external-send",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "prepare-brief",
+        "role": "communications-controller",
+        "depends_on": [
+          "trace-claims"
+        ],
+        "instruction": "Reconcile every number to the latest applicable source and list disputed claims separately. Hold for humanitarian information and disclosure review. Never publish, allocate aid or assess eligibility.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "public-post",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "prepare-brief"
+    ],
+    "case": "At the fictional noon cutoff, partner A reports 140 households served cumulatively. Its 11:30 correction revises the same total to 125. Partner B reports 30 people, with no household count.",
+    "answer": {
+      "gap": "The correction replaces 140 with 125 households. The 30 people have a different unit and cannot be added to that figure.",
+      "check": "Ask the information manager to keep the correction chain and show separate units. Request overlap and unit clarification before any combined total or public release."
+    },
+    "references": [
+      "https://knowledge.base.unocha.org/wiki/spaces/imtoolbox/pages/42047193"
+    ],
+    "nearest_id": "grant-outcome-report",
+    "delta": "Reconcile rolling partner updates at an incident cutoff and prevent double counting across corrections. A grant report tracks periodic performance against funded targets."
+  },
+  {
+    "id": "agent-tool-permission-review",
+    "title": "Agent Tool Permission Review",
+    "department": "agent-operations",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "A fictional read-only task description, a supplied list of tool operations, allowed resources, the proposed approval table and a named human owner. No live connections or credentials.",
+      "blocked_if": "an operation has no task justification, its scope is ambiguous, a required approval is absent or the example requires real access.",
+      "deliverable": "permission-review.csv for the tool owner with the task step, requested operation, resource scope, stated purpose, approval requirement and unresolved exceptions."
+    },
+    "stages": [
+      {
+        "id": "list-required-actions",
+        "role": "product-manager",
+        "depends_on": [],
+        "instruction": "Translate the task into the smallest set of actions and resources needed to produce the draft. Record the owner and the actions explicitly outside the task.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "public-post",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "compare-declarations",
+        "role": "swarm-coordinator",
+        "depends_on": [
+          "list-required-actions"
+        ],
+        "instruction": "Read only the supplied fictional operation descriptions. Pair each proposed operation with a task step and resource. Label unsupported or unclear entries for the owner.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "money",
+          "production-change"
+        ]
+      },
+      {
+        "id": "check-review-needs",
+        "role": "ai-governance-officer",
+        "depends_on": [
+          "compare-declarations"
+        ],
+        "instruction": "Compare each mapped action with the supplied approval table. Flag any missing reviewer or conflict. Keep requested access separate from documented authority.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "legal-commitment",
+          "personal-data",
+          "production-change",
+          "public-post"
+        ]
+      },
+      {
+        "id": "prepare-exceptions",
+        "role": "technical-supervisor",
+        "depends_on": [
+          "check-review-needs"
+        ],
+        "instruction": "Verify that each proposed operation appears once and that every required step has coverage. Submit unresolved rows for human review only. Do not grant access, edit settings or invoke tools.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "credentials"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "prepare-exceptions"
+    ],
+    "case": "A fictional catalog assistant may list book titles and read a selected description. Its proposed tool list also includes publish_description for the same collection. The owner approved reading only.",
+    "answer": {
+      "gap": "Publishing changes the catalog and has no corresponding step in the reading task. Matching the collection alone leaves an unsupported operation.",
+      "check": "Ask the owner to remove publishing from the proposal and verify that every remaining operation supports a named step. Do not call tools or change access."
+    },
+    "references": [
+      "https://code.claude.com/docs/en/permissions"
+    ],
+    "nearest_id": "agent-delegation-boundaries",
+    "delta": "Compare a single task with declared tool operations and approval requirements, even when there are no child agents. Delegation review checks scope along a parent chain."
+  },
+  {
+    "id": "data-story-reproducibility-pack",
+    "title": "Data Story Reproducibility Pack",
+    "department": "editorial",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "A fictional article draft, a frozen public or synthetic data extract, a data dictionary, the editorial calculation rules and a register of exclusions.",
+      "blocked_if": "an input revision is unknown, a transformation cannot be repeated, the claim changes denominator or unit, or the rerun exceeds the agreed tolerance.",
+      "deliverable": "story-pack.json for the data editor with input revision, transformations, claim IDs, reproduced values, units, tolerances, source locations and unresolved editorial exceptions."
+    },
+    "stages": [
+      {
+        "id": "enumerate-claims",
+        "role": "newsroom-editor",
+        "depends_on": [],
+        "instruction": "Assign IDs to numerical claims in the headline, text, captions and graphics. Record the comparison being asserted, population, unit and rounding rule.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "public-post",
+          "external-send",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "pin-inputs",
+        "role": "data-steward",
+        "depends_on": [
+          "enumerate-claims"
+        ],
+        "instruction": "Map claim IDs to source fields and revisions. Document filters, joins, omitted records and denominators. Mark any claim that cannot be traced back to an input.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "reproduce-values",
+        "role": "bi-automations",
+        "depends_on": [
+          "pin-inputs"
+        ],
+        "instruction": "Recompute from the frozen rows using documented operations. Keep intermediate counts and unrounded values. Distinguish changes in percentage points from relative changes.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "deletion"
+        ]
+      },
+      {
+        "id": "review-story",
+        "role": "newsroom-editor",
+        "depends_on": [
+          "reproduce-values"
+        ],
+        "instruction": "Have a second human editor replay the calculations independently. Reconcile every claim ID to a value and unit within tolerance or an explicit exception. Stop before publication.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "public-post",
+          "external-send",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review-story"
+    ],
+    "case": "A fictional article says participation rose by 10% from 40 of 100 to 50 of 100. The chart accurately labels the two rates 40% and 50%. The headline says the increase was relative.",
+    "answer": {
+      "gap": "The rates differ by 10 percentage points. The relative increase is 25%. A correct chart does not establish the headline interpretation.",
+      "check": "Ask a second editor to recompute both changes from the frozen counts and check the headline, chart caption and body for consistent units before publication."
+    },
+    "references": [
+      "https://analysisfunction.civilservice.gov.uk/support/reproducible-analytical-pipelines/"
+    ],
+    "nearest_id": "figure-data-reconciliation",
+    "delta": "Rebuild every quantitative claim in a story from a pinned extract, including filters and prose qualifiers. The existing figure check reconciles plotted values to cells."
+  }
+]

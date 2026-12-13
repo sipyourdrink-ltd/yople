@@ -33,9 +33,17 @@ function bundle(read) {
     return { id, kind, sha256, path, scenarios };
   });
   assert(workflows.length && moduleText.includes(marker));
-  const source = moduleText.replace(marker, () => JSON.stringify({ workflows, cards }));
-  assert(Buffer.byteLength(source) < 700000, "Review bundle size");
-  return { source, workflows };
+  const records = index.roles ? JSON.parse(read("library.json")).records : [];
+  const assets = Object.create(null);
+  for (const r of records) {
+    assert.match(r.path, /^(workflows|companies|enterprises|graphs|roles|sops)\/[a-zA-Z0-9-]+\.json$/);
+    const contents = read(r.path);
+    assert.equal(digest(contents), r.sha256);
+    if (r.kind !== "workflow") assets[r.path] = contents;
+  }
+  const source = moduleText.replace(marker, () => JSON.stringify({ workflows, cards, records, assets }));
+  assert(Buffer.byteLength(source) < 1200000, "Review bundle size");
+  return { source, workflows, records };
 }
 
 const bundling = process.argv[2] === "--bundle";
@@ -47,7 +55,7 @@ const row = { id, kind: "brief", path: "workflows/" + id + ".json", sha256: dige
 const index = { version: 1, workflows: [row], answers: ["NEVER_EXPOSE"] };
 const files = { "index.json": JSON.stringify(index), [row.path]: raw };
 if (bundling) assert(dir, "Pass a dist directory");
-const { source, workflows } = bundle(path => dir ? readFileSync(join(dir, path), "utf8") : files[path]);
+const { source, workflows, records } = bundle(path => dir ? readFileSync(join(dir, path), "utf8") : files[path]);
 assert(!source.includes("NEVER_EXPOSE"));
 const frozen = await import("data:text/javascript;base64," + Buffer.from(source).toString("base64"));
 const calls = [];
@@ -94,7 +102,7 @@ assert.equal((await send(worker, "initialize", { protocolVersion: legacy })).res
 await send(worker, "notifications/initialized", {}, { notify: true, status: 202 });
 assert.equal((await send(worker, "server/discover", {}, modern)).result.supportedVersions[0], current);
 assert.equal((await send(worker, "tools/list", {}, modern)).result.cacheScope, "public");
-assert.deepEqual((await send(worker, "tools/list")).result.tools.map(t => t.name), ["search_workflows", "get_workflow"]);
+assert.deepEqual((await send(worker, "tools/list")).result.tools.map(t => t.name), ["search_workflows", "get_workflow", "search_library", "get_record"]);
 assert.equal((await send(worker, "missing", {}, { ...modern, status: 404 })).error.code, -32601);
 assert.equal((await get(worker, id, { ...modern, headers: { "Mcp-Name": "wrong" }, status: 400 })).error.code, -32020);
 assert.equal((await send(worker, "ping", {}, { headers: { "MCP-Protocol-Version": "1900-01-01" }, status: 400 })).error.code, -32022);
@@ -131,6 +139,29 @@ for (const row of workflows) {
   assert.equal(result.structuredContent.id, row.id);
   assert.deepEqual(JSON.parse(result.content[0].text), result.structuredContent);
 }
+for (const { kind, id } of records) {
+  const out = await call(frozen.default, "get_record", { kind, id }, modern);
+  assert.equal(out.result.structuredContent?.id, id);
+  assert.equal(out.result.structuredContent.data[kind === "role" ? "role" : "id"], id);
+}
 assert.equal(calls.length, 0);
+if (dir) {
+  for (const path of ["library.json", "graphs/harvest-network.json"])
+    files[path] = readFileSync(join(dir, path), "utf8");
+  const hit = await call(worker, "search_library", { query: "harvest", kind: "graph" });
+  assert.equal(hit.result.structuredContent.rows[0].kind, "graph");
+  for (const [query, kind] of [["virtual companies","company"], ["graphs","graph"], ["non-profit","company"]]) {
+    const hits = (await call(worker, "search_library", { query })).result.structuredContent.rows;
+    assert.equal(hits[0].kind, kind);
+  }
+  const args = { kind: "graph", id: "harvest-network" };
+  const graph = await call(worker, "get_record", args);
+  assert(graph.result.structuredContent.data.schedule.local_draft_waves.length);
+  files["graphs/harvest-network.json"] += " ";
+  assert((await call(worker, "get_record", args)).result.isError);
+  for (const bad of [{kind:"answer", id}, {...args, id:"../index"}, {kind:"company"}, {...args,extra:1}])
+    assert.equal((await call(worker, "get_record", bad)).error.code, -32602);
+  assert(!calls.some(c => c.includes("?") || c.includes("answers/")));
+}
 console.error("PASS: MCP HTTP fixtures,", workflows.length, "frozen cards,", Buffer.byteLength(source), "bytes, zero frozen fetches.");
 if (bundling) process.stdout.write(source);

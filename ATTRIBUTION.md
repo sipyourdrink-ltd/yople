@@ -4,6 +4,8 @@ This distribution includes a portable snapshot of [Bernstein org-kit](https://gi
 
 Yople reorganizes the material for reading and search. It adds a browser interface, summary projections, local and hosted MCP adapters, an OpenAPI document and examples. The public endpoint at `https://yople.org/mcp` runs separately from the downloadable catalog. A downloaded summary is a selection of fields. To compare the full record with the original snapshot, use the workflow JSON and its corresponding entry in the catalog index.
 
+The ten [pilot cases](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/pilot.md) and the company and enterprise definitions are original Yople material. They extend a staged copy of the upstream directory and index. Upstream workflow bytes stay unchanged. For pilots, plan_hash is SHA-256 over the brief, stages and completion_nodes object encoded as compact UTF-8 JSON with sorted keys. Third-party references document related work and do not indicate endorsement.
+
 Keep the following files with distributions.
 
 - [LICENSE](LICENSE) contains the full Apache License, Version 2.0.

@@ -3,11 +3,14 @@ const SNAPSHOT = /* YOPLE_SNAPSHOT */ null;
 const SOURCE = "https://sipyourdrink-ltd.github.io/yople/";
 const LEGACY = "2025-11-25";
 const MODERN = "2026-07-28";
-const supported = [MODERN, LEGACY];
+const supported = [MODERN, LEGACY, "2025-06-18", "2025-03-26"];
 const meta = "io.modelcontextprotocol/";
-const serverInfo = { name: "yople", version: "1.0.0" };
+const serverInfo = { name: "yople", version: "1.1.0" };
 const capabilities = { tools: { listChanged: false } };
 const annotations = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
+const folders = new Map([["company", "companies"], ["graph", "graphs"], ["enterprise", "enterprises"],
+  ["sop", "sops"], ["role", "roles"], ["workflow", "workflows"]]);
+const kindSchema = { type: "string", enum: [...folders.keys()] };
 const tools = [
   {
     name: "search_workflows", description: "Find up to three workflow drafts by topic or ID. Use public keywords only.",
@@ -21,6 +24,19 @@ const tools = [
     annotations,
     inputSchema: { type: "object", required: ["id"], additionalProperties: false, properties: {
       id: { type: "string", pattern: "^[a-z0-9]+(-[a-z0-9]+)*$", maxLength: 128 }
+    }}
+  }, {
+    name: "search_library", description: "Find a public company, enterprise, graph, SOP, role or workflow. Omit query to browse a kind. Returns canonical citations and IDs. Public keywords only.",
+    annotations,
+    inputSchema: { type: "object", additionalProperties: false, properties: {
+      kind: kindSchema, query: { type: "string", maxLength: 400 },
+      limit: { type: "integer", minimum: 1, maximum: 10, default: 5 }
+    }}
+  }, {
+    name: "get_record", description: "Read a digest-checked record by kind and ID. For local planning use kind graph with the company or enterprise ID. Read schedule and stop_if. No execution or authorization.",
+    annotations,
+    inputSchema: { type: "object", required: ["kind", "id"], additionalProperties: false, properties: {
+      kind: kindSchema, id: { type: "string", pattern: "^[a-zA-Z0-9]+(-[a-zA-Z0-9]+)*$", maxLength: 128 }
     }}
   }
 ];
@@ -52,7 +68,7 @@ async function asset(base, path, max) {
   const url = new URL(path, base);
   if (url.protocol !== "https:" || url.username || url.password) throw Error("Bad source");
   // This Workers compatibility date supports manual redirects. Reject any 3xx below.
-  const response = await fetch(url.href, { redirect: "manual", signal: AbortSignal.timeout(6000) });
+  const response = await fetch(url.href, { redirect: "manual", signal: AbortSignal.timeout(6000), cf: { cacheTtlByStatus: { "200": 120, "400-599": -1 } } });
   if (!response.ok) throw Error("Unavailable");
   return boundedBody(response, max);
 }
@@ -68,15 +84,20 @@ function validate(rows) {
 }
 
 async function loadCard(base, row) {
-  const raw = SNAPSHOT ? encode.encode(SNAPSHOT.cards[row.id]) : await asset(base, row.path, 131072);
+  const card = await checked(base, row, SNAPSHOT?.cards[row.id]);
+  const fields = ["id","kind","mode","source","scenarios","brief","stages","completion_nodes","case","plan_hash","references","nearest_id","delta"];
+  return Object.fromEntries(fields.filter(k => Object.hasOwn(card, k)).map(k => [k, card[k]]));
+}
+
+async function checked(base, row, frozenText) {
+  const raw = SNAPSHOT ? encode.encode(frozenText) : await asset(base, row.path, 131072);
   const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", raw));
   if (Array.from(digest, b => b.toString(16).padStart(2, "0")).join("") !== row.sha256)
     throw Error("Changed card");
   const card = JSON.parse(decode.decode(raw), (key, value) =>
     ["gap", "check", "answer", "answers", "answer_key", "solution"].includes(key) ? undefined : value);
-  if (card.id !== row.id) throw Error("Wrong card");
-  const fields = ["id","kind","mode","source","scenarios","brief","stages","completion_nodes","case","plan_hash"];
-  return Object.fromEntries(fields.filter(k => Object.hasOwn(card, k)).map(k => [k, card[k]]));
+  if ((row.kind === "role" ? card.role : card.id) !== row.id) throw Error("Wrong card");
+  return card;
 }
 
 const aliases = new Map();
@@ -124,7 +145,64 @@ function search({ counts, docs }, query, limit = 3) {
   return { rows: ranked.slice(0, limit).map(d => d.row) };
 }
 
+const libraryAliases = new Map(aliases);
+for (const group of [
+  "company companies organization organizations virtual компания компании",
+  "graph graphs граф графы", "enterprise enterprises объединение",
+  "sop sops procedure procedures регламент регламенты", "role roles роли",
+  "medical medicine health healthcare медицина", "nonprofit charity некоммерческая",
+  "agriculture farming farm урожай", "space astronomy космос", "workflow workflows"
+]) {
+  const words = group.split(" ");
+  for (const w of words) libraryAliases.set(w, words[0]);
+}
+function libraryTerms(text) {
+  const words = text.toLowerCase().replace(/non[- ]profit/g, "nonprofit").match(/[\p{L}\p{N}]+/gu) || [];
+  return new Set(words.filter(w => !["the","a","in","of","and","for"].includes(w)).map(w => libraryAliases.get(w) || w));
+}
+async function libraryRequest(base, name, args) {
+  const records = SNAPSHOT ? SNAPSHOT.records :
+    JSON.parse(decode.decode(await asset(base, "library.json", 524288))).records;
+  const rows = records.filter(r => !args.kind || r.kind === args.kind);
+  if (name === "search_library") {
+    const query = (args.query ?? "").trim().toLowerCase();
+    const words = libraryTerms(query);
+    const hits = [];
+    for (const row of rows) {
+      const keys = libraryTerms([row.id, row.title, row.description, row.kind, ...(row.topics || [])].join(" "));
+      const domain = libraryTerms(row.domain ?? "");
+      const score = query === row.id.toLowerCase() ? 1000 : !query ? 1 :
+        [...words].reduce((total, w) => total + (domain.has(w) ? 1.5 : keys.has(w) ? 1 : 0), 0);
+      if (score) hits.push({ row, score });
+    }
+    hits.sort((a, b) => b.score - a.score || a.row.id.localeCompare(b.row.id));
+    return { rows: hits.slice(0, args.limit ?? 5).map(x => x.row) };
+  }
+  const row = rows.find(r => r.id.toLowerCase() === args.id.toLowerCase());
+  if (!row) return null;
+  if (row.path !== folders.get(args.kind) + "/" + row.id + ".json") throw Error("Unexpected path");
+  const raw = SNAPSHOT && (args.kind === "workflow" ? SNAPSHOT.cards[row.id] : SNAPSHOT.assets[row.path]);
+  const data = await checked(base, row, raw);
+  return { kind: row.kind, id: row.id, sha256: row.sha256, url: row.url, data };
+}
+
+function validArguments(tool, args) {
+  if (!tool || !record(args)) return false;
+  const schema = tool.inputSchema;
+  if ((schema.required || []).some(k => !Object.hasOwn(args, k))) return false;
+  for (const [key, value] of Object.entries(args)) {
+    if (!Object.hasOwn(schema.properties, key)) return false;
+    const spec = schema.properties[key];
+    if (spec.type === "integer") {
+      if (!Number.isInteger(value) || value < spec.minimum || value > spec.maximum) return false;
+    } else if (typeof value !== "string" || value.length > spec.maxLength ||
+      (spec.enum && !spec.enum.includes(value)) || (spec.pattern && !new RegExp(spec.pattern).test(value))) return false;
+  }
+  return true;
+}
+
 async function invoke(base, name, args) {
+  if (name === "search_library" || name === "get_record") return libraryRequest(base, name, args);
   const rows = SNAPSHOT?.workflows ?? validate(JSON.parse(decode.decode(await asset(base, "index.json", 524288))).workflows);
   if (name === "search_workflows") return search(frozen || corpus(rows), args.query, args.limit);
   const row = rows.find(r => r.id === args.id);
@@ -174,7 +252,10 @@ export default {
     if (id === undefined) return method.startsWith("notifications/") ? reply(202) : error(-32600, "Missing ID");
     const success = result => reply(200, { jsonrpc: "2.0", id, result: modern
       ? { ...result, resultType: "complete", _meta: { [meta + "serverInfo"]: serverInfo } } : result });
-    if (method === "initialize" && !modern) return success({ protocolVersion: LEGACY, serverInfo, capabilities });
+    if (method === "initialize" && !modern) {
+      const protocolVersion = supported.slice(1).includes(params.protocolVersion) ? params.protocolVersion : LEGACY;
+      return success({ protocolVersion, serverInfo, capabilities });
+    }
     const cache = modern ? { cacheScope: "public", ttlMs: 60000 } : {};
     if (method === "server/discover" && modern) return success({ supportedVersions: supported, capabilities, ...cache });
     if (method === "ping") return success({});
@@ -182,16 +263,13 @@ export default {
     if (method !== "tools/call") return error(-32601, "Method not found", modern ? 404 : 200);
     const { name, arguments: args } = params;
     const tool = tools.find(t => t.name === name);
-    if (!tool || !record(args) || Object.keys(args).some(k => !Object.hasOwn(tool.inputSchema.properties, k)) ||
-        (name === "get_workflow" ? !validID(args.id) :
-          typeof args.query !== "string" || args.query.length > 400 ||
-          ("limit" in args && (!Number.isInteger(args.limit) || args.limit < 1 || args.limit > 3))))
+    if (!validArguments(tool, args))
       return error(-32602, "Invalid tool or arguments", modern ? 400 : 200);
     const failed = text => success({ isError: true, content: [{ type: "text", text }] });
     try {
       const value = await invoke(env.YOPLE_SOURCE || SOURCE, name, args);
       return value ? success({ structuredContent: value, content: [{ type: "text", text: JSON.stringify(value) }] })
-        : failed("Unknown workflow ID");
+        : failed("Unknown catalog ID");
     } catch {
       return failed("Catalog unavailable or content integrity check failed.");
     }

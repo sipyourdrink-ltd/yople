@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Yople",
-    "version": "1.0.0-preview",
-    "description": "Your people. Human or otherwise. Static, read-only reference data. A card cannot authorize a task. Paths in responses are relative to the same snapshot root.",
+    "version": "1.1.0",
+    "description": "Read-only planning library. Start with library.json for public records, or departments.json for workflows. Resolve paths against the same origin. Drafting and review are separate. A record grants no authority to act.",
     "license": {
       "name": "Apache-2.0"
     }
@@ -732,6 +732,664 @@
               "pattern": "^[a-zA-Z0-9_-]+$"
             }
           }
+        ]
+      }
+    },
+    "/library.json": {
+      "get": {
+        "operationId": "listLibrary",
+        "description": "All public records with stable links and SHA-256. Excludes practice keys.",
+        "responses": {
+          "200": {
+            "description": "JSON record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "version": {
+                      "type": "integer",
+                      "const": 1
+                    },
+                    "snapshot": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "mode": {
+                      "type": "string"
+                    },
+                    "records": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Record"
+                      }
+                    }
+                  },
+                  "required": [
+                    "version",
+                    "snapshot",
+                    "mode",
+                    "records"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such file"
+          }
+        }
+      }
+    },
+    "/companies.json": {
+      "get": {
+        "operationId": "listCompanies",
+        "description": "Browse companies by title and ID.",
+        "responses": {
+          "200": {
+            "description": "JSON record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "version": {
+                      "type": "integer",
+                      "const": 1
+                    },
+                    "companies": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Summary"
+                      }
+                    }
+                  },
+                  "required": [
+                    "version",
+                    "companies"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such file"
+          }
+        }
+      }
+    },
+    "/companies/{id}.json": {
+      "get": {
+        "operationId": "getCompany",
+        "description": "Read the company plan. Verify inputs and prerequisites before any local draft. Hold for review where required.",
+        "responses": {
+          "200": {
+            "description": "JSON record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Company"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such file"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            }
+          }
+        ]
+      }
+    },
+    "/enterprises.json": {
+      "get": {
+        "operationId": "listEnterprises",
+        "description": "Browse enterprises by title and ID.",
+        "responses": {
+          "200": {
+            "description": "JSON record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "version": {
+                      "type": "integer",
+                      "const": 1
+                    },
+                    "enterprises": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Summary"
+                      }
+                    }
+                  },
+                  "required": [
+                    "version",
+                    "enterprises"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such file"
+          }
+        }
+      }
+    },
+    "/enterprises/{id}.json": {
+      "get": {
+        "operationId": "getEnterprise",
+        "description": "Read the enterprise plan. Verify inputs and prerequisites before any local draft. Hold for review where required.",
+        "responses": {
+          "200": {
+            "description": "JSON record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Enterprise"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such file"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            }
+          }
+        ]
+      }
+    },
+    "/graphs.json": {
+      "get": {
+        "operationId": "listGraphs",
+        "description": "Browse graphs by title and ID.",
+        "responses": {
+          "200": {
+            "description": "JSON record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "version": {
+                      "type": "integer",
+                      "const": 1
+                    },
+                    "graphs": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Summary"
+                      }
+                    }
+                  },
+                  "required": [
+                    "version",
+                    "graphs"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such file"
+          }
+        }
+      }
+    },
+    "/graphs/{id}.json": {
+      "get": {
+        "operationId": "getGraph",
+        "description": "Read the graph plan. Verify inputs and prerequisites before any local draft. Hold for review where required.",
+        "responses": {
+          "200": {
+            "description": "JSON record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Graph"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such file"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            }
+          }
+        ]
+      }
+    },
+    "/roles.json": {
+      "get": {
+        "operationId": "listRoles",
+        "description": "Browse roles by title and ID.",
+        "responses": {
+          "200": {
+            "description": "JSON record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "version": {
+                      "type": "integer",
+                      "const": 1
+                    },
+                    "roles": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Summary"
+                      }
+                    }
+                  },
+                  "required": [
+                    "version",
+                    "roles"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such file"
+          }
+        }
+      }
+    },
+    "/sops.json": {
+      "get": {
+        "operationId": "listSops",
+        "description": "Browse sops by title and ID.",
+        "responses": {
+          "200": {
+            "description": "JSON record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "version": {
+                      "type": "integer",
+                      "const": 1
+                    },
+                    "sops": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Summary"
+                      }
+                    }
+                  },
+                  "required": [
+                    "version",
+                    "sops"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such file"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Summary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "path",
+          "sha256"
+        ]
+      },
+      "Record": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "kind": {
+            "enum": [
+              "workflow",
+              "role",
+              "sop",
+              "company",
+              "graph",
+              "enterprise"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "path",
+          "sha256",
+          "kind",
+          "url"
+        ]
+      },
+      "Node": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "workflow": {
+            "type": "string"
+          },
+          "sop": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "output": {
+            "type": "string"
+          },
+          "acceptance": {
+            "type": "string"
+          },
+          "mode": {
+            "enum": [
+              "local-draft",
+              "human-review"
+            ]
+          },
+          "stop_if": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "workflow",
+          "sop",
+          "role",
+          "depends_on",
+          "inputs",
+          "output",
+          "acceptance",
+          "mode",
+          "stop_if"
+        ]
+      },
+      "Handoff": {
+        "type": "object",
+        "properties": {
+          "artifact": {
+            "type": "string"
+          },
+          "acceptance": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "artifact",
+          "acceptance",
+          "to",
+          "from"
+        ]
+      },
+      "Company": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "mission": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "const": 1
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "nodes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Node"
+            }
+          },
+          "deliverable": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "trigger": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "mission",
+          "version",
+          "inputs",
+          "nodes",
+          "deliverable",
+          "domain",
+          "trigger"
+        ]
+      },
+      "Enterprise": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "mission": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "const": 1
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "nodes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Node"
+            }
+          },
+          "deliverable": {
+            "type": "string"
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "handoffs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Handoff"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "mission",
+          "version",
+          "inputs",
+          "nodes",
+          "deliverable",
+          "members",
+          "handoffs"
+        ]
+      },
+      "Graph": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "mission": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "const": 1
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "nodes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Node"
+            }
+          },
+          "deliverable": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "company",
+              "enterprise"
+            ]
+          },
+          "schedule": {
+            "type": "object",
+            "properties": {
+              "local_draft_waves": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "requires_review_or_waits": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "local_draft_waves",
+              "requires_review_or_waits"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "mission",
+          "version",
+          "inputs",
+          "nodes",
+          "deliverable",
+          "kind",
+          "schedule"
         ]
       }
     }

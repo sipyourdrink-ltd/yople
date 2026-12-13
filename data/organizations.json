@@ -1,0 +1,573 @@
+{
+  "version": 1,
+  "organizations": [
+    {
+      "id": "orchard-union",
+      "title": "Orchard Union",
+      "domain": "Agriculture",
+      "mission": "Trace packed fruit back to the harvest and give buyers a reconciled manifest for review.",
+      "trigger": "One harvest lot has been repacked into cases for several destinations.",
+      "inputs": [
+        "Lot events, pack conversions and recorded losses",
+        "Timed bin counts, movement log and recount rules",
+        "Packing list, masked transport forms, route and weight tolerances"
+      ],
+      "nodes": [
+        {
+          "id": "trace",
+          "title": "Trace every split",
+          "workflow": "lot-trace-reconstruction",
+          "sop": "SOP-OPS-02",
+          "role": "bi-automations",
+          "depends_on": [],
+          "inputs": [
+            "Lot events, pack conversions and recorded losses"
+          ],
+          "output": "Lot lineage table",
+          "acceptance": "Every source quantity equals its destination quantities plus documented losses in a common unit.",
+          "mode": "local-draft",
+          "stop_if": "A transfer has no receiving record or the lot history loops."
+        },
+        {
+          "id": "count",
+          "title": "Reconcile the packing shift",
+          "workflow": "cycle-count-variance",
+          "sop": "SOP-OPS-02",
+          "role": "accounting-analyst",
+          "depends_on": [],
+          "inputs": [
+            "Timed bin counts, movement log and recount rules"
+          ],
+          "output": "Bin variance ledger",
+          "acceptance": "Every bin has an as-of count and a variance attributed to timing, units or a named recount.",
+          "mode": "local-draft",
+          "stop_if": "A movement falls outside the count window or an unresolved variance exceeds the recount limit."
+        },
+        {
+          "id": "manifest",
+          "title": "Review destination totals",
+          "workflow": "shipment-document-check",
+          "sop": "SOP-OPS-02",
+          "role": "procurement-analyst",
+          "depends_on": [
+            "trace",
+            "count"
+          ],
+          "inputs": [
+            "Packing list, masked transport forms, route and weight tolerances",
+            "Lot lineage table",
+            "Bin variance ledger"
+          ],
+          "output": "Reviewed harvest manifest",
+          "acceptance": "A logistics lead confirms package counts, weights and routes against both ledgers. Retain lot IDs and omit personal identifiers.",
+          "mode": "human-review",
+          "stop_if": "A destination conflicts, a required document is missing or anyone requests dispatch."
+        }
+      ],
+      "deliverable": "Reviewed harvest manifest"
+    },
+    {
+      "id": "market-desk",
+      "title": "Market Desk",
+      "domain": "Business",
+      "mission": "Prepare evidence for a wholesale buyer and report only aggregate deliveries to a community partner.",
+      "trigger": "A buyer receives several invoices for a split delivery to the pantry network.",
+      "inputs": [
+        "Reviewed harvest manifest",
+        "Masked orders, dated receipts, invoices and unit map",
+        "Supply windows, available cases, commitments and approved allocation rules",
+        "Close calendar, service dates, accruals and reversal history"
+      ],
+      "nodes": [
+        {
+          "id": "match",
+          "title": "Match cases to receipts",
+          "workflow": "procure-to-pay-3way",
+          "sop": "SOP-FIN-01",
+          "role": "bi-automations",
+          "depends_on": [],
+          "inputs": [
+            "Reviewed harvest manifest",
+            "Masked orders, dated receipts, invoices and unit map"
+          ],
+          "output": "Draft quantity crosswalk",
+          "acceptance": "Each order line points to the received lot, the invoice line and the unbilled balance. No payment disposition is recorded.",
+          "mode": "local-draft",
+          "stop_if": "A line is duplicated, a conversion is missing or a payment decision is requested."
+        },
+        {
+          "id": "timing",
+          "title": "Map missed delivery windows",
+          "workflow": "inbound-delay-impact",
+          "sop": "SOP-OPS-02",
+          "role": "procurement-analyst",
+          "depends_on": [],
+          "inputs": [
+            "Reviewed harvest manifest",
+            "Supply windows, available cases, commitments and approved allocation rules"
+          ],
+          "output": "Delivery window exceptions",
+          "acceptance": "Each delivery window has a dated stock assumption and an uncovered quantity under both arrival bounds.",
+          "mode": "local-draft",
+          "stop_if": "Stock is stale or an allocation leaves a confirmed commitment uncovered."
+        },
+        {
+          "id": "close",
+          "title": "Review the reporting cutoff",
+          "workflow": "period-cutoff-review",
+          "sop": "SOP-OPS-02",
+          "role": "cfo-finance",
+          "depends_on": [
+            "match",
+            "timing"
+          ],
+          "inputs": [
+            "Close calendar, service dates, accruals and reversal history",
+            "Draft quantity crosswalk",
+            "Delivery window exceptions"
+          ],
+          "output": "Aggregate pantry receipts",
+          "acceptance": "A finance reviewer confirms accepted units by service interval, nets duplicate accruals and removes vendor details. Share no prices or payment data.",
+          "mode": "human-review",
+          "stop_if": "Service dates conflict, authorization is missing or anyone asks to post entries or pay."
+        }
+      ],
+      "deliverable": "Aggregate pantry receipts"
+    },
+    {
+      "id": "pantry-trust",
+      "title": "Pantry Trust",
+      "domain": "Nonprofit",
+      "mission": "Check that a proposed appeal can defend its service figures and its claims about volunteer capacity.",
+      "trigger": "A grant report and donor appeal cover the same service period.",
+      "inputs": [
+        "Aggregate pantry receipts",
+        "Aggregate shift capacity, opening hours, supervision policy and demand scenarios",
+        "Award milestones, indicator definitions, aggregate service log and suppression rules",
+        "Draft appeal, cost assumptions, disclosure rules and synthetic media inventory"
+      ],
+      "nodes": [
+        {
+          "id": "capacity",
+          "title": "Check coverage by interval",
+          "workflow": "volunteer-service-capacity",
+          "sop": "SOP-OPS-02",
+          "role": "chief-of-staff",
+          "depends_on": [],
+          "inputs": [
+            "Aggregate pantry receipts",
+            "Aggregate shift capacity, opening hours, supervision policy and demand scenarios"
+          ],
+          "output": "Coverage and fallback table",
+          "acceptance": "Each service interval has a supervised capacity estimate and a fallback. Distinguish available parcels from staffed capacity.",
+          "mode": "local-draft",
+          "stop_if": "A pool is counted twice or any shift needs an unsupervised assignment."
+        },
+        {
+          "id": "outcomes",
+          "title": "Reconcile reported outcomes",
+          "workflow": "grant-outcome-report",
+          "sop": "SOP-OPS-02",
+          "role": "bi-automations",
+          "depends_on": [],
+          "inputs": [
+            "Aggregate pantry receipts",
+            "Award milestones, indicator definitions, aggregate service log and suppression rules"
+          ],
+          "output": "Grant indicator ledger",
+          "acceptance": "Every reported value names the interval, aggregation rule and source. Visits, deliveries and unique households remain separate.",
+          "mode": "local-draft",
+          "stop_if": "An activity count is presented as a household outcome or a small cell could identify a recipient."
+        },
+        {
+          "id": "appeal",
+          "title": "Hold the appeal for sign-off",
+          "workflow": "fundraising-appeal-proof",
+          "sop": "SOP-OPS-02",
+          "role": "communications-controller",
+          "depends_on": [
+            "capacity",
+            "outcomes"
+          ],
+          "inputs": [
+            "Draft appeal, cost assumptions, disclosure rules and synthetic media inventory",
+            "Coverage and fallback table",
+            "Grant indicator ledger"
+          ],
+          "output": "Reviewed appeal evidence file",
+          "acceptance": "A charity lead matches each claim to its allowed use and retains a held draft with capacity caveats and media disclosures.",
+          "mode": "human-review",
+          "stop_if": "A donation is tied to a guaranteed outcome, a testimonial is unverified or publication is requested."
+        }
+      ],
+      "deliverable": "Reviewed appeal evidence file"
+    },
+    {
+      "id": "sky-archive",
+      "title": "Sky Archive",
+      "domain": "Space science",
+      "mission": "Prepare a simulated galaxy survey for a museum. Keep each count reproducible from offline synthetic data.",
+      "trigger": "Two fictional survey releases disagree on the galaxy count for one display panel.",
+      "inputs": [
+        "Mock survey images, coordinate convention, independent anchors and tolerances",
+        "Synthetic figures, aggregate source tables, rounding rules and captions",
+        "Two simulated catalogues, calibration history, selection predicates and exclusion log"
+      ],
+      "nodes": [
+        {
+          "id": "register",
+          "title": "Check the image overlay",
+          "workflow": "galaxy-image-registration",
+          "sop": "SOP-OPS-02",
+          "role": "astronomy-data-curator",
+          "depends_on": [],
+          "inputs": [
+            "Mock survey images, coordinate convention, independent anchors and tolerances"
+          ],
+          "output": "Registration residuals",
+          "acceptance": "Forward and inverse errors satisfy the given tolerances at the center and at independent edge anchors.",
+          "mode": "local-draft",
+          "stop_if": "An axis is ambiguous, an anchor misses tolerance or live instrumentation is involved."
+        },
+        {
+          "id": "figures",
+          "title": "Recreate plotted counts",
+          "workflow": "figure-data-reconciliation",
+          "sop": "SOP-OPS-02",
+          "role": "qa-eval-engineer",
+          "depends_on": [],
+          "inputs": [
+            "Synthetic figures, aggregate source tables, rounding rules and captions"
+          ],
+          "output": "Figure reconciliation",
+          "acceptance": "Each point links to a source cell and a transformation with a stated rounding tolerance.",
+          "mode": "local-draft",
+          "stop_if": "A plot transformation is unknown or a residual is unexplained."
+        },
+        {
+          "id": "lineage",
+          "title": "Review the survey lineage",
+          "workflow": "astronomy-result-lineage",
+          "sop": "SOP-OPS-02",
+          "role": "rnd",
+          "depends_on": [
+            "register",
+            "figures"
+          ],
+          "inputs": [
+            "Two simulated catalogues, calibration history, selection predicates and exclusion log",
+            "Registration residuals",
+            "Figure reconciliation"
+          ],
+          "output": "Synthetic exhibit source packet",
+          "acceptance": "A research archivist reproduces both totals and signs a synthetic-only source list with figure IDs, exclusions and an explicit simulation label.",
+          "mode": "human-review",
+          "stop_if": "Any origin or calibration is missing, or a simulated result is described as an observation."
+        }
+      ],
+      "deliverable": "Synthetic exhibit source packet"
+    },
+    {
+      "id": "evidence-office",
+      "title": "Evidence Office",
+      "domain": "Medical documentation",
+      "mission": "Review fictional, nonpatient medical technology documents for a teaching exhibit. Exclude clinical decisions, device use and patient records.",
+      "trigger": "A mock evidence note is revised while a teaching panel still quotes the old version.",
+      "inputs": [
+        "Synthetic change notice, revision history and dependency list",
+        "Fictional claims, evidence summaries, scope limits and review date",
+        "Mock plain-language copy, controlled glossary and locked qualification IDs",
+        "Synthetic print and screen copies, reading order and alternative text"
+      ],
+      "nodes": [
+        {
+          "id": "versions",
+          "title": "Locate obsolete copies",
+          "workflow": "medtech-revision-propagation",
+          "sop": "SOP-OPS-02",
+          "role": "data-platform-engineer",
+          "depends_on": [],
+          "inputs": [
+            "Synthetic change notice, revision history and dependency list"
+          ],
+          "output": "Dependent copy register",
+          "acceptance": "Each copy has a revision, owner, source reference and state. Flag outdated copies for the document controller.",
+          "mode": "local-draft",
+          "stop_if": "An owner is unknown, revisions differ or any real patient data appears."
+        },
+        {
+          "id": "scope",
+          "title": "Match claims to versions",
+          "workflow": "medtech-claim-trace",
+          "sop": "SOP-OPS-02",
+          "role": "medtech-evidence-editor",
+          "depends_on": [
+            "versions"
+          ],
+          "inputs": [
+            "Fictional claims, evidence summaries, scope limits and review date",
+            "Dependent copy register"
+          ],
+          "output": "Claim and limitation matrix",
+          "acceptance": "Every sentence has a matching fictional source version, scope and exclusion list.",
+          "mode": "local-draft",
+          "stop_if": "A claim extends beyond the documented version or includes an excluded population."
+        },
+        {
+          "id": "language",
+          "title": "Check the plain-language draft",
+          "workflow": "medtech-lay-copy-parity",
+          "sop": "SOP-OPS-02",
+          "role": "writer-prompter",
+          "depends_on": [
+            "scope"
+          ],
+          "inputs": [
+            "Mock plain-language copy, controlled glossary and locked qualification IDs",
+            "Claim and limitation matrix"
+          ],
+          "output": "Clause comparison",
+          "acceptance": "Every required limit survives simplification and every statement has a source clause or a flagged omission.",
+          "mode": "local-draft",
+          "stop_if": "A benefit has been added or a required uncertainty has been omitted."
+        },
+        {
+          "id": "access",
+          "title": "Review each reading route",
+          "workflow": "medtech-document-access",
+          "sop": "SOP-OPS-02",
+          "role": "ux-design-reviewer",
+          "depends_on": [
+            "scope",
+            "language"
+          ],
+          "inputs": [
+            "Synthetic print and screen copies, reading order and alternative text",
+            "Claim and limitation matrix",
+            "Clause comparison"
+          ],
+          "output": "Synthetic exhibit source packet",
+          "acceptance": "A clinical editor and accessibility specialist confirm that the synthetic source list and static copies preserve all limits, simulation labels and equivalent descriptions.",
+          "mode": "human-review",
+          "stop_if": "A format hides a limitation, a reviewer is unavailable or a clinical recommendation is requested."
+        }
+      ],
+      "deliverable": "Synthetic exhibit source packet"
+    },
+    {
+      "id": "gallery-studio",
+      "title": "Gallery Studio",
+      "domain": "Creative production",
+      "mission": "Develop an illustrated teaching panel from synthetic evidence while retaining its limits and credits.",
+      "trigger": "A museum commissions an exhibit panel for readers of different ages.",
+      "inputs": [
+        "Synthetic exhibit source packet",
+        "Permitted image copies, proposed captions, provenance reports and reuse policy",
+        "Authorized object metadata, transformation log, selection criteria and restrictions",
+        "Display dimensions, audience, public catalogue entries and word limit"
+      ],
+      "nodes": [
+        {
+          "id": "media",
+          "title": "Check the proposed image caption",
+          "workflow": "media-provenance-brief",
+          "sop": "SOP-OPS-02",
+          "role": "newsroom-editor",
+          "depends_on": [],
+          "inputs": [
+            "Synthetic exhibit source packet",
+            "Permitted image copies, proposed captions, provenance reports and reuse policy"
+          ],
+          "output": "Caption evidence note",
+          "acceptance": "Separate documented edits from unknowns and identify the permitted image and credited source.",
+          "mode": "local-draft",
+          "stop_if": "The caption contradicts the asset history or permission is undocumented."
+        },
+        {
+          "id": "reuse",
+          "title": "Map reuse restrictions",
+          "workflow": "collection-reuse-card",
+          "sop": "SOP-OPS-02",
+          "role": "heritage-curator",
+          "depends_on": [],
+          "inputs": [
+            "Synthetic exhibit source packet",
+            "Authorized object metadata, transformation log, selection criteria and restrictions"
+          ],
+          "output": "Reuse exclusions",
+          "acceptance": "Each derivative retains its source ID, restrictions and permitted uses. Unclear uses stay on hold.",
+          "mode": "local-draft",
+          "stop_if": "A source ID was lost, the proposed use conflicts with consent or a rights determination is requested."
+        },
+        {
+          "id": "label",
+          "title": "Review the visitor text",
+          "workflow": "exhibit-label-evidence",
+          "sop": "SOP-OPS-02",
+          "role": "ux-design-reviewer",
+          "depends_on": [
+            "media",
+            "reuse"
+          ],
+          "inputs": [
+            "Display dimensions, audience, public catalogue entries and word limit",
+            "Caption evidence note",
+            "Reuse exclusions"
+          ],
+          "output": "Reviewed exhibit copy deck",
+          "acceptance": "A curator checks the word count, visible simulation label, source limitations, credits and alternate description. A subject specialist reviews any technical claims.",
+          "mode": "human-review",
+          "stop_if": "A qualification is missing, a restricted detail appears or someone asks to publish."
+        }
+      ],
+      "deliverable": "Reviewed exhibit copy deck"
+    },
+    {
+      "id": "language-lab",
+      "title": "Language Lab",
+      "domain": "Localization",
+      "mission": "Check localized exhibit screens for consistent terminology, fallback behavior and reading order.",
+      "trigger": "The exhibit adds a right-to-left edition beside an existing left-to-right edition.",
+      "inputs": [
+        "Reviewed exhibit copy deck",
+        "Glossary versions, protected quotations, concept IDs and locale owners",
+        "Source and translated message bundles, format fixtures and fallback rules",
+        "Mock markup, screen captures, expected reading sequences and offline assistive fixtures"
+      ],
+      "nodes": [
+        {
+          "id": "terms",
+          "title": "Review protected terms",
+          "workflow": "term-bank-reconciliation",
+          "sop": "SOP-OPS-02",
+          "role": "localization-editor",
+          "depends_on": [],
+          "inputs": [
+            "Reviewed exhibit copy deck",
+            "Glossary versions, protected quotations, concept IDs and locale owners"
+          ],
+          "output": "Term exception register",
+          "acceptance": "Each changed label has a concept ID and a proposed term by locale. Preserve original citations and simulation qualifiers.",
+          "mode": "local-draft",
+          "stop_if": "A term maps to incompatible concepts or a change would rewrite a quotation."
+        },
+        {
+          "id": "messages",
+          "title": "Exercise fallback messages",
+          "workflow": "locale-message-parity",
+          "sop": "SOP-OPS-02",
+          "role": "qa-eval-engineer",
+          "depends_on": [
+            "terms"
+          ],
+          "inputs": [
+            "Source and translated message bundles, format fixtures and fallback rules",
+            "Term exception register"
+          ],
+          "output": "Branch parity report",
+          "acceptance": "Each locale and plural branch displays the required text with the original placeholder types.",
+          "mode": "local-draft",
+          "stop_if": "A branch is unreachable or fallback hides an untranslated label."
+        },
+        {
+          "id": "reading",
+          "title": "Review mixed-direction panels",
+          "workflow": "bidi-reading-order",
+          "sop": "SOP-OPS-02",
+          "role": "ux-design-reviewer",
+          "depends_on": [
+            "terms",
+            "messages"
+          ],
+          "inputs": [
+            "Mock markup, screen captures, expected reading sequences and offline assistive fixtures",
+            "Term exception register",
+            "Branch parity report"
+          ],
+          "output": "Multilingual display review",
+          "acceptance": "A bilingual reviewer compares visible, copied and spoken sequences for every panel reference, qualification and number.",
+          "mode": "human-review",
+          "stop_if": "A copied reference changes, a navigation action reverses or display installation is requested."
+        }
+      ],
+      "deliverable": "Multilingual display review"
+    }
+  ],
+  "enterprises": [
+    {
+      "id": "harvest-network",
+      "title": "Harvest Network",
+      "mission": "Trace produce from a grower through a buyer to the claims in a charity appeal.",
+      "members": [
+        "orchard-union",
+        "market-desk",
+        "pantry-trust"
+      ],
+      "handoffs": [
+        {
+          "from": "orchard-union",
+          "to": "market-desk",
+          "artifact": "Reviewed harvest manifest",
+          "acceptance": "The buyer checks the manifest revision, case units and destination list before matching invoices."
+        },
+        {
+          "from": "market-desk",
+          "to": "pantry-trust",
+          "artifact": "Aggregate pantry receipts",
+          "acceptance": "The charity reconciles aggregate accepted units to its reporting period. Suppress supplier and recipient details."
+        }
+      ],
+      "deliverable": "Reviewed appeal evidence file"
+    },
+    {
+      "id": "night-sky-exhibition",
+      "title": "Night Sky Exhibition",
+      "mission": "Turn a mock galaxy survey into a multilingual teaching exhibit with reproducible figures.",
+      "members": [
+        "sky-archive",
+        "gallery-studio",
+        "language-lab"
+      ],
+      "handoffs": [
+        {
+          "from": "sky-archive",
+          "to": "gallery-studio",
+          "artifact": "Synthetic exhibit source packet",
+          "acceptance": "A curator can reproduce the galaxy count and identify the simulation disclaimer on every supplied figure."
+        },
+        {
+          "from": "gallery-studio",
+          "to": "language-lab",
+          "artifact": "Reviewed exhibit copy deck",
+          "acceptance": "The language lead matches caption IDs, credits, simulation labels and limitations to the reviewed deck. A clinical editor must check translations of medical content."
+        }
+      ],
+      "deliverable": "Multilingual display review"
+    },
+    {
+      "id": "accessible-evidence-exhibition",
+      "title": "Accessible Evidence Exhibition",
+      "mission": "Carry the limitations of fictional medical evidence into accessible teaching panels.",
+      "members": [
+        "evidence-office",
+        "gallery-studio",
+        "language-lab"
+      ],
+      "handoffs": [
+        {
+          "from": "evidence-office",
+          "to": "gallery-studio",
+          "artifact": "Synthetic exhibit source packet",
+          "acceptance": "The curator verifies the clinical and accessibility reviews, synthetic-only scope and list of protected limitations."
+        },
+        {
+          "from": "gallery-studio",
+          "to": "language-lab",
+          "artifact": "Reviewed exhibit copy deck",
+          "acceptance": "The language lead matches caption IDs, credits, simulation labels and limitations to the reviewed deck. A clinical editor must check translations of medical content."
+        }
+      ],
+      "deliverable": "Multilingual display review"
+    }
+  ]
+}

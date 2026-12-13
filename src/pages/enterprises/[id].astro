@@ -1,0 +1,30 @@
+---
+import Record from "../../components/Record.astro";
+import {paths, company} from "../../lib/organizations.js";
+export function getStaticPaths() { return paths("enterprises"); }
+const {record: e} = Astro.props;
+---
+<Record section="enterprises" record={e} tag={"Enterprise · " + e.members.length + " companies"}>
+  <div class="actions">
+    <a href={"/graphs/" + e.id}>View dependency graph</a>
+    <a href="/enterprises#compose">Build an enterprise</a>
+  </div>
+  <dl>
+    <div><dt>Inputs</dt><dd><ul>{e.inputs.map(input => <li>{input}</li>)}</ul></dd></div>
+    <div><dt>Deliverable</dt><dd>{e.deliverable}</dd></div>
+  </dl>
+  <h2>Company handoffs</h2>
+  <p class="aside">Only pass on reviewed work. Each company keeps its own approval rules.</p>
+  {e.handoffs.map(edge => <section class="entry">
+    <p><a href={"/companies/" + edge.from}>{company(edge.from).title}</a>
+      <span aria-hidden="true"> → </span><span class="sr"> to </span>
+      <a href={"/companies/" + edge.to}>{company(edge.to).title}</a></p>
+    <h3>{edge.artifact}</h3>
+    <p><strong>Acceptance </strong>{edge.acceptance}</p>
+  </section>)}
+  <h2>Member companies</h2>
+  <div class="catalog-grid single">
+    {e.members.map(id => <a href={"/companies/" + id}>{company(id).title}<small>{company(id).domain}</small></a>)}
+  </div>
+</Record>
+<style>.sr { position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden; }</style>

@@ -42,8 +42,14 @@ def verify():
             if group == "workflows":
                 ensure(record["id"] == row["id"], "Workflow ID mismatch")
                 cards[row["id"]] = record
-    ensure(len(found) == 422 and len(cards) == 161, "Wrong snapshot size")
-    print("Verified 422 JSON files against the local index and expected layout.")
+    ensure(len(found) == 442 and len(cards) == 171, "Wrong snapshot size")
+    library = read("library.json")
+    records = library["records"]
+    encoded = json.dumps(records, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+    ensure(hashlib.sha256(encoded).hexdigest() == library["snapshot"], "Bad library digest")
+    for r in records:
+        read(r["path"], r["sha256"])
+    print(f"Verified {len(found)} indexed files and {len(records)} public records.")
     return cards
 
 
@@ -69,6 +75,11 @@ async def client_test(cards):
         print(
             f"Verified {len(cards)} cards via MCP tool and resource on {init.protocol_version}"
         )
+        result = await session.call_tool("search_library", {"kind": "graph", "query": "harvest-network"})
+        ensure(result.structured_content["rows"][0]["id"] == "harvest-network", "Graph lookup failed")
+        for r in read("library.json")["records"]:
+            value = await session.call_tool("get_record", {"kind": r["kind"], "id": r["id"]})
+            ensure(not value.is_error and value.structured_content["data"] == read(r["path"]), r["id"])
         for pilot in ("pilot-1.json", "pilot-2.json"):
             rows = read(pilot)
             for x in rows:

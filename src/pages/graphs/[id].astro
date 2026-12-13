@@ -1,0 +1,75 @@
+---
+import Record from "../../components/Record.astro";
+import {label} from "../../lib/catalog.js";
+import {paths, company} from "../../lib/organizations.js";
+export function getStaticPaths() { return paths("graphs"); }
+const {record: g} = Astro.props;
+const {nodes} = g;
+const orgPath = (g.kind === "enterprise" ? "/enterprises/" : "/companies/") + g.id;
+const number = id => nodes.findIndex(n => n.id === id) + 1;
+const mode = n => n.mode === "human-review" ? "Human review" :
+  g.schedule.requires_review_or_waits.includes(n.id) ? "Wait for review" : "Local draft";
+
+// Assign one rail to each overlapping dependency. One scalable SVG per row
+// keeps lines aligned with their targets as titles wrap on smaller screens.
+const ends = [];
+const edges = nodes.flatMap((node, to) => node.depends_on.map(id => ({from:number(id)-1, to})))
+  .sort((a, b) => a.from - b.from).map(edge => {
+    let lane = ends.findIndex(last => last < edge.from);
+    if (lane < 0) lane = ends.length;
+    ends[lane] = edge.to;
+    return {...edge, lane};
+  });
+const rails = edges.map(({from,to,lane}) => ({from,to,x:60 - (lane + 1) * 54 / ends.length}));
+---
+<Record section="graphs" record={g} title={g.title + " graph"} tag={label(g.kind) + " · " + nodes.length + " steps"}>
+  <a href={orgPath}>Open {g.title}</a>
+  <h2>Dependencies</h2>
+  <p class="aside">Read from top to bottom. Follow the arrows to see what each step needs. Select a step to check the result and stop conditions.</p>
+  <ol class="map" role="list">
+    {nodes.map((n, i) => <li>
+      <svg viewBox="0 0 60 100" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
+        {rails.filter(e => e.from <= i && e.to >= i).map(({from,to,x}) =>
+          <path vector-effect="non-scaling-stroke" d={from === i ? "M60 58 H" + x + " V100" :
+            to === i ? "M" + x + " 0 V42 H56 M51 36 L57 42 L51 48" : "M" + x + " 0 V100"}/>)}
+      </svg>
+      <a href={"#step-" + n.id} class:list={[{review:n.mode==="human-review"}]}>
+        <b>{i+1}</b>
+        <span>{n.title}<small>{mode(n)} · {n.depends_on.length ? "After " + n.depends_on.map(number).join(", ") : "Start"}</small></span>
+      </a>
+    </li>)}
+  </ol>
+  <h2>Work and review</h2>
+  <p class="aside">An agent may prepare local drafts with authorized inputs. Wait for the named review before passing work on. Follow each workflow’s approval rules.</p>
+  {nodes.map((n, i) => <section class="entry" id={"step-" + n.id}>
+    <p class="eyebrow">{i+1} · {mode(n)}</p>
+    <h3>{n.title}</h3>
+    <p>{n.organization && <><a href={"/companies/" + n.organization}>{company(n.organization).title}</a> · </>}
+      <a href={"/roles/" + n.role}>{label(n.role)}</a></p>
+    <dl>
+      <div><dt>Depends on</dt><dd>{!n.depends_on.length ? "No prerequisites" :
+        n.depends_on.map((dep, j) => <>{j>0 && ", "}<a href={"#step-" + dep}>{number(dep)}. {nodes[number(dep)-1].title}</a></>)}</dd></div>
+      <div><dt>Inputs</dt><dd><ul>{n.inputs.map(input => <li>{input}</li>)}</ul></dd></div>
+      <div><dt>Output</dt><dd>{n.output}</dd></div>
+      <div><dt>Acceptance</dt><dd>{n.acceptance}</dd></div>
+      <div><dt class="review">Stop if</dt><dd>{n.stop_if}</dd></div>
+    </dl>
+    <div class="actions">
+      <a href={"/workflows/" + n.workflow}>{label(n.workflow)}</a>
+      <a href={"/sops/" + n.sop.toLowerCase()}>{n.sop}</a>
+    </div>
+  </section>)}
+  <h2>Final result</h2>
+  <p>{g.deliverable}</p>
+</Record>
+<style>
+  :global(.record) .map { margin:1rem 0 2rem; padding:0; }
+  :global(.record) .map li { list-style:none; margin:0; padding:0; position:relative; padding-left:clamp(3rem,12vw,6rem); }
+  .map svg { position:absolute; left:0; top:0; width:clamp(3rem,12vw,6rem); height:100%; color:var(--accent); stroke-width:1.4; }
+  .map a { display:flex; gap:.95rem; align-items:center; text-decoration:none; color:inherit; padding:.65rem 0; }
+  .map a:hover,.map a:focus-visible { background:var(--wash); color:var(--accent); }
+  .map b { font-size:.92rem; display:grid; place-items:center; border:1px solid currentColor; border-radius:50%; width:2rem; height:2rem; flex:none; }
+  .map a.review b { background:var(--accent); color:white; border-radius:4px; }
+  .map small { display:block; font-size:.83rem; color:var(--muted); }
+  .map a.review small { color:var(--accent); }
+</style>

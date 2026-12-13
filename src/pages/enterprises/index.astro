@@ -1,0 +1,19 @@
+---
+import Collection from "../../components/Collection.astro";
+import Composer from "../../components/Composer.jsx";
+import {companies, enterprises} from "../../lib/organizations.js";
+const options = companies.map(({id,title,inputs,deliverable}) => ({id,title,inputs,deliverable}));
+---
+<Collection section="enterprises">
+  <section id="compose" aria-labelledby="build-title">
+    <p class="eyebrow">Local builder</p>
+    <h2 id="build-title">Build an enterprise</h2>
+    <p>Choose a starting company, then a team that accepts its output. Download the plan to review with your team or agent. Everything stays in this tab.</p>
+    <noscript>The builder needs JavaScript. You can still download any example above.</noscript>
+    <Composer client:load companies={options} examples={enterprises.flatMap(e => e.handoffs)}/>
+  </section>
+</Collection>
+<style>
+  #compose { width:min(100%,740px); border-top:1px solid var(--ink); margin:4rem auto; padding:2rem 0; scroll-margin:1.5rem; }
+  h2 { margin-bottom:1rem; font-size:clamp(2rem,5vw,2.8rem); }
+</style>

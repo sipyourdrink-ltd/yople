@@ -8,7 +8,7 @@ globalThis.fetch = async (url, options) => {
   calls.push([url, options]);
   assert.equal(options.redirect, "manual");
   assert.equal(options.headers, undefined);
-  return new Response("test", { headers: { "set-cookie": "unused" } });
+  return new Response("test", { headers: { "set-cookie": "unused", etag: '"abc"' } });
 };
 const visit = (path, options) => service.fetch(new Request(host + path, options));
 async function expectAsset(path, file, options) {
@@ -75,13 +75,24 @@ const directory = await expectAsset("/.well-known/api-catalog?q=fiction", "api-c
 assert.equal(directory.headers.get("content-type"), "application/linkset+json");
 assert.equal(directory.headers.get("set-cookie"), null);
 assert.equal(directory.headers.get("access-control-allow-origin"), "*");
+for (const [path, key] of [["/", "llms.txt"], ["/agents", "SKILL.md"], ["/graphs/harvest-network", "graphs/harvest-network.md"], ["/sops/sop-fin-01", "sops/sop-fin-01.md"]]) {
+  const md = await expectAsset(path, key, { headers: { accept: "text/markdown" } });
+  assert.match(md.headers.get("Content-Type"), /^text\/markdown/);
+  assert.equal(md.headers.get("Content-Location"), host + "/" + key);
+  assert.equal(md.headers.get("Vary"), "Accept");
+}
+const cached = await visit("/library.json", {headers:{"If-None-Match":'W/"abc"'}});
+assert.equal(cached.status, 304);
+assert.equal(cached.body, null);
+assert.equal(cached.headers.get("ETag"), '"abc"');
+assert.match((await visit("/yople-skill.zip")).headers.get("content-disposition"), /yople-skill/);
 const before = calls.length;
 assert.equal((await visit("//other.example/")).status, 404);
 assert.equal((await visit("/", {method: "POST"})).status, 405);
 assert.equal((await visit("/mcp")).status, 405);
 const rpc = await visit("/mcp", { method: "POST", headers: { "Content-Type": "application/json" },
   body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }) });
-assert.equal((await rpc.json()).result.tools.length, 2);
+assert.equal((await rpc.json()).result.tools.length, 4);
 assert.equal((await visit("/index.json", {method: "OPTIONS"})).status, 204);
 assert.equal(calls.length, before);
 assert.equal((await visit("/yople.zip", {method:"HEAD"})).body, null);

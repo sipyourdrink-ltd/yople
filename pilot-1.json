@@ -86,7 +86,7 @@
     "mcp": [
       "preservation-scope-conflict",
       "contract-amendment-map",
-      "medtech-claim-trace"
+      "matter-chronology"
     ]
   },
   {
@@ -295,8 +295,8 @@
     ],
     "mcp": [
       "einvoice-rule-regression",
-      "assistive-status-feedback",
-      "bci-communication-access"
+      "situation-report-evidence-assembly",
+      "assistive-status-feedback"
     ]
   },
   {

@@ -9,6 +9,8 @@ from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 from discovery import build as discover
+import library
+import organizations
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://yople.org/"
@@ -73,7 +75,14 @@ def build(out):
         src = ROOT / folder
         if any(p.is_symlink() for p in src.rglob("*")):
             raise ValueError(f"Link in {folder}")
-        shutil.copytree(src, out, dirs_exist_ok=True)
+        shutil.copytree(src, out, dirs_exist_ok=True, ignore=shutil.ignore_patterns("pilot.json"))
+    pilots = library.read(ROOT / "data/pilot.json")
+    library.extend(out, pilots)
+    examples = json.loads((ROOT / "docs/pilot.md").read_text(encoding="utf8").split("```json\n")[1].split("```")[0])
+    library.require([e["id"] for e in examples] == [p["id"] for p in pilots], "Mismatched controls")
+    library.save(out / "answers/controls.json", examples)
+    organizations.build(out)
+    library.publish_library(out)
     for name in PUBLIC:
         shutil.copyfile(ROOT / name, out / name)
     (out / ".nojekyll").touch()

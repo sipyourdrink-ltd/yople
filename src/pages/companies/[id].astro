@@ -1,0 +1,36 @@
+---
+import Record from "../../components/Record.astro";
+import {paths, enterprises} from "../../lib/organizations.js";
+import {label} from "../../lib/catalog.js";
+export function getStaticPaths() { return paths("companies"); }
+const {record: c} = Astro.props;
+const networks = enterprises.filter(e => e.members.includes(c.id));
+---
+<Record section="companies" record={c} tag={"Virtual company · " + c.domain}>
+  <div class="actions">
+    <a href={"/graphs/" + c.id}>View dependency graph</a>
+    <a href="/enterprises#compose">Build an enterprise</a>
+  </div>
+  <dl>
+    <div><dt>Start when</dt><dd>{c.trigger}</dd></div>
+    <div><dt>Inputs</dt><dd><ul>{c.inputs.map(input => <li>{input}</li>)}</ul></dd></div>
+    <div><dt>Deliverable</dt><dd>{c.deliverable}</dd></div>
+  </dl>
+  <h2>Who does the work</h2>
+  <p class="aside">Agents can prepare local drafts. Pause at every human review and follow the approval rules of each role.</p>
+  {c.nodes.map(n => <section class="entry">
+    <p class="eyebrow">{n.mode === "human-review" ? "Human review" : "Local draft"}</p>
+    <h3>{n.title}</h3>
+    <p><a href={"/roles/" + n.role}>{label(n.role)}</a> · {n.output}</p>
+    <p class="aside"><strong class="review">Stop condition · </strong>{n.stop_if}</p>
+    <div class="actions">
+      <a href={"/workflows/" + n.workflow}>{label(n.workflow)}</a>
+      <a href={"/sops/" + n.sop.toLowerCase()}>{n.sop}</a>
+      <a href={"/graphs/" + c.id + "#step-" + n.id}>Check prerequisites</a>
+    </div>
+  </section>)}
+  {networks.length > 0 && <section><h2>Part of</h2>
+    <div class="catalog-grid single">{networks.map(e =>
+      <a href={"/enterprises/" + e.id}>{e.title}<small>{e.members.length} companies</small></a>)}</div>
+  </section>}
+</Record>

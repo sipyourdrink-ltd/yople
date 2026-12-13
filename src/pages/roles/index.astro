@@ -4,7 +4,7 @@ import Layout from "../../layouts/Layout.astro";
 import { index, items, label } from "../../lib/catalog.js";
 
 const roles = index.roles.map(({ id, path }) => {
-  const role = JSON.parse(readFileSync("data/" + path, "utf8"));
+  const role = JSON.parse(readFileSync("dist/" + path, "utf8"));
   return {
     title: role.title,
     path: "roles/" + id,
@@ -14,7 +14,7 @@ const roles = index.roles.map(({ id, path }) => {
 }).sort((a, b) => a.title.localeCompare(b.title, "en"));
 ---
 
-<Layout title="Roles" kind="CollectionPage" listings={roles}
+<Layout title="Roles" kind="CollectionPage" dataPath="/roles.json" listings={roles}
   description={`Explore ${roles.length} roles in Yople. Find each role’s responsibilities, approval requirements and workflows.`}>
   <div class="heading">
     <p class="eyebrow">Workflow library</p>

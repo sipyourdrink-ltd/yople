@@ -45,9 +45,16 @@ test("Hosted pages, legacy URLs and referenced files via the production Worker",
     for (const { id } of index[type]) pages.set("/" + type + "/" + id, type + "/" + id + ".html");
   }
 
+  for (const kind of ["companies", "enterprises", "graphs", "sops"]) {
+    pages.set("/" + kind, kind + "/index.html");
+    for (const row of json(kind + ".json")[kind]) {
+      const slug = kind + "/" + row.id.toLowerCase();
+      pages.set("/" + slug, slug + ".html");
+    }
+  }
   const sitemap = await (await get("/sitemap.xml")).text();
   const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]);
-  assert.equal(urls.length, 252);
+  assert.equal(urls.length, 302);
   assert.deepEqual(urls.sort(), [...pages.keys()].map(path => host + path).sort());
   const links = new Map();
   const assets = new Set();
@@ -58,7 +65,7 @@ test("Hosted pages, legacy URLs and referenced files via the production Worker",
     return [plain(gap), plain(check)];
   });
 
-  await t.test("252 canonical HTML responses, static headings and clean local links", async () => {
+  await t.test("302 canonical HTML responses, static headings and clean local links", async () => {
     for (const [path, file] of pages) {
       const response = await get(path);
       assert.equal(response.status, 200, path);
@@ -174,4 +181,15 @@ test("Hosted pages, legacy URLs and referenced files via the production Worker",
     }
     t.diagnostic(assets.size + " distinct local assets checked");
   });
+});
+
+test("Quick start and contextual prompts reference the correct published JSON", () => {
+  const home = bytes("index.html").toString();
+  for (const expected of ["Quick start", "Agent prompt", "Claude Code", "MCP URL", "Copy prompt", "View prompt", host + "/library.json"])
+    assert(home.includes(expected), expected);
+  for (const {url, path} of json("library.json").records) {
+    const html = bytes(url.slice(host.length + 1) + ".html").toString();
+    assert(html.includes("Copy prompt"), url);
+    assert(html.includes(host + "/" + path), path);
+  }
 });

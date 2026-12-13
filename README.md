@@ -2,9 +2,17 @@
 
 **Your people. Human or otherwise.**
 
-An open library of **161 workflows, 50 roles, 16 operating procedures and 173 scenarios** across **32 departments**. Pick a task, see who owns each step, check what should stop the work and try a fictional case before giving it to a team. Use one file, keep a complete offline copy or connect an AI client.
+An open library of **171 workflows, 50 roles, 16 operating procedures and 183 scenarios** across **32 departments**. Pick a task, see who owns each step, check what should stop the work and try a fictional case before giving it to a team. Use one file, keep a complete offline copy or connect an AI client.
 
 [Browse Yople](https://yople.org/) · [Download ZIP](https://yople.org/yople.zip) · [API & MCP](https://yople.org/agents) · [Source and credits](ATTRIBUTION.md)
+
+## Start with a team
+
+Choose one of [seven virtual companies](https://yople.org/companies) or [build an enterprise](https://yople.org/enterprises#compose) locally. A company connects workflows to named inputs, owners, SOPs and acceptance checks. Each of the [ten graphs](https://yople.org/graphs) marks parallel drafts and handoffs that need human review. The three sample enterprises cover food distribution, a simulated astronomy exhibition and accessible teaching material.
+
+For Claude, add a custom connector with the public URL `https://yople.org/mcp` and no sign-in. In Claude Code run `claude mcp add --transport http yople https://yople.org/mcp`. The optional [Yople skill](https://yople.org/yople-skill.zip) contains [instructions only](https://yople.org/SKILL.md). Yople is an independent project.
+
+Try asking your assistant to find the Harvest Network graph, identify the first parallel steps, name the expected evidence and stop before the first review. No installation is needed for clients that can read the [public library](https://yople.org/library.json). The [ten pilot workflows](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/pilot.md) include paired synthetic checks.
 
 ## Try one task
 
@@ -15,6 +23,18 @@ An open library of **161 workflows, 50 roles, 16 operating procedures and 173 sc
 The [directory](https://yople.org/departments) works without JavaScript. Browser search runs locally. The reader includes the answers for offline use, so cases are for practice, not secure exams. A workflow does not execute a task, grant permission, provide professional advice or remove any human approval requirement.
 
 ## For agents
+
+For any record type, call `search_library` with `{"kind":"graph","query":"harvest"}` and then `get_record` with `{"kind":"graph","id":"harvest-network"}`. Supported kinds are workflow, role, sop, graph, company and enterprise. Each response includes canonical links. Public records and their byte digests are in `library.json`. The snapshot ID is the SHA-256 of its records serialized as compact UTF-8 JSON with sorted keys. Keep practice answers separate.
+
+In the extracted ZIP, the following offline commands expand a compatible enterprise plan and inspect the next tasks for a **packaged** graph.
+
+```sh
+python -B compose.py enterprises/harvest-network.json
+python -B next_tasks.py graphs/harvest-network.json
+python -B check_examples.py answers/controls.json
+```
+
+The browser editor supports compatible chains. Use `python -B compose.py custom-enterprise.json` to validate a downloaded plan. The offline composer also accepts branching handoffs with a single final result. The readiness checker accepts packaged graphs only. Its optional second argument is a local JSON file with arrays `available` (supplied external input labels), `completed` (accepted draft IDs) and `blocked` (stopped IDs). It lists work without executing anything. It rejects completion of human reviews. Keep all progress private.
 
 Start with [departments.json](https://yople.org/departments.json), select a department and follow the relative JSON paths. For exact lookups use [index.json](https://yople.org/index.json). Pin its revision for reproducible results and compare file digests before use. The index records checksums, not signatures.
 
@@ -62,7 +82,7 @@ python -B dist/verify.py --mcp
 python -B dist/smoke_mcp.py
 ```
 
-This edition is an independent snapshot of Bernstein org-kit. Upstream code and executable plugins stay in [bernstein-addons](https://github.com/sipyourdrink-ltd/bernstein-addons). The library packages reference material only. See [operations](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/operations.md), [contributing](https://github.com/sipyourdrink-ltd/yople/blob/main/CONTRIBUTING.md), [private reporting](https://github.com/sipyourdrink-ltd/yople/blob/main/SECURITY.md) and [site terms](https://yople.org/terms).
+This edition combines a pinned Bernstein org-kit snapshot with original Yople pilots and organizations. Upstream code and executable plugins stay in [bernstein-addons](https://github.com/sipyourdrink-ltd/bernstein-addons). The library packages reference material only. See [operations](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/operations.md), [contributing](https://github.com/sipyourdrink-ltd/yople/blob/main/CONTRIBUTING.md), [private reporting](https://github.com/sipyourdrink-ltd/yople/blob/main/SECURITY.md) and [site terms](https://yople.org/terms).
 
 ## License
 

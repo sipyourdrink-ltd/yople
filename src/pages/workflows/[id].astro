@@ -1,6 +1,8 @@
 ---
+import {RecordPrompt} from "../../components/QuickStart.jsx";
 import Layout from '../../layouts/Layout.astro';
 import Practice from '../../components/Practice.jsx';
+import { usesWorkflow } from '../../lib/organizations.js';
 import { cards, label } from '../../lib/catalog.js';
 
 export function getStaticPaths() {
@@ -9,6 +11,7 @@ export function getStaticPaths() {
 
 const { card } = Astro.props;
 const { id, brief, stages, scenarios } = card;
+const related = usesWorkflow(id);
 const [primary, ...others] = scenarios;
 const dataPath = `/workflows/${id}.json`;
 const markdown = `/workflows/${id}.md`;
@@ -38,6 +41,7 @@ const procedures = [...new Set(scenarios.map(s => s.sop).filter(Boolean))];
       <a href={`#practice-${id}`}>Try the case</a>
     </div>
 
+    <RecordPrompt client:load section="workflows" id={id}/>
     {brief ? (
       <dl class="brief">
         <div><dt>Deliverable</dt><dd>{brief.deliverable}</dd></div>
@@ -86,8 +90,8 @@ const procedures = [...new Set(scenarios.map(s => s.sop).filter(Boolean))];
         ))}
       </dl>
       {procedures.length > 0 && (
-        <p class="procedures">Related procedures (JSON)
-          {procedures.map(sop => <a href={`/sops/${sop}.json`}>{sop}</a>)}
+        <p class="procedures">Related procedures
+          {procedures.map(sop => <a href={`/sops/${sop.toLowerCase()}`}>{sop}</a>)}
         </p>
       )}
     </section>
@@ -106,6 +110,15 @@ const procedures = [...new Set(scenarios.map(s => s.sop).filter(Boolean))];
         </ul>
       </section>
     )}
+    {related.length > 0 && <section>
+      <h2>Companies using this workflow</h2>
+      {related.map(c => <p><a href={"/companies/" + c.id}>{c.title}</a> · <a href={"/graphs/" + c.id}>Dependency graph</a></p>)}
+    </section>}
+    {card.references?.length > 0 && <section>
+      <h2>Supporting references</h2>
+      {card.nearest_id && <p>Compare with <a href={"/workflows/" + card.nearest_id}>{label(card.nearest_id)}</a>. {card.delta}</p>}
+      <ul>{card.references.map(url => <li><a href={url}>{url}</a></li>)}</ul>
+    </section>}
     <details>
       <summary>Source and file details</summary>
       <p>Compare the original JSON with the <a href="/index.json">catalog index</a>.
@@ -115,7 +128,7 @@ const procedures = [...new Set(scenarios.map(s => s.sop).filter(Boolean))];
         <div><dt>File SHA-256</dt><dd><code>{card.sha256}</code></dd></div>
         <div><dt>Plan hash</dt><dd><code>{card.plan_hash}</code></dd></div>
       </dl>
-      <a href={card.source}>View the source revision on GitHub</a>
+      <a href={card.source}>{card.references ? "Read the pilot notes on GitHub" : "View the source revision on GitHub"}</a>
     </details>
   </article>
 </Layout>

@@ -9,7 +9,7 @@ from build import ROOT, manifest
 dist = ROOT / "dist"
 site = ROOT / "site"
 pages = {
-    "roles.html": "roles/index.html",
+    **{f"{name}.html": f"{name}/index.html" for name in ("roles", "companies", "enterprises", "graphs", "sops")},
     "departments.html": "departments/index.html",
     "legal.html": "legal/index.html",
     **{f"{name}.html": f"legal/{name}/index.html" for name in ("terms", "privacy", "attribution")},
@@ -17,11 +17,19 @@ pages = {
 sources = {p.relative_to(site).as_posix(): p for p in site.rglob("*") if p.is_file()}
 expected = {p.relative_to(dist).as_posix() for p in dist.rglob("*.html")}
 index = json.loads((dist / "index.json").read_bytes())
-roles = ["roles"] + ["roles/" + r["id"] for r in index["roles"]]
+extra_paths = ["roles"] + ["roles/" + r["id"] for r in index["roles"]]
 expected.add("roles/index.html")
-expected.update(path + ".html" for path in roles[1:])
+expected.update(path + ".html" for path in extra_paths[1:])
+for name in ("companies", "enterprises", "graphs", "sops"):
+    rows = json.loads((dist / f"{name}.json").read_bytes())[name]
+    expected.add(name + "/index.html")
+    extra_paths.append(name)
+    for row in rows:
+        slug = name + "/" + row["id"].lower()
+        expected.add(slug + ".html")
+        extra_paths.append(slug)
 sitemap = dist / "sitemap.xml"
-extra = "".join(f"  <url><loc>https://yople.org/{path}</loc></url>\n" for path in roles)
+extra = "".join(f"  <url><loc>https://yople.org/{path}</loc></url>\n" for path in extra_paths)
 sitemap.write_text(sitemap.read_text().replace("</urlset>", extra + "</urlset>"))
 with (dist / "llms.txt").open("a", encoding="utf8") as guide:
     guide.write("\n[Browse role profiles](https://yople.org/roles)\n")

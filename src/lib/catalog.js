@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-const read = path => JSON.parse(readFileSync(resolve("data", path), "utf8"));
+const read = path => JSON.parse(readFileSync(resolve("dist", path), "utf8"));
 export const index = read("index.json");
 export const cards = index.workflows.map(row => ({...read(row.path), sha256: row.sha256}));
 const names = {ai: "AI", api: "API", qa: "QA", hr: "HR", bci: "BCI", ux: "UX", cfo: "CFO", ops: "Ops", aiops: "AIOps", finops: "FinOps", medtech: "MedTech", devops: "DevOps", it: "IT", sla: "SLA", mcp: "MCP"};

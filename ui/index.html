@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2036%22%20width%3D%2236%22%20height%3D%2236%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M6%206C6%2017%2018%2012%2018%2024M30%206C30%2017%2018%2012%2018%2024V30%22%20stroke%3D%22%239e3f25%22%20stroke-width%3D%223.8%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%226%22%20cy%3D%226%22%20r%3D%224.6%22%20fill%3D%22%239e3f25%22%2F%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%226%22%20r%3D%224.6%22%20fill%3D%22%239e3f25%22%2F%3E%3Crect%20x%3D%2213.5%22%20y%3D%2225%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%222.4%22%20fill%3D%22%239e3f25%22%2F%3E%3C%2Fsvg%3E">
 <title>Yople. Your people. Human or otherwise.</title>
-<meta name="description" content="Find an open workflow for a real task. Explore 161 workflows, 50 roles and 173 scenarios, check the evidence and try a case offline.">
+<meta name="description" content="Find an open workflow for a real task. Explore 171 workflows, 50 roles and 183 scenarios, check the evidence and try a case offline.">
 <meta property="og:title" content="Yople. Your people. Human or otherwise.">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="@@ROOT@@">
@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="Yople">
 <meta property="og:description" content="Explore open workflows, inspect dependencies and practice with human review.">
 <meta property="og:image" content="@@ROOT@@social.png">
-<meta property="og:image:alt" content="Yople. Your people. Human or otherwise. 161 workflows, 50 roles and 173 scenarios.">
+<meta property="og:image:alt" content="Yople. Your people. Human or otherwise. Workflows, graphs and virtual companies.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">@@SCHEMA@@</script>
 <style>
@@ -268,7 +268,7 @@ function show(focus) {
   pick(false);
   $("article").hidden = false;
   if ($("file").href.startsWith("blob:")) URL.revokeObjectURL($("file").href);
-  const projected = {id:c.id, kind:c.kind, scenarios:c.scenarios, brief:c.brief, stages:c.stages, case:c.case, plan_hash:c.plan_hash, source:"https://github.com/sipyourdrink-ltd/bernstein-addons/tree/fc6ee35c6ff13cdbe4cb04c0eba61726c4a34eda/plugins/org-kit", mode:"reference-only"};
+  const projected = {id:c.id, kind:c.kind, scenarios:c.scenarios, brief:c.brief, stages:c.stages, case:c.case, plan_hash:c.plan_hash, source:c.source, mode:"reference-only"};
   $("file").download = c.id + ".json";
   $("file").href = URL.createObjectURL(new Blob([JSON.stringify(projected,null,2)], {type:"application/json"}));
   $("category").textContent = [...c.departments.map(label), c.brief ? "Brief" : "Graph only"].join(" · ");

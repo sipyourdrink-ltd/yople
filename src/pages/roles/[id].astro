@@ -1,12 +1,13 @@
 ---
 import { readFileSync } from "node:fs";
+import {RecordPrompt} from "../../components/QuickStart.jsx";
 import Layout from "../../layouts/Layout.astro";
 import { index, items, label } from "../../lib/catalog.js";
 
 export function getStaticPaths() {
   return index.roles.map(({ id, path }) => ({
     params: { id },
-    props: { role: JSON.parse(readFileSync("data/" + path, "utf8")), dataPath: "/" + path },
+    props: { role: JSON.parse(readFileSync("dist/" + path, "utf8")), dataPath: "/" + path },
   }));
 }
 
@@ -32,17 +33,18 @@ const mission = sections.find(section => section.heading === "Mission").blocks[0
 const description = mission.length <= 160 ? mission : mission.slice(0, 157).replace(/\s+\S*$/, "") + "…";
 ---
 
-<Layout title={role.title} description={description} dataPath={dataPath}>
+<Layout title={role.title} description={description} dataPath={dataPath} markdown={"/roles/" + role.role + ".md"}>
   <article class="prose">
     <nav aria-label="Role navigation">
       <a href="/roles">All roles</a>
       {department && <a href={"/departments/" + department.id}>{label(department.id)}</a>}
       {workflows.length > 0 && <a href="#workflows">Workflows ({workflows.length})</a>}
-      <a href={dataPath}>Role JSON</a>
+      <a href={dataPath}>Role JSON</a><a href={"/roles/" + role.role + ".md"}>Markdown</a>
     </nav>
     <p class="eyebrow">{label(role.department)} · {label(role.level)}</p>
     <h1>{role.title}</h1>
     <p class="lead">{mission}</p>
+    <RecordPrompt client:load section="roles" id={role.role}/>
     {manager && (
       <p>Reports to {knownRoles.has(manager)
         ? <a href={"/roles/" + manager}>{label(manager)}</a>

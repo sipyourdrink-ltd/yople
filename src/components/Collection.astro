@@ -1,0 +1,47 @@
+---
+import Layout from "../layouts/Layout.astro";
+import {collections} from "../lib/organizations.js";
+const {section} = Astro.props;
+const {title, description, rows, detail, summary} = collections[section];
+const listings = rows.map(row => ({title:row.title, path:section + "/" + row.id.toLowerCase()}));
+const dataPath = "/" + section + ".json";
+---
+<Layout {title} {description} {dataPath} kind="CollectionPage" {listings}>
+  <header class="heading">
+    <nav aria-label="Library collections">
+      {Object.keys(collections).map(key =>
+        <a href={"/" + key} aria-current={section === key ? "page" : undefined}>{key === "sops" ? "SOPs" : key[0].toUpperCase() + key.slice(1)}</a>)}
+    </nav>
+    <h1>{title}</h1>
+    <p>{description}</p>
+    <div class="links">
+      {["companies", "enterprises"].includes(section) &&
+        <a href="/enterprises#compose">Build an enterprise <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="1.5"/></svg></a>}
+      <a href={dataPath} download>Download directory JSON</a>
+    </div>
+  </header>
+  <div class="catalog-grid">
+    {rows.map((row, i) => <a href={"/" + listings[i].path}>
+      <span>
+        <small class="type">{detail(row)}</small>
+        {row.title}
+        <small class="summary">{summary(row)}</small>
+      </span>
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="1.5"/></svg>
+    </a>)}
+  </div>
+  <slot/>
+</Layout>
+<style>
+  nav,.links { display:flex; flex-wrap:wrap; gap:.65rem 1.25rem; font-size:.91rem; }
+  nav { margin-bottom:1.7rem; }
+  nav a { color:var(--muted); text-decoration:none; }
+  nav a:hover,nav a[aria-current] { text-decoration:underline; text-underline-offset:.35em; color:var(--accent); }
+  .links { margin-top:1.2rem; }
+  .catalog-grid a { align-items:baseline; font-size:1.6rem; line-height:1.22; padding:1.4rem .15rem; }
+  small { display:block; white-space:normal; }
+  .type { color:var(--accent); text-transform:uppercase; letter-spacing:.06em; font-size:.75rem; margin-bottom:.45rem; }
+  .summary { margin-top:.5rem; font-size:.93rem; font-weight:400; }
+  svg { color:var(--accent); flex:none; }
+  @media (max-width:500px) { .catalog-grid a { flex-direction:row; } }
+</style>

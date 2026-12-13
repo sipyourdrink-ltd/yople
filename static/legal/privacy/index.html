@@ -26,10 +26,10 @@
 
     <h2>Browser search and downloads</h2>
     <p>The catalog on <a href="https://yople.org/">yople.org</a> searches data already in your browser. Its search box does not send text to the public endpoint or to an AI model. The catalog code sets no cookies, stores no search history, uses no analytics and shows no ads.</p>
-    <p>Your browser can keep the selected workflow ID after the <code>#</code> in a link. Downloads stay on your device unless you or your software share or sync them. Use your device controls to clear history or remove files.</p>
+    <p>The enterprise builder prepares your draft in the current tab. Copy buttons write the displayed prompt, command or address to your clipboard only when you choose to copy. Pasting text into another service shares it with that service. Your browser can keep the selected workflow ID after the <code>#</code> in a link. Downloads stay on your device unless you or your software share or sync them. Use your device controls to clear history or remove files.</p>
 
     <h2>Public search through an AI client</h2>
-    <p>When you connect a Model Context Protocol (MCP) client to <code>https://yople.org/mcp</code>, the client sends requests to a Cloudflare Worker. A request can contain your search text or workflow ID, protocol details and client metadata. The Worker processes each request to search or retrieve public catalog entries and return the result.</p>
+    <p>When you connect a Model Context Protocol (MCP) client to <code>https://yople.org/mcp</code>, the client sends requests to a Cloudflare Worker. A request can contain your search text, record type or catalog ID, protocol details and client metadata. The Worker processes each request to search or retrieve public catalog entries and return the result.</p>
     <p>The Yople application is stateless. It does not save your queries, results or a conversation history between calls. Infrastructure providers and the client can keep separate records, as described below.</p>
     <p><strong>Do not send secrets, personal information or confidential material.</strong> Try a phrase like “invoice mismatch” in place of an actual invoice. The public endpoint is optional. You can use the browser without connecting a client.</p>
 

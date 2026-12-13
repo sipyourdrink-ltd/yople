@@ -293,6 +293,13 @@ def guide(root, groups, cards):
         f"- [Project source]({SOURCE})",
         f"- [Site notes]({root}legal) · [Privacy]({root}privacy) · "
         f"[Terms]({root}terms) · [Attribution]({root}attribution)", "",
+        "## Companies and agent planning", "",
+        f"- [Searchable public records and digests]({root}library.json)",
+        f"- [Companies]({root}companies.json) · [Enterprises]({root}enterprises.json)",
+        f"- [Dependency graphs]({root}graphs.json) · [SOPs]({root}sops.json) · [Roles]({root}roles.json)",
+        f"- [Skill instructions]({root}SKILL.md) · [Claude skill ZIP]({root}yople-skill.zip)",
+        "Use search_library, then get_record with the returned kind and id. Read the graph schedule "
+        "and check every input before local drafting. Human review blocks downstream work.", "",
         "## Departments", "",
     ]
     for d, entries in groups.items():
@@ -326,6 +333,8 @@ def workflow_text(root, card):
         if s["approval_gates"]:
             step += " Human approval required for " + ", ".join(s["approval_gates"]) + "."
         lines.append(step)
+    if card.get("references"):
+        lines += ["", "Supporting references", *["- " + url for url in card["references"]]]
     lines += ["", "Fictional case — " + card["case"]]
     return "\n".join(lines)
 

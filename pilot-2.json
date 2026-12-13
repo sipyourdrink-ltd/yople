@@ -56,7 +56,7 @@
     "mcp": [
       "poll-reporting-check",
       "finite-proof-certificate-replay",
-      "medtech-ai-disclosure-map"
+      "clinical-data-interoperability-preflight"
     ]
   },
   {
@@ -219,8 +219,8 @@
       "bid-scope-comparison"
     ],
     "mcp": [
-      "archive-source-collation",
       "accessible-service-notice",
+      "archive-source-collation",
       "caption-track-review"
     ]
   },
@@ -266,7 +266,7 @@
     "mcp": [
       "stellar-flux-mask-review",
       "indexed-price-check",
-      "vendor-security-rfp"
+      "ai-tender-requirement-matrix"
     ]
   },
   {
@@ -279,9 +279,9 @@
       "ai-contestability-drill"
     ],
     "mcp": [
+      "wcag-release-gate",
       "ai-contestability-drill",
-      "theorem-statement-correspondence",
-      "medtech-ai-disclosure-map"
+      "theorem-statement-correspondence"
     ]
   },
   {

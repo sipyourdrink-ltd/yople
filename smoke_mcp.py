@@ -59,7 +59,7 @@ async def smoke(root: Path) -> None:
     async with stdio_client(params) as streams, ClientSession(*streams) as client:
         init = await client.initialize()
         tools = (await client.list_tools()).tools
-        assert {x.name for x in tools} == {"search_workflows", "get_workflow"}
+        assert {x.name for x in tools} == {"search_workflows", "get_workflow", "search_library", "get_record"}
         assert all(x.annotations.read_only_hint for x in tools)
 
         async def search(query, **kwargs):

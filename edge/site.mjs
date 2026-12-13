@@ -11,6 +11,7 @@ const pages = new Map([
   ["/", "index.html"],
   ["/agents", "agents.html"],
   ["/roles", "roles/index.html"],
+  ...["companies","enterprises","graphs","sops"].map(k => ["/" + k, k + "/index.html"]),
   ["/about", "about.html"],
   ["/departments", "departments/index.html"],
   ["/legal", "legal/index.html"],
@@ -24,7 +25,7 @@ function pageFor(path) {
   let clean = path.replace(/\/$/, "").replace(/\.html$/, "").replace(/\/index$/, "");
   clean = clean.replace(/^\/legal\/(privacy|terms|attribution)$/, "/$1") || "/";
   if (pages.has(clean)) return [clean, pages.get(clean)];
-  if (/^\/(departments|workflows|roles)\/[a-z0-9]+(-[a-z0-9]+)*$/.test(clean))
+  if (/^\/(departments|workflows|roles|graphs|sops|companies|enterprises)\/[a-z0-9]+(-[a-z0-9]+)*$/.test(clean))
     return [clean, clean.slice(1) + ".html"];
   return [path, path.slice(1)];
 }
@@ -53,13 +54,14 @@ export default {
       return Response.redirect(canonical + clean + url.search, 308);
     if (path === "/mcp") return mcp.fetch(request, env);
     if (request.method === "OPTIONS") {
-      return short(204, null, { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": allow });
+      return short(204, null, { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": allow, "Access-Control-Allow-Headers": "Accept, If-None-Match" });
     }
     if (!["HEAD", "GET"].includes(request.method)) return short(405, null, { Allow: allow });
     const catalog = path === "/.well-known/api-catalog";
-    const detail = /^\/workflows\/[a-z0-9]+(-[a-z0-9]+)*$/.test(path);
-    const markdown = detail && prefersMarkdown(request.headers.get("Accept"));
-    const key = catalog ? "api-catalog.json" : markdown ? path.slice(1) + ".md" : file;
+    const detail = /^\/(workflows|roles|companies|enterprises|graphs|sops)\/[a-z0-9]+(-[a-z0-9]+)*$/.test(path);
+    const markdown = (detail || path === "/" || path === "/agents") && prefersMarkdown(request.headers.get("Accept"));
+    const key = catalog ? "api-catalog.json" : !markdown ? file :
+      path === "/" ? "llms.txt" : path === "/agents" ? "SKILL.md" : path.slice(1) + ".md";
     const target = mirror + key;
     let upstream;
     try {
@@ -78,19 +80,43 @@ export default {
         upstream.headers.get("content-type") || "application/octet-stream",
       "Link": '<https://yople.org/.well-known/api-catalog>; rel="api-catalog"'
     });
-    if (detail) headers.set("Vary", "Accept");
+    if (detail || path === "/" || path === "/agents") headers.set("Vary", "Accept");
+    headers.append("Link", '<https://yople.org/openapi.json>; rel="service-desc"; type="application/json"');
+    headers.set("Access-Control-Expose-Headers", "ETag, Link, Content-Location, Last-Modified");
+    const metadata = upstream.headers.get("etag");
+    const modified = upstream.headers.get("last-modified");
+    if (metadata) headers.set("ETag", metadata);
+    if (modified) headers.set("Last-Modified", modified);
+    if (detail) {
+      const jsonPath = path.replace(/^\/sops\/(.+)$/, (_, id) => "/sops/" + id.toUpperCase());
+      headers.append("Link", '<' + canonical + jsonPath + '.json>; rel="alternate"; type="application/json"');
+    }
+    if (markdown) {
+      headers.set("Content-Location", canonical + "/" + key);
+      headers.set("Content-Type", "text/markdown; charset=utf-8");
+    }
+    if (path === "/" || path === "/agents") {
+      headers.append("Link", '<https://yople.org/library.json>; rel="index"; type="application/json"');
+      headers.append("Link", '<https://yople.org/llms.txt>; rel="alternate"; type="text/plain"');
+    }
     if (detail && !markdown)
       headers.append("Link", '<' + canonical + path + '.md>; rel="alternate"; type="text/markdown"');
     if (key.endsWith(".md")) {
       headers.set("Content-Type", "text/markdown; charset=utf-8");
-      if (key.startsWith("workflows/"))
+      if (key.includes("/"))
         headers.append("Link", '<' + canonical + '/' + key.slice(0, -3) + '>; rel="alternate"; type="text/html"');
     }
     if (key.endsWith(".html")) headers.set("Content-Type", "text/html; charset=utf-8");
     if (key.endsWith(".json") && !catalog) headers.set("content-type", "application/json; charset=utf-8");
-    if (key.endsWith(".zip")) headers.set("Content-Disposition", 'attachment; filename="yople.zip"');
+    if (key.endsWith(".zip")) headers.set("Content-Disposition", 'attachment; filename="' + key.split("/").pop() + '"');
+    if (key.startsWith("_astro/")) headers.set("Cache-Control", "public, max-age=31536000, immutable, no-transform");
     if (url.hostname !== "yople.org" || path.startsWith("/answers/") ||
         ["/ai.txt","/llms.txt","/llms-full.txt"].includes(path)) headers.set("X-Robots-Tag", "noindex, nofollow");
+    // Compare locally. Do not forward client headers or query strings to Pages.
+    const tags = request.headers.get("If-None-Match");
+    const weak = tag => tag.trim().replace(/^W\//, "");
+    if (tags && (tags.trim() === "*" || (metadata && tags.split(",").some(t => weak(t) === weak(metadata)))))
+      return new Response(null, { status: 304, headers });
     return new Response(request.method === "HEAD" ? null : upstream.body, { headers });
   }
 };

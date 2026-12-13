@@ -33,6 +33,14 @@
 <nav aria-label="Library"><a href="index.html">Yople</a> <span aria-hidden="true">/</span> <a href="departments/index.html">Departments</a></nav>
 <h1>Give your agent a workflow.</h1>
 <p>Find a relevant case, read the steps and agree on the decisions a person must make. Every interface is read-only. No account or API key is needed.</p>
+<section><h2>Start with Claude</h2>
+<p>In Claude, open Customize → Connectors. Add a custom web connector named Yople with <code>https://yople.org/mcp</code> and choose no sign-in. For Claude Code, run this command in your project.</p>
+<pre>claude mcp add --transport http yople https://yople.org/mcp</pre>
+<p>The optional <a href="yople-skill.zip" download>Yople skill</a> contains <a href="SKILL.md">plain instructions</a>. You can upload the ZIP under Skills. Yople is an independent project. You can also paste this request into an assistant with web access.</p>
+<pre>Read https://yople.org/graphs/harvest-network.json.
+Which drafts can run in parallel once their inputs are available?
+List evidence, acceptance checks and the first stop for human review.
+Cite the graph. Keep drafts local and take no external action.</pre></section>
 <section><h2>1. Look up a case</h2>
 <p>Start with the <a href="departments.json">directory</a>. Follow a department path to its scenarios and open one workflow. Here is a <a href="workflows/seed-to-news-draft.html">newsroom example</a> and its <a href="workflows/seed-to-news-draft.md">Markdown file</a>.</p>
 <pre>curl -fsS https://yople.org/departments.json
@@ -41,7 +49,11 @@ curl -fsS https://yople.org/workflows/seed-to-news-draft.json</pre>
 </section>
 <section><h2>2. Connect an MCP client</h2>
 <p>Choose Streamable HTTP and enter <code>https://yople.org/mcp</code>. Use generic terms only. Leave names, documents and confidential details out of requests.</p>
-<pre>search_workflows  {"query":"news","limit":3}
+<p>Use <a href="library.json">library.json</a> for all six record types. A public record has a canonical URL, a path relative to the catalog root and a SHA-256 for the original file. Keep the same snapshot throughout a run. Use <a href="graphs.json">graphs</a> for dependencies, <a href="companies.json">companies</a> for teams, <a href="enterprises.json">enterprises</a> for handoffs, <a href="roles.json">roles</a> for responsibilities and <a href="sops.json">SOPs</a> for procedures.</p>
+<pre>search_library    {"kind":"graph","query":"harvest"}
+get_record        {"kind":"graph","id":"harvest-network"}
+get_record        {"kind":"sop","id":"SOP-OPS-02"}
+search_workflows  {"query":"news","limit":3}
 get_workflow      {"id":"seed-to-news-draft"}</pre>
 <p>To keep searches on your device, check your client’s privacy settings, extract the ZIP and use a local stdio process. In a clean Python 3.12 virtual environment, from the extracted Yople directory, run</p>
 <pre>python -m pip install -r requirements-test.txt
@@ -49,7 +61,12 @@ python -B verify.py --mcp
 python -B catalog_mcp.py</pre>
 <p>Set the command in your client to the absolute path of the environment's Python interpreter and pass the absolute path to <code>catalog_mcp.py</code> as an argument.</p>
 </section>
-<section><h2>3. Check the handoff</h2>
+<section><h2>3. Plan local work</h2>
+<p>The graph schedule lists candidate waves of local drafts. Check each input and stop condition first. In the extracted archive the composer can validate a browser plan such as <code>custom-enterprise.json</code>. The readiness checker accepts only the ten packaged graphs. It prints the missing input labels when called without progress.</p>
+<pre>python -B compose.py enterprises/harvest-network.json
+python -B next_tasks.py graphs/harvest-network.json</pre>
+<p>Pass a local progress file as the second argument to next_tasks.py. Supply external input labels in <code>available</code>, completed draft IDs in <code>completed</code> and stopped IDs in <code>blocked</code>. Review steps cannot be marked complete by this tool. No progress or input data goes to the hosted service.</p></section>
+<section><h2>4. Check the handoff</h2>
 <p>Compare the downloaded bytes with the digest from your pinned index. Read the required inputs, stage dependencies and stop conditions. Keep practice answers separate until the first review is complete. A card grants no authority to act, spend or publish.</p></section>
 </main>
 <footer><a href="about.html">About</a><a href="llms.txt">Agent guide</a>

@@ -14,7 +14,7 @@ const graph = [site,page];
 if(path === "/") graph.push({"@type":"Dataset",name:"Yople workflow library",description,url,license:"https://www.apache.org/licenses/LICENSE-2.0",distribution:[{"@type":"DataDownload",encodingFormat:"application/zip",contentUrl:root+"yople.zip"}]});
 const schema = JSON.stringify({"@context":"https://schema.org","@graph":graph}).replaceAll("<","\\u003c");
 const legal = ["/legal","/privacy","/terms","/attribution"].includes(path);
-const menu = [["/","Workflows"],["/departments","Departments"],["/agents","API & MCP"],["/about","About"]];
+const menu = [["/","Workflows"],["/departments","Departments"],["/companies","Companies"],["/agents","API & MCP"]];
 ---
 <!doctype html>
 <html lang="en">
@@ -28,6 +28,7 @@ const menu = [["/","Workflows"],["/departments","Departments"],["/agents","API &
     <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
     <link rel="api-catalog" type="application/linkset+json" href="/.well-known/api-catalog"/>
     <link rel="service-desc" type="application/json" href="/openapi.json"/>
+    <link rel="index" type="application/json" href="/library.json"/>
     <link rel="service-doc" href="/agents"/>
     <link rel="sitemap" type="application/xml" href="/sitemap.xml"/>
     {dataPath && <link rel="alternate" type="application/json" href={dataPath}/>}
@@ -53,7 +54,7 @@ const menu = [["/","Workflows"],["/departments","Departments"],["/agents","API &
     <footer class="wrap colophon">
       <div><strong>Yople.</strong> Your people. Human or otherwise.</div>
       <nav aria-label="Resources">
-        <a href="/roles">Roles</a><a href="/legal">Legal</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/attribution">Credits</a>
+        <a href="/about">About</a><a href="/graphs">Graphs</a><a href="/sops">SOPs</a><a href="/enterprises">Enterprises</a><a href="/roles">Roles</a><a href="/legal">Legal</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/attribution">Credits</a>
         <a href="https://github.com/sipyourdrink-ltd/yople">GitHub <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" style="vertical-align:middle"><path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="1.5"/></svg></a>
       </nav>
     </footer>
