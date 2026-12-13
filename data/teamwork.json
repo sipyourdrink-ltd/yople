@@ -1837,7 +1837,7 @@
       {
         "id": "resolve-spine",
         "role": "qa-eval-engineer",
-        "instruction": "Resolve every spine ID, including auxiliary references. Keep yes items in primary order and no items in a separate list. Check reference uniqueness across both lists. Compare primary tokens position by position with the approved list. Include any unmatched tail positions and request review on differences. Stop if a list is empty, manifest IDs, resource tokens, spine references or approved tokens repeat, a reference cannot resolve, a flag is unsupported or no primary item remains.",
+        "instruction": "Resolve every spine ID, including auxiliary references. Keep yes items in primary order and no items in a separate list. Check that each spine ID occurs only once, including auxiliary entries. Compare primary tokens position by position with the approved list. Include any unmatched tail positions and request review on differences. Stop if a list is empty, manifest IDs, resource tokens, spine references or approved tokens repeat, a reference cannot resolve, a flag is unsupported or no primary item remains.",
         "depends_on": [],
         "timeout_seconds": 600,
         "approval_gates": [
