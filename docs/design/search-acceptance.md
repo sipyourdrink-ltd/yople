@@ -30,7 +30,7 @@ Illustrative copy. On mobile stack the type, title, reason and action. Keep one 
 
 ### Baseline before redesign
 
-On snapshot `b33d9c947340b089815d563a23b2a63f7469b3ac1ea3076f70f8375b6a6230c2` all returned hashes matched the manifest. Three of seven hand-picked probes gave identical ordered results. This checks consistency only.
+On snapshot `4382ab0764a4588b3762eb7ce13fc61c14c7829302f0585a11f397a157aeebf4` (retested after PR #7) all returned hashes matched the manifest. Three of seven hand-picked probes gave identical ordered results, the same proportion as on the previous 257-record snapshot. This checks consistency only.
 
 | Kind | Query | Observed HTTP vs MCP |
 | --- | --- | --- |
