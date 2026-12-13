@@ -110,7 +110,7 @@
       "expose-fragmented-work-time",
       "estimate-queue-clearance-time",
       "check-parallel-review-quorum",
-      "locate-unowned-work-breakdown-scope"
+      "reconcile-the-project-work-breakdown"
     ]
   },
   "Ticketed events": {

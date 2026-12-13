@@ -42,6 +42,21 @@ class Atlas(unittest.TestCase):
         with self.assertRaises(ValueError):
             unique([("x", 1), ("x", 2)])
 
+    def test_response_overcount_is_not_a_missing_category(self):
+        row = dict(fictional=True, eligible=8, named_choices=4, other_choices=2)
+        for skips, status in [(1, "review"), (2, "match"), (4, "hold")]:
+            result = evaluate("detect-missing-response-categories", dict(row, intentional_skips=skips))
+            self.assertEqual(result["status"], status)
+
+    def test_round_half_up_at_the_reporting_resolution(self):
+        for factor, tenths in [(240, 2), (250, 3), (251, 3)]:
+            row = dict(fictional=True, tips=1, micrometres_per_tip=factor, reported_tenths_mm=tenths)
+            self.assertEqual(evaluate("recover-rain-gauge-tip-totals", row)["status"], "match")
+        for percent, tenths in [(33, 3), (35, 4), (36, 4)]:
+            row = dict(fictional=True, north_mm=1, south_mm=0, north_percent=percent,
+                       reported_tenths_mm=tenths)
+            self.assertEqual(evaluate("check-area-weighted-basin-depth", row)["status"], "match")
+
     def test_crop_uses_intersection_even_for_disjoint_or_odd_widths(self):
         for width in range(1, 10):
             for span in range(1, width+1):

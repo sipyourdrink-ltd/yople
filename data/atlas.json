@@ -525,21 +525,21 @@
     "department": "procurement",
     "sop": "SOP-OPS-02",
     "nearest_id": "stock-promise-curve",
-    "delta": "Compared with “Reserved stock shortfall”, the decision here turns on units below trigger. Put the item on the replenishment watchlist without placing an order.",
+    "delta": "Compared with “Reserved stock shortfall”, the decision here turns on units below the reorder trigger. Put the item on the replenishment watchlist without placing an order.",
     "references": [
       "https://github.com/frappe/erpnext/blob/454695434f9dba6a0166cdd0181d6cefdb7c2956/README.md",
       "https://github.com/inventree/InvenTree/blob/645b35fa2831d2e590b50b906caa77be4ce67971/README.md"
     ],
     "brief": {
       "inputs": "Stock planning. Nonnegative integers up to 1000000000: daily_units, lead_days, reserve_units, available_units.",
-      "deliverable": "forecast-reorder-point-breach.json for the stock planner with status and, when defined, variance in units below trigger.",
+      "deliverable": "forecast-reorder-point-breach.json for the stock planner with status and, when defined, variance in units below the reorder trigger.",
       "blocked_if": "demand is strongly seasonal, a required value is absent or a numeric constraint fails."
     },
     "stages": [
       {
         "id": "measure",
         "role": "qa-eval-engineer",
-        "instruction": "Use only a masked item ledger in base units at one cut-off. Compute max(0, daily_units * lead_days + reserve_units - available_units). Report units below trigger. Stop if demand is strongly seasonal, a required value is absent or a numeric constraint fails.",
+        "instruction": "Use only a masked item ledger in base units at one cut-off. Compute max(0, daily_units * lead_days + reserve_units - available_units). Report units below the reorder trigger. Stop if demand is strongly seasonal, a required value is absent or a numeric constraint fails.",
         "depends_on": [],
         "timeout_seconds": 600,
         "approval_gates": [
@@ -785,21 +785,21 @@
     "department": "procurement",
     "sop": "SOP-OPS-02",
     "nearest_id": "returns-custody-reconciliation",
-    "delta": "Compared with “Returned merchandise changes carriers and arrives in several parcels”, the decision here turns on units outside the transfer ledger. Check for a missing custody receipt for the transfer reference.",
+    "delta": "Compared with “Returned merchandise changes carriers and arrives in several parcels”, the decision here turns on units of transfer imbalance. Check for missing or duplicate custody receipts for the transfer reference.",
     "references": [
       "https://github.com/frappe/erpnext/blob/454695434f9dba6a0166cdd0181d6cefdb7c2956/README.md",
       "https://github.com/inventree/InvenTree/blob/645b35fa2831d2e590b50b906caa77be4ce67971/README.md"
     ],
     "brief": {
       "inputs": "Stock planning. Nonnegative integers up to 1000000000: sent, accepted, documented_return, pending.",
-      "deliverable": "measure-incomplete-stock-transfers.json for the stock planner with status and, when defined, variance in units outside the transfer ledger.",
+      "deliverable": "measure-incomplete-stock-transfers.json for the stock planner with status and, when defined, variance in units of transfer imbalance.",
       "blocked_if": "intermediate receipts have no shared transfer ID, a required value is absent or a numeric constraint fails."
     },
     "stages": [
       {
         "id": "measure",
         "role": "qa-eval-engineer",
-        "instruction": "Use only a masked item ledger in base units at one cut-off. Require accepted + documented_return ≤ sent. Compute abs(sent - accepted - documented_return - pending). Report units outside the transfer ledger. Stop if intermediate receipts have no shared transfer ID, a required value is absent or a numeric constraint fails.",
+        "instruction": "Use only a masked item ledger in base units at one cut-off. Require accepted + documented_return ≤ sent. Compute abs(sent - accepted - documented_return - pending). Report units of transfer imbalance. Stop if intermediate receipts have no shared transfer ID, a required value is absent or a numeric constraint fails.",
         "depends_on": [],
         "timeout_seconds": 600,
         "approval_gates": [
@@ -810,7 +810,7 @@
       {
         "id": "handoff",
         "role": "procurement-analyst",
-        "instruction": "Independently recompute from the input record. For a positive variance: check for a missing custody receipt for the transfer reference. Otherwise record a match. Only the stock planner may accept the draft. No live actions.",
+        "instruction": "Independently recompute from the input record. For a positive variance: check for missing or duplicate custody receipts for the transfer reference. Otherwise record a match. Only the stock planner may accept the draft. No live actions.",
         "depends_on": [
           "measure"
         ],
@@ -1499,26 +1499,26 @@
     ]
   },
   {
-    "id": "locate-unowned-work-breakdown-scope",
-    "title": "Locate unowned work breakdown scope",
+    "id": "reconcile-the-project-work-breakdown",
+    "title": "Reconcile the project work breakdown",
     "department": "operations",
     "sop": "SOP-OPS-02",
     "nearest_id": "parallel-work-scope-plan",
-    "delta": "Compared with “Multiple coding agents need a plan for overlapping changes to shared modules”, the decision here turns on hours outside the breakdown. Return a reconciliation of child estimates and explicit overhead to the project lead.",
+    "delta": "Compared with “Multiple coding agents need a plan for overlapping changes to shared modules”, the decision here turns on hours of breakdown imbalance. Return a reconciliation of child estimates and explicit overhead to the project lead.",
     "references": [
       "https://github.com/taskjuggler/TaskJuggler/blob/3b36c799605621103d7d065c69e3f958a3dd6698/README.rdoc",
       "https://github.com/frappe/gantt/blob/8a0fcc6ff214c4953e8f79a2240fc082a52bca34/README.md"
     ],
     "brief": {
       "inputs": "Project scheduling. Nonnegative integers up to 1000000000: parent_hours, named_children_hours, coordination_hours, contingency_hours.",
-      "deliverable": "locate-unowned-work-breakdown-scope.json for the delivery lead with status and, when defined, variance in hours outside the breakdown.",
+      "deliverable": "reconcile-the-project-work-breakdown.json for the delivery lead with status and, when defined, variance in hours of breakdown imbalance.",
       "blocked_if": "children already include coordination, a required value is absent or a numeric constraint fails."
     },
     "stages": [
       {
         "id": "measure",
         "role": "qa-eval-engineer",
-        "instruction": "Use only one approved work plan using a common working calendar. Require named_children_hours ≤ parent_hours. Compute abs(parent_hours - named_children_hours - coordination_hours - contingency_hours). Report hours outside the breakdown. Stop if children already include coordination, a required value is absent or a numeric constraint fails.",
+        "instruction": "Use only one approved work plan using a common working calendar. Require named_children_hours ≤ parent_hours. Compute abs(parent_hours - named_children_hours - coordination_hours - contingency_hours). Report hours of breakdown imbalance. Stop if children already include coordination, a required value is absent or a numeric constraint fails.",
         "depends_on": [],
         "timeout_seconds": 600,
         "approval_gates": [
@@ -1555,21 +1555,21 @@
     "department": "operations",
     "sop": "SOP-OPS-02",
     "nearest_id": "duplicate-event-reconciliation",
-    "delta": "Compared with “A queue replay inflates usage totals while some valid events share timestamps”, the decision here turns on unexplained first entries. Ask the gate lead for a deduplicated admission total.",
+    "delta": "Compared with “A queue replay inflates usage totals while some valid events share timestamps”, the decision here turns on first-entry count discrepancy. Ask the gate lead for a deduplicated admission total.",
     "references": [
       "https://github.com/fossasia/open-event-server/blob/071d1595b4af5a711875706a8fd47ee2887656fe/README.md",
       "https://github.com/alfio-event/alf.io/blob/e91d2f011657d064977d3829c6fea9040fc54790/README.md"
     ],
     "brief": {
       "inputs": "Ticketed events. Nonnegative integers up to 1000000000: entry_scans, reentries, distinct_admissions.",
-      "deliverable": "reconcile-ticket-scan-reentry.json for the event producer with status and, when defined, variance in unexplained first entries.",
+      "deliverable": "reconcile-ticket-scan-reentry.json for the event producer with status and, when defined, variance in first-entry count discrepancy.",
       "blocked_if": "reentry scans were mixed with exit scans, a required value is absent or a numeric constraint fails."
     },
     "stages": [
       {
         "id": "measure",
         "role": "qa-eval-engineer",
-        "instruction": "Use only one fictional event with aggregate admission counts. Require entry_scans ≥ reentries. Compute abs(entry_scans - reentries - distinct_admissions). Report unexplained first entries. Stop if reentry scans were mixed with exit scans, a required value is absent or a numeric constraint fails.",
+        "instruction": "Use only one fictional event with aggregate admission counts. Require entry_scans ≥ reentries. Compute abs(entry_scans - reentries - distinct_admissions). Report first-entry count discrepancy. Stop if reentry scans were mixed with exit scans, a required value is absent or a numeric constraint fails.",
         "depends_on": [],
         "timeout_seconds": 600,
         "approval_gates": [
@@ -1708,21 +1708,21 @@
     "department": "operations",
     "sop": "SOP-OPS-02",
     "nearest_id": "stock-promise-curve",
-    "delta": "Compared with “Reserved stock shortfall”, the decision here turns on unclassified reservations. Request a hold-state breakdown before suggesting any release.",
+    "delta": "Compared with “Reserved stock shortfall”, the decision here turns on reservations out of balance. Request a hold-state breakdown before suggesting any release.",
     "references": [
       "https://github.com/fossasia/open-event-server/blob/071d1595b4af5a711875706a8fd47ee2887656fe/README.md",
       "https://github.com/alfio-event/alf.io/blob/e91d2f011657d064977d3829c6fea9040fc54790/README.md"
     ],
     "brief": {
       "inputs": "Ticketed events. Nonnegative integers up to 1000000000: reserved, converted, expired, still_held.",
-      "deliverable": "reconstruct-ticket-pool-releases.json for the event producer with status and, when defined, variance in unclassified reservations.",
+      "deliverable": "reconstruct-ticket-pool-releases.json for the event producer with status and, when defined, variance in reservations out of balance.",
       "blocked_if": "a booking has more than one terminal status, a required value is absent or a numeric constraint fails."
     },
     "stages": [
       {
         "id": "measure",
         "role": "qa-eval-engineer",
-        "instruction": "Use only one fictional event with aggregate admission counts. Require converted + expired ≤ reserved. Compute abs(reserved - converted - expired - still_held). Report unclassified reservations. Stop if a booking has more than one terminal status, a required value is absent or a numeric constraint fails.",
+        "instruction": "Use only one fictional event with aggregate admission counts. Require converted + expired ≤ reserved. Compute abs(reserved - converted - expired - still_held). Report reservations out of balance. Stop if a booking has more than one terminal status, a required value is absent or a numeric constraint fails.",
         "depends_on": [],
         "timeout_seconds": 600,
         "approval_gates": [
@@ -2131,7 +2131,7 @@
       {
         "id": "measure",
         "role": "qa-eval-engineer",
-        "instruction": "Use only one anonymous response summary with counts from a fixed questionnaire. Require named_choices + other_choices ≤ eligible. Compute abs(eligible - named_choices - other_choices - intentional_skips). Report unassigned responses. Stop if the item allows multiple answers, a required value is absent or a numeric constraint fails.",
+        "instruction": "Use only one anonymous response summary with counts from a fixed questionnaire. Require named_choices + other_choices + intentional_skips ≤ eligible. Compute eligible - named_choices - other_choices - intentional_skips. Report unassigned responses. Stop if the item allows multiple answers, a required value is absent or a numeric constraint fails.",
         "depends_on": [],
         "timeout_seconds": 600,
         "approval_gates": [
@@ -2481,21 +2481,21 @@
     "department": "research",
     "sop": "SOP-OPS-02",
     "nearest_id": "conversation-reopen",
-    "delta": "Compared with “Reopened support threads”, the decision here turns on unexplained starts. Separate unfinished interviews from confirmed breakoffs before calculating completion.",
+    "delta": "Compared with “Reopened support threads”, the decision here turns on starts out of balance. Separate unfinished interviews from confirmed breakoffs before calculating completion.",
     "references": [
       "https://github.com/getodk/central/blob/86631e19884da363feab49842e4252513c3ba665/README.md",
       "https://github.com/surveyjs/survey-library/blob/346b5bc5be259a57436e9f264fd3cd31691f09ab/README.md"
     ],
     "brief": {
       "inputs": "Survey quality. Nonnegative integers up to 1000000000: starts, completes, breaks, in_progress.",
-      "deliverable": "reconcile-survey-disposition-codes.json for the survey methodologist with status and, when defined, variance in unexplained starts.",
+      "deliverable": "reconcile-survey-disposition-codes.json for the survey methodologist with status and, when defined, variance in starts out of balance.",
       "blocked_if": "resumed sessions receive new start IDs, a required value is absent or a numeric constraint fails."
     },
     "stages": [
       {
         "id": "measure",
         "role": "qa-eval-engineer",
-        "instruction": "Use only one anonymous response summary with counts from a fixed questionnaire. Require starts ≥ completes + breaks. Compute abs(starts - completes - breaks - in_progress). Report unexplained starts. Stop if resumed sessions receive new start IDs, a required value is absent or a numeric constraint fails.",
+        "instruction": "Use only one anonymous response summary with counts from a fixed questionnaire. Require starts ≥ completes + breaks. Compute abs(starts - completes - breaks - in_progress). Report starts out of balance. Stop if resumed sessions receive new start IDs, a required value is absent or a numeric constraint fails.",
         "depends_on": [],
         "timeout_seconds": 600,
         "approval_gates": [
@@ -2689,21 +2689,21 @@
     "department": "heritage",
     "sop": "SOP-OPS-02",
     "nearest_id": "returns-custody-reconciliation",
-    "delta": "Compared with “Returned merchandise changes carriers and arrives in several parcels”, the decision here turns on unlocated returns. Ask for the unsorted return tote count before closing the desk log.",
+    "delta": "Compared with “Returned merchandise changes carriers and arrives in several parcels”, the decision here turns on returns out of balance. Ask for the unsorted return tote count before closing the desk log.",
     "references": [
       "https://github.com/Koha-Community/Koha/blob/3e453fcfd0dd91dd3550e4222b7521bf9af11f5a/README.md",
       "https://github.com/internetarchive/openlibrary/blob/6cd5c60eba2ec63bed9020fb69c5493d96aa3b3d/Readme.md"
     ],
     "brief": {
       "inputs": "Library circulation. Nonnegative integers up to 1000000000: opening_backlog, collected, checked_in, awaiting_sort.",
-      "deliverable": "reconcile-book-drop-processing.json for the circulation librarian with status and, when defined, variance in unlocated returns.",
+      "deliverable": "reconcile-book-drop-processing.json for the circulation librarian with status and, when defined, variance in returns out of balance.",
       "blocked_if": "items were checked in at another branch, a required value is absent or a numeric constraint fails."
     },
     "stages": [
       {
         "id": "measure",
         "role": "qa-eval-engineer",
-        "instruction": "Use only a single branch report with anonymous copies and no patron details. Require opening_backlog + collected ≥ checked_in. Compute abs(opening_backlog + collected - checked_in - awaiting_sort). Report unlocated returns. Stop if items were checked in at another branch, a required value is absent or a numeric constraint fails.",
+        "instruction": "Use only a single branch report with anonymous copies and no patron details. Require opening_backlog + collected ≥ checked_in. Compute abs(opening_backlog + collected - checked_in - awaiting_sort). Report returns out of balance. Stop if items were checked in at another branch, a required value is absent or a numeric constraint fails.",
         "depends_on": [],
         "timeout_seconds": 600,
         "approval_gates": [
@@ -3258,21 +3258,21 @@
     "department": "localization",
     "sop": "SOP-OPS-02",
     "nearest_id": "caption-track-review",
-    "delta": "Compared with “Review automatic captions against a fixed media edit”, the decision here turns on milliseconds outside the syllable sum. Return the final syllable boundary for a centisecond rounding check.",
+    "delta": "Compared with “Review automatic captions against a fixed media edit”, the decision here turns on milliseconds of syllable timing discrepancy. Return the final syllable boundary for a centisecond rounding check.",
     "references": [
       "https://github.com/SubtitleEdit/subtitleedit/blob/a1bbc8280b5733cc6a7591609b177cb676fb8dfc/README.md",
       "https://github.com/cdown/srt/blob/ff96458d16e8e9f28315687fbed2bb23b013c6b0/README.rst"
     ],
     "brief": {
       "inputs": "Timed text production. Nonnegative integers up to 1000000000: cue_ms, highlighted_cs, lead_ms.",
-      "deliverable": "locate-karaoke-timing-residue.json for the subtitle editor with status and, when defined, variance in milliseconds outside the syllable sum.",
+      "deliverable": "locate-karaoke-timing-residue.json for the subtitle editor with status and, when defined, variance in milliseconds of syllable timing discrepancy.",
       "blocked_if": "a silent interval is intentional, a required value is absent or a numeric constraint fails."
     },
     "stages": [
       {
         "id": "measure",
         "role": "qa-eval-engineer",
-        "instruction": "Use only one locked edit with monospaced metrics and elapsed milliseconds unless stated. Require cue_ms ≥ lead_ms. Compute abs(cue_ms - 10 * highlighted_cs - lead_ms). Report milliseconds outside the syllable sum. Stop if a silent interval is intentional, a required value is absent or a numeric constraint fails.",
+        "instruction": "Use only one locked edit with monospaced metrics and elapsed milliseconds unless stated. Require cue_ms ≥ lead_ms. Compute abs(cue_ms - 10 * highlighted_cs - lead_ms). Report milliseconds of syllable timing discrepancy. Stop if a silent interval is intentional, a required value is absent or a numeric constraint fails.",
         "depends_on": [],
         "timeout_seconds": 600,
         "approval_gates": [
@@ -4031,21 +4031,21 @@
     "department": "data",
     "sop": "SOP-OPS-02",
     "nearest_id": "usage-billing-replay",
-    "delta": "Compared with “A customer disputes an invoice after a metering or pricing change”, the decision here turns on unclassified watt-hours. Return a tariff calendar audit with exclusive bucket totals and no bill calculation.",
+    "delta": "Compared with “A customer disputes an invoice after a metering or pricing change”, the decision here turns on watt-hours of bucket imbalance. Return a tariff calendar audit with exclusive bucket totals and no bill calculation.",
     "references": [
       "https://github.com/OpenSTEF/openstef/blob/a20cb6706b324b7282f163d5fc935f26caa41398/README.md",
       "https://github.com/energywebfoundation/origin/blob/50d19b093d721ddbfb0630ba7d80b8e80dac082a/README.md"
     ],
     "brief": {
       "inputs": "Energy ledgers. Nonnegative integers up to 1000000000: peak, shoulder, off_peak, interval_sum.",
-      "deliverable": "rebuild-time-of-use-buckets.json for the energy analyst with status and, when defined, variance in unclassified watt-hours.",
+      "deliverable": "rebuild-time-of-use-buckets.json for the energy analyst with status and, when defined, variance in watt-hours of bucket imbalance.",
       "blocked_if": "a reading straddles an unallocated boundary, a required value is absent or a numeric constraint fails."
     },
     "stages": [
       {
         "id": "measure",
         "role": "qa-eval-engineer",
-        "instruction": "Use only one closed meter period with whole watt-hours unless labeled. Compute abs(peak + shoulder + off_peak - interval_sum). Report unclassified watt-hours. Stop if a reading straddles an unallocated boundary, a required value is absent or a numeric constraint fails.",
+        "instruction": "Use only one closed meter period with whole watt-hours unless labeled. Compute abs(peak + shoulder + off_peak - interval_sum). Report watt-hours of bucket imbalance. Stop if a reading straddles an unallocated boundary, a required value is absent or a numeric constraint fails.",
         "depends_on": [],
         "timeout_seconds": 600,
         "approval_gates": [
@@ -4135,21 +4135,21 @@
     "department": "research",
     "sop": "SOP-OPS-02",
     "nearest_id": "metric-definition-reconciliation",
-    "delta": "Compared with “Two dashboards show different activation rates for the same period”, the decision here turns on micrometres of conversion error. Show how the gauge calibration converts tips to tenths of a millimetre.",
+    "delta": "Compared with “Two dashboards show different activation rates for the same period”, the decision here turns on tenths of a millimetre off the half-up gauge total. Show how the gauge calibration converts tips to tenths of a millimetre.",
     "references": [
       "https://github.com/Unidata/MetPy/blob/db468230546b0f2b382d23ef13a5088fc498398c/README.md",
       "https://github.com/Ouranosinc/xclim/blob/8f9190470f8a05c974c59d588a9776c0f21370d7/README.rst"
     ],
     "brief": {
       "inputs": "Rainfall reporting. Nonnegative integers up to 1000000000: tips, micrometres_per_tip, reported_tenths_mm.",
-      "deliverable": "recover-rain-gauge-tip-totals.json for the climate data reviewer with status and, when defined, variance in micrometres of conversion error.",
+      "deliverable": "recover-rain-gauge-tip-totals.json for the climate data reviewer with status and, when defined, variance in tenths of a millimetre off the half-up gauge total.",
       "blocked_if": "the gauge factor changed during collection, a required value is absent or a numeric constraint fails."
     },
     "stages": [
       {
         "id": "measure",
         "role": "qa-eval-engineer",
-        "instruction": "Use only one historical station export using an agreed observation window. Require micrometres_per_tip greater than 0. Compute abs(tips * micrometres_per_tip - reported_tenths_mm * 100). Report micrometres of conversion error. Stop if the gauge factor changed during collection, a required value is absent or a numeric constraint fails.",
+        "instruction": "Use only one historical station export using an agreed observation window. Require micrometres_per_tip greater than 0. Compute abs((tips * micrometres_per_tip + 50) // 100 - reported_tenths_mm). Report tenths of a millimetre off the half-up gauge total. Stop if the gauge factor changed during collection, a required value is absent or a numeric constraint fails.",
         "depends_on": [],
         "timeout_seconds": 600,
         "approval_gates": [
@@ -4395,21 +4395,21 @@
     "department": "research",
     "sop": "SOP-OPS-02",
     "nearest_id": "figure-data-reconciliation",
-    "delta": "Compared with “Check manuscript figures against released data tables”, the decision here turns on hundredths of a millimetre discrepancy. Recompute the basin summary using complementary area weights.",
+    "delta": "Compared with “Check manuscript figures against released data tables”, the decision here turns on tenths of a millimetre off the half-up basin average. Recompute the basin summary using complementary area weights.",
     "references": [
       "https://github.com/Unidata/MetPy/blob/db468230546b0f2b382d23ef13a5088fc498398c/README.md",
       "https://github.com/Ouranosinc/xclim/blob/8f9190470f8a05c974c59d588a9776c0f21370d7/README.rst"
     ],
     "brief": {
       "inputs": "Rainfall reporting. Nonnegative integers up to 1000000000: north_mm, south_mm, north_percent, reported_tenths_mm.",
-      "deliverable": "check-area-weighted-basin-depth.json for the climate data reviewer with status and, when defined, variance in hundredths of a millimetre discrepancy.",
+      "deliverable": "check-area-weighted-basin-depth.json for the climate data reviewer with status and, when defined, variance in tenths of a millimetre off the half-up basin average.",
       "blocked_if": "station weights refer to different basin outlines, a required value is absent or a numeric constraint fails."
     },
     "stages": [
       {
         "id": "measure",
         "role": "qa-eval-engineer",
-        "instruction": "Use only one historical station export using an agreed observation window. Require north_percent ≤ 100. Compute abs(north_mm * north_percent + south_mm * (100 - north_percent) - reported_tenths_mm * 10). Report hundredths of a millimetre discrepancy. Stop if station weights refer to different basin outlines, a required value is absent or a numeric constraint fails.",
+        "instruction": "Use only one historical station export using an agreed observation window. Require north_percent ≤ 100. Compute abs((north_mm * north_percent + south_mm * (100 - north_percent) + 5) // 10 - reported_tenths_mm). Report tenths of a millimetre off the half-up basin average. Stop if station weights refer to different basin outlines, a required value is absent or a numeric constraint fails.",
         "depends_on": [],
         "timeout_seconds": 600,
         "approval_gates": [
@@ -5063,7 +5063,7 @@
     "department": "publishing",
     "sop": "SOP-OPS-02",
     "nearest_id": "audio-cue-sheet",
-    "delta": "Compared with “Prepare a timed literary radio segment from a cited scene”, the decision here turns on milliseconds of excess edge silence. Itemize head and tail trims without touching internal pauses.",
+    "delta": "Compared with “Prepare a timed literary radio segment from a cited scene”, the decision here turns on milliseconds of excess edge silence. Itemize proposed head and tail trims without touching internal pauses.",
     "references": [
       "https://github.com/librosa/librosa/blob/684ed31e256f7584154687fbb03f40cd1ae7a996/README.md",
       "https://github.com/jiaaro/pydub/blob/505ea50a17ce31e548137ea3b3dab425a3de05b5/README.markdown"
@@ -5088,7 +5088,7 @@
       {
         "id": "handoff",
         "role": "technical-supervisor",
-        "instruction": "Independently recompute from the input record. For a positive variance: itemize head and tail trims without touching internal pauses. Otherwise record a match. Only the audio producer may accept the draft. No live actions.",
+        "instruction": "Independently recompute from the input record. For a positive variance: itemize proposed head and tail trims without touching internal pauses. Otherwise record a match. Only the audio producer may accept the draft. No live actions.",
         "depends_on": [
           "measure"
         ],
@@ -5312,21 +5312,21 @@
     "department": "publishing",
     "sop": "SOP-OPS-02",
     "nearest_id": "review-export-field-boundary",
-    "delta": "Compared with “Check a JSON review export for extra fields”, the decision here turns on nonopaque pixels unaccounted for. Request a transparency mask comparison before compositing.",
+    "delta": "Compared with “Check a JSON review export for extra fields”, the decision here turns on pixels of nonopaque count drift. Request a transparency mask comparison before compositing.",
     "references": [
       "https://github.com/libvips/libvips/blob/a006f6a107bffb6ed36ae187ebc57b16c0b55094/README.md",
       "https://github.com/lovell/sharp/blob/c9234b9b5c8a70b272a5468b008a2c86558039c0/README.md"
     ],
     "brief": {
       "inputs": "Image preparation. Nonnegative integers up to 1000000000: transparent_pixels, translucent_pixels, nonopaque_export.",
-      "deliverable": "verify-alpha-channel-retention.json for the art director with status and, when defined, variance in nonopaque pixels unaccounted for.",
+      "deliverable": "verify-alpha-channel-retention.json for the art director with status and, when defined, variance in pixels of nonopaque count drift.",
       "blocked_if": "the image was resized, a required value is absent or a numeric constraint fails."
     },
     "stages": [
       {
         "id": "measure",
         "role": "qa-eval-engineer",
-        "instruction": "Use only one approved synthetic image geometry in whole pixels unless labeled. Compute abs(transparent_pixels + translucent_pixels - nonopaque_export). Report nonopaque pixels unaccounted for. Stop if the image was resized, a required value is absent or a numeric constraint fails.",
+        "instruction": "Use only one approved synthetic image geometry in whole pixels unless labeled. Compute abs(transparent_pixels + translucent_pixels - nonopaque_export). Report pixels of nonopaque count drift. Stop if the image was resized, a required value is absent or a numeric constraint fails.",
         "depends_on": [],
         "timeout_seconds": 600,
         "approval_gates": [
@@ -5557,7 +5557,7 @@
     "department": "publishing",
     "sop": "SOP-OPS-02",
     "nearest_id": "iiif-manifest-parity",
-    "delta": "Compared with “Reconcile a digitized volume with its IIIF presentation manifest”, the decision here turns on tile columns of discrepancy. Identify the possible missing rightmost partial tile.",
+    "delta": "Compared with “Reconcile a digitized volume with its IIIF presentation manifest”, the decision here turns on tile columns of discrepancy. Inspect the rightmost edge for a missing or extra column.",
     "references": [
       "https://github.com/libvips/libvips/blob/a006f6a107bffb6ed36ae187ebc57b16c0b55094/README.md",
       "https://github.com/lovell/sharp/blob/c9234b9b5c8a70b272a5468b008a2c86558039c0/README.md"
@@ -5582,7 +5582,7 @@
       {
         "id": "handoff",
         "role": "ux-design-reviewer",
-        "instruction": "Independently recompute from the input record. For a positive variance: identify the possible missing rightmost partial tile. Otherwise record a match. Only the art director may accept the draft. No live actions.",
+        "instruction": "Independently recompute from the input record. For a positive variance: inspect the rightmost edge for a missing or extra column. Otherwise record a match. Only the art director may accept the draft. No live actions.",
         "depends_on": [
           "measure"
         ],
@@ -6435,21 +6435,21 @@
     "department": "logistics",
     "sop": "SOP-OPS-02",
     "nearest_id": "alternate-source-readiness",
-    "delta": "Compared with “A backup supplier may share the same upstream dependency as the incumbent”, the decision here turns on unexplained order lines. Return the disjoint line disposition report to packing.",
+    "delta": "Compared with “A backup supplier may share the same upstream dependency as the incumbent”, the decision here turns on order lines out of balance. Return the disjoint line disposition report to packing.",
     "references": [
       "https://github.com/OCA/stock-logistics-workflow/blob/e3cab0003d9338e4318f4e8d61936b293d0099b7/README.md",
       "https://github.com/openboxes/openboxes/blob/f4e1bb0e5a311821328887500f0485018edd178b/README.md"
     ],
     "brief": {
       "inputs": "Warehouse picking. Nonnegative integers up to 1000000000: original_lines, exact_lines, substitutes, omitted_lines.",
-      "deliverable": "reconcile-pick-substitutions-with-order-lines.json for the warehouse lead with status and, when defined, variance in unexplained order lines.",
+      "deliverable": "reconcile-pick-substitutions-with-order-lines.json for the warehouse lead with status and, when defined, variance in order lines out of balance.",
       "blocked_if": "a line is partly substituted, a required value is absent or a numeric constraint fails."
     },
     "stages": [
       {
         "id": "measure",
         "role": "qa-eval-engineer",
-        "instruction": "Use only one masked wave of physical picks with disjoint stock locations. Require original_lines ≥ exact_lines + substitutes. Compute abs(original_lines - exact_lines - substitutes - omitted_lines). Report unexplained order lines. Stop if a line is partly substituted, a required value is absent or a numeric constraint fails.",
+        "instruction": "Use only one masked wave of physical picks with disjoint stock locations. Require original_lines ≥ exact_lines + substitutes. Compute abs(original_lines - exact_lines - substitutes - omitted_lines). Report order lines out of balance. Stop if a line is partly substituted, a required value is absent or a numeric constraint fails.",
         "depends_on": [],
         "timeout_seconds": 600,
         "approval_gates": [
@@ -6643,21 +6643,21 @@
     "department": "logistics",
     "sop": "SOP-OPS-02",
     "nearest_id": "returns-custody-reconciliation",
-    "delta": "Compared with “Returned merchandise changes carriers and arrives in several parcels”, the decision here turns on units missing from the breakpack log. Request a loose-unit recount at the repack bench.",
+    "delta": "Compared with “Returned merchandise changes carriers and arrives in several parcels”, the decision here turns on units of breakpack imbalance. Request a loose-unit recount at the repack bench.",
     "references": [
       "https://github.com/OCA/stock-logistics-workflow/blob/e3cab0003d9338e4318f4e8d61936b293d0099b7/README.md",
       "https://github.com/openboxes/openboxes/blob/f4e1bb0e5a311821328887500f0485018edd178b/README.md"
     ],
     "brief": {
       "inputs": "Warehouse picking. Nonnegative integers up to 1000000000: cases_opened, units_per_case, loose_picks, returned_to_bin.",
-      "deliverable": "audit-broken-case-returns-to-shelf.json for the warehouse lead with status and, when defined, variance in units missing from the breakpack log.",
+      "deliverable": "audit-broken-case-returns-to-shelf.json for the warehouse lead with status and, when defined, variance in units of breakpack imbalance.",
       "blocked_if": "loose picks include earlier stock, a required value is absent or a numeric constraint fails."
     },
     "stages": [
       {
         "id": "measure",
         "role": "qa-eval-engineer",
-        "instruction": "Use only one masked wave of physical picks with disjoint stock locations. Require cases_opened * units_per_case ≥ loose_picks. Compute abs(cases_opened * units_per_case - loose_picks - returned_to_bin). Report units missing from the breakpack log. Stop if loose picks include earlier stock, a required value is absent or a numeric constraint fails.",
+        "instruction": "Use only one masked wave of physical picks with disjoint stock locations. Require cases_opened * units_per_case ≥ loose_picks. Compute abs(cases_opened * units_per_case - loose_picks - returned_to_bin). Report units of breakpack imbalance. Stop if loose picks include earlier stock, a required value is absent or a numeric constraint fails.",
         "depends_on": [],
         "timeout_seconds": 600,
         "approval_gates": [

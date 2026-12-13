@@ -85,7 +85,7 @@ RULES = {
     "check-parallel-review-quorum": (
         lambda assigned, unavailable, conflicted, needed: (max(0, needed - (assigned - unavailable - conflicted)))
         if unavailable + conflicted <= assigned else None),
-    "locate-unowned-work-breakdown-scope": (
+    "reconcile-the-project-work-breakdown": (
         lambda parent_hours, named_children_hours, coordination_hours, contingency_hours: (abs(parent_hours - named_children_hours - coordination_hours - contingency_hours))
         if named_children_hours <= parent_hours else None),
     "reconcile-ticket-scan-reentry": (
@@ -120,8 +120,8 @@ RULES = {
     "audit-branching-question-leakage": (
         lambda eligible, answers: (max(0, answers - eligible))),
     "detect-missing-response-categories": (
-        lambda eligible, named_choices, other_choices, intentional_skips: (abs(eligible - named_choices - other_choices - intentional_skips))
-        if named_choices + other_choices <= eligible else None),
+        lambda eligible, named_choices, other_choices, intentional_skips: (eligible - named_choices - other_choices - intentional_skips)
+        if named_choices + other_choices + intentional_skips <= eligible else None),
     "check-anonymity-release-threshold": (
         lambda group_size, excluded, local_minimum: (max(0, local_minimum - (group_size - excluded)))
         if group_size >= excluded and local_minimum > 0 else None),
@@ -231,7 +231,7 @@ RULES = {
         lambda gross_units, rejects, total_wh, claimed_wh_per_good_unit: (max(0, total_wh - (gross_units - rejects) * claimed_wh_per_good_unit))
         if gross_units > rejects else None),
     "recover-rain-gauge-tip-totals": (
-        lambda tips, micrometres_per_tip, reported_tenths_mm: (abs(tips * micrometres_per_tip - reported_tenths_mm * 100))
+        lambda tips, micrometres_per_tip, reported_tenths_mm: (abs((tips * micrometres_per_tip + 50) // 100 - reported_tenths_mm))
         if micrometres_per_tip > 0 else None),
     "check-a-precipitation-trace-bound": (
         lambda measured_um, trace_count, max_trace_um, reported_um: (max(0, reported_um - measured_um - trace_count * max_trace_um, measured_um - reported_um))
@@ -245,7 +245,7 @@ RULES = {
     "bound-an-accumulated-storm-split": (
         lambda multi_day_mm, assigned_day_one_mm, day_two_mm: (abs(multi_day_mm - assigned_day_one_mm - day_two_mm))),
     "check-area-weighted-basin-depth": (
-        lambda north_mm, south_mm, north_percent, reported_tenths_mm: (abs(north_mm * north_percent + south_mm * (100 - north_percent) - reported_tenths_mm * 10))
+        lambda north_mm, south_mm, north_percent, reported_tenths_mm: (abs((north_mm * north_percent + south_mm * (100 - north_percent) + 5) // 10 - reported_tenths_mm))
         if north_percent <= 100 else None),
     "find-nested-duration-rainfall-inversions": (
         lambda hour_max_mm, day_max_mm: (max(0, hour_max_mm - day_max_mm))),

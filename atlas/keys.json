@@ -40,7 +40,7 @@
     "check": "With alighting_count set to 40, the variance is zero. Hold when alighting_count is absent. Confirm that the original and control differ in this field alone."
   },
   "forecast-reorder-point-breach": {
-    "gap": "6 units below trigger. Put the item on the replenishment watchlist without placing an order.",
+    "gap": "6 units below the reorder trigger. Put the item on the replenishment watchlist without placing an order.",
     "check": "With available_units set to 61, the variance is zero. Hold when available_units is absent. Confirm that the original and control differ in this field alone."
   },
   "estimate-storage-depletion-horizon": {
@@ -60,7 +60,7 @@
     "check": "With required_target set to 18, the variance is zero. Hold when required_target is absent. Confirm that the original and control differ in this field alone."
   },
   "measure-incomplete-stock-transfers": {
-    "gap": "2 units outside the transfer ledger. Check for a missing custody receipt for the transfer reference.",
+    "gap": "2 units of transfer imbalance. Check for missing or duplicate custody receipts for the transfer reference.",
     "check": "With pending set to 5, the variance is zero. Hold when pending is absent. Confirm that the original and control differ in this field alone."
   },
   "test-minimum-display-facing": {
@@ -115,12 +115,12 @@
     "gap": "1 missing eligible reviewers. Ask the chair to nominate independent alternates.",
     "check": "With needed set to 4, the variance is zero. Hold when needed is absent. Confirm that the original and control differ in this field alone."
   },
-  "locate-unowned-work-breakdown-scope": {
-    "gap": "6 hours outside the breakdown. Return a reconciliation of child estimates and explicit overhead to the project lead.",
+  "reconcile-the-project-work-breakdown": {
+    "gap": "6 hours of breakdown imbalance. Return a reconciliation of child estimates and explicit overhead to the project lead.",
     "check": "With contingency_hours set to 18, the variance is zero. Hold when contingency_hours is absent. Confirm that the original and control differ in this field alone."
   },
   "reconcile-ticket-scan-reentry": {
-    "gap": "8 unexplained first entries. Ask the gate lead for a deduplicated admission total.",
+    "gap": "8 first-entry count discrepancy. Ask the gate lead for a deduplicated admission total.",
     "check": "With distinct_admissions set to 428, the variance is zero. Hold when distinct_admissions is absent. Confirm that the original and control differ in this field alone."
   },
   "find-orphan-companion-seats": {
@@ -132,7 +132,7 @@
     "check": "With bookings set to 300, the variance is zero. Hold when bookings is absent. Confirm that the original and control differ in this field alone."
   },
   "reconstruct-ticket-pool-releases": {
-    "gap": "7 unclassified reservations. Request a hold-state breakdown before suggesting any release.",
+    "gap": "7 reservations out of balance. Request a hold-state breakdown before suggesting any release.",
     "check": "With still_held set to 27, the variance is zero. Hold when still_held is absent. Confirm that the original and control differ in this field alone."
   },
   "check-festival-pass-entitlements": {
@@ -192,7 +192,7 @@
     "check": "With limit_seconds set to 420, the variance is zero. Hold when limit_seconds is absent. Confirm that the original and control differ in this field alone."
   },
   "reconcile-survey-disposition-codes": {
-    "gap": "19 unexplained starts. Separate unfinished interviews from confirmed breakoffs before calculating completion.",
+    "gap": "19 starts out of balance. Separate unfinished interviews from confirmed breakoffs before calculating completion.",
     "check": "With in_progress set to 62, the variance is zero. Hold when in_progress is absent. Confirm that the original and control differ in this field alone."
   },
   "audit-randomized-split-allocation": {
@@ -208,7 +208,7 @@
     "check": "With recorded_due_day set to 46, the variance is zero. Hold when recorded_due_day is absent. Confirm that the original and control differ in this field alone."
   },
   "reconcile-book-drop-processing": {
-    "gap": "3 unlocated returns. Ask for the unsorted return tote count before closing the desk log.",
+    "gap": "3 returns out of balance. Ask for the unsorted return tote count before closing the desk log.",
     "check": "With awaiting_sort set to 15, the variance is zero. Hold when awaiting_sort is absent. Confirm that the original and control differ in this field alone."
   },
   "spot-missing-serial-issue-numbers": {
@@ -252,7 +252,7 @@
     "check": "With allowed_gap set to 24, the variance is zero. Hold when allowed_gap is absent. Confirm that the original and control differ in this field alone."
   },
   "locate-karaoke-timing-residue": {
-    "gap": "150 milliseconds outside the syllable sum. Return the final syllable boundary for a centisecond rounding check.",
+    "gap": "150 milliseconds of syllable timing discrepancy. Return the final syllable boundary for a centisecond rounding check.",
     "check": "With highlighted_cs set to 235, the variance is zero. Hold when highlighted_cs is absent. Confirm that the original and control differ in this field alone."
   },
   "check-subtitle-roll-up-retention": {
@@ -312,7 +312,7 @@
     "check": "With allowance_percent set to 14, the variance is zero. Hold when allowance_percent is absent. Confirm that the original and control differ in this field alone."
   },
   "rebuild-time-of-use-buckets": {
-    "gap": "40 unclassified watt-hours. Return a tariff calendar audit with exclusive bucket totals and no bill calculation.",
+    "gap": "40 watt-hours of bucket imbalance. Return a tariff calendar audit with exclusive bucket totals and no bill calculation.",
     "check": "With interval_sum set to 1000, the variance is zero. Hold when interval_sum is absent. Confirm that the original and control differ in this field alone."
   },
   "check-energy-intensity-denominator": {
@@ -320,7 +320,7 @@
     "check": "With claimed_wh_per_good_unit set to 11, the variance is zero. Hold when claimed_wh_per_good_unit is absent. Confirm that the original and control differ in this field alone."
   },
   "recover-rain-gauge-tip-totals": {
-    "gap": "400 micrometres of conversion error. Show how the gauge calibration converts tips to tenths of a millimetre.",
+    "gap": "4 tenths of a millimetre off the half-up gauge total. Show how the gauge calibration converts tips to tenths of a millimetre.",
     "check": "With reported_tenths_mm set to 94, the variance is zero. Hold when reported_tenths_mm is absent. Confirm that the original and control differ in this field alone."
   },
   "check-a-precipitation-trace-bound": {
@@ -340,7 +340,7 @@
     "check": "With day_two_mm set to 37, the variance is zero. Hold when day_two_mm is absent. Confirm that the original and control differ in this field alone."
   },
   "check-area-weighted-basin-depth": {
-    "gap": "100 hundredths of a millimetre discrepancy. Recompute the basin summary using complementary area weights.",
+    "gap": "10 tenths of a millimetre off the half-up basin average. Recompute the basin summary using complementary area weights.",
     "check": "With reported_tenths_mm set to 540, the variance is zero. Hold when reported_tenths_mm is absent. Confirm that the original and control differ in this field alone."
   },
   "find-nested-duration-rainfall-inversions": {
@@ -392,7 +392,7 @@
     "check": "With new_marker_ms set to 71900, the variance is zero. Hold when new_marker_ms is absent. Confirm that the original and control differ in this field alone."
   },
   "assess-silent-padding-in-a-voice-export": {
-    "gap": "600 milliseconds of excess edge silence. Itemize head and tail trims without touching internal pauses.",
+    "gap": "600 milliseconds of excess edge silence. Itemize proposed head and tail trims without touching internal pauses.",
     "check": "With maximum_each_ms set to 950, the variance is zero. Hold when maximum_each_ms is absent. Confirm that the original and control differ in this field alone."
   },
   "estimate-uncompressed-recording-capacity": {
@@ -412,7 +412,7 @@
     "check": "With printable_height set to 1030, the variance is zero. Hold when printable_height is absent. Confirm that the original and control differ in this field alone."
   },
   "verify-alpha-channel-retention": {
-    "gap": "930 nonopaque pixels unaccounted for. Request a transparency mask comparison before compositing.",
+    "gap": "930 pixels of nonopaque count drift. Request a transparency mask comparison before compositing.",
     "check": "With nonopaque_export set to 930, the variance is zero. Hold when nonopaque_export is absent. Confirm that the original and control differ in this field alone."
   },
   "compute-panorama-seam-coverage": {
@@ -432,7 +432,7 @@
     "check": "With requested set to 28, the variance is zero. Hold when requested is absent. Confirm that the original and control differ in this field alone."
   },
   "size-an-image-pyramid-level": {
-    "gap": "1 tile columns of discrepancy. Identify the possible missing rightmost partial tile.",
+    "gap": "1 tile columns of discrepancy. Inspect the rightmost edge for a missing or extra column.",
     "check": "With recorded_columns set to 5, the variance is zero. Hold when recorded_columns is absent. Confirm that the original and control differ in this field alone."
   },
   "estimate-decoded-image-memory": {
@@ -500,7 +500,7 @@
     "check": "With older_picked set to 68, the variance is zero. Hold when older_picked is absent. Confirm that the original and control differ in this field alone."
   },
   "reconcile-pick-substitutions-with-order-lines": {
-    "gap": "2 unexplained order lines. Return the disjoint line disposition report to packing.",
+    "gap": "2 order lines out of balance. Return the disjoint line disposition report to packing.",
     "check": "With omitted_lines set to 6, the variance is zero. Hold when omitted_lines is absent. Confirm that the original and control differ in this field alone."
   },
   "check-dock-wave-staging-positions": {
@@ -516,7 +516,7 @@
     "check": "With remaining_min set to 39, the variance is zero. Hold when remaining_min is absent. Confirm that the original and control differ in this field alone."
   },
   "audit-broken-case-returns-to-shelf": {
-    "gap": "3 units missing from the breakpack log. Request a loose-unit recount at the repack bench.",
+    "gap": "3 units of breakpack imbalance. Request a loose-unit recount at the repack bench.",
     "check": "With returned_to_bin set to 7, the variance is zero. Hold when returned_to_bin is absent. Confirm that the original and control differ in this field alone."
   },
   "verify-course-category-weights": {

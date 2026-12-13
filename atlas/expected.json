@@ -376,7 +376,7 @@
       "status": "hold"
     }
   },
-  "locate-unowned-work-breakdown-scope": {
+  "reconcile-the-project-work-breakdown": {
     "case": {
       "status": "review",
       "variance": 6
@@ -1042,7 +1042,7 @@
   "recover-rain-gauge-tip-totals": {
     "case": {
       "status": "review",
-      "variance": 400
+      "variance": 4
     },
     "control": {
       "status": "match",
@@ -1107,7 +1107,7 @@
   "check-area-weighted-basin-depth": {
     "case": {
       "status": "review",
-      "variance": 100
+      "variance": 10
     },
     "control": {
       "status": "match",
