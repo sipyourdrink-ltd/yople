@@ -1,0 +1,21 @@
+# Publishing Yople
+
+## Scope
+
+The catalog is a pinned export. Review the data revision and converter in [the attribution file](../ATTRIBUTION.md) before updating. Replace the complete data directory together, preserve the original notices, check IDs and update counts, pilots and tests if the layout changes. Do not publish real user inputs, notes from reviews or local configuration.
+
+## Release path
+
+1. Start a pull request. Run the README checks, including both local MCP programs. Inspect the source, license and publication effects. Have an independent reviewer check the proposed tree. Verify CI on the revision to be merged.
+2. The main workflow tests the build, compares two fresh builds, archives only verified files and publishes the same directory with GitHub Pages. The origin is `https://sipyourdrink-ltd.github.io/yople/`. Keep GitHub Pages on that address. A custom-domain redirect there would break the edge's origin fetches.
+3. The Cloudflare Worker, named `yople`, serves `yople.org` and redirects `www.yople.org` to the apex. The Worker uses the fixed Pages origin. Static requests omit incoming query strings and client headers. Only public workflow filenames and the index are fetched for MCP. Read [the privacy review](legal-review.md) before changing data flows.
+4. Ordinary catalog updates need only a Pages deployment. For Worker code changes, run `node edge/site-test.mjs` and `node edge/test.mjs dist`. Deploy the reviewed [Wrangler configuration](../wrangler.jsonc) from an authorized Cloudflare session or upload the single ES module produced by `node edge/bundle.mjs --origin > /tmp/yople.mjs`. Use the compatibility date in the configuration. Do not put credentials in this repository. Keep application logging off. Record the previous and current deployment IDs.
+5. For an offline MCP mirror, omit `--origin` to freeze a checked snapshot into the module. Rebuild that variant on every data change. The static reader still uses Pages. Never mix a frozen mirror with a newer static index.
+
+## Acceptance and recovery
+
+- Check the origin and apex separately. Verify HTTPS, the www redirect, the root, the directory, a workflow HTML page, its raw JSON digest, the sitemap, robots, agent guides and legal links. Request the API catalog with its linkset media type. Compare the ZIP to SHA256SUMS and check the extracted archive from its own directory.
+- Run a client initialize or discovery request, list both read-only tools, search for news and read the matching result. Confirm the card has no practice answer. A browser GET to /mcp should return 405.
+- If a deploy fails, check the matching Actions run and Pages deployment. Retry a transient failed job. Revert a broken source change through a reviewed pull request and rerun the gates. For an edge regression roll back the Worker version independently, then verify both hosts and the API again. The Pages origin and downloadable copy remain useful during edge maintenance.
+- If the custom host fails, check the authoritative name servers, zone activation, Worker bindings and certificate status. Avoid changing the registrar or reassigning an existing DNS record during application recovery.
+- Record the source SHA, Actions URL, artifact digest, endpoints tested, timestamp, remaining limitations and recovery steps in the deployment log. A successful build alone does not establish public availability.

@@ -1,0 +1,362 @@
+[
+  {
+    "id": "bci-communication-access",
+    "query": "Can volunteers pause enrollment by email in our fictitious neurotechnology invitation?",
+    "department": "bci-research",
+    "cli": [
+      "bci-communication-access",
+      "bci-poststudy-commitments",
+      "human-override-rehearsal"
+    ],
+    "mcp": [
+      "bci-communication-access",
+      "volunteer-service-capacity",
+      "human-override-rehearsal"
+    ]
+  },
+  {
+    "id": "bci-poststudy-commitments",
+    "query": "Who owns accessible follow-up once our imaginary neural interface project closes?",
+    "department": "bci-research",
+    "cli": [
+      "bci-poststudy-commitments",
+      "mobility-help-continuity",
+      "training-transfer-evaluation"
+    ],
+    "mcp": [
+      "bci-poststudy-commitments",
+      "accessible-service-notice",
+      "training-transfer-evaluation"
+    ]
+  },
+  {
+    "id": "bci-authorship-provenance",
+    "query": "Which lines in this synthetic BCI transcript can we safely attribute to speakers?",
+    "department": "bci-research",
+    "cli": [
+      "bci-poststudy-commitments",
+      "bci-communication-access",
+      "bci-authorship-provenance"
+    ],
+    "mcp": [
+      "bci-authorship-provenance",
+      "caption-track-review",
+      "bci-communication-access"
+    ]
+  },
+  {
+    "id": "medtech-claim-trace",
+    "query": "Does the fictional medtech brochure overstate which populations were evaluated?",
+    "department": "medtech",
+    "cli": [
+      "medtech-human-factors-index",
+      "medtech-lay-copy-parity",
+      "medtech-claim-trace"
+    ],
+    "mcp": [
+      "poll-reporting-check",
+      "finite-proof-certificate-replay",
+      "medtech-ai-disclosure-map"
+    ]
+  },
+  {
+    "id": "medtech-lay-copy-parity",
+    "query": "Check whether simplifying this mock medical software leaflet made benefits sound certain.",
+    "department": "medtech",
+    "cli": [
+      "medtech-ai-disclosure-map",
+      "medtech-human-factors-index",
+      "media-provenance-brief"
+    ],
+    "mcp": [
+      "medtech-lay-copy-parity",
+      "medtech-claim-trace",
+      "bci-diary-completeness"
+    ]
+  },
+  {
+    "id": "medtech-revision-propagation",
+    "query": "Which mock device manuals need another editor after the correction?",
+    "department": "medtech",
+    "cli": [
+      "medtech-human-factors-index",
+      "ebook-navigation-audit",
+      "medtech-claim-trace"
+    ],
+    "mcp": [
+      "bci-authorship-provenance",
+      "bci-diary-completeness",
+      "medtech-revision-propagation"
+    ]
+  },
+  {
+    "id": "mobility-simulator-comparison",
+    "query": "Compare simulated transit wait metrics across builds accounting for missing observations.",
+    "department": "mobility",
+    "cli": [
+      "mobility-announcement-parity",
+      "stellar-catalogue-associations",
+      "pilot-evidence-review"
+    ],
+    "mcp": [
+      "stellar-catalogue-associations",
+      "galaxy-image-registration",
+      "mobility-announcement-parity"
+    ]
+  },
+  {
+    "id": "mobility-announcement-parity",
+    "query": "Do multilingual captions match onboard audio in this virtual bus exercise?",
+    "department": "mobility",
+    "cli": [
+      "stellar-catalogue-associations",
+      "bci-poststudy-commitments",
+      "medtech-revision-propagation"
+    ],
+    "mcp": [
+      "onboarding-sandbox-brief",
+      "caption-track-review",
+      "audio-cue-sheet"
+    ]
+  },
+  {
+    "id": "mobility-help-continuity",
+    "query": "Can virtual riders reconnect to the help desk without repeating themselves?",
+    "department": "mobility",
+    "cli": [
+      "discount-waterfall",
+      "mobility-help-continuity",
+      "seed-to-news-draft"
+    ],
+    "mcp": [
+      "mobility-help-continuity",
+      "it-service-desk-request",
+      "seed-to-news-draft"
+    ]
+  },
+  {
+    "id": "quantum-basis-order",
+    "query": "Could bit endianness explain my quantum register probability mismatch?",
+    "department": "physics",
+    "cli": [
+      "quantum-basis-order",
+      "classical-shadow-reanalysis",
+      "processing-register-drift"
+    ],
+    "mcp": [
+      "quantum-basis-order",
+      "classical-shadow-reanalysis",
+      "agent-result-arbitration"
+    ]
+  },
+  {
+    "id": "product-formula-convergence",
+    "query": "Does doubling Trotter steps halve the error for this tiny Hamiltonian?",
+    "department": "physics",
+    "cli": [
+      "product-formula-convergence",
+      "finite-proof-certificate-replay",
+      "medtech-lay-copy-parity"
+    ],
+    "mcp": [
+      "product-formula-convergence",
+      "finite-proof-certificate-replay",
+      "figure-data-reconciliation"
+    ]
+  },
+  {
+    "id": "variational-energy-baseline",
+    "query": "Verify my trial wavefunction respects the symmetry sector used for diagonalization.",
+    "department": "physics",
+    "cli": [
+      "variational-energy-baseline",
+      "repeated-trial-reliability",
+      "rigorous-bound-review"
+    ],
+    "mcp": [
+      "variational-energy-baseline",
+      "rigorous-bound-review",
+      "repeated-trial-reliability"
+    ]
+  },
+  {
+    "id": "citation-status-sweep",
+    "query": "Have any sources in my draft received corrections or expressions of concern?",
+    "department": "research",
+    "cli": [
+      "seed-to-news-draft",
+      "returns-custody-reconciliation",
+      "regulatory-change-crosswalk"
+    ],
+    "mcp": [
+      "legal-citation-audit",
+      "citation-status-sweep",
+      "seed-to-news-draft"
+    ]
+  },
+  {
+    "id": "preregistration-deviation-map",
+    "query": "Were all secondary endpoints disclosed in the original protocol?",
+    "department": "research",
+    "cli": [
+      "repeated-trial-reliability",
+      "bci-secondary-use-inventory",
+      "stellar-catalogue-associations"
+    ],
+    "mcp": [
+      "bci-secondary-use-inventory",
+      "preregistration-deviation-map",
+      "finite-conjecture-witness"
+    ]
+  },
+  {
+    "id": "archive-source-collation",
+    "query": "Track missing verses across these annotated printings of the poem.",
+    "department": "research",
+    "cli": [
+      "mobility-announcement-parity",
+      "make-buy-cost-model",
+      "bid-scope-comparison"
+    ],
+    "mcp": [
+      "archive-source-collation",
+      "accessible-service-notice",
+      "caption-track-review"
+    ]
+  },
+  {
+    "id": "alternate-source-readiness",
+    "query": "Can our second vendor cover weekly demand with existing commitments?",
+    "department": "procurement",
+    "cli": [
+      "privacy-impact-intake",
+      "alternate-source-readiness",
+      "vendor-security-rfp"
+    ],
+    "mcp": [
+      "vendor-security-rfp",
+      "alternate-source-readiness",
+      "finops-spend-audit"
+    ]
+  },
+  {
+    "id": "saas-seat-true-up",
+    "query": "Are dormant premium licenses inflating our subscription bill?",
+    "department": "procurement",
+    "cli": [
+      "classical-shadow-reanalysis",
+      "bci-withdrawal-scope",
+      "canary-rollback-decision"
+    ],
+    "mcp": [
+      "duplicate-event-reconciliation",
+      "saas-seat-true-up",
+      "usage-billing-replay"
+    ]
+  },
+  {
+    "id": "indexed-price-check",
+    "query": "Recalculate the vendor escalation clause using the correct inflation series.",
+    "department": "procurement",
+    "cli": [
+      "indexed-price-check",
+      "stellar-flux-mask-review",
+      "stellar-time-reference"
+    ],
+    "mcp": [
+      "stellar-flux-mask-review",
+      "indexed-price-check",
+      "vendor-security-rfp"
+    ]
+  },
+  {
+    "id": "grader-calibration",
+    "query": "Which automated judge agrees more closely with our human reviewers?",
+    "department": "model-evaluation",
+    "cli": [
+      "bci-secondary-use-inventory",
+      "medtech-lay-copy-parity",
+      "ai-contestability-drill"
+    ],
+    "mcp": [
+      "ai-contestability-drill",
+      "theorem-statement-correspondence",
+      "medtech-ai-disclosure-map"
+    ]
+  },
+  {
+    "id": "retrieval-grounding-audit",
+    "query": "Can you trace each chatbot claim to a passage it actually retrieved?",
+    "department": "model-evaluation",
+    "cli": [
+      "medtech-claim-trace",
+      "poll-reporting-check",
+      "variational-energy-baseline"
+    ],
+    "mcp": [
+      "citation-status-sweep",
+      "retrieval-grounding-audit",
+      "seed-to-news-draft"
+    ]
+  },
+  {
+    "id": "evaluation-split-integrity",
+    "query": "Look for near duplicates across fine-tuning and held-out datasets.",
+    "department": "model-evaluation",
+    "cli": [
+      "galaxy-image-registration",
+      "evaluation-split-integrity",
+      "agent-trace-continuity"
+    ],
+    "mcp": [
+      "galaxy-image-registration",
+      "evaluation-split-integrity",
+      "tensor-network-convergence"
+    ]
+  },
+  {
+    "id": "iiif-manifest-parity",
+    "query": "Does the manuscript viewer preserve page order and bilingual canvas labels?",
+    "department": "heritage",
+    "cli": [
+      "iiif-manifest-parity",
+      "ebook-navigation-audit",
+      "quote-to-contract-diff"
+    ],
+    "mcp": [
+      "iiif-manifest-parity",
+      "figure-data-reconciliation",
+      "finite-proof-certificate-replay"
+    ]
+  },
+  {
+    "id": "ocr-sampling-plan",
+    "query": "Estimate recognition errors by typeface for our scanned periodicals.",
+    "department": "heritage",
+    "cli": [
+      "classical-shadow-reanalysis",
+      "period-cutoff-review",
+      "rigorous-bound-review"
+    ],
+    "mcp": [
+      "period-cutoff-review",
+      "classical-shadow-reanalysis",
+      "rigorous-bound-review"
+    ]
+  },
+  {
+    "id": "oral-history-access-map",
+    "query": "Which interview excerpts may classrooms play while the embargo remains active?",
+    "department": "heritage",
+    "cli": [
+      "tensor-network-convergence",
+      "proof-assumption-closure",
+      "agent-handoff-compatibility"
+    ],
+    "mcp": [
+      "caption-track-review",
+      "teacher-ai-practicum",
+      "theorem-statement-correspondence"
+    ]
+  }
+]

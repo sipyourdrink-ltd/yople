@@ -1,0 +1,12 @@
+{
+  "name": "yople",
+  "main": "edge/site.mjs",
+  "compatibility_date": "2026-03-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "routes": [
+    { "pattern": "yople.org", "custom_domain": true },
+    { "pattern": "www.yople.org", "custom_domain": true }
+  ]
+}

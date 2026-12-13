@@ -1,0 +1,101 @@
+"""Build the offline reader and its HTTP mirror from a single checked snapshot."""
+import hashlib
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+
+from discovery import build as discover
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = "https://yople.org/"
+PUBLIC = (
+    "catalog_mcp.py", "smoke_mcp.py", "verify.py", "requirements-test.txt",
+    "pilot-1.json", "pilot-2.json", "LICENSE", "NOTICE", "NOTICE-org-kit",
+    "openapi.json", "ATTRIBUTION.md", "README.md",
+)
+
+
+def embedded(value):
+    data = json.dumps(value, separators=(",", ":"), ensure_ascii=False)
+    return data.replace("&", r"\u0026").replace("<", r"\u003c").replace(">", r"\u003e")
+
+
+def reader(out):
+    index = json.loads((out / "index.json").read_bytes())
+
+    def fetch(entry):
+        return json.loads((out / entry["path"]).read_bytes())
+
+    cards = [{**r, **fetch(r)} for r in index["workflows"]]
+    answers = {r["id"]: fetch(r) for r in index["answers"]}
+    if {r["id"] for r in cards} != answers.keys():
+        raise ValueError("Missing or unexpected answer")
+    schema = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebSite", "@id": BASE + "#website", "url": BASE, "name": "Yople",
+         "description": "Your people. Human or otherwise.", "inLanguage": "en"},
+        {"@type": "Dataset", "@id": BASE + "#catalog", "name": "Yople workflow library",
+         "isPartOf": {"@id": BASE + "#website"}, "url": BASE,
+         "description": "Open workflows, role descriptions and practice cases for people and agents.",
+         "license": "https://www.apache.org/licenses/LICENSE-2.0",
+         "distribution": [{"@type": "DataDownload", "contentUrl": BASE + name, "encodingFormat": mime}
+                          for name, mime in (("index.json", "application/json"), ("yople.zip", "application/zip"))]}
+    ]}
+    template = (ROOT / "ui/index.html").read_text(encoding="utf8")
+    for name, value in (("ROOT", BASE), ("SCHEMA", embedded(schema)),
+                        ("CARDS", embedded(cards)), ("KEYS", embedded(answers))):
+        template = template.replace("@@" + name + "@@", value)
+    (out / "index.html").write_text(template, encoding="utf8")
+    catalog = {"linkset": [{"anchor": BASE,
+        "service-desc": [{"href": BASE + "openapi.json", "type": "application/json"}],
+        "service-doc": [{"href": BASE + "agents.html", "type": "text/html"}]}]}
+    (out / ".well-known").mkdir()
+    for name in (".well-known/api-catalog", "api-catalog.json"):
+        (out / name).write_text(json.dumps(catalog, indent=2) + "\n", encoding="utf8")
+
+
+def files(out):
+    return sorted(p for p in out.rglob("*") if p.is_file())
+
+
+def manifest(out):
+    dest = out / "SHA256SUMS"
+    dest.write_text("".join(
+        f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(out).as_posix()}\n"
+        for p in files(out) if p != dest), encoding="utf8")
+
+
+def build(out):
+    for folder in ("data", "static"):
+        src = ROOT / folder
+        if any(p.is_symlink() for p in src.rglob("*")):
+            raise ValueError(f"Link in {folder}")
+        shutil.copytree(src, out, dirs_exist_ok=True)
+    for name in PUBLIC:
+        shutil.copyfile(ROOT / name, out / name)
+    (out / ".nojekyll").touch()
+    subprocess.run([sys.executable, "-B", str(out / "verify.py")], check=True)
+    reader(out)
+    discover(out, BASE)
+    manifest(out)
+    contents = files(out)
+    with ZipFile(out / "yople.zip", "w") as archive:
+        for p in contents:
+            info = ZipInfo("Yople/" + p.relative_to(out).as_posix(), (2026, 12, 13, 0, 0, 0))
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            archive.writestr(info, p.read_bytes(), compress_type=ZIP_DEFLATED, compresslevel=9)
+    manifest(out)
+
+
+if __name__ == "__main__":
+    with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
+        staged = Path(tmp) / "dist"
+        build(staged)
+        dest = ROOT / "dist"
+        if dest.exists():
+            dest.rename(Path(tmp) / "old")
+        staged.rename(dest)

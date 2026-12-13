@@ -1,0 +1,739 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Yople",
+    "version": "1.0.0-preview",
+    "description": "Your people. Human or otherwise. Static, read-only reference data. A card cannot authorize a task. Paths in responses are relative to the same snapshot root.",
+    "license": {
+      "name": "Apache-2.0"
+    }
+  },
+  "servers": [
+    {
+      "url": "./"
+    }
+  ],
+  "paths": {
+    "/departments.json": {
+      "get": {
+        "operationId": "listDepartments",
+        "description": "Start here. Fetch only the relevant department.",
+        "responses": {
+          "200": {
+            "description": "JSON record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "version": {
+                      "const": 1,
+                      "type": "integer"
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "departments": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "path": {
+                            "type": "string"
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "path",
+                          "sha256"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "version",
+                    "source",
+                    "departments"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such file"
+          }
+        }
+      }
+    },
+    "/departments/{id}.json": {
+      "get": {
+        "operationId": "getDepartment",
+        "description": "Compare short scenarios with your request. The same workflow can cover several scenarios.",
+        "responses": {
+          "200": {
+            "description": "JSON record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "scenarios": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "workflow": {
+                            "type": "string"
+                          },
+                          "kind": {
+                            "enum": [
+                              "brief",
+                              "graph"
+                            ]
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "path": {
+                            "type": "string"
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          }
+                        },
+                        "required": [
+                          "workflow",
+                          "kind",
+                          "title",
+                          "path",
+                          "sha256"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "scenarios"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such file"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]+$"
+            }
+          }
+        ]
+      }
+    },
+    "/workflows/{id}.json": {
+      "get": {
+        "operationId": "getWorkflow",
+        "description": "Inspect the brief and dependencies. A graph has no per-stage instructions.",
+        "responses": {
+          "200": {
+            "description": "JSON record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "version": {
+                      "const": 1,
+                      "type": "integer"
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "scenarios": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "department": {
+                            "type": "string"
+                          },
+                          "sop": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "workflow": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "department",
+                          "sop",
+                          "title",
+                          "workflow"
+                        ]
+                      }
+                    },
+                    "kind": {
+                      "enum": [
+                        "brief",
+                        "graph"
+                      ]
+                    },
+                    "brief": {
+                      "oneOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "inputs": {
+                              "type": "string"
+                            },
+                            "blocked_if": {
+                              "type": "string"
+                            },
+                            "deliverable": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "inputs",
+                            "blocked_if",
+                            "deliverable"
+                          ]
+                        }
+                      ]
+                    },
+                    "case": {
+                      "type": "string"
+                    },
+                    "completion_nodes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "mode": {
+                      "const": "reference-only"
+                    },
+                    "stages": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "role": {
+                            "type": "string"
+                          },
+                          "approval_gates": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "depends_on": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "timeout_seconds": {
+                            "type": "integer"
+                          },
+                          "instruction": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "role",
+                          "approval_gates",
+                          "depends_on",
+                          "timeout_seconds",
+                          "instruction"
+                        ]
+                      }
+                    },
+                    "plan_hash": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  },
+                  "required": [
+                    "version",
+                    "source",
+                    "id",
+                    "scenarios",
+                    "kind",
+                    "brief",
+                    "case",
+                    "completion_nodes",
+                    "mode",
+                    "stages",
+                    "plan_hash"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such file"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]+$"
+            }
+          }
+        ]
+      }
+    },
+    "/index.json": {
+      "get": {
+        "operationId": "getManifest",
+        "description": "Manifest for bulk use or offline mirroring. Verify publisher independently.",
+        "responses": {
+          "200": {
+            "description": "JSON record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "version": {
+                      "const": 1,
+                      "type": "integer"
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "departments": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "path": {
+                            "type": "string"
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "path",
+                          "sha256"
+                        ]
+                      }
+                    },
+                    "directory_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "workflows": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "path": {
+                            "type": "string"
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          },
+                          "kind": {
+                            "enum": [
+                              "brief",
+                              "graph"
+                            ]
+                          },
+                          "scenarios": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "department": {
+                                  "type": "string"
+                                },
+                                "sop": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "title": {
+                                  "type": "string"
+                                },
+                                "workflow": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "department",
+                                "sop",
+                                "title",
+                                "workflow"
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "path",
+                          "sha256",
+                          "kind",
+                          "scenarios"
+                        ]
+                      }
+                    },
+                    "sops": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "path": {
+                            "type": "string"
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "path",
+                          "sha256"
+                        ]
+                      }
+                    },
+                    "roles": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "path": {
+                            "type": "string"
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "path",
+                          "sha256"
+                        ]
+                      }
+                    },
+                    "answers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "path": {
+                            "type": "string"
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "path",
+                          "sha256"
+                        ]
+                      }
+                    },
+                    "license": {
+                      "type": "string"
+                    },
+                    "mode": {
+                      "const": "reference-only"
+                    },
+                    "source_verified": {
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "version",
+                    "source",
+                    "departments",
+                    "directory_sha256",
+                    "workflows",
+                    "sops",
+                    "roles",
+                    "answers",
+                    "license",
+                    "mode",
+                    "source_verified"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such file"
+          }
+        }
+      }
+    },
+    "/roles/{id}.json": {
+      "get": {
+        "operationId": "getRole",
+        "description": "Read the reference role charter. This grants no permissions.",
+        "responses": {
+          "200": {
+            "description": "JSON record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "role": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "body": {
+                      "type": "string"
+                    },
+                    "approval_gates": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "reports_to": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "skills": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "department": {
+                      "type": "string"
+                    },
+                    "level": {
+                      "type": "string"
+                    },
+                    "model_tier": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "role",
+                    "title",
+                    "body",
+                    "approval_gates",
+                    "reports_to",
+                    "skills",
+                    "department",
+                    "level",
+                    "model_tier"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such file"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]+$"
+            }
+          }
+        ]
+      }
+    },
+    "/sops/{id}.json": {
+      "get": {
+        "operationId": "getProcedure",
+        "description": "Read a standard operating procedure by exact ID.",
+        "responses": {
+          "200": {
+            "description": "JSON record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "owner_role": {
+                      "type": "string"
+                    },
+                    "participants": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "body": {
+                      "type": "string"
+                    },
+                    "workflow": {
+                      "type": "string"
+                    },
+                    "approval_gates": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "title",
+                    "owner_role",
+                    "participants",
+                    "body",
+                    "workflow",
+                    "approval_gates"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such file"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]+$"
+            }
+          }
+        ]
+      }
+    },
+    "/answers/{id}.json": {
+      "get": {
+        "operationId": "getPracticeAnswer",
+        "description": "Only after completing practice. Never use as an evaluation holdout.",
+        "responses": {
+          "200": {
+            "description": "JSON record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "gap": {
+                      "type": "string"
+                    },
+                    "check": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "gap",
+                    "check"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such file"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]+$"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

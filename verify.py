@@ -1,0 +1,95 @@
+"""Verify exported content. Optional --mcp additionally tests local stdio calls."""
+
+import argparse
+import asyncio
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+
+
+def ensure(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def read(path, digest=None):
+    p = ROOT / path
+    ensure(p.resolve() == p and ROOT in p.resolve().parents, "Unexpected path")
+    raw = p.read_bytes()
+    if digest:
+        ensure(hashlib.sha256(raw).hexdigest() == digest, f"Changed file {path}")
+    return json.loads(raw)
+
+
+def verify():
+    idx = read("index.json")
+    directory = read("departments.json", idx["directory_sha256"])
+    ensure(directory["departments"] == idx["departments"], "Bad directory")
+    found = {"index.json", "departments.json"}
+    cards = {}
+    for group in ("roles", "workflows", "sops", "answers", "departments"):
+        for row in idx[group]:
+            item = row["path"]
+            ensure(
+                item not in found and item == f"{group}/{row['id']}.json",
+                "Duplicate or invalid path",
+            )
+            found.add(item)
+            record = read(item, row["sha256"])
+            if group == "workflows":
+                ensure(record["id"] == row["id"], "Workflow ID mismatch")
+                cards[row["id"]] = record
+    ensure(len(found) == 422 and len(cards) == 161, "Wrong snapshot size")
+    print("Verified 422 JSON files against the local index and expected layout.")
+    return cards
+
+
+async def client_test(cards):
+    from mcp import ClientSession, StdioServerParameters, stdio_client
+
+    params = StdioServerParameters(
+        command=sys.executable, args=["-B", str(ROOT / "catalog_mcp.py")]
+    )
+    async with stdio_client(params) as streams, ClientSession(*streams) as session:
+        init = await session.initialize()
+        for key, card in cards.items():
+            result = await session.call_tool("get_workflow", {"id": key})
+            ensure(not result.is_error, key)
+            projection = result.structured_content
+            ensure(
+                projection["id"] == key
+                and all(card[k] == v for k, v in projection.items()),
+                key,
+            )
+            resource = await session.read_resource("catalog://workflows/" + key)
+            ensure(json.loads(resource.contents[0].text) == projection, key)
+        print(
+            f"Verified {len(cards)} cards via MCP tool and resource on {init.protocol_version}"
+        )
+        for pilot in ("pilot-1.json", "pilot-2.json"):
+            rows = read(pilot)
+            for x in rows:
+                result = await session.call_tool(
+                    "search_workflows", {"query": x["query"]}
+                )
+                ensure(
+                    not result.is_error
+                    and [r["id"] for r in result.structured_content["rows"]]
+                    == x["mcp"],
+                    x["query"],
+                )
+            print(
+                pilot, "top 3", sum(d["id"] in d["mcp"] for d in rows), "/", len(rows)
+            )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--mcp", action="store_true")
+    args = parser.parse_args()
+    data = verify()
+    if args.mcp:
+        asyncio.run(client_test(data))

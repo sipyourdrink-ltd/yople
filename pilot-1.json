@@ -1,0 +1,362 @@
+[
+  {
+    "query": "How can I move a kanban ticket using taps alone?",
+    "id": "non-drag-task-equivalence",
+    "department": "accessibility",
+    "cli": [
+      "fx-variance-bridge",
+      "agent-budget-exhaustion",
+      "non-drag-task-equivalence"
+    ],
+    "mcp": [
+      "support-resolution",
+      "fx-variance-bridge",
+      "spec-to-release"
+    ]
+  },
+  {
+    "query": "Does the case our drafting assistant cited actually support this argument?",
+    "id": "legal-citation-audit",
+    "department": "legal",
+    "cli": [
+      "retrieval-grounding-audit",
+      "renewal-notice-window",
+      "legal-citation-audit"
+    ],
+    "mcp": [
+      "retrieval-grounding-audit",
+      "model-claim-substantiation",
+      "lemma-dependency-replay"
+    ]
+  },
+  {
+    "query": "Our subsidiary shows a payable that headquarters never booked as receivable.",
+    "id": "intercompany-breaks",
+    "department": "finance",
+    "cli": [
+      "retrieval-grounding-audit",
+      "payout-batch-bridge",
+      "agent-context-compaction-check"
+    ],
+    "mcp": [
+      "intercompany-breaks",
+      "cash-forecast-stress",
+      "mobility-booking-access"
+    ]
+  },
+  {
+    "query": "Our research agents disagree and both cite the same press release.",
+    "id": "agent-result-arbitration",
+    "department": "agent-operations",
+    "cli": [
+      "agent-result-arbitration",
+      "release-build-reproducibility",
+      "uncertain-attempt-reconciliation"
+    ],
+    "mcp": [
+      "uncertain-attempt-reconciliation",
+      "figure-data-reconciliation",
+      "agent-budget-exhaustion"
+    ]
+  },
+  {
+    "query": "Can rounding error invalidate our claim that the supremum stays below one?",
+    "id": "rigorous-bound-review",
+    "department": "mathematics",
+    "cli": [
+      "retrieval-grounding-audit",
+      "theorem-statement-correspondence",
+      "variational-energy-baseline"
+    ],
+    "mcp": [
+      "training-transfer-evaluation",
+      "variational-energy-baseline",
+      "canary-rollback-decision"
+    ]
+  },
+  {
+    "query": "Tomorrow\u2019s mailbox purge includes custodians under a litigation hold.",
+    "id": "preservation-scope-conflict",
+    "department": "legal",
+    "cli": [
+      "contract-amendment-map",
+      "canary-rollback-decision",
+      "preservation-scope-conflict"
+    ],
+    "mcp": [
+      "preservation-scope-conflict",
+      "contract-amendment-map",
+      "medtech-claim-trace"
+    ]
+  },
+  {
+    "query": "Why did integrated flux change when I converted from wavelength to frequency?",
+    "id": "galaxy-spectrum-unit-parity",
+    "department": "astronomy",
+    "cli": [
+      "galaxy-spectrum-unit-parity",
+      "poll-reporting-check",
+      "lemma-dependency-replay"
+    ],
+    "mcp": [
+      "galaxy-spectrum-unit-parity",
+      "stellar-flux-mask-review",
+      "cycle-count-variance"
+    ]
+  },
+  {
+    "query": "Did formalizing the theorem accidentally turn an iff into one implication?",
+    "id": "theorem-statement-correspondence",
+    "department": "mathematics",
+    "cli": [
+      "theorem-statement-correspondence",
+      "proof-assumption-closure",
+      "lemma-dependency-replay"
+    ],
+    "mcp": [
+      "theorem-statement-correspondence",
+      "mobility-claim-boundary",
+      "proof-assumption-closure"
+    ]
+  },
+  {
+    "query": "Does posting our nonrenewal letter Friday count if delivery happens Monday?",
+    "id": "renewal-notice-window",
+    "department": "legal",
+    "cli": [
+      "cycle-count-variance",
+      "legal-adversarial-review",
+      "astronomy-result-lineage"
+    ],
+    "mcp": [
+      "legal-adversarial-review",
+      "citation-status-sweep",
+      "period-cutoff-review"
+    ]
+  },
+  {
+    "query": "The SAT solver returned UNSAT. Can we independently check the proof log?",
+    "id": "finite-proof-certificate-replay",
+    "department": "mathematics",
+    "cli": [
+      "finite-proof-certificate-replay",
+      "fundraising-appeal-proof",
+      "refund-exposure-check"
+    ],
+    "mcp": [
+      "finite-proof-certificate-replay",
+      "inference-retention-map",
+      "keyboard-focus-recovery"
+    ]
+  },
+  {
+    "query": "Our galaxy mosaics line up centrally but drift at the edges.",
+    "id": "galaxy-image-registration",
+    "department": "astronomy",
+    "cli": [
+      "galaxy-image-registration",
+      "galaxy-spectrum-unit-parity",
+      "processing-register-drift"
+    ],
+    "mcp": [
+      "galaxy-spectrum-unit-parity",
+      "processing-register-drift",
+      "galaxy-image-registration"
+    ]
+  },
+  {
+    "query": "My appeal went straight back to the bot that rejected me.",
+    "id": "ai-contestability-drill",
+    "department": "ai-governance",
+    "cli": [
+      "agent-delegation-boundaries",
+      "ai-contestability-drill",
+      "procure-to-pay-3way"
+    ],
+    "mcp": [
+      "ai-disclosure-inventory",
+      "fundraising-appeal-proof",
+      "agent-delegation-boundaries"
+    ]
+  },
+  {
+    "query": "The worker timed out after submission. Would retrying duplicate the job?",
+    "id": "uncertain-attempt-reconciliation",
+    "department": "agent-operations",
+    "cli": [
+      "uncertain-attempt-reconciliation",
+      "agent-trace-continuity",
+      "evaluation-split-integrity"
+    ],
+    "mcp": [
+      "agent-trace-continuity",
+      "bci-diary-completeness",
+      "uncertain-attempt-reconciliation"
+    ]
+  },
+  {
+    "query": "Can you explain the gap between card sales and our processor deposit?",
+    "id": "payout-batch-bridge",
+    "department": "finance",
+    "cli": [
+      "payout-batch-bridge",
+      "non-drag-task-equivalence",
+      "quote-to-contract-diff"
+    ],
+    "mcp": [
+      "payout-batch-bridge",
+      "non-drag-task-equivalence",
+      "usage-billing-replay"
+    ]
+  },
+  {
+    "query": "Which nightly jobs still default to the model being sunset?",
+    "id": "model-retirement-inventory",
+    "department": "ai-governance",
+    "cli": [
+      "tensor-network-convergence",
+      "rigorous-bound-review",
+      "variational-energy-baseline"
+    ],
+    "mcp": [
+      "tensor-network-convergence",
+      "feature-flag-sunset",
+      "model-retirement-inventory"
+    ]
+  },
+  {
+    "query": "Our translator dropped a hedge from the minister\u2019s sound bite.",
+    "id": "quote-context-review",
+    "department": "editorial",
+    "cli": [
+      "saas-seat-true-up",
+      "bank-reconciliation",
+      "bci-secondary-use-inventory"
+    ],
+    "mcp": [
+      "medtech-claim-trace",
+      "caption-track-review",
+      "quote-context-review"
+    ]
+  },
+  {
+    "query": "After closing the popup, pressing Tab sends me behind the toolbar.",
+    "id": "keyboard-focus-recovery",
+    "department": "accessibility",
+    "cli": [
+      "ai-contestability-drill",
+      "bank-reconciliation",
+      "cycle-count-variance"
+    ],
+    "mcp": [
+      "ai-contestability-drill",
+      "vendor-security-rfp",
+      "bank-reconciliation"
+    ]
+  },
+  {
+    "query": "After summarizing the chat, our agent forgot it needed signoff.",
+    "id": "agent-context-compaction-check",
+    "department": "agent-operations",
+    "cli": [
+      "uncertain-attempt-reconciliation",
+      "agent-failure-regression",
+      "agent-result-arbitration"
+    ],
+    "mcp": [
+      "ai-governance-review",
+      "agent-result-arbitration",
+      "agent-failure-regression"
+    ]
+  },
+  {
+    "query": "Which of two nearby stars matches after correcting for proper motion?",
+    "id": "stellar-catalogue-associations",
+    "department": "astronomy",
+    "cli": [
+      "stellar-catalogue-associations",
+      "stellar-time-reference",
+      "stellar-flux-mask-review"
+    ],
+    "mcp": [
+      "stellar-catalogue-associations",
+      "tensor-network-convergence",
+      "stellar-flux-mask-review"
+    ]
+  },
+  {
+    "query": "We fixed the death toll online. Which syndication partners need updates?",
+    "id": "correction-impact-map",
+    "department": "editorial",
+    "cli": [
+      "parallel-work-scope-plan",
+      "citation-status-sweep",
+      "einvoice-rule-regression"
+    ],
+    "mcp": [
+      "einvoice-rule-regression",
+      "assistive-status-feedback",
+      "bci-communication-access"
+    ]
+  },
+  {
+    "query": "Did we double count March expenses by leaving the accrual unreversed?",
+    "id": "period-cutoff-review",
+    "department": "finance",
+    "cli": [
+      "period-cutoff-review",
+      "volunteer-service-capacity",
+      "cycle-count-variance"
+    ],
+    "mcp": [
+      "period-cutoff-review",
+      "make-buy-cost-model",
+      "volunteer-service-capacity"
+    ]
+  },
+  {
+    "query": "Can we call a two-point swing if the survey sample changed?",
+    "id": "poll-reporting-check",
+    "department": "editorial",
+    "cli": [
+      "astronomy-result-lineage",
+      "stellar-time-reference",
+      "contract-amendment-map"
+    ],
+    "mcp": [
+      "astronomy-result-lineage",
+      "poll-reporting-check",
+      "model-claim-substantiation"
+    ]
+  },
+  {
+    "query": "My screen reader never announces when the assistant finishes typing.",
+    "id": "assistive-status-feedback",
+    "department": "accessibility",
+    "cli": [
+      "mobility-booking-access",
+      "retrieval-grounding-audit",
+      "matter-chronology"
+    ],
+    "mcp": [
+      "mobility-booking-access",
+      "mobility-announcement-parity",
+      "proof-assumption-closure"
+    ]
+  },
+  {
+    "query": "When should cached prompt embeddings expire after someone deletes a conversation?",
+    "id": "inference-retention-map",
+    "department": "ai-governance",
+    "cli": [
+      "mobility-help-continuity",
+      "agent-failure-regression",
+      "human-override-rehearsal"
+    ],
+    "mcp": [
+      "inference-retention-map",
+      "agent-failure-regression",
+      "mobility-help-continuity"
+    ]
+  }
+]

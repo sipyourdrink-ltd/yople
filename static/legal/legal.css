@@ -1,0 +1,42 @@
+:root {
+  color-scheme: light;
+  --paper: #FFFFFF;
+  --ink: #1F242B;
+  --muted: #5E646B;
+  --accent: #91391f;
+  --rule: #cdd6cd;
+  --serif: Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box }
+body {
+  font: 1.0625rem/1.62 system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  margin: 0 auto;
+  width: min(48rem, 100% - 2.5rem);
+  overflow-wrap: anywhere;
+}
+header, footer, nav { display: flex; align-items: center; flex-wrap: wrap }
+header, footer { justify-content: space-between; gap: .5rem 2rem; padding: 1.1rem 0 }
+header { border-bottom: 1px solid var(--rule) }
+nav { gap: .25rem 1.2rem; font-size: .95rem }
+nav a { padding: .55rem 0 }
+a { color: var(--accent); text-underline-offset: .2em }
+a:hover { text-decoration-thickness: 2px }
+a:focus-visible { outline: 3px solid #1F242B; outline-offset: 3px }
+[aria-current] { color: var(--ink); font-weight: 650 }
+.brand { color: var(--ink); font: bold 2rem/1.25 var(--serif); letter-spacing: -.04em; text-decoration: none }
+.brand span { color: var(--accent) }
+main { margin-block: clamp(2rem, 6vw, 4rem) }
+h1, h2 { font-family: var(--serif); line-height: 1.12; letter-spacing: -.025em }
+h1 { font-size: clamp(2.35rem, 7vw, 3.6rem); margin: .45rem 0 1.25rem }
+h2 { font-size: 1.65rem; margin: 2rem 0 .75rem }
+p { margin: 0 0 1rem }
+.lead { font-size: 1.18rem; max-width: 58ch }
+.meta, footer { color: var(--muted); font-size: .91rem }
+.meta { margin-bottom: 0 }
+footer { border-top: 1px solid var(--rule); margin-bottom: 1rem }
+code { font-size: .9375em }
+ul { padding-inline-start: 1.25rem }
+li { margin: .65rem 0 }
+@media print { body { width: 100% } nav { display: none } h2 { break-after: avoid } }

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Privacy · Yople</title>
+  <link rel="canonical" href="https://yople.org/legal/privacy/">
+  <link rel="stylesheet" href="../legal.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="../../index.html" aria-label="Yople catalog">Yople<span aria-hidden="true">.</span></a>
+    <nav aria-label="Site information">
+      <a href="../index.html">Site notes</a>
+      <a href="../privacy/index.html" aria-current="page">Privacy</a>
+      <a href="../terms/index.html">Terms</a>
+      <a href="../attribution/index.html">Credits</a>
+    </nav>
+  </header>
+  <main>
+    <p class="meta">Yople · Updated <time datetime="2026-12-13">13 December 2026</time></p>
+    <h1>Privacy</h1>
+    <p class="lead">A search in the browser stays on your device. A search through the public MCP service sends your query to a Cloudflare Worker. Choose the browser if you want to keep the search text local.</p>
+
+    <h2>Browser search and downloads</h2>
+    <p>The catalog on <a href="https://yople.org/">yople.org</a> searches data already in your browser. Its search box does not send text to the public endpoint or to an AI model. The catalog code sets no cookies, stores no search history, uses no analytics and shows no ads.</p>
+    <p>Your browser can keep the selected workflow ID after the <code>#</code> in a link. Downloads stay on your device unless you or your software share or sync them. Use your device controls to clear history or remove files.</p>
+
+    <h2>Public search through an AI client</h2>
+    <p>When you connect a Model Context Protocol (MCP) client to <code>https://yople.org/mcp</code>, the client sends requests to a Cloudflare Worker. A request can contain your search text or workflow ID, protocol details and client metadata. The Worker processes each request to search or retrieve public catalog entries and return the result.</p>
+    <p>The Yople application is stateless. It does not save your queries, results or a conversation history between calls. Infrastructure providers and the client can keep separate records, as described below.</p>
+    <p><strong>Do not send secrets, personal information or confidential material.</strong> Try a phrase like “invoice mismatch” in place of an actual invoice. The public endpoint is optional. You can use the browser without connecting a client.</p>
+
+    <h2>Local adapter and client settings</h2>
+    <p>The optional local MCP adapter reads catalog files on your machine. It does not call the public endpoint. With either adapter, your AI client may send prompts, queries or results to its own provider and retain a conversation history. Check which tools the client can call automatically and what it shares.</p>
+
+    <h2>Hosting and network records</h2>
+    <p><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> receives requests for yople.org. It serves cached files or forwards requests for static content to GitHub Pages. It also runs the public MCP service. Cloudflare may process IP addresses, request paths, time and device details for delivery, operations and security. Its services may set <a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/">operational cookies</a>.</p>
+    <p><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a> logs IP addresses for security on requests it receives. A request for a specific JSON file can identify the workflow selected. Keep private details out of URLs.</p>
+    <p>Hosting providers may log requests or errors and process data in other countries. Retention depends on the provider and service settings. Opening a downloaded copy locally avoids contacting the site for that page. External links lead to services with their own privacy practices.</p>
+
+    <h2>Messages and contributions</h2>
+    <p>Contacting the studio is optional. Alex Chernysh, trading as Sip Your Drink in Haifa, Israel, uses your email address and message to handle your request. A reply needs a return address. Email providers process the correspondence for delivery and storage. Messages may remain in mailboxes and backups.</p>
+    <p>Public contributions on GitHub can include your username, commit details and comments. Others can copy them, even if you later edit a post. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
+
+    <h2>Your choices</h2>
+    <p>To ask about information the studio holds about you, request access, correct inaccurate details or request deletion, email <a href="mailto:hey@sipyourdrink.ltd">hey@sipyourdrink.ltd</a> with “Yople privacy” and the approximate date. Avoid sending identity documents. Rights and retention duties depend on applicable law. Contact the relevant provider about records it controls independently.</p>
+  </main>
+  <footer>
+    <span>© 2026 Alex Chernysh · Sip Your Drink</span>
+    <a href="../../index.html">Back to the catalog</a>
+  </footer>
+</body>
+</html>

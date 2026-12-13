@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2036%22%20width%3D%2236%22%20height%3D%2236%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M6%206C6%2017%2018%2012%2018%2024M30%206C30%2017%2018%2012%2018%2024V30%22%20stroke%3D%22%239e3f25%22%20stroke-width%3D%223.8%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%226%22%20cy%3D%226%22%20r%3D%224.6%22%20fill%3D%22%239e3f25%22%2F%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%226%22%20r%3D%224.6%22%20fill%3D%22%239e3f25%22%2F%3E%3Crect%20x%3D%2213.5%22%20y%3D%2225%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%222.4%22%20fill%3D%22%239e3f25%22%2F%3E%3C%2Fsvg%3E">
+<title>Yople. Your people. Human or otherwise.</title>
+<meta name="description" content="Find an open workflow for a real task. Explore 161 workflows, 50 roles and 173 scenarios, check the evidence and try a case offline.">
+<meta property="og:title" content="Yople. Your people. Human or otherwise.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="@@ROOT@@">
+<link rel="alternate" type="application/json" href="index.json">
+<link rel="service-desc" type="application/json" href="openapi.json">
+<link rel="api-catalog" href=".well-known/api-catalog">
+<meta property="og:url" content="@@ROOT@@">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yople">
+<meta property="og:description" content="Explore open workflows, inspect dependencies and practice with human review.">
+<meta property="og:image" content="@@ROOT@@social.png">
+<meta property="og:image:alt" content="Yople. Your people. Human or otherwise. 161 workflows, 50 roles and 173 scenarios.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">@@SCHEMA@@</script>
+<style>
+:root{--ink:#1F242B;--muted:#5E646B;--rule:#D5D8DB;--red:#984526;--soft:#F5F7F9;--paper:#FFFFFF;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 Inter,system-ui,sans-serif}
+#app{max-width:1500px;margin:auto;display:flex;flex-direction:column;height:100vh;height:100dvh}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:19px clamp(20px,3vw,48px);border-bottom:1px solid var(--rule)}
+.brand{display:flex;gap:13px;align-items:center;min-width:0}
+.brand strong{display:flex;align-items:center;font:700 36px/1.05 var(--serif);letter-spacing:-.048em}
+.brand svg{display:block;margin-right:8px;width:32px;height:32px}
+.punct{font-size:.9em;color:var(--red);margin-left:2px}
+.tag{font:500 17px/1.32 system-ui,sans-serif;letter-spacing:-.022em;padding-top:4px;text-wrap:balance}
+#total{white-space:nowrap}
+@media(max-width:900px){.tag{font-size:15px}.brand{gap:10px}}
+#total,.sub,.meta,small{font-size:13px;color:var(--muted)}
+#layout{display:grid;grid-template-columns:clamp(300px,28vw,395px) minmax(0,1fr);flex:1;min-height:0}
+nav{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--rule);background:#F5F7F9}
+.controls{padding:24px 22px 12px;border-bottom:1px solid var(--rule)}
+input,select,button{font:inherit;color:inherit}
+input,select{border:1px solid #82878C;border-radius:5px;padding:10px 12px;width:100%;background:white;font-size:15px;min-height:44px}
+input[type=search]{padding-right:35px}
+select{margin:10px 0 12px}
+label{display:block;position:relative}
+kbd{position:absolute;right:11px;top:10px;border:1px solid var(--rule);background:#F5F7F9;border-radius:4px;min-width:23px;text-align:center;color:var(--muted);pointer-events:none}
+input:focus+kbd,input:not(:placeholder-shown)+kbd{visibility:hidden}
+button{border:0;background:none;cursor:pointer;padding:4px 0;color:var(--red);font-weight:600;font-size:14px}
+button:hover,a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid #1F242B;outline-offset:2px}
+#results,main{overflow:auto;overscroll-behavior:contain}
+#results{margin:0;padding:0;list-style:none}
+#results a{display:block;padding:14px 22px;color:inherit;text-decoration:none;border-bottom:1px solid var(--rule);overflow-wrap:anywhere;font-weight:580;font-size:15px}
+#results a:hover{background:#edefe8}
+#results a[aria-current]{background:#f7e9df;box-shadow:inset 4px 0 var(--red);color:#84361f}
+#results a:focus-visible{outline-offset:-4px}
+#results small{display:block;margin-top:3px;font-weight:400}
+#empty{padding:10px 22px;color:var(--muted)}
+main{min-width:0;overflow-wrap:anywhere}
+article{max-width:917px;margin:auto;padding:clamp(30px,4vw,62px) clamp(28px,5vw,80px) 90px}
+.meta{color:var(--red);font-weight:650;letter-spacing:.07em;text-transform:uppercase;font-size:12px}
+a{color:var(--red);text-underline-offset:3px}
+#file{font-size:14px;white-space:nowrap}
+h1,h2,p,dl,dd{margin:0}
+h1,h2{font-family:var(--serif);font-weight:500;text-wrap:pretty}
+h1{font-size:clamp(34px,3.2vw,52px);line-height:1.1;letter-spacing:-.032em;margin:17px 0 25px}
+h1:focus{outline:none}
+h2{font-size:28px;letter-spacing:-.025em;line-height:1.2}
+#brief{border-top:1px solid var(--rule)}
+#brief>div{display:grid;grid-template-columns:122px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--rule)}
+dt{font-weight:650;font-size:14px;padding-top:2px}
+.stop dt{color:var(--red)}
+#brief>p{padding:18px 0;border-bottom:1px solid var(--rule)}
+section{margin-top:34px}
+#steps{margin:15px 0 0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+#steps li{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer}
+#steps summary{display:flex;gap:13px;align-items:baseline;padding:14px 0;list-style:none;font-weight:620}
+#steps summary::-webkit-details-marker{display:none}
+#steps summary:after{content:"+";margin-left:auto;color:var(--red);font:20px/1 system-ui}
+#steps details[open] summary:after{content:"−"}
+.num{color:var(--red);font:14px/1.5 ui-monospace,monospace;width:25px;flex:none}
+#steps p{padding:0 20px 12px 38px}
+.sub{line-height:1.6}
+#approval{margin-top:24px}
+#approval strong{display:block;margin-bottom:6px}
+#exercise{border-left:3px solid #548178;padding:22px 25px;background:var(--soft)}
+#exercise p{margin:12px 0}
+#exercise a{font-weight:600;font-size:15px}
+#details{margin-top:27px;color:var(--muted);font-size:14px}
+#details code{display:block;font-size:12px;margin-top:8px;overflow-wrap:anywhere}
+#browse,[hidden]{display:none!important}
+@media(max-width:760px){
+  header{padding:15px 17px;gap:7px}
+  header{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:9px 17px 13px;row-gap:2px}
+  .brand{display:contents}
+  .brand strong{font-size:31px;grid-area:1/1}
+  .brand svg{width:27px;height:27px;margin-right:6px}
+  .tag{grid-area:2/1/3/-1;padding:0;font-size:clamp(13px,3.65vw,16px)}
+  #browse{grid-area:1/2}
+  #total{display:none}#browse{display:block!important;min-height:40px}
+  #layout{display:flex;flex-direction:column}
+  nav,main{flex:1;border:0}
+  nav{display:none}
+  #layout.picking nav{display:flex}
+  #layout.picking main{display:none}
+  .controls{padding:14px 18px}
+  input,select{font-size:16px}
+  article{padding:24px 19px 65px}
+  h1{font-size:34px}
+  #brief>div{grid-template-columns:1fr;gap:5px;padding:13px 0}
+  #exercise{padding:18px}
+}
+.routes,.jump,footer{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;font-size:14px}
+.routes a{font-weight:600;text-decoration:none;color:var(--ink)}
+.routes .download{border-radius:5px;background:var(--red);color:white;padding:10px 15px}
+.routes .download:hover{background:#76361d}
+.routes a:hover{text-decoration:underline}
+.jump{margin:0 0 23px}
+footer{margin-top:36px;padding-top:22px;border-top:1px solid var(--rule)}
+footer p{color:var(--muted);width:100%;margin:6px 0 0}
+header{border-left:6px solid #A05A41}
+#total{font-size:13px}
+@media(max-width:1190px){#total{display:none}}
+@media(max-width:960px){header{flex-wrap:wrap}.routes{gap:8px 16px}.tag{font-size:16px}}
+@media(max-width:760px){
+ .routes{grid-column:1/-1;margin-top:9px;gap:7px 15px;font-size:13px}
+ .routes .download{padding:7px 10px}.tag{font-size:15px}
+ header{padding-top:6px;padding-bottom:10px}
+}
+@media(max-width:390px){.routes{gap:7px 10px;font-size:12px}.routes .download{padding:6px}.row{flex-wrap:wrap}}
+@media print{header,nav,.jump,#file,footer{display:none}#layout,main,#app{display:block;height:auto;overflow:visible}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <div class="brand"><strong><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" fill="none"><path d="M6 6C6 17 18 12 18 24M30 6C30 17 18 12 18 24V30" stroke="#984526" stroke-width="3.8" stroke-linecap="round"/><circle cx="6" cy="6" r="4.6" fill="#984526"/><circle cx="30" cy="6" r="4.6" fill="#984526"/><rect x="13.5" y="25" width="9" height="9" rx="2.4" fill="#984526"/></svg></span>Yople<span class="punct">.</span></strong> <span class="tag">Your people. Human or otherwise.</span></div>
+  <span id="total"></span>
+  <div class="routes"><a href="departments/index.html">Directory</a><a href="agents.html">API &amp; MCP</a><a href="https://github.com/sipyourdrink-ltd/yople">GitHub</a><a class="download" href="https://yople.org/yople.zip" download>Download ZIP</a></div>
+  <button id="browse" aria-expanded="false" aria-controls="library">Browse</button>
+</header>
+<div id="layout">
+<nav id="library" aria-label="Yople workflow library">
+  <div class="controls">
+    <label><input id="query" type="search" aria-label="Search workflows" placeholder="Search tasks, roles or inputs" autocomplete="off" aria-keyshortcuts="/"><kbd aria-hidden="true">/</kbd></label>
+    <select id="department" aria-label="Filter by department"><option value="">All departments</option></select>
+    <div class="row"><span id="count" class="sub" role="status"></span><button id="reset" hidden>Clear filters</button></div>
+  </div>
+  <ul id="results"></ul>
+  <p id="empty" hidden>Try fewer words or clear the department filter.</p>
+</nav>
+<main id="main">
+<noscript>Browse the <a href="departments/index.html">full directory of workflows</a> without JavaScript or <a href="https://yople.org/yople.zip">download the library</a>.</noscript>
+<article id="article" hidden>
+  <div class="row"><span class="meta" id="category"></span><a id="file">Save summary ↓</a></div>
+  <h1 id="title" tabindex="-1"></h1>
+  <div class="jump"><a id="permalink">Shareable page</a><a id="record">Workflow JSON</a></div>
+  <dl id="brief"></dl>
+  <section>
+    <div class="row"><h2 id="stageCount"></h2><button id="expand" aria-controls="steps">Expand all</button></div>
+    <ol id="steps"></ol>
+    <div id="approval"></div>
+  </section>
+  <section id="exercise">
+    <h2>Try a fictional case</h2>
+    <p id="case"></p>
+    <p>What does the evidence support? Is anything missing? Who should check it?</p>
+    <details id="reveal"><summary>Check your answer</summary><p id="finding"></p><p id="check"></p></details>
+  </section>
+  <details id="details"><summary>Original card details</summary><code id="slug"></code><code id="sha"></code><code id="plan"></code></details>
+<footer>
+  <a href="legal/index.html">Site notes</a><a href="legal/privacy/index.html">Privacy</a><a href="legal/terms/index.html">Terms</a><a href="legal/attribution/index.html">Credits</a>
+  <a href="https://github.com/sipyourdrink-ltd/yople/issues">Report a correction</a>
+  <p>Adapted from <a href="https://github.com/sipyourdrink-ltd/bernstein-addons/tree/fc6ee35c6ff13cdbe4cb04c0eba61726c4a34eda/plugins/org-kit">Bernstein org-kit</a> · <a href="LICENSE">Apache-2.0</a> · © 2026 Alex Chernysh</p>
+</footer></article>
+</main>
+</div>
+</div>
+<script id="data" type="application/json">@@CARDS@@</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const make = (tag, text, cls) => {
+  const el = document.createElement(tag);
+  if (text != null) el.textContent = text;
+  if (cls) el.className = cls;
+  return el;
+};
+const acronyms = new Set("ai api bci ci cve db dr eu fx hr iiif it mcp ocr pr qa rfp rtl saas sla ux".split(" "));
+function label(id) {
+  const s = id.split("-").map(x => acronyms.has(x) ? x.toUpperCase() : x).join(" ");
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+const aliases = {
+  новости:"news", новость:"news", статья:"news", ии:"ai", агент:"agent", агенты:"agent", agents:"agent",
+  управление:"governance", финансы:"finance", договор:"contract", договоры:"contract",
+  исследование:"research", доступность:"accessibility", перевод:"translation", авто:"mobility",
+  физика:"physics", математика:"mathematics", звезды:"stellar", медицина:"medtech",
+  חדשות:"news", סוכנים:"agent", משפטי:"legal", נגישות:"accessibility", רכב:"mobility"
+};
+const words = s => (s.toLowerCase().match(/[\p{L}\p{N}]+/gu) || []).map(w => Object.hasOwn(aliases,w) ? aliases[w] : w);
+const keys=@@KEYS@@;
+const items = JSON.parse($("data").textContent);
+const departments = new Set(), frequency = new Map();
+for (const c of items) {
+  c.departments = [...new Set(c.scenarios.map(s => s.department).filter(Boolean))];
+  c.departments.forEach(d => departments.add(d));
+  c.words = new Set(words([c.id,...c.departments,...c.scenarios.map(s => s.title)].join(" ")));
+  for (const term of c.words) frequency.set(term,(frequency.get(term)||0)+1);
+  c.extra = new Set(words([...Object.values(c.brief || {}),...c.stages.map(s => s.role)].join(" ")));
+}
+for (const d of [...departments].sort()) $("department").add(new Option(label(d), d));
+$("total").textContent = items.length + " workflows · " + departments.size + " departments · Open library";
+if(location.protocol==="file:") {
+  const a=document.querySelector(".download");
+  a.href="@@ROOT@@yople.zip";a.textContent="Online ZIP";
+}
+const layout = $("layout"), query = $("query"), list = $("results"), filter = $("department");
+const mobile = matchMedia("(max-width:760px)");
+let active;
+function pick(open) {
+  layout.classList.toggle("picking", open);
+  $("browse").setAttribute("aria-expanded", String(open));
+  $("browse").textContent = open ? "Close" : "Browse";
+  if (open) query.focus();
+}
+function search() {
+  const terms = [...new Set(words(query.value))];
+  const hits = [];
+  for (const c of items) {
+    if (filter.value && !c.departments.includes(filter.value)) continue;
+    const score = terms.reduce((n,t) => n + (c.words.has(t) ? 4+1/frequency.get(t) : c.extra.has(t) ? 1 : 0), 0);
+    if (!terms.length || score) hits.push({c,score:score+(query.value.trim().toLowerCase()===c.id ? 100 : 0)});
+  }
+  hits.sort((a,b) => b.score-a.score || a.c.id.localeCompare(b.c.id,"en"));
+  const fragment = document.createDocumentFragment();
+  for (const {c} of hits) {
+    const a = make("a", label(c.id));
+    a.href = "#" + c.id;
+    if (c === active) a.setAttribute("aria-current","page");
+    a.append(make("small", c.departments.map(label).join(" · ")));
+    const li = make("li"); li.append(a); fragment.append(li);
+  }
+  list.replaceChildren(fragment);
+  list.scrollTop = 0;
+  $("count").textContent = hits.length + (hits.length === 1 ? " workflow" : " workflows");
+  $("empty").hidden = Boolean(hits.length);
+  $("reset").hidden = !(query.value || filter.value);
+}
+function mark() {
+  for (const a of list.querySelectorAll("a")) {
+    if (a.hash === "#" + active.id) {
+      a.setAttribute("aria-current","page");
+      a.scrollIntoView({block:"nearest"});
+    } else a.removeAttribute("aria-current");
+  }
+}
+function briefRow(name, value, cls) {
+  const row = make("div",null,cls);
+  row.append(make("dt",name),make("dd",value)); $("brief").append(row);
+}
+function show(focus) {
+  active = items.find(c => "#"+c.id === location.hash) || items.find(c=>c.id==="agent-delegation-boundaries") || items[0];
+  if (!active) return;
+  const c = active;
+  pick(false);
+  $("article").hidden = false;
+  if ($("file").href.startsWith("blob:")) URL.revokeObjectURL($("file").href);
+  const projected = {id:c.id, kind:c.kind, scenarios:c.scenarios, brief:c.brief, stages:c.stages, case:c.case, plan_hash:c.plan_hash, source:"https://github.com/sipyourdrink-ltd/bernstein-addons/tree/fc6ee35c6ff13cdbe4cb04c0eba61726c4a34eda/plugins/org-kit", mode:"reference-only"};
+  $("file").download = c.id + ".json";
+  $("file").href = URL.createObjectURL(new Blob([JSON.stringify(projected,null,2)], {type:"application/json"}));
+  $("category").textContent = [...c.departments.map(label), c.brief ? "Brief" : "Graph only"].join(" · ");
+  $("title").textContent = c.scenarios[0]?.title || label(c.id);
+  document.title = location.hash ? label(c.id) + " · Yople" : "Yople. Your people. Human or otherwise.";
+  $("brief").replaceChildren();
+  if (c.scenarios.length>1) briefRow("Also useful for",c.scenarios.slice(1).map(s=>s.title).join(" · "));
+  if (c.brief) {
+    briefRow("Deliverable", c.brief.deliverable);
+    briefRow("Inputs", c.brief.inputs);
+    briefRow("Stop if", c.brief.blocked_if, "stop");
+  } else {
+    briefRow("Before starting","Define the inputs, deliverable and stop conditions. This graph specifies the sequence of roles only.");
+  }
+  const steps = $("steps");
+  steps.replaceChildren();
+  $("stageCount").textContent = c.stages.length + (c.stages.length===1 ? " stage" : " stages");
+  const number = i => String(i+1).padStart(2,"0");
+  const ids = new Map(c.stages.map((s,i) => [s.id,number(i)]));
+  const gates = new Set();
+  c.stages.forEach((s,i) => {
+    const li = make("li"), d = make("details"), summary=make("summary");
+    summary.append(make("span",number(i),"num"),make("span",label(s.id)));
+    d.append(summary);
+    if (s.instruction) d.append(make("p",s.instruction));
+    const deps = s.depends_on.map(id => ids.get(id) || id);
+    d.append(make("p",[label(s.role),deps.length ? "After "+deps.join(", ") : "No prerequisites",s.timeout_seconds+" s"].join(" · "),"sub"));
+    if (s.approval_gates.length) {
+      s.approval_gates.forEach(g => gates.add(g));
+      d.append(make("p","Human approval · "+s.approval_gates.map(label).join(", "),"sub"));
+    }
+    d.open = i === 0;
+    li.append(d); steps.append(li);
+  });
+  $("approval").replaceChildren(make("strong","Human approval"),
+    make("p", gates.size ? [...gates].sort().map(label).join(" · ") : "No gates listed in the supplied roles."),
+    make("p","This library grants no permissions. An independent reviewer must check the exact draft.","sub"));
+  $("case").textContent = c.case;
+  $("reveal").open = false;
+  $("finding").textContent = keys[c.id].gap;
+  $("check").textContent = keys[c.id].check;
+  $("permalink").href="workflows/"+c.id+".html";
+  $("record").href="workflows/"+c.id+".json";
+  $("details").open = false;
+  $("slug").textContent = c.id;
+  $("sha").textContent = "File SHA-256 · "+c.sha256;
+  $("plan").textContent = "Plan hash · "+c.plan_hash;
+  updateExpand();
+  mark();
+  $("main").scrollTop=0;
+  if (focus) $("title").focus({preventScroll:true});
+}
+function updateExpand() {
+  $("expand").textContent = $("steps").querySelector("details:not([open])") ? "Expand all" : "Collapse all";
+}
+$("steps").addEventListener("toggle",updateExpand,true);
+$("expand").onclick = () => {
+  const open = Boolean($("steps").querySelector("details:not([open])"));
+  $("steps").querySelectorAll("details").forEach(d => d.open=open);
+  updateExpand();
+};
+$("browse").onclick=()=>pick(!layout.classList.contains("picking"));
+query.oninput=filter.onchange=search;
+$("reset").onclick=()=>{query.value=filter.value=""; search(); query.focus()};
+list.onclick = e => {
+  const a=e.target.closest("a");
+  if (a && a.hash===location.hash && !e.ctrlKey && !e.metaKey) show(true);
+};
+document.addEventListener("keydown",e=>{
+  if(e.metaKey||e.altKey||e.ctrlKey||e.isComposing) return;
+  if(e.key==="/" && e.target!==query) {e.preventDefault(); pick(true); query.select()}
+  else if(e.key==="Escape") {
+    if(mobile.matches && layout.classList.contains("picking")) {pick(false); $("browse").focus()}
+    else if(e.target===query) {query.value=""; search()}
+  } else if(e.target===query && e.key==="Enter") list.querySelector("a")?.click();
+  else if(e.key==="ArrowDown" || e.key==="ArrowUp") {
+    const link=e.target.closest("#results a");
+    if(!link && e.target!==query) return;
+    e.preventDefault();
+    if(!link) list.querySelector("a")?.focus();
+    else if(e.key==="ArrowUp") (link.parentNode.previousElementSibling?.firstChild || query).focus();
+    else link.parentNode.nextElementSibling?.firstChild.focus();
+  }
+});
+window.addEventListener("hashchange",()=>show(true));
+mobile.addEventListener("change",()=>pick(false));
+search(); show(false);
+</script>
+</body>
+</html>

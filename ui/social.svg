@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#fff"/>
+<path fill="#A05A41" d="M0 0H288V630H0Z"/>
+<g fill="none" stroke="#914D34" stroke-width="2">
+<path d="M30 0V630M258 0V630M36 0V630M252 0V630M30 60H258M30 66H258M30 564H258M30 570H258"/>
+</g>
+<g fill="#fff" transform="translate(54 225) scale(5)">
+<path d="M6 6C6 17 18 12 18 24M30 6C30 17 18 12 18 24V30" fill="none" stroke="#fff" stroke-width="3.8" stroke-linecap="round"/>
+<circle cx="6" cy="6" r="4.6"/><circle cx="30" cy="6" r="4.6"/><rect x="13.5" y="25" width="9" height="9" rx="2.4"/>
+</g>
+<g font-family="DejaVu Sans, sans-serif" fill="#1F242B">
+<text x="344" y="92" font-size="21" letter-spacing="3" fill="#984526">OPEN WORKFLOW LIBRARY</text>
+<path d="M344 126H1144M344 498H1144" stroke="#82878C" stroke-width="2"/>
+<g font-family="Liberation Serif, serif">
+<text x="342" y="263" font-size="116" font-weight="bold">Yople<tspan fill="#984526">.</tspan></text>
+<text x="344" y="363" font-size="60">Your people.</text>
+<text x="344" y="434" font-size="60">Human or otherwise.</text>
+</g>
+<text x="344" y="559" font-size="24">161 workflows   ·   50 roles   ·   173 scenarios</text>
+<text x="1144" y="559" font-size="23" text-anchor="end" fill="#984526">yople.org</text>
+</g></svg>

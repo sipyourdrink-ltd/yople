@@ -1,0 +1,15 @@
+# Yople sources and credits
+
+This distribution includes a portable snapshot of [Bernstein org-kit](https://github.com/sipyourdrink-ltd/bernstein-addons/tree/fc6ee35c6ff13cdbe4cb04c0eba61726c4a34eda/plugins/org-kit) and uses the [portable exporter](https://github.com/sipyourdrink-ltd/bernstein-addons/tree/fdab1a6d2b76d5cb20d9e17757168a7a4d16fade/plugins/org-kit). The source revision identifies the data. The exporter revision identifies the conversion code.
+
+Yople reorganizes the material for reading and search. It adds a browser interface, summary projections, local and hosted MCP adapters, an OpenAPI document and examples. The public endpoint at `https://yople.org/mcp` runs separately from the downloadable catalog. A downloaded summary is a selection of fields. To compare the full record with the original snapshot, use the workflow JSON and its corresponding entry in the catalog index.
+
+Keep the following files with distributions.
+
+- [LICENSE](LICENSE) contains the full Apache License, Version 2.0.
+- [NOTICE](NOTICE) credits bernstein-addons, Copyright 2026 Alex Chernysh.
+- [NOTICE-org-kit](NOTICE-org-kit) credits bernstein-org-kit, Copyright 2026 Alex Chernysh.
+
+Section 4 of the license covers redistribution and notices of changes to files. Section 6 covers trademarks. Independently installed software and linked works keep their own licensing terms.
+
+The English site notes were written for Yople. The [studio metadata repository](https://github.com/sipyourdrink-ltd/legal) identifies the studio and its general contact. This distribution does not include the studio’s shared policy documents, shared footer data or custom 404 artwork.
