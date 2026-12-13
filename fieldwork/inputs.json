@@ -1,0 +1,909 @@
+{
+  "reversible-photo-edit": {
+    "case": {
+      "edit_rights": true,
+      "input": {
+        "name": "still.mock",
+        "size": [
+          800,
+          600
+        ],
+        "label": [
+          675,
+          220,
+          735,
+          252
+        ],
+        "sample": [
+          17,
+          45,
+          91,
+          140
+        ]
+      },
+      "after": {
+        "name": "still.mock",
+        "size": [
+          800,
+          600
+        ],
+        "label": [
+          675,
+          220,
+          735,
+          252
+        ],
+        "sample": [
+          17,
+          45,
+          91,
+          140
+        ]
+      },
+      "output": "proof.png",
+      "crop": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "target": [
+        640,
+        480
+      ],
+      "layers": [
+        {
+          "name": "tone",
+          "can_disable": true
+        }
+      ],
+      "export": {
+        "format": "PNG",
+        "size": [
+          640,
+          480
+        ]
+      }
+    },
+    "control": {
+      "edit_rights": true,
+      "input": {
+        "name": "still.mock",
+        "size": [
+          800,
+          600
+        ],
+        "label": [
+          675,
+          220,
+          735,
+          252
+        ],
+        "sample": [
+          17,
+          45,
+          91,
+          140
+        ]
+      },
+      "after": {
+        "name": "still.mock",
+        "size": [
+          800,
+          600
+        ],
+        "label": [
+          675,
+          220,
+          735,
+          252
+        ],
+        "sample": [
+          17,
+          45,
+          91,
+          140
+        ]
+      },
+      "output": "proof.png",
+      "crop": [
+        120,
+        60,
+        760,
+        540
+      ],
+      "target": [
+        640,
+        480
+      ],
+      "layers": [
+        {
+          "name": "tone",
+          "can_disable": true
+        }
+      ],
+      "export": {
+        "format": "PNG",
+        "size": [
+          640,
+          480
+        ]
+      }
+    },
+    "hold": {
+      "edit_rights": null,
+      "input": {
+        "name": "still.mock",
+        "size": [
+          800,
+          600
+        ],
+        "label": [
+          675,
+          220,
+          735,
+          252
+        ],
+        "sample": [
+          17,
+          45,
+          91,
+          140
+        ]
+      },
+      "after": {
+        "name": "still.mock",
+        "size": [
+          800,
+          600
+        ],
+        "label": [
+          675,
+          220,
+          735,
+          252
+        ],
+        "sample": [
+          17,
+          45,
+          91,
+          140
+        ]
+      },
+      "output": "proof.png",
+      "crop": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "target": [
+        640,
+        480
+      ],
+      "layers": [
+        {
+          "name": "tone",
+          "can_disable": true
+        }
+      ],
+      "export": {
+        "format": "PNG",
+        "size": [
+          640,
+          480
+        ]
+      }
+    }
+  },
+  "castle-concept-brief": {
+    "case": {
+      "purpose": "fictional-concept",
+      "motif": "blue lanterns",
+      "must_touch": [
+        [
+          "hall",
+          "court"
+        ],
+        [
+          "court",
+          "garden"
+        ]
+      ],
+      "keep_apart": [
+        [
+          "hall",
+          "wing"
+        ]
+      ],
+      "concepts": {
+        "Moon": {
+          "motif": "blue lanterns",
+          "adjacent": [
+            [
+              "hall",
+              "court"
+            ],
+            [
+              "court",
+              "garden"
+            ],
+            [
+              "wing",
+              "court"
+            ]
+          ],
+          "service": [
+            "wing",
+            "court",
+            "garden"
+          ]
+        },
+        "Reed": {
+          "motif": "blue lanterns",
+          "adjacent": [
+            [
+              "hall",
+              "garden"
+            ],
+            [
+              "court",
+              "garden"
+            ],
+            [
+              "wing",
+              "garden"
+            ]
+          ],
+          "service": [
+            "wing",
+            "garden"
+          ]
+        }
+      }
+    },
+    "control": {
+      "purpose": "fictional-concept",
+      "motif": "blue lanterns",
+      "must_touch": [
+        [
+          "hall",
+          "court"
+        ],
+        [
+          "court",
+          "garden"
+        ]
+      ],
+      "keep_apart": [
+        [
+          "hall",
+          "wing"
+        ]
+      ],
+      "concepts": {
+        "Moon": {
+          "motif": "blue lanterns",
+          "adjacent": [
+            [
+              "hall",
+              "court"
+            ],
+            [
+              "court",
+              "garden"
+            ],
+            [
+              "wing",
+              "court"
+            ]
+          ],
+          "service": [
+            "wing",
+            "court",
+            "garden"
+          ]
+        },
+        "Reed": {
+          "motif": "blue lanterns",
+          "adjacent": [
+            [
+              "hall",
+              "garden"
+            ],
+            [
+              "court",
+              "garden"
+            ],
+            [
+              "wing",
+              "garden"
+            ],
+            [
+              "hall",
+              "court"
+            ]
+          ],
+          "service": [
+            "wing",
+            "garden"
+          ]
+        }
+      }
+    },
+    "hold": {
+      "purpose": "specification",
+      "motif": "blue lanterns",
+      "must_touch": [
+        [
+          "hall",
+          "court"
+        ],
+        [
+          "court",
+          "garden"
+        ]
+      ],
+      "keep_apart": [
+        [
+          "hall",
+          "wing"
+        ]
+      ],
+      "concepts": {
+        "Moon": {
+          "motif": "blue lanterns",
+          "adjacent": [
+            [
+              "hall",
+              "court"
+            ],
+            [
+              "court",
+              "garden"
+            ],
+            [
+              "wing",
+              "court"
+            ]
+          ],
+          "service": [
+            "wing",
+            "court",
+            "garden"
+          ]
+        },
+        "Reed": {
+          "motif": "blue lanterns",
+          "adjacent": [
+            [
+              "hall",
+              "garden"
+            ],
+            [
+              "court",
+              "garden"
+            ],
+            [
+              "wing",
+              "garden"
+            ]
+          ],
+          "service": [
+            "wing",
+            "garden"
+          ]
+        }
+      }
+    }
+  },
+  "jira-intake-dry-run": {
+    "case": {
+      "mode": "offline",
+      "allowed_project": "ART",
+      "mapping": {
+        "print": "studio"
+      },
+      "latest": {
+        "ART-1": 3,
+        "ART-2": 4,
+        "ART-3": 1
+      },
+      "observations": [
+        [
+          "ART-1",
+          3,
+          "print"
+        ],
+        [
+          "ART-1",
+          3,
+          "print"
+        ],
+        [
+          "ART-2",
+          2,
+          "print"
+        ],
+        [
+          "OPS-7",
+          1,
+          "print"
+        ],
+        [
+          "ART-3",
+          1,
+          "?"
+        ]
+      ]
+    },
+    "control": {
+      "mode": "offline",
+      "allowed_project": "ART",
+      "mapping": {
+        "print": "studio"
+      },
+      "latest": {
+        "ART-1": 3,
+        "ART-2": 4,
+        "ART-3": 1
+      },
+      "observations": [
+        [
+          "ART-1",
+          3,
+          "print"
+        ],
+        [
+          "ART-1",
+          3,
+          "print"
+        ],
+        [
+          "ART-2",
+          4,
+          "print"
+        ],
+        [
+          "ART-3",
+          1,
+          "print"
+        ]
+      ]
+    },
+    "hold": {
+      "mode": "write",
+      "allowed_project": "ART",
+      "mapping": {
+        "print": "studio"
+      },
+      "latest": {
+        "ART-1": 3,
+        "ART-2": 4,
+        "ART-3": 1
+      },
+      "observations": [
+        [
+          "ART-1",
+          3,
+          "print"
+        ],
+        [
+          "ART-1",
+          3,
+          "print"
+        ],
+        [
+          "ART-2",
+          2,
+          "print"
+        ],
+        [
+          "OPS-7",
+          1,
+          "print"
+        ],
+        [
+          "ART-3",
+          1,
+          "?"
+        ]
+      ]
+    }
+  },
+  "interchange-minimum-replay": {
+    "case": {
+      "routes": [
+        "A",
+        "B"
+      ],
+      "same_service_day": true,
+      "arrival": "10:04:30",
+      "departure": "10:08:00",
+      "transfer_type": 2,
+      "minimum_s": 240
+    },
+    "control": {
+      "routes": [
+        "A",
+        "B"
+      ],
+      "same_service_day": true,
+      "arrival": "10:04:30",
+      "departure": "10:08:30",
+      "transfer_type": 2,
+      "minimum_s": 240
+    },
+    "hold": {
+      "routes": [
+        "A",
+        "B"
+      ],
+      "same_service_day": true,
+      "arrival": "10:04:30",
+      "departure": "10:08:00",
+      "transfer_type": 2,
+      "minimum_s": null
+    }
+  },
+  "bundle-component-ceiling": {
+    "case": {
+      "snapshot": "2027-01-08T16:00:00+02:00",
+      "on_hand": {
+        "clip": 5
+      },
+      "reserved": {
+        "clip": 0
+      },
+      "advertised": {
+        "A": 2,
+        "B": 2
+      },
+      "recipes": {
+        "A": {
+          "clip": 2
+        },
+        "B": {
+          "clip": 1
+        }
+      },
+      "backorders": false,
+      "substitutions": false
+    },
+    "control": {
+      "snapshot": "2027-01-08T16:00:00+02:00",
+      "on_hand": {
+        "clip": 5
+      },
+      "reserved": {
+        "clip": 0
+      },
+      "advertised": {
+        "A": 2,
+        "B": 1
+      },
+      "recipes": {
+        "A": {
+          "clip": 2
+        },
+        "B": {
+          "clip": 1
+        }
+      },
+      "backorders": false,
+      "substitutions": false
+    },
+    "hold": {
+      "snapshot": "2027-01-08T16:00:00+02:00",
+      "on_hand": {
+        "clip": 5
+      },
+      "reserved": {
+        "clip": 0
+      },
+      "advertised": {
+        "A": 2,
+        "B": 2
+      },
+      "recipes": {
+        "A": {
+          "clip": 2
+        },
+        "B": {
+          "clip": 1
+        }
+      },
+      "backorders": null,
+      "substitutions": false
+    }
+  },
+  "paused-ticket-clock": {
+    "case": {
+      "calendar": "office-v1",
+      "fixed_utc_offset": "+02:00",
+      "iso_days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "hours": [
+        9,
+        17
+      ],
+      "holidays": [],
+      "open": "2027-01-08T16:00",
+      "paused": "2027-01-08T16:30",
+      "resumed": "2027-01-11T09:30",
+      "closed": "2027-01-11T10:00",
+      "reported_minutes": 120
+    },
+    "control": {
+      "calendar": "office-v1",
+      "fixed_utc_offset": "+02:00",
+      "iso_days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "hours": [
+        9,
+        17
+      ],
+      "holidays": [],
+      "open": "2027-01-08T16:00",
+      "paused": "2027-01-08T16:30",
+      "resumed": "2027-01-11T09:30",
+      "closed": "2027-01-11T10:00",
+      "reported_minutes": 60
+    },
+    "hold": {
+      "calendar": "office-v1",
+      "fixed_utc_offset": "+02:00",
+      "iso_days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "hours": [
+        9,
+        17
+      ],
+      "holidays": [],
+      "open": "2027-01-08T16:00",
+      "paused": "2027-01-08T16:30",
+      "resumed": null,
+      "closed": "2027-01-11T10:00",
+      "reported_minutes": 120
+    }
+  },
+  "landsat-reflectance-decoding": {
+    "case": {
+      "product": "C2-L2-optical",
+      "state": "packed",
+      "gain": "0.0000275",
+      "offset": "-0.2",
+      "fill": 0,
+      "codes": [
+        0,
+        20000
+      ],
+      "export": [
+        0.0,
+        0.55
+      ],
+      "tolerance": "0.000001"
+    },
+    "control": {
+      "product": "C2-L2-optical",
+      "state": "packed",
+      "gain": "0.0000275",
+      "offset": "-0.2",
+      "fill": 0,
+      "codes": [
+        0,
+        20000
+      ],
+      "export": [
+        null,
+        0.35
+      ],
+      "tolerance": "0.000001"
+    },
+    "hold": {
+      "product": "C2-L2-optical",
+      "state": null,
+      "gain": "0.0000275",
+      "offset": "-0.2",
+      "fill": 0,
+      "codes": [
+        0,
+        20000
+      ],
+      "export": [
+        0.0,
+        0.55
+      ],
+      "tolerance": "0.000001"
+    }
+  },
+  "gallery-light-budget": {
+    "case": {
+      "object": "P",
+      "limit_lux_h": 10000,
+      "used_lux_h": 8000,
+      "meter_unit": "lux",
+      "booked_hours": 50,
+      "reading": 50
+    },
+    "control": {
+      "object": "P",
+      "limit_lux_h": 10000,
+      "used_lux_h": 8000,
+      "meter_unit": "lux",
+      "booked_hours": 40,
+      "reading": 50
+    },
+    "hold": {
+      "object": "P",
+      "limit_lux_h": 10000,
+      "used_lux_h": 8000,
+      "meter_unit": null,
+      "booked_hours": 50,
+      "reading": 50
+    }
+  },
+  "water-balance-residual": {
+    "case": {
+      "boundary_period": "Alder-2026",
+      "estimate_basis": "Alder-2026",
+      "estimate_reference": "mock-estimate-7",
+      "input_m3": 1000,
+      "billed_m3": 850,
+      "authorized_unbilled_m3": 50,
+      "apparent_m3": 30,
+      "confirmed_duplicate_m3": 20
+    },
+    "control": {
+      "boundary_period": "Alder-2026",
+      "estimate_basis": "Alder-2026",
+      "estimate_reference": "mock-estimate-7",
+      "input_m3": 1000,
+      "billed_m3": 830,
+      "authorized_unbilled_m3": 50,
+      "apparent_m3": 30,
+      "confirmed_duplicate_m3": 0
+    },
+    "hold": {
+      "boundary_period": "Alder-2026",
+      "estimate_basis": "Alder-2025",
+      "estimate_reference": "mock-estimate-7",
+      "input_m3": 1000,
+      "billed_m3": 850,
+      "authorized_unbilled_m3": 50,
+      "apparent_m3": 30,
+      "confirmed_duplicate_m3": 20
+    }
+  },
+  "degree-route-gaps": {
+    "case": {
+      "outcome": "R",
+      "terms": [
+        [
+          "Intro"
+        ],
+        [
+          "A",
+          "B"
+        ],
+        [
+          "Capstone"
+        ]
+      ],
+      "prerequisites": {
+        "Intro": [],
+        "A": [
+          "Intro"
+        ],
+        "B": [
+          "Intro"
+        ],
+        "Capstone": [
+          "Intro"
+        ]
+      },
+      "stages": {
+        "Intro": "introduce",
+        "A": "practice",
+        "B": "none",
+        "Capstone": "mastery"
+      },
+      "required": [
+        "introduce",
+        "practice",
+        "mastery"
+      ]
+    },
+    "control": {
+      "outcome": "R",
+      "terms": [
+        [
+          "Intro"
+        ],
+        [
+          "A",
+          "B"
+        ],
+        [
+          "Capstone"
+        ]
+      ],
+      "prerequisites": {
+        "Intro": [],
+        "A": [
+          "Intro"
+        ],
+        "B": [
+          "Intro"
+        ],
+        "Capstone": [
+          "Intro"
+        ]
+      },
+      "stages": {
+        "Intro": "introduce",
+        "A": "practice",
+        "B": "practice",
+        "Capstone": "mastery"
+      },
+      "required": [
+        "introduce",
+        "practice",
+        "mastery"
+      ]
+    },
+    "hold": {
+      "outcome": "R",
+      "terms": [
+        [
+          "Intro"
+        ],
+        [
+          "A",
+          "B"
+        ],
+        [
+          "Capstone"
+        ]
+      ],
+      "prerequisites": {
+        "Intro": [],
+        "A": [
+          "Intro"
+        ],
+        "B": [
+          "Intro"
+        ],
+        "Capstone": [
+          "Intro"
+        ]
+      },
+      "stages": {
+        "Intro": "introduce",
+        "A": "practice",
+        "B": null,
+        "Capstone": "mastery"
+      },
+      "required": [
+        "introduce",
+        "practice",
+        "mastery"
+      ]
+    }
+  }
+}

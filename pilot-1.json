@@ -9,9 +9,9 @@
       "non-drag-task-equivalence"
     ],
     "mcp": [
-      "support-resolution",
-      "fx-variance-bridge",
-      "spec-to-release"
+      "paused-ticket-clock",
+      "jira-intake-dry-run",
+      "support-resolution"
     ]
   },
   {
@@ -41,7 +41,7 @@
     "mcp": [
       "intercompany-breaks",
       "cash-forecast-stress",
-      "mobility-booking-access"
+      "invoice-alias-collision"
     ]
   },
   {
@@ -75,7 +75,7 @@
     ]
   },
   {
-    "query": "Tomorrow\u2019s mailbox purge includes custodians under a litigation hold.",
+    "query": "Tomorrow’s mailbox purge includes custodians under a litigation hold.",
     "id": "preservation-scope-conflict",
     "department": "legal",
     "cli": [
@@ -129,9 +129,9 @@
       "astronomy-result-lineage"
     ],
     "mcp": [
-      "legal-adversarial-review",
-      "citation-status-sweep",
-      "period-cutoff-review"
+      "jira-intake-dry-run",
+      "paused-ticket-clock",
+      "legal-adversarial-review"
     ]
   },
   {
@@ -225,7 +225,7 @@
     ]
   },
   {
-    "query": "Our translator dropped a hedge from the minister\u2019s sound bite.",
+    "query": "Our translator dropped a hedge from the minister’s sound bite.",
     "id": "quote-context-review",
     "department": "editorial",
     "cli": [

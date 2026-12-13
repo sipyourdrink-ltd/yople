@@ -11,7 +11,7 @@
     "mcp": [
       "bci-communication-access",
       "volunteer-service-capacity",
-      "human-override-rehearsal"
+      "paused-ticket-clock"
     ]
   },
   {
@@ -99,8 +99,8 @@
       "pilot-evidence-review"
     ],
     "mcp": [
+      "paused-ticket-clock",
       "stellar-catalogue-associations",
-      "galaxy-image-registration",
       "mobility-announcement-parity"
     ]
   },
@@ -190,8 +190,8 @@
     ],
     "mcp": [
       "legal-citation-audit",
-      "headline-risk-baseline",
-      "citation-status-sweep"
+      "citation-status-sweep",
+      "headline-risk-baseline"
     ]
   },
   {
@@ -219,9 +219,9 @@
       "bid-scope-comparison"
     ],
     "mcp": [
-      "accessible-service-notice",
       "archive-source-collation",
-      "caption-track-review"
+      "caption-track-review",
+      "accessible-service-notice"
     ]
   },
   {
@@ -296,7 +296,7 @@
     "mcp": [
       "citation-status-sweep",
       "retrieval-grounding-audit",
-      "legal-citation-audit"
+      "seed-to-news-draft"
     ]
   },
   {
@@ -326,7 +326,7 @@
     "mcp": [
       "iiif-manifest-parity",
       "figure-data-reconciliation",
-      "finite-proof-certificate-replay"
+      "citation-status-sweep"
     ]
   },
   {

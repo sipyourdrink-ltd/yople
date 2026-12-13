@@ -1,0 +1,779 @@
+[
+  {
+    "id": "reversible-photo-edit",
+    "title": "Review a reversible photo edit before exporting a copy",
+    "department": "publishing",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Permission to edit, an immutable source record, a protected rectangle, a layer log, target dimensions and candidate export metadata.",
+      "deliverable": "A proof sheet with the proposed PNG settings, crop coordinates, layer checks and a comparison of the mock source records.",
+      "blocked_if": "editing rights, the source comparison or subject coordinates are unclear. Do not upload, overwrite or distribute an image."
+    },
+    "stages": [
+      {
+        "id": "establish-edit-scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Identify the permitted derivative and compare the before and after mock source records. Preserve the original separately. Stop if editing rights, the source comparison or subject coordinates are unclear. Do not upload, overwrite or distribute an image.",
+        "timeout_seconds": 300,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "mark-protected-region",
+        "role": "ux-design-reviewer",
+        "depends_on": [
+          "establish-edit-scope"
+        ],
+        "instruction": "Use source coordinates for the four label edges. Test containment before rescaling, including the far edges.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "public-post"
+        ]
+      },
+      {
+        "id": "check-derivative",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "mark-protected-region"
+        ],
+        "instruction": "Compare the aspect by cross multiplication. Check the output name, type, dimensions and ability to disable each layer.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "review-proof",
+        "role": "ux-design-reviewer",
+        "depends_on": [
+          "check-derivative"
+        ],
+        "instruction": "Attach a crop comparison and identify any untested visual properties for the picture editor. The source comparison is identical, names differ, each adjustment can be disabled, the entire protected box lies inside the crop, and the PNG size and aspect match the brief. A picture editor must inspect the actual proof and unchanged master before release. The exercise validates mock metadata only.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review-proof"
+    ],
+    "case": "An 800 × 600 mock photograph carries a label from (675,220) to (735,252). The proof crops the top left 640 × 480 pixels. Compare a crop with origin (120,60) and the same size.",
+    "references": [
+      "https://helpx.adobe.com/photoshop/desktop/create-manage-layers/create-layer-compositions/non-destructive-editing-techniques.html",
+      "https://helpx.adobe.com/photoshop/desktop/save-and-export/save-files/save-your-work.html"
+    ],
+    "nearest_id": "media-provenance-brief",
+    "delta": "An edit log can establish provenance while the proof clips a label. Here the editor must demonstrate reversible changes and a correctly framed export."
+  },
+  {
+    "id": "castle-concept-brief",
+    "title": "Sketch a storybook castle from two concept boards",
+    "department": "heritage",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Two fictional boards with undirected links. Hall must touch court, court must touch garden, and wing must connect directly to garden without touching hall. Both boards need blue lanterns.",
+      "deliverable": "A labeled concept sketch, board comparison and one open question for the illustrator. No measurements or technical specification.",
+      "blocked_if": "the purpose changes to engineering, construction, procurement or permitting, or a hard constraint is undecided."
+    },
+    "stages": [
+      {
+        "id": "read-commission",
+        "role": "heritage-curator",
+        "depends_on": [],
+        "instruction": "Record the fictional purpose and the story motif. Ask which relationships the illustrator may change. Stop if the purpose changes to engineering, construction, procurement or permitting, or a hard constraint is undecided.",
+        "timeout_seconds": 300,
+        "approval_gates": [
+          "personal-data",
+          "legal-commitment",
+          "public-post",
+          "deletion"
+        ]
+      },
+      {
+        "id": "trace-relations",
+        "role": "ux-design-reviewer",
+        "depends_on": [
+          "read-commission"
+        ],
+        "instruction": "Label the four scene elements. Compare each required and forbidden pair without inferring adjacency from drawing distance.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "public-post"
+        ]
+      },
+      {
+        "id": "test-route",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "trace-relations"
+        ],
+        "instruction": "Trace each stated route along drawn edges. Mark any service route through the court as shared.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "return-concept",
+        "role": "heritage-curator",
+        "depends_on": [
+          "test-route"
+        ],
+        "instruction": "Return the two board names, visual choices and missing edges. If no board qualifies, ask for one revision. Require the hall beside the court, the court beside the garden, a direct wing to garden route, a separate hall and wing, and blue lanterns. Report all failures and select only a unique fit. The illustrator settles ties and approves a creative direction. No real-world design or structural assurance is offered.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "legal-commitment",
+          "public-post",
+          "deletion"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "return-concept"
+    ],
+    "case": "Moon connects the hall to the court but sends the wing through the court. Reed links the wing directly to the garden but lacks a hall to court connection. Both feature blue lanterns and a court beside the garden. Both keep the wing separate from the hall. Sketch the change that would let one board meet the brief.",
+    "references": [
+      "https://www.salleurl.edu/en/concept-art-ii",
+      "https://www.designcouncil.org.uk/resources/the-double-diamond/"
+    ],
+    "nearest_id": "exhibit-label-evidence",
+    "delta": "An exhibit label explains an object. This brief selects an imaginary spatial arrangement by comparing relations and a visual theme, with a sketch as the review artifact."
+  },
+  {
+    "id": "jira-intake-dry-run",
+    "title": "Rehearse Jira queue routing without changing any ticket",
+    "department": "support",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Fictional issue keys, revisions, topics, latest revision map, allowed project and an offline routing table. The rehearsal groups identical observations in one mock project by issue, revision and topic. It does not implement webhook delivery.",
+      "deliverable": "A dry-run ledger of issue, revision, reason, proposed queue and repeat count, with no live action.",
+      "blocked_if": "a write, notification or live connection is requested, or the project scope is unspecified."
+    },
+    "stages": [
+      {
+        "id": "freeze-policy",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Record the permitted project, current revision list and single-valued topic mapping. Work from fabricated observations only. Stop if a write, notification or live connection is requested, or the project scope is unspecified.",
+        "timeout_seconds": 300,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "group-observations",
+        "role": "bi-automations",
+        "depends_on": [
+          "freeze-policy"
+        ],
+        "instruction": "Keep every observed issue and revision, including out-of-scope rows. Count repeat observations with matching topics. Different topics for one version create a conflict.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "deletion"
+        ]
+      },
+      {
+        "id": "propose-queues",
+        "role": "technical-duty",
+        "depends_on": [
+          "group-observations"
+        ],
+        "instruction": "Check project first, then revision, conflicting topics and rules. Leave the target blank whenever a check fails.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "credentials"
+        ]
+      },
+      {
+        "id": "replay-ledger",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "propose-queues"
+        ],
+        "instruction": "Reorder the events and reproduce the ledger. Reconcile repeats and abstentions and retain evidence of zero external operations. Count each observation once, collapse identical repeats, isolate conflicting versions, and leave the queue empty for stale, unmapped or out-of-project rows. A replay yields the same ledger. A support lead examines the sample. Rule activation and ticket changes remain out of scope.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "replay-ledger"
+    ],
+    "case": "ART-1 revision 3 for print appears twice. ART-2 revision 2 trails revision 4. ART-3 revision 1 has no recognized topic. OPS-7 belongs to another team. Only ART print work maps to studio.",
+    "references": [
+      "https://support.atlassian.com/jira-service-management-cloud/docs/what-are-queues/",
+      "https://developer.atlassian.com/cloud/jira/platform/webhooks/"
+    ],
+    "nearest_id": "duplicate-event-reconciliation",
+    "delta": "Deduplicating a feed does not establish whether an issue is current, in scope or mapped to a queue. This rehearsal records one reversible proposal or abstention per observed revision."
+  },
+  {
+    "id": "interchange-minimum-replay",
+    "title": "Measure the margin on a promoted transit connection",
+    "department": "mobility",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "An offline service-day pair, arrival and departure times in seconds or extended clock format and a resolved type 2 rule.",
+      "deliverable": "A connection ledger showing available seconds, required seconds and any shortfall.",
+      "blocked_if": "the service day, applicability or minimum duration is uncertain."
+    },
+    "stages": [
+      {
+        "id": "select-rule",
+        "role": "mobility-evidence-reviewer",
+        "depends_on": [],
+        "instruction": "Confirm that the stop pair has a single applicable minimum and retain the rule version. Stop if the service day, applicability or minimum duration is uncertain.",
+        "timeout_seconds": 300,
+        "approval_gates": [
+          "production-change",
+          "personal-data",
+          "public-post",
+          "external-send"
+        ]
+      },
+      {
+        "id": "align-service-time",
+        "role": "data-steward",
+        "depends_on": [
+          "select-rule"
+        ],
+        "instruction": "Place both times on the declared service day. Preserve seconds instead of rounding to minutes.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "measure-margin",
+        "role": "bi-automations",
+        "depends_on": [
+          "align-service-time"
+        ],
+        "instruction": "Subtract arrival from departure and retain both the available interval and the positive deficit, if any.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "deletion"
+        ]
+      },
+      {
+        "id": "test-boundary",
+        "role": "mobility-evidence-reviewer",
+        "depends_on": [
+          "measure-margin"
+        ],
+        "instruction": "Check a departure exactly at the threshold and a record with the minimum removed. Forward the comparison to a planner. Reconcile each promoted pair once. Treat equality as meeting the minimum. Keep an unresolved rule separate from a short connection. A timetable planner verifies the rule and schedule. Do not infer a particular passenger’s ability or change a booking.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data",
+          "public-post",
+          "external-send"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "test-boundary"
+    ],
+    "case": "On the same service day route A arrives at 10:04:30. Route B departs at 10:08:00. A resolved type 2 rule requires 240 seconds.",
+    "references": [
+      "https://gtfs.org/documentation/schedule/reference/",
+      "https://raw.githubusercontent.com/mbta/gtfs-documentation/3c2e53f49ea440d6b6a7dbe365bc18e00613c864/reference/gtfs.md",
+      "https://github.com/MobilityData/gtfs-validator/issues/2174"
+    ],
+    "nearest_id": "service-calendar-exceptions",
+    "delta": "A calendar check finds which trips operate. Two active trips can still fall short of a published transfer minimum."
+  },
+  {
+    "id": "bundle-component-ceiling",
+    "title": "Check whether two kit offers can share one stock bin",
+    "department": "operations",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "A common stock snapshot, reservations, fixed recipes, displayed quantities and explicit substitution and backorder flags.",
+      "deliverable": "A component ledger with free stock, contributions by kit, combined demand and uncovered units.",
+      "blocked_if": "the snapshot, a recipe or the treatment of substitutions or backorders is unknown."
+    },
+    "stages": [
+      {
+        "id": "fix-snapshot",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Align stock and reservations to one timestamp. Check that the shelf counts and recipes name the same part. Stop if the snapshot, a recipe or the treatment of substitutions or backorders is unknown.",
+        "timeout_seconds": 300,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "expand-offers",
+        "role": "procurement-analyst",
+        "depends_on": [
+          "fix-snapshot"
+        ],
+        "instruction": "Multiply each advertised quantity by its fixed recipe without reusing a component allocation.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "money",
+          "legal-commitment",
+          "personal-data",
+          "external-send"
+        ]
+      },
+      {
+        "id": "balance-bin",
+        "role": "bi-automations",
+        "depends_on": [
+          "expand-offers"
+        ],
+        "instruction": "Compare summed demand against on-hand less reservations. Preserve the individual kit contributions.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "deletion"
+        ]
+      },
+      {
+        "id": "review-capacity",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "balance-bin"
+        ],
+        "instruction": "Recalculate the ledger with one fewer B kit. Submit both views to the inventory controller. Deduct reservations once, multiply each kit quantity by its recipe and reconcile demand against free stock. Show both consuming kits even when only one unit is missing. An inventory controller checks the findings. Do not change stock, listings, orders or prices.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review-capacity"
+    ],
+    "case": "Five clips are available. The shop offers two A kits using two clips each and two B kits using one each. There are no reservations, substitutes or backorders.",
+    "references": [
+      "https://help.shopify.com/en/manual/products/bundles/eligibility-and-considerations",
+      "https://woocommerce.com/document/bundles/bundles-configuration/"
+    ],
+    "nearest_id": "cycle-count-variance",
+    "delta": "The inventory count can balance while the combined offers exceed stock. This test expands simultaneous promises into component demand."
+  },
+  {
+    "id": "paused-ticket-clock",
+    "title": "Reconcile support minutes across a weekend pause",
+    "department": "support",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "A fixed-offset timeline, one pause, a versioned weekly office calendar with holidays and the reported waiting minutes.",
+      "deliverable": "A minute bridge separating active office time, paused office time and closed time.",
+      "blocked_if": "a transition, time basis or applicable calendar is missing."
+    },
+    "stages": [
+      {
+        "id": "order-events",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Validate the event order and fix the calendar and UTC offset for this exercise. Stop if a transition, time basis or applicable calendar is missing.",
+        "timeout_seconds": 300,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "partition-intervals",
+        "role": "bi-automations",
+        "depends_on": [
+          "order-events"
+        ],
+        "instruction": "Intersect the elapsed window with office time, then split only those intersections by the pending interval.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "deletion"
+        ]
+      },
+      {
+        "id": "bridge-clock",
+        "role": "bi-automations",
+        "depends_on": [
+          "partition-intervals"
+        ],
+        "instruction": "Assign each minute to one bucket. Reconcile elapsed time and compare the active total to the dashboard.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "deletion"
+        ]
+      },
+      {
+        "id": "review-weekend",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "bridge-clock"
+        ],
+        "instruction": "Cross-check the Friday and Monday contributions separately before returning the ledger. Partition elapsed minutes into disjoint buckets. Reconcile active minutes by date and compute reported minus active without double-counting overnight pauses. A support lead reviews the discrepancy. No compensation, performance decision or ticket update follows.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review-weekend"
+    ],
+    "case": "Office hours run 09:00 to 17:00 on weekdays. A ticket opens Friday at 16:00, pauses at 16:30, resumes Monday at 09:30 and closes at 10:00. No holiday intervenes. The dashboard shows 120 minutes.",
+    "references": [
+      "https://support.zendesk.com/hc/en-us/articles/4408829459866-Defining-SLA-policies",
+      "https://www.intercom.com/help/en/articles/9263617-slas-and-office-hours"
+    ],
+    "nearest_id": "service-credit-review",
+    "delta": "This clock measures a ticket state inside office hours. The credit review compares service downtime against contractual terms."
+  },
+  {
+    "id": "landsat-reflectance-decoding",
+    "title": "Catch lost offsets and fill pixels in a reflectance export",
+    "department": "astronomy",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "A fictional optical product identifier, packing state, fill code, transform metadata, tolerance and paired samples.",
+      "deliverable": "A pixel comparison with expected values, fill state and observed discrepancy signatures.",
+      "blocked_if": "the product level or input packing state cannot be established."
+    },
+    "stages": [
+      {
+        "id": "identify-product",
+        "role": "astronomy-data-curator",
+        "depends_on": [],
+        "instruction": "Read the product level, packing state, fill code and numeric tolerance from the supplied manifest. Stop if the product level or input packing state cannot be established.",
+        "timeout_seconds": 300,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "public-post",
+          "external-send"
+        ]
+      },
+      {
+        "id": "mask-before-scaling",
+        "role": "data-platform-engineer",
+        "depends_on": [
+          "identify-product"
+        ],
+        "instruction": "Set aside missing samples before applying the gain and offset to remaining packed codes.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "personal-data",
+          "credentials"
+        ]
+      },
+      {
+        "id": "compare-transform",
+        "role": "data-platform-engineer",
+        "depends_on": [
+          "mask-before-scaling"
+        ],
+        "instruction": "Compare each result with the expected value and the gain-only alternative. Keep unmatched errors unclassified.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "personal-data",
+          "credentials"
+        ]
+      },
+      {
+        "id": "verify-pixels",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "compare-transform"
+        ],
+        "instruction": "Replay a missing pixel and a valid pixel together. Send the evidence to the data curator for a professional check. Mask fill codes first. Every valid code must match gain times code plus offset within tolerance. Distinguish an unexplained discrepancy from a demonstrated pattern. A remote sensing analyst verifies the metadata. Do not rewrite the archive or infer a scene change.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "verify-pixels"
+    ],
+    "case": "The packed mock record gives fill 0, gain 0.0000275 and offset −0.2. An export maps codes 0 and 20000 to 0.00 and 0.55.",
+    "references": [
+      "https://www.usgs.gov/faqs/how-do-i-use-a-scale-factor-landsat-level-2-science-products",
+      "https://developers.google.com/earth-engine/landsat_c1_to_c2"
+    ],
+    "nearest_id": "galaxy-spectrum-unit-parity",
+    "delta": "Here a missing flag and a packed pixel transform must survive export. The spectral comparison checks bin boundaries, density and integrated flux."
+  },
+  {
+    "id": "gallery-light-budget",
+    "title": "Check a proposed display extension against a light allowance",
+    "department": "heritage",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "A fictional object allowance, dose already used, booked hours and a documented constant lux reading.",
+      "deliverable": "An exposure ledger showing projected dose, excess and hours available at the stated reading.",
+      "blocked_if": "an approved limit, exposure window or measured unit is unavailable."
+    },
+    "stages": [
+      {
+        "id": "check-allowance",
+        "role": "heritage-curator",
+        "depends_on": [],
+        "instruction": "Identify the object and the applicable allowance. Verify that exposure already logged does not include the new booking. Stop if an approved limit, exposure window or measured unit is unavailable.",
+        "timeout_seconds": 300,
+        "approval_gates": [
+          "personal-data",
+          "legal-commitment",
+          "public-post",
+          "deletion"
+        ]
+      },
+      {
+        "id": "extend-ledger",
+        "role": "data-steward",
+        "depends_on": [
+          "check-allowance"
+        ],
+        "instruction": "Multiply the supplied lux reading by the newly booked hours and add the prior exposure.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "compare-duration",
+        "role": "bi-automations",
+        "depends_on": [
+          "extend-ledger"
+        ],
+        "instruction": "Divide the remaining allowance by the measured positive reading. Compare the exact result with booked hours.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "deletion"
+        ]
+      },
+      {
+        "id": "refer-rotation",
+        "role": "heritage-curator",
+        "depends_on": [
+          "compare-duration"
+        ],
+        "instruction": "List the excess hours and any gaps in measurement for conservator review before a rotation is changed. Balance the prior and proposed doses in lux-hours. Preserve the boundary case at the exact allowance. Do not interpret a missing reading as darkness. A conservator decides how to handle the display. The example supplies no universal safe threshold.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "legal-commitment",
+          "public-post",
+          "deletion"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "refer-rotation"
+    ],
+    "case": "Print P has used 8,000 of an assigned 10,000 lux-hours. A further 50 hours at 50 lux are booked.",
+    "references": [
+      "https://www.canada.ca/en/conservation-institute/services/preventive-conservation/guidelines-collections/paper-objects.html",
+      "https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/canadian-conservation-institute-notes/textiles-environment.html",
+      "https://www.ngv.vic.gov.au/wp-content/uploads/2020/08/Exhibiting-Artworks-at-the-NGV.pdf"
+    ],
+    "nearest_id": "exhibit-label-evidence",
+    "delta": "An accurate label can accompany an excessive display schedule. This check reconciles accumulated dose against an object-specific allowance."
+  },
+  {
+    "id": "water-balance-residual",
+    "title": "Explain why removing duplicate billed use increases a water residual",
+    "department": "public-service",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "An aggregate system input, authorized volumes, duplicate amount, period boundary and documented apparent-loss estimate in cubic metres.",
+      "deliverable": "A before-and-after balance with corrected billed use, both residuals, the signed change and limitations.",
+      "blocked_if": "periods or boundaries differ, the estimate has no source or the duplicate amount is unverified."
+    },
+    "stages": [
+      {
+        "id": "match-boundaries",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Compare period labels and units across the supply total, billing records and estimate. Record the estimate reference. Stop if periods or boundaries differ, the estimate has no source or the duplicate amount is unverified.",
+        "timeout_seconds": 300,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "rebuild-balance",
+        "role": "bi-automations",
+        "depends_on": [
+          "match-boundaries"
+        ],
+        "instruction": "Subtract each authorized component and the documented estimate from input. Preserve the uncorrected column.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "deletion"
+        ]
+      },
+      {
+        "id": "apply-one-correction",
+        "role": "bi-automations",
+        "depends_on": [
+          "rebuild-balance"
+        ],
+        "instruction": "Deduct the verified duplicate once from billed use only. Recompute the unallocated balance.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "deletion"
+        ]
+      },
+      {
+        "id": "sign-check",
+        "role": "technical-supervisor",
+        "depends_on": [
+          "apply-one-correction"
+        ],
+        "instruction": "Check the direction and magnitude of the change and refer both columns to a utility engineer. In each column billed plus unbilled authorized use, estimated apparent losses and residual must equal input. The signed change must reconcile exactly to the removed duplicate. A utility engineer interprets the result. No leak diagnosis, bill amendment or operational change is authorized.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "credentials"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "sign-check"
+    ],
+    "case": "Alder records 1,000 m³ input, 850 billed, 50 authorized unbilled and 30 estimated apparent losses. A duplicate accounts for 20 of the billed total.",
+    "references": [
+      "https://www.epa.gov/sites/default/files/2015-04/documents/epa816f13002.pdf#page=4",
+      "https://www.twdb.texas.gov/publications/reports/contracted_reports/doc/2100012468.pdf#page=9"
+    ],
+    "nearest_id": "metric-definition-reconciliation",
+    "delta": "The measurement definition stays fixed. This ledger follows one confirmed correction through a conservation identity and isolates the change in unexplained volume."
+  },
+  {
+    "id": "degree-route-gaps",
+    "title": "Find an elective path that skips practice before mastery",
+    "department": "education",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "A fictional curriculum with term choices, prerequisites, outcome mapping and required stage order.",
+      "deliverable": "A count of valid routes and the first missing stage on each uncovered course sequence.",
+      "blocked_if": "a prerequisite, equivalence or outcome mapping is ambiguous."
+    },
+    "stages": [
+      {
+        "id": "fix-path-rules",
+        "role": "learning-designer",
+        "depends_on": [],
+        "instruction": "Record one permitted choice per term, prerequisite edges and the required ordering of outcome stages. Stop if a prerequisite, equivalence or outcome mapping is ambiguous.",
+        "timeout_seconds": 300,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post"
+        ]
+      },
+      {
+        "id": "enumerate-options",
+        "role": "data-steward",
+        "depends_on": [
+          "fix-path-rules"
+        ],
+        "instruction": "Expand the term choices and keep only paths whose prerequisites occur earlier.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "trace-outcome",
+        "role": "learning-designer",
+        "depends_on": [
+          "enumerate-options"
+        ],
+        "instruction": "Walk the selected outcome along each valid route. Stop at the first missing stage before mastery.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post"
+        ]
+      },
+      {
+        "id": "check-witness",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "trace-outcome"
+        ],
+        "instruction": "Confirm that the uncovered route is allowed, then assign practice to B in the control and compare the coverage counts. Reject paths that violate prerequisites. Count every permitted sequence once and locate the first missing prerequisite stage. Retain one covered control path. A curriculum committee reviews course design. Do not draw conclusions about individual students, progression or eligibility.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "check-witness"
+    ],
+    "case": "Intro introduces R. Learners then take A or B before Capstone assesses mastery. A provides practice and B has no activity for R. Both routes satisfy course prerequisites.",
+    "references": [
+      "https://oair.tulane.edu/academic-assessment-cycle-curriculum-mapping",
+      "https://www.utoledo.edu/aapr/assessment/CurriculumMapping.html"
+    ],
+    "nearest_id": "course-resource-refresh",
+    "delta": "Replacing a reading can restore one course. This test finds a valid sequence of courses in which a required learning stage never occurs."
+  }
+]

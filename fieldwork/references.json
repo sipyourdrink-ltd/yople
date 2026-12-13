@@ -1,0 +1,236 @@
+{
+  "reversible-photo-edit": {
+    "version": 1,
+    "author": "Yople",
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "references": [
+      {
+        "publisher": "Adobe",
+        "url": "https://helpx.adobe.com/photoshop/desktop/create-manage-layers/create-layer-compositions/non-destructive-editing-techniques.html",
+        "observed": "2026-12-13",
+        "sha256": "626367ce9f66c900df89c4d59e4300c681c999c06b534eba548f8c1a91244f7d",
+        "supports": "Editable adjustments and retained crop regions allow later changes."
+      },
+      {
+        "publisher": "Adobe",
+        "url": "https://helpx.adobe.com/photoshop/desktop/save-and-export/save-files/save-your-work.html",
+        "observed": "2026-12-13",
+        "sha256": "dfe521dbc7a9fe980976ca9e577ba414f16fd66aed92279407b0a8c74ca8e1a6",
+        "supports": "Saving a separate copy preserves the working document."
+      }
+    ]
+  },
+  "castle-concept-brief": {
+    "version": 1,
+    "author": "Yople",
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "references": [
+      {
+        "publisher": "La Salle, Universitat Ramon Llull",
+        "url": "https://www.salleurl.edu/en/concept-art-ii",
+        "observed": "2026-12-13",
+        "sha256": "0ac7068df915ee25fffa6f29a1b1dcb6a1affedf7441d3befc597d209ef59963",
+        "supports": "An environment concept progresses through visual alternatives to a key location sheet."
+      },
+      {
+        "publisher": "Design Council",
+        "url": "https://www.designcouncil.org.uk/resources/the-double-diamond/",
+        "observed": "2026-12-13",
+        "sha256": "27f10c9d8546569d99d057a2e6f6e288b1a0a129873b0222c60a58272258f1e8",
+        "supports": "Testing alternatives against the brief can rule out a design or suggest a revision."
+      }
+    ]
+  },
+  "jira-intake-dry-run": {
+    "version": 1,
+    "author": "Yople",
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "references": [
+      {
+        "publisher": "Atlassian",
+        "url": "https://support.atlassian.com/jira-service-management-cloud/docs/what-are-queues/",
+        "observed": "2026-12-13",
+        "sha256": "785e9b8cc7f28e7a7a26b5ead8a13ae3a4c58e80c7ef10d2b0bf888f5592ceab",
+        "supports": "Queues support grouping and triaging service requests."
+      },
+      {
+        "publisher": "Atlassian",
+        "url": "https://developer.atlassian.com/cloud/jira/platform/webhooks/",
+        "observed": "2026-12-13",
+        "sha256": "d3d76dd68ca4f1ba0871e0fea672b74336eb22d02b948fe07a683b4227346ad5",
+        "supports": "Delivery retries can repeat an event. Jira distinguishes the event identifier from issue fields."
+      }
+    ]
+  },
+  "interchange-minimum-replay": {
+    "version": 1,
+    "author": "Yople",
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "references": [
+      {
+        "publisher": "GTFS Schedule community",
+        "url": "https://gtfs.org/documentation/schedule/reference/",
+        "observed": "2026-12-13",
+        "sha256": "d7ad8e69fe081952fcef484adfc9b807b77c56a8ff246abb4c19cd9ebac8dac6",
+        "supports": "The transfer table specifies minimum times for type 2 records."
+      },
+      {
+        "publisher": "Massachusetts Bay Transportation Authority",
+        "url": "https://raw.githubusercontent.com/mbta/gtfs-documentation/3c2e53f49ea440d6b6a7dbe365bc18e00613c864/reference/gtfs.md",
+        "observed": "2026-12-13",
+        "sha256": "cfeb5a2cc7f505eb028253f2f62ac0197ad2dc3dc0bf77bc4f0ec000bc0ceb72",
+        "supports": "The agency describes its interpretation of minimum transfer times."
+      },
+      {
+        "publisher": "MobilityData",
+        "url": "https://github.com/MobilityData/gtfs-validator/issues/2174",
+        "observed": "2026-12-13",
+        "sha256": "49e87d49aa74f88161e32ab2859f779796dc03cf8efb8958ce5424cb30b66dd8",
+        "supports": "A reported validation issue concerns a missing minimum on a type 2 record."
+      }
+    ]
+  },
+  "bundle-component-ceiling": {
+    "version": 1,
+    "author": "Yople",
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "references": [
+      {
+        "publisher": "Shopify",
+        "url": "https://help.shopify.com/en/manual/products/bundles/eligibility-and-considerations",
+        "observed": "2026-12-13",
+        "sha256": "603a345e59bcdbb3e171818e3e0f0520fe27e4a16c74b216e2cf4ade400f67f3",
+        "supports": "Bundle availability depends on the parts in stock and the quantities needed."
+      },
+      {
+        "publisher": "WooCommerce",
+        "url": "https://woocommerce.com/document/bundles/bundles-configuration/",
+        "observed": "2026-12-13",
+        "sha256": "bec0fc2020072606c392fde94f11e79f6225831d0ddec31b63caea548066aae8",
+        "supports": "Bundle inventory reporting can identify components that limit supply."
+      }
+    ]
+  },
+  "paused-ticket-clock": {
+    "version": 1,
+    "author": "Yople",
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "references": [
+      {
+        "publisher": "Zendesk",
+        "url": "https://support.zendesk.com/hc/en-us/articles/4408829459866-Defining-SLA-policies",
+        "observed": "2026-12-13",
+        "sha256": "c5cd0e95a6284fd909b0d0761ad2358622cfff78ba7946aa149d2e4de7073f30",
+        "supports": "Some ticket metrics suspend the clock in pending status."
+      },
+      {
+        "publisher": "Intercom",
+        "url": "https://www.intercom.com/help/en/articles/9263617-slas-and-office-hours",
+        "observed": "2026-12-13",
+        "sha256": "91c295a01235b2fd22167acf739382eca5f7bef53abc0f7f45d9b9652f9be47a",
+        "supports": "Office hours and resumption after pauses affect support timers."
+      }
+    ]
+  },
+  "landsat-reflectance-decoding": {
+    "version": 1,
+    "author": "Yople",
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "references": [
+      {
+        "publisher": "US Geological Survey",
+        "url": "https://www.usgs.gov/faqs/how-do-i-use-a-scale-factor-landsat-level-2-science-products",
+        "observed": "2026-12-13",
+        "sha256": "fca841537eafd5cbaaebaaa7f1615c3682b18d39417c50c84e663700f8e66f5c",
+        "supports": "The Collection 2 surface reflectance table gives a fill code, gain and offset."
+      },
+      {
+        "publisher": "Google Earth Engine",
+        "url": "https://developers.google.com/earth-engine/landsat_c1_to_c2",
+        "observed": "2026-12-13",
+        "sha256": "7a0a045b21c9228e4212510f04c74651e4c184e8556f6faf9506159ec4b060ef",
+        "supports": "The migration example applies both a multiplier and an offset to optical data."
+      }
+    ]
+  },
+  "gallery-light-budget": {
+    "version": 1,
+    "author": "Yople",
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "references": [
+      {
+        "publisher": "Canadian Conservation Institute",
+        "url": "https://www.canada.ca/en/conservation-institute/services/preventive-conservation/guidelines-collections/paper-objects.html",
+        "observed": "2026-12-13",
+        "sha256": "800135b14099b56d20c8c83b0e9a372fac077aaaaba7567e4edd054d950c6624",
+        "supports": "Exposure history informs rotation of sensitive items."
+      },
+      {
+        "publisher": "Canadian Conservation Institute",
+        "url": "https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/canadian-conservation-institute-notes/textiles-environment.html",
+        "observed": "2026-12-13",
+        "sha256": "716ba2d9f0008fe736c009b3a1413dcd1bd1e4db8f10ea7ce8c265b4ce67687c",
+        "supports": "Light dose depends on both illuminance and duration."
+      },
+      {
+        "publisher": "National Gallery of Victoria",
+        "url": "https://www.ngv.vic.gov.au/wp-content/uploads/2020/08/Exhibiting-Artworks-at-the-NGV.pdf",
+        "observed": "2026-12-13",
+        "sha256": "8221199a4d25839274c878338d9d54ca78c2df53ccd8b786076fadebc6a306b3",
+        "supports": "An exhibition can rotate light-sensitive works on display."
+      }
+    ]
+  },
+  "water-balance-residual": {
+    "version": 1,
+    "author": "Yople",
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "references": [
+      {
+        "publisher": "US EPA Office of Water",
+        "url": "https://www.epa.gov/sites/default/files/2015-04/documents/epa816f13002.pdf#page=4",
+        "observed": "2026-12-13",
+        "sha256": "ef84f57d21d5e3d4f7b39148d81bec791ee5433ea981bd8cdbd66987a7b71bd8",
+        "supports": "A water audit accounts for authorized consumption and distinguishes loss components."
+      },
+      {
+        "publisher": "Cavanaugh, WSO and Black & Veatch for Texas Water Development Board",
+        "url": "https://www.twdb.texas.gov/publications/reports/contracted_reports/doc/2100012468.pdf#page=9",
+        "observed": "2026-12-13",
+        "sha256": "f840786c0e65491c4e0f329d39046fab68c29fe066d83691cfc424136db5cd70",
+        "supports": "Audit validation can lead to corrections to reported volumes, including duplicate use."
+      }
+    ]
+  },
+  "degree-route-gaps": {
+    "version": 1,
+    "author": "Yople",
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "references": [
+      {
+        "publisher": "Tulane University",
+        "url": "https://oair.tulane.edu/academic-assessment-cycle-curriculum-mapping",
+        "observed": "2026-12-13",
+        "sha256": "f2de7db45490e7da62f5a1484988b7c8eed5a25f8c64953c24d5c0c5023d7700",
+        "supports": "A curriculum map can distinguish introduction, reinforcement and mastery."
+      },
+      {
+        "publisher": "University of Toledo",
+        "url": "https://www.utoledo.edu/aapr/assessment/CurriculumMapping.html",
+        "observed": "2026-12-13",
+        "sha256": "edcb8da3948dbe1c49b20327545dfa60787e590b0767f0d5c33f89fde4c0648f",
+        "supports": "Mapping courses against outcomes helps identify gaps in instruction."
+      }
+    ]
+  }
+}

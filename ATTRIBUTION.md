@@ -6,6 +6,8 @@ Yople reorganizes the material for reading and search. It adds a browser interfa
 
 The ten [pilot cases](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/pilot.md) and the company and enterprise definitions are original Yople material. They extend a staged copy of the upstream directory and index. Upstream workflow bytes stay unchanged. For pilots, plan_hash is SHA-256 over the brief, stages and completion_nodes object encoded as compact UTF-8 JSON with sorted keys. Third-party references document related work and do not indicate endorsement.
 
+The [practice](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/practice.md) and [fieldwork](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/fieldwork.md) collections are original Yople exercises under Apache-2.0. The fieldwork source notes identify the publishers, version evidence and scope of each reference. External manuals, assets and templates are excluded. The fictional settings, checks and expected outcomes come from Yople.
+
 Keep the following files with distributions.
 
 - [LICENSE](LICENSE) contains the full Apache License, Version 2.0.

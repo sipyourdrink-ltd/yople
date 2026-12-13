@@ -1,0 +1,42 @@
+{
+  "reversible-photo-edit": {
+    "gap": "The first frame omits the label even though its output size is right.",
+    "check": "The second frame ends at (760,540) and contains the label. Confirm the distinct filename and reversible tone layer. Missing permission blocks review."
+  },
+  "castle-concept-brief": {
+    "gap": "Moon shares the route and Reed omits a required adjacency. Neither first board satisfies the commission.",
+    "check": "Ask the illustrator to add the missing hall to court link on Reed. Label the blue lanterns. The revised sketch reads hall — court — garden — wing, with the original hall to garden link retained. Moon still sends the wing through the court."
+  },
+  "jira-intake-dry-run": {
+    "gap": "The five observations represent four keys with revisions. A repeated row is not a second request and a stale row is not current.",
+    "check": "Propose studio only for ART-1 at revision 3 with one repeat. Hold ART-2, ART-3 and OPS-7 for their respective reasons. The corrected sample has three proposals and zero writes."
+  },
+  "interchange-minimum-replay": {
+    "gap": "The connection offers 210 seconds, leaving a 30-second shortfall.",
+    "check": "Report 30 seconds missing. At 10:08:30 the margin is exactly zero and the minimum is met. Hold a missing minimum."
+  },
+  "bundle-component-ceiling": {
+    "gap": "Individually plausible listings require six clips together.",
+    "check": "Attribute four clips to A and two to B, leaving a one-clip shortfall. With only one B kit the five clips suffice."
+  },
+  "paused-ticket-clock": {
+    "gap": "The dashboard counts two paused half hours as active. Closed hours must be excluded only once.",
+    "check": "Report 30 active minutes each day, 60 paused office minutes and 3,840 closed minutes. The dashboard exceeds active time by 60 minutes. A reported 60 reconciles."
+  },
+  "landsat-reflectance-decoding": {
+    "gap": "The first value was emitted as a measurement. The second equals the gain product without its offset.",
+    "check": "Expect a missing value and 0.35. The corrected pair passes. An unknown input state requires a hold."
+  },
+  "gallery-light-budget": {
+    "gap": "The booking adds 2,500 lux-hours, exceeding the remaining allowance by 500.",
+    "check": "Show a total of 10,500. At this reading 40 hours would consume exactly the remainder. Flag the extra 10 hours for the conservator."
+  },
+  "water-balance-residual": {
+    "gap": "Subtracting the same volume from both input and billed use would conceal the effect. Only billed use changes.",
+    "check": "Billed use becomes 830. The residual rises from 70 to 90 m³. A clean starting ledger at 830 has a zero change."
+  },
+  "degree-route-gaps": {
+    "gap": "The presence of A somewhere in the catalog masks a valid path through B without practice.",
+    "check": "Of two routes only Intro → A → Capstone is covered. Report practice missing on Intro → B → Capstone. If B also provides practice both routes pass."
+  }
+}

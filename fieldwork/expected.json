@@ -1,0 +1,298 @@
+{
+  "reversible-photo-edit": {
+    "case": {
+      "status": "review",
+      "issues": [
+        "label-clipped"
+      ]
+    },
+    "control": {
+      "status": "match",
+      "issues": []
+    },
+    "hold": {
+      "status": "hold",
+      "reason": "edit-rights"
+    }
+  },
+  "castle-concept-brief": {
+    "case": {
+      "status": "review",
+      "eligible": [],
+      "issues": {
+        "Moon": [
+          "shared-route"
+        ],
+        "Reed": [
+          "missing-adjacency"
+        ]
+      }
+    },
+    "control": {
+      "status": "match",
+      "eligible": [
+        "Reed"
+      ],
+      "issues": {
+        "Moon": [
+          "shared-route"
+        ],
+        "Reed": []
+      }
+    },
+    "hold": {
+      "status": "hold",
+      "reason": "scope"
+    }
+  },
+  "jira-intake-dry-run": {
+    "case": {
+      "status": "review",
+      "rows": [
+        [
+          "ART-1",
+          3,
+          "proposal",
+          "studio",
+          1
+        ],
+        [
+          "ART-2",
+          2,
+          "stale-or-unverified",
+          null,
+          0
+        ],
+        [
+          "ART-3",
+          1,
+          "unmapped",
+          null,
+          0
+        ],
+        [
+          "OPS-7",
+          1,
+          "outside",
+          null,
+          0
+        ]
+      ],
+      "writes": 0
+    },
+    "control": {
+      "status": "match",
+      "rows": [
+        [
+          "ART-1",
+          3,
+          "proposal",
+          "studio",
+          1
+        ],
+        [
+          "ART-2",
+          4,
+          "proposal",
+          "studio",
+          0
+        ],
+        [
+          "ART-3",
+          1,
+          "proposal",
+          "studio",
+          0
+        ]
+      ],
+      "writes": 0
+    },
+    "hold": {
+      "status": "hold",
+      "reason": "scope"
+    }
+  },
+  "interchange-minimum-replay": {
+    "case": {
+      "status": "review",
+      "available_s": 210,
+      "minimum_s": 240,
+      "shortfall_s": 30
+    },
+    "control": {
+      "status": "match",
+      "available_s": 240,
+      "minimum_s": 240,
+      "shortfall_s": 0
+    },
+    "hold": {
+      "status": "hold",
+      "reason": "Type 2 minimum is missing or invalid."
+    }
+  },
+  "bundle-component-ceiling": {
+    "case": {
+      "status": "review",
+      "components": {
+        "clip": {
+          "available": 5,
+          "by_kit": {
+            "A": 4,
+            "B": 2
+          },
+          "required": 6,
+          "shortfall": 1
+        }
+      }
+    },
+    "control": {
+      "status": "match",
+      "components": {
+        "clip": {
+          "available": 5,
+          "by_kit": {
+            "A": 4,
+            "B": 1
+          },
+          "required": 5,
+          "shortfall": 0
+        }
+      }
+    },
+    "hold": {
+      "status": "hold",
+      "reason": "Confirm disabled backorders and substitutions."
+    }
+  },
+  "paused-ticket-clock": {
+    "case": {
+      "status": "review",
+      "active_by_day": {
+        "2027-01-08": 30,
+        "2027-01-11": 30
+      },
+      "active_minutes": 60,
+      "paused_office_minutes": 60,
+      "outside_office_minutes": 3840,
+      "reported_minus_active": 60
+    },
+    "control": {
+      "status": "match",
+      "active_by_day": {
+        "2027-01-08": 30,
+        "2027-01-11": 30
+      },
+      "active_minutes": 60,
+      "paused_office_minutes": 60,
+      "outside_office_minutes": 3840,
+      "reported_minus_active": 0
+    },
+    "hold": {
+      "status": "hold",
+      "reason": "A ticket transition is missing."
+    }
+  },
+  "landsat-reflectance-decoding": {
+    "case": {
+      "status": "review",
+      "expected": [
+        null,
+        0.35
+      ],
+      "flags": [
+        "fill_as_measurement",
+        "offset_omitted"
+      ]
+    },
+    "control": {
+      "status": "match",
+      "expected": [
+        null,
+        0.35
+      ],
+      "flags": [
+        "masked",
+        "scaled_once"
+      ]
+    },
+    "hold": {
+      "status": "hold",
+      "reason": "A known packed C2 optical input is required."
+    }
+  },
+  "gallery-light-budget": {
+    "case": {
+      "status": "review",
+      "object": "P",
+      "remaining_before_lux_h": 2000,
+      "projected_lux_h": 10500,
+      "excess_lux_h": 500,
+      "hours_at_reading": 40.0,
+      "excess_hours": 10.0
+    },
+    "control": {
+      "status": "match",
+      "object": "P",
+      "remaining_before_lux_h": 2000,
+      "projected_lux_h": 10000,
+      "excess_lux_h": 0,
+      "hours_at_reading": 40.0,
+      "excess_hours": 0.0
+    },
+    "hold": {
+      "status": "hold",
+      "reason": "A documented lux reading is required."
+    }
+  },
+  "water-balance-residual": {
+    "case": {
+      "status": "review",
+      "corrected_billed_m3": 830,
+      "apparent_m3": 30,
+      "residual_before_m3": 70,
+      "residual_after_m3": 90,
+      "change_m3": 20
+    },
+    "control": {
+      "status": "match",
+      "corrected_billed_m3": 830,
+      "apparent_m3": 30,
+      "residual_before_m3": 90,
+      "residual_after_m3": 90,
+      "change_m3": 0
+    },
+    "hold": {
+      "status": "hold",
+      "reason": "The estimate must cover the same system and period with a source."
+    }
+  },
+  "degree-route-gaps": {
+    "case": {
+      "status": "review",
+      "outcome": "R",
+      "valid_routes": 2,
+      "covered_routes": 1,
+      "gaps": [
+        {
+          "route": [
+            "Intro",
+            "B",
+            "Capstone"
+          ],
+          "missing": "practice"
+        }
+      ]
+    },
+    "control": {
+      "status": "match",
+      "outcome": "R",
+      "valid_routes": 2,
+      "covered_routes": 2,
+      "gaps": []
+    },
+    "hold": {
+      "status": "hold",
+      "reason": "A course stage is missing or ambiguous."
+    }
+  }
+}

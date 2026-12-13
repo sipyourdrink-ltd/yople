@@ -35,7 +35,7 @@ def require(ok, message):
 
 def extend(root: Path, rows, *, collection="pilot"):
     """Add one checked batch. Its comparisons may point to earlier collections."""
-    source = {"pilot": PILOT, "practice": PRACTICE}[collection]
+    source = {"pilot": PILOT, "practice": PRACTICE, "fieldwork": NOTES + "fieldwork.md"}[collection]
     index = read(root / "index.json")
     ids = {k: {row["id"] for row in index[k]} for k in ("workflows", "departments", "sops", "roles")}
     require(len(rows) == 10, f"Incomplete {collection} collection")

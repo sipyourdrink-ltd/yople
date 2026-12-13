@@ -47,7 +47,9 @@ def reader(out):
                           for name, mime in (("index.json", "application/json"), ("yople.zip", "application/zip"))]}
     ]}
     template = (ROOT / "ui/index.html").read_text(encoding="utf8")
-    for name, value in (("ROOT", BASE), ("SCHEMA", embedded(schema)),
+    scenarios = sum(len(card["scenarios"]) for card in cards)
+    totals = f"{len(cards)} workflows, {len(index['roles'])} roles and {scenarios} scenarios"
+    for name, value in (("ROOT", BASE), ("TOTALS", totals), ("SCHEMA", embedded(schema)),
                         ("CARDS", embedded(cards)), ("KEYS", embedded(answers))):
         template = template.replace("@@" + name + "@@", value)
     (out / "index.html").write_text(template, encoding="utf8")
@@ -70,22 +72,27 @@ def manifest(out):
         for p in files(out) if p != dest), encoding="utf8")
 
 
-def add_practice(out):
+def add_practice(out, collection):
     """Keep fictional inputs separate from keys in the browser and the archive."""
-    rows = library.read(ROOT / "data/practice.json")
-    library.extend(out, rows, collection="practice")
-    source = ROOT / "practice"
+    source = ROOT / collection
+    rows = library.read(ROOT / "data" / f"{collection}.json")
+    if collection == "fieldwork":
+        keys = library.read(source / "keys.json")
+        library.require(keys.keys() == {row["id"] for row in rows}, "Mismatched fieldwork keys")
+        library.require(all("answer" not in row for row in rows), "Keep answers out of fieldwork cards")
+        rows = [dict(row, answer=keys[row["id"]]) for row in rows]
+    library.extend(out, rows, collection=collection)
     inputs = library.read(source / "inputs.json")
     answers = library.read(source / "expected.json")
     ids = {row["id"] for row in rows}
-    library.require(inputs.keys() == ids == answers.keys(), "Mismatched practice records")
-    dest = out / "practice"
+    library.require(inputs.keys() == ids == answers.keys(), f"Mismatched {collection} records")
+    dest = out / collection
     dest.mkdir()
     for name in ("inputs.json", "README.md"):
         shutil.copyfile(source / name, dest / name)
     for wid, cases in inputs.items():
         library.save(dest / f"{wid}.json", {"workflow": wid, "examples": cases})
-    shutil.copyfile(source / "expected.json", out / "answers/practice.json")
+    shutil.copyfile(source / "expected.json", out / "answers" / f"{collection}.json")
 
 
 def build(out):
@@ -93,13 +100,14 @@ def build(out):
         src = ROOT / folder
         if any(p.is_symlink() for p in src.rglob("*")):
             raise ValueError(f"Link in {folder}")
-        shutil.copytree(src, out, dirs_exist_ok=True, ignore=shutil.ignore_patterns("pilot.json", "practice.json"))
+        shutil.copytree(src, out, dirs_exist_ok=True, ignore=shutil.ignore_patterns("pilot.json", "practice.json", "fieldwork.json"))
     pilots = library.read(ROOT / "data/pilot.json")
     library.extend(out, pilots)
     examples = json.loads((ROOT / "docs/pilot.md").read_text(encoding="utf8").split("```json\n")[1].split("```")[0])
     library.require([e["id"] for e in examples] == [p["id"] for p in pilots], "Mismatched controls")
     library.save(out / "answers/controls.json", examples)
-    add_practice(out)
+    for collection in ("practice", "fieldwork"):
+        add_practice(out, collection)
     organizations.build(out)
     library.publish_library(out)
     for name in PUBLIC:

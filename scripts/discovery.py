@@ -252,8 +252,9 @@ Agree on inputs, deliverable, instructions and stop conditions with the reviewer
         f"{title.rstrip('.')}. {kind} with {count(len(stages), 'stage')}, human review and a fictional case."
     )
     practice = ""
-    if scenarios[0]["id"] == "practice-" + wid:
-        practice = f'<p>{link(f"practice/{wid}.json", "Open the case and control inputs (JSON)")}</p>'
+    for group in ("practice", "fieldwork"):
+        if scenarios[0]["id"] == f"{group}-{wid}":
+            practice = f'<p>{link(f"{group}/{wid}.json", "Open the case and control inputs (JSON)")}</p>'
     body = f"""<p class="eyebrow">{kind} · Reference only</p>
 <h1>{escape(title)}</h1>{also}
 <p class="actions">{link(f"index.html#{wid}", "Open in Yople")} {link(data, "Workflow JSON")}
@@ -341,10 +342,11 @@ def workflow_text(root, card):
     if card.get("references"):
         lines += ["", "Supporting references", *["- " + url for url in card["references"]]]
     lines += ["", "Fictional case — " + card["case"]]
-    if card["scenarios"][0]["id"] == "practice-" + wid:
-        lines += ["", f"[Case and control inputs (JSON)]({root}practice/{wid}.json)",
-                  "Compare the outcomes before checking the answer. For an offline replay, "
-                  f"extract [Yople]({root}yople.zip) and run `python3 check_practice.py` in Yople/."]
+    for group in ("practice", "fieldwork"):
+        if card["scenarios"][0]["id"] == f"{group}-{wid}":
+            lines += ["", f"[Case and control inputs (JSON)]({root}{group}/{wid}.json)",
+                      "Compare the outcomes before checking the answer. For an offline replay, "
+                      f"extract [Yople]({root}yople.zip) and run `python3 check_{group}.py` in Yople/."]
     return "\n".join(lines)
 
 

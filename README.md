@@ -2,7 +2,7 @@
 
 **Your people. Human or otherwise.**
 
-An open library of **181 workflows, 50 roles, 16 operating procedures and 193 scenarios** across **32 departments**. Pick a task, see who owns each step, check what should stop the work and try a fictional case before giving it to a team. Use one file, keep a complete offline copy or connect an AI client.
+An open library of **191 workflows, 50 roles, 16 operating procedures and 203 scenarios** across **32 departments**. Pick a task, see who owns each step, check what should stop the work and try a fictional case before giving it to a team. Use one file, keep a complete offline copy or connect an AI client.
 
 [Browse Yople](https://yople.org/) · [Documentation](https://docs.yople.org/) · [Public API](https://api.yople.org/) · [Download ZIP](https://yople.org/yople.zip) · [API & MCP](https://yople.org/agents) · [Source and credits](ATTRIBUTION.md)
 
@@ -15,6 +15,8 @@ For Claude, add a custom connector with the public URL `https://yople.org/mcp` a
 Try asking your assistant to find the Harvest Network graph, identify the first parallel steps, name the expected evidence and stop before the first review. No installation is needed for clients that can read the [public library](https://yople.org/library.json). The [ten pilot workflows](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/pilot.md) include paired synthetic checks.
 
 The [second practice collection](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/practice.md) adds ten exercises with 22 reproducible outcomes. Try [identifier loss](https://yople.org/workflows/identifier-roundtrip-loss). Compare the [fictional records](https://yople.org/practice/identifier-roundtrip-loss.json) before and after a spreadsheet import. Can you find the two distinct identifiers that now look identical?
+
+The [fieldwork collection](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/fieldwork.md) pairs each case with a corrected example and a reason to stop. Try a [photo crop](https://yople.org/workflows/reversible-photo-edit), a [storybook castle](https://yople.org/workflows/castle-concept-brief) or [Jira queue routing](https://yople.org/workflows/jira-intake-dry-run). Each works with fictional records offline.
 
 ## Read a graph over HTTP
 
@@ -44,6 +46,7 @@ python -B compose.py enterprises/harvest-network.json
 python -B next_tasks.py graphs/harvest-network.json
 python -B check_examples.py answers/controls.json
 python -B check_practice.py
+python -B check_fieldwork.py
 ```
 
 The browser editor supports compatible chains. Use `python -B compose.py custom-enterprise.json` to validate a downloaded plan. The offline composer also accepts branching handoffs with a single final result. The readiness checker accepts packaged graphs only. Its optional second argument is a local JSON file with arrays `available` (supplied external input labels), `completed` (accepted draft IDs) and `blocked` (stopped IDs). It lists work without executing anything. It rejects completion of human reviews. Keep all progress private.
