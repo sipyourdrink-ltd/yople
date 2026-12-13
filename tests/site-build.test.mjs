@@ -4,6 +4,7 @@ import test from "node:test";
 import { translationsByLanguage } from "../src/i18n/text.js";
 import { siteBuild } from "../src/lib/site-build.js";
 
+const {version} = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 const repo = "sipyourdrink-ltd/yople";
 const github = "https://github.com/" + repo;
 const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
@@ -40,7 +41,7 @@ test("localized footers match the current site build, including the offline fall
       assert(block, locale);
       const links = [...block.matchAll(/<a href="([^"]+)" hreflang="en">([\s\S]*?)<\/a>/g)];
       assert.deepEqual(links.map(m=>m[1]),[build.commit,build.notes]);
-      assert.equal(links[0][2].replace(/<[^>]+>/g,"").trim(), nav.build + " " + build.short);
+      assert.equal(links[0][2].replace(/<[^>]+>/g,"").trim(), nav.build + " v" + version + " · " + build.short);
       assert.equal(links[1][2], nav.changes);
     }
   }

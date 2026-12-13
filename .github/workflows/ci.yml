@@ -115,6 +115,23 @@ jobs:
           diff -qr "$RUNNER_TEMP/first-build" dist
           cmp "$RUNNER_TEMP/first-api.mjs" build/api.mjs
           git diff --exit-code HEAD
+      - name: Compare release files and install the data package offline
+        if: github.repository == 'sipyourdrink-ltd/yople'
+        run: |
+          python -B -m scripts.release_assets "$RUNNER_TEMP/first-build" "$RUNNER_TEMP/first-release" "$GITHUB_SHA"
+          python -B -m scripts.release_assets dist "$RUNNER_TEMP/release" "$GITHUB_SHA"
+          diff -qr "$RUNNER_TEMP/first-release" "$RUNNER_TEMP/release"
+          mkdir "$RUNNER_TEMP/consumer"
+          npm install --ignore-scripts --offline --no-audit --no-fund --prefix "$RUNNER_TEMP/consumer" "$RUNNER_TEMP"/release/*.tgz
+          cmp dist/library.json "$RUNNER_TEMP/consumer/node_modules/@sipyourdrink-ltd/yople/library.json"
+      - name: Save the verified release candidate
+        if: github.repository == 'sipyourdrink-ltd/yople'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: yople-release
+          path: ${{ runner.temp }}/release/
+          if-no-files-found: error
+          retention-days: 14
       - name: Archive only verified output including .well-known metadata
         id: archive
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

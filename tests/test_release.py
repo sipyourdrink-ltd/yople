@@ -1,0 +1,121 @@
+"""Exercise release gates without access to GitHub, npm or credentials."""
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+from scripts import release
+from scripts.release_assets import REPO, digest, metadata, semver
+
+SHA = "1" * 40
+
+
+def run_metadata():
+    repo = {"full_name": REPO}
+    return dict(repository=repo, head_repository=repo, head_sha=SHA, head_branch="main",
+                event="push", path=".github/workflows/ci.yml", status="completed",
+                conclusion="success", run_attempt=1)
+
+
+def tag(name="v1.0.0", sha=SHA):
+    return {"ref": "refs/tags/" + name, "object": {"type": "commit", "sha": sha}}
+
+
+class ReleaseTests(unittest.TestCase):
+    def test_stable_versions(self):
+        self.assertGreater(semver("1.10.1"), semver("1.9.9"))
+        for invalid in ("1.0", "v1.0.0", "01.0.0", "1.2.3-rc.1", "1.2.3\n", "1.2.3+build"):
+            with self.subTest(invalid), self.assertRaises(ValueError):
+                semver(invalid)
+
+    def test_notes_lockfile_and_private_app_must_agree(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            package = {"version": "1.0.0", "private": True}
+            lock = {"version": "1.0.0", "packages": {"": dict(package)}}
+            (root / "package.json").write_text(json.dumps(package))
+            (root / "package-lock.json").write_text(json.dumps(lock))
+            notes = root / "CHANGELOG.md"
+            notes.write_text("# Notes\n## v1.0.0 · Week 1\nFirst\n## v0.1.0\nOlder")
+            self.assertEqual(metadata(root), ("1.0.0", "First"))
+            for file, value in [
+                ("package.json", json.dumps(dict(package, private=False))),
+                ("package-lock.json", json.dumps(dict(lock, version="1.1.0"))),
+                ("CHANGELOG.md", "## v1.0.1\nWrong version"),
+                ("CHANGELOG.md", "## v1.0.0\n\n## v0.1.0\nOlder"),
+            ]:
+                target = root / file
+                old = target.read_bytes()
+                target.write_text(value)
+                with self.subTest(file), self.assertRaises(ValueError):
+                    metadata(root)
+                target.write_bytes(old)
+
+    def test_ci_must_be_successful_for_same_repository_and_commit(self):
+        run = run_metadata()
+        release.check_run(run, SHA)
+        for key, wrong in dict(event="pull_request", path="other.yml", conclusion="failure",
+                               head_sha="2"*40, head_branch="fork", status="queued",
+                               head_repository={"full_name": "fork/yople"}).items():
+            with self.subTest(key), self.assertRaises(ValueError):
+                release.check_run({**run, key: wrong}, SHA)
+
+    def test_successful_pages_and_exact_artifacts_are_required(self):
+        jobs = [{"name": j, "conclusion": "success"}
+                for j in ("Reproducible distribution", "Publish GitHub Pages")]
+        artifacts = [dict(id=i, name=n, workflow_run={"head_sha": SHA},
+                          digest="sha256:" + "1"*64, expired=False)
+                     for i, n in enumerate(("yople-dist", "yople-release"))]
+
+        def check():
+            with patch.object(release, "api", side_effect=[
+                    run_metadata(), {"jobs": jobs}, {"artifacts": artifacts}]):
+                release.check_ci("123", SHA)
+        check()
+        for key, value in [("expired", True), ("digest", None), ("workflow_run", {"head_sha": "other"})]:
+            original = artifacts[0][key]
+            artifacts[0][key] = value
+            with self.subTest(key), self.assertRaises(ValueError):
+                check()
+            artifacts[0][key] = original
+        artifacts.append(artifacts[0])
+        with self.assertRaises(ValueError):
+            check()
+        artifacts.pop()
+        jobs[-1]["conclusion"] = "skipped"
+        with self.assertRaises(ValueError):
+            check()
+        with self.assertRaises(ValueError):
+            release.check_ci("123?other", SHA)
+
+    def test_never_retarget_a_tag_or_downgrade(self):
+        self.assertFalse(release.check_version([tag("v0.9.0")], "1.0.0", SHA))
+        self.assertTrue(release.check_version([tag()], "1.0.0", SHA))
+        for ref in (tag(sha="2"*40), tag("v1.0.1"), tag("v2.0.0")):
+            with self.assertRaises(ValueError):
+                release.check_version([ref], "1.0.0", SHA)
+
+    def test_new_main_blocks_writes(self):
+        with patch.object(release, "api", return_value=tag(sha="2"*40)), self.assertRaises(ValueError):
+            release.check_main(SHA)
+
+    def test_public_release_replay_is_read_only_and_conflicts_stop(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / "RELEASE_NOTES.md"
+            path.write_text("Release\n")
+            asset = dict(name=path.name, size=path.stat().st_size, state="uploaded",
+                         digest="sha256:" + digest(path))
+            public = dict(id=12, name="Yople v1.0.0", body="Release", target_commitish=SHA,
+                          prerelease=False, draft=False, assets=[asset], html_url="fixture")
+            with patch.object(release, "gh") as command, patch.object(release, "api") as api, \
+                    patch.object(release, "existing_release", return_value=public):
+                api.side_effect = lambda key: public if key.startswith("releases/") else tag()
+                release.publish_step("finish", "1.0.0", SHA, True, root)
+                for change in (dict(assets=[]), dict(body="Changed"),
+                               dict(assets=[dict(asset, digest="wrong")]), dict(assets=[asset, asset])):
+                    with self.subTest(change), self.assertRaises(ValueError):
+                        with patch.object(release, "existing_release", return_value={**public, **change}):
+                            release.publish_step("stage", "1.0.0", SHA, True, root)
+                command.assert_not_called()

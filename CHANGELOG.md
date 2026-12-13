@@ -1,6 +1,8 @@
 # What’s new in Yople
 
-## 13 December 2026
+## v1.0.0 · 13 December 2026
+
+- **Download a specific version.** Every stable release includes checksums, an offline library, the skill, a press kit and a data-only npm package. [See the verification guide](docs/releases.md).
 
 - **Find a workflow in Russian.** Longer questions can now get an extra suggestion when the catalog recognizes the task. Try “Проверить порядок книг на полке и найти нарушения” in [search](https://yople.org/ru/). Partial matches are labeled. [Search update](https://github.com/sipyourdrink-ltd/yople/pull/14)
 - **Check a collection.** Try the new exercises for [shelf order](https://yople.org/workflows/shelf-order-breaks), [museum labels](https://yople.org/workflows/accession-label-reuse) and [archive filing codes](https://yople.org/workflows/archive-folder-filing). Each has fictional records and a separate answer key.

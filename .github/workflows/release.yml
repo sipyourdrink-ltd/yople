@@ -1,0 +1,174 @@
+name: Release
+run-name: Yople v${{ inputs.version }} · ${{ inputs.publish && 'publish' || 'verify only' }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Stable version from package.json, without v
+        type: string
+        required: true
+      commit:
+        description: Approved full main commit SHA
+        type: string
+        required: true
+      ci_run:
+        description: Successful CI run ID that published this Pages build
+        type: string
+        required: true
+      publish:
+        description: Publish the verified release and GitHub package
+        type: boolean
+        default: false
+
+permissions: {}
+concurrency:
+  group: yople-stable-release
+  cancel-in-progress: false
+
+env:
+  VERSION: ${{ inputs.version }}
+  APPROVED_SHA: ${{ inputs.commit }}
+  CI_RUN: ${{ inputs.ci_run }}
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  verify:
+    if: github.repository == 'sipyourdrink-ltd/yople' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      checksum: ${{ steps.compare.outputs.checksum }}
+    steps:
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - &python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Check release inputs, tag, CI and Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -B -m scripts.release check
+      - name: Fetch the tested Pages distribution
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.ci_run }}
+          name: yople-dist
+          path: dist
+          digest-mismatch: error
+      - &download
+        name: Fetch release files from that same CI run
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.ci_run }}
+          name: yople-release
+          path: release
+          digest-mismatch: error
+      - name: Recompute files from the approved distribution
+        id: compare
+        run: |
+          python -B -m scripts.release_assets dist "$RUNNER_TEMP/recomputed" "$GITHUB_SHA"
+          diff -qr "$RUNNER_TEMP/recomputed" release
+          cd release
+          sha256sum --strict --check SHA256SUMS
+          echo "checksum=$(sha256sum SHA256SUMS | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
+          {
+            printf '## Yople v%s · %s\n\n' "$VERSION" "$GITHUB_SHA"
+            printf '[Verified CI run](https://github.com/%s/actions/runs/%s)\n\n' "$GITHUB_REPOSITORY" "$CI_RUN"
+            sed 's/^/    /' SHA256SUMS
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  provenance:
+    needs: verify
+    if: inputs.publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - *download
+      - &validate
+        name: Verify the approved file set
+        env:
+          EXPECTED: ${{ needs.verify.outputs.checksum }}
+        run: |
+          cd release
+          echo "$EXPECTED  SHA256SUMS" | sha256sum --strict --check -
+          sha256sum --strict --check SHA256SUMS
+          test "$(find . -mindepth 1 | wc -l)" -eq 7
+      - name: Attest all seven files
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: 'release/*'
+          create-storage-record: false
+
+  draft:
+    needs: [verify, provenance]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - *checkout
+      - *python
+      - *download
+      - *validate
+      - name: Pin the tag and verify draft assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -B -m scripts.release stage
+
+  package:
+    needs: [verify, draft]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+      packages: write
+    steps:
+      - *checkout
+      - *python
+      - *download
+      - *validate
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24.24.0"
+          registry-url: https://npm.pkg.github.com
+          scope: '@sipyourdrink-ltd'
+          package-manager-cache: false
+      - name: Publish only the approved tarball and verify registry bytes
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        run: python -B -m scripts.release_npm
+
+  publish:
+    needs: [verify, package]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - *checkout
+      - *python
+      - *download
+      - *validate
+      - name: Publish the complete release and verify it on GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -B -m scripts.release finish
+          echo "[Yople v$VERSION](https://github.com/$GITHUB_REPOSITORY/releases/tag/v$VERSION)" >> "$GITHUB_STEP_SUMMARY"

@@ -16,7 +16,7 @@ The upstream catalog is a pinned export. The local extensions in data/pilot.json
 
 For a reader-facing change, add a short entry to [the changelog](../CHANGELOG.md) in the same pull request. Put the latest date first. Group related changes and link to something the reader can try.
 
-The hosted footer uses the full GitHub Actions commit for both links and displays its first eight characters. It identifies the site build. The catalog snapshot, API version and package version have separate lifecycles. To reproduce a Pages build from the exact source revision outside Actions, set `GITHUB_REPOSITORY=sipyourdrink-ltd/yople` and `GITHUB_SHA` to that commit’s full lowercase SHA for both build and test. Without this metadata, local builds omit the row. Check both links on the live homepage after publication.
+The hosted footer displays the package version and the first eight characters of the GitHub Actions commit. Both links use the full commit. See [stable releases](releases.md) for packaging and publication. The catalog snapshot and protocol versions have separate lifecycles. To reproduce a Pages build from the exact source revision outside Actions, set `GITHUB_REPOSITORY=sipyourdrink-ltd/yople` and `GITHUB_SHA` to that commit’s full lowercase SHA for both build and test. Without this metadata, local builds omit the row. Check both links on the live homepage after publication.
 
 ## Acceptance and recovery
 
