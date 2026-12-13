@@ -138,5 +138,13 @@
   "inventory-root-overlap": {
     "gap": "Counting all three per-root totals produces six entries. The reconciliation retains A and C, marks B redundant, and counts four distinct regular-file objects.",
     "check": "Selecting A and C alone yields the same four objects. Reordering the original request changes neither the count nor the redundant root. Hold if B reports F5 outside A."
+  },
+  "fuzzy-translation-review": {
+    "gap": "Only cart has a tentative translation to review. The missing hint goes to the translation queue even though it also carries a fuzzy flag.",
+    "check": "Both queues empty in the control. Repeated button IDs prevent a unique assignment, so hold."
+  },
+  "epub-spine-resolution": {
+    "gap": "The primary tokens Two and One differ at positions 1 and 2. Map belongs in the auxiliary list.",
+    "check": "The corrected order matches. Hold on unresolved z even though its flag excludes it from primary order."
   }
 }

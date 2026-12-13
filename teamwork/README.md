@@ -283,3 +283,10 @@ The checker counts unexpected fields at each declared object boundary. An extra 
 [Reconcile the roots](https://yople.org/workflows/inventory-root-overlap) using a table of folder ID, parent ID (null at a root) and link flag. Each report supplies a selected root, snapshot, filter and rows of object ID, display name and link flag. Use only regular file identities. Count skipped link rows across all supplied reports without following any links. Repeated regular IDs count once, even across unrelated roots.
 
 Validate every folder relationship. Every selected ancestor must cover every regular ID reported by its selected descendants. Attribute each redundant root to its highest selected ancestor. Sort retained IDs. Flag redundant roots for the inventory owner. Hold on a linked folder, inconsistent coverage, incomplete graph, cycle, repeated report or mixed scope. The exercise never reads a real directory.
+
+## Publishing checks
+
+- [Review tentative translations](https://yople.org/workflows/fuzzy-translation-review). Supply active singular messages for one locale as triples of context-aware ID, `filled` or `empty`, and `fuzzy` or `clear`. Empty takes precedence over fuzzy. The editor retains approval.
+- [Compare EPUB reading order](https://yople.org/workflows/epub-spine-resolution). Use unique ID and resource token pairs, ordered references with explicit `yes` or `no` flags, and the approved primary tokens. Differences use one-based positions. The exercise checks normalized metadata only.
+
+These are original examples. The references document terminology and diagnostics. They do not measure demand.

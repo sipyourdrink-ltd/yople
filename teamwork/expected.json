@@ -606,5 +606,54 @@
     "hold": {
       "status": "hold"
     }
+  },
+  "fuzzy-translation-review": {
+    "case": {
+      "status": "review",
+      "pending": [
+        "cart"
+      ],
+      "missing": [
+        "hint"
+      ]
+    },
+    "control": {
+      "status": "match",
+      "pending": [],
+      "missing": []
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "epub-spine-resolution": {
+    "case": {
+      "status": "review",
+      "order": [
+        "Two",
+        "One"
+      ],
+      "auxiliary": [
+        "Map"
+      ],
+      "differences": [
+        1,
+        2
+      ]
+    },
+    "control": {
+      "status": "match",
+      "order": [
+        "One",
+        "Two"
+      ],
+      "auxiliary": [
+        "Map"
+      ],
+      "differences": []
+    },
+    "hold": {
+      "status": "hold"
+    }
   }
 }

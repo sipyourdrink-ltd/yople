@@ -2,7 +2,8 @@
 
 **Since v1.0.0 · 13 December 2026**
 
-- Check a [JSON export for undeclared fields](https://yople.org/workflows/review-export-field-boundary) before sending it for review, or [reconcile overlapping folder counts](https://yople.org/workflows/inventory-root-overlap) without opening a directory. The [current library](https://yople.org/yople.zip) has 226 workflows and 238 scenarios. Both exercises include fictional inputs, a control and a separate answer key.
+- [Separate fuzzy translations from missing messages](https://yople.org/workflows/fuzzy-translation-review) and [compare EPUB reading order with an editorial list](https://yople.org/workflows/epub-spine-resolution). Both checks run offline on fictional metadata.
+- Check a [JSON export for undeclared fields](https://yople.org/workflows/review-export-field-boundary) before sending it for review, or [reconcile overlapping folder counts](https://yople.org/workflows/inventory-root-overlap) without opening a directory. The [current library](https://yople.org/yople.zip) has 228 workflows and 240 scenarios. Both exercises include fictional inputs, a control and a separate answer key.
 
 ## v1.0.0 · 13 December 2026
 

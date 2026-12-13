@@ -42,7 +42,7 @@ def verify():
             if group == "workflows":
                 ensure(record["id"] == row["id"], "Workflow ID mismatch")
                 cards[row["id"]] = record
-    ensure(len(found) == 552 and len(cards) == 226, "Wrong snapshot size")
+    ensure(len(found) == 556 and len(cards) == 228, "Wrong snapshot size")
     library = read("library.json")
     records = library["records"]
     encoded = json.dumps(records, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()

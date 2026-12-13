@@ -912,5 +912,51 @@
         "supports": "Related example about overlapping work assignments."
       }
     ]
+  },
+  "fuzzy-translation-review": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "author": "Yople",
+    "support": "documentation",
+    "use": "Original synthetic exercise. Documentation supports terminology only. No upstream material included. Hashes cover document bytes, using raw files for GitHub.",
+    "sources": [
+      {
+        "publisher": "GNU gettext",
+        "url": "https://www.gnu.org/software/gettext/manual/html_node/Fuzzy-Entries.html",
+        "observed": "2026-12-13",
+        "sha256": "1e7d6953ab2a80d2da546c93e961d9893579d7c1abd702c9b828451917003a20",
+        "supports": "A fuzzy entry may need translator attention."
+      },
+      {
+        "publisher": "Poedit",
+        "url": "https://github.com/vslavik/poedit/blob/dc7ee77f409362b2dc34c8d81c61cba42329eb65/NEWS",
+        "observed": "2026-12-13",
+        "sha256": "9ed359fa9a289cf6a6120d960fddeff76888869f9b5a716013f458d5823ad725",
+        "supports": "Poedit documents a needs-work label for fuzzy messages."
+      }
+    ]
+  },
+  "epub-spine-resolution": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "author": "Yople",
+    "support": "documentation",
+    "use": "Original synthetic exercise. Documentation supports terminology only. No upstream material included. Hashes cover document bytes, using raw files for GitHub.",
+    "sources": [
+      {
+        "publisher": "W3C",
+        "url": "https://www.w3.org/TR/epub-33/#sec-itemref-elem",
+        "observed": "2026-12-13",
+        "sha256": "f927cf3182598c552037445837b73faee346f97d4a396059440830e49e737d99",
+        "supports": "The item reference distinguishes primary and auxiliary content."
+      },
+      {
+        "publisher": "W3C EPUBCheck",
+        "url": "https://github.com/w3c/epubcheck/blob/6000e8e2e9d2625af371bad953993772f0dd8860/website/src/docs/user-references/report.md",
+        "observed": "2026-12-13",
+        "sha256": "15a2447806020975b367b67f93d04528c67f918ab4f8087470f52d7103292bc0",
+        "supports": "Example diagnostic reports include spine errors."
+      }
+    ]
   }
 }

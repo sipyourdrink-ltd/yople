@@ -105,16 +105,18 @@ class AgentOperations(TestCase):
             sample["reports"][0].update(changes)
             self.assertEqual(evaluate(INVENTORY, sample), {"status": "hold"})
 
-    def test_search_topics_are_bound_to_the_two_new_records(self):
+    def test_search_topics_are_bound_to_the_declared_records(self):
         dist = ROOT / "dist"
         rows = json.loads((dist / "library.json").read_bytes())["records"]
         tagged = set()
+        departments = {EXPORT: "agent-operations", INVENTORY: "agent-operations",
+                       "fuzzy-translation-review": "localization", "epub-spine-resolution": "publishing"}
         for row in rows:
             if row["kind"] != "workflow":
                 continue
             card = json.loads((dist / row["path"]).read_bytes())
             if "search_topics" in card:
                 tagged.add(row["id"])
-                self.assertEqual(row["topics"], ["agent-operations"])
+                self.assertEqual(row["topics"], [departments[row["id"]]])
                 self.assertTrue(all(isinstance(term, str) and term.strip() for term in card["search_topics"]))
-        self.assertEqual(tagged, {EXPORT, INVENTORY})
+        self.assertEqual(tagged, set(departments))

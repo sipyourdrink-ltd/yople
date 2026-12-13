@@ -39,7 +39,7 @@ def extend(root: Path, rows, *, collection="pilot"):
               "teamwork": NOTES + "teamwork.md"}[collection]
     index = read(root / "index.json")
     ids = {k: {row["id"] for row in index[k]} for k in ("workflows", "departments", "sops", "roles")}
-    require(len(rows) == (35 if collection == "teamwork" else 10), f"Incomplete {collection} collection")
+    require(len(rows) == (37 if collection == "teamwork" else 10), f"Incomplete {collection} collection")
     seen = set(ids["workflows"])
     for row in rows:
         wid = row["id"]

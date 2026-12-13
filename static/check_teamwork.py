@@ -529,7 +529,37 @@ def inventory_overlap(folders, reports):
                   excluded_links=excluded, distinct_files=len(objects))
 
 
+def translation_queue(entries):
+    """A single locale, active singular messages with opaque context-aware IDs."""
+    pending, missing, seen = [], [], set()
+    for key, state, flag in table(entries, label, label, label):
+        require(key not in seen and flag in ("fuzzy", "clear") and state in ("filled", "empty"))
+        seen.add(key)
+        if state == "empty":
+            missing.append(key)
+        elif flag == "fuzzy":
+            pending.append(key)
+    return result(bool(pending or missing), pending=sorted(pending), missing=sorted(missing))
+
+
+def spine_check(manifest, spine, approved):
+    """Compare resolved resource tokens, without opening book files."""
+    resources = pairs(manifest)
+    require(len(set(resources.values())) == len(resources))
+    order, auxiliary = [], []
+    for ref, linear in table(spine, label, label):
+        require(linear in ("yes", "no"))
+        (order if linear == "yes" else auxiliary).append(resources[ref])
+    require(order)
+    expected = labels(approved)
+    differences = [i + 1 for i in range(max(len(order), len(expected)))
+                   if order[i:i + 1] != expected[i:i + 1]]
+    return result(bool(differences), order=order, auxiliary=auxiliary, differences=differences)
+
+
 CHECKS = {
+    "fuzzy-translation-review": translation_queue,
+    "epub-spine-resolution": spine_check,
     "review-export-field-boundary": export_boundary,
     "inventory-root-overlap": inventory_overlap,
     "shelf-order-breaks": shelf_breaks,

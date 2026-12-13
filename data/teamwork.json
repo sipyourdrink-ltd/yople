@@ -1756,5 +1756,124 @@
       "подсчитать файлы",
       "вложенных папках"
     ]
+  },
+  {
+    "id": "fuzzy-translation-review",
+    "title": "Separate fuzzy gettext translations from missing PO entries",
+    "department": "localization",
+    "sop": "SOP-OPS-02",
+    "nearest_id": "locale-message-parity",
+    "delta": "Route messages by review flag and fill state within one locale. Placeholder signatures, fallback paths and runtime formatting are outside this comparison.",
+    "references": [
+      "https://www.gnu.org/software/gettext/manual/html_node/Fuzzy-Entries.html",
+      "https://github.com/vslavik/poedit/blob/dc7ee77f409362b2dc34c8d81c61cba42329eb65/NEWS"
+    ],
+    "brief": {
+      "inputs": "A fictional single-locale PO summary of active singular messages only. Each row has a unique context-aware key, filled or empty state and fuzzy or clear flag.",
+      "deliverable": "A translation-queue.json with sorted pending and missing message IDs for the localization editor.",
+      "blocked_if": "a key repeats, a list is empty or any state, flag or row is unsupported."
+    },
+    "stages": [
+      {
+        "id": "partition-messages",
+        "role": "qa-eval-engineer",
+        "instruction": "Route every empty entry to missing, even when fuzzy. Put filled fuzzy entries in pending. Leave filled clear entries out of both queues. Sort each queue by key. Request review for any nonempty queue. Stop if a key repeats, a list is empty or any state, flag or row is unsupported.",
+        "depends_on": [],
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "localization-editor",
+        "instruction": "Compare both queues with the source summary and confirm each empty message appears only once. Leave any translation approval to the locale owner. Never edit messages, clear flags or publish a catalog.",
+        "depends_on": [
+          "partition-messages"
+        ],
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "A fictional checkout has a tentative cart title, an empty fuzzy hint and a filled clear button. Compare a fully filled, clear catalog with a second export that repeats a message key.",
+    "search_topics": [
+      "gettext fuzzy",
+      "translation review",
+      "PO catalog",
+      "untranslated strings",
+      "проверка переводов",
+      "неподтверждённые переводы",
+      "строки перевода",
+      "пустые строки",
+      "каталог переводов",
+      "нечёткий перевод"
+    ]
+  },
+  {
+    "id": "epub-spine-resolution",
+    "title": "Compare EPUB spine reading order with the approved chapter list",
+    "department": "publishing",
+    "sop": "SOP-OPS-02",
+    "nearest_id": "ebook-navigation-audit",
+    "delta": "Resolve manifest IDs and report positional differences against an editorial resource sequence before rendering. No print edition, navigation links or page map are needed.",
+    "references": [
+      "https://www.w3.org/TR/epub-33/#sec-itemref-elem",
+      "https://github.com/w3c/epubcheck/blob/6000e8e2e9d2625af371bad953993772f0dd8860/website/src/docs/user-references/report.md"
+    ],
+    "brief": {
+      "inputs": "A fictional one-to-one manifest of ID and resource token pairs, ordered spine rows with explicit yes or no linear flags, and an approved primary token sequence.",
+      "deliverable": "A reading-order.json with primary order, auxiliary resources and one-based differing positions for the production editor.",
+      "blocked_if": "a list is empty, manifest IDs or tokens repeat, a reference cannot resolve, a flag is unsupported or no primary item remains."
+    },
+    "stages": [
+      {
+        "id": "resolve-spine",
+        "role": "qa-eval-engineer",
+        "instruction": "Resolve every spine ID, including auxiliary references. Keep yes items in primary order and no items in a separate list. Preserve repeated occurrences. Compare primary tokens position by position with the approved list. Include any unmatched tail positions and request review on differences. Stop if a list is empty, manifest IDs or tokens repeat, a reference cannot resolve, a flag is unsupported or no primary item remains.",
+        "depends_on": [],
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "technical-supervisor",
+        "instruction": "Check each differing position against the approved sequence. Confirm auxiliary items resolved even when excluded from the comparison. Leave corrections to the production editor. Never change or publish the book. A match does not certify EPUB conformance.",
+        "depends_on": [
+          "resolve-spine"
+        ],
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "credentials"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "A fictional handbook lists chapter two, an auxiliary map and chapter one. The editor expects chapter one before chapter two. Compare a corrected sequence with another copy where the map reference is unknown.",
+    "search_topics": [
+      "EPUB manifest",
+      "spine references",
+      "chapter sequence",
+      "порядок глав",
+      "электронная книга",
+      "манифест EPUB",
+      "порядок чтения",
+      "ссылки на главы",
+      "последовательность глав"
+    ]
   }
 ]

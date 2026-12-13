@@ -1949,5 +1949,169 @@
         }
       ]
     }
+  },
+  "fuzzy-translation-review": {
+    "case": {
+      "fictional": true,
+      "entries": [
+        [
+          "cart",
+          "filled",
+          "fuzzy"
+        ],
+        [
+          "hint",
+          "empty",
+          "fuzzy"
+        ],
+        [
+          "button",
+          "filled",
+          "clear"
+        ]
+      ]
+    },
+    "control": {
+      "fictional": true,
+      "entries": [
+        [
+          "cart",
+          "filled",
+          "clear"
+        ],
+        [
+          "hint",
+          "filled",
+          "clear"
+        ],
+        [
+          "button",
+          "filled",
+          "clear"
+        ]
+      ]
+    },
+    "hold": {
+      "fictional": true,
+      "entries": [
+        [
+          "button",
+          "filled",
+          "clear"
+        ],
+        [
+          "button",
+          "filled",
+          "clear"
+        ]
+      ]
+    }
+  },
+  "epub-spine-resolution": {
+    "case": {
+      "fictional": true,
+      "manifest": [
+        [
+          "a",
+          "One"
+        ],
+        [
+          "b",
+          "Two"
+        ],
+        [
+          "m",
+          "Map"
+        ]
+      ],
+      "spine": [
+        [
+          "b",
+          "yes"
+        ],
+        [
+          "m",
+          "no"
+        ],
+        [
+          "a",
+          "yes"
+        ]
+      ],
+      "approved": [
+        "One",
+        "Two"
+      ]
+    },
+    "control": {
+      "fictional": true,
+      "manifest": [
+        [
+          "a",
+          "One"
+        ],
+        [
+          "b",
+          "Two"
+        ],
+        [
+          "m",
+          "Map"
+        ]
+      ],
+      "spine": [
+        [
+          "a",
+          "yes"
+        ],
+        [
+          "m",
+          "no"
+        ],
+        [
+          "b",
+          "yes"
+        ]
+      ],
+      "approved": [
+        "One",
+        "Two"
+      ]
+    },
+    "hold": {
+      "fictional": true,
+      "manifest": [
+        [
+          "a",
+          "One"
+        ],
+        [
+          "b",
+          "Two"
+        ],
+        [
+          "m",
+          "Map"
+        ]
+      ],
+      "spine": [
+        [
+          "a",
+          "yes"
+        ],
+        [
+          "z",
+          "no"
+        ],
+        [
+          "b",
+          "yes"
+        ]
+      ],
+      "approved": [
+        "One",
+        "Two"
+      ]
+    }
   }
 }
