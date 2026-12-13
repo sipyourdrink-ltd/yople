@@ -26,7 +26,7 @@
     "mcp": [
       "bci-poststudy-commitments",
       "accessible-service-notice",
-      "training-transfer-evaluation"
+      "mobility-help-continuity"
     ]
   },
   {
@@ -190,8 +190,8 @@
     ],
     "mcp": [
       "legal-citation-audit",
-      "citation-status-sweep",
-      "seed-to-news-draft"
+      "headline-risk-baseline",
+      "citation-status-sweep"
     ]
   },
   {
@@ -206,7 +206,7 @@
     "mcp": [
       "bci-secondary-use-inventory",
       "preregistration-deviation-map",
-      "finite-conjecture-witness"
+      "privacy-impact-intake"
     ]
   },
   {
@@ -264,8 +264,8 @@
       "stellar-time-reference"
     ],
     "mcp": [
-      "stellar-flux-mask-review",
       "indexed-price-check",
+      "stellar-flux-mask-review",
       "ai-tender-requirement-matrix"
     ]
   },
@@ -281,7 +281,7 @@
     "mcp": [
       "wcag-release-gate",
       "ai-contestability-drill",
-      "theorem-statement-correspondence"
+      "judge-order-swap"
     ]
   },
   {
@@ -296,7 +296,7 @@
     "mcp": [
       "citation-status-sweep",
       "retrieval-grounding-audit",
-      "seed-to-news-draft"
+      "legal-citation-audit"
     ]
   },
   {
@@ -340,8 +340,8 @@
     ],
     "mcp": [
       "period-cutoff-review",
-      "classical-shadow-reanalysis",
-      "rigorous-bound-review"
+      "form-error-routing",
+      "classical-shadow-reanalysis"
     ]
   },
   {

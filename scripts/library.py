@@ -6,7 +6,9 @@ import re
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 BASE = "https://yople.org/"
-PILOT = "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/pilot.md"
+NOTES = "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/"
+PILOT = NOTES + "pilot.md"
+PRACTICE = NOTES + "practice.md"
 
 
 def encode(doc):
@@ -31,12 +33,14 @@ def require(ok, message):
         raise ValueError(message)
 
 
-def extend(root: Path, pilots):
+def extend(root: Path, rows, *, collection="pilot"):
+    """Add one checked batch. Its comparisons may point to earlier collections."""
+    source = {"pilot": PILOT, "practice": PRACTICE}[collection]
     index = read(root / "index.json")
     ids = {k: {row["id"] for row in index[k]} for k in ("workflows", "departments", "sops", "roles")}
-    require(len(pilots) == 10, "Incomplete pilot")
+    require(len(rows) == 10, f"Incomplete {collection} collection")
     seen = set(ids["workflows"])
-    for row in pilots:
+    for row in rows:
         wid = row["id"]
         require(re.fullmatch("[a-z0-9]+(?:-[a-z0-9]+)*", wid) and wid not in seen, wid)
         seen.add(wid)
@@ -57,9 +61,9 @@ def extend(root: Path, pilots):
         require(done and set(row["completion_nodes"]) == done - parents, wid)
         require(row["case"] and all(row["answer"][k] for k in ("check", "gap")), wid)
         scenario = {k: row[k] for k in ("department", "title", "sop")}
-        scenario.update(id="pilot-" + wid, workflow=wid)
+        scenario.update(id=f"{collection}-{wid}", workflow=wid)
         plan = {k: row[k] for k in ("brief", "stages", "completion_nodes")}
-        card = dict(plan, source=PILOT, version=1, kind="brief", mode="reference-only",
+        card = dict(plan, source=source, version=1, kind="brief", mode="reference-only",
                     id=wid, scenarios=[scenario], case=row["case"], references=row["references"],
                     nearest_id=row["nearest_id"], delta=row["delta"],
                     plan_hash=hashlib.sha256(encode(plan)).hexdigest())
@@ -80,8 +84,9 @@ def extend(root: Path, pilots):
     for k in ("workflows", "answers"):
         index[k].sort(key=lambda r: r["id"])
     directory = read(root / "departments.json")
-    directory.update(departments=index["departments"], extensions=[PILOT])
-    index.update(extensions=[PILOT], directory_sha256=save(root / "departments.json", directory))
+    extensions = [*index.get("extensions", []), source]
+    directory.update(departments=index["departments"], extensions=extensions)
+    index.update(extensions=extensions, directory_sha256=save(root / "departments.json", directory))
     save(root / "index.json", index)
 
 

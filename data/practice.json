@@ -1,0 +1,1043 @@
+[
+  {
+    "id": "invoice-alias-collision",
+    "title": "Find repeat payments across supplier aliases",
+    "department": "finance",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Fictional paid vouchers with unique references, currency, amount, service period, bill identifiers, confirmed supplier aliases and a list of fully reversed references.",
+      "blocked_if": "a supplier link is speculative, a bill is unidentified, a reference is ambiguous or a reversal cannot be matched in full.",
+      "deliverable": "voucher-review.csv for the accounts payable controller with candidate groups, isolated payments, reversals and the potential excess per currency."
+    },
+    "stages": [
+      {
+        "id": "verify-supplier-links",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Preserve each paid reference and resolve vendor IDs through the supplied alias table. Reject duplicate references and unknown bill identifiers.",
+        "timeout_seconds": 300,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "trace-reversals",
+        "role": "accounting-analyst",
+        "depends_on": [
+          "verify-supplier-links"
+        ],
+        "instruction": "Match each full reversal to exactly one paid voucher. Keep excluded references visible in the review register.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "money",
+          "legal-commitment",
+          "personal-data",
+          "external-send"
+        ]
+      },
+      {
+        "id": "group-settled-bills",
+        "role": "accounting-analyst",
+        "depends_on": [
+          "trace-reversals"
+        ],
+        "instruction": "Group the remaining vouchers by verified supplier, bill, period, amount and currency. Retain their original invoice suffixes.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "money",
+          "legal-commitment",
+          "personal-data",
+          "external-send"
+        ]
+      },
+      {
+        "id": "estimate-repeat-amounts",
+        "role": "accounting-analyst",
+        "depends_on": [
+          "group-settled-bills"
+        ],
+        "instruction": "For each group of equal amounts, multiply the amount by the number of payments after the first. Keep isolated vouchers separate.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "money",
+          "legal-commitment",
+          "personal-data",
+          "external-send"
+        ]
+      },
+      {
+        "id": "reconcile-vouchers",
+        "role": "accounting-analyst",
+        "depends_on": [
+          "estimate-repeat-amounts"
+        ],
+        "instruction": "Confirm that every input reference appears once across candidate groups, single payments and exclusions. List the evidence for each group.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "money",
+          "legal-commitment",
+          "personal-data",
+          "external-send"
+        ]
+      },
+      {
+        "id": "review-potential-excess",
+        "role": "cfo-finance",
+        "depends_on": [
+          "reconcile-vouchers"
+        ],
+        "instruction": "Recompute each amount independently and check a recurring bill from a different period. Stop for the human controller to inspect original evidence. Do not alter accounts, initiate recovery or authorize payments.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "money",
+          "legal-commitment",
+          "personal-data",
+          "external-send"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review-potential-excess"
+    ],
+    "case": "Moss City paid USD 80 for May bill A under V1 on invoice 22 and again under V2 on 22A. Both IDs belong to Moss. V2 also received USD 80 for June bill B on 23. The register shows no reversals.",
+    "answer": {
+      "gap": "Invoices 22 and 22A share the May bill, period, supplier and amount despite different references. Invoice 23 covers a separate service month.",
+      "check": "Flag only 22 and 22A for human review with USD 80 in potential excess. Keep 23 separate. A confirmed full reversal of 22A leaves two single payments and no open group."
+    },
+    "references": [
+      "https://www.rva.gov/sites/default/files/2024-04/2024-08%20Citywide%20Continuous%20Auditing%20%204.4.24.pdf#page=24",
+      "https://www.fortworthtexas.gov/files/assets/public/v/1/internal-audit/documents/fy2025/2025-08-08-fy2025-q3-data-analysis-report-2025.003.3.pdf#page=3"
+    ],
+    "nearest_id": "procure-to-pay-3way",
+    "delta": "Compare settled vouchers for the same bill across verified supplier aliases. A three-way check tests a proposed payment against an order and receipt before settlement."
+  },
+  {
+    "id": "identifier-roundtrip-loss",
+    "title": "Find identifiers changed by a spreadsheet round trip",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Two fictional text extracts from before and after spreadsheet import, a stable row anchor unrelated to the identifier and the raw identifier strings.",
+      "blocked_if": "an anchor is missing, repeated or newly introduced, or the original text has already been coerced.",
+      "deliverable": "identifier-diff.csv for the data owner with changed anchors, original and returned strings, collision groups and distinct counts before and after."
+    },
+    "stages": [
+      {
+        "id": "pair-row-anchors",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Match rows using their independent anchors. Check that both snapshots cover the same unique anchors before inspecting any identifier.",
+        "timeout_seconds": 300,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "compare-key-text",
+        "role": "bi-automations",
+        "depends_on": [
+          "pair-row-anchors"
+        ],
+        "instruction": "Compare exact strings. Mark removed leading zeros separately from a changed suffix after fifteen matching digits on a long numeric string. Keep other changes unclassified.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "deletion"
+        ]
+      },
+      {
+        "id": "locate-merged-keys",
+        "role": "bi-automations",
+        "depends_on": [
+          "compare-key-text"
+        ],
+        "instruction": "Group anchors by the returned string. Flag only groups whose source values contained two or more distinct identifiers.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "deletion"
+        ]
+      },
+      {
+        "id": "account-for-keys",
+        "role": "bi-automations",
+        "depends_on": [
+          "locate-merged-keys"
+        ],
+        "instruction": "Report distinct counts in each snapshot and all changed anchors. Include unchanged members of each collision group so a join can be reconstructed.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "deletion"
+        ]
+      },
+      {
+        "id": "audit-round-trip",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "account-for-keys"
+        ],
+        "instruction": "Rebuild the groups after reordering the returned rows. The findings must be unchanged. Leave any reimport or repair to the human data owner and preserve the original values.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "audit-round-trip"
+    ],
+    "case": "The original rows r1, r2 and r3 contain 0008, 8 and 1234567890123456. The returned file lists r3 as 1234567890123450, r2 as 8 and r1 as 8.",
+    "answer": {
+      "gap": "Rows r1 and r3 changed. The leading zeros vanished from r1. The suffix change on r3 suggests lost precision. Only r1 and r2 now share a key that was originally distinct.",
+      "check": "Expect two changed rows, one collision group under 8 and a drop from three distinct keys to two. Preserving the original strings in any row order restores three distinct keys and clears both findings."
+    },
+    "references": [
+      "https://support.microsoft.com/en-gb/excel/keeping-leading-zeros-and-large-numbers",
+      "https://github.com/QwenLM/Qwen-Agent/issues/1135",
+      "https://www.gov.uk/guidance/using-csv-file-format"
+    ],
+    "nearest_id": "duplicate-event-reconciliation",
+    "delta": "A return file can retain every row while combining distinct keys. Compare strings on stable row anchors to expose key loss even when no event has been repeated."
+  },
+  {
+    "id": "agent-stop-reason-replay",
+    "title": "Separate an agent stop from completed work",
+    "department": "agent-operations",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "A fictional ordered trace with actor, message kind, text and delivered artifact IDs, plus a required artifact list, designated reviewer, marker and message limit.",
+      "blocked_if": "no terminal event can be identified, the triggering record is missing or two conditions fire together without a precedence rule.",
+      "deliverable": "stop-review.json for the workflow owner with the trigger, message position, actor, missing artifacts, reviewer verdict and separate completion status."
+    },
+    "stages": [
+      {
+        "id": "bind-stop-policy",
+        "role": "swarm-coordinator",
+        "depends_on": [],
+        "instruction": "Record the designated actor, exact verdict, required artifact IDs and limit. Keep the supplied trace in its original order, including any trailing records.",
+        "timeout_seconds": 300,
+        "approval_gates": [
+          "money",
+          "production-change"
+        ]
+      },
+      {
+        "id": "find-terminal-message",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "bind-stop-policy"
+        ],
+        "instruction": "Read messages in order, recording artifacts through the current message. Test the text marker and message count at each position. Stop at the first match and set aside any tail.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "test-review-verdict",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "find-terminal-message"
+        ],
+        "instruction": "Require the stopping message to be a verdict from the named reviewer with exactly the designated text. A quotation or a later line cannot grant acceptance.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "separate-completion",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "test-review-verdict"
+        ],
+        "instruction": "Report the trigger independently of the verdict. Mark the exercise complete only when the verdict matches and every required artifact ID has appeared by that position.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "check-stop-boundary",
+        "role": "runtime-reliability-engineer",
+        "depends_on": [
+          "separate-completion"
+        ],
+        "instruction": "Reconstruct the prefix ending at the reported message. Confirm that removing later lines changes no finding. Stop for the human owner to inspect the actual work before changing policy or accepting a deliverable.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "credentials"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "check-stop-boundary"
+    ],
+    "case": "A run requires an evidence table and the designated reviewer’s exact APPROVE verdict. Any occurrence of APPROVE stops the run. The limit is five messages. The writer quotes APPROVE in the first message without a table. A later recorded line shows the reviewer’s verdict.",
+    "answer": {
+      "gap": "The writer’s quotation triggers the text condition on message one. The reviewer line is beyond the stop and the evidence table is missing. Acceptance fails.",
+      "check": "With the evidence table attached to a neutral first draft and the exact reviewer verdict second, the recorded stop is at message two and both exercise checks pass. With a limit of one and the original quote, hold for a precedence rule."
+    },
+    "references": [
+      "https://microsoft.github.io/autogen/dev/user-guide/agentchat-user-guide/tutorial/termination.html",
+      "https://arxiv.org/pdf/2503.13657"
+    ],
+    "nearest_id": "agent-budget-exhaustion",
+    "delta": "Reconstruct the first terminal message and test acceptance separately. A prospective budget check cannot tell whether a quoted marker ended a short run without review."
+  },
+  {
+    "id": "form-error-routing",
+    "title": "Trace each form error to the field that fixes it",
+    "department": "public-service",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "An offline form with fictional field values, validation rules, error summary destinations and a sequence of individual corrections.",
+      "blocked_if": "a test requires a live submission or personal record, or the intended correction field is unknown.",
+      "deliverable": "error-routes.csv for the service designer with each fault, linked destination, expected field, remaining errors after each edit and preserved values."
+    },
+    "stages": [
+      {
+        "id": "seed-form-errors",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Record the fictional starting values and the expected correction field for each rule. Identify separate controls within a compound date.",
+        "timeout_seconds": 300,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "list-invalid-fields",
+        "role": "writer-prompter",
+        "depends_on": [
+          "seed-form-errors"
+        ],
+        "instruction": "Apply the local rules to the original values and record each simultaneous fault under its own control ID.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "public-post"
+        ]
+      },
+      {
+        "id": "follow-summary-links",
+        "role": "writer-prompter",
+        "depends_on": [
+          "list-invalid-fields"
+        ],
+        "instruction": "Trace every listed fault to its actual destination. Flag missing links and links to another component of the same date.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "public-post"
+        ]
+      },
+      {
+        "id": "replay-field-edits",
+        "role": "writer-prompter",
+        "depends_on": [
+          "follow-summary-links"
+        ],
+        "instruction": "Apply the supplied edits one at a time, independently of the links. After each edit recompute open errors and verify the untouched field values.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "public-post"
+        ]
+      },
+      {
+        "id": "document-correction-paths",
+        "role": "writer-prompter",
+        "depends_on": [
+          "replay-field-edits"
+        ],
+        "instruction": "Attach the starting errors, target differences and ordered recovery states to the report. Preserve a correct destination as a comparison.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "public-post"
+        ]
+      },
+      {
+        "id": "verify-form-recovery",
+        "role": "ux-design-reviewer",
+        "depends_on": [
+          "document-correction-paths"
+        ],
+        "instruction": "Verify that fixing each fault removes only that fault and leaves unrelated values intact. Stop for a human accessibility reviewer to confirm actual keyboard focus and screen reader behavior on an offline form.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "verify-form-recovery"
+    ],
+    "case": "A mock form contains month 13, day 7 and a blank town. Months must be 1 through 12 and town is required. The month error links to Day and the town error links to Town. Change month to 12, then fill in Alder as the town.",
+    "answer": {
+      "gap": "The summary sends the month error to Day. The town destination is correct. A direct edit of the month can clear its validation error even when its link is wrong.",
+      "check": "Record both errors at first, only town after the first edit and none after the second. Day must stay 7. Retargeting the month link to Month clears the routing fault without changing the sequence of remaining errors."
+    },
+    "references": [
+      "https://design-system.service.gov.uk/components/error-summary/",
+      "https://www.w3.org/WAI/tutorials/forms/notifications/"
+    ],
+    "nearest_id": "wcag-release-gate",
+    "delta": "Test each error link and the remaining faults after a single correction. The release gate inventories evidence across journeys and can miss a link that reaches the wrong subfield."
+  },
+  {
+    "id": "judge-order-swap",
+    "title": "Measure answer reversals after swapping display order",
+    "department": "model-evaluation",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Fictional pairs of unchanged answers, a frozen rubric, one-based choices in AB, BA and repeated AB order, with explicit ties, abstentions and missing results.",
+      "blocked_if": "a candidate or rubric changes, the order map is invalid or there is no matched control design.",
+      "deliverable": "order-effects.csv for the evaluation lead with identity choices, decisive pairs, reversals, stable winners, ties, abstentions, incomplete rows and repeat disagreements."
+    },
+    "stages": [
+      {
+        "id": "freeze-pair-orders",
+        "role": "model-evaluation-scientist",
+        "depends_on": [],
+        "instruction": "Bind each answer to its ID and record the rubric version. Verify the second display reverses the first and the third repeats it.",
+        "timeout_seconds": 300,
+        "approval_gates": [
+          "personal-data",
+          "money",
+          "production-change"
+        ]
+      },
+      {
+        "id": "decode-answer-identity",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "freeze-pair-orders"
+        ],
+        "instruction": "Translate each observed position through its own display order. Keep explicit tie and abstention labels. Mark any row with a missing observation incomplete.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "separate-swap-effects",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "decode-answer-identity"
+        ],
+        "instruction": "For complete rows compare the two AB observations separately. For the first AB and BA comparison, set aside abstentions and then ties before counting identity reversals.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "balance-pair-counts",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "separate-swap-effects"
+        ],
+        "instruction": "Partition all pairs into stable, reversed, tied, abstained and incomplete. Report repeat disagreements separately and give the reversal denominator as stable plus reversed.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "review-ranking-sensitivity",
+        "role": "ai-governance-officer",
+        "depends_on": [
+          "balance-pair-counts"
+        ],
+        "instruction": "Decode both positions by hand on a reversed case and a stable control. Confirm the counts reconcile before a human evaluation lead reviews any ranking claim. Do not select or deploy a model.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "legal-commitment",
+          "personal-data",
+          "production-change",
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review-ranking-sensitivity"
+    ],
+    "case": "Each pair appears in AB, then BA, then AB order. Pair 1 selects positions 1, 1 and 1. Pair 2 selects positions 1, 2 and 1. The answers and rubric stay fixed.",
+    "answer": {
+      "gap": "Pair 1 switches from A to B on the swap. Pair 2 stays with A even though its chosen position changes. Neither repeated AB choice changes.",
+      "check": "Report one reversal among two decisive pairs and zero repeat disagreements. A control with two stable winners, one tie, one abstention and one incomplete row has two decisive pairs and no reversals. The small example gives no population bias estimate."
+    },
+    "references": [
+      "https://arxiv.org/abs/2406.07791",
+      "https://arxiv.org/abs/2305.17926"
+    ],
+    "nearest_id": "grader-calibration",
+    "delta": "Keep the evaluator and rubric fixed, swap the candidates and decode the winner by identity. A grader upgrade comparison instead measures agreement with a reference set across versions."
+  },
+  {
+    "id": "reflow-breakpoint-loss",
+    "title": "Locate actions lost at intermediate viewport widths",
+    "department": "accessibility",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "A fictional view with required actions, recorded zoom, a visibility list at each measured CSS width, local scrolling regions and approved exceptions.",
+      "blocked_if": "the zoom or viewport measurement is missing, a required action is undefined or a claimed exception has no documented scope.",
+      "deliverable": "reflow-samples.csv for an accessibility reviewer with observed failures, passing neighbors, local scroll exceptions and open checks for each action."
+    },
+    "stages": [
+      {
+        "id": "capture-viewport-samples",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Record zoom and sort the sampled CSS widths numerically. Keep each required action distinct from the independently scrolling regions.",
+        "timeout_seconds": 300,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "compare-visible-actions",
+        "role": "data-steward",
+        "depends_on": [
+          "capture-viewport-samples"
+        ],
+        "instruction": "Subtract the visible action list from the required list at each width. Retain passing samples as well as missing actions.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "bracket-missing-actions",
+        "role": "data-steward",
+        "depends_on": [
+          "compare-visible-actions"
+        ],
+        "instruction": "For each action identify the nearest observed pass below the lowest failure and above the highest failure. Flag any unavailable neighbor. Leave widths between samples unclassified.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "classify-local-scroll",
+        "role": "data-steward",
+        "depends_on": [
+          "bracket-missing-actions"
+        ],
+        "instruction": "Compare each scrolling region with the approved list. Separate possible page overflow from permitted scrolling inside a component.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "record-width-evidence",
+        "role": "data-steward",
+        "depends_on": [
+          "classify-local-scroll"
+        ],
+        "instruction": "Attach exact widths and zoom to each missing action. Keep an explicit list of exceptions and separate unapproved regions.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "review-sampled-boundaries",
+        "role": "ux-design-reviewer",
+        "depends_on": [
+          "record-width-evidence"
+        ],
+        "instruction": "Check the failures against both neighboring passes and retain a passing endpoint as a control. Stop for a human reviewer to verify the layout at intermediate sizes and zoom levels before any conformance statement.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review-sampled-boundaries"
+    ],
+    "case": "At 100% zoom, Continue is visible at 320, 454, 466 and 1280 CSS pixels. A sticky banner hides it at 455 and 465. No intermediate samples were recorded. The map scrolls within an approved local region.",
+    "answer": {
+      "gap": "Continue is absent at the two measured widths 455 and 465 despite passing at the narrowest and widest samples. The approved map scroll is a separate finding.",
+      "check": "Record 454 and 466 as the adjacent passing observations. Leave unsampled widths unknown. A control showing Continue at every recorded width has no missing action and retains the same map exception."
+    },
+    "references": [
+      "https://webaim.org/techniques/reflow/",
+      "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/"
+    ],
+    "nearest_id": "wcag-release-gate",
+    "delta": "Identify missing actions at measured widths and preserve the nearest passing observations. A release coverage register alone cannot locate a short-lived layout failure."
+  },
+  {
+    "id": "service-calendar-exceptions",
+    "title": "Check which trips run on a replacement holiday schedule",
+    "department": "mobility",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "A fictional timetable, valid service interval, ISO weekday rules, date-specific additions and removals, service-to-trip mapping and expected trips on named dates.",
+      "blocked_if": "an expected date is outside coverage, a service lacks a trip mapping, exceptions conflict or the intended schedule is unavailable.",
+      "deliverable": "holiday-diff.csv for the schedule planner with active service IDs, additional trips, missing trips and matching control dates."
+    },
+    "stages": [
+      {
+        "id": "bind-service-dates",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Read the promised trip list for every test date and verify that the date falls within the supplied validity interval. Distinguish a planned empty day from an absent expectation.",
+        "timeout_seconds": 300,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "expand-weekday-service",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "bind-service-dates"
+        ],
+        "instruction": "Match ISO weekdays to regular service IDs for each test date. Keep services with no regular weekday available for explicit additions.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "apply-calendar-exceptions",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "expand-weekday-service"
+        ],
+        "instruction": "Apply only additions and removals for the current date. Record the source rule for each change and preserve other dates.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "derive-trip-sets",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "apply-calendar-exceptions"
+        ],
+        "instruction": "Resolve every active service ID to its scheduled trips. Keep the active service set so a discrepancy can be traced to its rule.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "compare-promised-trips",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "derive-trip-sets"
+        ],
+        "instruction": "Compute additional and missing trip IDs separately for each date. Record matching ordinary days and any planned closures.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "verify-calendar-isolation",
+        "role": "mobility-evidence-reviewer",
+        "depends_on": [
+          "compare-promised-trips"
+        ],
+        "instruction": "Replay a single-date adjustment on an offline copy. Confirm the intended trip set and both neighboring weekday controls. Stop for a human transit planner to verify the schedule before any feed change.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data",
+          "public-post",
+          "external-send"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "verify-calendar-isolation"
+    ],
+    "case": "In 2027 service W runs W1 and W2 on Mondays. Service H has no regular weekdays and runs H1. The local calendar adds H on 11 January without removing W. The timetable promises H1 alone that day and W1 and W2 on 4 and 18 January.",
+    "answer": {
+      "gap": "On 11 January both H and W are active. W1 and W2 are extra and H1 is present. The surrounding Mondays match the timetable.",
+      "check": "In a copy, remove W on 11 January and confirm that only H1 remains. Verify W1 and W2 on both ordinary Mondays. A separate removal of W on 25 January should leave no trips when that date is designated a closure."
+    },
+    "references": [
+      "https://gtfs.org/documentation/schedule/reference/",
+      "https://raw.githubusercontent.com/mbta/gtfs-documentation/3c2e53f49ea440d6b6a7dbe365bc18e00613c864/reference/gtfs.md"
+    ],
+    "nearest_id": "mobility-announcement-parity",
+    "delta": "Expand weekday rules and dated exceptions into actual trip sets. Passenger announcements may agree across channels even when the underlying calendar runs both schedules."
+  },
+  {
+    "id": "table-header-paths",
+    "title": "Trace data cells to the correct group headers",
+    "department": "accessibility",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "A synthetic header dictionary with unique IDs, selected data cells and their explicit header references, intended label sequences and an optional assistive technology transcript.",
+      "blocked_if": "header IDs are ambiguous, a referenced label is absent or the intended meaning of a selected cell is unknown.",
+      "deliverable": "cell-labels.csv for the publication editor with each coordinate, unchanged value, expected labels, resolved labels and manual assistive reading status."
+    },
+    "stages": [
+      {
+        "id": "map-intended-labels",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Select a cell on either side of a group boundary. Record its value and the intended region, year and measure independently of the header references.",
+        "timeout_seconds": 300,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "check-header-dictionary",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "map-intended-labels"
+        ],
+        "instruction": "Validate that each referenced ID has exactly one label and identify any unresolved or repeated IDs before comparing meanings.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "resolve-cell-labels",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "check-header-dictionary"
+        ],
+        "instruction": "Follow each explicit reference in the order supplied. Retain the resolved sequence alongside the original cell coordinate and value.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "isolate-label-differences",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "resolve-cell-labels"
+        ],
+        "instruction": "Compare the intended and resolved sequences for each selected cell. Identify the exact label that differs even when the displayed number is correct.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "separate-reader-evidence",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "isolate-label-differences"
+        ],
+        "instruction": "Report structural discrepancies independently of assistive output. Mark cells without manual evidence as pending even if every reference resolves.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "review-header-paths",
+        "role": "ux-design-reviewer",
+        "depends_on": [
+          "separate-reader-evidence"
+        ],
+        "instruction": "Confirm a single reference change clears only the affected label and preserves both cell values. Stop for a human accessibility specialist to verify announcements on both sides of the boundary.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review-header-paths"
+    ],
+    "case": "A regional table maps n to North, s to South, yr to 2026 and metric to Rate. N7 contains 12 and S7 contains 18. Both reference n, yr and metric in this order. The editor expects N7 to describe North and S7 to describe South for the same year and measure.",
+    "answer": {
+      "gap": "S7 resolves to North, 2026, Rate despite belonging to South. Its displayed value is still 18. N7 resolves correctly.",
+      "check": "Change only the first reference of S7 to s in a control. Both cells should now resolve to their intended sequences. Keep N7 and S7 on the manual reading list until a specialist checks the actual output."
+    },
+    "references": [
+      "https://www.w3.org/WAI/tutorials/tables/multi-level/",
+      "https://webaim.org/techniques/tables/data"
+    ],
+    "nearest_id": "wcag-release-gate",
+    "delta": "Verify the complete labels resolved by each cell across repeated header bands. A release register can show that a table was tested without capturing which region a specific number describes."
+  },
+  {
+    "id": "headline-risk-baseline",
+    "title": "Put a relative risk headline in absolute terms",
+    "department": "editorial",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "A fictional headline, two aggregate event counts, corresponding positive exposure totals, event definitions, populations and lengths of the observation periods.",
+      "blocked_if": "the windows or event definitions are incompatible, an exposure total is nonpositive or the reported comparison requires unavailable adjustments.",
+      "deliverable": "risk-context.md for a statistics editor with original counts and denominators, paired rates, percentage-point change, difference per 10,000 and a ratio when defined."
+    },
+    "stages": [
+      {
+        "id": "verify-exposure-basis",
+        "role": "deep-research",
+        "depends_on": [],
+        "instruction": "Check that the event definition, trip population and observation lengths match. Retain the original event count and exposure total for each period.",
+        "timeout_seconds": 300,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "calculate-paired-rates",
+        "role": "data-steward",
+        "depends_on": [
+          "verify-exposure-basis"
+        ],
+        "instruction": "Divide each count by its own exposure total before expressing both rates as percentages. Keep full precision until the final display.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "measure-absolute-change",
+        "role": "data-steward",
+        "depends_on": [
+          "calculate-paired-rates"
+        ],
+        "instruction": "Subtract the earlier rate from the later rate. Express the difference in percentage points and as additional events per 10,000 exposures.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "test-relative-claim",
+        "role": "data-steward",
+        "depends_on": [
+          "measure-absolute-change"
+        ],
+        "instruction": "Divide the later rate by the earlier rate only when the earlier rate is positive. Leave a zero-baseline ratio undefined while retaining the absolute difference.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "draft-rate-context",
+        "role": "data-steward",
+        "depends_on": [
+          "test-relative-claim"
+        ],
+        "instruction": "Write one sentence that includes both observed rates, the shared period length and the scale of the change. Separate observation from any causal claim.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "review-headline-context",
+        "role": "newsroom-editor",
+        "depends_on": [
+          "draft-rate-context"
+        ],
+        "instruction": "Recover both rates from the original counts and confirm that the two expressions of absolute change agree. Leave the wording and any publication decision to the human statistics editor.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "public-post",
+          "external-send",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review-headline-context"
+    ],
+    "case": "A draft reports that the rate of lost bags doubled. Two comparable 30-day periods cover the same type of trip. The first recorded two lost bags in 10,000 trips and the second recorded four in 10,000.",
+    "answer": {
+      "gap": "The twofold ratio is correct. The headline omits a starting rate of 0.02% and a later rate of 0.04%. The absolute increase is two lost bags per 10,000 trips.",
+      "check": "Verify a difference of 0.02 percentage points. With zero then two losses in separate 30-day samples of 5,000 trips, report four more per 10,000 and leave the ratio undefined. Hold a comparison of seven days with thirty under the exercise rule."
+    },
+    "references": [
+      "https://journalistsresource.org/home/risks-public-health-safety/",
+      "https://fullfact.org/files/making_sense_of_statistics.pdf"
+    ],
+    "nearest_id": "data-story-reproducibility-pack",
+    "delta": "A relative claim can reproduce exactly while omitting the starting rate. Check comparability, give the absolute change on a common scale and withhold undefined ratios."
+  },
+  {
+    "id": "kitchen-loss-profile",
+    "title": "Compare kitchen waste per hundred meals",
+    "department": "operations",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Fictional shift records with meals served and measured kilograms of spoilage, preparation waste and plate waste, plus unmatched notes and measurement units.",
+      "blocked_if": "weighed shifts cannot be paired with meal counts, the pooled meal count is zero or an unresolved unit would have to enter the calculation.",
+      "deliverable": "kitchen-loss.csv for the kitchen manager with measured meals, mass totals by stage, kilograms per hundred meals, all largest categories and excluded notes."
+    },
+    "stages": [
+      {
+        "id": "align-weighed-shifts",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Match each shift to its meal count and measured stages. Record an explicit zero separately from a missing weighing.",
+        "timeout_seconds": 300,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "separate-unmatched-notes",
+        "role": "bi-automations",
+        "depends_on": [
+          "align-weighed-shifts"
+        ],
+        "instruction": "Set aside volumes without a verified conversion and meals without a matching weighing. Preserve their units and reasons for exclusion.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "deletion"
+        ]
+      },
+      {
+        "id": "pool-stage-masses",
+        "role": "bi-automations",
+        "depends_on": [
+          "separate-unmatched-notes"
+        ],
+        "instruction": "Sum measured kilograms independently for spoilage, preparation and plate waste. Add the meal counts of the same shifts exactly once.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "deletion"
+        ]
+      },
+      {
+        "id": "normalize-loss-rates",
+        "role": "bi-automations",
+        "depends_on": [
+          "pool-stage-masses"
+        ],
+        "instruction": "Divide each stage total by the pooled matched meals and multiply by one hundred. Retain every category tied for the largest rate.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "deletion"
+        ]
+      },
+      {
+        "id": "reconcile-kitchen-totals",
+        "role": "bi-automations",
+        "depends_on": [
+          "normalize-loss-rates"
+        ],
+        "instruction": "Check that stage masses add to the recorded measured total. Recover those masses from the unrounded rates and list all excluded notes.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "deletion"
+        ]
+      },
+      {
+        "id": "review-loss-profile",
+        "role": "chief-of-staff",
+        "depends_on": [
+          "reconcile-kitchen-totals"
+        ],
+        "instruction": "Recalculate the meal denominator from matched shifts and confirm all tied categories are visible. Stop for the human kitchen manager to choose any trial. The worksheet gives no food handling or safety instruction.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "money",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review-loss-profile"
+    ],
+    "case": "Birch Café serves 50 meals and then 150. The first shift records 1 kg of spoilage, 1 kg of preparation waste and no plate waste. The second records 1 kg, 3 kg and 1 kg respectively. A separate note lists two unweighed litres.",
+    "answer": {
+      "gap": "The matched shifts cover 200 meals and 7 kg of waste. The two litres have no verified mass. Giving the shifts equal weight would distort the rates.",
+      "check": "Expect 1 kg of spoilage, 2 kg of preparation waste and 0.5 kg of plate waste per hundred meals. Flag preparation for review. If two 100-meal shifts each report 1 kg per stage, preserve the three-way tie and exclude a separate 30 meals without a weighing."
+    },
+    "references": [
+      "https://www.epa.gov/sites/default/files/2015-08/documents/food-waste-log.pdf#page=2",
+      "https://www.lovefoodhatewaste.nsw.gov.au/sites/default/files/2021-02/Your%20Business%20is%20Food%20-%20Food%20waste%20review%20form.pdf#page=1"
+    ],
+    "nearest_id": "cycle-count-variance",
+    "delta": "Pool weighed loss by stage across matched meal counts. A stock count can reconcile perfectly while shifts of different sizes distort a kitchen waste comparison."
+  }
+]

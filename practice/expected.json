@@ -1,0 +1,44 @@
+{
+  "invoice-alias-collision": {
+    "case":{"review_clusters":[{"invoices":["22","22A"],"possible_excess":80,"currency":"USD"}],"singletons":["23"],"excluded":[]},
+    "control":{"review_clusters":[],"singletons":["22","23"],"excluded":["22A"]}
+  },
+  "identifier-roundtrip-loss": {
+    "case":{"changes":{"r1":"leading zeros lost","r3":"numeric precision suspect"},"collisions":{"8":["r1","r2"]},"distinct":[3,2]},
+    "control":{"changes":{},"collisions":{},"distinct":[3,3]}
+  },
+  "agent-stop-reason-replay": {
+    "case":{"cause":"text","position":1,"actor":"writer","missing":["evidence-table"],"reviewed":false,"accepted":false},
+    "control":{"cause":"text","position":2,"actor":"reviewer","missing":[],"reviewed":true,"accepted":true},
+    "collision":{"hold":"simultaneous triggers without precedence"}
+  },
+  "form-error-routing": {
+    "case":{"wrong_targets":{"month":"day"},"open_errors":[["month","town"],["town"],[]],"final":{"day":"7","month":"12","town":"Alder"}},
+    "control":{"wrong_targets":{},"open_errors":[["month","town"],["town"],[]],"final":{"day":"7","month":"12","town":"Alder"}}
+  },
+  "judge-order-swap": {
+    "case":{"decisive_pairs":2,"reversals":["1"],"stable":{"2":"A"},"ties":[],"abstentions":[],"incomplete":[],"repeat_disagreements":[]},
+    "control":{"decisive_pairs":2,"reversals":[],"stable":{"A-stable":"A","B-stable":"B"},"ties":["tie"],"abstentions":["skip"],"incomplete":["lost"],"repeat_disagreements":[]}
+  },
+  "reflow-breakpoint-loss": {
+    "case":{"zoom_percent":100,"missing_at_px":{"Continue":[455,465]},"passing_flanks":{"Continue":[454,466]},"excepted":["map"],"unapproved":[]},
+    "control":{"zoom_percent":100,"missing_at_px":{},"passing_flanks":{},"excepted":["map"],"unapproved":[]}
+  },
+  "service-calendar-exceptions": {
+    "case":{"differences":{"2027-01-11":{"active":["H","W"],"surplus":["W1","W2"],"missing":[]}},"matching_dates":["2027-01-04","2027-01-18"]},
+    "control":{"differences":{},"matching_dates":["2027-01-04","2027-01-11","2027-01-18","2027-01-25"]}
+  },
+  "table-header-paths": {
+    "case":{"mismatches":{"S7":{"value":18,"resolved":["North","2026","Rate"],"intended":["South","2026","Rate"]}},"manual_check":["N7","S7"]},
+    "control":{"mismatches":{},"manual_check":["N7","S7"]}
+  },
+  "headline-risk-baseline": {
+    "case":{"denominators":[10000,10000],"percent":[0.02,0.04],"change_per_10000":2.0,"percentage_points":0.02,"ratio":2.0},
+    "control":{"denominators":[5000,5000],"percent":[0.0,0.04],"change_per_10000":4.0,"percentage_points":0.04,"ratio":null},
+    "mismatched_windows":{"hold":"incomparable windows"}
+  },
+  "kitchen-loss-profile": {
+    "case":{"meals":200,"kg_per_100":{"spoilage":1.0,"preparation":2.0,"plate":0.5},"largest":["preparation"],"excluded":[["unweighed",2,"L"]]},
+    "control":{"meals":200,"kg_per_100":{"spoilage":1.0,"preparation":1.0,"plate":1.0},"largest":["spoilage","preparation","plate"],"excluded":[["missing-weighing",30,"meals"]]}
+  }
+}

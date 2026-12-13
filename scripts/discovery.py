@@ -251,6 +251,9 @@ Agree on inputs, deliverable, instructions and stop conditions with the reviewer
     description = (
         f"{title.rstrip('.')}. {kind} with {count(len(stages), 'stage')}, human review and a fictional case."
     )
+    practice = ""
+    if scenarios[0]["id"] == "practice-" + wid:
+        practice = f'<p>{link(f"practice/{wid}.json", "Open the case and control inputs (JSON)")}</p>'
     body = f"""<p class="eyebrow">{kind} · Reference only</p>
 <h1>{escape(title)}</h1>{also}
 <p class="actions">{link(f"index.html#{wid}", "Open in Yople")} {link(data, "Workflow JSON")}
@@ -263,7 +266,7 @@ Role links open JSON charters.</p>
 {controls(card)}
 <section class="case"><h2>Try a fictional case</h2><p>{escape(card["case"])}</p>
 <p>What can you conclude, what is missing and who should check it?</p>
-{link("answers/" + wid + ".json", "Open answer key (JSON)")}</section>"""
+{practice}{link("answers/" + wid + ".json", "Open answer key (JSON)")}</section>"""
     return page(root, trail, data, description, body)
 
 
@@ -338,6 +341,10 @@ def workflow_text(root, card):
     if card.get("references"):
         lines += ["", "Supporting references", *["- " + url for url in card["references"]]]
     lines += ["", "Fictional case — " + card["case"]]
+    if card["scenarios"][0]["id"] == "practice-" + wid:
+        lines += ["", f"[Case and control inputs (JSON)]({root}practice/{wid}.json)",
+                  "Compare the outcomes before checking the answer. For an offline replay, "
+                  f"extract [Yople]({root}yople.zip) and run `python3 check_practice.py` in Yople/."]
     return "\n".join(lines)
 
 

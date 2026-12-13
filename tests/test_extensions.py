@@ -15,13 +15,14 @@ class ExtensionTests(unittest.TestCase):
         old = read(ROOT / "data/index.json")
         index = read(DIST / "index.json")
         pilots = read(ROOT / "data/pilot.json")
+        practice = read(ROOT / "data/practice.json")
         for kind in ("workflows", "answers"):
             current = {r["id"]: r for r in index[kind]}
-            self.assertEqual(len(current), 171)
+            self.assertEqual(len(current), 181)
             for row in old[kind]:
                 self.assertEqual(row, current.pop(row["id"]))
-            self.assertEqual(set(current), {p["id"] for p in pilots})
-        for p in pilots:
+            self.assertEqual(set(current), {p["id"] for p in pilots + practice})
+        for p in pilots + practice:
             card = read(DIST / "workflows" / (p["id"] + ".json"))
             answer = read(DIST / "answers" / (p["id"] + ".json"))
             self.assertNotIn("answer", card)
@@ -29,9 +30,28 @@ class ExtensionTests(unittest.TestCase):
             self.assertEqual(card["references"], p["references"])
             self.assertNotEqual(card["id"], card["nearest_id"])
 
+    def test_practice_sources_and_examples(self):
+        index = read(DIST / "index.json")
+        self.assertEqual(index["extensions"], read(DIST / "departments.json")["extensions"])
+        self.assertEqual([url.rsplit("/", 1)[1] for url in index["extensions"]], ["pilot.md", "practice.md"])
+        earlier = {r["id"] for r in read(ROOT / "data/index.json")["workflows"]}
+        earlier.update(r["id"] for r in read(ROOT / "data/pilot.json"))
+        inputs = read(DIST / "practice/inputs.json")
+        self.assertEqual(len(inputs), 10)
+        for wid, examples in inputs.items():
+            with self.subTest(workflow=wid):
+                card = read(DIST / f"workflows/{wid}.json")
+                self.assertEqual(card["source"], index["extensions"][1])
+                self.assertIn(card["nearest_id"], earlier)
+                self.assertGreaterEqual(len(set(card["references"])), 2)
+                path = f"practice/{wid}.json"
+                self.assertEqual(read(DIST / path), {"workflow": wid, "examples": examples})
+                for ext in ("html", "md"):
+                    self.assertIn(path, (DIST / f"workflows/{wid}.{ext}").read_text())
+
     def test_machine_catalog(self):
         rows = read(DIST / "library.json")["records"]
-        self.assertEqual(len(rows), 257)
+        self.assertEqual(len(rows), 267)
         self.assertEqual(len({r["url"] for r in rows}), len(rows))
         self.assertEqual(len({r["path"] for r in rows}), len(rows))
         for row in rows:
@@ -49,7 +69,9 @@ class ExtensionTests(unittest.TestCase):
     def test_packaging(self):
         with ZipFile(DIST / "yople.zip") as z:
             self.assertNotIn("Yople/pilot.json", z.namelist())
-            for path in ("compose.py", "next_tasks.py", "check_examples.py", "library.json",
+            self.assertNotIn("Yople/practice.json", z.namelist())
+            for path in ("practice/inputs.json", "answers/practice.json", "check_practice.py",
+                         "practice/README.md", "compose.py", "next_tasks.py", "check_examples.py", "library.json",
                          "graphs/harvest-network.json", "answers/controls.json", "yople-skill.zip"):
                 self.assertEqual(z.read("Yople/" + path), (DIST / path).read_bytes())
         with ZipFile(DIST / "yople-skill.zip") as z:

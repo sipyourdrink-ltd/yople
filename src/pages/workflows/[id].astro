@@ -98,6 +98,15 @@ const procedures = [...new Set(scenarios.map(s => s.sop).filter(Boolean))];
 
     <div class="exercise">
       <Practice client:visible id={card.id} example={card.case} />
+      {primary.id === `practice-${id}` && (
+        <section class="replay" aria-labelledby="replay">
+          <h3 id="replay">Replay the case</h3>
+          <p>Compare the <a href={`/practice/${id}.json`}>case and control inputs (JSON)</a>.
+            Which change affects your conclusion?</p>
+          <p>To check all ten exercises offline, extract the <a href="/yople.zip">library ZIP</a> and run
+            {' '}<code>python3 check_practice.py</code> in the Yople folder.</p>
+        </section>
+      )}
     </div>
 
     {others.length > 0 && (
@@ -128,7 +137,7 @@ const procedures = [...new Set(scenarios.map(s => s.sop).filter(Boolean))];
         <div><dt>File SHA-256</dt><dd><code>{card.sha256}</code></dd></div>
         <div><dt>Plan hash</dt><dd><code>{card.plan_hash}</code></dd></div>
       </dl>
-      <a href={card.source}>{card.references ? "Read the pilot notes on GitHub" : "View the source revision on GitHub"}</a>
+      <a href={card.source}>{card.references ? "Read the exercise notes on GitHub" : "View the source revision on GitHub"}</a>
     </details>
   </article>
 </Layout>
@@ -145,6 +154,8 @@ const procedures = [...new Set(scenarios.map(s => s.sop).filter(Boolean))];
   a { color: var(--accent); text-underline-offset: .2em; }
   a:hover { text-decoration-thickness: 2px; }
   :is(a, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .replay { margin-top: 1.25rem; }
+  .replay p { margin-top: .5rem; }
   .trail, .actions, .byline, .procedures {
     display: flex;
     flex-wrap: wrap;

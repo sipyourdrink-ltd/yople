@@ -54,7 +54,7 @@ test("Hosted pages, legacy URLs and referenced files via the production Worker",
   }
   const sitemap = await (await get("/sitemap.xml")).text();
   const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]);
-  assert.equal(urls.length, 302);
+  assert.equal(urls.length, 312);
   assert.deepEqual(urls.sort(), [...pages.keys()].map(path => host + path).sort());
   const links = new Map();
   const assets = new Set();
@@ -65,7 +65,7 @@ test("Hosted pages, legacy URLs and referenced files via the production Worker",
     return [plain(gap), plain(check)];
   });
 
-  await t.test("302 canonical HTML responses, static headings and clean local links", async () => {
+  await t.test("312 canonical HTML responses, static headings and clean local links", async () => {
     for (const [path, file] of pages) {
       const response = await get(path);
       assert.equal(response.status, 200, path);
