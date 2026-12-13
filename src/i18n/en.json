@@ -34,6 +34,8 @@
     "lede": "Choose a workflow or build a team. See who does what, what to check and when to stop.",
     "totals": "Library totals",
     "alt": "Alice and a circle of birds listen as the Mouse presents a two-branch workflow.",
+    "suggest": "Suggest a workflow",
+    "suggestNote": "Describe the task in a public GitHub issue. Leave out client data and private documents.",
     "noscript": "Search needs JavaScript. All records are available in the",
     "directory": "department directory"
   },

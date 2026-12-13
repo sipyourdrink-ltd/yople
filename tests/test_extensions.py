@@ -22,7 +22,7 @@ class ExtensionTests(unittest.TestCase):
         teamwork = [dict(row, answer=team_keys[row["id"]]) for row in read(ROOT / "data/teamwork.json")]
         for kind in ("workflows", "answers"):
             current = {r["id"]: r for r in index[kind]}
-            self.assertEqual(len(current), 221)
+            self.assertEqual(len(current), 224)
             for row in old[kind]:
                 self.assertEqual(row, current.pop(row["id"]))
             self.assertEqual(set(current), {p["id"] for p in pilots + practice + fieldwork + teamwork})
@@ -55,7 +55,7 @@ class ExtensionTests(unittest.TestCase):
 
     def test_machine_catalog(self):
         rows = read(DIST / "library.json")["records"]
-        self.assertEqual(len(rows), 307)
+        self.assertEqual(len(rows), 310)
         self.assertEqual(len({r["url"] for r in rows}), len(rows))
         self.assertEqual(len({r["path"] for r in rows}), len(rows))
         for row in rows:

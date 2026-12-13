@@ -249,3 +249,21 @@ A corrected internal guide has circulated through several channels. Obtain the t
 Compare each final tag with the target tag. Produce distinct lists for stale destinations and channels with no observed send. A channel reconciliation for the document controller. The controller checks acknowledgments and decides whether to contact anyone. No recall or message is sent.
 
 Reconstructs the final state of repeated deliveries and missing channels rather than determining which derivative documents a revision affects.
+
+### Find breaks in the library shelf order
+
+A volunteer reads a short run of book IDs from left to right. The local shelf guide gives the full order. Keep that order even when the labels look numeric. Stop if an ID repeats in either list, a sampled ID is absent from the guide or the reading covers fewer than two books.
+
+Write the guide position under each book in the sample. For each pair of neighbors where the right position is lower, record the left book's position in the sample, starting at one. A gap in the ranks is allowed. Give the library lead a list of positions to read again. Leave the shelf untouched.
+
+### Check museum accession labels before printing
+
+The registrar has supplied a complete list of issued pairs for each participating register. Read each draft as an object ID, register and proposed label. Treat every label as an exact string and preserve leading zeros. Stop if a register has no issued rows in the exercise, an issued pair repeats or one object has multiple drafts.
+
+List the objects whose proposed pair is already issued. Separately list all objects sharing a draft pair, including the first claimant. Sort each list by object ID. The lists may overlap. The registrar decides whether to request replacement labels. Do not print, reserve or issue anything.
+
+### Trace inherited archive filing codes
+
+An archivist checks draft labels for uncoded folders. Each row gives a folder ID, its parent and an optional filing code. A null parent marks the single root. A null code means the folder inherits a code. The root must have a code. Stop on a repeated folder, missing parent or cycle anywhere in the tree. Also stop if a proposal repeats a target or names an unknown or already coded folder.
+
+For each proposal, walk toward the root until the first assigned filing code. If it differs from the proposed text, record the target folder, the ancestor supplying the code and that code. Sort discrepancies by target ID. The archivist confirms the classification convention before changing anything. This exercise covers retrieval labels only.

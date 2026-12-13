@@ -4,11 +4,11 @@ import test from "node:test";
 import { createSearch } from "../shared/search.mjs";
 
 const entry = (id, title, kind = "workflow") => ({ id, title, kind });
-const blue = entry("tulip", "Azure");
-const red = entry("iris", "Coral");
-const green = entry("fern", "Green");
+const blue = entry("tulip", "Together");
+const red = entry("iris", "Names");
+const green = entry("fern", "Between");
 const suggestion = entry("delta", "Folder collision");
-const ask = "Compare azure coral green папки совпадение";
+const ask = "Compare between names together папки совпадение";
 
 test("partial additions preserve original order, stop at three and abstain on ties", () => {
   const find = records => createSearch(records)(ask);
@@ -27,7 +27,7 @@ test("deduplicate by type and ID, respect filters and leave exact lookup alone",
   assert.deepEqual(find(ask).rows, [blue,peer]);
   assert.deepEqual(find(ask, row => row.kind === "workflow").rows, [blue]);
   assert.deepEqual(find(blue.id), {rows:[peer,blue]});
-  const strong = entry("sun","Azure folder collision");
+  const strong = entry("sun","Together folder collision");
   assert.deepEqual(createSearch([strong])(ask).rows, [strong]);
   assert.deepEqual(createSearch([suggestion])("folder collision"), {rows:[suggestion]});
 });
@@ -60,4 +60,18 @@ test("object overlap needs a comparison and transaction cues veto additional sug
 test("a generic comparison of related objects does not imply a procedure", () => {
   const find = createSearch([entry("storage","File folder")]);
   assert.deepEqual(find("Сравнить файлы и папки по размеру").rows, []);
+});
+
+test("an unknown requested output precludes an added hint", () => {
+  const find = createSearch([suggestion]);
+  for (const output of ["телефоны", "адреса", "тарифы", "zzyyxx"]) {
+    const question = "Сравнить две папки на совпадение имен " + output;
+    assert.deepEqual(find(question).rows, []);
+  }
+});
+
+test("a quantity question with an ambiguous price verb stays unresolved", () => {
+  const find = createSearch([entry("sample", "Shelf order break")]);
+  assert.deepEqual(find("Проверить неверный порядок книг на полке").rows.map(row => row.id), ["sample"]);
+  assert.deepEqual(find("Сколько стоят книги на полке в неверном порядке").rows, []);
 });

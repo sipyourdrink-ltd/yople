@@ -118,5 +118,17 @@
   "revision-distribution-recall": {
     "gap": "The desk is stale while print has no delivery evidence. The portal is current.",
     "check": "A final R3 to both desk and print clears both lists. A send log still cannot establish receipt."
+  },
+  "shelf-order-breaks": {
+    "gap": "The ranks run 2, 1, 6, 4. The decreases begin at positions 1 and 3.",
+    "check": "In the control the ranks increase from 1 to 2 to 4 to 6. Skips are allowed."
+  },
+  "accession-label-reuse": {
+    "gap": "A reuses Maps 07. B and E share the unissued Maps label 08. Prints 07 and Maps 7 are separate labels.",
+    "check": "Moving A to Maps 09 and E to Maps 10 leaves each object with a distinct unissued pair."
+  },
+  "archive-folder-filing": {
+    "gap": "Drawers has no code. Maps supplies GEO before the walk reaches the broader GEN code at Fonds.",
+    "check": "The draft for Box matches its closest coded ancestor once the proposed label changes to GEO."
   }
 }

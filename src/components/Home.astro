@@ -31,6 +31,19 @@ const totals = [
     </figure>
   </section>
   <QuickStart client:load labels={quick} guide={entryURL(lang,true)}/>
+  <div class="library-heading">
+    <h2>{search.directory}</h2>
+    <div class="suggestion">
+      <a href="https://github.com/sipyourdrink-ltd/yople/issues/new?template=suggest-workflow.yml"
+         aria-describedby="suggest-note" hreflang="en" rel="noreferrer">
+        {home.suggest}
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </a>
+      <p id="suggest-note">{home.suggestNote}</p>
+    </div>
+  </div>
   <noscript><p>{home.noscript} <a href="/departments" hreflang="en">{home.directory}</a>.</p></noscript>
   <Directory client:load {items} {snapshot} labels={search} {lang} {departments}/>
   <script>
@@ -43,3 +56,25 @@ const totals = [
     }
   </script>
 </Layout>
+
+<style>
+  .library-heading, .suggestion, .suggestion a { display:flex; align-items:center; }
+  .library-heading { justify-content:space-between; gap:1rem; margin-bottom:.5rem; }
+  .library-heading h2 { margin:0; font-size:1.65rem; }
+  .suggestion { flex-direction:row-reverse; gap:1rem; }
+  .suggestion a {
+    min-height:44px; padding:.5rem .85rem; gap:.45rem; border:1px solid currentColor;
+    border-radius:5px; font-size:.9rem; font-weight:550; text-decoration:none;
+  }
+  .suggestion a:hover { background:var(--wash); text-decoration:underline; }
+  .suggestion svg { flex:none; }
+  .suggestion p { margin:0; max-width:24rem; text-align:right; text-wrap:balance; color:var(--muted); font-size:.86rem; }
+  @media (max-width:960px) {
+    .library-heading { align-items:flex-start; flex-direction:column; gap:.75rem; margin-bottom:1.25rem; }
+    .suggestion { flex-direction:row; }
+    .suggestion p { text-align:left; }
+  }
+  @media (max-width:680px) {
+    .suggestion { align-items:flex-start; flex-direction:column; gap:.4rem; }
+  }
+</style>

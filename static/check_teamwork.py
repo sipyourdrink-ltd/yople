@@ -373,7 +373,61 @@ def circulation(current, sends, required):
     return result(bool(late or absent), stale_channels=late, never_sent=absent)
 
 
+def shelf_breaks(reference, observed):
+    order = unique(reference)
+    require(unique(observed) <= order and len(observed) >= 2)
+    rank = {key: i for i, key in enumerate(reference)}
+    breaks = [i for i, (a, b) in enumerate(zip(observed, observed[1:]), 1) if rank[a] > rank[b]]
+    return result(bool(breaks), break_after=breaks)
+
+
+def accession_reuse(issued, drafts):
+    taken = set(table(issued, label, label))
+    require(len(taken) == len(issued))
+    registers = {book for book, _ in taken}
+    proposed = {}
+    for item, book, code in table(drafts, label, label, label):
+        require(item not in proposed and book in registers)
+        proposed[item] = (book, code)
+    counts = Counter(proposed.values())
+    used = sorted(item for item, pair in proposed.items() if pair in taken)
+    shared = sorted(item for item, pair in proposed.items() if counts[pair] > 1)
+    return result(bool(used or shared), already_issued=used, shared_drafts=shared)
+
+
+def folder_filing(folders, proposals):
+    def optional(value):
+        return None if value is None else label(value)
+
+    tree = {}
+    for folder, parent, code in table(folders, label, optional, optional):
+        require(folder not in tree)
+        tree[folder] = (parent, code)
+    roots = [k for k, (p, _) in tree.items() if p is None]
+    require(len(roots) == 1 and tree[roots[0]][1] is not None)
+    # Validate every branch, including branches outside the proposed labels.
+    for node in tree:
+        seen = set()
+        while node is not None:
+            require(node in tree and node not in seen)
+            seen.add(node)
+            node = tree[node][0]
+    differences = []
+    for folder, proposed in sorted(pairs(proposals).items()):
+        require(folder in tree and tree[folder][1] is None)
+        source = tree[folder][0]
+        while tree[source][1] is None:
+            source = tree[source][0]
+        code = tree[source][1]
+        if proposed != code:
+            differences.append([folder, source, code])
+    return result(bool(differences), differences=differences)
+
+
 CHECKS = {
+    "shelf-order-breaks": shelf_breaks,
+    "accession-label-reuse": accession_reuse,
+    "archive-folder-filing": folder_filing,
     "jira-ticket-blocker-cycle": blockers,
     "ticket-reproduction-window": versions,
     "section-review-expiry": sections,

@@ -44,6 +44,9 @@ The [task statements](https://www.onetcenter.org/dl_files/database/db_31_0_csv/t
 | [Measure peak projector demand across simultaneous sessions](https://yople.org/workflows/projector-overlap) | 13-1121.00 / 1215 | 4.A.4.b.1.e.5 | Activity |
 | [Identify the first session that exceeds a running order](https://yople.org/workflows/agenda-timebox) | 13-1121.00 / 1213 | 4.A.2.b.2.h.2 | Activity |
 | [Find channels that reverted to an obsolete document](https://yople.org/workflows/revision-distribution-recall) | 27-3042.00 / 3975 | 4.A.4.b.4.j.20 | Theme |
+| [Find breaks in the library shelf order](https://yople.org/workflows/shelf-order-breaks) | 43-4121.00 / 2645 | 4.A.2.a.2.b.6 | Activity |
+| [Check museum accession labels before printing](https://yople.org/workflows/accession-label-reuse) | 25-4012.00 / 1644 | 4.A.2.b.2.f.3 | Theme |
+| [Trace inherited archive filing codes](https://yople.org/workflows/archive-folder-filing) | 25-4011.00 / 7631 | 4.A.3.b.2.f.5, 4.A.3.b.6.l.2 | Theme |
 
 ## Full workshop prompts
 
@@ -286,3 +289,21 @@ A corrected internal guide has circulated through several channels. Obtain the t
 Compare each final tag with the target tag. Produce distinct lists for stale destinations and channels with no observed send. A channel reconciliation for the document controller. The controller checks acknowledgments and decides whether to contact anyone. No recall or message is sent.
 
 Reconstructs the final state of repeated deliveries and missing channels rather than determining which derivative documents a revision affects.
+
+### Find breaks in the library shelf order
+
+A volunteer reads a short run of book IDs from left to right. The local shelf guide gives the full order. Keep that order even when the labels look numeric. Stop if an ID repeats in either list, a sampled ID is absent from the guide or the reading covers fewer than two books.
+
+Write the guide position under each book in the sample. For each pair of neighbors where the right position is lower, record the left book's position in the sample, starting at one. A gap in the ranks is allowed. Give the library lead a list of positions to read again. Leave the shelf untouched.
+
+### Check museum accession labels before printing
+
+The registrar has supplied a complete list of issued pairs for each participating register. Read each draft as an object ID, register and proposed label. Treat every label as an exact string and preserve leading zeros. Stop if a register has no issued rows in the exercise, an issued pair repeats or one object has multiple drafts.
+
+List the objects whose proposed pair is already issued. Separately list all objects sharing a draft pair, including the first claimant. Sort each list by object ID. The lists may overlap. The registrar decides whether to request replacement labels. Do not print, reserve or issue anything.
+
+### Trace inherited archive filing codes
+
+An archivist checks draft labels for uncoded folders. Each row gives a folder ID, its parent and an optional filing code. A null parent marks the single root. A null code means the folder inherits a code. The root must have a code. Stop on a repeated folder, missing parent or cycle anywhere in the tree. Also stop if a proposal repeats a target or names an unknown or already coded folder.
+
+For each proposal, walk toward the root until the first assigned filing code. If it differs from the proposed text, record the target folder, the ancestor supplying the code and that code. Sort discrepancies by target ID. The archivist confirms the classification convention before changing anything. This exercise covers retrieval labels only.

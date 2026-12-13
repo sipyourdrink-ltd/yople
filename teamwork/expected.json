@@ -500,5 +500,60 @@
     "hold": {
       "status": "hold"
     }
+  },
+  "shelf-order-breaks": {
+    "case": {
+      "status": "review",
+      "break_after": [
+        1,
+        3
+      ]
+    },
+    "control": {
+      "status": "match",
+      "break_after": []
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "accession-label-reuse": {
+    "case": {
+      "status": "review",
+      "already_issued": [
+        "A"
+      ],
+      "shared_drafts": [
+        "B",
+        "E"
+      ]
+    },
+    "control": {
+      "status": "match",
+      "already_issued": [],
+      "shared_drafts": []
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "archive-folder-filing": {
+    "case": {
+      "status": "review",
+      "differences": [
+        [
+          "Box",
+          "Maps",
+          "GEO"
+        ]
+      ]
+    },
+    "control": {
+      "status": "match",
+      "differences": []
+    },
+    "hold": {
+      "status": "hold"
+    }
   }
 }
