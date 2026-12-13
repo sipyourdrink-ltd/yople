@@ -1643,7 +1643,7 @@
       "https://yople.org/workflows/dataset-impact-lineage"
     ],
     "brief": {
-      "inputs": "The review-v1 allowlist of approved keys, a synthetic draft with an internal note, and the exact JSON text of a file staged for reviewers, including nested objects.",
+      "inputs": "The review-v1 allowlist of approved keys, a synthetic draft with an internal note, and the exact JSON text of a file staged for reviewers with a nested summary.",
       "deliverable": "A projection-check.json report with counts by error code, a SHA-256 digest of the staged text and a recommendation to hold or review the export.",
       "blocked_if": "the schema or input JSON is ambiguous, a required field is missing, a type or value is outside the schema, an extra field appears anywhere, or the export differs from the approved projection."
     },
@@ -1679,7 +1679,7 @@
     "completion_nodes": [
       "handoff"
     ],
-    "case": "The allowlist permits item (a synthetic S-number), summary.result (ready or hold) and summary.count (an integer from 0 to 100). The draft has item S7, result ready, count 2, and an internal mock annotation. A staged export includes the annotation under summary. The comparison file has only the three declared fields. The negative control supplies the string \"2\" as the count.",
+    "case": "The allowlist permits item (a synthetic S-number), summary.result (ready or hold) and summary.count (an integer from 0 to 100). The draft has item S7, result ready, count 2, and a mock annotation for the draft owner. A staged export has the annotation inside summary. The comparison file has only the three declared fields. The negative control supplies the string \"2\" as the count.",
     "search_topics": [
       "undeclared fields",
       "schema validation",
@@ -1707,8 +1707,8 @@
       "https://yople.org/workflows/parallel-work-scope-plan"
     ],
     "brief": {
-      "inputs": "A synthetic inventory of a parent folder and its subfolders. Each directory report includes regular object IDs, display names, snapshot and filter IDs and link flags.",
-      "deliverable": "A root-count-reconciliation.json report listing retained and redundant roots, excluded links and the distinct total without counting files twice.",
+      "inputs": "A synthetic inventory of a parent folder and its subfolders. Each directory report lists regular object IDs, display names, snapshot and filter IDs and link flags.",
+      "deliverable": "A root-count-reconciliation.json report listing retained and redundant roots, excluded links and the distinct total across all selected roots.",
       "blocked_if": "a root is a link, the parent graph is invalid or incomplete, snapshots or filters differ, or an admitted child's object IDs contradict the ancestor's coverage."
     },
     "stages": [
@@ -1726,7 +1726,7 @@
       {
         "id": "handoff",
         "role": "technical-supervisor",
-        "instruction": "Verify the retained roots, each redundant root's ancestor and the unique object total. Hold the result for the inventory owner if any claimed coverage disagrees. Keep the review inside the supplied metadata snapshot. Only the inventory owner can accept the count. Never traverse a live folder or change a file.",
+        "instruction": "Verify the retained roots, the ancestor of each redundant root and the unique object total. Hold the result for the inventory owner if a selected ancestor lacks any regular ID from the child report. Keep the review inside the supplied metadata snapshot. Only the inventory owner can accept the count. Never traverse a live folder or change a file.",
         "depends_on": [
           "reconcile-inventory-roots"
         ],
@@ -1741,7 +1741,7 @@
     "completion_nodes": [
       "handoff"
     ],
-    "case": "The synthetic intake requests B, A and C, where B is a child of A. A reports F1, F2 and F3. B reports F2 and F3. C reports F4. F1 and F4 share the same display name. An entry marked as a link is ignored. Compare with a request for A and C alone. In the negative control B reports F5, which is absent from A in the same snapshot and filter.",
+    "case": "The synthetic intake requests B, A and C, where B is a child of A. A reports F1, F2 and F3. B reports F2 and F3. C reports F4. F1 and F4 share the same display name. An entry marked as a link is ignored. Compare with a request for A and C alone. In the negative control B reports F5 but A has no F5 at that snapshot and filter.",
     "search_topics": [
       "overlapping directories",
       "вложенные каталоги",
