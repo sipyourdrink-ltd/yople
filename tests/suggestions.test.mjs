@@ -8,7 +8,7 @@ const blue = entry("tulip", "Azure");
 const red = entry("iris", "Coral");
 const green = entry("fern", "Green");
 const suggestion = entry("file-review", "Folder collision");
-const ask = "Azure coral green папки совпадение";
+const ask = "Compare azure coral green папки совпадение";
 
 test("partial additions preserve original order, stop at three and abstain on ties", () => {
   const find = records => createSearch(records)(ask);
@@ -39,6 +39,17 @@ test("do not expand shopping, rentals or editorial adjectives into unrelated pro
     "Хочу купить папки чтобы цвета совпадали",
     "Can I rent проекторы for several минут",
     "Where can we buy folders with matching labels and avoid clashes",
-    "Как подготовить редакционный календарь для рассылки"
+    "Как подготовить редакционный календарь для рассылки",
+    "Which venue has a free проектор for twenty минут",
+    "Как поменять название папки при совпадении имен",
+    "Где искать проектор на несколько минут",
+    "Сколько стоит сравнить две папки на совпадение имен"
   ]) assert.deepEqual(find(question).rows, [], question);
+});
+
+test("object overlap needs a comparison and transaction cues veto additional suggestions", () => {
+  const find = createSearch([suggestion]);
+  assert.deepEqual(find("У папки есть совпадение в журнале").rows, []);
+  assert.deepEqual(find("Сравнить две папки на совпадение имен").rows, [suggestion]);
+  assert.deepEqual(find("Сколько стоит сравнить две папки на совпадение имен").rows, []);
 });

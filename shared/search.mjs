@@ -84,12 +84,26 @@ revision редакция редакцию редакции редакций р�
 send рассыл разосла отправ
 obsolete outdated устар`.split("\n").map(line => line.split(" "));
 
-// Shared nouns are weak evidence when someone is shopping for goods or local services.
-const commercial = /^(?:buy|bought|shop|pric(?:e|ing)|cost|rent|hire|book(?:ing|ed)?$|reserv|purchas|deliver(?:ed|y)?$|nearby|store$|sale$|discount|coupon|sell|купи|купл|стоим|стоит|цена|цену|покуп|аренд|прокат|заказа|закаж|магазин|наличи|брони|заброни|достав|прода|скидк|расцен|поблизости)/u;
+// Require a comparison or discrepancy in the question itself. Objects, locations
+// and quantities alone cannot imply a request for an audit or a calculation.
+const checkIntent = [
+  "audit", "compare", "verify", "conflict", "different", "clash", "overlap", "independent", "first",
+  "провер", "свери", "сравн", "противореч", "различ", "отлич", "расход", "совпадут",
+  "блокир", "одновремен", "пересека", "впервые", "независим", "первоисточник",
+  "заново", "хватит", "останет", "устарев", "пропал", "добавить"
+];
+const transaction = [
+  "buy", "rent", "book", "reserv", "purchas", "price", "cost", "hire", "order", "shop",
+  "купи", "купл", "покуп", "стоит", "стоим", "аренд", "прокат", "заказа", "закаж",
+  "достав", "брони", "магазин", "прода", "курьер", "плату"
+];
+function containsPrefix(terms, prefixes) {
+  return prefixes.some(prefix => terms.some(term => term.startsWith(prefix)));
+}
 
 function supplement(partial, terms, pool) {
-  if (partial.length >= 3 || terms.some(term => commercial.test(term))) return;
-  const groups = cues.filter(group => group.some(prefix => terms.some(term => term.startsWith(prefix))));
+  if (partial.length >= 3 || !containsPrefix(terms, checkIntent) || containsPrefix(terms, transaction)) return;
+  const groups = cues.filter(group => containsPrefix(terms, group));
   if (groups.length < 2) return;
   let best, high = 1;
   for (const doc of pool) {
