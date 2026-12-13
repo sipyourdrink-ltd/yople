@@ -134,3 +134,47 @@ class TeamworkTests(unittest.TestCase):
             self.assertEqual(evaluate("syndicated-source-count",
                                       dict(fictional=True, reports=reports, roots=["x", "y"], minimum=1)),
                              {"status": "hold"})
+
+    def test_cli_rejects_ambiguous_data_and_nonfictional_holds(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            script = root / "check_teamwork.py"
+            script.write_bytes((DIST / script.name).read_bytes())
+            src, ref = "teamwork/inputs.json", "answers/teamwork.json"
+            for name in (src, ref):
+                (root / name).parent.mkdir()
+            for name, before, after in [
+                (src, '"fictional": true', '"fictional": false, "fictional": true'),
+                (ref, '"status": "review"', '"status": "match", "status": "review"'),
+                (src, '"hold": {', '"hold": {"bad": NaN, '),
+                (ref, '"hold": {', '"hold": {"bad": Infinity, '),
+                (src, '"hold": {"fictional": true', '"hold": {"fictional": false'),
+                (src, '"hold": {"fictional": true', '"hold": {"fictional": 1'),
+            ]:
+                for key in (src, ref):
+                    text = json.dumps(read(DIST / key), sort_keys=True)
+                    if key == name:
+                        self.assertIn(before, text)
+                        text = text.replace(before, after, 1)
+                    (root / key).write_text(text)
+                self.assert_cli_fails(script)
+            for replacement in (None, {}, {"fictional": True}):
+                inputs = read(DIST / src)
+                inputs["agenda-timebox"]["hold"] = replacement
+                (root / src).write_text(json.dumps(inputs))
+                self.assert_cli_fails(script)
+
+    def assert_cli_fails(self, script):
+        result = subprocess.run([sys.executable, "-B", str(script)], capture_output=True,
+                                text=True, timeout=10)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertNotIn("Traceback", result.stderr)
+        self.assertNotIn("Verified", result.stdout)
+
+    def test_ambiguous_location(self):
+        for key, field in [("translation-context-split", "uses"), ("figure-credit-match", "placements")]:
+            sample = self.cases[key]["control"]
+            repeated = dict(sample, **{field: sample[field] * 2})
+            self.assertEqual(evaluate(key, repeated), {"status": "hold"})
+        self.assertEqual(evaluate("nested-folder-alias", dict(fictional=True, paths=[r"one\two"])),
+                         {"status": "hold"})

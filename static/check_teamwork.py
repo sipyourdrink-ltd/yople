@@ -155,6 +155,7 @@ def flatten(paths):
     unique(paths)
     by_name = defaultdict(list)
     for path in paths:
+        require("\\" not in path)
         parts = path.split("/")
         require(all(p not in {"", ".", ".."} for p in parts))
         by_name[unicodedata.normalize("NFC", parts[-1]).casefold()].append(path)
@@ -211,7 +212,10 @@ def proofs(requests, observed):
 def terminology(glossary, uses):
     terms = mapping(glossary)
     issues = []
+    seen = set()
     for position, sense, rendering in table(uses, label, label, label):
+        require(position not in seen)
+        seen.add(position)
         require(sense in terms)
         if rendering != terms[sense]:
             issues.append(position)
@@ -240,7 +244,10 @@ def layout(free_depths, span, height):
 def credit(credits, placements):
     source = mapping(credits)
     mismatch = []
+    seen = set()
     for slot, figure, tag in table(placements, label, label, label):
+        require(slot not in seen)
+        seen.add(slot)
         require(figure in source)
         if source[figure] != tag:
             mismatch.append(slot)
@@ -409,17 +416,42 @@ def evaluate(slug, data):
         return {"status": "hold"}
 
 
+def strict_object(fields):
+    obj = dict(fields)
+    require(len(obj) == len(fields))
+    return obj
+
+
+def reject_number(_):
+    raise ValueError("Exercise values require integers")
+
+
+def load_cases(path):
+    return json.loads(path.read_bytes(), object_pairs_hook=strict_object,
+                      parse_constant=reject_number, parse_float=reject_number)
+
+
 def main():
     root = Path(__file__).resolve().parent
-    data = json.loads((root / "teamwork/inputs.json").read_bytes())
-    keys = json.loads((root / "answers/teamwork.json").read_bytes())
-    if set(data) != set(CHECKS) or data.keys() != keys.keys():
-        raise SystemExit("Unexpected exercise roster")
+    try:
+        data = load_cases(root / "teamwork/inputs.json")
+        keys = load_cases(root / "answers/teamwork.json")
+    except (OSError, ValueError, RecursionError) as error:
+        raise SystemExit("Unreadable or ambiguous exercise file") from error
+    for roster in (data, keys):
+        if not isinstance(roster, dict) or roster.keys() != CHECKS.keys():
+            raise SystemExit("Unexpected exercise roster")
+    statuses = {"case": "review", "control": "match", "hold": "hold"}
     for slug, cases in data.items():
-        if set(cases) != {"case", "control", "hold"} or cases.keys() != keys[slug].keys():
-            raise SystemExit(f"Unexpected variants for {slug}")
+        for group in (cases, keys[slug]):
+            if not isinstance(group, dict) or group.keys() != statuses.keys():
+                raise SystemExit(f"Unexpected variants for {slug}")
         for name, payload in cases.items():
-            if json.dumps(evaluate(slug, payload), sort_keys=True) != json.dumps(keys[slug][name], sort_keys=True):
+            if not isinstance(payload, dict) or payload.get("fictional") is not True:
+                raise SystemExit(f"Expected a fictional example for {slug}/{name}")
+            actual = evaluate(slug, payload)
+            if (actual["status"] != statuses[name] or payload.keys() != cases["case"].keys()
+                    or json.dumps(actual, sort_keys=True) != json.dumps(keys[slug][name], sort_keys=True)):
                 raise SystemExit(f"Mismatch for {slug}/{name}")
     print(f"Verified {len(data)} teamwork exercises and {3 * len(data)} fictional outcomes.")
 
