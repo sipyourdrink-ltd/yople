@@ -1419,5 +1419,275 @@
         ]
       ]
     }
+  },
+  "shelf-order-breaks": {
+    "case": {
+      "fictional": true,
+      "reference": [
+        "R2",
+        "R10",
+        "B4",
+        "G1",
+        "G3",
+        "G5"
+      ],
+      "observed": [
+        "R10",
+        "R2",
+        "G5",
+        "G1"
+      ]
+    },
+    "control": {
+      "fictional": true,
+      "reference": [
+        "R2",
+        "R10",
+        "B4",
+        "G1",
+        "G3",
+        "G5"
+      ],
+      "observed": [
+        "R2",
+        "R10",
+        "G1",
+        "G5"
+      ]
+    },
+    "hold": {
+      "fictional": true,
+      "reference": [
+        "R2",
+        "R10",
+        "B4",
+        "G1",
+        "G3",
+        "G5"
+      ],
+      "observed": [
+        "R10",
+        "R2",
+        "G5",
+        "G9"
+      ]
+    }
+  },
+  "accession-label-reuse": {
+    "case": {
+      "fictional": true,
+      "issued": [
+        [
+          "Maps",
+          "07"
+        ],
+        [
+          "Prints",
+          "20"
+        ]
+      ],
+      "drafts": [
+        [
+          "A",
+          "Maps",
+          "07"
+        ],
+        [
+          "B",
+          "Maps",
+          "08"
+        ],
+        [
+          "C",
+          "Prints",
+          "07"
+        ],
+        [
+          "D",
+          "Maps",
+          "7"
+        ],
+        [
+          "E",
+          "Maps",
+          "08"
+        ]
+      ]
+    },
+    "control": {
+      "fictional": true,
+      "issued": [
+        [
+          "Maps",
+          "07"
+        ],
+        [
+          "Prints",
+          "20"
+        ]
+      ],
+      "drafts": [
+        [
+          "A",
+          "Maps",
+          "09"
+        ],
+        [
+          "B",
+          "Maps",
+          "08"
+        ],
+        [
+          "C",
+          "Prints",
+          "07"
+        ],
+        [
+          "D",
+          "Maps",
+          "7"
+        ],
+        [
+          "E",
+          "Maps",
+          "10"
+        ]
+      ]
+    },
+    "hold": {
+      "fictional": true,
+      "issued": [
+        [
+          "Maps",
+          "07"
+        ],
+        [
+          "Prints",
+          "20"
+        ]
+      ],
+      "drafts": [
+        [
+          "A",
+          "Maps",
+          "07"
+        ],
+        [
+          "B",
+          "Maps",
+          "08"
+        ],
+        [
+          "C",
+          "Prints",
+          "07"
+        ],
+        [
+          "D",
+          "Maps",
+          "7"
+        ],
+        [
+          "E",
+          "Photos",
+          "08"
+        ]
+      ]
+    }
+  },
+  "archive-folder-filing": {
+    "case": {
+      "fictional": true,
+      "folders": [
+        [
+          "Fonds",
+          null,
+          "GEN"
+        ],
+        [
+          "Maps",
+          "Fonds",
+          "GEO"
+        ],
+        [
+          "Drawers",
+          "Maps",
+          null
+        ],
+        [
+          "Box",
+          "Drawers",
+          null
+        ]
+      ],
+      "proposals": [
+        [
+          "Box",
+          "GEN"
+        ]
+      ]
+    },
+    "control": {
+      "fictional": true,
+      "folders": [
+        [
+          "Fonds",
+          null,
+          "GEN"
+        ],
+        [
+          "Maps",
+          "Fonds",
+          "GEO"
+        ],
+        [
+          "Drawers",
+          "Maps",
+          null
+        ],
+        [
+          "Box",
+          "Drawers",
+          null
+        ]
+      ],
+      "proposals": [
+        [
+          "Box",
+          "GEO"
+        ]
+      ]
+    },
+    "hold": {
+      "fictional": true,
+      "folders": [
+        [
+          "Fonds",
+          null,
+          "GEN"
+        ],
+        [
+          "Maps",
+          "Fonds",
+          "GEO"
+        ],
+        [
+          "Drawers",
+          "Maps",
+          null
+        ],
+        [
+          "Box",
+          "Drawers",
+          null
+        ]
+      ],
+      "proposals": [
+        [
+          "Tray",
+          "GEN"
+        ]
+      ]
+    }
   }
 }

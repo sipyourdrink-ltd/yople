@@ -30,8 +30,8 @@ class TeamworkTests(unittest.TestCase):
         for group in ["pilot", "practice", "fieldwork"]:
             old.update(r["id"] for r in read(ROOT / f"data/{group}.json"))
         self.assertEqual(len(old), 191)
-        self.assertEqual(len(cards), 30)
-        self.assertEqual(len({r["delta"] for r in cards}), 30)
+        self.assertEqual(len(cards), 33)
+        self.assertEqual(len({r["delta"] for r in cards}), 33)
         self.assertEqual({r["id"] for r in cards}, CHECKS.keys())
         self.assertEqual(sources.keys(), CHECKS.keys())
         self.assertFalse(old.intersection(CHECKS))

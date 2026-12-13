@@ -1476,5 +1476,159 @@
     ],
     "nearest_id": "medtech-revision-propagation",
     "delta": "Detects reversions in delivery history."
+  },
+  {
+    "id": "shelf-order-breaks",
+    "title": "Library shelf order breaks",
+    "department": "heritage",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Local shelf order and a left-to-right sample of book IDs.",
+      "deliverable": "Positions to recheck on the shelf, numbered from one.",
+      "blocked_if": "either list repeats an ID, a sampled book is unknown or fewer than two books were sampled."
+    },
+    "stages": [
+      {
+        "id": "compare",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Rank each book by its position in the local list. Read the sample without sorting it. Record the left position of each neighboring pair whose ranks decrease. Ignore unsampled books. Stop if either list repeats an ID, a sampled book is unknown or fewer than two books were sampled.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "heritage-curator",
+        "depends_on": [
+          "compare"
+        ],
+        "instruction": "The library lead decides which pairs need a second reading. Leave the books in place.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send",
+          "legal-commitment",
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "The guide lists R2, R10, B4, G1, G3, G5. The shelf sample reads R10, R2, G5, G1. Where should the desk recheck the order?",
+    "references": [
+      "https://www.onetonline.org/link/details/43-4121.00"
+    ],
+    "nearest_id": "iiif-manifest-parity",
+    "delta": "Locate reversed neighbors in a partial shelf reading. Missing books outside the sample do not count as defects."
+  },
+  {
+    "id": "accession-label-reuse",
+    "title": "Museum accession label reuse",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Issued register and label pairs, plus draft object IDs with their proposed register and label.",
+      "deliverable": "Two lists of object IDs for the registrar, one for issued labels and one for shared drafts.",
+      "blocked_if": "a register lacks issued evidence, a recorded pair repeats or a draft object occurs twice."
+    },
+    "stages": [
+      {
+        "id": "compare",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Keep labels as exact strings, including leading zeros. Within each register, mark drafts that reuse an issued label. Separately mark every draft sharing a proposed label with another object. Sort each list by object ID. An object can appear in both. Stop if a register lacks issued evidence, a recorded pair repeats or a draft object occurs twice.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "data-steward",
+        "depends_on": [
+          "compare"
+        ],
+        "instruction": "The registrar decides whether to request new labels. Never issue a number or change the register.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "Maps has issued 07 and Prints has issued 20. A requests Maps 07, B and E request Maps 08, C requests Prints 07 and D requests Maps 7. Which objects need review in each list?",
+    "references": [
+      "https://www.onetonline.org/link/details/25-4012.00"
+    ],
+    "nearest_id": "identifier-roundtrip-loss",
+    "delta": "Check proposed numbers against existing and simultaneous claims within each register before any export or conversion."
+  },
+  {
+    "id": "archive-folder-filing",
+    "title": "Archive folder filing codes",
+    "department": "heritage",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "A folder tree with optional filing codes and proposed labels for uncoded folders.",
+      "deliverable": "A list of disputed folder labels with the source folder and inherited code.",
+      "blocked_if": "the tree lacks a single coded root, any branch loops or breaks, a folder or proposal repeats, or a proposed target is unknown or already coded."
+    },
+    "stages": [
+      {
+        "id": "compare",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Check the whole tree. From each proposed folder, walk up to the first ancestor with a filing code. Compare its exact code with the proposal. List only differences in folder ID order. Stop if the tree lacks a single coded root, any branch loops or breaks, a folder or proposal repeats, or a proposed target is unknown or already coded.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "heritage-curator",
+        "depends_on": [
+          "compare"
+        ],
+        "instruction": "The archivist checks local filing practice before relabeling. Leave the folders and catalog unchanged.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send",
+          "legal-commitment",
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "The root Fonds carries GEN. Series Maps under Fonds carries GEO. Drawers under Maps and Box under Drawers have no codes. The draft gives Box the code GEN. What should the archivist inspect?",
+    "references": [
+      "https://www.onetonline.org/link/details/25-4011.00"
+    ],
+    "nearest_id": "table-header-paths",
+    "delta": "Trace a single inherited filing code to the nearest coded ancestor across several folder levels. A more specific code overrides a broader one."
   }
 ]

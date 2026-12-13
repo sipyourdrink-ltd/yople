@@ -2,7 +2,7 @@
 
 **Your people. Human or otherwise.**
 
-An open library of **221 workflows, 50 roles, 16 operating procedures and 233 scenarios** across **32 departments**. Pick a task, see who owns each step, check what should stop the work and try a fictional case before giving it to a team. Use one file, keep a complete offline copy or connect an AI client.
+An open library of **224 workflows, 50 roles, 16 operating procedures and 236 scenarios** across **32 departments**. Pick a task, see who owns each step, check what should stop the work and try a fictional case before giving it to a team. Use one file, keep a complete offline copy or connect an AI client.
 
 [Browse Yople](https://yople.org/) · [Documentation](https://docs.yople.org/) · [Public API](https://api.yople.org/) · [Download ZIP](https://yople.org/yople.zip) · [API & MCP](https://yople.org/agents) · [Source and credits](ATTRIBUTION.md)
 
@@ -16,7 +16,7 @@ Try asking your assistant to find the Harvest Network graph, identify the first 
 
 The [second practice collection](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/practice.md) adds ten exercises with 22 reproducible outcomes. Try [identifier loss](https://yople.org/workflows/identifier-roundtrip-loss). Compare the [fictional records](https://yople.org/practice/identifier-roundtrip-loss.json) before and after a spreadsheet import. Can you find the two distinct identifiers that now look identical?
 
-The [small-team exercises](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/teamwork.md) cover 30 decisions with 90 fictional examples. Try a [Jira dependency loop](https://yople.org/workflows/jira-blocker-cycle), a [source independence check](https://yople.org/workflows/syndicated-source-count) or [section sign-off](https://yople.org/workflows/section-review-expiry). Each ends with a human handoff.
+The [small-team exercises](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/teamwork.md) cover 33 decisions with 99 fictional examples. Try a [shelf order check](https://yople.org/workflows/shelf-order-breaks), a [Jira dependency loop](https://yople.org/workflows/jira-ticket-blocker-cycle), a [source independence check](https://yople.org/workflows/syndicated-source-count) or [section sign-off](https://yople.org/workflows/section-review-expiry). Each ends with a human handoff.
 
 The [fieldwork collection](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/fieldwork.md) pairs each case with a corrected example and a reason to stop. Try a [photo crop](https://yople.org/workflows/reversible-photo-edit), a [storybook castle](https://yople.org/workflows/castle-concept-brief) or [Jira queue routing](https://yople.org/workflows/jira-intake-dry-run). Each works with fictional records offline.
 

@@ -14,6 +14,23 @@ const endpoint = "https://yople.org/mcp";
 const legacy = "2025-11-25", current = "2026-07-28";
 const ns = "io.modelcontextprotocol/";
 const headers = { "Content-Type": "application/json", Accept: "application/json, text/event-stream" };
+
+// Intern repeated JSON labels, IDs and URLs, including those inside raw file strings.
+// Escape literal tildes so every reference has exactly one decoding, with no I/O.
+function pack(data) {
+  const words = new Map();
+  const text = JSON.stringify(data).replace(/\\?"[\w.:/-]{2,}\\?"|~/g, word => {
+    if (word === "~") return "~~";
+    if (!words.has(word)) words.set(word, words.size);
+    return "~" + words.get(word) + ";";
+  });
+  const unpack = ([text, words]) => JSON.parse(text.replace(/~~|~(\d+);/g,
+    (match, i) => match === "~~" ? "~" : words[i]));
+  // Keep catalog text distinct from the default-export marker used by bundle.mjs.
+  const args = JSON.stringify([text, [...words.keys()]]).replaceAll("export default {", "export\\u0020default {");
+  return `(${unpack})(${args})`;
+}
+
 function bundle(read) {
   const index = JSON.parse(read("index.json"));
   assert.equal(index.version, 1);
@@ -42,10 +59,16 @@ function bundle(read) {
     assert.equal(digest(contents), r.sha256);
     if (r.kind !== "workflow") assets[r.path] = contents;
   }
-  const source = moduleText.replace(marker, () => JSON.stringify({ workflows, cards, records, snapshot, assets }));
+  const source = moduleText.replace(marker, () => pack({ workflows, cards, records, snapshot, assets }));
   assert(Buffer.byteLength(source) < 1200000, "Review bundle size");
   return { source, workflows, records };
 }
+
+const sample = { label: 'שלום, мир 🌱 ~0;~~ ~1;0 \\ "quoted" \n $& export default {', raw: '{"id":"same","ref":"same"}\n' };
+const packed = pack(sample);
+assert(!packed.includes("export default {"));
+assert.deepEqual((await import("data:text/javascript;base64," +
+  Buffer.from("export default " + packed).toString("base64"))).default, sample);
 
 const bundling = process.argv[2] === "--bundle";
 const dir = process.argv[bundling ? 3 : 2];

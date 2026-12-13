@@ -793,5 +793,78 @@
         "sha256": "46f0585c70f12c16a1da52fab3964499b536d5e64068e3dc0b223ffe278bc8b6"
       }
     ]
+  },
+  "shelf-order-breaks": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "use": "Original fictional comparison. Source identifiers trace the occupational context.",
+    "support": "activity",
+    "scope": "Reshelving under a local sort order",
+    "soc": "43-4121.00",
+    "task": "2645",
+    "dwa": [
+      "4.A.2.a.2.b.6"
+    ],
+    "sources": [
+      {
+        "url": "https://www.onetonline.org/link/details/43-4121.00",
+        "observed": "2026-12-13T15:02:10.766850+00:00",
+        "sha256": "ac6bf1b5ce98d5ee6f6911159297b5bec3fd6460e2e1d1e15b747ba51dbe36d6"
+      },
+      {
+        "url": "https://www.onetcenter.org/dictionary/31.0/csv/tasks_to_dwas.html",
+        "observed": "2026-12-13T15:02:11.023634+00:00",
+        "sha256": "46f0585c70f12c16a1da52fab3964499b536d5e64068e3dc0b223ffe278bc8b6"
+      }
+    ]
+  },
+  "accession-label-reuse": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "use": "Original fictional comparison. Source identifiers trace the occupational context.",
+    "support": "theme",
+    "scope": "Maintaining a collection register",
+    "soc": "25-4012.00",
+    "task": "1644",
+    "dwa": [
+      "4.A.2.b.2.f.3"
+    ],
+    "sources": [
+      {
+        "url": "https://www.onetonline.org/link/details/25-4012.00",
+        "observed": "2026-12-13T15:02:10.284118+00:00",
+        "sha256": "5947156b05ec16cdfeff8bcdd6fb1a12b2f09e9188998c8f0463fcac9f96fe4a"
+      },
+      {
+        "url": "https://www.onetcenter.org/dictionary/31.0/csv/tasks_to_dwas.html",
+        "observed": "2026-12-13T15:02:11.023634+00:00",
+        "sha256": "46f0585c70f12c16a1da52fab3964499b536d5e64068e3dc0b223ffe278bc8b6"
+      }
+    ]
+  },
+  "archive-folder-filing": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "use": "Original fictional comparison. Source identifiers trace the occupational context.",
+    "support": "theme",
+    "scope": "Organizing archival folders for retrieval",
+    "soc": "25-4011.00",
+    "task": "7631",
+    "dwa": [
+      "4.A.3.b.2.f.5",
+      "4.A.3.b.6.l.2"
+    ],
+    "sources": [
+      {
+        "url": "https://www.onetonline.org/link/details/25-4011.00",
+        "observed": "2026-12-13T15:02:10.424997+00:00",
+        "sha256": "e06455ae2eb1c0f2e47bbd33de23353d531571249eefcee81c068bbc34846870"
+      },
+      {
+        "url": "https://www.onetcenter.org/dictionary/31.0/csv/tasks_to_dwas.html",
+        "observed": "2026-12-13T15:02:11.023634+00:00",
+        "sha256": "46f0585c70f12c16a1da52fab3964499b536d5e64068e3dc0b223ffe278bc8b6"
+      }
+    ]
   }
 }
