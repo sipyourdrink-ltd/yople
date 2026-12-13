@@ -93,7 +93,10 @@ test("Agent exercise keywords reach REST and both MCP tools while topics remain 
       const workflows = await tool("search_workflows", {query, limit:3});
       const ids = response.items.map(row => row.id);
       assert.equal(ids[0], id);
-      assert.deepEqual(response.items[0], record);
+      const {path: recordPath, ...metadata} = record;
+      assert.equal(recordPath, "workflows/" + id + ".json");
+      assert.deepEqual(response.items[0], metadata);
+      assert.deepEqual(library.rows[0], record);
       for (const result of [library, workflows]) {
         assert.equal(result.snapshot, snapshot);
         assert.deepEqual(result.rows.map(row => row.id), ids);
