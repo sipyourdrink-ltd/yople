@@ -555,5 +555,56 @@
     "hold": {
       "status": "hold"
     }
+  },
+  "review-export-field-boundary": {
+    "case": {
+      "status": "review",
+      "disposition": "hold",
+      "sha256": "b312423ae444de1e28c334bebd91072a8826d44944c00c0116a354e04f926095",
+      "issues": {
+        "unexpected_field": 1
+      }
+    },
+    "control": {
+      "status": "match",
+      "disposition": "review-ready",
+      "sha256": "c9f4930ddf9fab44fbd8f02222dc75a2a8626c6b67c29993ad58623c10f8583e",
+      "issues": {}
+    },
+    "hold": {
+      "status": "hold",
+      "disposition": "hold",
+      "sha256": "669eeadd63ff79d53feb282383e680eef2c3b76cd464c622f48cd8f95b157b2d",
+      "issues": {
+        "invalid_value": 1
+      }
+    }
+  },
+  "inventory-root-overlap": {
+    "case": {
+      "status": "review",
+      "retained": [
+        "A",
+        "C"
+      ],
+      "redundant": {
+        "B": "A"
+      },
+      "excluded_links": 1,
+      "distinct_files": 4
+    },
+    "control": {
+      "status": "match",
+      "retained": [
+        "A",
+        "C"
+      ],
+      "redundant": {},
+      "excluded_links": 1,
+      "distinct_files": 4
+    },
+    "hold": {
+      "status": "hold"
+    }
   }
 }

@@ -39,13 +39,15 @@ def extend(root: Path, rows, *, collection="pilot"):
               "teamwork": NOTES + "teamwork.md"}[collection]
     index = read(root / "index.json")
     ids = {k: {row["id"] for row in index[k]} for k in ("workflows", "departments", "sops", "roles")}
-    require(len(rows) == (33 if collection == "teamwork" else 10), f"Incomplete {collection} collection")
+    require(len(rows) == (35 if collection == "teamwork" else 10), f"Incomplete {collection} collection")
     seen = set(ids["workflows"])
     for row in rows:
         wid = row["id"]
         require(re.fullmatch("[a-z0-9]+(?:-[a-z0-9]+)*", wid) and wid not in seen, wid)
+        # Within a collection, comparisons may only refer to a previously validated item.
+        comparisons = seen if collection == "teamwork" else ids["workflows"]
+        require(row["nearest_id"] in comparisons and row["delta"].strip(), wid)
         seen.add(wid)
-        require(row["nearest_id"] in ids["workflows"] and row["delta"].strip(), wid)
         require(row["department"] in ids["departments"] and row["sop"] in ids["sops"], wid)
         require(row["references"] and all(url.startswith("https://") for url in row["references"]), wid)
         require(all(row["brief"][k].strip() for k in ("inputs", "deliverable", "blocked_if")), wid)
@@ -68,6 +70,12 @@ def extend(root: Path, rows, *, collection="pilot"):
                     id=wid, scenarios=[scenario], case=row["case"], references=row["references"],
                     nearest_id=row["nearest_id"], delta=row["delta"],
                     plan_hash=hashlib.sha256(encode(plan)).hexdigest())
+        if "search_topics" in row:
+            topics = row["search_topics"]
+            require(isinstance(topics, list) and 0 < len(topics) <= 12
+                    and all(isinstance(t, str) and 0 < len(t.strip()) <= 60 for t in topics)
+                    and len(set(topics)) == len(topics), wid)
+            card["search_topics"] = topics
         for group, payload in (("workflows", card), ("answers", dict(row["answer"], id=wid))):
             path = f"{group}/{wid}.json"
             entry = dict(id=wid, path=path, sha256=save(root / path, payload))

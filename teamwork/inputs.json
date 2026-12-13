@@ -1689,5 +1689,265 @@
         ]
       ]
     }
+  },
+  "review-export-field-boundary": {
+    "case": {
+      "fictional": true,
+      "schema": "review-v1",
+      "draft": {
+        "item": "S7",
+        "summary": {
+          "result": "ready",
+          "count": 2,
+          "annotation": "mock"
+        }
+      },
+      "staged": "{\"item\":\"S7\",\"summary\":{\"result\":\"ready\",\"count\":2,\"annotation\":\"mock\"}}"
+    },
+    "control": {
+      "fictional": true,
+      "schema": "review-v1",
+      "draft": {
+        "item": "S7",
+        "summary": {
+          "result": "ready",
+          "count": 2,
+          "annotation": "mock"
+        }
+      },
+      "staged": "{\"item\":\"S7\",\"summary\":{\"result\":\"ready\",\"count\":2}}"
+    },
+    "hold": {
+      "fictional": true,
+      "schema": "review-v1",
+      "draft": {
+        "item": "S7",
+        "summary": {
+          "result": "ready",
+          "count": 2,
+          "annotation": "mock"
+        }
+      },
+      "staged": "{\"item\":\"S7\",\"summary\":{\"result\":\"ready\",\"count\":\"2\"}}"
+    }
+  },
+  "inventory-root-overlap": {
+    "case": {
+      "fictional": true,
+      "folders": [
+        [
+          "A",
+          null,
+          false
+        ],
+        [
+          "B",
+          "A",
+          false
+        ],
+        [
+          "C",
+          null,
+          false
+        ]
+      ],
+      "reports": [
+        {
+          "root": "B",
+          "snapshot": "T1",
+          "filter": "all-regular",
+          "entries": [
+            [
+              "F2",
+              "plan.txt",
+              false
+            ],
+            [
+              "F3",
+              "proof.txt",
+              false
+            ]
+          ]
+        },
+        {
+          "root": "A",
+          "snapshot": "T1",
+          "filter": "all-regular",
+          "entries": [
+            [
+              "F1",
+              "intro.txt",
+              false
+            ],
+            [
+              "F2",
+              "plan.txt",
+              false
+            ],
+            [
+              "F3",
+              "proof.txt",
+              false
+            ],
+            [
+              "L1",
+              "shortcut",
+              true
+            ]
+          ]
+        },
+        {
+          "root": "C",
+          "snapshot": "T1",
+          "filter": "all-regular",
+          "entries": [
+            [
+              "F4",
+              "intro.txt",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    "control": {
+      "fictional": true,
+      "folders": [
+        [
+          "A",
+          null,
+          false
+        ],
+        [
+          "B",
+          "A",
+          false
+        ],
+        [
+          "C",
+          null,
+          false
+        ]
+      ],
+      "reports": [
+        {
+          "root": "A",
+          "snapshot": "T1",
+          "filter": "all-regular",
+          "entries": [
+            [
+              "F1",
+              "intro.txt",
+              false
+            ],
+            [
+              "F2",
+              "plan.txt",
+              false
+            ],
+            [
+              "F3",
+              "proof.txt",
+              false
+            ],
+            [
+              "L1",
+              "shortcut",
+              true
+            ]
+          ]
+        },
+        {
+          "root": "C",
+          "snapshot": "T1",
+          "filter": "all-regular",
+          "entries": [
+            [
+              "F4",
+              "intro.txt",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    "hold": {
+      "fictional": true,
+      "folders": [
+        [
+          "A",
+          null,
+          false
+        ],
+        [
+          "B",
+          "A",
+          false
+        ],
+        [
+          "C",
+          null,
+          false
+        ]
+      ],
+      "reports": [
+        {
+          "root": "B",
+          "snapshot": "T1",
+          "filter": "all-regular",
+          "entries": [
+            [
+              "F2",
+              "plan.txt",
+              false
+            ],
+            [
+              "F5",
+              "late.txt",
+              false
+            ]
+          ]
+        },
+        {
+          "root": "A",
+          "snapshot": "T1",
+          "filter": "all-regular",
+          "entries": [
+            [
+              "F1",
+              "intro.txt",
+              false
+            ],
+            [
+              "F2",
+              "plan.txt",
+              false
+            ],
+            [
+              "F3",
+              "proof.txt",
+              false
+            ],
+            [
+              "L1",
+              "shortcut",
+              true
+            ]
+          ]
+        },
+        {
+          "root": "C",
+          "snapshot": "T1",
+          "filter": "all-regular",
+          "entries": [
+            [
+              "F4",
+              "intro.txt",
+              false
+            ]
+          ]
+        }
+      ]
+    }
   }
 }

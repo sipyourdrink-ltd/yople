@@ -1,7 +1,9 @@
 """Replay bounded fictional comparisons. No service calls, writes or approvals."""
 from collections import Counter, defaultdict
 from graphlib import CycleError, TopologicalSorter
+import hashlib
 import json
+import re
 from pathlib import Path
 import unicodedata
 
@@ -424,7 +426,112 @@ def folder_filing(folders, proposals):
     return result(bool(differences), differences=differences)
 
 
+def export_boundary(schema, draft, staged):
+    """Project only the fixed fields. Never echo staged keys, values or parse errors."""
+    require(schema == "review-v1" and type(draft) is dict and type(staged) is str)
+    require(0 < len(staged) <= 16384)
+    raw = staged.encode("utf-8")
+    digest = hashlib.sha256(raw).hexdigest()
+
+    def report(status, **issues):
+        return dict(status=status, disposition="review-ready" if status == "match" else "hold",
+                    sha256=digest, issues=issues)
+
+    try:
+        payload = json.loads(staged, object_pairs_hook=strict_object, parse_constant=reject_number)
+    except (ValueError, RecursionError):
+        return report("hold", ambiguous_json=1)
+
+    def valid(field, value):
+        if field == "item":
+            return type(value) is str and re.fullmatch(r"S[0-9]{1,8}", value)
+        if field == "result":
+            return value in ("ready", "hold")
+        return type(value) is int and 0 <= value <= 100
+
+    summary = draft.get("summary")
+    require(type(summary) is dict)
+    expected = {"item": draft["item"], "summary": {"result": summary["result"], "count": summary["count"]}}
+    require(valid("item", expected["item"]) and all(valid(k, v) for k, v in expected["summary"].items()))
+    issues = Counter()
+
+    def compare(actual, wanted):
+        if type(actual) is not dict:
+            issues["invalid_value"] += 1
+            return
+        for key in actual.keys() - wanted.keys():
+            issues["unexpected_field"] += 1
+        for key, reference in wanted.items():
+            if key not in actual:
+                issues["missing_field"] += 1
+            elif isinstance(reference, dict):
+                compare(actual[key], reference)
+            elif not valid(key, actual[key]):
+                issues["invalid_value"] += 1
+            elif actual[key] != reference:
+                issues["different_value"] += 1
+
+    compare(payload, expected)
+    if not issues:
+        return report("match")
+    return report("hold" if {"missing_field", "invalid_value"} & issues.keys() else "review", **issues)
+
+
+def inventory_overlap(folders, reports):
+    """Reconcile synthetic object identities. No paths are opened or followed."""
+    parents = {}
+    for row in sequence(folders):
+        require(type(row) is list and len(row) == 3)
+        root, parent, link = row
+        require(label(root) not in parents and link is False)
+        parents[root] = None if parent is None else label(parent)
+    ancestors = {}
+    for root in parents:
+        chain = []
+        current = parents[root]
+        while current is not None:
+            require(current in parents and current not in chain)
+            chain.append(current)
+            current = parents[current]
+        ancestors[root] = chain
+
+    files = {}
+    scope = set()
+    excluded = 0
+    for data in sequence(reports):
+        require(type(data) is dict and set(data) == {"root", "snapshot", "filter", "entries"})
+        scope.add((label(data["snapshot"]), label(data["filter"])))
+        root = label(data["root"])
+        require(root in parents and root not in files)
+        files[root] = set()
+        entries = data["entries"]
+        require(type(entries) is list and len(entries) <= 200)
+        for row in entries:
+            require(type(row) is list and len(row) == 3)
+            identity, name, link = row
+            label(identity)
+            label(name)
+            require(type(link) is bool)
+            if link:
+                excluded += 1
+            else:
+                files[root].add(identity)
+    require(len(scope) == 1)
+    redundant = {}
+    for root in sorted(files):
+        covering = [parent for parent in ancestors[root] if parent in files]
+        if covering:
+            require(all(files[root] <= files[parent] for parent in covering))
+            redundant[root] = covering[-1]
+    retained = sorted(files.keys() - redundant.keys())
+    objects = set().union(*(files[root] for root in retained))
+    return result(bool(redundant), retained=retained, redundant=redundant,
+                  excluded_links=excluded, distinct_files=len(objects))
+
+
 CHECKS = {
+    "review-export-field-boundary": export_boundary,
+    "inventory-root-overlap": inventory_overlap,
     "shelf-order-breaks": shelf_breaks,
     "accession-label-reuse": accession_reuse,
     "archive-folder-filing": folder_filing,

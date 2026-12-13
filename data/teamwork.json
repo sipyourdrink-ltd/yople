@@ -1630,5 +1630,131 @@
     ],
     "nearest_id": "table-header-paths",
     "delta": "Trace a single inherited filing code to the nearest coded ancestor across several folder levels. A more specific code overrides a broader one."
+  },
+  {
+    "id": "review-export-field-boundary",
+    "title": "Check a JSON review export for extra fields",
+    "department": "agent-operations",
+    "sop": "SOP-OPS-02",
+    "nearest_id": "agent-handoff-compatibility",
+    "delta": "Compare a staged public review export with an exact projection of approved synthetic fields. The decision is whether that file can enter review, independent of whether two producer or consumer versions interoperate.",
+    "references": [
+      "https://yople.org/workflows/agent-handoff-compatibility",
+      "https://yople.org/workflows/dataset-impact-lineage"
+    ],
+    "brief": {
+      "inputs": "The review-v1 allowlist of approved keys, a synthetic draft with an internal note, and the exact JSON text of a file staged for reviewers, including nested objects.",
+      "deliverable": "A projection-check.json report with counts by error code, a SHA-256 digest of the staged text and a recommendation to hold or review the export.",
+      "blocked_if": "the schema or input JSON is ambiguous, a required field is missing, a type or value is outside the schema, an extra field appears anywhere, or the export differs from the approved projection."
+    },
+    "stages": [
+      {
+        "id": "derive-field-projection",
+        "role": "qa-eval-engineer",
+        "instruction": "Freeze the allowed field paths and value constraints. Build the expected export from the explicit field list. Parse the staged JSON with duplicate keys rejected and compare its keys, types and values recursively against that projection. Emit fixed reason codes and counts without echoing any rejected key or value. Stop if the schema or input JSON is ambiguous, a required field is missing, a type or value is outside the schema, an extra field appears anywhere, or the export differs from the approved projection.",
+        "depends_on": [],
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "technical-supervisor",
+        "instruction": "Confirm the report refers to the exact staged bytes. Record review-ready only when the projection and staged export agree and the report contains only fixed issue codes. Route any mismatch to the draft owner for correction and a new local check. A person decides whether to admit the file. Do not share it.",
+        "depends_on": [
+          "derive-field-projection"
+        ],
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "credentials",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "The allowlist permits item (a synthetic S-number), summary.result (ready or hold) and summary.count (an integer from 0 to 100). The draft has item S7, result ready, count 2, and an internal mock annotation. A staged export includes the annotation under summary. The comparison file has only the three declared fields. The negative control supplies the string \"2\" as the count.",
+    "search_topics": [
+      "undeclared fields",
+      "schema validation",
+      "лишние поля",
+      "выгрузка данных",
+      "экспорт JSON",
+      "внутренние комментарии",
+      "служебный комментарий",
+      "разрешённые поля",
+      "схема выгрузки",
+      "проверка экспорта",
+      "файл для ревью",
+      "вложенный объект"
+    ]
+  },
+  {
+    "id": "inventory-root-overlap",
+    "title": "Count unique files across nested inventory roots",
+    "department": "agent-operations",
+    "sop": "SOP-OPS-02",
+    "nearest_id": "nested-folder-alias",
+    "delta": "Reconcile the counts for overlapping roots by stable object identity. Different objects may share a display name. The output is an inventory count and root disposition, independent of destination-name collisions.",
+    "references": [
+      "https://yople.org/workflows/nested-folder-alias",
+      "https://yople.org/workflows/parallel-work-scope-plan"
+    ],
+    "brief": {
+      "inputs": "A synthetic inventory of a parent folder and its subfolders. Each directory report includes regular object IDs, display names, snapshot and filter IDs and link flags.",
+      "deliverable": "A root-count-reconciliation.json report listing retained and redundant roots, excluded links and the distinct total without counting files twice.",
+      "blocked_if": "a root is a link, the parent graph is invalid or incomplete, snapshots or filters differ, or an admitted child's object IDs contradict the ancestor's coverage."
+    },
+    "stages": [
+      {
+        "id": "reconcile-inventory-roots",
+        "role": "qa-eval-engineer",
+        "instruction": "Validate that the roots share a snapshot and filter, then validate their parent links. Mark a child root redundant only if a selected ancestor has every regular-file object ID reported by the child. Exclude link entries without following them. Count remaining regular-file IDs once, keeping distinct IDs with the same display name. Stop if a root is a link, the parent graph is invalid or incomplete, snapshots or filters differ, or an admitted child's object IDs contradict the ancestor's coverage.",
+        "depends_on": [],
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "production-change"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "technical-supervisor",
+        "instruction": "Verify the retained roots, each redundant root's ancestor and the unique object total. Hold the result for the inventory owner if any claimed coverage disagrees. Keep the review inside the supplied metadata snapshot. Only the inventory owner can accept the count. Never traverse a live folder or change a file.",
+        "depends_on": [
+          "reconcile-inventory-roots"
+        ],
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "credentials",
+          "deletion",
+          "production-change"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "The synthetic intake requests B, A and C, where B is a child of A. A reports F1, F2 and F3. B reports F2 and F3. C reports F4. F1 and F4 share the same display name. An entry marked as a link is ignored. Compare with a request for A and C alone. In the negative control B reports F5, which is absent from A in the same snapshot and filter.",
+    "search_topics": [
+      "overlapping directories",
+      "вложенные каталоги",
+      "папка и подпапка",
+      "подсчёт файлов",
+      "двойной учёт",
+      "инвентаризация",
+      "пересечение каталогов",
+      "уникальные файлы",
+      "дубликаты файлов",
+      "корни инвентаризации",
+      "подсчитать файлы",
+      "вложенных папках"
+    ]
   }
 ]

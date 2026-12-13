@@ -74,3 +74,31 @@ test("Fieldwork search returns catalog records only. Evidence stays in the detai
   assert.deepEqual((await rest("search?q=" + absent)).items, []);
   assert.deepEqual((await tool("search_library", { query: absent })).rows, []);
 });
+
+test("Agent exercise keywords reach REST and both MCP tools while topics remain departments", async t => {
+  const path = "summaries/catalog.search.json";
+  t.mock.method(globalThis, "fetch", async url => {
+    assert.equal(url, "https://sipyourdrink-ltd.github.io/yople/" + path);
+    return new Response(readFileSync("dist/" + path));
+  });
+  for (const [id, terms] of [
+    ["review-export-field-boundary", ["undeclared fields", "лишние поля"]],
+    ["inventory-root-overlap", ["overlapping directories", "двойной учёт"]]
+  ]) {
+    const record = byId.get(id);
+    assert.deepEqual(record.topics, ["agent-operations"]);
+    for (const query of [id, ...terms]) {
+      const response = await rest("search?kind=workflow&limit=3&q=" + encodeURIComponent(query));
+      const library = await tool("search_library", {kind:"workflow", query, limit:3});
+      const workflows = await tool("search_workflows", {query, limit:3});
+      const ids = response.items.map(row => row.id);
+      assert.equal(ids[0], id);
+      assert.deepEqual(response.items[0], record);
+      for (const result of [library, workflows]) {
+        assert.equal(result.snapshot, snapshot);
+        assert.deepEqual(result.rows.map(row => row.id), ids);
+        assert.equal(result.fallback, response.fallback);
+      }
+    }
+  }
+});

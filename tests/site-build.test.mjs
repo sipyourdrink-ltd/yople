@@ -17,7 +17,9 @@ test("site build pins both links to the SHA supplied by Actions", () => {
     commit: github + "/commit/" + sha,
     notes: github + "/blob/" + sha + "/CHANGELOG.md",
   });
-  assert.match(read("CHANGELOG.md"), /^# .+\n\n## /);
+  const notes = read("CHANGELOG.md");
+  assert.match(notes, /^# .+\n\n(?:## |\*\*Since v)/);
+  assert(notes.includes("\n## v" + version + " · "));
   assert.equal(siteBuild({}), null);
   assert.equal(siteBuild({...env,GITHUB_REPOSITORY:"other/yople"}), null);
   for (const bad of [undefined, "", "main", "0".repeat(40), sha.slice(0,8), sha + "/main", "g".repeat(40)])

@@ -1,5 +1,9 @@
 # What’s new in Yople
 
+**Since v1.0.0 · 13 December 2026**
+
+- Check a [JSON export for undeclared fields](https://yople.org/workflows/review-export-field-boundary) before sending it for review, or [reconcile overlapping folder counts](https://yople.org/workflows/inventory-root-overlap) without opening a directory. The [current library](https://yople.org/yople.zip) has 226 workflows and 238 scenarios. Both exercises include fictional inputs, a control and a separate answer key.
+
 ## v1.0.0 · 13 December 2026
 
 - **Download a specific version.** Every stable release includes checksums, an offline library, the skill, a press kit and a data-only npm package. [See the verification guide](docs/releases.md).

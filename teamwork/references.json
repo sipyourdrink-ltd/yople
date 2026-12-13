@@ -866,5 +866,51 @@
         "sha256": "46f0585c70f12c16a1da52fab3964499b536d5e64068e3dc0b223ffe278bc8b6"
       }
     ]
+  },
+  "review-export-field-boundary": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "author": "Yople",
+    "support": "comparison",
+    "use": "Original synthetic exercise. The related Yople cards illustrate different decisions and provide no independent demand evidence.",
+    "sources": [
+      {
+        "publisher": "Yople",
+        "url": "https://yople.org/workflows/agent-handoff-compatibility",
+        "observed": "2026-12-13",
+        "sha256": "b461c76801260e1a0831de50298b49c35a1a18b0c13fbded3ec88157aae01b1d",
+        "supports": "Adjacent decision about version compatibility of an agent handoff."
+      },
+      {
+        "publisher": "Yople",
+        "url": "https://yople.org/workflows/dataset-impact-lineage",
+        "observed": "2026-12-13",
+        "sha256": "82a5b413e57ec533e5b1dcbb1fd30dd3446d7cd0fe418c5a048922ff0a7c7768",
+        "supports": "Related example about downstream meaning when a field changes."
+      }
+    ]
+  },
+  "inventory-root-overlap": {
+    "version": 1,
+    "exercise_license": "Apache-2.0",
+    "author": "Yople",
+    "support": "comparison",
+    "use": "Original synthetic exercise. The related Yople cards illustrate different decisions and provide no independent demand evidence.",
+    "sources": [
+      {
+        "publisher": "Yople",
+        "url": "https://yople.org/workflows/nested-folder-alias",
+        "observed": "2026-12-13",
+        "sha256": "709de28ba1b30cd2c82a8dd19c0ae3857279209dcd25a112f27ea9f4cfc4a7a9",
+        "supports": "Adjacent example about output filename collisions."
+      },
+      {
+        "publisher": "Yople",
+        "url": "https://yople.org/workflows/parallel-work-scope-plan",
+        "observed": "2026-12-13",
+        "sha256": "608a1fdac0b2b138baafb39f747b7af3b0edc4dd267b3f49cf5e382732089ec7",
+        "supports": "Related example about overlapping work assignments."
+      }
+    ]
   }
 }

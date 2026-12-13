@@ -267,3 +267,19 @@ List the objects whose proposed pair is already issued. Separately list all obje
 An archivist checks draft labels for uncoded folders. Each row gives a folder ID, its parent and an optional filing code. A null parent marks the single root. A null code means the folder inherits a code. The root must have a code. Stop on a repeated folder, missing parent or cycle anywhere in the tree. Also stop if a proposal repeats a target or names an unknown or already coded folder.
 
 For each proposal, walk toward the root until the first assigned filing code. If it differs from the proposed text, record the target folder, the ancestor supplying the code and that code. Sort discrepancies by target ID. The archivist confirms the classification convention before changing anything. This exercise covers retrieval labels only.
+
+## Two synthetic checks for agent teams
+
+The following exercises use original Yople scenarios. Their citations point to related catalog decisions for comparison. They do not establish occupational demand. Neither exercise needs access to an account, a real export or a filesystem.
+
+### Check a JSON review export for undeclared fields
+
+[Review the export](https://yople.org/workflows/review-export-field-boundary) by projecting only three values from a fictional draft. The fixed schema `review-v1` admits `item` (S followed by one to eight ASCII digits), `summary.result` (ready or hold) and `summary.count` (an integer from 0 through 100). The staged string represents at most 16,384 characters of JSON. Hash its exact UTF-8 bytes before comparing values. Key order and whitespace can change the digest without changing the comparison.
+
+The checker counts unexpected fields at each declared object boundary. An extra subtree counts once. A changed value or extra field calls for review and keeps the file on hold. A missing field, bad type, duplicate key or parse failure stops the comparison. Never include rejected names or values in the report. Even an exact match only admits a proposal for human review. There is no upload or approval step.
+
+### Count distinct files in overlapping parent and child folders
+
+[Reconcile the roots](https://yople.org/workflows/inventory-root-overlap) using a table of folder ID, parent ID (null at a root) and link flag. Each report supplies a selected root, snapshot, filter and rows of object ID, display name and link flag. Use only regular file identities. Count skipped link rows across all supplied reports without following any links. Repeated regular IDs count once, even across unrelated roots.
+
+Validate every folder relationship. Every selected ancestor must cover every regular ID reported by its selected descendants. Attribute each redundant root to its highest selected ancestor. Sort retained IDs. Flag redundant roots for the inventory owner. Hold on a linked folder, inconsistent coverage, incomplete graph, cycle, repeated report or mixed scope. The exercise never reads a real directory.

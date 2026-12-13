@@ -30,8 +30,8 @@ class TeamworkTests(unittest.TestCase):
         for group in ["pilot", "practice", "fieldwork"]:
             old.update(r["id"] for r in read(ROOT / f"data/{group}.json"))
         self.assertEqual(len(old), 191)
-        self.assertEqual(len(cards), 33)
-        self.assertEqual(len({r["delta"] for r in cards}), 33)
+        self.assertEqual(len(cards), 35)
+        self.assertEqual(len({r["delta"] for r in cards}), 35)
         self.assertEqual({r["id"] for r in cards}, CHECKS.keys())
         self.assertEqual(sources.keys(), CHECKS.keys())
         self.assertFalse(old.intersection(CHECKS))
@@ -40,6 +40,7 @@ class TeamworkTests(unittest.TestCase):
             public = read(DIST / f"workflows/{key}.json")
             info = sources[key]
             self.assertIn(public["nearest_id"], old)
+            old.add(key)
             self.assertEqual(public["mode"], "reference-only")
             self.assertEqual(public["version"], info["version"])
             self.assertEqual(public["completion_nodes"], ["handoff"])
@@ -48,11 +49,18 @@ class TeamworkTests(unittest.TestCase):
             self.assertTrue(first["instruction"].endswith("Stop if " + public["brief"]["blocked_if"]))
             self.assertTrue(last["instruction"] and last["approval_gates"])
             self.assertEqual(info["exercise_license"], "Apache-2.0")
-            self.assertIn(info["support"], ("activity", "theme"))
-            self.assertTrue(info["task"] and info["soc"] and info["dwa"])
             urls = [entry["url"] for entry in info["sources"]]
-            self.assertIn("tasks_to_dwas", urls[1])
-            self.assertEqual(public["references"], urls[:1] + urls[2:])
+            if key in {"review-export-field-boundary", "inventory-root-overlap"}:
+                self.assertEqual((info["support"], info["author"]), ("comparison", "Yople"))
+                self.assertEqual(public["references"], urls)
+                self.assertEqual(len(set(urls)), 2)
+                for url in urls:
+                    self.assertIn(url, {"https://yople.org/workflows/" + item for item in old - {key}})
+            else:
+                self.assertIn(info["support"], ("activity", "theme"))
+                self.assertTrue(info["task"] and info["soc"] and info["dwa"])
+                self.assertIn("tasks_to_dwas", urls[1])
+                self.assertEqual(public["references"], urls[:1] + urls[2:])
             for src in info["sources"]:
                 self.assertRegex(src["sha256"], "^[a-f0-9]{64}$")
                 self.assertTrue(src["url"].startswith("https://") and src["observed"])
