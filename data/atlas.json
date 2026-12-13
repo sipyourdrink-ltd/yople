@@ -5,21 +5,21 @@
     "department": "mobility",
     "sop": "SOP-OPS-02",
     "nearest_id": "interchange-minimum-replay",
-    "delta": "Compared with “Measure the margin on a promoted transit connection”, the decision here turns on seconds of imbalance. Mark the middle trip for retiming between its neighbours.",
+    "delta": "Compared with “Measure the margin on a promoted transit connection”, the decision here turns on seconds between the two headways. Mark the middle trip for retiming between its neighbours.",
     "references": [
       "https://github.com/MobilityData/gtfs-validator/blob/ccc306834c3e26568a691e8648075213a1aab3ef/README.md",
       "https://github.com/conveyal/gtfs-lib/blob/b657dfe7d7c75eacfbc165cf37c0c0ff3f8cd23e/README.md"
     ],
     "brief": {
       "inputs": "Transit timetables. Nonnegative integers up to 1000000000: first_departure, middle_departure, last_departure.",
-      "deliverable": "recover-bus-headway-regularity.json for the schedule planner with status and, when defined, variance in seconds of imbalance.",
+      "deliverable": "recover-bus-headway-regularity.json for the schedule planner with status and, when defined, variance in seconds between the two headways.",
       "blocked_if": "departures refer to different directions, a required value is absent or a numeric constraint fails."
     },
     "stages": [
       {
         "id": "measure",
         "role": "qa-eval-engineer",
-        "instruction": "Use only one dated service pattern in elapsed service-day seconds unless labeled otherwise. Require first_departure less than middle_departure less than last_departure. Compute abs(2 * middle_departure - first_departure - last_departure). Report seconds of imbalance. Stop if departures refer to different directions, a required value is absent or a numeric constraint fails.",
+        "instruction": "Use only one dated service pattern in elapsed service-day seconds unless labeled otherwise. Require first_departure less than middle_departure less than last_departure. Compute abs(2 * middle_departure - first_departure - last_departure). Report seconds between the two headways. Stop if departures refer to different directions, a required value is absent or a numeric constraint fails.",
         "depends_on": [],
         "timeout_seconds": 600,
         "approval_gates": [
@@ -117,13 +117,13 @@
     "brief": {
       "inputs": "Transit timetables. Nonnegative integers up to 1000000000: round_trip_s, layover_s, headway_s, vehicles.",
       "deliverable": "size-a-repeating-shuttle-fleet.json for the schedule planner with status and, when defined, variance in additional vehicles.",
-      "blocked_if": "the route interlines with another service, a required value is absent or a numeric constraint fails."
+      "blocked_if": "the route interlines or the round trip already includes layover, a required value is absent or a numeric constraint fails."
     },
     "stages": [
       {
         "id": "measure",
         "role": "qa-eval-engineer",
-        "instruction": "Use only one dated service pattern in elapsed service-day seconds unless labeled otherwise. Require headway_s greater than 0 and round_trip_s greater than 0. Compute max(0, (round_trip_s + layover_s + headway_s - 1) // headway_s - vehicles). Report additional vehicles. Stop if the route interlines with another service, a required value is absent or a numeric constraint fails.",
+        "instruction": "Use only one dated service pattern in elapsed service-day seconds unless labeled otherwise. Require headway_s greater than 0 and round_trip_s greater than 0. Compute max(0, (round_trip_s + layover_s + headway_s - 1) // headway_s - vehicles). Report additional vehicles. Stop if the route interlines or the round trip already includes layover, a required value is absent or a numeric constraint fails.",
         "depends_on": [],
         "timeout_seconds": 600,
         "approval_gates": [
@@ -1606,7 +1606,7 @@
     "department": "operations",
     "sop": "SOP-OPS-02",
     "nearest_id": "access-request-coverage",
-    "delta": "Compared with “A personal data access request spans archived and current systems”, the decision here turns on companion positions missing. Mark pairs needing adjacent inventory on the seating diagram.",
+    "delta": "Compared with “A personal data access request spans archived and current systems”, the decision here turns on companion positions missing. Flag the number of pairs needing adjacent inventory on the seating diagram.",
     "references": [
       "https://github.com/fossasia/open-event-server/blob/071d1595b4af5a711875706a8fd47ee2887656fe/README.md",
       "https://github.com/alfio-event/alf.io/blob/e91d2f011657d064977d3829c6fea9040fc54790/README.md"
@@ -1631,7 +1631,7 @@
       {
         "id": "handoff",
         "role": "technical-supervisor",
-        "instruction": "Independently recompute from the input record. For a positive variance: mark pairs needing adjacent inventory on the seating diagram. Otherwise record a match. Only the event producer may accept the draft. No live actions.",
+        "instruction": "Independently recompute from the input record. For a positive variance: flag the number of pairs needing adjacent inventory on the seating diagram. Otherwise record a match. Only the event producer may accept the draft. No live actions.",
         "depends_on": [
           "measure"
         ],
@@ -1810,7 +1810,7 @@
     "department": "operations",
     "sop": "SOP-OPS-02",
     "nearest_id": "print-signature-padding",
-    "delta": "Compared with “Booklet signature padding”, the decision here turns on extra print sheets. Give the printer a sheet estimate including the partially filled last sheet.",
+    "delta": "Compared with “Booklet signature padding”, the decision here turns on extra print sheets. Give the printer a draft sheet estimate including the partially filled last sheet.",
     "references": [
       "https://github.com/fossasia/open-event-server/blob/071d1595b4af5a711875706a8fd47ee2887656fe/README.md",
       "https://github.com/alfio-event/alf.io/blob/e91d2f011657d064977d3829c6fea9040fc54790/README.md"
@@ -1835,7 +1835,7 @@
       {
         "id": "handoff",
         "role": "technical-supervisor",
-        "instruction": "Independently recompute from the input record. For a positive variance: give the printer a sheet estimate including the partially filled last sheet. Otherwise record a match. Only the event producer may accept the draft. No live actions.",
+        "instruction": "Independently recompute from the input record. For a positive variance: give the printer a draft sheet estimate including the partially filled last sheet. Otherwise record a match. Only the event producer may accept the draft. No live actions.",
         "depends_on": [
           "measure"
         ],
@@ -3105,7 +3105,7 @@
     "department": "localization",
     "sop": "SOP-OPS-02",
     "nearest_id": "caption-track-review",
-    "delta": "Compared with “Review automatic captions against a fixed media edit”, the decision here turns on milliseconds off the target grid. Rebase the same frame number at target speed using whole milliseconds rounded down.",
+    "delta": "Compared with “Review automatic captions against a fixed media edit”, the decision here turns on milliseconds off the target grid. Rebase the same zero-based frame number at target speed using whole milliseconds rounded down.",
     "references": [
       "https://github.com/SubtitleEdit/subtitleedit/blob/a1bbc8280b5733cc6a7591609b177cb676fb8dfc/README.md",
       "https://github.com/cdown/srt/blob/ff96458d16e8e9f28315687fbed2bb23b013c6b0/README.rst"
@@ -3130,7 +3130,7 @@
       {
         "id": "handoff",
         "role": "localization-editor",
-        "instruction": "Independently recompute from the input record. For a positive variance: rebase the same frame number at target speed using whole milliseconds rounded down. Otherwise record a match. Only the subtitle editor may accept the draft. No live actions.",
+        "instruction": "Independently recompute from the input record. For a positive variance: rebase the same zero-based frame number at target speed using whole milliseconds rounded down. Otherwise record a match. Only the subtitle editor may accept the draft. No live actions.",
         "depends_on": [
           "measure"
         ],
@@ -5012,7 +5012,7 @@
     "department": "publishing",
     "sop": "SOP-OPS-02",
     "nearest_id": "moved-section-links",
-    "delta": "Compared with “Moved chapter anchors”, the decision here turns on milliseconds of marker displacement. Return a corrected chapter offset with the edit revision.",
+    "delta": "Compared with “Moved chapter anchors”, the decision here turns on milliseconds of marker displacement. Draft a corrected chapter offset with the edit revision.",
     "references": [
       "https://github.com/librosa/librosa/blob/684ed31e256f7584154687fbb03f40cd1ae7a996/README.md",
       "https://github.com/jiaaro/pydub/blob/505ea50a17ce31e548137ea3b3dab425a3de05b5/README.markdown"
@@ -5037,7 +5037,7 @@
       {
         "id": "handoff",
         "role": "technical-supervisor",
-        "instruction": "Independently recompute from the input record. For a positive variance: return a corrected chapter offset with the edit revision. Otherwise record a match. Only the audio producer may accept the draft. No live actions.",
+        "instruction": "Independently recompute from the input record. For a positive variance: draft a corrected chapter offset with the edit revision. Otherwise record a match. Only the audio producer may accept the draft. No live actions.",
         "depends_on": [
           "measure"
         ],
@@ -5165,7 +5165,7 @@
     "department": "publishing",
     "sop": "SOP-OPS-02",
     "nearest_id": "reversible-photo-edit",
-    "delta": "Compared with “Review a reversible photo edit before exporting a copy”, the decision here turns on subject pixels outside crop. Overlay the lost horizontal strips using a left-rounded crop origin.",
+    "delta": "Compared with “Review a reversible photo edit before exporting a copy”, the decision here turns on subject pixels outside crop. Mark the excluded span using half-open coordinates and a left-rounded crop origin.",
     "references": [
       "https://github.com/libvips/libvips/blob/a006f6a107bffb6ed36ae187ebc57b16c0b55094/README.md",
       "https://github.com/lovell/sharp/blob/c9234b9b5c8a70b272a5468b008a2c86558039c0/README.md"
@@ -5179,7 +5179,7 @@
       {
         "id": "measure",
         "role": "qa-eval-engineer",
-        "instruction": "Use only one approved synthetic image geometry in whole pixels unless labeled. Require canvas_width ≥ crop_width greater than 0 and subject_left less than subject_right ≤ canvas_width. Compute max(0, (canvas_width - crop_width) // 2 - subject_left) + max(0, subject_right - ((canvas_width - crop_width) // 2 + crop_width)). Report subject pixels outside crop. Stop if subject bounds are unknown, a required value is absent or a numeric constraint fails.",
+        "instruction": "Use only one approved synthetic image geometry in whole pixels unless labeled. Require canvas_width ≥ crop_width greater than 0 and subject_left less than subject_right ≤ canvas_width. Compute subject_right - subject_left - max(0, min(subject_right, (canvas_width - crop_width) // 2 + crop_width) - max(subject_left, (canvas_width - crop_width) // 2)). Report subject pixels outside crop. Stop if subject bounds are unknown, a required value is absent or a numeric constraint fails.",
         "depends_on": [],
         "timeout_seconds": 600,
         "approval_gates": [
@@ -5190,7 +5190,7 @@
       {
         "id": "handoff",
         "role": "ux-design-reviewer",
-        "instruction": "Independently recompute from the input record. For a positive variance: overlay the lost horizontal strips using a left-rounded crop origin. Otherwise record a match. Only the art director may accept the draft. No live actions.",
+        "instruction": "Independently recompute from the input record. For a positive variance: mark the excluded span using half-open coordinates and a left-rounded crop origin. Otherwise record a match. Only the art director may accept the draft. No live actions.",
         "depends_on": [
           "measure"
         ],
@@ -5508,7 +5508,7 @@
     "department": "publishing",
     "sop": "SOP-OPS-02",
     "nearest_id": "carton-cube-limit",
-    "delta": "Compared with “Carton volume bound”, the decision here turns on tiles without a full rectangle. Return the last valid tile index for a grid with no gutters.",
+    "delta": "Compared with “Carton volume bound”, the decision here turns on tiles without a full rectangle. List the unplaced tiles for a row-major grid with no gutters.",
     "references": [
       "https://github.com/libvips/libvips/blob/a006f6a107bffb6ed36ae187ebc57b16c0b55094/README.md",
       "https://github.com/lovell/sharp/blob/c9234b9b5c8a70b272a5468b008a2c86558039c0/README.md"
@@ -5533,7 +5533,7 @@
       {
         "id": "handoff",
         "role": "ux-design-reviewer",
-        "instruction": "Independently recompute from the input record. For a positive variance: return the last valid tile index for a grid with no gutters. Otherwise record a match. Only the art director may accept the draft. No live actions.",
+        "instruction": "Independently recompute from the input record. For a positive variance: list the unplaced tiles for a row-major grid with no gutters. Otherwise record a match. Only the art director may accept the draft. No live actions.",
         "depends_on": [
           "measure"
         ],

@@ -42,6 +42,18 @@ class Atlas(unittest.TestCase):
         with self.assertRaises(ValueError):
             unique([("x", 1), ("x", 2)])
 
+    def test_crop_uses_intersection_even_for_disjoint_or_odd_widths(self):
+        for width in range(1, 10):
+            for span in range(1, width+1):
+                x = (width-span)//2
+                retained = set(range(x, x+span))
+                for left in range(width):
+                    for right in range(left+1, width+1):
+                        row = dict(fictional=True, canvas_width=width, crop_width=span,
+                                   subject_left=left, subject_right=right)
+                        actual = evaluate("protect-a-subject-during-centre-crop", row)
+                        self.assertEqual(actual["variance"], len(set(range(left, right))-retained))
+
     def test_provenance_handoffs_and_delivery(self):
         sources = read(DIST / "atlas/sources.json")
         self.assertEqual(len(sources), 15)

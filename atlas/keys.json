@@ -1,6 +1,6 @@
 {
   "recover-bus-headway-regularity": {
-    "gap": "200 seconds of imbalance. Mark the middle trip for retiming between its neighbours.",
+    "gap": "200 seconds between the two headways. Mark the middle trip for retiming between its neighbours.",
     "check": "With middle_departure set to 400, the variance is zero. Hold when middle_departure is absent. Confirm that the original and control differ in this field alone."
   },
   "locate-inverted-station-dwell": {
@@ -124,7 +124,7 @@
     "check": "With distinct_admissions set to 428, the variance is zero. Hold when distinct_admissions is absent. Confirm that the original and control differ in this field alone."
   },
   "find-orphan-companion-seats": {
-    "gap": "3 companion positions missing. Mark pairs needing adjacent inventory on the seating diagram.",
+    "gap": "3 companion positions missing. Flag the number of pairs needing adjacent inventory on the seating diagram.",
     "check": "With companion_seats set to 34, the variance is zero. Hold when companion_seats is absent. Confirm that the original and control differ in this field alone."
   },
   "limit-a-timed-entry-wave": {
@@ -140,7 +140,7 @@
     "check": "With remaining_credits set to 61, the variance is zero. Hold when remaining_credits is absent. Confirm that the original and control differ in this field alone."
   },
   "plan-badge-sheet-imposition": {
-    "gap": "1 extra print sheets. Give the printer a sheet estimate including the partially filled last sheet.",
+    "gap": "1 extra print sheets. Give the printer a draft sheet estimate including the partially filled last sheet.",
     "check": "With sheets_ready set to 9, the variance is zero. Hold when sheets_ready is absent. Confirm that the original and control differ in this field alone."
   },
   "check-workshop-waitlist-promotion-volume": {
@@ -240,7 +240,7 @@
     "check": "With voided set to 6, the variance is zero. Hold when voided is absent. Confirm that the original and control differ in this field alone."
   },
   "detect-subtitle-drift-after-frame-conversion": {
-    "gap": "4000 milliseconds off the target grid. Rebase the same frame number at target speed using whole milliseconds rounded down.",
+    "gap": "4000 milliseconds off the target grid. Rebase the same zero-based frame number at target speed using whole milliseconds rounded down.",
     "check": "With reported_ms set to 96000, the variance is zero. Hold when reported_ms is absent. Confirm that the original and control differ in this field alone."
   },
   "find-mixed-subtitle-safe-area-overflow": {
@@ -388,7 +388,7 @@
     "check": "With minimum_gap_ms set to 80, the variance is zero. Hold when minimum_gap_ms is absent. Confirm that the original and control differ in this field alone."
   },
   "rebuild-chapter-marker-positions-after-cuts": {
-    "gap": "50 milliseconds of marker displacement. Return a corrected chapter offset with the edit revision.",
+    "gap": "50 milliseconds of marker displacement. Draft a corrected chapter offset with the edit revision.",
     "check": "With new_marker_ms set to 71900, the variance is zero. Hold when new_marker_ms is absent. Confirm that the original and control differ in this field alone."
   },
   "assess-silent-padding-in-a-voice-export": {
@@ -400,7 +400,7 @@
     "check": "With needed_seconds set to 460, the variance is zero. Hold when needed_seconds is absent. Confirm that the original and control differ in this field alone."
   },
   "protect-a-subject-during-centre-crop": {
-    "gap": "80 subject pixels outside crop. Overlay the lost horizontal strips using a left-rounded crop origin.",
+    "gap": "80 subject pixels outside crop. Mark the excluded span using half-open coordinates and a left-rounded crop origin.",
     "check": "With subject_left set to 300, the variance is zero. Hold when subject_left is absent. Confirm that the original and control differ in this field alone."
   },
   "check-square-pixel-display-aspect": {
@@ -428,7 +428,7 @@
     "check": "With palette_bits set to 5, the variance is zero. Hold when palette_bits is absent. Confirm that the original and control differ in this field alone."
   },
   "audit-sprite-atlas-packing": {
-    "gap": "4 tiles without a full rectangle. Return the last valid tile index for a grid with no gutters.",
+    "gap": "4 tiles without a full rectangle. List the unplaced tiles for a row-major grid with no gutters.",
     "check": "With requested set to 28, the variance is zero. Hold when requested is absent. Confirm that the original and control differ in this field alone."
   },
   "size-an-image-pyramid-level": {

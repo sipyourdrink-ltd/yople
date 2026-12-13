@@ -92,8 +92,8 @@
     ],
     [
       "stellar-catalogue-associations",
-      "stellar-flux-mask-review",
-      "tensor-network-convergence"
+      "tensor-network-convergence",
+      "stellar-flux-mask-review"
     ],
     [
       "einvoice-rule-regression",

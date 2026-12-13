@@ -287,7 +287,7 @@ RULES = {
         lambda free_bytes, sample_hz, bytes_per_frame, needed_seconds: (max(0, needed_seconds - free_bytes // (sample_hz * bytes_per_frame)))
         if sample_hz * bytes_per_frame > 0 else None),
     "protect-a-subject-during-centre-crop": (
-        lambda canvas_width, crop_width, subject_left, subject_right: (max(0, (canvas_width - crop_width) // 2 - subject_left) + max(0, subject_right - ((canvas_width - crop_width) // 2 + crop_width)))
+        lambda canvas_width, crop_width, subject_left, subject_right: (subject_right - subject_left - max(0, min(subject_right, (canvas_width - crop_width) // 2 + crop_width) - max(subject_left, (canvas_width - crop_width) // 2)))
         if canvas_width >= crop_width > 0 and subject_left < subject_right <= canvas_width else None),
     "check-square-pixel-display-aspect": (
         lambda width, height, aspect_x, aspect_y: (abs(height - (width * aspect_y + aspect_x // 2) // aspect_x))
