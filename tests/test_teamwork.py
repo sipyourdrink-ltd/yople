@@ -164,6 +164,12 @@ class TeamworkTests(unittest.TestCase):
                 (root / src).write_text(json.dumps(inputs))
                 self.assert_cli_fails(script)
 
+            inputs = read(DIST / src)
+            cases = inputs["agenda-timebox"]
+            inputs["agenda-timebox"] = {"control": cases["control"], "hold": cases["hold"], "case": None}
+            (root / src).write_text(json.dumps(inputs))
+            self.assert_cli_fails(script)
+
     def assert_cli_fails(self, script):
         result = subprocess.run([sys.executable, "-B", str(script)], capture_output=True,
                                 text=True, timeout=10)

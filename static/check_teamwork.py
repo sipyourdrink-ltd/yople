@@ -446,7 +446,8 @@ def main():
         for group in (cases, keys[slug]):
             if not isinstance(group, dict) or group.keys() != statuses.keys():
                 raise SystemExit(f"Unexpected variants for {slug}")
-        for name, payload in cases.items():
+        for name in statuses:
+            payload = cases[name]
             if not isinstance(payload, dict) or payload.get("fictional") is not True:
                 raise SystemExit(f"Expected a fictional example for {slug}/{name}")
             actual = evaluate(slug, payload)
