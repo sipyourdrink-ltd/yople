@@ -20,13 +20,15 @@ class ExtensionTests(unittest.TestCase):
         fieldwork = [dict(row, answer=keys[row["id"]]) for row in read(ROOT / "data/fieldwork.json")]
         team_keys = read(ROOT / "teamwork/keys.json")
         teamwork = [dict(row, answer=team_keys[row["id"]]) for row in read(ROOT / "data/teamwork.json")]
+        atlas_keys = read(ROOT / "atlas/keys.json")
+        atlas = [dict(row, answer=atlas_keys[row["id"]]) for row in read(ROOT / "data/atlas.json")]
         for kind in ("workflows", "answers"):
             current = {r["id"]: r for r in index[kind]}
-            self.assertEqual(len(current), 228)
+            self.assertEqual(len(current), 378)
             for row in old[kind]:
                 self.assertEqual(row, current.pop(row["id"]))
-            self.assertEqual(set(current), {p["id"] for p in pilots + practice + fieldwork + teamwork})
-        for p in pilots + practice + fieldwork + teamwork:
+            self.assertEqual(set(current), {p["id"] for p in pilots + practice + fieldwork + teamwork + atlas})
+        for p in pilots + practice + fieldwork + teamwork + atlas:
             card = read(DIST / "workflows" / (p["id"] + ".json"))
             answer = read(DIST / "answers" / (p["id"] + ".json"))
             self.assertNotIn("answer", card)
@@ -37,7 +39,7 @@ class ExtensionTests(unittest.TestCase):
     def test_practice_sources_and_examples(self):
         index = read(DIST / "index.json")
         self.assertEqual(index["extensions"], read(DIST / "departments.json")["extensions"])
-        self.assertEqual([url.rsplit("/", 1)[1] for url in index["extensions"]], ["pilot.md", "practice.md", "fieldwork.md", "teamwork.md"])
+        self.assertEqual([url.rsplit("/", 1)[1] for url in index["extensions"]], ["pilot.md", "practice.md", "fieldwork.md", "teamwork.md", "atlas.md"])
         earlier = {r["id"] for r in read(ROOT / "data/index.json")["workflows"]}
         earlier.update(r["id"] for r in read(ROOT / "data/pilot.json"))
         inputs = read(DIST / "practice/inputs.json")
@@ -55,7 +57,7 @@ class ExtensionTests(unittest.TestCase):
 
     def test_machine_catalog(self):
         rows = read(DIST / "library.json")["records"]
-        self.assertEqual(len(rows), 314)
+        self.assertEqual(len(rows), 464)
         self.assertEqual(len({r["url"] for r in rows}), len(rows))
         self.assertEqual(len({r["path"] for r in rows}), len(rows))
         for row in rows:

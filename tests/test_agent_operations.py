@@ -111,6 +111,7 @@ class AgentOperations(TestCase):
         tagged = set()
         departments = {EXPORT: "agent-operations", INVENTORY: "agent-operations",
                        "fuzzy-translation-review": "localization", "epub-spine-resolution": "publishing"}
+        departments.update({c["id"]: c["department"] for c in json.loads((ROOT / "data/atlas.json").read_bytes())})
         for row in rows:
             if row["kind"] != "workflow":
                 continue

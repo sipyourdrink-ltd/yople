@@ -1,9 +1,11 @@
 # What’s new in Yople
 
-**Since v1.0.0 · 13 December 2026**
+**Since v1.0.0 · 14 December 2026**
+
+- [Atlas](docs/atlas.md) adds 150 offline checks. Try a bus timetable, an audio edit or a rainfall report. Each example has a discrepancy, a comparison and an incomplete input that stops the check.
 
 - [Separate fuzzy translations from missing messages](https://yople.org/workflows/fuzzy-translation-review) and [compare EPUB reading order with an editorial list](https://yople.org/workflows/epub-spine-resolution). Both checks run offline on fictional metadata.
-- Check a [JSON export for undeclared fields](https://yople.org/workflows/review-export-field-boundary) before sending it for review, or [reconcile overlapping folder counts](https://yople.org/workflows/inventory-root-overlap) without opening a directory. The [current library](https://yople.org/yople.zip) has 228 workflows and 240 scenarios. Both exercises include fictional inputs, a control and a separate answer key.
+- Check a [JSON export for undeclared fields](https://yople.org/workflows/review-export-field-boundary) before sending it for review, or [reconcile overlapping folder counts](https://yople.org/workflows/inventory-root-overlap) without opening a directory. The [current library](https://yople.org/yople.zip) has 378 workflows and 390 scenarios. Both exercises include fictional inputs, a control and a separate answer key.
 
 ## v1.0.0 · 13 December 2026
 

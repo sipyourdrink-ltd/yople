@@ -1,0 +1,88 @@
+"""Test the full Atlas roster, exceptional inputs and the previous search corpus."""
+from collections import Counter
+import json
+from pathlib import Path
+import subprocess
+import sys
+import unittest
+from zipfile import ZipFile
+
+from static.check_atlas import RULES, evaluate, unique
+
+ROOT = Path(__file__).resolve().parents[1]
+DIST = ROOT / "dist"
+
+
+def read(path):
+    return json.loads(path.read_bytes(), object_pairs_hook=unique)
+
+
+class Atlas(unittest.TestCase):
+    def test_replay_and_invalid_records(self):
+        subprocess.run([sys.executable, "-B", str(DIST / "check_atlas.py")], check=True)
+        inputs = read(DIST / "atlas/inputs.json")
+        self.assertEqual(len(inputs), 150)
+        self.assertEqual(set(inputs), set(RULES))
+        for key, variants in inputs.items():
+            case, control = variants["case"], variants["control"]
+            self.assertEqual(case.keys(), control.keys())
+            self.assertEqual(sum(case[k] != control[k] for k in case), 1)
+            self.assertEqual(read(DIST / f"atlas/{key}.json"), dict(workflow=key, examples=variants))
+            for field in case:
+                partial = case.copy()
+                del partial[field]
+                self.assertEqual(evaluate(key, partial), {"status": "hold"})
+                for invalid in (-1, 0.5, 10**9 + 1, None, False, "0", []):
+                    self.assertEqual(evaluate(key, {**case, field: invalid}), {"status": "hold"})
+            self.assertEqual(evaluate(key, dict(case, extra=0)), {"status": "hold"})
+            for boundary in (0, 1, 10**9):
+                row = dict.fromkeys(case, boundary)
+                row["fictional"] = True
+                self.assertIn(evaluate(key, row)["status"], {"hold", "review", "match"})
+        with self.assertRaises(ValueError):
+            unique([("x", 1), ("x", 2)])
+
+    def test_provenance_handoffs_and_delivery(self):
+        sources = read(DIST / "atlas/sources.json")
+        self.assertEqual(len(sources), 15)
+        self.assertEqual(Counter(k for f in sources.values() for k in f["workflows"]), Counter(list(RULES)))
+        hashes = set()
+        with ZipFile(DIST / "yople.zip") as zipped:
+            for f in sources.values():
+                self.assertEqual(len(f["workflows"]), 10)
+                refs = f["references"]
+                self.assertEqual(len({r["repository"].split("/")[0].lower() for r in refs}), 2)
+                for r in refs:
+                    self.assertIn("/blob/" + r["commit"] + "/", r["url"])
+                    self.assertRegex(r["sha256"], "^[0-9a-f]{64}$")
+                    self.assertNotIn(r["license"], ("NOASSERTION", "", None))
+                for key in f["workflows"]:
+                    card = read(DIST / f"workflows/{key}.json")
+                    hashes.add(card["plan_hash"])
+                    self.assertEqual(card["references"], [r["url"] for r in refs])
+                    self.assertEqual(card["completion_nodes"], ["handoff"])
+                    self.assertNotEqual(*[s["role"] for s in card["stages"]])
+                    self.assertEqual(card["stages"][1]["depends_on"], ["measure"])
+                    self.assertEqual(card["mode"], "reference-only")
+                    self.assertIn(f"atlas/{key}.json", (DIST / f"workflows/{key}.html").read_text())
+                    for prefix in ("workflows", "answers", "atlas"):
+                        name = f"{prefix}/{key}.json"
+                        self.assertEqual(zipped.read("Yople/" + name), (DIST / name).read_bytes())
+        self.assertEqual(len(hashes), len(RULES))
+
+    def test_original_rankings_on_original_corpus(self):
+        # Isolate the historical test corpus without changing the running adapter.
+        program = """
+import catalog_mcp as m
+import json
+from collections import Counter
+for key in json.load(open('atlas/inputs.json')):
+    del m.ENTRIES[key]
+    del m.TERMS[key]
+m.FREQUENCY = Counter(term for row in m.TERMS.values() for term in row)
+for pilot in ('pilot-1.json', 'pilot-2.json'):
+    for row in json.load(open(pilot)):
+        if [x['id'] for x in m.search_workflows(row['query'])['rows']] != row['mcp']:
+            raise SystemExit(row['query'])
+"""
+        subprocess.run([sys.executable, "-B", "-c", program], cwd=DIST, check=True)
