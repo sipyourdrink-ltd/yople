@@ -12,6 +12,12 @@ The upstream catalog is a pinned export. The local extensions in data/pilot.json
 4. Each catalog update also needs a matching [public API snapshot](api-architecture.md). For Worker code changes, run `node edge/site-test.mjs` and `node edge/test.mjs dist`. Deploy the reviewed [Wrangler configuration](../wrangler.jsonc) from an authorized Cloudflare session or upload the single ES module produced by `node edge/bundle.mjs --origin > /tmp/yople.mjs`. Use the compatibility date in the configuration. Do not put credentials in this repository. Keep application logging off. Record the previous and current deployment IDs.
 5. For an offline MCP mirror, omit `--origin` to freeze a checked snapshot into the module. Rebuild that variant on every data change. The static reader still uses Pages. Never mix a frozen mirror with a newer static index.
 
+## Site build and release notes
+
+For a reader-facing change, add a short entry to [the changelog](../CHANGELOG.md) in the same pull request. Put the latest date first. Group related changes and link to something the reader can try.
+
+The hosted footer uses the full GitHub Actions commit for both links and displays its first eight characters. It identifies the site build. The catalog snapshot, API version and package version have separate lifecycles. To reproduce a Pages build from the exact source revision outside Actions, set `GITHUB_REPOSITORY=sipyourdrink-ltd/yople` and `GITHUB_SHA` to that commit’s full lowercase SHA for both build and test. Without this metadata, local builds omit the row. Check both links on the live homepage after publication.
+
 ## Acceptance and recovery
 
 - Check the origin and apex separately. Verify HTTPS, the www redirect, the root, the directory, a workflow HTML page, its raw JSON digest, the sitemap, robots, agent guides and legal links. Request the API catalog with its linkset media type. Compare the ZIP to SHA256SUMS and check the extracted archive from its own directory.

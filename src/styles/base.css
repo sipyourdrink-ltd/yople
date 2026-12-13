@@ -64,6 +64,9 @@ h1{font-size:clamp(2.45rem,5.2vw,4rem);margin-bottom:1rem}
 .colophon{margin-top:4rem;padding:1.7rem 0 3rem;border-top:1px solid var(--line);justify-content:space-between;font-size:.84rem;flex-wrap:wrap;color:var(--muted)}
 .colophon strong{color:var(--ink);font:650 1.2rem var(--serif);letter-spacing:-.04em;margin-right:.3rem}
 .colophon nav{flex-wrap:wrap;gap:.7rem 1.2rem}
+.site-build{display:flex;align-items:center;flex-wrap:wrap;gap:0 .5rem;margin-top:.2rem}
+.site-build a{font-size:.8125rem;font-weight:450;line-height:1.5rem}
+.site-build bdi{font-family:ui-monospace,monospace;font-size:.95em}
 @media(max-width:960px){
  .bar,.actions-bar,.bar nav{gap:1rem}
  .register{column-gap:1.2rem}

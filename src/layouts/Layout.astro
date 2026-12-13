@@ -5,6 +5,8 @@ import LanguageMenu from "../components/LanguageMenu.astro";
 import {translationsByLanguage} from "../i18n/text.js";
 import {entryURL,languages,locales} from "../i18n/routes.js";
 import Connect from "../components/Connect.jsx";
+import {siteBuild} from "../lib/site-build.js";
+const build = siteBuild(process.env);
 const { title, description, kind = "WebPage", dataPath, markdown, listings=[], lang="en" } = Astro.props;
 const root = "https://yople.org/";
 const {nav,quick,connect,search} = translationsByLanguage[lang];
@@ -78,7 +80,14 @@ const resources = [["/about",nav.about],["https://docs.yople.org/",nav.docs],["h
       </p>}
       <slot/>{path==="/attribution" && <p class="licenses"><a href="/THIRD-PARTY.txt">Font and software license notices</a></p>}</main>
     <footer class="wrap colophon">
-      <div><strong>Yople.</strong> {nav.tag}</div>
+      <div>
+        <strong>Yople.</strong> {nav.tag}
+        {build && <div class="site-build">
+          <a href={build.commit} hreflang="en">{nav.build} <bdi dir="ltr">{build.short}</bdi></a>
+          <span aria-hidden="true">·</span>
+          <a href={build.notes} hreflang="en">{nav.changes}</a>
+        </div>}
+      </div>
       {translated ?
       <nav aria-label={nav.resources}>
         {resources.map(([url,label])=><a href={url} hreflang="en">{label}</a>)}
