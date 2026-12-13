@@ -1,5 +1,6 @@
 """Contract checks for the generated library. Run scripts/build.py first."""
 import json
+import re
 import hashlib
 import unittest
 import zipfile
@@ -35,6 +36,10 @@ class LibraryTests(unittest.TestCase):
     def test_offline_and_discovery(self):
         with zipfile.ZipFile(DIST/'yople.zip') as z:
             self.assertIsNone(z.testzip())
+            for doc in ("README.md", "ATTRIBUTION.md"):
+                for link in re.findall(r"\]\(([^)]+)\)", z.read("Yople/" + doc).decode()):
+                    if "://" not in link:
+                        self.assertIn("Yople/" + link, z.namelist())
             for path in ('index.html','departments.json','openapi.json','LICENSE','NOTICE','NOTICE-org-kit','verify.py'):
                 self.assertEqual(z.read('Yople/'+path),(DIST/path).read_bytes())
         self.assertEqual(json.loads((DIST/'.well-known/api-catalog').read_text())['linkset'][0]['service-desc'][0]['href'].split('/')[-1],'openapi.json')

@@ -46,7 +46,7 @@ python -B dist/verify.py --mcp
 python -B dist/smoke_mcp.py
 ```
 
-This edition is an independent snapshot of Bernstein org-kit. Upstream code and executable plugins stay in [bernstein-addons](https://github.com/sipyourdrink-ltd/bernstein-addons). The library packages reference material only. See [operations](docs/operations.md), [contributing](CONTRIBUTING.md), [private reporting](SECURITY.md) and [site terms](https://yople.org/legal/terms/).
+This edition is an independent snapshot of Bernstein org-kit. Upstream code and executable plugins stay in [bernstein-addons](https://github.com/sipyourdrink-ltd/bernstein-addons). The library packages reference material only. See [operations](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/operations.md), [contributing](https://github.com/sipyourdrink-ltd/yople/blob/main/CONTRIBUTING.md), [private reporting](https://github.com/sipyourdrink-ltd/yople/blob/main/SECURITY.md) and [site terms](https://yople.org/legal/terms/).
 
 ## License
 

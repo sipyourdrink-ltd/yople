@@ -108,8 +108,8 @@ jobs:
         run: |
           {
             echo '## Yople distribution'
-            printf 'Two identical builds of `%s` passed the catalog checks.\n\n' "$GITHUB_SHA"
-            printf '[Download yople-dist](%s) · SHA-256 `%s`\n' "$ARCHIVE" "$DIGEST"
+            printf 'Two identical builds of %s passed the catalog checks.\n\n' "$GITHUB_SHA"
+            printf '[Download yople-dist](%s) · SHA-256 %s\n' "$ARCHIVE" "$DIGEST"
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Stage the verified site
         if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
