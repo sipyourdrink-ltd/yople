@@ -1,0 +1,34 @@
+name: Publish Yople to the MCP Registry
+on:
+  push:
+    branches:
+      - registry/yople-1.1.0
+permissions: {}
+jobs:
+  publish:
+    if: github.repository == 'sipyourdrink-ltd/yople' && github.ref == 'refs/heads/registry/yople-1.1.0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: server.json
+          sparse-checkout-cone-mode: false
+      - name: Validate public endpoint and publication scope
+        run: |
+          jq -e '.name == "io.github.sipyourdrink-ltd/yople" and .version == "1.1.0" and .remotes == [{"type":"streamable-http","url":"https://yople.org/mcp"}]' server.json
+          curl -fsS --max-time 20 https://yople.org/mcp \
+            -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+            --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"registry-check","version":"1"}}}' \
+            | jq -e '.result.serverInfo == {"name":"yople","version":"1.1.0"}'
+      - name: Verify publisher and register the hosted endpoint
+        run: |
+          curl -fsSL --max-time 60 -o publisher.tar.gz https://github.com/modelcontextprotocol/registry/releases/download/v1.8.26/mcp-publisher_linux_amd64.tar.gz
+          echo '0236fbded8db89b856ac1497158895350e29343e57d6106647ee30cd570af2e6  publisher.tar.gz' | sha256sum --check
+          tar -xzf publisher.tar.gz mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
