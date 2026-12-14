@@ -97,6 +97,14 @@ class LegalPages(unittest.TestCase):
         ):
             self.assertIn(phrase, privacy)
 
+    def test_language_preference_disclosure(self):
+        privacy = (LEGAL / "privacy/index.html").read_text(encoding="utf-8")
+        menu = (ROOT / "src/components/LanguageMenu.astro").read_text(encoding="utf-8")
+        key = "yople.language"
+        self.assertIn(key, menu)
+        for phrase in (key, "local storage", "clear site data"):
+            self.assertIn(phrase, privacy)
+
     def test_upstream_notices(self):
         page = (LEGAL / "attribution/index.html").read_text(encoding="utf-8")
         self.assertIn("../../LICENSE", page)
