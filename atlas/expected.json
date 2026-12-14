@@ -1,0 +1,1952 @@
+{
+  "recover-bus-headway-regularity": {
+    "case": {
+      "status": "review",
+      "variance": 200
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "locate-inverted-station-dwell": {
+    "case": {
+      "status": "review",
+      "variance": 20
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "size-a-repeating-shuttle-fleet": {
+    "case": {
+      "status": "review",
+      "variance": 1
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "find-uncovered-station-pathway-time": {
+    "case": {
+      "status": "review",
+      "variance": 50
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "count-missing-frequency-departures": {
+    "case": {
+      "status": "review",
+      "variance": 1
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "detect-broken-block-continuity": {
+    "case": {
+      "status": "review",
+      "variance": 200
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "measure-first-train-station-access": {
+    "case": {
+      "status": "review",
+      "variance": 80
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "check-express-stop-spacing": {
+    "case": {
+      "status": "review",
+      "variance": 600
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "audit-transit-distance-accumulation": {
+    "case": {
+      "status": "review",
+      "variance": 90
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "reconcile-passenger-load-at-terminus": {
+    "case": {
+      "status": "review",
+      "variance": 5
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "forecast-reorder-point-breach": {
+    "case": {
+      "status": "review",
+      "variance": 6
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "estimate-storage-depletion-horizon": {
+    "case": {
+      "status": "review",
+      "variance": 3
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "flag-expiring-stock-before-consumption": {
+    "case": {
+      "status": "review",
+      "variance": 22
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "separate-inventory-age-cohorts": {
+    "case": {
+      "status": "review",
+      "variance": 15
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "quantify-substitution-conversion-loss": {
+    "case": {
+      "status": "review",
+      "variance": 2
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "measure-incomplete-stock-transfers": {
+    "case": {
+      "status": "review",
+      "variance": 2
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "test-minimum-display-facing": {
+    "case": {
+      "status": "review",
+      "variance": 1
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "check-a-replenishment-bin-ceiling": {
+    "case": {
+      "status": "review",
+      "variance": 4
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "assess-supplier-fill-reliability": {
+    "case": {
+      "status": "review",
+      "variance": 5
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "trace-opening-stock-continuity": {
+    "case": {
+      "status": "review",
+      "variance": 14
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "resolve-competing-task-predecessors": {
+    "case": {
+      "status": "review",
+      "variance": 3
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "detect-resource-overallocation": {
+    "case": {
+      "status": "review",
+      "variance": 2
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "budget-a-recurring-review-cadence": {
+    "case": {
+      "status": "review",
+      "variance": 5
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "check-sprint-carryover-feasibility": {
+    "case": {
+      "status": "review",
+      "variance": 9
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "bound-project-buffer-consumption": {
+    "case": {
+      "status": "review",
+      "variance": 17
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "check-a-staggered-launch-train": {
+    "case": {
+      "status": "review",
+      "variance": 3
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "expose-fragmented-work-time": {
+    "case": {
+      "status": "review",
+      "variance": 10
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "estimate-queue-clearance-time": {
+    "case": {
+      "status": "review",
+      "variance": 3
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "check-parallel-review-quorum": {
+    "case": {
+      "status": "review",
+      "variance": 1
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "reconcile-the-project-work-breakdown": {
+    "case": {
+      "status": "review",
+      "variance": 6
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "reconcile-ticket-scan-reentry": {
+    "case": {
+      "status": "review",
+      "variance": 8
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "find-orphan-companion-seats": {
+    "case": {
+      "status": "review",
+      "variance": 3
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "limit-a-timed-entry-wave": {
+    "case": {
+      "status": "review",
+      "variance": 20
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "reconstruct-ticket-pool-releases": {
+    "case": {
+      "status": "review",
+      "variance": 7
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "check-festival-pass-entitlements": {
+    "case": {
+      "status": "review",
+      "variance": 4
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "plan-badge-sheet-imposition": {
+    "case": {
+      "status": "review",
+      "variance": 1
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "check-workshop-waitlist-promotion-volume": {
+    "case": {
+      "status": "review",
+      "variance": 4
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "test-exhibitor-frontage-allocation": {
+    "case": {
+      "status": "review",
+      "variance": 34
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "match-reusable-cup-deposits-to-stock": {
+    "case": {
+      "status": "review",
+      "variance": 6
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "split-interpretation-receiver-demand": {
+    "case": {
+      "status": "review",
+      "variance": 9
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "audit-branching-question-leakage": {
+    "case": {
+      "status": "review",
+      "variance": 5
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "detect-missing-response-categories": {
+    "case": {
+      "status": "review",
+      "variance": 6
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "check-anonymity-release-threshold": {
+    "case": {
+      "status": "review",
+      "variance": 4
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "reconcile-multiple-choice-selection-limits": {
+    "case": {
+      "status": "review",
+      "variance": 7
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "test-panel-retention-target": {
+    "case": {
+      "status": "review",
+      "variance": 12
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "validate-reverse-coded-item-totals": {
+    "case": {
+      "status": "review",
+      "variance": 1
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "compare-weighted-response-shares": {
+    "case": {
+      "status": "review",
+      "variance": 5
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "identify-excessive-questionnaire-burden": {
+    "case": {
+      "status": "review",
+      "variance": 44
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "reconcile-survey-disposition-codes": {
+    "case": {
+      "status": "review",
+      "variance": 19
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "audit-randomized-split-allocation": {
+    "case": {
+      "status": "review",
+      "variance": 12
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "estimate-library-hold-queue-cycles": {
+    "case": {
+      "status": "review",
+      "variance": 14
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "rebuild-overdue-renewal-dates": {
+    "case": {
+      "status": "review",
+      "variance": 1
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "reconcile-book-drop-processing": {
+    "case": {
+      "status": "review",
+      "variance": 3
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "spot-missing-serial-issue-numbers": {
+    "case": {
+      "status": "review",
+      "variance": 2
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "assess-reshelving-cart-backlog": {
+    "case": {
+      "status": "review",
+      "variance": 2
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "check-reference-copy-protection": {
+    "case": {
+      "status": "review",
+      "variance": 1
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "balance-interlibrary-lending-reciprocity": {
+    "case": {
+      "status": "review",
+      "variance": 12
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "measure-collection-turnover-against-plan": {
+    "case": {
+      "status": "review",
+      "variance": 100
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "plan-archive-box-shelf-expansion": {
+    "case": {
+      "status": "review",
+      "variance": 105
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "detect-accession-register-holes": {
+    "case": {
+      "status": "review",
+      "variance": 3
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "detect-subtitle-drift-after-frame-conversion": {
+    "case": {
+      "status": "review",
+      "variance": 4000
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "find-mixed-subtitle-safe-area-overflow": {
+    "case": {
+      "status": "review",
+      "variance": 14
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "test-two-line-subtitle-balance": {
+    "case": {
+      "status": "review",
+      "variance": 14
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "locate-karaoke-timing-residue": {
+    "case": {
+      "status": "review",
+      "variance": 150
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "check-subtitle-roll-up-retention": {
+    "case": {
+      "status": "review",
+      "variance": 400
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "plan-caption-reel-joins": {
+    "case": {
+      "status": "review",
+      "variance": 500
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "identify-forced-narrative-omissions": {
+    "case": {
+      "status": "review",
+      "variance": 3
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "bound-sign-translation-occlusion": {
+    "case": {
+      "status": "review",
+      "variance": 30
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "audit-subtitle-export-timestamp-rollover": {
+    "case": {
+      "status": "review",
+      "variance": 7200
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "budget-bilingual-subtitle-reading-rate": {
+    "case": {
+      "status": "review",
+      "variance": 10
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "recover-a-meter-rollover-increment": {
+    "case": {
+      "status": "review",
+      "variance": 25
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "separate-grid-imports-from-solar-use": {
+    "case": {
+      "status": "review",
+      "variance": 60
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "check-energy-interval-completeness": {
+    "case": {
+      "status": "review",
+      "variance": 4
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "normalize-building-heat-consumption": {
+    "case": {
+      "status": "review",
+      "variance": 125
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "test-a-demand-window-average": {
+    "case": {
+      "status": "review",
+      "variance": 100
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "quantify-overnight-standby-drift": {
+    "case": {
+      "status": "review",
+      "variance": 50
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "reconcile-renewable-allocation-shares": {
+    "case": {
+      "status": "review",
+      "variance": 50
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "check-submeter-residual-fraction": {
+    "case": {
+      "status": "review",
+      "variance": 70
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "rebuild-time-of-use-buckets": {
+    "case": {
+      "status": "review",
+      "variance": 40
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "check-energy-intensity-denominator": {
+    "case": {
+      "status": "review",
+      "variance": 100
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "recover-rain-gauge-tip-totals": {
+    "case": {
+      "status": "review",
+      "variance": 4
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "check-a-precipitation-trace-bound": {
+    "case": {
+      "status": "review",
+      "variance": 40
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "locate-an-impossible-wet-spell": {
+    "case": {
+      "status": "review",
+      "variance": 2
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "check-rainfall-station-uptime": {
+    "case": {
+      "status": "review",
+      "variance": 18
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "bound-an-accumulated-storm-split": {
+    "case": {
+      "status": "review",
+      "variance": 2
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "check-area-weighted-basin-depth": {
+    "case": {
+      "status": "review",
+      "variance": 10
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "find-nested-duration-rainfall-inversions": {
+    "case": {
+      "status": "review",
+      "variance": 3
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "audit-monthly-anomaly-sign": {
+    "case": {
+      "status": "review",
+      "variance": 36
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "estimate-wet-day-threshold-sensitivity": {
+    "case": {
+      "status": "review",
+      "variance": 2
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "audit-rain-event-segmentation": {
+    "case": {
+      "status": "review",
+      "variance": 1
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "check-podcast-crossfade-duration": {
+    "case": {
+      "status": "review",
+      "variance": 1000
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "reconcile-pcm-file-payload-length": {
+    "case": {
+      "status": "review",
+      "variance": 96000
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "plan-audio-loop-bar-alignment": {
+    "case": {
+      "status": "review",
+      "variance": 250
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "detect-a-mono-fold-peak-risk": {
+    "case": {
+      "status": "review",
+      "variance": 230
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "identify-clipped-preroll-on-an-edit": {
+    "case": {
+      "status": "review",
+      "variance": 80
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "audit-a-resampled-audio-master": {
+    "case": {
+      "status": "review",
+      "variance": 200
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "check-spoken-word-pickup-spacing": {
+    "case": {
+      "status": "review",
+      "variance": 100
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "rebuild-chapter-marker-positions-after-cuts": {
+    "case": {
+      "status": "review",
+      "variance": 50
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "assess-silent-padding-in-a-voice-export": {
+    "case": {
+      "status": "review",
+      "variance": 600
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "estimate-uncompressed-recording-capacity": {
+    "case": {
+      "status": "review",
+      "variance": 32
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "protect-a-subject-during-centre-crop": {
+    "case": {
+      "status": "review",
+      "variance": 80
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "check-square-pixel-display-aspect": {
+    "case": {
+      "status": "review",
+      "variance": 8
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "calculate-contact-sheet-overflow": {
+    "case": {
+      "status": "review",
+      "variance": 28
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "verify-alpha-channel-retention": {
+    "case": {
+      "status": "review",
+      "variance": 930
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "compute-panorama-seam-coverage": {
+    "case": {
+      "status": "review",
+      "variance": 200
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "check-print-bleed-on-both-edges": {
+    "case": {
+      "status": "review",
+      "variance": 30
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "flag-excessive-palette-reduction": {
+    "case": {
+      "status": "review",
+      "variance": 15
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "audit-sprite-atlas-packing": {
+    "case": {
+      "status": "review",
+      "variance": 4
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "size-an-image-pyramid-level": {
+    "case": {
+      "status": "review",
+      "variance": 1
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "estimate-decoded-image-memory": {
+    "case": {
+      "status": "review",
+      "variance": 320000
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "reconstruct-midnight-work-intervals": {
+    "case": {
+      "status": "review",
+      "variance": 60
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "detect-time-rounding-accumulation": {
+    "case": {
+      "status": "review",
+      "variance": 12
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "isolate-overlapping-activity-timers": {
+    "case": {
+      "status": "review",
+      "variance": 25
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "measure-unclassified-effort-after-tagging": {
+    "case": {
+      "status": "review",
+      "variance": 70
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "verify-split-shift-break-deductions": {
+    "case": {
+      "status": "review",
+      "variance": 30
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "compare-logged-effort-with-the-project-time-cap": {
+    "case": {
+      "status": "review",
+      "variance": 90
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "audit-time-export-decimal-conversion": {
+    "case": {
+      "status": "review",
+      "variance": 30
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "check-work-log-submission-cadence": {
+    "case": {
+      "status": "review",
+      "variance": 3
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "reconcile-inherited-time-across-transfers": {
+    "case": {
+      "status": "review",
+      "variance": 10
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "check-timesheet-daylight-transition": {
+    "case": {
+      "status": "review",
+      "variance": 60
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "size-a-multi-order-picking-cart": {
+    "case": {
+      "status": "review",
+      "variance": 1
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "prioritize-pick-face-refills": {
+    "case": {
+      "status": "review",
+      "variance": 10
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "check-pallet-layer-integrity": {
+    "case": {
+      "status": "review",
+      "variance": 10
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "compare-mirrored-aisle-travel": {
+    "case": {
+      "status": "review",
+      "variance": 20
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "detect-lot-rotation-exceptions": {
+    "case": {
+      "status": "review",
+      "variance": 15
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "reconcile-pick-substitutions-with-order-lines": {
+    "case": {
+      "status": "review",
+      "variance": 2
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "check-dock-wave-staging-positions": {
+    "case": {
+      "status": "review",
+      "variance": 4
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "test-consolidation-tote-identity-coverage": {
+    "case": {
+      "status": "review",
+      "variance": 4
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "check-pick-wave-cutoff-feasibility": {
+    "case": {
+      "status": "review",
+      "variance": 4
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "audit-broken-case-returns-to-shelf": {
+    "case": {
+      "status": "review",
+      "variance": 3
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "verify-course-category-weights": {
+    "case": {
+      "status": "review",
+      "variance": 5
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "check-attainable-assessment-maximum": {
+    "case": {
+      "status": "review",
+      "variance": 3
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "plan-question-bank-variant-capacity": {
+    "case": {
+      "status": "review",
+      "variance": 13
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "check-module-unlock-chronology": {
+    "case": {
+      "status": "review",
+      "variance": 2
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "budget-anonymous-peer-review-rounds": {
+    "case": {
+      "status": "review",
+      "variance": 12
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "audit-course-video-study-load": {
+    "case": {
+      "status": "review",
+      "variance": 19
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "confirm-rubric-scale-continuity": {
+    "case": {
+      "status": "review",
+      "variance": 3
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "test-assignment-retry-window": {
+    "case": {
+      "status": "review",
+      "variance": 15
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "check-course-exclusion-rule-feasibility": {
+    "case": {
+      "status": "review",
+      "variance": 1
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "balance-course-outcome-assessment-coverage": {
+    "case": {
+      "status": "review",
+      "variance": 2
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "calculate-recipe-batch-scaling-residue": {
+    "case": {
+      "status": "review",
+      "variance": 30
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "reconcile-trimmed-produce-yield": {
+    "case": {
+      "status": "review",
+      "variance": 150
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "plan-serving-utensil-portions": {
+    "case": {
+      "status": "review",
+      "variance": 3
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "reconcile-menu-ingredient-commitments": {
+    "case": {
+      "status": "review",
+      "variance": 150
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "measure-buffet-pan-turnover": {
+    "case": {
+      "status": "review",
+      "variance": 1
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "check-waste-log-container-tare": {
+    "case": {
+      "status": "review",
+      "variance": 340
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "compare-plate-waste-per-cover": {
+    "case": {
+      "status": "review",
+      "variance": 700
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "audit-donation-packing-leftovers": {
+    "case": {
+      "status": "review",
+      "variance": 50
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "check-pantry-shopping-list-units": {
+    "case": {
+      "status": "review",
+      "variance": 350
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "check-meal-forecast-attendance-bias": {
+    "case": {
+      "status": "review",
+      "variance": 18
+    },
+    "control": {
+      "status": "match",
+      "variance": 0
+    },
+    "hold": {
+      "status": "hold"
+    }
+  }
+}

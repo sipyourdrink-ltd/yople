@@ -1,0 +1,602 @@
+{
+  "recover-bus-headway-regularity": {
+    "gap": "200 seconds between the two headways. Mark the middle trip for retiming between its neighbours.",
+    "check": "With middle_departure set to 400, the variance is zero. Hold when middle_departure is absent. Confirm that the original and control differ in this field alone."
+  },
+  "locate-inverted-station-dwell": {
+    "gap": "20 seconds reversed. Return the stop pair to the timetable editor.",
+    "check": "With departure set to 7210, the variance is zero. Hold when departure is absent. Confirm that the original and control differ in this field alone."
+  },
+  "size-a-repeating-shuttle-fleet": {
+    "gap": "1 additional vehicles. Draft a peak fleet request with the final partial rotation rounded up.",
+    "check": "With vehicles set to 6, the variance is zero. Hold when vehicles is absent. Confirm that the original and control differ in this field alone."
+  },
+  "find-uncovered-station-pathway-time": {
+    "gap": "50 unbudgeted seconds. Return a segment breakdown to the transfer information desk.",
+    "check": "With posted_s set to 300, the variance is zero. Hold when posted_s is absent. Confirm that the original and control differ in this field alone."
+  },
+  "count-missing-frequency-departures": {
+    "gap": "1 trip count difference. Expand the half-open window and compare the expected dispatch list.",
+    "check": "With listed_trips set to 4, the variance is zero. Hold when listed_trips is absent. Confirm that the original and control differ in this field alone."
+  },
+  "detect-broken-block-continuity": {
+    "gap": "200 seconds of block conflict. Separate the conflicting vehicle duties for dispatcher review.",
+    "check": "With next_start set to 9100, the variance is zero. Hold when next_start is absent. Confirm that the original and control differ in this field alone."
+  },
+  "measure-first-train-station-access": {
+    "gap": "80 seconds of lost boarding access. Propose the latest opening time by subtracting boarding lead from the first train time.",
+    "check": "With first_train set to 21100, the variance is zero. Hold when first_train is absent. Confirm that the original and control differ in this field alone."
+  },
+  "check-express-stop-spacing": {
+    "gap": "600 metres beyond the spacing brief. Flag the corridor segment for a coverage review.",
+    "check": "With permitted_gap_m set to 5600, the variance is zero. Hold when permitted_gap_m is absent. Confirm that the original and control differ in this field alone."
+  },
+  "audit-transit-distance-accumulation": {
+    "gap": "90 metres of distance drift. Locate the disputed shape marker after the second segment.",
+    "check": "With end_marker_m set to 1290, the variance is zero. Hold when end_marker_m is absent. Confirm that the original and control differ in this field alone."
+  },
+  "reconcile-passenger-load-at-terminus": {
+    "gap": "5 unexplained riders. Return the aggregate terminal residual to the count team.",
+    "check": "With alighting_count set to 40, the variance is zero. Hold when alighting_count is absent. Confirm that the original and control differ in this field alone."
+  },
+  "forecast-reorder-point-breach": {
+    "gap": "6 units below the reorder trigger. Put the item on the replenishment watchlist without placing an order.",
+    "check": "With available_units set to 61, the variance is zero. Hold when available_units is absent. Confirm that the original and control differ in this field alone."
+  },
+  "estimate-storage-depletion-horizon": {
+    "gap": "3 uncovered full days. Advance the review date by the missing whole days.",
+    "check": "With review_days set to 7, the variance is zero. Hold when review_days is absent. Confirm that the original and control differ in this field alone."
+  },
+  "flag-expiring-stock-before-consumption": {
+    "gap": "22 units projected unused. List the stranded lot quantity for a stock rotation discussion.",
+    "check": "With daily_draw set to 14, the variance is zero. Hold when daily_draw is absent. Confirm that the original and control differ in this field alone."
+  },
+  "separate-inventory-age-cohorts": {
+    "gap": "15 aged units above allowance. Set aside a stale-stock review list by receipt vintage.",
+    "check": "With stale_allowance set to 35, the variance is zero. Hold when stale_allowance is absent. Confirm that the original and control differ in this field alone."
+  },
+  "quantify-substitution-conversion-loss": {
+    "gap": "2 unfilled substitute units. Show why loose source units cannot complete another approved bundle.",
+    "check": "With required_target set to 18, the variance is zero. Hold when required_target is absent. Confirm that the original and control differ in this field alone."
+  },
+  "measure-incomplete-stock-transfers": {
+    "gap": "2 units of transfer imbalance. Check for missing or duplicate custody receipts for the transfer reference.",
+    "check": "With pending set to 5, the variance is zero. Hold when pending is absent. Confirm that the original and control differ in this field alone."
+  },
+  "test-minimum-display-facing": {
+    "gap": "1 unavailable facings. Sketch the row with complete front positions only.",
+    "check": "With required_facings set to 6, the variance is zero. Hold when required_facings is absent. Confirm that the original and control differ in this field alone."
+  },
+  "check-a-replenishment-bin-ceiling": {
+    "gap": "4 overflow units. Mark the portion needing a second bin before putaway.",
+    "check": "With bin_ceiling set to 79, the variance is zero. Hold when bin_ceiling is absent. Confirm that the original and control differ in this field alone."
+  },
+  "assess-supplier-fill-reliability": {
+    "gap": "5 units missing from service target. Draft the item-level fill variance for the supplier scorecard.",
+    "check": "With minimum_percent set to 85, the variance is zero. Hold when minimum_percent is absent. Confirm that the original and control differ in this field alone."
+  },
+  "trace-opening-stock-continuity": {
+    "gap": "14 units between book periods. Isolate the opening adjustment for review at the period boundary.",
+    "check": "With opening set to 386, the variance is zero. Hold when opening is absent. Confirm that the original and control differ in this field alone."
+  },
+  "resolve-competing-task-predecessors": {
+    "gap": "3 days of premature start. Identify the binding predecessor and propose a new earliest start.",
+    "check": "With planned_start_day set to 16, the variance is zero. Hold when planned_start_day is absent. Confirm that the original and control differ in this field alone."
+  },
+  "detect-resource-overallocation": {
+    "gap": "2 excess person-hours. Highlight double-booked effort after removing genuinely shared work.",
+    "check": "With available_hours set to 34, the variance is zero. Hold when available_hours is absent. Confirm that the original and control differ in this field alone."
+  },
+  "budget-a-recurring-review-cadence": {
+    "gap": "5 unfunded meeting minutes. Count reviews at completed intervals from day zero and propose a revised time allocation.",
+    "check": "With allocated_min set to 140, the variance is zero. Hold when allocated_min is absent. Confirm that the original and control differ in this field alone."
+  },
+  "check-sprint-carryover-feasibility": {
+    "gap": "9 points above capacity. Return an uncommitted scope slice to the planning board.",
+    "check": "With prior_velocity set to 45, the variance is zero. Hold when prior_velocity is absent. Confirm that the original and control differ in this field alone."
+  },
+  "bound-project-buffer-consumption": {
+    "gap": "17 percentage points ahead of progress. Flag disproportionate buffer burn for the milestone owner.",
+    "check": "With completed_percent set to 70, the variance is zero. Hold when completed_percent is absent. Confirm that the original and control differ in this field alone."
+  },
+  "check-a-staggered-launch-train": {
+    "gap": "3 days beyond the window. Move the last observation window into the release planning discussion.",
+    "check": "With window_days set to 19, the variance is zero. Hold when window_days is absent. Confirm that the original and control differ in this field alone."
+  },
+  "expose-fragmented-work-time": {
+    "gap": "10 minutes missing from the longest slot. Request a larger uninterrupted work block instead of summing free time.",
+    "check": "With required_contiguous_min set to 80, the variance is zero. Hold when required_contiguous_min is absent. Confirm that the original and control differ in this field alone."
+  },
+  "estimate-queue-clearance-time": {
+    "gap": "3 extra clearance days. Report the backlog recovery date under steady arrivals.",
+    "check": "With horizon_days set to 13, the variance is zero. Hold when horizon_days is absent. Confirm that the original and control differ in this field alone."
+  },
+  "check-parallel-review-quorum": {
+    "gap": "1 missing eligible reviewers. Ask the chair to nominate independent alternates.",
+    "check": "With needed set to 4, the variance is zero. Hold when needed is absent. Confirm that the original and control differ in this field alone."
+  },
+  "reconcile-the-project-work-breakdown": {
+    "gap": "6 hours of breakdown imbalance. Return a reconciliation of child estimates and explicit overhead to the project lead.",
+    "check": "With contingency_hours set to 18, the variance is zero. Hold when contingency_hours is absent. Confirm that the original and control differ in this field alone."
+  },
+  "reconcile-ticket-scan-reentry": {
+    "gap": "8 first-entry count discrepancy. Ask the gate lead for a deduplicated admission total.",
+    "check": "With distinct_admissions set to 428, the variance is zero. Hold when distinct_admissions is absent. Confirm that the original and control differ in this field alone."
+  },
+  "find-orphan-companion-seats": {
+    "gap": "3 companion positions missing. Flag the number of pairs needing adjacent inventory on the seating diagram.",
+    "check": "With companion_seats set to 34, the variance is zero. Hold when companion_seats is absent. Confirm that the original and control differ in this field alone."
+  },
+  "limit-a-timed-entry-wave": {
+    "gap": "20 arrivals beyond nominal throughput. Prepare an alternative arrival slot for excess advance bookings.",
+    "check": "With bookings set to 300, the variance is zero. Hold when bookings is absent. Confirm that the original and control differ in this field alone."
+  },
+  "reconstruct-ticket-pool-releases": {
+    "gap": "7 reservations out of balance. Request a hold-state breakdown before suggesting any release.",
+    "check": "With still_held set to 27, the variance is zero. Hold when still_held is absent. Confirm that the original and control differ in this field alone."
+  },
+  "check-festival-pass-entitlements": {
+    "gap": "4 session credit discrepancy. List the disputed admission credit balance for the box office.",
+    "check": "With remaining_credits set to 61, the variance is zero. Hold when remaining_credits is absent. Confirm that the original and control differ in this field alone."
+  },
+  "plan-badge-sheet-imposition": {
+    "gap": "1 extra print sheets. Give the printer a draft sheet estimate including the partially filled last sheet.",
+    "check": "With sheets_ready set to 9, the variance is zero. Hold when sheets_ready is absent. Confirm that the original and control differ in this field alone."
+  },
+  "check-workshop-waitlist-promotion-volume": {
+    "gap": "4 potential invitation slots. Draft an invitation count without selecting or contacting individuals.",
+    "check": "With waiting set to 0, the variance is zero. Hold when waiting is absent. Confirm that the original and control differ in this field alone."
+  },
+  "test-exhibitor-frontage-allocation": {
+    "gap": "34 centimetres of frontage overrun. Redraw the stand allocation with one divider between neighbours.",
+    "check": "With allocated_cm set to 3200, the variance is zero. Hold when allocated_cm is absent. Confirm that the original and control differ in this field alone."
+  },
+  "match-reusable-cup-deposits-to-stock": {
+    "gap": "6 unmatched cup tokens. Report the token mismatch without changing any deposit balance.",
+    "check": "With outstanding_tokens set to 66, the variance is zero. Hold when outstanding_tokens is absent. Confirm that the original and control differ in this field alone."
+  },
+  "split-interpretation-receiver-demand": {
+    "gap": "9 receiver shortage. Propose a shared checkout pool for sequential sessions.",
+    "check": "With loaners set to 149, the variance is zero. Hold when loaners is absent. Confirm that the original and control differ in this field alone."
+  },
+  "audit-branching-question-leakage": {
+    "gap": "5 answers above eligible count. Inspect the routing condition on the follow-up question.",
+    "check": "With answers set to 90, the variance is zero. Hold when answers is absent. Confirm that the original and control differ in this field alone."
+  },
+  "detect-missing-response-categories": {
+    "gap": "6 unassigned responses. Request the omitted single-choice bucket from the tabulator.",
+    "check": "With intentional_skips set to 21, the variance is zero. Hold when intentional_skips is absent. Confirm that the original and control differ in this field alone."
+  },
+  "check-anonymity-release-threshold": {
+    "gap": "4 responses below the supplied floor. Mark the group for privacy review without disclosing any response.",
+    "check": "With local_minimum set to 20, the variance is zero. Hold when local_minimum is absent. Confirm that the original and control differ in this field alone."
+  },
+  "reconcile-multiple-choice-selection-limits": {
+    "gap": "7 selections above aggregate limit. Request a recount of the checkbox export without inferring individual behaviour.",
+    "check": "With selections set to 105, the variance is zero. Hold when selections is absent. Confirm that the original and control differ in this field alone."
+  },
+  "test-panel-retention-target": {
+    "gap": "12 returning responses short. Disclose attrition before reporting longitudinal changes.",
+    "check": "With target_percent set to 60, the variance is zero. Hold when target_percent is absent. Confirm that the original and control differ in this field alone."
+  },
+  "validate-reverse-coded-item-totals": {
+    "gap": "1 scale point discrepancy. Inspect the one-based reversal map before pooling scores.",
+    "check": "With recoded_sum set to 61, the variance is zero. Hold when recoded_sum is absent. Confirm that the original and control differ in this field alone."
+  },
+  "compare-weighted-response-shares": {
+    "gap": "5 percentage points of reporting error. Rebuild the binary response caption with nearest whole percent and halves rounded up.",
+    "check": "With reported_percent set to 74, the variance is zero. Hold when reported_percent is absent. Confirm that the original and control differ in this field alone."
+  },
+  "identify-excessive-questionnaire-burden": {
+    "gap": "44 seconds above the pilot budget. Suggest a shorter question route for the next timing trial.",
+    "check": "With limit_seconds set to 420, the variance is zero. Hold when limit_seconds is absent. Confirm that the original and control differ in this field alone."
+  },
+  "reconcile-survey-disposition-codes": {
+    "gap": "19 starts out of balance. Separate unfinished interviews from confirmed breakoffs before calculating completion.",
+    "check": "With in_progress set to 62, the variance is zero. Hold when in_progress is absent. Confirm that the original and control differ in this field alone."
+  },
+  "audit-randomized-split-allocation": {
+    "gap": "12 respondents beyond the allowed arm gap. Escalate the allocation imbalance for a randomizer log review without claiming bias.",
+    "check": "With tolerance_count set to 32, the variance is zero. Hold when tolerance_count is absent. Confirm that the original and control differ in this field alone."
+  },
+  "estimate-library-hold-queue-cycles": {
+    "gap": "14 days beyond the service goal. Report the last cohort finish assuming simultaneous starts and no renewals.",
+    "check": "With target_days set to 84, the variance is zero. Hold when target_days is absent. Confirm that the original and control differ in this field alone."
+  },
+  "rebuild-overdue-renewal-dates": {
+    "gap": "1 days of renewal drift. Request verification of the renewal anchor without altering a loan.",
+    "check": "With recorded_due_day set to 46, the variance is zero. Hold when recorded_due_day is absent. Confirm that the original and control differ in this field alone."
+  },
+  "reconcile-book-drop-processing": {
+    "gap": "3 returns out of balance. Ask for the unsorted return tote count before closing the desk log.",
+    "check": "With awaiting_sort set to 15, the variance is zero. Hold when awaiting_sort is absent. Confirm that the original and control differ in this field alone."
+  },
+  "spot-missing-serial-issue-numbers": {
+    "gap": "2 issue numbers out of balance. Request an issue-by-issue shelf check accounting for combined numbers.",
+    "check": "With joint_issue_pairs set to 4, the variance is zero. Hold when joint_issue_pairs is absent. Confirm that the original and control differ in this field alone."
+  },
+  "assess-reshelving-cart-backlog": {
+    "gap": "2 additional cart loads. Schedule a second shelving pass with the outstanding loads.",
+    "check": "With carts_available set to 6, the variance is zero. Hold when carts_available is absent. Confirm that the original and control differ in this field alone."
+  },
+  "check-reference-copy-protection": {
+    "gap": "1 reference copies short. Refer the title for an on-site availability check without changing borrowing rights.",
+    "check": "With protected set to 1, the variance is zero. Hold when protected is absent. Confirm that the original and control differ in this field alone."
+  },
+  "balance-interlibrary-lending-reciprocity": {
+    "gap": "12 net borrowings beyond agreement. Prepare a partner balance note excluding internal transfers.",
+    "check": "With allowed_net set to 40, the variance is zero. Hold when allowed_net is absent. Confirm that the original and control differ in this field alone."
+  },
+  "measure-collection-turnover-against-plan": {
+    "gap": "100 loans below target. Use the two-point average collection size to qualify the usage report.",
+    "check": "With target_turns set to 2, the variance is zero. Hold when target_turns is absent. Confirm that the original and control differ in this field alone."
+  },
+  "plan-archive-box-shelf-expansion": {
+    "gap": "105 millimetres still needed. Sketch a contiguous run for the incoming series without relocating holdings.",
+    "check": "With extension_mm set to 500, the variance is zero. Hold when extension_mm is absent. Confirm that the original and control differ in this field alone."
+  },
+  "detect-accession-register-holes": {
+    "gap": "3 registration numbers to trace. Request a cancellation ledger before inferring lost items.",
+    "check": "With voided set to 6, the variance is zero. Hold when voided is absent. Confirm that the original and control differ in this field alone."
+  },
+  "detect-subtitle-drift-after-frame-conversion": {
+    "gap": "4000 milliseconds off the target grid. Rebase the same zero-based frame number at target speed using whole milliseconds rounded down.",
+    "check": "With reported_ms set to 96000, the variance is zero. Hold when reported_ms is absent. Confirm that the original and control differ in this field alone."
+  },
+  "find-mixed-subtitle-safe-area-overflow": {
+    "gap": "14 pixels below the safe boundary. Propose an upward shift for the cue without changing text.",
+    "check": "With baseline_px set to 950, the variance is zero. Hold when baseline_px is absent. Confirm that the original and control differ in this field alone."
+  },
+  "test-two-line-subtitle-balance": {
+    "gap": "14 excess cells of imbalance. Request a new line break at a semantic boundary.",
+    "check": "With allowed_gap set to 24, the variance is zero. Hold when allowed_gap is absent. Confirm that the original and control differ in this field alone."
+  },
+  "locate-karaoke-timing-residue": {
+    "gap": "150 milliseconds of syllable timing discrepancy. Return the final syllable boundary for a centisecond rounding check.",
+    "check": "With highlighted_cs set to 235, the variance is zero. Hold when highlighted_cs is absent. Confirm that the original and control differ in this field alone."
+  },
+  "check-subtitle-roll-up-retention": {
+    "gap": "400 milliseconds of early eviction. Suggest a slower uniform row replacement cadence.",
+    "check": "With minimum_read_ms set to 2400, the variance is zero. Hold when minimum_read_ms is absent. Confirm that the original and control differ in this field alone."
+  },
+  "plan-caption-reel-joins": {
+    "gap": "500 milliseconds of join offset. Map the second reel cue onto the joined master timeline.",
+    "check": "With joined_ms set to 73700, the variance is zero. Hold when joined_ms is absent. Confirm that the original and control differ in this field alone."
+  },
+  "identify-forced-narrative-omissions": {
+    "gap": "3 scene coverage discrepancy. Crosswalk the foreign dialogue list against the forced track.",
+    "check": "With covered_scenes set to 15, the variance is zero. Hold when covered_scenes is absent. Confirm that the original and control differ in this field alone."
+  },
+  "bound-sign-translation-occlusion": {
+    "gap": "30 pixels of vertical intersection. Request a different subtitle region for overlapping horizontal spans.",
+    "check": "With cue_top_px set to 770, the variance is zero. Hold when cue_top_px is absent. Confirm that the original and control differ in this field alone."
+  },
+  "audit-subtitle-export-timestamp-rollover": {
+    "gap": "7200 seconds of timestamp drift. Inspect the hour component in the conversion log.",
+    "check": "With exported_seconds set to 7690, the variance is zero. Hold when exported_seconds is absent. Confirm that the original and control differ in this field alone."
+  },
+  "budget-bilingual-subtitle-reading-rate": {
+    "gap": "10 characters beyond shared reading capacity. Request a shorter paired translation under the supplied combined limit.",
+    "check": "With chars_per_s set to 22, the variance is zero. Hold when chars_per_s is absent. Confirm that the original and control differ in this field alone."
+  },
+  "recover-a-meter-rollover-increment": {
+    "gap": "25 watt-hours of rollover error. Reconstruct the single wrap and list the two counter segments in the consumption ledger.",
+    "check": "With logged_use set to 125, the variance is zero. Hold when logged_use is absent. Confirm that the original and control differ in this field alone."
+  },
+  "separate-grid-imports-from-solar-use": {
+    "gap": "60 watt-hours of load mismatch. Reconstruct behind-the-meter consumption without double counting exports.",
+    "check": "With stated_load set to 1050, the variance is zero. Hold when stated_load is absent. Confirm that the original and control differ in this field alone."
+  },
+  "check-energy-interval-completeness": {
+    "gap": "4 interval count discrepancy. Rebuild the local day grid using its actual elapsed duration.",
+    "check": "With reported_slots set to 100, the variance is zero. Hold when reported_slots is absent. Confirm that the original and control differ in this field alone."
+  },
+  "normalize-building-heat-consumption": {
+    "gap": "125 weather-adjusted excess kilowatt-hours. Compare the weather-sensitive portion with the degree-day baseline.",
+    "check": "With benchmark_kwh_per_degree_day set to 6, the variance is zero. Hold when benchmark_kwh_per_degree_day is absent. Confirm that the original and control differ in this field alone."
+  },
+  "test-a-demand-window-average": {
+    "gap": "100 watts over the reporting reference. Show the ceiling of mean demand from equal subintervals.",
+    "check": "With reference_w set to 1400, the variance is zero. Hold when reference_w is absent. Confirm that the original and control differ in this field alone."
+  },
+  "quantify-overnight-standby-drift": {
+    "gap": "50 watt-hours above standby allowance. Request an equipment schedule review for the idle period.",
+    "check": "With tolerance_wh set to 70, the variance is zero. Hold when tolerance_wh is absent. Confirm that the original and control differ in this field alone."
+  },
+  "reconcile-renewable-allocation-shares": {
+    "gap": "50 kilowatt-hours overallocated. Flag double assignment in a draft allocation memo without certifying a claim.",
+    "check": "With site_two_kwh set to 300, the variance is zero. Hold when site_two_kwh is absent. Confirm that the original and control differ in this field alone."
+  },
+  "check-submeter-residual-fraction": {
+    "gap": "70 watt-hours beyond balance tolerance. Route the residual for a boundary review before attributing losses.",
+    "check": "With allowance_percent set to 14, the variance is zero. Hold when allowance_percent is absent. Confirm that the original and control differ in this field alone."
+  },
+  "rebuild-time-of-use-buckets": {
+    "gap": "40 watt-hours of bucket imbalance. Return a tariff calendar audit with exclusive bucket totals and no bill calculation.",
+    "check": "With interval_sum set to 1000, the variance is zero. Hold when interval_sum is absent. Confirm that the original and control differ in this field alone."
+  },
+  "check-energy-intensity-denominator": {
+    "gap": "100 watt-hours beyond the claimed intensity. Correct the denominator note to use accepted output only.",
+    "check": "With claimed_wh_per_good_unit set to 11, the variance is zero. Hold when claimed_wh_per_good_unit is absent. Confirm that the original and control differ in this field alone."
+  },
+  "recover-rain-gauge-tip-totals": {
+    "gap": "4 tenths of a millimetre off the half-up gauge total. Show how the gauge calibration converts tips to tenths of a millimetre.",
+    "check": "With reported_tenths_mm set to 94, the variance is zero. Hold when reported_tenths_mm is absent. Confirm that the original and control differ in this field alone."
+  },
+  "check-a-precipitation-trace-bound": {
+    "gap": "40 micrometres outside the trace envelope. Publish nothing and return a bounded interval instead of treating traces as zero.",
+    "check": "With reported_um set to 1500, the variance is zero. Hold when reported_um is absent. Confirm that the original and control differ in this field alone."
+  },
+  "locate-an-impossible-wet-spell": {
+    "gap": "2 wet days counted twice. Request a new run-length breakdown across month edges.",
+    "check": "With second_distinct_run_days set to 5, the variance is zero. Hold when second_distinct_run_days is absent. Confirm that the original and control differ in this field alone."
+  },
+  "check-rainfall-station-uptime": {
+    "gap": "18 valid hours missing from target. Show uptime after the agreed maintenance exclusion.",
+    "check": "With required_percent set to 90, the variance is zero. Hold when required_percent is absent. Confirm that the original and control differ in this field alone."
+  },
+  "bound-an-accumulated-storm-split": {
+    "gap": "2 millimetres unbalanced. Hold the daily split for supporting hourly records while retaining the storm total.",
+    "check": "With day_two_mm set to 37, the variance is zero. Hold when day_two_mm is absent. Confirm that the original and control differ in this field alone."
+  },
+  "check-area-weighted-basin-depth": {
+    "gap": "10 tenths of a millimetre off the half-up basin average. Recompute the basin summary using complementary area weights.",
+    "check": "With reported_tenths_mm set to 540, the variance is zero. Hold when reported_tenths_mm is absent. Confirm that the original and control differ in this field alone."
+  },
+  "find-nested-duration-rainfall-inversions": {
+    "gap": "3 millimetres violating nesting. Request the containing daily observation for the peak hour.",
+    "check": "With day_max_mm set to 72, the variance is zero. Hold when day_max_mm is absent. Confirm that the original and control differ in this field alone."
+  },
+  "audit-monthly-anomaly-sign": {
+    "gap": "36 millimetres of surplus misstatement. Show the positive surplus component separately from a deficit.",
+    "check": "With published_surplus_mm set to 0, the variance is zero. Hold when published_surplus_mm is absent. Confirm that the original and control differ in this field alone."
+  },
+  "estimate-wet-day-threshold-sensitivity": {
+    "gap": "2 days inconsistent with threshold change. Rebuild counts excluding the lower-inclusive upper-exclusive band.",
+    "check": "With wet_high set to 13, the variance is zero. Hold when wet_high is absent. Confirm that the original and control differ in this field alone."
+  },
+  "audit-rain-event-segmentation": {
+    "gap": "1 event count discrepancy. Reconstruct event boundaries from qualifying internal dry gaps.",
+    "check": "With reported_events set to 5, the variance is zero. Hold when reported_events is absent. Confirm that the original and control differ in this field alone."
+  },
+  "check-podcast-crossfade-duration": {
+    "gap": "1000 milliseconds of bounce drift. Locate a missed or duplicated crossfade on the assembly sheet.",
+    "check": "With bounced_ms set to 90000, the variance is zero. Hold when bounced_ms is absent. Confirm that the original and control differ in this field alone."
+  },
+  "reconcile-pcm-file-payload-length": {
+    "gap": "96000 bytes of payload discrepancy. Return the header-free byte count to the ingest desk.",
+    "check": "With payload_bytes set to 288000, the variance is zero. Hold when payload_bytes is absent. Confirm that the original and control differ in this field alone."
+  },
+  "plan-audio-loop-bar-alignment": {
+    "gap": "250 milliseconds off the loop grid. Propose a repeat point at the whole bar boundary rounded down to milliseconds.",
+    "check": "With rendered_ms set to 16000, the variance is zero. Hold when rendered_ms is absent. Confirm that the original and control differ in this field alone."
+  },
+  "detect-a-mono-fold-peak-risk": {
+    "gap": "230 peak units above the unscaled sum ceiling. Request an actual mono render review because aligned peaks are a worst case.",
+    "check": "With ceiling set to 1300, the variance is zero. Hold when ceiling is absent. Confirm that the original and control differ in this field alone."
+  },
+  "identify-clipped-preroll-on-an-edit": {
+    "gap": "80 missing preroll samples. Request a longer source handle before the dialogue edit.",
+    "check": "With requested_handle set to 160, the variance is zero. Hold when requested_handle is absent. Confirm that the original and control differ in this field alone."
+  },
+  "audit-a-resampled-audio-master": {
+    "gap": "200 frames of resampling error. Reconcile frame counts at unchanged duration with halves rounded up.",
+    "check": "With target_frames set to 96000, the variance is zero. Hold when target_frames is absent. Confirm that the original and control differ in this field alone."
+  },
+  "check-spoken-word-pickup-spacing": {
+    "gap": "100 milliseconds of pause deficit. Request a new pickup placement preserving the approved pause.",
+    "check": "With minimum_gap_ms set to 80, the variance is zero. Hold when minimum_gap_ms is absent. Confirm that the original and control differ in this field alone."
+  },
+  "rebuild-chapter-marker-positions-after-cuts": {
+    "gap": "50 milliseconds of marker displacement. Draft a corrected chapter offset with the edit revision.",
+    "check": "With new_marker_ms set to 71900, the variance is zero. Hold when new_marker_ms is absent. Confirm that the original and control differ in this field alone."
+  },
+  "assess-silent-padding-in-a-voice-export": {
+    "gap": "600 milliseconds of excess edge silence. Itemize proposed head and tail trims without touching internal pauses.",
+    "check": "With maximum_each_ms set to 950, the variance is zero. Hold when maximum_each_ms is absent. Confirm that the original and control differ in this field alone."
+  },
+  "estimate-uncompressed-recording-capacity": {
+    "gap": "32 recording seconds short. Give the studio a duration ceiling after its storage reserve.",
+    "check": "With needed_seconds set to 460, the variance is zero. Hold when needed_seconds is absent. Confirm that the original and control differ in this field alone."
+  },
+  "protect-a-subject-during-centre-crop": {
+    "gap": "80 subject pixels outside crop. Mark the excluded span using half-open coordinates and a left-rounded crop origin.",
+    "check": "With subject_left set to 300, the variance is zero. Hold when subject_left is absent. Confirm that the original and control differ in this field alone."
+  },
+  "check-square-pixel-display-aspect": {
+    "gap": "8 rows off target aspect. Compare the delivered height with width-preserving scaling rounded half up.",
+    "check": "With height set to 1080, the variance is zero. Hold when height is absent. Confirm that the original and control differ in this field alone."
+  },
+  "calculate-contact-sheet-overflow": {
+    "gap": "28 pixels beyond the print area. Move the last row to another sheet if the inter-row gutters do not fit.",
+    "check": "With printable_height set to 1030, the variance is zero. Hold when printable_height is absent. Confirm that the original and control differ in this field alone."
+  },
+  "verify-alpha-channel-retention": {
+    "gap": "930 pixels of nonopaque count drift. Request a transparency mask comparison before compositing.",
+    "check": "With nonopaque_export set to 930, the variance is zero. Hold when nonopaque_export is absent. Confirm that the original and control differ in this field alone."
+  },
+  "compute-panorama-seam-coverage": {
+    "gap": "200 pixels outside stitched coverage. Return the uncovered width to the stitching editor.",
+    "check": "With output_width set to 4800, the variance is zero. Hold when output_width is absent. Confirm that the original and control differ in this field alone."
+  },
+  "check-print-bleed-on-both-edges": {
+    "gap": "30 pixels short of the bleed target. Request a wider centred artwork canvas without scaling the trim.",
+    "check": "With required_each set to 30, the variance is zero. Hold when required_each is absent. Confirm that the original and control differ in this field alone."
+  },
+  "flag-excessive-palette-reduction": {
+    "gap": "15 swatches without dedicated slots. Prepare a lossless palette capacity note for the brand owner.",
+    "check": "With palette_bits set to 5, the variance is zero. Hold when palette_bits is absent. Confirm that the original and control differ in this field alone."
+  },
+  "audit-sprite-atlas-packing": {
+    "gap": "4 tiles without a full rectangle. List the unplaced tiles for a row-major grid with no gutters.",
+    "check": "With requested set to 28, the variance is zero. Hold when requested is absent. Confirm that the original and control differ in this field alone."
+  },
+  "size-an-image-pyramid-level": {
+    "gap": "1 tile columns of discrepancy. Inspect the rightmost edge for a missing or extra column.",
+    "check": "With recorded_columns set to 5, the variance is zero. Hold when recorded_columns is absent. Confirm that the original and control differ in this field alone."
+  },
+  "estimate-decoded-image-memory": {
+    "gap": "320000 bytes above raw raster budget. Prepare a preview size recommendation using a single tightly packed buffer.",
+    "check": "With budget_bytes set to 4500000, the variance is zero. Hold when budget_bytes is absent. Confirm that the original and control differ in this field alone."
+  },
+  "reconstruct-midnight-work-intervals": {
+    "gap": "60 minutes of overnight drift. Return a day-boundary correction to the log owner with no payroll change.",
+    "check": "With recorded_minutes set to 180, the variance is zero. Hold when recorded_minutes is absent. Confirm that the original and control differ in this field alone."
+  },
+  "detect-time-rounding-accumulation": {
+    "gap": "12 minutes off the per-session ceiling. Compare an approved per-entry ceiling with the batch total for reconciliation only.",
+    "check": "With reported_total set to 90, the variance is zero. Hold when reported_total is absent. Confirm that the original and control differ in this field alone."
+  },
+  "isolate-overlapping-activity-timers": {
+    "gap": "25 minutes of concurrent activity. Return the disputed intersection for manual allocation to one project.",
+    "check": "With start_b set to 140, the variance is zero. Hold when start_b is absent. Confirm that the original and control differ in this field alone."
+  },
+  "measure-unclassified-effort-after-tagging": {
+    "gap": "70 minutes lacking either tag. Request a classification pass on the complement of the tag union.",
+    "check": "With total set to 450, the variance is zero. Hold when total is absent. Confirm that the original and control differ in this field alone."
+  },
+  "verify-split-shift-break-deductions": {
+    "gap": "30 minutes of break discrepancy. Check whether a separate break was deducted twice without determining pay.",
+    "check": "With claimed_active set to 420, the variance is zero. Hold when claimed_active is absent. Confirm that the original and control differ in this field alone."
+  },
+  "compare-logged-effort-with-the-project-time-cap": {
+    "gap": "90 minutes beyond planned authorization. Show posted and tentative effort separately to the project owner.",
+    "check": "With pending_minutes set to 180, the variance is zero. Hold when pending_minutes is absent. Confirm that the original and control differ in this field alone."
+  },
+  "audit-time-export-decimal-conversion": {
+    "gap": "30 hundredths of an hour in error. Check for a clock-style decimal export and show nearest hundredths with halves up.",
+    "check": "With reported_hundredths set to 775, the variance is zero. Hold when reported_hundredths is absent. Confirm that the original and control differ in this field alone."
+  },
+  "check-work-log-submission-cadence": {
+    "gap": "3 calendar days beyond reporting window. Report the elapsed delay without inferring attendance or fault.",
+    "check": "With submission_day set to 45, the variance is zero. Hold when submission_day is absent. Confirm that the original and control differ in this field alone."
+  },
+  "reconcile-inherited-time-across-transfers": {
+    "gap": "10 minutes lost or duplicated during reassignment. Draft the source and destination reconciliation for a transfer reversal review.",
+    "check": "With target_two set to 45, the variance is zero. Hold when target_two is absent. Confirm that the original and control differ in this field alone."
+  },
+  "check-timesheet-daylight-transition": {
+    "gap": "60 minutes attributable to a forward jump discrepancy. Map elapsed duration onto a single documented forward transition.",
+    "check": "With reported_elapsed set to 360, the variance is zero. Hold when reported_elapsed is absent. Confirm that the original and control differ in this field alone."
+  },
+  "size-a-multi-order-picking-cart": {
+    "gap": "1 extra cart trips. Draft a trip list allowing separate totes per order to travel independently.",
+    "check": "With trips_planned set to 3, the variance is zero. Hold when trips_planned is absent. Confirm that the original and control differ in this field alone."
+  },
+  "prioritize-pick-face-refills": {
+    "gap": "10 transferable units missing from refill plan. List the feasible top-up separately from any upstream inventory shortage.",
+    "check": "With planned_refill set to 52, the variance is zero. Hold when planned_refill is absent. Confirm that the original and control differ in this field alone."
+  },
+  "check-pallet-layer-integrity": {
+    "gap": "10 loose cases above complete layers. Mark the remainder for separate handling under a full-layer brief.",
+    "check": "With case_count set to 60, the variance is zero. Hold when case_count is absent. Confirm that the original and control differ in this field alone."
+  },
+  "compare-mirrored-aisle-travel": {
+    "gap": "20 metres avoidable on a full traverse. Compare through travel with returning to the same end using equal exit costs.",
+    "check": "With deepest_pick_m set to 50, the variance is zero. Hold when deepest_pick_m is absent. Confirm that the original and control differ in this field alone."
+  },
+  "detect-lot-rotation-exceptions": {
+    "gap": "15 older units bypassed. Request the reason for drawing a newer lot before exhausting available older stock.",
+    "check": "With older_picked set to 68, the variance is zero. Hold when older_picked is absent. Confirm that the original and control differ in this field alone."
+  },
+  "reconcile-pick-substitutions-with-order-lines": {
+    "gap": "2 order lines out of balance. Return the disjoint line disposition report to packing.",
+    "check": "With omitted_lines set to 6, the variance is zero. Hold when omitted_lines is absent. Confirm that the original and control differ in this field alone."
+  },
+  "check-dock-wave-staging-positions": {
+    "gap": "4 staging positions short at handover. Prepare a revised staging sequence without authorizing loading.",
+    "check": "With positions set to 29, the variance is zero. Hold when positions is absent. Confirm that the original and control differ in this field alone."
+  },
+  "test-consolidation-tote-identity-coverage": {
+    "gap": "4 distinct label count discrepancy. Request a tote-level scan reconciliation before consolidation.",
+    "check": "With repeat_scans set to 0, the variance is zero. Hold when repeat_scans is absent. Confirm that the original and control differ in this field alone."
+  },
+  "check-pick-wave-cutoff-feasibility": {
+    "gap": "4 minutes beyond cutoff. Return the last feasible wave start with a dedicated packing interval.",
+    "check": "With remaining_min set to 39, the variance is zero. Hold when remaining_min is absent. Confirm that the original and control differ in this field alone."
+  },
+  "audit-broken-case-returns-to-shelf": {
+    "gap": "3 units of breakpack imbalance. Request a loose-unit recount at the repack bench.",
+    "check": "With returned_to_bin set to 7, the variance is zero. Hold when returned_to_bin is absent. Confirm that the original and control differ in this field alone."
+  },
+  "verify-course-category-weights": {
+    "gap": "5 percentage points unbalanced. Return the category weight table to the designer without grading anyone.",
+    "check": "With practice_percent set to 20, the variance is zero. Hold when practice_percent is absent. Confirm that the original and control differ in this field alone."
+  },
+  "check-attainable-assessment-maximum": {
+    "gap": "3 points of ceiling mismatch. Break down the stated maximum with regular and bonus subtotals.",
+    "check": "With stated_max set to 77, the variance is zero. Hold when stated_max is absent. Confirm that the original and control differ in this field alone."
+  },
+  "plan-question-bank-variant-capacity": {
+    "gap": "13 additional unique questions needed. Request another drafting round for forms with no item reuse.",
+    "check": "With distinct_forms set to 7, the variance is zero. Hold when distinct_forms is absent. Confirm that the original and control differ in this field alone."
+  },
+  "check-module-unlock-chronology": {
+    "gap": "2 days of premature access in the draft. Ask the instructor to inspect the dependency calendar without changing access.",
+    "check": "With next_unlock_day set to 18, the variance is zero. Hold when next_unlock_day is absent. Confirm that the original and control differ in this field alone."
+  },
+  "budget-anonymous-peer-review-rounds": {
+    "gap": "12 unassigned review slots at minimum. Estimate extra capacity before considering conflicts or making assignments.",
+    "check": "With reviews_per_reviewer set to 4, the variance is zero. Hold when reviews_per_reviewer is absent. Confirm that the original and control differ in this field alone."
+  },
+  "audit-course-video-study-load": {
+    "gap": "19 study minutes above the syllabus budget. Return playback-adjusted and exercise time as separate subtotals.",
+    "check": "With budget_min set to 200, the variance is zero. Hold when budget_min is absent. Confirm that the original and control differ in this field alone."
+  },
+  "confirm-rubric-scale-continuity": {
+    "gap": "3 integer boundary steps out of alignment. Mark a gap if the upper band begins too late or an overlap if too early.",
+    "check": "With upper_band_min set to 70, the variance is zero. Hold when upper_band_min is absent. Confirm that the original and control differ in this field alone."
+  },
+  "test-assignment-retry-window": {
+    "gap": "15 minutes missing for permitted retries. Request a longer demonstration window before the course opens.",
+    "check": "With window_minutes set to 195, the variance is zero. Hold when window_minutes is absent. Confirm that the original and control differ in this field alone."
+  },
+  "check-course-exclusion-rule-feasibility": {
+    "gap": "1 tasks missing after planned exclusions. Send the conflicting count policy to the faculty reviewer without applying it.",
+    "check": "With retained_min set to 5, the variance is zero. Hold when retained_min is absent. Confirm that the original and control differ in this field alone."
+  },
+  "balance-course-outcome-assessment-coverage": {
+    "gap": "2 outcomes lacking an assessment or waiver. Request a mapping row for each unrepresented outcome.",
+    "check": "With waived set to 3, the variance is zero. Hold when waived is absent. Confirm that the original and control differ in this field alone."
+  },
+  "calculate-recipe-batch-scaling-residue": {
+    "gap": "30 grams short after scaling. Request a revised prep list with the fractional gram rounded up.",
+    "check": "With planned_g set to 730, the variance is zero. Hold when planned_g is absent. Confirm that the original and control differ in this field alone."
+  },
+  "reconcile-trimmed-produce-yield": {
+    "gap": "150 grams below edible yield target. Request a trim-weight review separating peel from edible output.",
+    "check": "With expected_yield_percent set to 80, the variance is zero. Hold when expected_yield_percent is absent. Confirm that the original and control differ in this field alone."
+  },
+  "plan-serving-utensil-portions": {
+    "gap": "3 whole servings unavailable. Return a complete-serving count excluding the final partial scoop.",
+    "check": "With requested set to 34, the variance is zero. Hold when requested is absent. Confirm that the original and control differ in this field alone."
+  },
+  "reconcile-menu-ingredient-commitments": {
+    "gap": "150 grams overcommitted. Flag competing menu allocations for a prep planning decision.",
+    "check": "With garnish_g set to 300, the variance is zero. Hold when garnish_g is absent. Confirm that the original and control differ in this field alone."
+  },
+  "measure-buffet-pan-turnover": {
+    "gap": "1 unscheduled pan changes. Sketch a refill count allowing the last pan to be partial.",
+    "check": "With scheduled_swaps set to 5, the variance is zero. Hold when scheduled_swaps is absent. Confirm that the original and control differ in this field alone."
+  },
+  "check-waste-log-container-tare": {
+    "gap": "340 grams of tare discrepancy. Request a corrected waste entry before comparing kitchen shifts.",
+    "check": "With declared_net_g set to 4760, the variance is zero. Hold when declared_net_g is absent. Confirm that the original and control differ in this field alone."
+  },
+  "compare-plate-waste-per-cover": {
+    "gap": "700 grams above the per-cover allowance. Return a normalized service comparison without attributing waste to individuals.",
+    "check": "With benchmark_g set to 50, the variance is zero. Hold when benchmark_g is absent. Confirm that the original and control differ in this field alone."
+  },
+  "audit-donation-packing-leftovers": {
+    "gap": "50 grams beyond the allowed loose remainder. Report unallocated material separately from full packs without assigning recipients.",
+    "check": "With permitted_remainder_g set to 100, the variance is zero. Hold when permitted_remainder_g is absent. Confirm that the original and control differ in this field alone."
+  },
+  "check-pantry-shopping-list-units": {
+    "gap": "350 grams missing after the proposed purchase. Report the remaining ingredient deficit without ordering.",
+    "check": "With planned_packs set to 4, the variance is zero. Hold when planned_packs is absent. Confirm that the original and control differ in this field alone."
+  },
+  "check-meal-forecast-attendance-bias": {
+    "gap": "18 excess covers beyond forecast tolerance. Document overforecasting against the original plan before the next prep cycle.",
+    "check": "With tolerance_percent set to 18, the variance is zero. Hold when tolerance_percent is absent. Confirm that the original and control differ in this field alone."
+  }
+}

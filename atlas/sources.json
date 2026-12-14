@@ -1,0 +1,572 @@
+{
+  "Transit timetables": {
+    "references": [
+      {
+        "repository": "MobilityData/gtfs-validator",
+        "url": "https://github.com/MobilityData/gtfs-validator/blob/ccc306834c3e26568a691e8648075213a1aab3ef/README.md",
+        "file": "README.md",
+        "commit": "ccc306834c3e26568a691e8648075213a1aab3ef",
+        "date": "2026-12-11T17:46:56Z",
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/MobilityData/gtfs-validator/blob/ccc306834c3e26568a691e8648075213a1aab3ef/LICENSE",
+        "sha256": "ae1f52e45d9704390a8f0d09bd31adb5ec0c95757b60ebf8dced06ed26acc0ee",
+        "type": "Project documentation. Family context only. No text or code reused."
+      },
+      {
+        "repository": "conveyal/gtfs-lib",
+        "url": "https://github.com/conveyal/gtfs-lib/blob/b657dfe7d7c75eacfbc165cf37c0c0ff3f8cd23e/README.md",
+        "file": "README.md",
+        "commit": "b657dfe7d7c75eacfbc165cf37c0c0ff3f8cd23e",
+        "date": "2023-11-21T16:52:31Z",
+        "license": "BSD-2-Clause",
+        "license_url": "https://github.com/conveyal/gtfs-lib/blob/b657dfe7d7c75eacfbc165cf37c0c0ff3f8cd23e/LICENSE",
+        "sha256": "71f044bba1866525a406c9be9e9c614017cba0e1f6d184c236a1bbce2d09b0ba",
+        "type": "Project documentation. Family context only. No text or code reused."
+      }
+    ],
+    "workflows": [
+      "recover-bus-headway-regularity",
+      "locate-inverted-station-dwell",
+      "size-a-repeating-shuttle-fleet",
+      "find-uncovered-station-pathway-time",
+      "count-missing-frequency-departures",
+      "detect-broken-block-continuity",
+      "measure-first-train-station-access",
+      "check-express-stop-spacing",
+      "audit-transit-distance-accumulation",
+      "reconcile-passenger-load-at-terminus"
+    ]
+  },
+  "Stock planning": {
+    "references": [
+      {
+        "repository": "frappe/erpnext",
+        "url": "https://github.com/frappe/erpnext/blob/454695434f9dba6a0166cdd0181d6cefdb7c2956/README.md",
+        "file": "README.md",
+        "commit": "454695434f9dba6a0166cdd0181d6cefdb7c2956",
+        "date": "2026-12-13T15:56:11Z",
+        "license": "GPL-3.0",
+        "license_url": "https://github.com/frappe/erpnext/blob/454695434f9dba6a0166cdd0181d6cefdb7c2956/license.txt",
+        "sha256": "c7d12496fddc6771a44d9c84dcaa6868eea52ef32aca5a6a68d5b59d88a7022b",
+        "type": "Project documentation. Family context only. No text or code reused."
+      },
+      {
+        "repository": "inventree/InvenTree",
+        "url": "https://github.com/inventree/InvenTree/blob/645b35fa2831d2e590b50b906caa77be4ce67971/README.md",
+        "file": "README.md",
+        "commit": "645b35fa2831d2e590b50b906caa77be4ce67971",
+        "date": "2026-12-13T20:03:09Z",
+        "license": "MIT",
+        "license_url": "https://github.com/inventree/InvenTree/blob/645b35fa2831d2e590b50b906caa77be4ce67971/LICENSE",
+        "sha256": "bb9552543406114e970d5f854aa584c78fad82b2481d83f100b184890f3bdc1e",
+        "type": "Project documentation. Family context only. No text or code reused."
+      }
+    ],
+    "workflows": [
+      "forecast-reorder-point-breach",
+      "estimate-storage-depletion-horizon",
+      "flag-expiring-stock-before-consumption",
+      "separate-inventory-age-cohorts",
+      "quantify-substitution-conversion-loss",
+      "measure-incomplete-stock-transfers",
+      "test-minimum-display-facing",
+      "check-a-replenishment-bin-ceiling",
+      "assess-supplier-fill-reliability",
+      "trace-opening-stock-continuity"
+    ]
+  },
+  "Project scheduling": {
+    "references": [
+      {
+        "repository": "taskjuggler/TaskJuggler",
+        "url": "https://github.com/taskjuggler/TaskJuggler/blob/3b36c799605621103d7d065c69e3f958a3dd6698/README.rdoc",
+        "file": "README.rdoc",
+        "commit": "3b36c799605621103d7d065c69e3f958a3dd6698",
+        "date": "2025-07-28T18:40:24Z",
+        "license": "GPL-2.0",
+        "license_url": "https://github.com/taskjuggler/TaskJuggler/blob/3b36c799605621103d7d065c69e3f958a3dd6698/COPYING",
+        "sha256": "37aa04fe2f83f31f6ee02aabf78c214d864a843d09dc17ddb7ea211b46265de9",
+        "type": "Project documentation. Family context only. No text or code reused."
+      },
+      {
+        "repository": "frappe/gantt",
+        "url": "https://github.com/frappe/gantt/blob/8a0fcc6ff214c4953e8f79a2240fc082a52bca34/README.md",
+        "file": "README.md",
+        "commit": "8a0fcc6ff214c4953e8f79a2240fc082a52bca34",
+        "date": "2026-12-12T13:48:18Z",
+        "license": "MIT",
+        "license_url": "https://github.com/frappe/gantt/blob/8a0fcc6ff214c4953e8f79a2240fc082a52bca34/license.txt",
+        "sha256": "8f30e783caf4566622fff4cb9f74c6675a6c30d6cdaddbf3d01e5a3a036da5c1",
+        "type": "Project documentation. Family context only. No text or code reused."
+      }
+    ],
+    "workflows": [
+      "resolve-competing-task-predecessors",
+      "detect-resource-overallocation",
+      "budget-a-recurring-review-cadence",
+      "check-sprint-carryover-feasibility",
+      "bound-project-buffer-consumption",
+      "check-a-staggered-launch-train",
+      "expose-fragmented-work-time",
+      "estimate-queue-clearance-time",
+      "check-parallel-review-quorum",
+      "reconcile-the-project-work-breakdown"
+    ]
+  },
+  "Ticketed events": {
+    "references": [
+      {
+        "repository": "fossasia/open-event-server",
+        "url": "https://github.com/fossasia/open-event-server/blob/071d1595b4af5a711875706a8fd47ee2887656fe/README.md",
+        "file": "README.md",
+        "commit": "071d1595b4af5a711875706a8fd47ee2887656fe",
+        "date": "2024-03-25T12:38:00Z",
+        "license": "GPL-3.0",
+        "license_url": "https://github.com/fossasia/open-event-server/blob/071d1595b4af5a711875706a8fd47ee2887656fe/LICENSE",
+        "sha256": "5667ac63ddb175f45d1af0db6bbe513da4b4dc256e78dede11b628fc22ff55ba",
+        "type": "Project documentation. Family context only. No text or code reused."
+      },
+      {
+        "repository": "alfio-event/alf.io",
+        "url": "https://github.com/alfio-event/alf.io/blob/e91d2f011657d064977d3829c6fea9040fc54790/README.md",
+        "file": "README.md",
+        "commit": "e91d2f011657d064977d3829c6fea9040fc54790",
+        "date": "2026-12-12T18:10:34Z",
+        "license": "GPL-3.0",
+        "license_url": "https://github.com/alfio-event/alf.io/blob/e91d2f011657d064977d3829c6fea9040fc54790/LICENSE",
+        "sha256": "a66933ec3d5d76c8c31e53b0f16367071cb08360aadfc0a8941b94eeeb9eb1e4",
+        "type": "Project documentation. Family context only. No text or code reused."
+      }
+    ],
+    "workflows": [
+      "reconcile-ticket-scan-reentry",
+      "find-orphan-companion-seats",
+      "limit-a-timed-entry-wave",
+      "reconstruct-ticket-pool-releases",
+      "check-festival-pass-entitlements",
+      "plan-badge-sheet-imposition",
+      "check-workshop-waitlist-promotion-volume",
+      "test-exhibitor-frontage-allocation",
+      "match-reusable-cup-deposits-to-stock",
+      "split-interpretation-receiver-demand"
+    ]
+  },
+  "Survey quality": {
+    "references": [
+      {
+        "repository": "getodk/central",
+        "url": "https://github.com/getodk/central/blob/86631e19884da363feab49842e4252513c3ba665/README.md",
+        "file": "README.md",
+        "commit": "86631e19884da363feab49842e4252513c3ba665",
+        "date": "2026-12-11T23:33:58Z",
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/getodk/central/blob/86631e19884da363feab49842e4252513c3ba665/LICENSE.md",
+        "sha256": "61ae95db4e98ce91bb704ad1f3325332c5de2791747b64f47da7f328a51319c3",
+        "type": "Project documentation. Family context only. No text or code reused."
+      },
+      {
+        "repository": "surveyjs/survey-library",
+        "url": "https://github.com/surveyjs/survey-library/blob/346b5bc5be259a57436e9f264fd3cd31691f09ab/README.md",
+        "file": "README.md",
+        "commit": "346b5bc5be259a57436e9f264fd3cd31691f09ab",
+        "date": "2026-12-11T13:09:49Z",
+        "license": "MIT",
+        "license_url": "https://github.com/surveyjs/survey-library/blob/346b5bc5be259a57436e9f264fd3cd31691f09ab/LICENSE",
+        "sha256": "91f0720f6b4227f165a457889596b4722fec26bf65f96ec1e53b0f4bad2eb847",
+        "type": "Project documentation. Family context only. No text or code reused."
+      }
+    ],
+    "workflows": [
+      "audit-branching-question-leakage",
+      "detect-missing-response-categories",
+      "check-anonymity-release-threshold",
+      "reconcile-multiple-choice-selection-limits",
+      "test-panel-retention-target",
+      "validate-reverse-coded-item-totals",
+      "compare-weighted-response-shares",
+      "identify-excessive-questionnaire-burden",
+      "reconcile-survey-disposition-codes",
+      "audit-randomized-split-allocation"
+    ]
+  },
+  "Library circulation": {
+    "references": [
+      {
+        "repository": "Koha-Community/Koha",
+        "url": "https://github.com/Koha-Community/Koha/blob/3e453fcfd0dd91dd3550e4222b7521bf9af11f5a/README.md",
+        "file": "README.md",
+        "commit": "3e453fcfd0dd91dd3550e4222b7521bf9af11f5a",
+        "date": "2026-12-09T13:37:35Z",
+        "license": "GPL-3.0",
+        "license_url": "https://github.com/Koha-Community/Koha/blob/3e453fcfd0dd91dd3550e4222b7521bf9af11f5a/LICENSE",
+        "sha256": "ec3892def11e53cd240c0ffc383b5640ec01554149c9c62bd3ac4a0caac8bb0b",
+        "type": "Project documentation. Family context only. No text or code reused."
+      },
+      {
+        "repository": "internetarchive/openlibrary",
+        "url": "https://github.com/internetarchive/openlibrary/blob/6cd5c60eba2ec63bed9020fb69c5493d96aa3b3d/Readme.md",
+        "file": "Readme.md",
+        "commit": "6cd5c60eba2ec63bed9020fb69c5493d96aa3b3d",
+        "date": "2026-12-13T09:52:06Z",
+        "license": "AGPL-3.0",
+        "license_url": "https://github.com/internetarchive/openlibrary/blob/6cd5c60eba2ec63bed9020fb69c5493d96aa3b3d/LICENSE",
+        "sha256": "8147afcb60d4da3559ff23567e82533ba793401afb28689746b056e253ea2a4b",
+        "type": "Project documentation. Family context only. No text or code reused."
+      }
+    ],
+    "workflows": [
+      "estimate-library-hold-queue-cycles",
+      "rebuild-overdue-renewal-dates",
+      "reconcile-book-drop-processing",
+      "spot-missing-serial-issue-numbers",
+      "assess-reshelving-cart-backlog",
+      "check-reference-copy-protection",
+      "balance-interlibrary-lending-reciprocity",
+      "measure-collection-turnover-against-plan",
+      "plan-archive-box-shelf-expansion",
+      "detect-accession-register-holes"
+    ]
+  },
+  "Timed text production": {
+    "references": [
+      {
+        "repository": "SubtitleEdit/subtitleedit",
+        "url": "https://github.com/SubtitleEdit/subtitleedit/blob/a1bbc8280b5733cc6a7591609b177cb676fb8dfc/README.md",
+        "file": "README.md",
+        "commit": "a1bbc8280b5733cc6a7591609b177cb676fb8dfc",
+        "date": "2026-12-13T19:03:26Z",
+        "license": "MIT",
+        "license_url": "https://github.com/SubtitleEdit/subtitleedit/blob/a1bbc8280b5733cc6a7591609b177cb676fb8dfc/LICENSE",
+        "sha256": "076c8a49c0f547a91949f223eb23cfdaf63647306a47a2ddeb843119d75f0c02",
+        "type": "Project documentation. Family context only. No text or code reused."
+      },
+      {
+        "repository": "cdown/srt",
+        "url": "https://github.com/cdown/srt/blob/ff96458d16e8e9f28315687fbed2bb23b013c6b0/README.rst",
+        "file": "README.rst",
+        "commit": "ff96458d16e8e9f28315687fbed2bb23b013c6b0",
+        "date": "2023-11-02T00:37:24Z",
+        "license": "MIT",
+        "license_url": "https://github.com/cdown/srt/blob/ff96458d16e8e9f28315687fbed2bb23b013c6b0/LICENSE",
+        "sha256": "efa2881419ae5387a820aeeafcb1b2186a0fd6a8332c5c79b1ec00b29d0de690",
+        "type": "Project documentation. Family context only. No text or code reused."
+      }
+    ],
+    "workflows": [
+      "detect-subtitle-drift-after-frame-conversion",
+      "find-mixed-subtitle-safe-area-overflow",
+      "test-two-line-subtitle-balance",
+      "locate-karaoke-timing-residue",
+      "check-subtitle-roll-up-retention",
+      "plan-caption-reel-joins",
+      "identify-forced-narrative-omissions",
+      "bound-sign-translation-occlusion",
+      "audit-subtitle-export-timestamp-rollover",
+      "budget-bilingual-subtitle-reading-rate"
+    ]
+  },
+  "Energy ledgers": {
+    "references": [
+      {
+        "repository": "OpenSTEF/openstef",
+        "url": "https://github.com/OpenSTEF/openstef/blob/a20cb6706b324b7282f163d5fc935f26caa41398/README.md",
+        "file": "README.md",
+        "commit": "a20cb6706b324b7282f163d5fc935f26caa41398",
+        "date": "2026-12-10T13:13:32Z",
+        "license": "MPL-2.0",
+        "license_url": "https://github.com/OpenSTEF/openstef/blob/a20cb6706b324b7282f163d5fc935f26caa41398/LICENSE.md",
+        "sha256": "7afc3dca90ba111b6be5f3af3eb43b6b0b0314ee7165f87c567db7bf8513768e",
+        "type": "Project documentation. Family context only. No text or code reused."
+      },
+      {
+        "repository": "energywebfoundation/origin",
+        "url": "https://github.com/energywebfoundation/origin/blob/50d19b093d721ddbfb0630ba7d80b8e80dac082a/README.md",
+        "file": "README.md",
+        "commit": "50d19b093d721ddbfb0630ba7d80b8e80dac082a",
+        "date": "2026-08-10T20:29:59Z",
+        "license": "MIT",
+        "license_url": "https://github.com/energywebfoundation/origin/blob/50d19b093d721ddbfb0630ba7d80b8e80dac082a/LICENSE",
+        "sha256": "91fd73e31d8eb867c1e84c48d97d0ba760438fbc9f20cb01caab4a35923ecc44",
+        "type": "Project documentation. Family context only. No text or code reused."
+      }
+    ],
+    "workflows": [
+      "recover-a-meter-rollover-increment",
+      "separate-grid-imports-from-solar-use",
+      "check-energy-interval-completeness",
+      "normalize-building-heat-consumption",
+      "test-a-demand-window-average",
+      "quantify-overnight-standby-drift",
+      "reconcile-renewable-allocation-shares",
+      "check-submeter-residual-fraction",
+      "rebuild-time-of-use-buckets",
+      "check-energy-intensity-denominator"
+    ]
+  },
+  "Rainfall reporting": {
+    "references": [
+      {
+        "repository": "Unidata/MetPy",
+        "url": "https://github.com/Unidata/MetPy/blob/db468230546b0f2b382d23ef13a5088fc498398c/README.md",
+        "file": "README.md",
+        "commit": "db468230546b0f2b382d23ef13a5088fc498398c",
+        "date": "2026-12-08T01:20:36Z",
+        "license": "BSD-3-Clause",
+        "license_url": "https://github.com/Unidata/MetPy/blob/db468230546b0f2b382d23ef13a5088fc498398c/LICENSE",
+        "sha256": "01f0acb7779206fdd21a1da140222f2ea0d90f0ac802ea15f303b4a8efa88bea",
+        "type": "Project documentation. Family context only. No text or code reused."
+      },
+      {
+        "repository": "Ouranosinc/xclim",
+        "url": "https://github.com/Ouranosinc/xclim/blob/8f9190470f8a05c974c59d588a9776c0f21370d7/README.rst",
+        "file": "README.rst",
+        "commit": "8f9190470f8a05c974c59d588a9776c0f21370d7",
+        "date": "2026-12-08T22:29:18Z",
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/Ouranosinc/xclim/blob/8f9190470f8a05c974c59d588a9776c0f21370d7/LICENSE",
+        "sha256": "39bb312c2b8b8fd8ba18a157506fec1b86de7b9ee3212f6f88ed33e288cc30d0",
+        "type": "Project documentation. Family context only. No text or code reused."
+      }
+    ],
+    "workflows": [
+      "recover-rain-gauge-tip-totals",
+      "check-a-precipitation-trace-bound",
+      "locate-an-impossible-wet-spell",
+      "check-rainfall-station-uptime",
+      "bound-an-accumulated-storm-split",
+      "check-area-weighted-basin-depth",
+      "find-nested-duration-rainfall-inversions",
+      "audit-monthly-anomaly-sign",
+      "estimate-wet-day-threshold-sensitivity",
+      "audit-rain-event-segmentation"
+    ]
+  },
+  "Audio postproduction": {
+    "references": [
+      {
+        "repository": "librosa/librosa",
+        "url": "https://github.com/librosa/librosa/blob/684ed31e256f7584154687fbb03f40cd1ae7a996/README.md",
+        "file": "README.md",
+        "commit": "684ed31e256f7584154687fbb03f40cd1ae7a996",
+        "date": "2026-12-10T17:20:49Z",
+        "license": "ISC",
+        "license_url": "https://github.com/librosa/librosa/blob/684ed31e256f7584154687fbb03f40cd1ae7a996/LICENSE.md",
+        "sha256": "5887811bcf8720e315cebfcc7ebe62637cc284bf005077dc1a0340a8b97e3b36",
+        "type": "Project documentation. Family context only. No text or code reused."
+      },
+      {
+        "repository": "jiaaro/pydub",
+        "url": "https://github.com/jiaaro/pydub/blob/505ea50a17ce31e548137ea3b3dab425a3de05b5/README.markdown",
+        "file": "README.markdown",
+        "commit": "505ea50a17ce31e548137ea3b3dab425a3de05b5",
+        "date": "2026-12-09T22:31:20Z",
+        "license": "MIT",
+        "license_url": "https://github.com/jiaaro/pydub/blob/505ea50a17ce31e548137ea3b3dab425a3de05b5/LICENSE",
+        "sha256": "bc58727a3e5f31fe7fca0e8aa521fe7044e61a8d026b0b26145ed6c300f86140",
+        "type": "Project documentation. Family context only. No text or code reused."
+      }
+    ],
+    "workflows": [
+      "check-podcast-crossfade-duration",
+      "reconcile-pcm-file-payload-length",
+      "plan-audio-loop-bar-alignment",
+      "detect-a-mono-fold-peak-risk",
+      "identify-clipped-preroll-on-an-edit",
+      "audit-a-resampled-audio-master",
+      "check-spoken-word-pickup-spacing",
+      "rebuild-chapter-marker-positions-after-cuts",
+      "assess-silent-padding-in-a-voice-export",
+      "estimate-uncompressed-recording-capacity"
+    ]
+  },
+  "Image preparation": {
+    "references": [
+      {
+        "repository": "libvips/libvips",
+        "url": "https://github.com/libvips/libvips/blob/a006f6a107bffb6ed36ae187ebc57b16c0b55094/README.md",
+        "file": "README.md",
+        "commit": "a006f6a107bffb6ed36ae187ebc57b16c0b55094",
+        "date": "2026-12-13T13:15:13Z",
+        "license": "LGPL-2.1",
+        "license_url": "https://github.com/libvips/libvips/blob/a006f6a107bffb6ed36ae187ebc57b16c0b55094/LICENSE",
+        "sha256": "621022f20b58344a3aee4057df81d3c11a57bffb693808f383bcd2c2eb456019",
+        "type": "Project documentation. Family context only. No text or code reused."
+      },
+      {
+        "repository": "lovell/sharp",
+        "url": "https://github.com/lovell/sharp/blob/c9234b9b5c8a70b272a5468b008a2c86558039c0/README.md",
+        "file": "README.md",
+        "commit": "c9234b9b5c8a70b272a5468b008a2c86558039c0",
+        "date": "2026-12-07T11:34:53Z",
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/lovell/sharp/blob/c9234b9b5c8a70b272a5468b008a2c86558039c0/LICENSE",
+        "sha256": "89772961fcf195b976573874555f2902bfe04a3e57be61af261ac65ce9348735",
+        "type": "Project documentation. Family context only. No text or code reused."
+      }
+    ],
+    "workflows": [
+      "protect-a-subject-during-centre-crop",
+      "check-square-pixel-display-aspect",
+      "calculate-contact-sheet-overflow",
+      "verify-alpha-channel-retention",
+      "compute-panorama-seam-coverage",
+      "check-print-bleed-on-both-edges",
+      "flag-excessive-palette-reduction",
+      "audit-sprite-atlas-packing",
+      "size-an-image-pyramid-level",
+      "estimate-decoded-image-memory"
+    ]
+  },
+  "Time accounting": {
+    "references": [
+      {
+        "repository": "kimai/kimai",
+        "url": "https://github.com/kimai/kimai/blob/f88fd02cb04ae0d77803a98a5ec9f6d361e69554/README.md",
+        "file": "README.md",
+        "commit": "f88fd02cb04ae0d77803a98a5ec9f6d361e69554",
+        "date": "2026-12-13T15:41:58Z",
+        "license": "AGPL-3.0",
+        "license_url": "https://github.com/kimai/kimai/blob/f88fd02cb04ae0d77803a98a5ec9f6d361e69554/LICENSE",
+        "sha256": "c802b83adea6bcffd3122be326321dc9bed2cf01982f6f53289c9d1854644ca1",
+        "type": "Project documentation. Family context only. No text or code reused."
+      },
+      {
+        "repository": "traggo/server",
+        "url": "https://github.com/traggo/server/blob/71b2fe07f1970abbdc39461e1d2d350cfce17e98/README.md",
+        "file": "README.md",
+        "commit": "71b2fe07f1970abbdc39461e1d2d350cfce17e98",
+        "date": "2026-11-29T12:14:45Z",
+        "license": "GPL-3.0",
+        "license_url": "https://github.com/traggo/server/blob/71b2fe07f1970abbdc39461e1d2d350cfce17e98/LICENSE",
+        "sha256": "9019f358e982082bf847d8d944a718b683db3e70721d5d9dea6620bb3c9b19e3",
+        "type": "Project documentation. Family context only. No text or code reused."
+      }
+    ],
+    "workflows": [
+      "reconstruct-midnight-work-intervals",
+      "detect-time-rounding-accumulation",
+      "isolate-overlapping-activity-timers",
+      "measure-unclassified-effort-after-tagging",
+      "verify-split-shift-break-deductions",
+      "compare-logged-effort-with-the-project-time-cap",
+      "audit-time-export-decimal-conversion",
+      "check-work-log-submission-cadence",
+      "reconcile-inherited-time-across-transfers",
+      "check-timesheet-daylight-transition"
+    ]
+  },
+  "Warehouse picking": {
+    "references": [
+      {
+        "repository": "OCA/stock-logistics-workflow",
+        "url": "https://github.com/OCA/stock-logistics-workflow/blob/e3cab0003d9338e4318f4e8d61936b293d0099b7/README.md",
+        "file": "README.md",
+        "commit": "e3cab0003d9338e4318f4e8d61936b293d0099b7",
+        "date": "2026-12-12T12:46:17Z",
+        "license": "AGPL-3.0",
+        "license_url": "https://github.com/OCA/stock-logistics-workflow/blob/e3cab0003d9338e4318f4e8d61936b293d0099b7/LICENSE",
+        "sha256": "e7314da209b7748096e442435d2d04f459c4e77168ff871edd7786c3120945d1",
+        "type": "Project documentation. Family context only. No text or code reused."
+      },
+      {
+        "repository": "openboxes/openboxes",
+        "url": "https://github.com/openboxes/openboxes/blob/f4e1bb0e5a311821328887500f0485018edd178b/README.md",
+        "file": "README.md",
+        "commit": "f4e1bb0e5a311821328887500f0485018edd178b",
+        "date": "2026-12-11T11:30:58Z",
+        "license": "EPL-1.0",
+        "license_url": "https://github.com/openboxes/openboxes/blob/f4e1bb0e5a311821328887500f0485018edd178b/LICENSE.md",
+        "sha256": "13cf007015752982a582a8cf960e62907c27484679bda052a16c5137dd94627b",
+        "type": "Project documentation. Family context only. No text or code reused."
+      }
+    ],
+    "workflows": [
+      "size-a-multi-order-picking-cart",
+      "prioritize-pick-face-refills",
+      "check-pallet-layer-integrity",
+      "compare-mirrored-aisle-travel",
+      "detect-lot-rotation-exceptions",
+      "reconcile-pick-substitutions-with-order-lines",
+      "check-dock-wave-staging-positions",
+      "test-consolidation-tote-identity-coverage",
+      "check-pick-wave-cutoff-feasibility",
+      "audit-broken-case-returns-to-shelf"
+    ]
+  },
+  "Course administration": {
+    "references": [
+      {
+        "repository": "moodle/moodle",
+        "url": "https://github.com/moodle/moodle/blob/f9d73c4aefc3c3b0b47f422a9148673476a76976/README.md",
+        "file": "README.md",
+        "commit": "f9d73c4aefc3c3b0b47f422a9148673476a76976",
+        "date": "2026-12-08T03:03:22Z",
+        "license": "GPL-3.0",
+        "license_url": "https://github.com/moodle/moodle/blob/f9d73c4aefc3c3b0b47f422a9148673476a76976/COPYING.txt",
+        "sha256": "1a8d83ef58c7971abf7915d7c7c66e548eb99bf487a29f88c2203b42c8eaf830",
+        "type": "Project documentation. Family context only. No text or code reused."
+      },
+      {
+        "repository": "openedx/openedx-platform",
+        "url": "https://github.com/openedx/openedx-platform/blob/923cc8ebb1dffef66e0025889755973b6f47e681/README.rst",
+        "file": "README.rst",
+        "commit": "923cc8ebb1dffef66e0025889755973b6f47e681",
+        "date": "2026-12-12T15:39:34Z",
+        "license": "AGPL-3.0",
+        "license_url": "https://github.com/openedx/openedx-platform/blob/923cc8ebb1dffef66e0025889755973b6f47e681/LICENSE",
+        "sha256": "75a5ae34d3ae6a31410654b40f3ddcbcf57cd57b1e4e2c0faec6bdcfd17a9c12",
+        "type": "Project documentation. Family context only. No text or code reused."
+      }
+    ],
+    "workflows": [
+      "verify-course-category-weights",
+      "check-attainable-assessment-maximum",
+      "plan-question-bank-variant-capacity",
+      "check-module-unlock-chronology",
+      "budget-anonymous-peer-review-rounds",
+      "audit-course-video-study-load",
+      "confirm-rubric-scale-continuity",
+      "test-assignment-retry-window",
+      "check-course-exclusion-rule-feasibility",
+      "balance-course-outcome-assessment-coverage"
+    ]
+  },
+  "Food service planning": {
+    "references": [
+      {
+        "repository": "mealie-recipes/mealie",
+        "url": "https://github.com/mealie-recipes/mealie/blob/41dde87831e88a66c296d089b2934c6ee7499c07/README.md",
+        "file": "README.md",
+        "commit": "41dde87831e88a66c296d089b2934c6ee7499c07",
+        "date": "2026-12-13T14:53:06Z",
+        "license": "AGPL-3.0",
+        "license_url": "https://github.com/mealie-recipes/mealie/blob/41dde87831e88a66c296d089b2934c6ee7499c07/LICENSE",
+        "sha256": "7a87d6463aba4d2050b89eb4e069b18e5b25ba268372234edbd8d6e8b34650fc",
+        "type": "Project documentation. Family context only. No text or code reused."
+      },
+      {
+        "repository": "grocy/grocy",
+        "url": "https://github.com/grocy/grocy/blob/667a754e06c17719e281efa04725870b8cf8df15/README.md",
+        "file": "README.md",
+        "commit": "667a754e06c17719e281efa04725870b8cf8df15",
+        "date": "2026-12-13T15:07:17Z",
+        "license": "MIT",
+        "license_url": "https://github.com/grocy/grocy/blob/667a754e06c17719e281efa04725870b8cf8df15/LICENSE.md",
+        "sha256": "febfa5230c1fd75d2f436bfcb52193493f718b5df85dd7afcbd45d15b30c0a0a",
+        "type": "Project documentation. Family context only. No text or code reused."
+      }
+    ],
+    "workflows": [
+      "calculate-recipe-batch-scaling-residue",
+      "reconcile-trimmed-produce-yield",
+      "plan-serving-utensil-portions",
+      "reconcile-menu-ingredient-commitments",
+      "measure-buffet-pan-turnover",
+      "check-waste-log-container-tare",
+      "compare-plate-waste-per-cover",
+      "audit-donation-packing-leftovers",
+      "check-pantry-shopping-list-units",
+      "check-meal-forecast-attendance-bias"
+    ]
+  }
+}

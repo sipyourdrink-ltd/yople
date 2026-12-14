@@ -1,0 +1,3104 @@
+{
+  "recover-bus-headway-regularity": {
+    "case": {
+      "fictional": true,
+      "first_departure": 100,
+      "middle_departure": 500,
+      "last_departure": 700
+    },
+    "control": {
+      "fictional": true,
+      "first_departure": 100,
+      "middle_departure": 400,
+      "last_departure": 700
+    },
+    "hold": {
+      "fictional": true,
+      "first_departure": 100,
+      "last_departure": 700
+    }
+  },
+  "locate-inverted-station-dwell": {
+    "case": {
+      "fictional": true,
+      "arrival": 7200,
+      "departure": 7180
+    },
+    "control": {
+      "fictional": true,
+      "arrival": 7200,
+      "departure": 7210
+    },
+    "hold": {
+      "fictional": true,
+      "arrival": 7200
+    }
+  },
+  "size-a-repeating-shuttle-fleet": {
+    "case": {
+      "fictional": true,
+      "round_trip_s": 3100,
+      "layover_s": 500,
+      "headway_s": 700,
+      "vehicles": 5
+    },
+    "control": {
+      "fictional": true,
+      "round_trip_s": 3100,
+      "layover_s": 500,
+      "headway_s": 700,
+      "vehicles": 6
+    },
+    "hold": {
+      "fictional": true,
+      "round_trip_s": 3100,
+      "layover_s": 500,
+      "headway_s": 700
+    }
+  },
+  "find-uncovered-station-pathway-time": {
+    "case": {
+      "fictional": true,
+      "walk_s": 170,
+      "lift_wait_s": 90,
+      "buffer_s": 40,
+      "posted_s": 250
+    },
+    "control": {
+      "fictional": true,
+      "walk_s": 170,
+      "lift_wait_s": 90,
+      "buffer_s": 40,
+      "posted_s": 300
+    },
+    "hold": {
+      "fictional": true,
+      "walk_s": 170,
+      "lift_wait_s": 90,
+      "buffer_s": 40
+    }
+  },
+  "count-missing-frequency-departures": {
+    "case": {
+      "fictional": true,
+      "start": 300,
+      "end_exclusive": 1410,
+      "interval": 300,
+      "listed_trips": 3
+    },
+    "control": {
+      "fictional": true,
+      "start": 300,
+      "end_exclusive": 1410,
+      "interval": 300,
+      "listed_trips": 4
+    },
+    "hold": {
+      "fictional": true,
+      "start": 300,
+      "end_exclusive": 1410,
+      "interval": 300
+    }
+  },
+  "detect-broken-block-continuity": {
+    "case": {
+      "fictional": true,
+      "prior_finish": 8200,
+      "relocation_s": 800,
+      "next_start": 8800
+    },
+    "control": {
+      "fictional": true,
+      "prior_finish": 8200,
+      "relocation_s": 800,
+      "next_start": 9100
+    },
+    "hold": {
+      "fictional": true,
+      "prior_finish": 8200,
+      "relocation_s": 800
+    }
+  },
+  "measure-first-train-station-access": {
+    "case": {
+      "fictional": true,
+      "door_open": 20900,
+      "boarding_lead_s": 180,
+      "first_train": 21000
+    },
+    "control": {
+      "fictional": true,
+      "door_open": 20900,
+      "boarding_lead_s": 180,
+      "first_train": 21100
+    },
+    "hold": {
+      "fictional": true,
+      "door_open": 20900,
+      "boarding_lead_s": 180
+    }
+  },
+  "check-express-stop-spacing": {
+    "case": {
+      "fictional": true,
+      "prev_m": 3500,
+      "next_m": 9100,
+      "permitted_gap_m": 5000
+    },
+    "control": {
+      "fictional": true,
+      "prev_m": 3500,
+      "next_m": 9100,
+      "permitted_gap_m": 5600
+    },
+    "hold": {
+      "fictional": true,
+      "prev_m": 3500,
+      "next_m": 9100
+    }
+  },
+  "audit-transit-distance-accumulation": {
+    "case": {
+      "fictional": true,
+      "segment_one_m": 640,
+      "segment_two_m": 560,
+      "start_marker_m": 90,
+      "end_marker_m": 1200
+    },
+    "control": {
+      "fictional": true,
+      "segment_one_m": 640,
+      "segment_two_m": 560,
+      "start_marker_m": 90,
+      "end_marker_m": 1290
+    },
+    "hold": {
+      "fictional": true,
+      "segment_one_m": 640,
+      "segment_two_m": 560,
+      "start_marker_m": 90
+    }
+  },
+  "reconcile-passenger-load-at-terminus": {
+    "case": {
+      "fictional": true,
+      "inbound_count": 38,
+      "boarding_count": 2,
+      "alighting_count": 35
+    },
+    "control": {
+      "fictional": true,
+      "inbound_count": 38,
+      "boarding_count": 2,
+      "alighting_count": 40
+    },
+    "hold": {
+      "fictional": true,
+      "inbound_count": 38,
+      "boarding_count": 2
+    }
+  },
+  "forecast-reorder-point-breach": {
+    "case": {
+      "fictional": true,
+      "daily_units": 8,
+      "lead_days": 6,
+      "reserve_units": 12,
+      "available_units": 54
+    },
+    "control": {
+      "fictional": true,
+      "daily_units": 8,
+      "lead_days": 6,
+      "reserve_units": 12,
+      "available_units": 61
+    },
+    "hold": {
+      "fictional": true,
+      "daily_units": 8,
+      "lead_days": 6,
+      "reserve_units": 12
+    }
+  },
+  "estimate-storage-depletion-horizon": {
+    "case": {
+      "fictional": true,
+      "on_hand": 86,
+      "daily_use": 12,
+      "review_days": 10
+    },
+    "control": {
+      "fictional": true,
+      "on_hand": 86,
+      "daily_use": 12,
+      "review_days": 7
+    },
+    "hold": {
+      "fictional": true,
+      "on_hand": 86,
+      "daily_use": 12
+    }
+  },
+  "flag-expiring-stock-before-consumption": {
+    "case": {
+      "fictional": true,
+      "lot_units": 92,
+      "days_left": 7,
+      "daily_draw": 10
+    },
+    "control": {
+      "fictional": true,
+      "lot_units": 92,
+      "days_left": 7,
+      "daily_draw": 14
+    },
+    "hold": {
+      "fictional": true,
+      "lot_units": 92,
+      "days_left": 7
+    }
+  },
+  "separate-inventory-age-cohorts": {
+    "case": {
+      "fictional": true,
+      "total_units": 150,
+      "recent_units": 90,
+      "middle_units": 25,
+      "stale_allowance": 20
+    },
+    "control": {
+      "fictional": true,
+      "total_units": 150,
+      "recent_units": 90,
+      "middle_units": 25,
+      "stale_allowance": 35
+    },
+    "hold": {
+      "fictional": true,
+      "total_units": 150,
+      "recent_units": 90,
+      "middle_units": 25
+    }
+  },
+  "quantify-substitution-conversion-loss": {
+    "case": {
+      "fictional": true,
+      "source_units": 25,
+      "target_per_bundle": 3,
+      "source_per_bundle": 4,
+      "required_target": 20
+    },
+    "control": {
+      "fictional": true,
+      "source_units": 25,
+      "target_per_bundle": 3,
+      "source_per_bundle": 4,
+      "required_target": 18
+    },
+    "hold": {
+      "fictional": true,
+      "source_units": 25,
+      "target_per_bundle": 3,
+      "source_per_bundle": 4
+    }
+  },
+  "measure-incomplete-stock-transfers": {
+    "case": {
+      "fictional": true,
+      "sent": 82,
+      "accepted": 74,
+      "documented_return": 3,
+      "pending": 3
+    },
+    "control": {
+      "fictional": true,
+      "sent": 82,
+      "accepted": 74,
+      "documented_return": 3,
+      "pending": 5
+    },
+    "hold": {
+      "fictional": true,
+      "sent": 82,
+      "accepted": 74,
+      "documented_return": 3
+    }
+  },
+  "test-minimum-display-facing": {
+    "case": {
+      "fictional": true,
+      "shelf_width_mm": 760,
+      "item_width_mm": 110,
+      "required_facings": 7
+    },
+    "control": {
+      "fictional": true,
+      "shelf_width_mm": 760,
+      "item_width_mm": 110,
+      "required_facings": 6
+    },
+    "hold": {
+      "fictional": true,
+      "shelf_width_mm": 760,
+      "item_width_mm": 110
+    }
+  },
+  "check-a-replenishment-bin-ceiling": {
+    "case": {
+      "fictional": true,
+      "full_trays": 6,
+      "units_per_tray": 12,
+      "loose_units": 7,
+      "bin_ceiling": 75
+    },
+    "control": {
+      "fictional": true,
+      "full_trays": 6,
+      "units_per_tray": 12,
+      "loose_units": 7,
+      "bin_ceiling": 79
+    },
+    "hold": {
+      "fictional": true,
+      "full_trays": 6,
+      "units_per_tray": 12,
+      "loose_units": 7
+    }
+  },
+  "assess-supplier-fill-reliability": {
+    "case": {
+      "fictional": true,
+      "requested_units": 240,
+      "complete_units": 211,
+      "minimum_percent": 90
+    },
+    "control": {
+      "fictional": true,
+      "requested_units": 240,
+      "complete_units": 211,
+      "minimum_percent": 85
+    },
+    "hold": {
+      "fictional": true,
+      "requested_units": 240,
+      "complete_units": 211
+    }
+  },
+  "trace-opening-stock-continuity": {
+    "case": {
+      "fictional": true,
+      "prior_close": 410,
+      "overnight_in": 18,
+      "overnight_out": 42,
+      "opening": 400
+    },
+    "control": {
+      "fictional": true,
+      "prior_close": 410,
+      "overnight_in": 18,
+      "overnight_out": 42,
+      "opening": 386
+    },
+    "hold": {
+      "fictional": true,
+      "prior_close": 410,
+      "overnight_in": 18,
+      "overnight_out": 42
+    }
+  },
+  "resolve-competing-task-predecessors": {
+    "case": {
+      "fictional": true,
+      "design_finish_day": 9,
+      "review_finish_day": 14,
+      "lag_days": 2,
+      "planned_start_day": 13
+    },
+    "control": {
+      "fictional": true,
+      "design_finish_day": 9,
+      "review_finish_day": 14,
+      "lag_days": 2,
+      "planned_start_day": 16
+    },
+    "hold": {
+      "fictional": true,
+      "design_finish_day": 9,
+      "review_finish_day": 14,
+      "lag_days": 2
+    }
+  },
+  "detect-resource-overallocation": {
+    "case": {
+      "fictional": true,
+      "first_hours": 17,
+      "second_hours": 21,
+      "shared_hours": 4,
+      "available_hours": 32
+    },
+    "control": {
+      "fictional": true,
+      "first_hours": 17,
+      "second_hours": 21,
+      "shared_hours": 4,
+      "available_hours": 34
+    },
+    "hold": {
+      "fictional": true,
+      "first_hours": 17,
+      "second_hours": 21,
+      "shared_hours": 4
+    }
+  },
+  "budget-a-recurring-review-cadence": {
+    "case": {
+      "fictional": true,
+      "working_days": 23,
+      "interval_days": 5,
+      "minutes_per_review": 35,
+      "allocated_min": 135
+    },
+    "control": {
+      "fictional": true,
+      "working_days": 23,
+      "interval_days": 5,
+      "minutes_per_review": 35,
+      "allocated_min": 140
+    },
+    "hold": {
+      "fictional": true,
+      "working_days": 23,
+      "interval_days": 5,
+      "minutes_per_review": 35
+    }
+  },
+  "check-sprint-carryover-feasibility": {
+    "case": {
+      "fictional": true,
+      "carry_points": 14,
+      "new_points": 26,
+      "prior_velocity": 36,
+      "reserve_points": 5
+    },
+    "control": {
+      "fictional": true,
+      "carry_points": 14,
+      "new_points": 26,
+      "prior_velocity": 45,
+      "reserve_points": 5
+    },
+    "hold": {
+      "fictional": true,
+      "carry_points": 14,
+      "new_points": 26,
+      "reserve_points": 5
+    }
+  },
+  "bound-project-buffer-consumption": {
+    "case": {
+      "fictional": true,
+      "buffer_used_days": 8,
+      "buffer_days": 12,
+      "completed_percent": 50
+    },
+    "control": {
+      "fictional": true,
+      "buffer_used_days": 8,
+      "buffer_days": 12,
+      "completed_percent": 70
+    },
+    "hold": {
+      "fictional": true,
+      "buffer_used_days": 8,
+      "buffer_days": 12
+    }
+  },
+  "check-a-staggered-launch-train": {
+    "case": {
+      "fictional": true,
+      "waves": 5,
+      "spacing_days": 4,
+      "final_soak_days": 3,
+      "window_days": 16
+    },
+    "control": {
+      "fictional": true,
+      "waves": 5,
+      "spacing_days": 4,
+      "final_soak_days": 3,
+      "window_days": 19
+    },
+    "hold": {
+      "fictional": true,
+      "waves": 5,
+      "spacing_days": 4,
+      "final_soak_days": 3
+    }
+  },
+  "expose-fragmented-work-time": {
+    "case": {
+      "fictional": true,
+      "slot_one_min": 50,
+      "slot_two_min": 80,
+      "required_contiguous_min": 90
+    },
+    "control": {
+      "fictional": true,
+      "slot_one_min": 50,
+      "slot_two_min": 80,
+      "required_contiguous_min": 80
+    },
+    "hold": {
+      "fictional": true,
+      "slot_one_min": 50,
+      "slot_two_min": 80
+    }
+  },
+  "estimate-queue-clearance-time": {
+    "case": {
+      "fictional": true,
+      "waiting": 90,
+      "completed_per_day": 18,
+      "arrivals_per_day": 11,
+      "horizon_days": 10
+    },
+    "control": {
+      "fictional": true,
+      "waiting": 90,
+      "completed_per_day": 18,
+      "arrivals_per_day": 11,
+      "horizon_days": 13
+    },
+    "hold": {
+      "fictional": true,
+      "waiting": 90,
+      "completed_per_day": 18,
+      "arrivals_per_day": 11
+    }
+  },
+  "check-parallel-review-quorum": {
+    "case": {
+      "fictional": true,
+      "assigned": 8,
+      "unavailable": 2,
+      "conflicted": 2,
+      "needed": 5
+    },
+    "control": {
+      "fictional": true,
+      "assigned": 8,
+      "unavailable": 2,
+      "conflicted": 2,
+      "needed": 4
+    },
+    "hold": {
+      "fictional": true,
+      "assigned": 8,
+      "unavailable": 2,
+      "conflicted": 2
+    }
+  },
+  "reconcile-the-project-work-breakdown": {
+    "case": {
+      "fictional": true,
+      "parent_hours": 120,
+      "named_children_hours": 87,
+      "coordination_hours": 15,
+      "contingency_hours": 12
+    },
+    "control": {
+      "fictional": true,
+      "parent_hours": 120,
+      "named_children_hours": 87,
+      "coordination_hours": 15,
+      "contingency_hours": 18
+    },
+    "hold": {
+      "fictional": true,
+      "parent_hours": 120,
+      "named_children_hours": 87,
+      "coordination_hours": 15
+    }
+  },
+  "reconcile-ticket-scan-reentry": {
+    "case": {
+      "fictional": true,
+      "entry_scans": 480,
+      "reentries": 52,
+      "distinct_admissions": 420
+    },
+    "control": {
+      "fictional": true,
+      "entry_scans": 480,
+      "reentries": 52,
+      "distinct_admissions": 428
+    },
+    "hold": {
+      "fictional": true,
+      "entry_scans": 480,
+      "reentries": 52
+    }
+  },
+  "find-orphan-companion-seats": {
+    "case": {
+      "fictional": true,
+      "paired_requests": 34,
+      "companion_seats": 31
+    },
+    "control": {
+      "fictional": true,
+      "paired_requests": 34,
+      "companion_seats": 34
+    },
+    "hold": {
+      "fictional": true,
+      "paired_requests": 34
+    }
+  },
+  "limit-a-timed-entry-wave": {
+    "case": {
+      "fictional": true,
+      "lanes": 4,
+      "seconds_per_scan": 12,
+      "window_minutes": 15,
+      "bookings": 320
+    },
+    "control": {
+      "fictional": true,
+      "lanes": 4,
+      "seconds_per_scan": 12,
+      "window_minutes": 15,
+      "bookings": 300
+    },
+    "hold": {
+      "fictional": true,
+      "lanes": 4,
+      "seconds_per_scan": 12,
+      "window_minutes": 15
+    }
+  },
+  "reconstruct-ticket-pool-releases": {
+    "case": {
+      "fictional": true,
+      "reserved": 180,
+      "converted": 127,
+      "expired": 26,
+      "still_held": 20
+    },
+    "control": {
+      "fictional": true,
+      "reserved": 180,
+      "converted": 127,
+      "expired": 26,
+      "still_held": 27
+    },
+    "hold": {
+      "fictional": true,
+      "reserved": 180,
+      "converted": 127,
+      "expired": 26
+    }
+  },
+  "check-festival-pass-entitlements": {
+    "case": {
+      "fictional": true,
+      "passes": 67,
+      "sessions_per_pass": 3,
+      "redeemed": 140,
+      "remaining_credits": 57
+    },
+    "control": {
+      "fictional": true,
+      "passes": 67,
+      "sessions_per_pass": 3,
+      "redeemed": 140,
+      "remaining_credits": 61
+    },
+    "hold": {
+      "fictional": true,
+      "passes": 67,
+      "sessions_per_pass": 3,
+      "redeemed": 140
+    }
+  },
+  "plan-badge-sheet-imposition": {
+    "case": {
+      "fictional": true,
+      "badges": 215,
+      "columns": 3,
+      "rows": 8,
+      "sheets_ready": 8
+    },
+    "control": {
+      "fictional": true,
+      "badges": 215,
+      "columns": 3,
+      "rows": 8,
+      "sheets_ready": 9
+    },
+    "hold": {
+      "fictional": true,
+      "badges": 215,
+      "columns": 3,
+      "rows": 8
+    }
+  },
+  "check-workshop-waitlist-promotion-volume": {
+    "case": {
+      "fictional": true,
+      "vacancies": 17,
+      "confirmed_promotions": 7,
+      "active_offers": 6,
+      "waiting": 11
+    },
+    "control": {
+      "fictional": true,
+      "vacancies": 17,
+      "confirmed_promotions": 7,
+      "active_offers": 6,
+      "waiting": 0
+    },
+    "hold": {
+      "fictional": true,
+      "vacancies": 17,
+      "confirmed_promotions": 7,
+      "active_offers": 6
+    }
+  },
+  "test-exhibitor-frontage-allocation": {
+    "case": {
+      "fictional": true,
+      "booths": 14,
+      "width_cm": 220,
+      "divider_cm": 8,
+      "allocated_cm": 3150
+    },
+    "control": {
+      "fictional": true,
+      "booths": 14,
+      "width_cm": 220,
+      "divider_cm": 8,
+      "allocated_cm": 3200
+    },
+    "hold": {
+      "fictional": true,
+      "booths": 14,
+      "width_cm": 220,
+      "divider_cm": 8
+    }
+  },
+  "match-reusable-cup-deposits-to-stock": {
+    "case": {
+      "fictional": true,
+      "issued_cups": 480,
+      "returned_cups": 402,
+      "broken_cups": 12,
+      "outstanding_tokens": 60
+    },
+    "control": {
+      "fictional": true,
+      "issued_cups": 480,
+      "returned_cups": 402,
+      "broken_cups": 12,
+      "outstanding_tokens": 66
+    },
+    "hold": {
+      "fictional": true,
+      "issued_cups": 480,
+      "returned_cups": 402,
+      "broken_cups": 12
+    }
+  },
+  "split-interpretation-receiver-demand": {
+    "case": {
+      "fictional": true,
+      "room_a": 95,
+      "room_b": 72,
+      "common_attendees": 18,
+      "loaners": 140
+    },
+    "control": {
+      "fictional": true,
+      "room_a": 95,
+      "room_b": 72,
+      "common_attendees": 18,
+      "loaners": 149
+    },
+    "hold": {
+      "fictional": true,
+      "room_a": 95,
+      "room_b": 72,
+      "common_attendees": 18
+    }
+  },
+  "audit-branching-question-leakage": {
+    "case": {
+      "fictional": true,
+      "eligible": 93,
+      "answers": 98
+    },
+    "control": {
+      "fictional": true,
+      "eligible": 93,
+      "answers": 90
+    },
+    "hold": {
+      "fictional": true,
+      "eligible": 93
+    }
+  },
+  "detect-missing-response-categories": {
+    "case": {
+      "fictional": true,
+      "eligible": 130,
+      "named_choices": 101,
+      "other_choices": 8,
+      "intentional_skips": 15
+    },
+    "control": {
+      "fictional": true,
+      "eligible": 130,
+      "named_choices": 101,
+      "other_choices": 8,
+      "intentional_skips": 21
+    },
+    "hold": {
+      "fictional": true,
+      "eligible": 130,
+      "named_choices": 101,
+      "other_choices": 8
+    }
+  },
+  "check-anonymity-release-threshold": {
+    "case": {
+      "fictional": true,
+      "group_size": 27,
+      "excluded": 6,
+      "local_minimum": 25
+    },
+    "control": {
+      "fictional": true,
+      "group_size": 27,
+      "excluded": 6,
+      "local_minimum": 20
+    },
+    "hold": {
+      "fictional": true,
+      "group_size": 27,
+      "excluded": 6
+    }
+  },
+  "reconcile-multiple-choice-selection-limits": {
+    "case": {
+      "fictional": true,
+      "respondents": 35,
+      "limit_per_person": 3,
+      "selections": 112
+    },
+    "control": {
+      "fictional": true,
+      "respondents": 35,
+      "limit_per_person": 3,
+      "selections": 105
+    },
+    "hold": {
+      "fictional": true,
+      "respondents": 35,
+      "limit_per_person": 3
+    }
+  },
+  "test-panel-retention-target": {
+    "case": {
+      "fictional": true,
+      "baseline": 180,
+      "retained": 114,
+      "target_percent": 70
+    },
+    "control": {
+      "fictional": true,
+      "baseline": 180,
+      "retained": 114,
+      "target_percent": 60
+    },
+    "hold": {
+      "fictional": true,
+      "baseline": 180,
+      "retained": 114
+    }
+  },
+  "validate-reverse-coded-item-totals": {
+    "case": {
+      "fictional": true,
+      "responses": 22,
+      "scale_max": 5,
+      "original_sum": 71,
+      "recoded_sum": 62
+    },
+    "control": {
+      "fictional": true,
+      "responses": 22,
+      "scale_max": 5,
+      "original_sum": 71,
+      "recoded_sum": 61
+    },
+    "hold": {
+      "fictional": true,
+      "responses": 22,
+      "scale_max": 5,
+      "original_sum": 71
+    }
+  },
+  "compare-weighted-response-shares": {
+    "case": {
+      "fictional": true,
+      "yes_weight": 74,
+      "no_weight": 26,
+      "reported_percent": 79
+    },
+    "control": {
+      "fictional": true,
+      "yes_weight": 74,
+      "no_weight": 26,
+      "reported_percent": 74
+    },
+    "hold": {
+      "fictional": true,
+      "yes_weight": 74,
+      "no_weight": 26
+    }
+  },
+  "identify-excessive-questionnaire-burden": {
+    "case": {
+      "fictional": true,
+      "fixed_seconds": 80,
+      "items": 27,
+      "seconds_per_item": 12,
+      "limit_seconds": 360
+    },
+    "control": {
+      "fictional": true,
+      "fixed_seconds": 80,
+      "items": 27,
+      "seconds_per_item": 12,
+      "limit_seconds": 420
+    },
+    "hold": {
+      "fictional": true,
+      "fixed_seconds": 80,
+      "items": 27,
+      "seconds_per_item": 12
+    }
+  },
+  "reconcile-survey-disposition-codes": {
+    "case": {
+      "fictional": true,
+      "starts": 840,
+      "completes": 650,
+      "breaks": 128,
+      "in_progress": 43
+    },
+    "control": {
+      "fictional": true,
+      "starts": 840,
+      "completes": 650,
+      "breaks": 128,
+      "in_progress": 62
+    },
+    "hold": {
+      "fictional": true,
+      "starts": 840,
+      "completes": 650,
+      "breaks": 128
+    }
+  },
+  "audit-randomized-split-allocation": {
+    "case": {
+      "fictional": true,
+      "version_a": 116,
+      "version_b": 84,
+      "tolerance_count": 20
+    },
+    "control": {
+      "fictional": true,
+      "version_a": 116,
+      "version_b": 84,
+      "tolerance_count": 32
+    },
+    "hold": {
+      "fictional": true,
+      "version_a": 116,
+      "version_b": 84
+    }
+  },
+  "estimate-library-hold-queue-cycles": {
+    "case": {
+      "fictional": true,
+      "holds": 21,
+      "circulating_copies": 4,
+      "loan_days": 14,
+      "target_days": 70
+    },
+    "control": {
+      "fictional": true,
+      "holds": 21,
+      "circulating_copies": 4,
+      "loan_days": 14,
+      "target_days": 84
+    },
+    "hold": {
+      "fictional": true,
+      "holds": 21,
+      "circulating_copies": 4,
+      "loan_days": 14
+    }
+  },
+  "rebuild-overdue-renewal-dates": {
+    "case": {
+      "fictional": true,
+      "original_due_day": 18,
+      "renewals": 2,
+      "period_days": 14,
+      "recorded_due_day": 45
+    },
+    "control": {
+      "fictional": true,
+      "original_due_day": 18,
+      "renewals": 2,
+      "period_days": 14,
+      "recorded_due_day": 46
+    },
+    "hold": {
+      "fictional": true,
+      "original_due_day": 18,
+      "renewals": 2,
+      "period_days": 14
+    }
+  },
+  "reconcile-book-drop-processing": {
+    "case": {
+      "fictional": true,
+      "opening_backlog": 24,
+      "collected": 82,
+      "checked_in": 91,
+      "awaiting_sort": 12
+    },
+    "control": {
+      "fictional": true,
+      "opening_backlog": 24,
+      "collected": 82,
+      "checked_in": 91,
+      "awaiting_sort": 15
+    },
+    "hold": {
+      "fictional": true,
+      "opening_backlog": 24,
+      "collected": 82,
+      "checked_in": 91
+    }
+  },
+  "spot-missing-serial-issue-numbers": {
+    "case": {
+      "fictional": true,
+      "first_issue": 41,
+      "last_issue": 56,
+      "distinct_received": 12,
+      "joint_issue_pairs": 2
+    },
+    "control": {
+      "fictional": true,
+      "first_issue": 41,
+      "last_issue": 56,
+      "distinct_received": 12,
+      "joint_issue_pairs": 4
+    },
+    "hold": {
+      "fictional": true,
+      "first_issue": 41,
+      "last_issue": 56,
+      "distinct_received": 12
+    }
+  },
+  "assess-reshelving-cart-backlog": {
+    "case": {
+      "fictional": true,
+      "unshelved_books": 181,
+      "cart_slots": 35,
+      "carts_available": 4
+    },
+    "control": {
+      "fictional": true,
+      "unshelved_books": 181,
+      "cart_slots": 35,
+      "carts_available": 6
+    },
+    "hold": {
+      "fictional": true,
+      "unshelved_books": 181,
+      "cart_slots": 35
+    }
+  },
+  "check-reference-copy-protection": {
+    "case": {
+      "fictional": true,
+      "owned": 16,
+      "on_loan": 12,
+      "in_repair": 3,
+      "protected": 2
+    },
+    "control": {
+      "fictional": true,
+      "owned": 16,
+      "on_loan": 12,
+      "in_repair": 3,
+      "protected": 1
+    },
+    "hold": {
+      "fictional": true,
+      "owned": 16,
+      "on_loan": 12,
+      "in_repair": 3
+    }
+  },
+  "balance-interlibrary-lending-reciprocity": {
+    "case": {
+      "fictional": true,
+      "borrowed": 92,
+      "loaned": 56,
+      "allowed_net": 24
+    },
+    "control": {
+      "fictional": true,
+      "borrowed": 92,
+      "loaned": 56,
+      "allowed_net": 40
+    },
+    "hold": {
+      "fictional": true,
+      "borrowed": 92,
+      "loaned": 56
+    }
+  },
+  "measure-collection-turnover-against-plan": {
+    "case": {
+      "fictional": true,
+      "opening_titles": 140,
+      "closing_titles": 160,
+      "annual_loans": 350,
+      "target_turns": 3
+    },
+    "control": {
+      "fictional": true,
+      "opening_titles": 140,
+      "closing_titles": 160,
+      "annual_loans": 350,
+      "target_turns": 2
+    },
+    "hold": {
+      "fictional": true,
+      "opening_titles": 140,
+      "closing_titles": 160,
+      "annual_loans": 350
+    }
+  },
+  "plan-archive-box-shelf-expansion": {
+    "case": {
+      "fictional": true,
+      "new_boxes": 31,
+      "box_mm": 105,
+      "free_mm": 2800,
+      "extension_mm": 350
+    },
+    "control": {
+      "fictional": true,
+      "new_boxes": 31,
+      "box_mm": 105,
+      "free_mm": 2800,
+      "extension_mm": 500
+    },
+    "hold": {
+      "fictional": true,
+      "new_boxes": 31,
+      "box_mm": 105,
+      "free_mm": 2800
+    }
+  },
+  "detect-accession-register-holes": {
+    "case": {
+      "fictional": true,
+      "start_number": 200,
+      "end_number": 245,
+      "assigned": 40,
+      "voided": 3
+    },
+    "control": {
+      "fictional": true,
+      "start_number": 200,
+      "end_number": 245,
+      "assigned": 40,
+      "voided": 6
+    },
+    "hold": {
+      "fictional": true,
+      "start_number": 200,
+      "end_number": 245,
+      "assigned": 40
+    }
+  },
+  "detect-subtitle-drift-after-frame-conversion": {
+    "case": {
+      "fictional": true,
+      "frame": 2400,
+      "source_fps": 24,
+      "target_fps": 25,
+      "reported_ms": 100000
+    },
+    "control": {
+      "fictional": true,
+      "frame": 2400,
+      "source_fps": 24,
+      "target_fps": 25,
+      "reported_ms": 96000
+    },
+    "hold": {
+      "fictional": true,
+      "frame": 2400,
+      "source_fps": 24,
+      "target_fps": 25
+    }
+  },
+  "find-mixed-subtitle-safe-area-overflow": {
+    "case": {
+      "fictional": true,
+      "screen_px": 1080,
+      "lower_margin_px": 90,
+      "baseline_px": 980,
+      "descender_px": 24
+    },
+    "control": {
+      "fictional": true,
+      "screen_px": 1080,
+      "lower_margin_px": 90,
+      "baseline_px": 950,
+      "descender_px": 24
+    },
+    "hold": {
+      "fictional": true,
+      "screen_px": 1080,
+      "lower_margin_px": 90,
+      "descender_px": 24
+    }
+  },
+  "test-two-line-subtitle-balance": {
+    "case": {
+      "fictional": true,
+      "upper_cells": 36,
+      "lower_cells": 12,
+      "allowed_gap": 10
+    },
+    "control": {
+      "fictional": true,
+      "upper_cells": 36,
+      "lower_cells": 12,
+      "allowed_gap": 24
+    },
+    "hold": {
+      "fictional": true,
+      "upper_cells": 36,
+      "lower_cells": 12
+    }
+  },
+  "locate-karaoke-timing-residue": {
+    "case": {
+      "fictional": true,
+      "cue_ms": 2400,
+      "highlighted_cs": 220,
+      "lead_ms": 50
+    },
+    "control": {
+      "fictional": true,
+      "cue_ms": 2400,
+      "highlighted_cs": 235,
+      "lead_ms": 50
+    },
+    "hold": {
+      "fictional": true,
+      "cue_ms": 2400,
+      "lead_ms": 50
+    }
+  },
+  "check-subtitle-roll-up-retention": {
+    "case": {
+      "fictional": true,
+      "visible_rows": 3,
+      "replacement_ms": 800,
+      "minimum_read_ms": 2800
+    },
+    "control": {
+      "fictional": true,
+      "visible_rows": 3,
+      "replacement_ms": 800,
+      "minimum_read_ms": 2400
+    },
+    "hold": {
+      "fictional": true,
+      "visible_rows": 3,
+      "replacement_ms": 800
+    }
+  },
+  "plan-caption-reel-joins": {
+    "case": {
+      "fictional": true,
+      "first_reel_ms": 72000,
+      "second_local_ms": 2200,
+      "overlap_ms": 500,
+      "joined_ms": 74200
+    },
+    "control": {
+      "fictional": true,
+      "first_reel_ms": 72000,
+      "second_local_ms": 2200,
+      "overlap_ms": 500,
+      "joined_ms": 73700
+    },
+    "hold": {
+      "fictional": true,
+      "first_reel_ms": 72000,
+      "second_local_ms": 2200,
+      "overlap_ms": 500
+    }
+  },
+  "identify-forced-narrative-omissions": {
+    "case": {
+      "fictional": true,
+      "foreign_scenes": 19,
+      "exempt_scenes": 4,
+      "covered_scenes": 12
+    },
+    "control": {
+      "fictional": true,
+      "foreign_scenes": 19,
+      "exempt_scenes": 4,
+      "covered_scenes": 15
+    },
+    "hold": {
+      "fictional": true,
+      "foreign_scenes": 19,
+      "exempt_scenes": 4
+    }
+  },
+  "bound-sign-translation-occlusion": {
+    "case": {
+      "fictional": true,
+      "sign_top_px": 690,
+      "sign_bottom_px": 760,
+      "cue_top_px": 730,
+      "cue_bottom_px": 830
+    },
+    "control": {
+      "fictional": true,
+      "sign_top_px": 690,
+      "sign_bottom_px": 760,
+      "cue_top_px": 770,
+      "cue_bottom_px": 830
+    },
+    "hold": {
+      "fictional": true,
+      "sign_top_px": 690,
+      "sign_bottom_px": 760,
+      "cue_bottom_px": 830
+    }
+  },
+  "audit-subtitle-export-timestamp-rollover": {
+    "case": {
+      "fictional": true,
+      "hours": 2,
+      "minutes": 8,
+      "seconds": 10,
+      "exported_seconds": 490
+    },
+    "control": {
+      "fictional": true,
+      "hours": 2,
+      "minutes": 8,
+      "seconds": 10,
+      "exported_seconds": 7690
+    },
+    "hold": {
+      "fictional": true,
+      "hours": 2,
+      "minutes": 8,
+      "seconds": 10
+    }
+  },
+  "budget-bilingual-subtitle-reading-rate": {
+    "case": {
+      "fictional": true,
+      "source_chars": 21,
+      "target_chars": 34,
+      "duration_ms": 2500,
+      "chars_per_s": 18
+    },
+    "control": {
+      "fictional": true,
+      "source_chars": 21,
+      "target_chars": 34,
+      "duration_ms": 2500,
+      "chars_per_s": 22
+    },
+    "hold": {
+      "fictional": true,
+      "source_chars": 21,
+      "target_chars": 34,
+      "duration_ms": 2500
+    }
+  },
+  "recover-a-meter-rollover-increment": {
+    "case": {
+      "fictional": true,
+      "modulus": 10000,
+      "opening": 9950,
+      "closing": 75,
+      "logged_use": 100
+    },
+    "control": {
+      "fictional": true,
+      "modulus": 10000,
+      "opening": 9950,
+      "closing": 75,
+      "logged_use": 125
+    },
+    "hold": {
+      "fictional": true,
+      "modulus": 10000,
+      "opening": 9950,
+      "closing": 75
+    }
+  },
+  "separate-grid-imports-from-solar-use": {
+    "case": {
+      "fictional": true,
+      "generated": 920,
+      "exported": 310,
+      "imported": 440,
+      "stated_load": 990
+    },
+    "control": {
+      "fictional": true,
+      "generated": 920,
+      "exported": 310,
+      "imported": 440,
+      "stated_load": 1050
+    },
+    "hold": {
+      "fictional": true,
+      "generated": 920,
+      "exported": 310,
+      "imported": 440
+    }
+  },
+  "check-energy-interval-completeness": {
+    "case": {
+      "fictional": true,
+      "period_minutes": 1500,
+      "interval_minutes": 15,
+      "reported_slots": 96
+    },
+    "control": {
+      "fictional": true,
+      "period_minutes": 1500,
+      "interval_minutes": 15,
+      "reported_slots": 100
+    },
+    "hold": {
+      "fictional": true,
+      "period_minutes": 1500,
+      "interval_minutes": 15
+    }
+  },
+  "normalize-building-heat-consumption": {
+    "case": {
+      "fictional": true,
+      "period_kwh": 870,
+      "base_kwh": 120,
+      "degree_days": 125,
+      "benchmark_kwh_per_degree_day": 5
+    },
+    "control": {
+      "fictional": true,
+      "period_kwh": 870,
+      "base_kwh": 120,
+      "degree_days": 125,
+      "benchmark_kwh_per_degree_day": 6
+    },
+    "hold": {
+      "fictional": true,
+      "period_kwh": 870,
+      "base_kwh": 120,
+      "degree_days": 125
+    }
+  },
+  "test-a-demand-window-average": {
+    "case": {
+      "fictional": true,
+      "first_w": 900,
+      "second_w": 1500,
+      "third_w": 1800,
+      "reference_w": 1300
+    },
+    "control": {
+      "fictional": true,
+      "first_w": 900,
+      "second_w": 1500,
+      "third_w": 1800,
+      "reference_w": 1400
+    },
+    "hold": {
+      "fictional": true,
+      "first_w": 900,
+      "second_w": 1500,
+      "third_w": 1800
+    }
+  },
+  "quantify-overnight-standby-drift": {
+    "case": {
+      "fictional": true,
+      "hours": 7,
+      "observed_wh": 245,
+      "reference_w": 25,
+      "tolerance_wh": 20
+    },
+    "control": {
+      "fictional": true,
+      "hours": 7,
+      "observed_wh": 245,
+      "reference_w": 25,
+      "tolerance_wh": 70
+    },
+    "hold": {
+      "fictional": true,
+      "hours": 7,
+      "observed_wh": 245,
+      "reference_w": 25
+    }
+  },
+  "reconcile-renewable-allocation-shares": {
+    "case": {
+      "fictional": true,
+      "retired_kwh": 840,
+      "site_one_kwh": 530,
+      "site_two_kwh": 360
+    },
+    "control": {
+      "fictional": true,
+      "retired_kwh": 840,
+      "site_one_kwh": 530,
+      "site_two_kwh": 300
+    },
+    "hold": {
+      "fictional": true,
+      "retired_kwh": 840,
+      "site_one_kwh": 530
+    }
+  },
+  "check-submeter-residual-fraction": {
+    "case": {
+      "fictional": true,
+      "main": 1800,
+      "submeters": 1550,
+      "allowance_percent": 10
+    },
+    "control": {
+      "fictional": true,
+      "main": 1800,
+      "submeters": 1550,
+      "allowance_percent": 14
+    },
+    "hold": {
+      "fictional": true,
+      "main": 1800,
+      "submeters": 1550
+    }
+  },
+  "rebuild-time-of-use-buckets": {
+    "case": {
+      "fictional": true,
+      "peak": 180,
+      "shoulder": 340,
+      "off_peak": 480,
+      "interval_sum": 960
+    },
+    "control": {
+      "fictional": true,
+      "peak": 180,
+      "shoulder": 340,
+      "off_peak": 480,
+      "interval_sum": 1000
+    },
+    "hold": {
+      "fictional": true,
+      "peak": 180,
+      "shoulder": 340,
+      "off_peak": 480
+    }
+  },
+  "check-energy-intensity-denominator": {
+    "case": {
+      "fictional": true,
+      "gross_units": 510,
+      "rejects": 30,
+      "total_wh": 4900,
+      "claimed_wh_per_good_unit": 10
+    },
+    "control": {
+      "fictional": true,
+      "gross_units": 510,
+      "rejects": 30,
+      "total_wh": 4900,
+      "claimed_wh_per_good_unit": 11
+    },
+    "hold": {
+      "fictional": true,
+      "gross_units": 510,
+      "rejects": 30,
+      "total_wh": 4900
+    }
+  },
+  "recover-rain-gauge-tip-totals": {
+    "case": {
+      "fictional": true,
+      "tips": 47,
+      "micrometres_per_tip": 200,
+      "reported_tenths_mm": 90
+    },
+    "control": {
+      "fictional": true,
+      "tips": 47,
+      "micrometres_per_tip": 200,
+      "reported_tenths_mm": 94
+    },
+    "hold": {
+      "fictional": true,
+      "tips": 47,
+      "micrometres_per_tip": 200
+    }
+  },
+  "check-a-precipitation-trace-bound": {
+    "case": {
+      "fictional": true,
+      "measured_um": 1200,
+      "trace_count": 4,
+      "max_trace_um": 90,
+      "reported_um": 1600
+    },
+    "control": {
+      "fictional": true,
+      "measured_um": 1200,
+      "trace_count": 4,
+      "max_trace_um": 90,
+      "reported_um": 1500
+    },
+    "hold": {
+      "fictional": true,
+      "measured_um": 1200,
+      "trace_count": 4,
+      "max_trace_um": 90
+    }
+  },
+  "locate-an-impossible-wet-spell": {
+    "case": {
+      "fictional": true,
+      "wet_days": 14,
+      "longest_run_days": 9,
+      "second_distinct_run_days": 7
+    },
+    "control": {
+      "fictional": true,
+      "wet_days": 14,
+      "longest_run_days": 9,
+      "second_distinct_run_days": 5
+    },
+    "hold": {
+      "fictional": true,
+      "wet_days": 14,
+      "longest_run_days": 9
+    }
+  },
+  "check-rainfall-station-uptime": {
+    "case": {
+      "fictional": true,
+      "scheduled_hours": 720,
+      "maintenance_hours": 48,
+      "valid_hours": 621,
+      "required_percent": 95
+    },
+    "control": {
+      "fictional": true,
+      "scheduled_hours": 720,
+      "maintenance_hours": 48,
+      "valid_hours": 621,
+      "required_percent": 90
+    },
+    "hold": {
+      "fictional": true,
+      "scheduled_hours": 720,
+      "maintenance_hours": 48,
+      "valid_hours": 621
+    }
+  },
+  "bound-an-accumulated-storm-split": {
+    "case": {
+      "fictional": true,
+      "multi_day_mm": 83,
+      "assigned_day_one_mm": 46,
+      "day_two_mm": 39
+    },
+    "control": {
+      "fictional": true,
+      "multi_day_mm": 83,
+      "assigned_day_one_mm": 46,
+      "day_two_mm": 37
+    },
+    "hold": {
+      "fictional": true,
+      "multi_day_mm": 83,
+      "assigned_day_one_mm": 46
+    }
+  },
+  "check-area-weighted-basin-depth": {
+    "case": {
+      "fictional": true,
+      "north_mm": 80,
+      "south_mm": 40,
+      "north_percent": 35,
+      "reported_tenths_mm": 530
+    },
+    "control": {
+      "fictional": true,
+      "north_mm": 80,
+      "south_mm": 40,
+      "north_percent": 35,
+      "reported_tenths_mm": 540
+    },
+    "hold": {
+      "fictional": true,
+      "north_mm": 80,
+      "south_mm": 40,
+      "north_percent": 35
+    }
+  },
+  "find-nested-duration-rainfall-inversions": {
+    "case": {
+      "fictional": true,
+      "hour_max_mm": 52,
+      "day_max_mm": 49
+    },
+    "control": {
+      "fictional": true,
+      "hour_max_mm": 52,
+      "day_max_mm": 72
+    },
+    "hold": {
+      "fictional": true,
+      "hour_max_mm": 52
+    }
+  },
+  "audit-monthly-anomaly-sign": {
+    "case": {
+      "fictional": true,
+      "observed_mm": 72,
+      "normal_mm": 108,
+      "published_surplus_mm": 36
+    },
+    "control": {
+      "fictional": true,
+      "observed_mm": 72,
+      "normal_mm": 108,
+      "published_surplus_mm": 0
+    },
+    "hold": {
+      "fictional": true,
+      "observed_mm": 72,
+      "normal_mm": 108
+    }
+  },
+  "estimate-wet-day-threshold-sensitivity": {
+    "case": {
+      "fictional": true,
+      "wet_low": 19,
+      "borderline": 6,
+      "wet_high": 15
+    },
+    "control": {
+      "fictional": true,
+      "wet_low": 19,
+      "borderline": 6,
+      "wet_high": 13
+    },
+    "hold": {
+      "fictional": true,
+      "wet_low": 19,
+      "borderline": 6
+    }
+  },
+  "audit-rain-event-segmentation": {
+    "case": {
+      "fictional": true,
+      "wet_blocks": 12,
+      "dry_gaps_over_limit": 4,
+      "reported_events": 6
+    },
+    "control": {
+      "fictional": true,
+      "wet_blocks": 12,
+      "dry_gaps_over_limit": 4,
+      "reported_events": 5
+    },
+    "hold": {
+      "fictional": true,
+      "wet_blocks": 12,
+      "dry_gaps_over_limit": 4
+    }
+  },
+  "check-podcast-crossfade-duration": {
+    "case": {
+      "fictional": true,
+      "raw_ms": 92000,
+      "joins": 5,
+      "overlap_ms": 400,
+      "bounced_ms": 91000
+    },
+    "control": {
+      "fictional": true,
+      "raw_ms": 92000,
+      "joins": 5,
+      "overlap_ms": 400,
+      "bounced_ms": 90000
+    },
+    "hold": {
+      "fictional": true,
+      "raw_ms": 92000,
+      "joins": 5,
+      "overlap_ms": 400
+    }
+  },
+  "reconcile-pcm-file-payload-length": {
+    "case": {
+      "fictional": true,
+      "frames": 48000,
+      "channels": 2,
+      "bytes_per_sample": 3,
+      "payload_bytes": 192000
+    },
+    "control": {
+      "fictional": true,
+      "frames": 48000,
+      "channels": 2,
+      "bytes_per_sample": 3,
+      "payload_bytes": 288000
+    },
+    "hold": {
+      "fictional": true,
+      "frames": 48000,
+      "channels": 2,
+      "bytes_per_sample": 3
+    }
+  },
+  "plan-audio-loop-bar-alignment": {
+    "case": {
+      "fictional": true,
+      "bars": 8,
+      "beats_per_bar": 4,
+      "bpm": 120,
+      "rendered_ms": 16250
+    },
+    "control": {
+      "fictional": true,
+      "bars": 8,
+      "beats_per_bar": 4,
+      "bpm": 120,
+      "rendered_ms": 16000
+    },
+    "hold": {
+      "fictional": true,
+      "bars": 8,
+      "beats_per_bar": 4,
+      "bpm": 120
+    }
+  },
+  "detect-a-mono-fold-peak-risk": {
+    "case": {
+      "fictional": true,
+      "left_peak": 680,
+      "right_peak": 550,
+      "ceiling": 1000
+    },
+    "control": {
+      "fictional": true,
+      "left_peak": 680,
+      "right_peak": 550,
+      "ceiling": 1300
+    },
+    "hold": {
+      "fictional": true,
+      "left_peak": 680,
+      "right_peak": 550
+    }
+  },
+  "identify-clipped-preroll-on-an-edit": {
+    "case": {
+      "fictional": true,
+      "clip_start": 870,
+      "source_start": 700,
+      "requested_handle": 250
+    },
+    "control": {
+      "fictional": true,
+      "clip_start": 870,
+      "source_start": 700,
+      "requested_handle": 160
+    },
+    "hold": {
+      "fictional": true,
+      "clip_start": 870,
+      "source_start": 700
+    }
+  },
+  "audit-a-resampled-audio-master": {
+    "case": {
+      "fictional": true,
+      "source_hz": 44100,
+      "target_hz": 48000,
+      "source_frames": 88200,
+      "target_frames": 95800
+    },
+    "control": {
+      "fictional": true,
+      "source_hz": 44100,
+      "target_hz": 48000,
+      "source_frames": 88200,
+      "target_frames": 96000
+    },
+    "hold": {
+      "fictional": true,
+      "source_hz": 44100,
+      "target_hz": 48000,
+      "source_frames": 88200
+    }
+  },
+  "check-spoken-word-pickup-spacing": {
+    "case": {
+      "fictional": true,
+      "previous_end_ms": 3280,
+      "pickup_start_ms": 3360,
+      "minimum_gap_ms": 180
+    },
+    "control": {
+      "fictional": true,
+      "previous_end_ms": 3280,
+      "pickup_start_ms": 3360,
+      "minimum_gap_ms": 80
+    },
+    "hold": {
+      "fictional": true,
+      "previous_end_ms": 3280,
+      "pickup_start_ms": 3360
+    }
+  },
+  "rebuild-chapter-marker-positions-after-cuts": {
+    "case": {
+      "fictional": true,
+      "original_ms": 78500,
+      "removed_before_ms": 7800,
+      "inserted_before_ms": 1200,
+      "new_marker_ms": 71950
+    },
+    "control": {
+      "fictional": true,
+      "original_ms": 78500,
+      "removed_before_ms": 7800,
+      "inserted_before_ms": 1200,
+      "new_marker_ms": 71900
+    },
+    "hold": {
+      "fictional": true,
+      "original_ms": 78500,
+      "removed_before_ms": 7800,
+      "inserted_before_ms": 1200
+    }
+  },
+  "assess-silent-padding-in-a-voice-export": {
+    "case": {
+      "fictional": true,
+      "leading_ms": 650,
+      "trailing_ms": 950,
+      "maximum_each_ms": 500
+    },
+    "control": {
+      "fictional": true,
+      "leading_ms": 650,
+      "trailing_ms": 950,
+      "maximum_each_ms": 950
+    },
+    "hold": {
+      "fictional": true,
+      "leading_ms": 650,
+      "trailing_ms": 950
+    }
+  },
+  "estimate-uncompressed-recording-capacity": {
+    "case": {
+      "fictional": true,
+      "free_bytes": 90000000,
+      "sample_hz": 48000,
+      "bytes_per_frame": 4,
+      "needed_seconds": 500
+    },
+    "control": {
+      "fictional": true,
+      "free_bytes": 90000000,
+      "sample_hz": 48000,
+      "bytes_per_frame": 4,
+      "needed_seconds": 460
+    },
+    "hold": {
+      "fictional": true,
+      "free_bytes": 90000000,
+      "sample_hz": 48000,
+      "bytes_per_frame": 4
+    }
+  },
+  "protect-a-subject-during-centre-crop": {
+    "case": {
+      "fictional": true,
+      "canvas_width": 1600,
+      "crop_width": 1000,
+      "subject_left": 220,
+      "subject_right": 1280
+    },
+    "control": {
+      "fictional": true,
+      "canvas_width": 1600,
+      "crop_width": 1000,
+      "subject_left": 300,
+      "subject_right": 1280
+    },
+    "hold": {
+      "fictional": true,
+      "canvas_width": 1600,
+      "crop_width": 1000,
+      "subject_right": 1280
+    }
+  },
+  "check-square-pixel-display-aspect": {
+    "case": {
+      "fictional": true,
+      "width": 1920,
+      "height": 1088,
+      "aspect_x": 16,
+      "aspect_y": 9
+    },
+    "control": {
+      "fictional": true,
+      "width": 1920,
+      "height": 1080,
+      "aspect_x": 16,
+      "aspect_y": 9
+    },
+    "hold": {
+      "fictional": true,
+      "width": 1920,
+      "aspect_x": 16,
+      "aspect_y": 9
+    }
+  },
+  "calculate-contact-sheet-overflow": {
+    "case": {
+      "fictional": true,
+      "thumbs": 42,
+      "columns": 6,
+      "thumb_height": 140,
+      "gutter": 8,
+      "printable_height": 1000
+    },
+    "control": {
+      "fictional": true,
+      "thumbs": 42,
+      "columns": 6,
+      "thumb_height": 140,
+      "gutter": 8,
+      "printable_height": 1030
+    },
+    "hold": {
+      "fictional": true,
+      "thumbs": 42,
+      "columns": 6,
+      "thumb_height": 140,
+      "gutter": 8
+    }
+  },
+  "verify-alpha-channel-retention": {
+    "case": {
+      "fictional": true,
+      "transparent_pixels": 680,
+      "translucent_pixels": 250,
+      "nonopaque_export": 0
+    },
+    "control": {
+      "fictional": true,
+      "transparent_pixels": 680,
+      "translucent_pixels": 250,
+      "nonopaque_export": 930
+    },
+    "hold": {
+      "fictional": true,
+      "transparent_pixels": 680,
+      "translucent_pixels": 250
+    }
+  },
+  "compute-panorama-seam-coverage": {
+    "case": {
+      "fictional": true,
+      "frames": 5,
+      "frame_width": 1200,
+      "overlap": 300,
+      "output_width": 5000
+    },
+    "control": {
+      "fictional": true,
+      "frames": 5,
+      "frame_width": 1200,
+      "overlap": 300,
+      "output_width": 4800
+    },
+    "hold": {
+      "fictional": true,
+      "frames": 5,
+      "frame_width": 1200,
+      "overlap": 300
+    }
+  },
+  "check-print-bleed-on-both-edges": {
+    "case": {
+      "fictional": true,
+      "page_width": 2400,
+      "artwork_width": 2460,
+      "required_each": 45
+    },
+    "control": {
+      "fictional": true,
+      "page_width": 2400,
+      "artwork_width": 2460,
+      "required_each": 30
+    },
+    "hold": {
+      "fictional": true,
+      "page_width": 2400,
+      "artwork_width": 2460
+    }
+  },
+  "flag-excessive-palette-reduction": {
+    "case": {
+      "fictional": true,
+      "required_swatches": 28,
+      "reserved_slots": 3,
+      "palette_bits": 4
+    },
+    "control": {
+      "fictional": true,
+      "required_swatches": 28,
+      "reserved_slots": 3,
+      "palette_bits": 5
+    },
+    "hold": {
+      "fictional": true,
+      "required_swatches": 28,
+      "reserved_slots": 3
+    }
+  },
+  "audit-sprite-atlas-packing": {
+    "case": {
+      "fictional": true,
+      "sheet_width": 510,
+      "sheet_height": 258,
+      "tile_width": 64,
+      "tile_height": 64,
+      "requested": 32
+    },
+    "control": {
+      "fictional": true,
+      "sheet_width": 510,
+      "sheet_height": 258,
+      "tile_width": 64,
+      "tile_height": 64,
+      "requested": 28
+    },
+    "hold": {
+      "fictional": true,
+      "sheet_width": 510,
+      "sheet_height": 258,
+      "tile_width": 64,
+      "tile_height": 64
+    }
+  },
+  "size-an-image-pyramid-level": {
+    "case": {
+      "fictional": true,
+      "full_width": 4097,
+      "downsample_factor": 4,
+      "tile_width": 256,
+      "recorded_columns": 4
+    },
+    "control": {
+      "fictional": true,
+      "full_width": 4097,
+      "downsample_factor": 4,
+      "tile_width": 256,
+      "recorded_columns": 5
+    },
+    "hold": {
+      "fictional": true,
+      "full_width": 4097,
+      "downsample_factor": 4,
+      "tile_width": 256
+    }
+  },
+  "estimate-decoded-image-memory": {
+    "case": {
+      "fictional": true,
+      "width": 1200,
+      "height": 900,
+      "bytes_per_pixel": 4,
+      "budget_bytes": 4000000
+    },
+    "control": {
+      "fictional": true,
+      "width": 1200,
+      "height": 900,
+      "bytes_per_pixel": 4,
+      "budget_bytes": 4500000
+    },
+    "hold": {
+      "fictional": true,
+      "width": 1200,
+      "height": 900,
+      "bytes_per_pixel": 4
+    }
+  },
+  "reconstruct-midnight-work-intervals": {
+    "case": {
+      "fictional": true,
+      "start_minute": 1380,
+      "finish_minute": 120,
+      "recorded_minutes": 120
+    },
+    "control": {
+      "fictional": true,
+      "start_minute": 1380,
+      "finish_minute": 120,
+      "recorded_minutes": 180
+    },
+    "hold": {
+      "fictional": true,
+      "start_minute": 1380,
+      "finish_minute": 120
+    }
+  },
+  "detect-time-rounding-accumulation": {
+    "case": {
+      "fictional": true,
+      "sessions": 6,
+      "exact_minutes_each": 13,
+      "quantum_minutes": 15,
+      "reported_total": 78
+    },
+    "control": {
+      "fictional": true,
+      "sessions": 6,
+      "exact_minutes_each": 13,
+      "quantum_minutes": 15,
+      "reported_total": 90
+    },
+    "hold": {
+      "fictional": true,
+      "sessions": 6,
+      "exact_minutes_each": 13,
+      "quantum_minutes": 15
+    }
+  },
+  "isolate-overlapping-activity-timers": {
+    "case": {
+      "fictional": true,
+      "start_a": 60,
+      "end_a": 140,
+      "start_b": 115,
+      "end_b": 170
+    },
+    "control": {
+      "fictional": true,
+      "start_a": 60,
+      "end_a": 140,
+      "start_b": 140,
+      "end_b": 170
+    },
+    "hold": {
+      "fictional": true,
+      "start_a": 60,
+      "end_a": 140,
+      "end_b": 170
+    }
+  },
+  "measure-unclassified-effort-after-tagging": {
+    "case": {
+      "fictional": true,
+      "total": 520,
+      "client_tag": 320,
+      "internal_tag": 160,
+      "dual_tag": 30
+    },
+    "control": {
+      "fictional": true,
+      "total": 450,
+      "client_tag": 320,
+      "internal_tag": 160,
+      "dual_tag": 30
+    },
+    "hold": {
+      "fictional": true,
+      "client_tag": 320,
+      "internal_tag": 160,
+      "dual_tag": 30
+    }
+  },
+  "verify-split-shift-break-deductions": {
+    "case": {
+      "fictional": true,
+      "elapsed": 540,
+      "gap": 90,
+      "other_breaks": 30,
+      "claimed_active": 390
+    },
+    "control": {
+      "fictional": true,
+      "elapsed": 540,
+      "gap": 90,
+      "other_breaks": 30,
+      "claimed_active": 420
+    },
+    "hold": {
+      "fictional": true,
+      "elapsed": 540,
+      "gap": 90,
+      "other_breaks": 30
+    }
+  },
+  "compare-logged-effort-with-the-project-time-cap": {
+    "case": {
+      "fictional": true,
+      "approved_hours": 35,
+      "posted_minutes": 1890,
+      "pending_minutes": 300
+    },
+    "control": {
+      "fictional": true,
+      "approved_hours": 35,
+      "posted_minutes": 1890,
+      "pending_minutes": 180
+    },
+    "hold": {
+      "fictional": true,
+      "approved_hours": 35,
+      "posted_minutes": 1890
+    }
+  },
+  "audit-time-export-decimal-conversion": {
+    "case": {
+      "fictional": true,
+      "whole_hours": 7,
+      "minute_part": 45,
+      "reported_hundredths": 745
+    },
+    "control": {
+      "fictional": true,
+      "whole_hours": 7,
+      "minute_part": 45,
+      "reported_hundredths": 775
+    },
+    "hold": {
+      "fictional": true,
+      "whole_hours": 7,
+      "minute_part": 45
+    }
+  },
+  "check-work-log-submission-cadence": {
+    "case": {
+      "fictional": true,
+      "period_close_day": 42,
+      "allowed_days": 3,
+      "submission_day": 48
+    },
+    "control": {
+      "fictional": true,
+      "period_close_day": 42,
+      "allowed_days": 3,
+      "submission_day": 45
+    },
+    "hold": {
+      "fictional": true,
+      "period_close_day": 42,
+      "allowed_days": 3
+    }
+  },
+  "reconcile-inherited-time-across-transfers": {
+    "case": {
+      "fictional": true,
+      "original_minutes": 220,
+      "retained_minutes": 80,
+      "target_one": 95,
+      "target_two": 55
+    },
+    "control": {
+      "fictional": true,
+      "original_minutes": 220,
+      "retained_minutes": 80,
+      "target_one": 95,
+      "target_two": 45
+    },
+    "hold": {
+      "fictional": true,
+      "original_minutes": 220,
+      "retained_minutes": 80,
+      "target_one": 95
+    }
+  },
+  "check-timesheet-daylight-transition": {
+    "case": {
+      "fictional": true,
+      "wall_minutes": 420,
+      "forward_jump_minutes": 60,
+      "reported_elapsed": 420
+    },
+    "control": {
+      "fictional": true,
+      "wall_minutes": 420,
+      "forward_jump_minutes": 60,
+      "reported_elapsed": 360
+    },
+    "hold": {
+      "fictional": true,
+      "wall_minutes": 420,
+      "forward_jump_minutes": 60
+    }
+  },
+  "size-a-multi-order-picking-cart": {
+    "case": {
+      "fictional": true,
+      "orders": 17,
+      "totes_each": 2,
+      "tote_positions": 12,
+      "trips_planned": 2
+    },
+    "control": {
+      "fictional": true,
+      "orders": 17,
+      "totes_each": 2,
+      "tote_positions": 12,
+      "trips_planned": 3
+    },
+    "hold": {
+      "fictional": true,
+      "orders": 17,
+      "totes_each": 2,
+      "tote_positions": 12
+    }
+  },
+  "prioritize-pick-face-refills": {
+    "case": {
+      "fictional": true,
+      "wave_need": 86,
+      "pick_face": 34,
+      "reserve_stock": 80,
+      "planned_refill": 42
+    },
+    "control": {
+      "fictional": true,
+      "wave_need": 86,
+      "pick_face": 34,
+      "reserve_stock": 80,
+      "planned_refill": 52
+    },
+    "hold": {
+      "fictional": true,
+      "wave_need": 86,
+      "pick_face": 34,
+      "reserve_stock": 80
+    }
+  },
+  "check-pallet-layer-integrity": {
+    "case": {
+      "fictional": true,
+      "case_count": 58,
+      "cases_per_layer": 12
+    },
+    "control": {
+      "fictional": true,
+      "case_count": 60,
+      "cases_per_layer": 12
+    },
+    "hold": {
+      "fictional": true,
+      "cases_per_layer": 12
+    }
+  },
+  "compare-mirrored-aisle-travel": {
+    "case": {
+      "fictional": true,
+      "aisle_length_m": 80,
+      "deepest_pick_m": 30
+    },
+    "control": {
+      "fictional": true,
+      "aisle_length_m": 80,
+      "deepest_pick_m": 50
+    },
+    "hold": {
+      "fictional": true,
+      "aisle_length_m": 80
+    }
+  },
+  "detect-lot-rotation-exceptions": {
+    "case": {
+      "fictional": true,
+      "older_available": 68,
+      "total_picked": 70,
+      "older_picked": 53
+    },
+    "control": {
+      "fictional": true,
+      "older_available": 68,
+      "total_picked": 70,
+      "older_picked": 68
+    },
+    "hold": {
+      "fictional": true,
+      "older_available": 68,
+      "total_picked": 70
+    }
+  },
+  "reconcile-pick-substitutions-with-order-lines": {
+    "case": {
+      "fictional": true,
+      "original_lines": 84,
+      "exact_lines": 70,
+      "substitutes": 8,
+      "omitted_lines": 4
+    },
+    "control": {
+      "fictional": true,
+      "original_lines": 84,
+      "exact_lines": 70,
+      "substitutes": 8,
+      "omitted_lines": 6
+    },
+    "hold": {
+      "fictional": true,
+      "original_lines": 84,
+      "exact_lines": 70,
+      "substitutes": 8
+    }
+  },
+  "check-dock-wave-staging-positions": {
+    "case": {
+      "fictional": true,
+      "early_pallets": 18,
+      "loaded_before_next": 12,
+      "next_pallets": 23,
+      "positions": 25
+    },
+    "control": {
+      "fictional": true,
+      "early_pallets": 18,
+      "loaded_before_next": 12,
+      "next_pallets": 23,
+      "positions": 29
+    },
+    "hold": {
+      "fictional": true,
+      "early_pallets": 18,
+      "loaded_before_next": 12,
+      "next_pallets": 23
+    }
+  },
+  "test-consolidation-tote-identity-coverage": {
+    "case": {
+      "fictional": true,
+      "totes": 72,
+      "labels_scanned": 72,
+      "repeat_scans": 4
+    },
+    "control": {
+      "fictional": true,
+      "totes": 72,
+      "labels_scanned": 72,
+      "repeat_scans": 0
+    },
+    "hold": {
+      "fictional": true,
+      "totes": 72,
+      "labels_scanned": 72
+    }
+  },
+  "check-pick-wave-cutoff-feasibility": {
+    "case": {
+      "fictional": true,
+      "lines": 161,
+      "lines_per_min": 6,
+      "pack_min": 12,
+      "remaining_min": 35
+    },
+    "control": {
+      "fictional": true,
+      "lines": 161,
+      "lines_per_min": 6,
+      "pack_min": 12,
+      "remaining_min": 39
+    },
+    "hold": {
+      "fictional": true,
+      "lines": 161,
+      "lines_per_min": 6,
+      "pack_min": 12
+    }
+  },
+  "audit-broken-case-returns-to-shelf": {
+    "case": {
+      "fictional": true,
+      "cases_opened": 9,
+      "units_per_case": 16,
+      "loose_picks": 137,
+      "returned_to_bin": 4
+    },
+    "control": {
+      "fictional": true,
+      "cases_opened": 9,
+      "units_per_case": 16,
+      "loose_picks": 137,
+      "returned_to_bin": 7
+    },
+    "hold": {
+      "fictional": true,
+      "cases_opened": 9,
+      "units_per_case": 16,
+      "loose_picks": 137
+    }
+  },
+  "verify-course-category-weights": {
+    "case": {
+      "fictional": true,
+      "projects_percent": 45,
+      "exams_percent": 35,
+      "practice_percent": 15
+    },
+    "control": {
+      "fictional": true,
+      "projects_percent": 45,
+      "exams_percent": 35,
+      "practice_percent": 20
+    },
+    "hold": {
+      "fictional": true,
+      "projects_percent": 45,
+      "exams_percent": 35
+    }
+  },
+  "check-attainable-assessment-maximum": {
+    "case": {
+      "fictional": true,
+      "items": 24,
+      "points_each": 3,
+      "bonus_pool": 5,
+      "stated_max": 80
+    },
+    "control": {
+      "fictional": true,
+      "items": 24,
+      "points_each": 3,
+      "bonus_pool": 5,
+      "stated_max": 77
+    },
+    "hold": {
+      "fictional": true,
+      "items": 24,
+      "points_each": 3,
+      "bonus_pool": 5
+    }
+  },
+  "plan-question-bank-variant-capacity": {
+    "case": {
+      "fictional": true,
+      "pool_items": 95,
+      "items_per_form": 12,
+      "distinct_forms": 9
+    },
+    "control": {
+      "fictional": true,
+      "pool_items": 95,
+      "items_per_form": 12,
+      "distinct_forms": 7
+    },
+    "hold": {
+      "fictional": true,
+      "pool_items": 95,
+      "items_per_form": 12
+    }
+  },
+  "check-module-unlock-chronology": {
+    "case": {
+      "fictional": true,
+      "prerequisite_end_day": 14,
+      "review_days": 4,
+      "next_unlock_day": 16
+    },
+    "control": {
+      "fictional": true,
+      "prerequisite_end_day": 14,
+      "review_days": 4,
+      "next_unlock_day": 18
+    },
+    "hold": {
+      "fictional": true,
+      "prerequisite_end_day": 14,
+      "review_days": 4
+    }
+  },
+  "budget-anonymous-peer-review-rounds": {
+    "case": {
+      "fictional": true,
+      "submissions": 42,
+      "reviews_each": 3,
+      "reviewers": 38,
+      "reviews_per_reviewer": 3
+    },
+    "control": {
+      "fictional": true,
+      "submissions": 42,
+      "reviews_each": 3,
+      "reviewers": 38,
+      "reviews_per_reviewer": 4
+    },
+    "hold": {
+      "fictional": true,
+      "submissions": 42,
+      "reviews_each": 3,
+      "reviewers": 38
+    }
+  },
+  "audit-course-video-study-load": {
+    "case": {
+      "fictional": true,
+      "video_minutes": 180,
+      "playback_percent": 125,
+      "exercises_min": 55,
+      "budget_min": 180
+    },
+    "control": {
+      "fictional": true,
+      "video_minutes": 180,
+      "playback_percent": 125,
+      "exercises_min": 55,
+      "budget_min": 200
+    },
+    "hold": {
+      "fictional": true,
+      "video_minutes": 180,
+      "playback_percent": 125,
+      "exercises_min": 55
+    }
+  },
+  "confirm-rubric-scale-continuity": {
+    "case": {
+      "fictional": true,
+      "lower_band_max": 69,
+      "upper_band_min": 73
+    },
+    "control": {
+      "fictional": true,
+      "lower_band_max": 69,
+      "upper_band_min": 70
+    },
+    "hold": {
+      "fictional": true,
+      "lower_band_max": 69
+    }
+  },
+  "test-assignment-retry-window": {
+    "case": {
+      "fictional": true,
+      "attempts": 3,
+      "attempt_minutes": 45,
+      "cooldown_minutes": 30,
+      "window_minutes": 180
+    },
+    "control": {
+      "fictional": true,
+      "attempts": 3,
+      "attempt_minutes": 45,
+      "cooldown_minutes": 30,
+      "window_minutes": 195
+    },
+    "hold": {
+      "fictional": true,
+      "attempts": 3,
+      "attempt_minutes": 45,
+      "cooldown_minutes": 30
+    }
+  },
+  "check-course-exclusion-rule-feasibility": {
+    "case": {
+      "fictional": true,
+      "tasks": 12,
+      "exempt_tasks": 3,
+      "exclusion_count": 4,
+      "retained_min": 6
+    },
+    "control": {
+      "fictional": true,
+      "tasks": 12,
+      "exempt_tasks": 3,
+      "exclusion_count": 4,
+      "retained_min": 5
+    },
+    "hold": {
+      "fictional": true,
+      "tasks": 12,
+      "exempt_tasks": 3,
+      "exclusion_count": 4
+    }
+  },
+  "balance-course-outcome-assessment-coverage": {
+    "case": {
+      "fictional": true,
+      "outcomes": 9,
+      "distinct_mapped": 6,
+      "waived": 1
+    },
+    "control": {
+      "fictional": true,
+      "outcomes": 9,
+      "distinct_mapped": 6,
+      "waived": 3
+    },
+    "hold": {
+      "fictional": true,
+      "outcomes": 9,
+      "distinct_mapped": 6
+    }
+  },
+  "calculate-recipe-batch-scaling-residue": {
+    "case": {
+      "fictional": true,
+      "base_servings": 12,
+      "ingredient_g": 350,
+      "target_servings": 25,
+      "planned_g": 700
+    },
+    "control": {
+      "fictional": true,
+      "base_servings": 12,
+      "ingredient_g": 350,
+      "target_servings": 25,
+      "planned_g": 730
+    },
+    "hold": {
+      "fictional": true,
+      "base_servings": 12,
+      "ingredient_g": 350,
+      "target_servings": 25
+    }
+  },
+  "reconcile-trimmed-produce-yield": {
+    "case": {
+      "fictional": true,
+      "raw_g": 4000,
+      "trim_g": 750,
+      "expected_yield_percent": 85
+    },
+    "control": {
+      "fictional": true,
+      "raw_g": 4000,
+      "trim_g": 750,
+      "expected_yield_percent": 80
+    },
+    "hold": {
+      "fictional": true,
+      "raw_g": 4000,
+      "trim_g": 750
+    }
+  },
+  "plan-serving-utensil-portions": {
+    "case": {
+      "fictional": true,
+      "pot_ml": 12500,
+      "ladle_ml": 180,
+      "ladles_per_serving": 2,
+      "requested": 37
+    },
+    "control": {
+      "fictional": true,
+      "pot_ml": 12500,
+      "ladle_ml": 180,
+      "ladles_per_serving": 2,
+      "requested": 34
+    },
+    "hold": {
+      "fictional": true,
+      "pot_ml": 12500,
+      "ladle_ml": 180,
+      "ladles_per_serving": 2
+    }
+  },
+  "reconcile-menu-ingredient-commitments": {
+    "case": {
+      "fictional": true,
+      "available_g": 2600,
+      "soup_g": 1300,
+      "salad_g": 950,
+      "garnish_g": 500
+    },
+    "control": {
+      "fictional": true,
+      "available_g": 2600,
+      "soup_g": 1300,
+      "salad_g": 950,
+      "garnish_g": 300
+    },
+    "hold": {
+      "fictional": true,
+      "available_g": 2600,
+      "soup_g": 1300,
+      "salad_g": 950
+    }
+  },
+  "measure-buffet-pan-turnover": {
+    "case": {
+      "fictional": true,
+      "portions": 285,
+      "portions_per_pan": 32,
+      "initial_pans": 4,
+      "scheduled_swaps": 4
+    },
+    "control": {
+      "fictional": true,
+      "portions": 285,
+      "portions_per_pan": 32,
+      "initial_pans": 4,
+      "scheduled_swaps": 5
+    },
+    "hold": {
+      "fictional": true,
+      "portions": 285,
+      "portions_per_pan": 32,
+      "initial_pans": 4
+    }
+  },
+  "check-waste-log-container-tare": {
+    "case": {
+      "fictional": true,
+      "gross_g": 6200,
+      "bins": 3,
+      "empty_bin_g": 480,
+      "declared_net_g": 5100
+    },
+    "control": {
+      "fictional": true,
+      "gross_g": 6200,
+      "bins": 3,
+      "empty_bin_g": 480,
+      "declared_net_g": 4760
+    },
+    "hold": {
+      "fictional": true,
+      "gross_g": 6200,
+      "bins": 3,
+      "empty_bin_g": 480
+    }
+  },
+  "compare-plate-waste-per-cover": {
+    "case": {
+      "fictional": true,
+      "plate_waste_g": 4900,
+      "covers": 105,
+      "benchmark_g": 40
+    },
+    "control": {
+      "fictional": true,
+      "plate_waste_g": 4900,
+      "covers": 105,
+      "benchmark_g": 50
+    },
+    "hold": {
+      "fictional": true,
+      "plate_waste_g": 4900,
+      "covers": 105
+    }
+  },
+  "audit-donation-packing-leftovers": {
+    "case": {
+      "fictional": true,
+      "available_g": 5300,
+      "pack_g": 400,
+      "permitted_remainder_g": 50
+    },
+    "control": {
+      "fictional": true,
+      "available_g": 5300,
+      "pack_g": 400,
+      "permitted_remainder_g": 100
+    },
+    "hold": {
+      "fictional": true,
+      "available_g": 5300,
+      "pack_g": 400
+    }
+  },
+  "check-pantry-shopping-list-units": {
+    "case": {
+      "fictional": true,
+      "required_g": 3400,
+      "pantry_g": 800,
+      "pack_g": 750,
+      "planned_packs": 3
+    },
+    "control": {
+      "fictional": true,
+      "required_g": 3400,
+      "pantry_g": 800,
+      "pack_g": 750,
+      "planned_packs": 4
+    },
+    "hold": {
+      "fictional": true,
+      "required_g": 3400,
+      "pantry_g": 800,
+      "pack_g": 750
+    }
+  },
+  "check-meal-forecast-attendance-bias": {
+    "case": {
+      "fictional": true,
+      "forecast_covers": 240,
+      "actual_covers": 198,
+      "tolerance_percent": 10
+    },
+    "control": {
+      "fictional": true,
+      "forecast_covers": 240,
+      "actual_covers": 198,
+      "tolerance_percent": 18
+    },
+    "hold": {
+      "fictional": true,
+      "forecast_covers": 240,
+      "actual_covers": 198
+    }
+  }
+}

@@ -1630,5 +1630,250 @@
     ],
     "nearest_id": "table-header-paths",
     "delta": "Trace a single inherited filing code to the nearest coded ancestor across several folder levels. A more specific code overrides a broader one."
+  },
+  {
+    "id": "review-export-field-boundary",
+    "title": "Check a JSON review export for extra fields",
+    "department": "agent-operations",
+    "sop": "SOP-OPS-02",
+    "nearest_id": "agent-handoff-compatibility",
+    "delta": "Compare a staged public review export with an exact projection of approved synthetic fields. The decision is whether that file can enter review, independent of whether two producer or consumer versions interoperate.",
+    "references": [
+      "https://yople.org/workflows/agent-handoff-compatibility",
+      "https://yople.org/workflows/dataset-impact-lineage"
+    ],
+    "brief": {
+      "inputs": "The review-v1 allowlist of approved keys, a synthetic draft with an internal note, and the exact JSON text of a file staged for reviewers with a nested summary.",
+      "deliverable": "A projection-check.json report with counts by error code, a SHA-256 digest of the staged text and a recommendation to hold or review the export.",
+      "blocked_if": "the schema or input JSON is ambiguous, a required field is missing, a type or value is outside the schema, an extra field appears anywhere, or the export differs from the approved projection."
+    },
+    "stages": [
+      {
+        "id": "derive-field-projection",
+        "role": "qa-eval-engineer",
+        "instruction": "Freeze the allowed field paths and value constraints. Build the expected export from the explicit field list. Parse the staged JSON with duplicate keys rejected and compare its keys, types and values recursively against that projection. Emit fixed reason codes and counts without echoing any rejected key or value. Stop if the schema or input JSON is ambiguous, a required field is missing, a type or value is outside the schema, an extra field appears anywhere, or the export differs from the approved projection.",
+        "depends_on": [],
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "technical-supervisor",
+        "instruction": "Confirm the report refers to the exact staged bytes. Record review-ready only when the projection and staged export agree and the report contains only fixed issue codes. Route any mismatch to the draft owner for correction and a new local check. A person decides whether to admit the file. Do not share it.",
+        "depends_on": [
+          "derive-field-projection"
+        ],
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "credentials",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "The allowlist permits item (a synthetic S-number), summary.result (ready or hold) and summary.count (an integer from 0 to 100). The draft has item S7, result ready, count 2, and a mock annotation for the draft owner. A staged export has the annotation inside summary. The comparison file has only the three declared fields. The negative control supplies the string \"2\" as the count.",
+    "search_topics": [
+      "undeclared fields",
+      "schema validation",
+      "лишние поля",
+      "выгрузка данных",
+      "экспорт JSON",
+      "внутренние комментарии",
+      "служебный комментарий",
+      "разрешённые поля",
+      "схема выгрузки",
+      "проверка экспорта",
+      "файл для ревью",
+      "вложенный объект"
+    ]
+  },
+  {
+    "id": "inventory-root-overlap",
+    "title": "Count unique files across nested inventory roots",
+    "department": "agent-operations",
+    "sop": "SOP-OPS-02",
+    "nearest_id": "nested-folder-alias",
+    "delta": "Reconcile the counts for overlapping roots by stable object identity. Different objects may share a display name. The output is an inventory count and root disposition, independent of destination-name collisions.",
+    "references": [
+      "https://yople.org/workflows/nested-folder-alias",
+      "https://yople.org/workflows/parallel-work-scope-plan"
+    ],
+    "brief": {
+      "inputs": "A synthetic inventory of a parent folder and its subfolders. Each directory report lists regular object IDs, display names, snapshot and filter IDs and link flags.",
+      "deliverable": "A root-count-reconciliation.json report listing retained and redundant roots, excluded links and the distinct total across all selected roots.",
+      "blocked_if": "a root is a link, the parent graph is invalid or incomplete, snapshots or filters differ, or an admitted child's object IDs contradict the ancestor's coverage."
+    },
+    "stages": [
+      {
+        "id": "reconcile-inventory-roots",
+        "role": "qa-eval-engineer",
+        "instruction": "Validate that the roots share a snapshot and filter, then validate their parent links. Mark a child root redundant only if a selected ancestor has every regular-file object ID reported by the child. Exclude link entries without following them. Count remaining regular-file IDs once, keeping distinct IDs with the same display name. Stop if a root is a link, the parent graph is invalid or incomplete, snapshots or filters differ, or an admitted child's object IDs contradict the ancestor's coverage.",
+        "depends_on": [],
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "production-change"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "technical-supervisor",
+        "instruction": "Verify the retained roots, the ancestor of each redundant root and the unique object total. Hold the result for the inventory owner if a selected ancestor lacks any regular ID from the child report. Keep the review inside the supplied metadata snapshot. Only the inventory owner can accept the count. Never traverse a live folder or change a file.",
+        "depends_on": [
+          "reconcile-inventory-roots"
+        ],
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "credentials",
+          "deletion",
+          "production-change"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "The synthetic intake requests B, A and C, where B is a child of A. A reports F1, F2 and F3. B reports F2 and F3. C reports F4. F1 and F4 share the same display name. An entry marked as a link is ignored. Compare with a request for A and C alone. In the negative control B reports F5 but A has no F5 at that snapshot and filter.",
+    "search_topics": [
+      "overlapping directories",
+      "вложенные каталоги",
+      "папка и подпапка",
+      "подсчёт файлов",
+      "двойной учёт",
+      "инвентаризация",
+      "пересечение каталогов",
+      "уникальные файлы",
+      "дубликаты файлов",
+      "корни инвентаризации",
+      "подсчитать файлы",
+      "вложенных папках"
+    ]
+  },
+  {
+    "id": "fuzzy-translation-review",
+    "title": "Separate fuzzy gettext translations from missing PO entries",
+    "department": "localization",
+    "sop": "SOP-OPS-02",
+    "nearest_id": "locale-message-parity",
+    "delta": "Route messages by review flag and fill state within one locale. Placeholder signatures, fallback paths and runtime formatting are outside this comparison.",
+    "references": [
+      "https://www.gnu.org/software/gettext/manual/html_node/Fuzzy-Entries.html",
+      "https://github.com/vslavik/poedit/blob/dc7ee77f409362b2dc34c8d81c61cba42329eb65/NEWS"
+    ],
+    "brief": {
+      "inputs": "A fictional single-locale PO summary of active singular messages only. Each row has a unique context-aware key, filled or empty state and fuzzy or clear flag.",
+      "deliverable": "A translation-queue.json with sorted pending and missing message IDs for the localization editor.",
+      "blocked_if": "a key repeats, a list is empty or any state, flag or row is unsupported."
+    },
+    "stages": [
+      {
+        "id": "partition-messages",
+        "role": "qa-eval-engineer",
+        "instruction": "Route every empty entry to missing, even when fuzzy. Put filled fuzzy entries in pending. Leave filled clear entries out of both queues. Sort each queue by key. Request review for any nonempty queue. Stop if a key repeats, a list is empty or any state, flag or row is unsupported.",
+        "depends_on": [],
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "localization-editor",
+        "instruction": "Compare both queues with the source summary and confirm each empty message appears only once. Leave any translation approval to the locale owner. Never edit messages, clear flags or publish a catalog.",
+        "depends_on": [
+          "partition-messages"
+        ],
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "A fictional checkout has a tentative cart title, an empty fuzzy hint and a filled clear button. Compare a fully filled, clear catalog with a second export that repeats a message key.",
+    "search_topics": [
+      "gettext fuzzy",
+      "translation review",
+      "PO catalog",
+      "untranslated strings",
+      "проверка переводов",
+      "неподтверждённые переводы",
+      "строки перевода",
+      "пустые строки",
+      "каталог переводов",
+      "нечёткий перевод"
+    ]
+  },
+  {
+    "id": "epub-spine-resolution",
+    "title": "Compare EPUB spine reading order with the approved chapter list",
+    "department": "publishing",
+    "sop": "SOP-OPS-02",
+    "nearest_id": "ebook-navigation-audit",
+    "delta": "Resolve manifest IDs and report positional differences against an editorial resource sequence before rendering. No print edition, navigation links or page map are needed.",
+    "references": [
+      "https://www.w3.org/TR/epub-33/#sec-itemref-elem",
+      "https://github.com/w3c/epubcheck/blob/6000e8e2e9d2625af371bad953993772f0dd8860/website/src/docs/user-references/report.md"
+    ],
+    "brief": {
+      "inputs": "A fictional one-to-one manifest of ID and resource token pairs, ordered spine rows with explicit yes or no linear flags, and an approved primary token sequence.",
+      "deliverable": "A reading-order.json with primary order, auxiliary resources and one-based differing positions for the production editor.",
+      "blocked_if": "a list is empty, manifest IDs, resource tokens, spine references or approved tokens repeat, a reference cannot resolve, a flag is unsupported or no primary item remains."
+    },
+    "stages": [
+      {
+        "id": "resolve-spine",
+        "role": "qa-eval-engineer",
+        "instruction": "Resolve every spine ID, including auxiliary references. Keep yes items in primary order and no items in a separate list. Check that each spine ID occurs only once, including auxiliary entries. Compare primary tokens position by position with the approved list. Include any unmatched tail positions and request review on differences. Stop if a list is empty, manifest IDs, resource tokens, spine references or approved tokens repeat, a reference cannot resolve, a flag is unsupported or no primary item remains.",
+        "depends_on": [],
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "technical-supervisor",
+        "instruction": "Check each differing position against the approved sequence. Confirm auxiliary items resolved even when excluded from the comparison. Leave corrections to the production editor. Never change or publish the book. A match does not certify EPUB conformance.",
+        "depends_on": [
+          "resolve-spine"
+        ],
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "credentials"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "A fictional handbook lists chapter two, an auxiliary map and chapter one. The editor expects chapter one before chapter two. Compare a corrected sequence with another copy where the map reference is unknown.",
+    "search_topics": [
+      "EPUB manifest",
+      "spine references",
+      "chapter sequence",
+      "порядок глав",
+      "электронная книга",
+      "манифест EPUB",
+      "порядок чтения",
+      "ссылки на главы",
+      "последовательность глав"
+    ]
   }
 ]

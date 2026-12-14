@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { gzipSync } from "node:zlib";
 import worker from "./worker.mjs";
 import {keywords} from "../shared/fields.mjs";
 import { standalone as moduleText } from "./standalone.mjs";
@@ -15,23 +16,42 @@ const legacy = "2025-11-25", current = "2026-07-28";
 const ns = "io.modelcontextprotocol/";
 const headers = { "Content-Type": "application/json", Accept: "application/json, text/event-stream" };
 
-// Intern repeated JSON labels, IDs and URLs, including those inside raw file strings.
-// Escape literal tildes so every reference has exactly one decoding, with no I/O.
-function pack(data) {
-  const words = new Map();
-  const text = JSON.stringify(data).replace(/\\?"[\w.:/-]{2,}\\?"|~/g, word => {
-    if (word === "~") return "~~";
-    if (!words.has(word)) words.set(word, words.size);
-    return "~" + words.get(word) + ";";
-  });
-  const unpack = ([text, words]) => JSON.parse(text.replace(/~~|~(\d+);/g,
-    (match, i) => match === "~~" ? "~" : words[i]));
-  // Keep catalog text distinct from the default-export marker used by bundle.mjs.
-  const args = JSON.stringify([text, [...words.keys()]]).replaceAll("export default {", "export\\u0020default {");
-  return `(${unpack})(${args})`;
+// Node compresses the validated JSON at build time. The mirror needs only Web APIs.
+const pack = text => gzipSync(text, { level: 9 }).toString("base64");
+async function unpack(encoded) {
+  const raw = atob(encoded);
+  const bytes = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+  const stream = new Response(bytes).body.pipeThrough(new DecompressionStream("gzip"));
+  return new Response(stream).text();
 }
 
-function bundle(read) {
+// Keep one export for bundle.mjs. Initialize the original module and both search
+// indexes on first use, sharing only the local decode across concurrent calls.
+function mirror(encoded) {
+  const entry = "export default {";
+  assert.equal(moduleText.split(entry).length, 2);
+  assert.equal(moduleText.split(marker).length, 2);
+  const body = moduleText.replace(marker, "snapshot").replace(entry, "return {");
+  return `${unpack}
+function createMirror(snapshot) {
+  if (!snapshot) throw Error("Missing frozen snapshot");
+${body}
+}
+let ready;
+export default {
+  async fetch(request, env) {
+    ready ??= unpack("${encoded}").then(text => createMirror(JSON.parse(text))).catch(error => {
+      ready = undefined;
+      throw error;
+    });
+    return (await ready).fetch(request, env);
+  }
+};
+`;
+}
+
+async function bundle(read) {
   const index = JSON.parse(read("index.json"));
   assert.equal(index.version, 1);
   const cards = Object.create(null);
@@ -50,7 +70,7 @@ function bundle(read) {
     cards[id] = raw;
     return { id, kind, sha256, path, scenarios, keywords:keywords(card) };
   });
-  assert(workflows.length && moduleText.includes(marker));
+  assert(workflows.length);
   const {records, snapshot} = index.roles ? JSON.parse(read("library.json")) : {records:[]};
   const assets = Object.create(null);
   for (const r of records) {
@@ -59,16 +79,21 @@ function bundle(read) {
     assert.equal(digest(contents), r.sha256);
     if (r.kind !== "workflow") assets[r.path] = contents;
   }
-  const source = moduleText.replace(marker, () => pack({ workflows, cards, records, snapshot, assets }));
+  const json = JSON.stringify({ workflows, cards, records, snapshot, assets });
+  assert(!json.includes("NEVER_EXPOSE"));
+  const encoded = pack(json);
+  const source = mirror(encoded);
   assert(Buffer.byteLength(source) < 1200000, "Review bundle size");
+  assert.equal(await unpack(encoded), json);
   return { source, workflows, records };
 }
 
 const sample = { label: 'שלום, мир 🌱 ~0;~~ ~1;0 \\ "quoted" \n $& export default {', raw: '{"id":"same","ref":"same"}\n' };
-const packed = pack(sample);
+const packed = pack(JSON.stringify(sample));
 assert(!packed.includes("export default {"));
-assert.deepEqual((await import("data:text/javascript;base64," +
-  Buffer.from("export default " + packed).toString("base64"))).default, sample);
+assert.equal(pack(JSON.stringify(sample)), packed);
+assert.deepEqual(JSON.parse(await unpack(packed)), sample);
+await assert.rejects(unpack(packed.slice(0, -8)));
 
 const bundling = process.argv[2] === "--bundle";
 const dir = process.argv[bundling ? 3 : 2];
@@ -79,9 +104,7 @@ const row = { id, kind: "brief", path: "workflows/" + id + ".json", sha256: dige
 const index = { version: 1, workflows: [row], answers: ["NEVER_EXPOSE"] };
 const files = { "summaries/catalog.search.json": JSON.stringify(index), "index.json": JSON.stringify(index), [row.path]: raw };
 if (bundling) assert(dir, "Pass a dist directory");
-const { source, workflows, records } = bundle(path => dir ? readFileSync(join(dir, path), "utf8") : files[path]);
-assert(!source.includes("NEVER_EXPOSE"));
-const frozen = await import("data:text/javascript;base64," + Buffer.from(source).toString("base64"));
+const { source, workflows, records } = await bundle(path => dir ? readFileSync(join(dir, path), "utf8") : files[path]);
 const calls = [];
 let redirectPath;
 globalThis.fetch = async (url, init) => {
@@ -155,8 +178,13 @@ redirectPath = undefined;
 assert.equal((await get(worker, id)).result.structuredContent.id, id);
 files[row.path] += " ";
 assert.equal((await get(worker, id)).result.isError, true);
-assert.throws(() => bundle(path => files[path]));
+await assert.rejects(bundle(path => files[path]), { code: "ERR_ASSERTION" });
 calls.length = 0;
+const frozen = await import("data:text/javascript;base64," + Buffer.from(source).toString("base64"));
+const first = workflows[0].id;
+const [found, loaded] = await Promise.all([search(frozen.default, first), get(frozen.default, first, modern)]);
+assert.equal(found[0].id, first);
+assert.equal(loaded.result.structuredContent.id, first);
 for (const row of workflows) {
   assert.equal((await search(frozen.default, row.id))[0].id, row.id);
   const result = (await get(frozen.default, row.id, modern)).result;
