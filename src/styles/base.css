@@ -1,7 +1,7 @@
 @font-face{font-family:Inter;src:url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:Source;src:url('@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2') format('woff2');font-weight:200 900;font-display:swap}
 @font-face{font-family:Source;src:url('@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-italic.woff2') format('woff2');font-weight:200 900;font-display:swap;font-style:italic}
-:root{--ink:#1f242b;--muted:#565e67;--accent:#984526;--line:#d5d8db;--paper:#fff;--wash:#f5f7f9;--serif:Source,Georgia,serif;--sans:Inter,Arial,sans-serif;--mono:var(--sans)}
+:root{--ink:#1f242b;--muted:#565e67;--accent:#984526;--line:#d5d8db;--field-border:#82878c;--paper:#fff;--wash:#f5f7f9;--serif:Source,Georgia,serif;--sans:Inter,Arial,sans-serif;--mono:var(--sans)}
 *{box-sizing:border-box}
 body{margin:0;font:16px/1.56 var(--sans);color:var(--ink);background:var(--paper);text-rendering:optimizeLegibility}
 button,select,input{font:inherit;color:inherit}

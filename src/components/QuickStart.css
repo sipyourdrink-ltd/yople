@@ -17,7 +17,7 @@
 .quick-action { font-weight:560; border:none; background:var(--accent); color:white; padding:.62rem .94rem; border-radius:5px; gap:.52rem; justify-content:center; }
 .quick-action:hover { background:var(--ink); }
 .quick-full { flex:0 0 100%; min-width:0; }
-.quick-full textarea { border:1px solid var(--line); border-radius:4px; padding:.8rem; width:100%; display:block; resize:vertical; color:inherit; font:400 1rem/1.5 var(--sans); }
+.quick-full textarea { border:1px solid var(--field-border); border-radius:4px; padding:.8rem; width:100%; display:block; resize:vertical; color:inherit; font:400 1rem/1.5 var(--sans); }
 .quick-full p { margin:0 0 .4rem; }
 .quick-record { margin:1rem 0 1.5rem; }
 .quick pre { padding:1rem; overflow-wrap:anywhere; white-space:pre-wrap; }

@@ -31,13 +31,13 @@
   display: flex;
   align-items: center;
   min-width: 0;
-  border: 1px solid var(--line);
+  border: 1px solid var(--field-border);
   border-radius: 5px;
   background: var(--paper);
 }
 .dir-search:focus-within, .dir-dept:focus-within {
   border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent);
+  outline: 2px solid var(--accent);
 }
 .dir-search input, .dir-dept select {
   min-width: 0;
