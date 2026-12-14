@@ -4,6 +4,7 @@ import unittest
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 LEGAL = ROOT / "static" / "legal"
@@ -21,11 +22,27 @@ class Page(HTMLParser):
     def __init__(self, file):
         super().__init__()
         self.elements = []
+        self.paragraphs = []
+        self._paragraph = None
         self.feed(file.read_text(encoding="utf-8"))
         self.close()
 
     def handle_starttag(self, tag, attrs):
-        self.elements.append((tag, dict(attrs)))
+        attrs = dict(attrs)
+        self.elements.append((tag, attrs))
+        if tag == "p":
+            self._paragraph = []
+            self._paragraph_class = attrs.get("class")
+
+    def handle_data(self, data):
+        if self._paragraph is not None:
+            self._paragraph.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "p" and self._paragraph is not None:
+            text = " ".join("".join(self._paragraph).split())
+            self.paragraphs.append((self._paragraph_class, text))
+            self._paragraph = None
 
 
 class LegalPages(unittest.TestCase):
@@ -97,13 +114,37 @@ class LegalPages(unittest.TestCase):
         ):
             self.assertIn(phrase, privacy)
 
-    def test_language_preference_disclosure(self):
-        privacy = (LEGAL / "privacy/index.html").read_text(encoding="utf-8")
+    def test_catalog_search_scope(self):
+        privacy = Page(LEGAL / "privacy/index.html")
+        leads = [text for style, text in privacy.paragraphs if style == "lead"]
+        self.assertEqual(len(leads), 1)
+        self.assertIn("catalog search box on yople.org", leads[0])
+        self.assertIn("stays on your device", leads[0])
+        self.assertIn("public MCP service", leads[0])
+
+    def test_search_urls_and_site_preferences(self):
+        privacy = Page(LEGAL / "privacy/index.html")
         menu = (ROOT / "src/components/LanguageMenu.astro").read_text(encoding="utf-8")
-        key = "yople.language"
-        self.assertIn(key, menu)
-        for phrase in (key, "local storage", "clear site data"):
-            self.assertIn(phrase, privacy)
+        self.assertIn("yople.language", menu)
+        docs = (ROOT / "docs-site/mkdocs.yml").read_text(encoding="utf-8")
+        self.assertIn("search.highlight", docs)
+        for marker, phrases in (
+            ("yople.language", ("local storage", "clear site data for yople.org")),
+            (
+                "/.__palette",
+                ("first visit", "theme", "local storage", "clear site data for docs.yople.org"),
+            ),
+            (
+                "/start/?h=workflow",
+                ("docs.yople.org", "open a result", "matched terms", "Cloudflare", "browser history"),
+            ),
+            ("api.yople.org", ("keywords", "URL", "Cloudflare")),
+        ):
+            with self.subTest(marker=marker):
+                matches = [text for _, text in privacy.paragraphs if marker in text]
+                self.assertEqual(len(matches), 1)
+                for phrase in phrases:
+                    self.assertIn(phrase, matches[0])
 
     def test_upstream_notices(self):
         page = (LEGAL / "attribution/index.html").read_text(encoding="utf-8")
@@ -121,10 +162,14 @@ class LegalPages(unittest.TestCase):
         (DIST / "index.html").is_file(), "Build the site to verify packaging"
     )
     def test_built_distribution(self):
-        for name in (*PAGES, "legal.css"):
-            self.assertEqual(
-                (DIST / "legal" / name).read_bytes(), (LEGAL / name).read_bytes()
-            )
+        # The hosted build replaces the HTML in dist/ after sealing the offline ZIP.
+        hosted = (DIST / "_astro").is_dir()
+        with ZipFile(DIST / "yople.zip") as archive:
+            for name in (*PAGES, "legal.css"):
+                source = (LEGAL / name).read_bytes()
+                self.assertEqual(archive.read(f"Yople/legal/{name}"), source)
+                if not hosted or name == "legal.css":
+                    self.assertEqual((DIST / "legal" / name).read_bytes(), source)
         for name in ("LICENSE", *NOTICES):
             self.assertEqual((DIST / name).read_bytes(), (ROOT / name).read_bytes())
         links = [
@@ -132,9 +177,16 @@ class LegalPages(unittest.TestCase):
             for tag, attrs in Page(DIST / "index.html").elements
             if tag == "a"
         ]
-        self.assertTrue(
-            any(link.removeprefix("./").startswith("legal/") for link in links)
-        )
+        if hosted:
+            self.assertIn("/privacy", links)
+            self.assertEqual(
+                Page(DIST / "legal/privacy/index.html").paragraphs,
+                Page(LEGAL / "privacy/index.html").paragraphs,
+            )
+        else:
+            self.assertTrue(
+                any(link.removeprefix("./").startswith("legal/") for link in links)
+            )
 
 
 if __name__ == "__main__":
