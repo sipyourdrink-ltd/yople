@@ -38,7 +38,7 @@ test("Hosted pages, legacy URLs and referenced files via the production Worker",
   const index = json("index.json");
   const pages = new Map([
     ["/", "index.html"], ["/about", "about.html"], ["/agents", "agents.html"],
-    ["/press/", "press/index.html"],
+    ["/press/", "press/index.html"], ["/playground", "playground.html"],
     ["/roles","roles/index.html"], ["/departments", "departments/index.html"], ["/legal", "legal/index.html"],
     ...["terms", "privacy", "attribution"].map(id => ["/" + id, "legal/" + id + "/index.html"]),
   ]);
@@ -57,13 +57,14 @@ test("Hosted pages, legacy URLs and referenced files via the production Worker",
   for (const prefix of ["ru","zh-hans","hi"]) {
     translated.set("/"+prefix+"/",prefix+"/index.html");
     translated.set("/"+prefix+"/agents",prefix+"/agents.html");
+    translated.set("/"+prefix+"/playground",prefix+"/playground.html");
   }
   // Keep the English page inventory separate from its translated entry points.
   const all = await (await get("/sitemap.xml")).text();
   const sitemap = all.replace(/<loc>([^<]+)<\/loc>/g, (tag, url) =>
     translated.has(new URL(url).pathname) ? "" : tag);
   const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]);
-  assert.equal(urls.length, 510);
+  assert.equal(urls.length, 511);
   assert.deepEqual(urls.sort(), [...pages.keys()].map(path => host + path).sort());
   for (const route of translated.keys()) assert(all.includes("<loc>" + host + route + "</loc>"));
   const links = new Map();
@@ -75,7 +76,7 @@ test("Hosted pages, legacy URLs and referenced files via the production Worker",
     return [plain(gap), plain(check)];
   });
 
-  await t.test("510 canonical HTML responses, static headings and clean local links", async () => {
+  await t.test("511 HTML responses, canonical targets, static headings and clean local links", async () => {
     for (const [path, file] of pages) {
       const response = await get(path);
       assert.equal(response.status, 200, path);
@@ -85,7 +86,7 @@ test("Hosted pages, legacy URLs and referenced files via the production Worker",
       assert.equal(raw, bytes(file).toString(), path + " resolves to the wrong origin file");
       const html = raw.replace(/<(script|style)\b([^>]*)>[\s\S]*?<\/\1>/gi, "<$1$2></$1>");
       const canonical = tags(html, "link").filter(a => a.rel === "canonical");
-      assert.deepEqual(canonical.map(a => a.href), [host + path], path);
+      assert.deepEqual(canonical.map(a => a.href), [path === "/playground" ? "https://api.yople.org/" : host + path], path);
       const headings = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
       assert.equal(headings.length, 1, path + " needs exactly one h1");
       assert(plain(headings[0][1]), path + " has an empty heading");

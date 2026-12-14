@@ -34,7 +34,7 @@ jobs:
   test:
     name: Python 3.12, catalog and MCP
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     outputs:
       tested-manifest: ${{ steps.tested.outputs.digest }}
     steps:
@@ -65,6 +65,14 @@ jobs:
           npm run build
           npm test
           test -n "$(find dist/_astro -type f -name '*.js' -print -quit)"
+      - name: Install the browser verification runtime
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Verify Playground journeys and accessibility in Chromium
+        env:
+          SCREENSHOTS: ${{ runner.temp }}/playground-chromium
+        run: python -B tests/browser_playground.py
       - name: Check the exported data over MCP stdio
         run: |
           python dist/verify.py --mcp
@@ -130,6 +138,22 @@ jobs:
         with:
           name: yople-release
           path: ${{ runner.temp }}/release/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Assemble the verified Worker modules
+        run: |
+          mkdir "$RUNNER_TEMP/yople-workers"
+          cp build/api.mjs "$RUNNER_TEMP/yople-workers/yople-api.mjs"
+          node edge/bundle.mjs --origin > "$RUNNER_TEMP/yople-workers/yople.mjs"
+          node --check "$RUNNER_TEMP/yople-workers/yople-api.mjs"
+          node --check "$RUNNER_TEMP/yople-workers/yople.mjs"
+          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/yople-workers/SOURCE_SHA"
+          (cd "$RUNNER_TEMP/yople-workers" && sha256sum *.mjs SOURCE_SHA > SHA256SUMS)
+      - name: Save Worker modules from the verified source
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: yople-workers
+          path: ${{ runner.temp }}/yople-workers/
           if-no-files-found: error
           retention-days: 14
       - name: Archive only verified output including .well-known metadata

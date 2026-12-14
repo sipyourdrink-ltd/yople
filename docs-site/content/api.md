@@ -1,5 +1,7 @@
 # Read the public API
 
+[Open the visual Playground](https://api.yople.org/): choose **Run** for the prefilled search, then open a record, bundle or graph plan. The Playground loads without sending an API query. **Cmd/Ctrl+Enter** runs the editor; **Cmd/Ctrl+K** opens optional quick actions.
+
 [Open the API in a browser](https://api.yople.org/) for help or import the [OpenAPI description](https://api.yople.org/openapi.json). The service is read-only and requires no API key. Use public search terms and IDs. Keep project data on your own machine.
 
 ## Find a graph
@@ -75,3 +77,13 @@ Fetch the [page directory](https://docs.yople.org/llms.txt) or the [full manual]
 ```sh
 curl -fsS -H 'Accept: text/markdown' https://docs.yople.org/readiness/
 ```
+
+## Playground workspace
+
+The operation list comes from this API’s OpenAPI 3.1 contract. Search, plan and bundle examples are ready to edit. The editor, response and request history stay on one page. You can copy the response or export cURL, Python, JavaScript and Rust without running the exported code.
+
+Drafts, saved requests and bounded history stay in local browser storage; response bodies are not persisted. Authentication values stay in tab memory and are bound to the selected API origin. Reload and request changes can require re-entry. Exported code uses placeholders for recognized credential fields. Review free text before sharing: arbitrary secret recognition is not guaranteed.
+
+Import one cURL command, paste an OpenAPI document, choose a file or load an HTTPS OpenAPI URL. Imports prepare the editor; they do not run the described operation. Remote APIs must support CORS for your Playground origin. When a server blocks browser access, copy cURL or import a downloaded schema file. Browser security does not need to be disabled.
+
+Yople is read-only. Imported methods that can change external data are labeled before explicit execution. Cancel stops the browser waiting; it cannot undo a request already received by a server. Graph plans are displayed for review, never executed.

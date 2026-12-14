@@ -1,0 +1,9 @@
+---
+import PlaygroundLayout from '../../layouts/PlaygroundLayout.astro';
+import Playground from '../../components/Playground.jsx';
+import {playgroundText} from '../../i18n/playground.js';
+import {languages,translations} from '../../i18n/routes.js';
+export function getStaticPaths(){return translations.map(lang=>({params:{locale:languages[lang].prefix.slice(1)},props:{lang}}));}
+const {lang} = Astro.props;
+---
+<PlaygroundLayout {lang} title={playgroundText[lang].title} description={playgroundText[lang].description}><Playground {lang} client:load/></PlaygroundLayout>

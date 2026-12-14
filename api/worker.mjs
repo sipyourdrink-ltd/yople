@@ -3,7 +3,7 @@ import { createSearch } from "../shared/search.mjs";
 import { Router } from "itty-router";
 import catalog from "../build/catalog.json";
 import { collections, spec } from "./schema.mjs";
-import { help } from "./help.mjs";
+import { playground } from "./playground.mjs";
 
 const { rows, snapshot } = catalog;
 const index = new Map(rows.map(row => [row.kind + "/" + row.id, row]));
@@ -99,7 +99,7 @@ function asMarkdown(row) {
   return lines.filter(Boolean).join("\n\n")+"\n";
 }
 const router = Router();
-router.get("/",r=>prefers(r,html) ? send(r,help(rows.length),200,html) : send(r,service))
+router.get("/",r=>send(r,service))
   .get("/openapi.json",r=>send(r,spec))
   .get("/v1",r=>send(r,service))
   .get("/v1/health",r=>send(r,{status:"ok",snapshot,records:rows.length}))
@@ -133,6 +133,8 @@ export default {
       method:"GET",path,search:url.search};
     if(url.protocol !== "https:") return Response.redirect("https://api.yople.org"+url.pathname+url.search,308);
     if(!["GET","HEAD","OPTIONS"].includes(request.method)) return fail(r,405,"Read only.",{Allow:allow});
+    const browser = await playground(request);
+    if (browser) return browser;
     try {
       const key = request.headers.get("CF-Connecting-IP");
       if (!key) return fail(r,503,"Service unavailable.");

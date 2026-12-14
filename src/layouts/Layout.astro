@@ -31,8 +31,10 @@ const graph = [site,page];
 if(path === "/") graph.push({"@type":"Dataset",name:"Yople workflow library",description,url,license:"https://www.apache.org/licenses/LICENSE-2.0",distribution:[{"@type":"DataDownload",encodingFormat:"application/zip",contentUrl:root+"yople.zip"}]});
 const schema = JSON.stringify({"@context":"https://schema.org","@graph":graph}).replaceAll("<","\\u003c");
 const legal = ["/legal","/privacy","/terms","/attribution"].includes(path);
-const menu = [[homeURL,nav.workflows],["/departments",nav.departments],["/companies",nav.companies],[agentsURL,nav.agents]];
-const resources = [["/about",nav.about],["https://docs.yople.org/",nav.docs],["https://api.yople.org/",nav.api],
+const playgroundURL = languages[lang].prefix + "/playground";
+const menu = [[homeURL,nav.workflows],["/departments",nav.departments],["/companies",nav.companies],[agentsURL,nav.agents],[playgroundURL,{en:"Playground",ru:"Playground","zh-Hans":"API 试用",hi:"API आज़माएँ"}[lang]]];
+const playgroundName = {en:"Playground",ru:"Playground","zh-Hans":"API 试用",hi:"API आज़माएँ"}[lang];
+const resources = [[playgroundURL,playgroundName],["/about",nav.about],["https://docs.yople.org/",nav.docs],["https://api.yople.org/",nav.api],
   ["/graphs",nav.graphs],["/sops",nav.sops],["/enterprises",nav.enterprises],["/roles",nav.roles],
   ["/legal",nav.legal],["/terms",nav.terms],["/privacy",nav.privacy],["/attribution",nav.credits]];
 ---
@@ -67,7 +69,7 @@ const resources = [["/about",nav.about],["https://docs.yople.org/",nav.docs],["h
     <a class="skip" href="#content">{nav.skip}</a>
     <header class="mast"><div class="wrap bar">
       <a class="brand" href={homeURL} aria-label={nav.home}><img src="/favicon.svg" alt="" width="32" height="32"/>Yople<span>.</span></a>
-      <nav aria-label={nav.sections}>{menu.map(([href,name])=><a href={href} hreflang={translated && href!==homeURL && href!==agentsURL ? "en" : undefined} aria-current={(isHome ? homeURL : path)===href?"page":undefined}>{name}</a>)}</nav>
+      <nav aria-label={nav.sections}>{menu.map(([href,name])=><a href={href} hreflang={translated && href!==homeURL && href!==agentsURL && href!==playgroundURL ? "en" : undefined} aria-current={(isHome ? homeURL : path)===href?"page":undefined}>{name}</a>)}</nav>
       <div class="actions-bar">
         <a class="download" href="/yople.zip" download>{nav.zip} <span aria-hidden="true">↓</span></a>
         {!legal && <Connect client:load labels={connect} quick={quick} guide={agentsURL} lang={lang}/>}
@@ -92,11 +94,11 @@ const resources = [["/about",nav.about],["https://docs.yople.org/",nav.docs],["h
       </div>
       {translated ?
       <nav aria-label={nav.resources}>
-        {resources.map(([url,label])=><a href={url} hreflang="en">{label}</a>)}
+        {resources.map(([url,label])=><a href={url} hreflang={url===playgroundURL?lang:"en"}>{label}</a>)}
         <a href="https://github.com/sipyourdrink-ltd/yople" hreflang="en">GitHub ↗</a>
       </nav> :
       <nav aria-label="Resources">
-        <a href="/about">About</a><a href="/press/">Press kit</a><a href="https://docs.yople.org/">Docs</a><a href="https://api.yople.org/">Public API</a><a href="/graphs">Graphs</a><a href="/sops">SOPs</a><a href="/enterprises">Enterprises</a><a href="/roles">Roles</a><a href="/legal">Legal</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/attribution">Credits</a>
+        <a href="/playground">Playground</a><a href="/about">About</a><a href="/press/">Press kit</a><a href="https://docs.yople.org/">Docs</a><a href="https://api.yople.org/">Public API</a><a href="/graphs">Graphs</a><a href="/sops">SOPs</a><a href="/enterprises">Enterprises</a><a href="/roles">Roles</a><a href="/legal">Legal</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/attribution">Credits</a>
         <a href="https://github.com/sipyourdrink-ltd/yople">GitHub <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" style="vertical-align:middle"><path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="1.5"/></svg></a>
       </nav>}
     </footer>

@@ -20,9 +20,10 @@ sources = {p.relative_to(site).as_posix(): p for p in site.rglob("*") if p.is_fi
 expected = {p.relative_to(dist).as_posix() for p in dist.rglob("*.html")}
 index = json.loads((dist / "index.json").read_bytes())
 expected.add("press/index.html")
-extra_paths = ["roles"] + ["roles/" + r["id"] for r in index["roles"]]
+expected.add("playground.html")
+extra_paths = ["playground", "roles"] + ["roles/" + r["id"] for r in index["roles"]]
 expected.add("roles/index.html")
-expected.update(path + ".html" for path in extra_paths[1:])
+expected.update("roles/" + r["id"] + ".html" for r in index["roles"])
 extra_paths.append("press/")
 for name in ("companies", "enterprises", "graphs", "sops"):
     rows = json.loads((dist / f"{name}.json").read_bytes())[name]
@@ -34,8 +35,8 @@ for name in ("companies", "enterprises", "graphs", "sops"):
         extra_paths.append(slug)
 for prefix in ("ru", "zh-hans", "hi"):
     pages[prefix + ".html"] = prefix + "/index.html"
-    expected.update((prefix + "/index.html", prefix + "/agents.html"))
-    extra_paths.extend((prefix + "/", prefix + "/agents"))
+    expected.update((prefix + "/index.html", prefix + "/agents.html", prefix + "/playground.html"))
+    extra_paths.extend((prefix + "/", prefix + "/agents", prefix + "/playground"))
 sitemap = dist / "sitemap.xml"
 extra = "".join(f"  <url><loc>https://yople.org/{path}</loc></url>\n" for path in extra_paths)
 sitemap.write_text(sitemap.read_text().replace("</urlset>", extra + "</urlset>"))

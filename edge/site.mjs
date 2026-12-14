@@ -1,4 +1,5 @@
 import mcp from "./worker.mjs";
+import { playgroundPolicy } from "../api/playground.mjs";
 
 const mirror = "https://sipyourdrink-ltd.github.io/yople/";
 const canonical = "https://yople.org";
@@ -10,6 +11,7 @@ const short = (status, message, headers = {}) =>
 const pages = new Map([
   ["/", "index.html"],
   ["/agents", "agents.html"],
+  ["/playground", "playground.html"],
   ["/roles", "roles/index.html"],
   ...["companies","enterprises","graphs","sops"].map(k => ["/" + k, k + "/index.html"]),
   ["/about", "about.html"],
@@ -26,10 +28,10 @@ function pageFor(path) {
   // Only normalize known page names. Dotted assets and JSON APIs stay literal.
   let clean = path.replace(/\/$/, "").replace(/\.html$/, "").replace(/\/index$/, "");
   clean = clean.replace(/^\/legal\/(privacy|terms|attribution)$/, "/$1") || "/";
-  const localized = /^\/(ru|zh-hans|hi)(\/agents)?$/i.exec(clean);
+  const localized = /^\/(ru|zh-hans|hi)(\/(?:agents|playground))?$/i.exec(clean);
   if (localized) {
     const prefix = localized[1].toLowerCase();
-    return localized[2] ? ["/" + prefix + "/agents", prefix + "/agents.html"] :
+    return localized[2] ? ["/" + prefix + localized[2], prefix + localized[2] + ".html"] :
       ["/" + prefix + "/", prefix + "/index.html"];
   }
   if (pages.has(clean)) return [clean, pages.get(clean)];
@@ -88,8 +90,10 @@ export default {
         upstream.headers.get("content-type") || "application/octet-stream",
       "Link": '<https://yople.org/.well-known/api-catalog>; rel="api-catalog"'
     });
+    const isPlayground = /^\/(?:ru\/|zh-hans\/|hi\/)?playground$/.test(path);
+    if (isPlayground) headers.set("Content-Security-Policy", playgroundPolicy);
     if (detail || path === "/" || path === "/agents") headers.set("Vary", "Accept");
-    headers.append("Link", '<https://yople.org/openapi.json>; rel="service-desc"; type="application/json"');
+    headers.append("Link", '<' + (isPlayground ? "https://api.yople.org" : canonical) + '/openapi.json>; rel="service-desc"; type="application/json"');
     headers.set("Access-Control-Expose-Headers", "ETag, Link, Content-Location, Last-Modified");
     const metadata = upstream.headers.get("etag");
     const modified = upstream.headers.get("last-modified");

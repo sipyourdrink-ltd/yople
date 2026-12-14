@@ -1,0 +1,7 @@
+---
+import PlaygroundLayout from '../layouts/PlaygroundLayout.astro';
+import Playground from '../components/Playground.jsx';
+import {playgroundText} from '../i18n/playground.js';
+const lang = 'en';
+---
+<PlaygroundLayout {lang} title={playgroundText[lang].title} description={playgroundText[lang].description}><Playground {lang} client:load/></PlaygroundLayout>

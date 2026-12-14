@@ -1,5 +1,13 @@
 # What’s new in Yople
 
+## v1.2.0 · 14 December 2026
+
+- **Explore the API in one workspace.** The [Playground](https://api.yople.org/) starts with a ready-to-run search. Edit parameters, inspect records, bundles and parallel graph plans, or copy cURL, Python, JavaScript and Rust. Yople remains read-only and keyless.
+- **Keep your working context.** Drafts, saved requests and bounded history stay in your browser. Undo/redo, cancellation, visible status, keyboard shortcuts and light/dark display preferences work on desktop and mobile in English, Russian, Simplified Chinese and Hindi. Credentials stay in tab memory; recognized secret fields use placeholders in persistence and exports.
+- **Bring a request without running it.** Import one cURL command or an OpenAPI 3.0/3.1 document. External HTTPS requests run directly from the browser when the server permits CORS. Unsupported formats and size limits are explicit; Yople supplies no universal proxy.
+- **Verify the delivered interface.** The build checks its generated Orval client against the Worker contract. Chromium scenarios and accessibility checks run in CI, and verified Worker modules are archived with their source revision and checksums. [Implementation and verification notes](docs/playground.md).
+- Catalog snapshot and API/schema versions retain their independent lifecycles. This feature adds the hosted Playground; the portable ZIP remains the local catalog and MCP adapter.
+
 ## v1.1.0 · 14 December 2026
 
 - **Keep your place when browsing by keyboard.** Activating “Show more” moves focus to the first new workflow, including the last batch. Field borders are easier to see, and directory filters keep a visible focus indicator in forced colors.

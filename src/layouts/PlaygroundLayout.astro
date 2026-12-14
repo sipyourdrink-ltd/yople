@@ -1,0 +1,59 @@
+---
+import '../styles/base.css';
+import '../styles/languages.css';
+import {languages} from '../i18n/routes.js';
+import {siteBuild} from '../lib/site-build.js';
+import {version} from '../../package.json';
+const {lang='en',title='API Playground',description='Choose a request, adjust its parameters and explore the public Yople catalog.'} = Astro.props;
+const names = {
+ en:{skip:'Skip to Playground',home:'Yople catalog',docs:'API guide',language:'Language',privacy:'Privacy',licenses:'Licenses',build:'Build',notice:'No Yople key needed. Requests go directly from this browser.'},
+ ru:{skip:'К Playground',home:'Каталог Yople',docs:'Руководство API',language:'Язык',privacy:'Конфиденциальность',licenses:'Лицензии',build:'Сборка',notice:'Для Yople ключ не нужен. Запросы идут напрямую из браузера.'},
+ 'zh-Hans':{skip:'跳至 Playground',home:'Yople 目录',docs:'API 指南',language:'语言',privacy:'隐私',licenses:'许可证',build:'构建',notice:'Yople 无需密钥。请求直接从此浏览器发送。'},
+ hi:{skip:'Playground पर जाएँ',home:'Yople सूची',docs:'API गाइड',language:'भाषा',privacy:'गोपनीयता',licenses:'लाइसेंस',build:'बिल्ड',notice:'Yople के लिए कुंजी नहीं चाहिए। अनुरोध सीधे इस ब्राउज़र से भेजे जाते हैं।'},
+}[lang];
+const canonical = 'https://api.yople.org' + (languages[lang].prefix || '') + '/';
+const build = siteBuild(process.env);
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+ <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+ <meta name="referrer" content="no-referrer"/>
+ <title>{title} · Yople</title><meta name="description" content={description}/>
+ <link rel="canonical" href={canonical}/>
+ {Object.entries(languages).map(([code,data])=><link rel="alternate" hreflang={code} href={'https://api.yople.org'+data.prefix+'/'}/>)}
+ <link rel="alternate" hreflang="x-default" href="https://api.yople.org/"/>
+ <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+ <meta property="og:title" content={title+' · Yople'}/><meta property="og:description" content={description}/>
+ <meta property="og:url" content={canonical}/><meta property="og:type" content="website"/>
+</head>
+<body class="playground-page">
+ <a class="skip" href="#content">{names.skip}</a>
+ <header class="mast"><div class="wrap bar">
+  <a class="brand" href={'https://yople.org'+languages[lang].prefix+'/'} aria-label={names.home}><img src="/favicon.svg" alt="" width="30" height="30"/>Yople<span>.</span></a>
+  <nav aria-label={names.docs}><a href="https://docs.yople.org/api/">{names.docs}</a></nav>
+  <nav class="pg-languages" aria-label={names.language}>{Object.entries(languages).map(([code,data])=><a lang={code} hreflang={code} aria-current={lang===code?'page':undefined} href={data.prefix+'/playground'} data-pg-locale={code}>{data.name}</a>)}</nav>
+ </div></header>
+ <main id="content" class="wrap" tabindex="-1"><slot/></main>
+ <footer class="wrap colophon"><div><strong>Yople.</strong> {names.notice}
+ {build && <div class="site-build"><a href={build.commit}>{names.build} <bdi dir="ltr">v{version} · {build.short}</bdi></a></div>}</div>
+ <nav aria-label={names.privacy}><a href="https://yople.org/privacy">{names.privacy}</a><a href="/THIRD-PARTY.txt">{names.licenses}</a></nav></footer>
+<script>
+ document.querySelectorAll('[data-pg-locale]').forEach(link=>link.addEventListener('click',()=>{
+  try{localStorage.setItem('yople.language',link.getAttribute('data-pg-locale') || 'en');}catch{}
+ }));
+ </script>
+</body>
+</html>
+<style is:global>
+ .playground-page .skip{background:var(--paper)}
+ .playground-page .wrap{width:min(1220px,94%)}
+ .playground-page .bar{min-height:64px;gap:1rem;flex-wrap:wrap;padding-block:.65rem}
+ .playground-page .bar nav{gap:.8rem;flex-wrap:wrap}
+ .playground-page .bar nav.pg-languages{font-size:.8rem;margin-inline-start:auto;order:initial;width:auto;max-width:none}
+ .playground-page .colophon{margin-top:1.5rem;padding-block:1rem;font-size:.78rem}
+ .playground-page #content:focus{outline:none}
+ .playground-page:has(.playground[data-theme="dark"]){--ink:#ece7df;--muted:#beb8ae;--accent:#f1ad87;--line:#494742;--field-border:#827c72;--paper:#1a1c1b;--wash:#252825;color-scheme:dark}
+ @media(prefers-color-scheme:dark){.playground-page:has(.playground[data-theme="system"]){--ink:#ece7df;--muted:#beb8ae;--accent:#f1ad87;--line:#494742;--field-border:#827c72;--paper:#1a1c1b;--wash:#252825;color-scheme:dark}}
+ @media(max-width:600px){.playground-page .bar nav:not(.pg-languages){order:initial;width:auto;margin-inline-start:auto}.playground-page .bar .brand{font-size:1.7rem}.playground-page .bar nav.pg-languages{flex-basis:100%;margin:0;gap:.7rem}.playground-page .wrap{width:94%}}
+</style>

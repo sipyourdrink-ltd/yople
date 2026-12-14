@@ -141,10 +141,15 @@ class LegalPages(unittest.TestCase):
             ("api.yople.org", ("keywords", "URL", "Cloudflare")),
         ):
             with self.subTest(marker=marker):
-                matches = [text for _, text in privacy.paragraphs if marker in text]
+                matches = [text for _, text in privacy.paragraphs if marker in text and all(phrase in text for phrase in phrases)]
                 self.assertEqual(len(matches), 1)
                 for phrase in phrases:
                     self.assertIn(phrase, matches[0])
+
+    def test_playground_data_flow(self):
+        privacy = (LEGAL / "privacy/index.html").read_text(encoding="utf-8")
+        for phrase in ("API Playground", "local storage", "tab’s memory", "response bodies", "does not proxy", "cannot recognize every secret", "CORS"):
+            self.assertIn(phrase, privacy)
 
     def test_upstream_notices(self):
         page = (LEGAL / "attribution/index.html").read_text(encoding="utf-8")

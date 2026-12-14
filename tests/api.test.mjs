@@ -15,9 +15,7 @@ const json = async path => {
 };
 globalThis.fetch = () => { throw Error("Public API made an unexpected network request"); };
 
-test("browser help, JSON, API description and schema-backed examples",async()=>{
-  const browser = await get("/",{Accept:"text/html,application/xhtml+xml,*/*;q=0.8"});
-  assert.match(await browser.text(),/Follow a food donation/);
+test("JSON service index, API description and schema-backed examples",async()=>{
   assert.deepEqual(await json("/"),await json("/v1"));
   assert.equal((await json("/v1/health")).records,records.length);
   const spec = await json("/openapi.json");

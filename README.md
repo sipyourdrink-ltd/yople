@@ -22,6 +22,12 @@ The [small-team exercises](https://github.com/sipyourdrink-ltd/yople/blob/main/d
 
 The [fieldwork collection](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/fieldwork.md) pairs each case with a corrected example and a reason to stop. Try a [photo crop](https://yople.org/workflows/reversible-photo-edit), a [storybook castle](https://yople.org/workflows/castle-concept-brief) or [Jira queue routing](https://yople.org/workflows/jira-intake-dry-run). Each works with fictional records offline.
 
+## Explore the API visually
+
+Open the [API Playground](https://api.yople.org/). A working search is already filled in: choose **Run** or press **Cmd/Ctrl+Enter**. No API key is needed for Yople. Explore records, related materials and graph plans on one screen, or import your own cURL/OpenAPI request. External APIs must allow browser CORS.
+
+The Playground is part of the hosted web edition; the portable archive remains a local catalog and MCP adapter.
+
 ## Read a graph over HTTP
 
 The [public API](https://api.yople.org/) serves a verified snapshot at the edge. Search all six collections and read a graph plan or its full bundle without a key. Use public keywords only. See [examples and limits](https://docs.yople.org/api/) or import [OpenAPI](https://api.yople.org/openapi.json).

@@ -1,6 +1,6 @@
 {
   "name": "yople",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "license": "Apache-2.0",
@@ -10,9 +10,11 @@
   "scripts": {
     "prepare:data": "python3 -B scripts/build.py && python3 -B scripts/press.py",
     "dev": "npm run prepare:data && astro dev",
-    "build": "npm run prepare:data && astro build && python3 -B scripts/publish.py && node api/build.mjs",
+    "build": "npm run check:playground && npm run prepare:data && astro build && python3 -B scripts/publish.py && node api/build.mjs",
     "test": "python3 -B tests/press_check.py && node --test tests/*.test.mjs && node edge/site-test.mjs && node edge/test.mjs dist",
-    "preview": "node scripts/preview.mjs"
+    "preview": "node scripts/preview.mjs",
+    "generate:playground": "node scripts/playground-client.mjs",
+    "check:playground": "node scripts/playground-client.mjs --check"
   },
   "dependencies": {
     "@astrojs/react": "7.1.10",
@@ -23,9 +25,12 @@
     "itty-router": "5.0.24",
     "lucide-react": "1.91.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "yaml": "2.9.1"
   },
   "devDependencies": {
+    "axe-core": "4.14.1",
+    "orval": "8.53.0",
     "rolldown": "1.4.0"
   },
   "overrides": {

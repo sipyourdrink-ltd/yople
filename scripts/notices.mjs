@@ -80,6 +80,7 @@ export function renderNotices() {
     "and Astro. The notices below cover these packages, their browser dependencies\n" +
     "and selected build helpers. Each component retains its own license.",
     ...blocks.sort(),
+    read("src/components/playground/NOTICE.md"),
   ].join("\n\n" + "-".repeat(72) + "\n\n") + "\n";
 }
 
