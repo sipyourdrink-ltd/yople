@@ -1,6 +1,11 @@
 # What’s new in Yople
 
-**Since v1.0.0 · 14 December 2026**
+## v1.1.0 · 14 December 2026
+
+- **Keep your place when browsing by keyboard.** Activating “Show more” moves focus to the first new workflow, including the last batch. Field borders are easier to see, and directory filters keep a visible focus indicator in forced colors.
+- **Choose how to search.** The [privacy notice](https://yople.org/privacy) distinguishes local catalog searches from documentation result URLs and explains saved language and theme preferences.
+- **Build the portable reader from a clean checkout.** The [README](README.md#build-the-portable-reader-separately) separates standard-library checks, optional MCP dependencies and hosted catalog tests.
+- Update the SVG build dependency to the patched css-what 8.1.0. The generated catalog and API bytes are unchanged by this dependency correction.
 
 - [Atlas](docs/atlas.md) adds 150 offline checks. Try a bus timetable, an audio edit or a rainfall report. Each example has a discrepancy, a comparison and an incomplete input that stops the check.
 
