@@ -76,7 +76,8 @@ const resources = [["/about",nav.about],["https://docs.yople.org/",nav.docs],["h
     </div></header>
     <main id="content" class="wrap">
       {(translated || path === agentsURL) && <p class="english-note">
-        {translated && <Fragment><span lang="en">English</span> {nav.notice} </Fragment>}
+        {translated && <Fragment><span lang="en">English</span> {nav.notice}</Fragment>}
+        {translated && path === agentsURL && lang !== "zh-Hans" && " "}
         {path === agentsURL && search.agentHelp}
       </p>}
       <slot/>{path==="/attribution" && <p class="licenses"><a href="/THIRD-PARTY.txt">Font and software license notices</a></p>}</main>
