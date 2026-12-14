@@ -144,7 +144,7 @@
     "blocks": {
       "headline": "Выберите процесс для агента.",
       "intro": "Найдите подходящий пример, изучите шаги и договоритесь, какие решения должен принять человек. Все интерфейсы работают только в режиме чтения. Регистрация и ключ API не нужны.",
-      "resources": "<a href=\"https://docs.yople.org/\">Документация</a> · <a href=\"https://api.yople.org/\">Попробовать публичный API</a> · <a href=\"https://api.yople.org/openapi.json\">Импортировать OpenAPI</a>",
+      "resources": "<a href=\"https://docs.yople.org/\">Документация</a> · <a href=\"https://api.yople.org/\">Попробовать публичный API</a> · <a href=\"https://api.yople.org/openapi.json\">Импортировать OpenAPI</a> · <a href=\"https://docs.yople.org/agents/#portable-agent-plugin\">Подключить плагин агента</a> · <a href=\"/yople-agent-plugin.zip\" download>Скачать плагин</a>",
       "claude": "Как начать работу с Claude",
       "claudeSetup": "В Claude откройте Customize → Connectors. Добавьте веб-коннектор с именем Yople и адресом <code>https://yople.org/mcp</code>. Выберите подключение без авторизации. Если вы используете Claude Code, выполните эту команду в папке проекта.",
       "skill": "По желанию можно скачать <a href=\"/yople-skill.zip\" download>навык Yople</a> с <a href=\"/SKILL.md\">инструкциями в текстовом виде</a> и загрузить ZIP в разделе Skills. Yople — независимый проект. Можно также вставить следующий запрос в чат с ИИ-помощником, у которого есть доступ к интернету.",

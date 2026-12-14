@@ -106,8 +106,8 @@ jobs:
           cd release
           echo "$EXPECTED  SHA256SUMS" | sha256sum --strict --check -
           sha256sum --strict --check SHA256SUMS
-          test "$(find . -mindepth 1 | wc -l)" -eq 7
-      - name: Attest all seven files
+          test "$(find . -mindepth 1 | wc -l)" -eq 8
+      - name: Attest all eight files
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-path: 'release/*'

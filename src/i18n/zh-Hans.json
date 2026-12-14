@@ -140,7 +140,7 @@
     "blocks": {
       "headline": "为智能体选择工作流",
       "intro": "找到合适的案例，读一遍操作步骤，事先约定哪些决定必须由人来做。所有接口都只支持读取，无需账号或 API 密钥。",
-      "resources": "<a href=\"https://docs.yople.org/\">阅读文档</a> · <a href=\"https://api.yople.org/\">试用公开 API</a> · <a href=\"https://api.yople.org/openapi.json\">导入 OpenAPI</a>",
+      "resources": "<a href=\"https://docs.yople.org/\">阅读文档</a> · <a href=\"https://api.yople.org/\">试用公开 API</a> · <a href=\"https://api.yople.org/openapi.json\">导入 OpenAPI</a> · <a href=\"https://docs.yople.org/agents/#portable-agent-plugin\">安装智能体插件</a> · <a href=\"/yople-agent-plugin.zip\" download>下载插件</a>",
       "claude": "从 Claude 开始",
       "claudeSetup": "在 Claude 中打开 Customize → Connectors。添加名为 Yople 的自定义网络连接器，地址填入 <code>https://yople.org/mcp</code>，选择无需登录。如果你使用 Claude Code，请在项目目录中运行以下命令。",
       "skill": "也可以选用 <a href=\"/yople-skill.zip\" download>Yople 技能包</a>，其中包含<a href=\"/SKILL.md\">纯文本操作说明</a>。你可以在 Skills 中上传这个 ZIP 文件。Yople 是独立项目。你还可以把以下请求粘贴到能联网的助手中。",

@@ -4,11 +4,11 @@ The [stable downloads](https://github.com/sipyourdrink-ltd/yople/releases) let a
 
 ## Use a specific version
 
-Download all seven attached files to an empty directory. GitHub also generates two source archives, which are outside the release checksum list. On a machine with GitHub CLI and Node, try this example.
+Download all eight attached files for version 1.3.0 or later to an empty directory. Releases 1.0–1.2 have seven files. GitHub also generates two source archives, which are outside the release checksum list. On a machine with GitHub CLI and Node, try this example.
 
 ```sh
 repo=sipyourdrink-ltd/yople
-version=1.0.0
+version=1.3.0
 gh release download "v$version" --repo "$repo"
 sha=$(gh api "repos/$repo/git/ref/tags/v$version" --jq '.object.sha')
 gh attestation verify SHA256SUMS --repo "$repo" --source-digest "$sha" \
@@ -18,9 +18,11 @@ npm install --offline --ignore-scripts --no-audit --no-fund "./yople-$version.tg
 node -p "require('@sipyourdrink-ltd/yople/library.json').snapshot"
 ```
 
-Check the snapshot against `release.json`. For a browser and local MCP server, unpack `yople.zip`. The skill and press kit have separate ZIPs. The npm tarball contains the public reference records, their catalog, a README and licensing notices. It has no executable entry point, install scripts or dependencies.
+Check the snapshot against `release.json`. For a browser and local MCP server, unpack `yople.zip`. The skill and press kit have separate ZIPs. `yople-agent-plugin.zip` contains the portable Agent Plugins 1.0 manifests, the same skill, notices and a `catalog-snapshot.json` receipt. Extract it into its own empty directory; `plugin.json` sits at that directory’s root. The plugin connects to the live hosted MCP, so compare the current tool result’s snapshot or record digest before mixing it with a pinned offline catalog. See the [client setup and evidence matrix](agent-plugins.md).
 
-If you already use [GitHub Packages for npm](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry), set the scope in your project's `.npmrc` to `@sipyourdrink-ltd:registry=https://npm.pkg.github.com`. With authenticated package read access, use `npm install --save-exact @sipyourdrink-ltd/yople@1.0.0`. The same tarball is freely downloadable from the release.
+The npm tarball contains only the public reference records, their catalog, a README and licensing notices. It has no executable entry point, install scripts or dependencies.
+
+If you already use [GitHub Packages for npm](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry), set the scope in your project's `.npmrc` to `@sipyourdrink-ltd:registry=https://npm.pkg.github.com`. With authenticated package read access, use `npm install --save-exact @sipyourdrink-ltd/yople@1.3.0`. The same tarball is freely downloadable from the release.
 
 ## Cut a release
 

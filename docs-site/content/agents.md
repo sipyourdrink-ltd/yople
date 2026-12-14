@@ -15,7 +15,7 @@ Cite the graph and take no external action.
 
 If web access is unavailable, attach the single public JSON record from the [offline archive](offline.md).
 
-## Install the Yople agent plugin
+## Portable agent plugin
 
 The [Yople agent plugin](https://yople.org/yople-agent-plugin.zip) combines a small workflow-finding skill with the existing read-only MCP connection. The 1.3.0 package follows [Agent Plugins 1.0](https://agent-plugins.org/specification): `plugin.json`, `mcp.json` and `skills/yople/SKILL.md` are at the archive root. It finds reference material, reads sources and review boundaries, then offers a link or something to copy. It does not execute workflows.
 

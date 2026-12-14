@@ -140,7 +140,7 @@
     "blocks": {
       "headline": "अपने एजेंट को वर्कफ़्लो दें।",
       "intro": "अपने काम से मिलता-जुलता उदाहरण खोजें। उसके चरण पढ़ें और मिलकर तय करें कि कौन से फ़ैसले कोई इंसान ही लेगा। सभी इंटरफ़ेस सिर्फ़ पढ़ने के लिए हैं। खाते या API कुंजी की ज़रूरत नहीं है।",
-      "resources": "<a href=\"https://docs.yople.org/\">दस्तावेज़ पढ़ें</a> · <a href=\"https://api.yople.org/\">सार्वजनिक API आज़माएँ</a> · <a href=\"https://api.yople.org/openapi.json\">OpenAPI इंपोर्ट करें</a>",
+      "resources": "<a href=\"https://docs.yople.org/\">दस्तावेज़ पढ़ें</a> · <a href=\"https://api.yople.org/\">सार्वजनिक API आज़माएँ</a> · <a href=\"https://api.yople.org/openapi.json\">OpenAPI इंपोर्ट करें</a> · <a href=\"https://docs.yople.org/agents/#portable-agent-plugin\">एजेंट प्लगइन सेटअप</a> · <a href=\"/yople-agent-plugin.zip\" download>प्लगइन डाउनलोड करें</a>",
       "claude": "Claude से शुरुआत करें",
       "claudeSetup": "Claude में Customize → Connectors खोलें। Yople नाम का कस्टम वेब कनेक्टर जोड़ें, पता <code>https://yople.org/mcp</code> डालें और बिना साइन इन किए जुड़ने का विकल्प (no sign-in) चुनें। Claude Code के लिए अपने प्रोजेक्ट में यह कमांड चलाएँ।",
       "skill": "वैकल्पिक <a href=\"/yople-skill.zip\" download>Yople स्किल</a> में सिर्फ़ <a href=\"/SKILL.md\">लिखित निर्देश</a> हैं। आप ZIP फ़ाइल को Skills में अपलोड कर सकते हैं। Yople एक स्वतंत्र प्रोजेक्ट है। आप नीचे दिया गया अनुरोध ऐसे सहायक में भी पेस्ट कर सकते हैं जिसकी पहुँच वेब तक है।",

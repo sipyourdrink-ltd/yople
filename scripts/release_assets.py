@@ -10,10 +10,11 @@ from zipfile import ZipFile
 
 from scripts.catalog_package import build_package, NAME
 from scripts.verify_dist import verify
+from scripts.agent_plugin import verify_archive
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "sipyourdrink-ltd/yople"
-ARCHIVES = ("yople.zip", "yople-skill.zip", "press/yople-press-kit.zip")
+ARCHIVES = ("yople.zip", "yople-skill.zip", "yople-agent-plugin.zip", "press/yople-press-kit.zip")
 
 
 def require(condition, reason):
@@ -70,6 +71,7 @@ def assemble(dist, out, sha):
     require(f'{base}/commit/{sha}' in home and f'{base}/blob/{sha}/CHANGELOG.md' in home
             and f'v{version} ' in home, "The hosted build does not match the release")
     catalog = json.loads((dist / "library.json").read_bytes())
+    plugin = verify_archive(dist / "yople-agent-plugin.zip", version, catalog["snapshot"])
     index = json.loads((dist / "index.json").read_bytes())
     out.mkdir(parents=True, exist_ok=False)
     for name in ARCHIVES:
@@ -77,7 +79,7 @@ def assemble(dist, out, sha):
         with ZipFile(path) as archive:
             require(archive.testzip() is None, "Corrupt archive " + name)
             if name == "yople.zip":
-                for item in ("library.json", "index.json", "yople-skill.zip"):
+                for item in ("library.json", "index.json", "yople-skill.zip", "yople-agent-plugin.zip"):
                     require(archive.read("Yople/" + item) == (dist / item).read_bytes(), "Mismatched " + item)
         shutil.copyfile(path, out / path.name)
     build_package(dist, out / f"yople-{version}.tgz", version)
@@ -94,6 +96,7 @@ def assemble(dist, out, sha):
 
 - **yople.zip** — Offline library with the reader, exercises and local MCP server.
 - **yople-skill.zip** — Standalone Yople skill.
+- **yople-agent-plugin.zip** — Agent Plugins 1.0 package with the read-only skill and existing hosted MCP connection; no bundled catalog or workflow execution.
 - **yople-{version}.tgz** — Data-only npm package `{NAME}@{version}`. Install this file directly or use GitHub Packages.
 - **yople-press-kit.zip** — Images, notices and a bilingual introduction.
 - **release.json** and **SHA256SUMS** — Build identity and file checksums.
@@ -103,7 +106,7 @@ def assemble(dist, out, sha):
     (out / "RELEASE_NOTES.md").write_text(body, encoding="utf-8")
     info = dict(version=version, tag=tag, commit=sha, repository=REPO, counts=counts,
                 snapshot=catalog["snapshot"], distribution_manifest_sha256=manifest, package=NAME,
-                files={f.name: digest(f) for f in sorted(out.iterdir())})
+                agent_plugin=plugin, files={f.name: digest(f) for f in sorted(out.iterdir())})
     (out / "release.json").write_text(json.dumps(info, indent=2, sort_keys=True) + "\n")
     sums = "".join(f"{digest(path)}  {path.name}\n" for path in sorted(out.iterdir()))
     (out / "SHA256SUMS").write_text(sums)

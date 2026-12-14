@@ -1,5 +1,11 @@
 # What’s new in Yople
 
+## v1.3.0 · 14 December 2026
+
+- **Bring Yople into a compatible agent client.** The [portable Agent Plugins package](https://yople.org/yople-agent-plugin.zip) combines the existing read-only hosted MCP connection with a small skill: find a relevant workflow, read its sources and graph, then open or copy it. Installation does not run a workflow or start a second catalog service.
+- **Choose a documented client path.** The [setup guide and client matrix](docs/agent-plugins.md) separate support in client documentation, account eligibility and actual installation/tool-call evidence. Existing API and offline ZIP/stdio access remain explicit fallbacks. Unsupported or untested clients are labeled.
+- **Pin and verify the package.** Root manifests use the published Agent Plugins 1.0 schemas. Builds check the canonical skill, package boundaries, catalog snapshot and deterministic archive; release checksums and provenance include the plugin ZIP. The catalog snapshot, REST contract and MCP server versions are unchanged.
+
 ## v1.2.0 · 14 December 2026
 
 - **Explore the API in one workspace.** The [Playground](https://api.yople.org/) starts with a ready-to-run search. Edit parameters, inspect records, bundles and parallel graph plans, or copy cURL, Python, JavaScript and Rust. Yople remains read-only and keyless.

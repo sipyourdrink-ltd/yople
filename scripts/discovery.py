@@ -304,6 +304,9 @@ def guide(root, groups, cards):
         f"- [Companies]({root}companies.json) · [Enterprises]({root}enterprises.json)",
         f"- [Dependency graphs]({root}graphs.json) · [SOPs]({root}sops.json) · [Roles]({root}roles.json)",
         f"- [Skill instructions]({root}SKILL.md) · [Claude skill ZIP]({root}yople-skill.zip)",
+        f"- [Agent Plugins 1.0 package]({root}yople-agent-plugin.zip) · "
+        "[Client setup and evidence](https://docs.yople.org/agents/#portable-agent-plugin). "
+        "Read-only discovery; importing the package does not execute workflows.",
         "Use search_library, then get_record with the returned kind and id. Read the graph schedule "
         "and check every input before local drafting. Human review blocks downstream work.", "",
         "## Departments", "",

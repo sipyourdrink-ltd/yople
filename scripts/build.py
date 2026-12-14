@@ -11,6 +11,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 from discovery import build as discover
 import library
 import organizations
+import agent_plugin
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://yople.org/"
@@ -119,6 +120,7 @@ def build(out):
     subprocess.run([sys.executable, "-B", str(out / "verify.py")], check=True)
     reader(out)
     discover(out, BASE)
+    agent_plugin.build(out)
     manifest(out)
     contents = files(out)
     with ZipFile(out / "yople.zip", "w") as archive:
