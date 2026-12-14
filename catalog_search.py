@@ -290,4 +290,3 @@ def create_search(records, workflows=()):
         return {"rows": rows}
 
     return search
-
