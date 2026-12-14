@@ -25,6 +25,8 @@ export default function Directory({ items, snapshot, labels, lang, departments }
   const phrase = (forms, n) => (forms[plural.select(n)] || forms.other).replace("{n}", String(n));
   const departmentName = id => departments[id] || label(id);
   const input = useRef(null);
+  const list = useRef(null);
+  const pendingFocus = useRef(null);
   const [query, setQuery] = useState("");
   const [department, setDepartment] = useState("");
   const [limit, setLimit] = useState(pageSize);
@@ -45,6 +47,18 @@ export default function Directory({ items, snapshot, labels, lang, departments }
     return () => document.removeEventListener("keydown", shortcut);
   }, []);
 
+  useEffect(() => {
+    if (pendingFocus.current === null) return;
+    list.current.children[pendingFocus.current]?.querySelector("a")?.focus();
+    pendingFocus.current = null;
+  }, [limit]);
+
+  function showMore(event) {
+    // Keyboard and assistive clicks have no click count. Pointer users keep their scroll position.
+    pendingFocus.current = event.detail === 0 ? limit : null;
+    setLimit(limit + pageSize);
+  }
+
   function clear() {
     setQuery("");
     setLimit(pageSize);
@@ -54,7 +68,7 @@ export default function Directory({ items, snapshot, labels, lang, departments }
   function submit(event) {
     event.preventDefault();
     // Explicit activation of a result link is the only navigation action.
-    if (results.length) document.getElementById("results")?.querySelector("a")?.focus();
+    if (results.length) list.current.querySelector("a")?.focus();
     else input.current.focus();
   }
 
@@ -99,7 +113,7 @@ export default function Directory({ items, snapshot, labels, lang, departments }
         <span role="status" aria-live="polite">{phrase(labels.count, results.length)}</span>
         <span>{labels.department}</span><span>{labels.steps}</span>
       </div>
-      <ol id="results" className="dir-list">
+      <ol id="results" className="dir-list" ref={list}>
         {results.slice(0, limit).map((item, i) => (
           <li key={item.id}>
             <a href={"/workflows/" + item.id} hrefLang="en">
@@ -117,7 +131,7 @@ export default function Directory({ items, snapshot, labels, lang, departments }
         <button type="button" onClick={() => { setDepartment(""); clear(); }}>{labels.reset}</button>
       </div>}
       {limit < results.length && <button type="button" className="dir-more" aria-controls="results"
-        onClick={() => setLimit(limit + pageSize)}>
+        onClick={showMore}>
         {labels.more} <ArrowDown size={15} aria-hidden="true" />
       </button>}
     </section>

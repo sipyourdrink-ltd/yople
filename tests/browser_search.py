@@ -12,6 +12,27 @@ SEED = "seed-to-news-draft"
 BACKUP = "alternate-source-readiness"
 
 
+def check_more(page, mobile, links, dept):
+    # Publishing spans three batches, so the second activation removes the button.
+    dept.select_option("publishing")
+    more = page.locator(".dir-more")
+    expect(links).to_have_count(12)
+    if mobile:
+        more.tap()
+        expect(links).to_have_count(24)
+        expect(links.nth(12)).not_to_be_focused()
+    else:
+        more.press("Enter")
+        expect(links.nth(12)).to_be_focused()
+        page.keyboard.press("Tab")
+        expect(links.nth(13)).to_be_focused()
+        more.press("Space")
+        expect(more).to_have_count(0)
+        expect(links.nth(24)).to_be_focused()
+    dept.select_option("")
+    expect(links).to_have_count(12)
+
+
 def verify(browser, mobile):
     context = browser.new_context(viewport={"width": 360 if mobile else 1280, "height": 800},
                                   has_touch=mobile, is_mobile=mobile and browser.browser_type.name == "chromium")
@@ -62,6 +83,7 @@ def verify(browser, mobile):
         expect(dept).to_have_value("")
         expect(field).to_have_value("")
         expect(links).to_have_count(12)
+        check_more(page, mobile, links, dept)
         field.fill("backup supplier")
         button = page.locator(".dir-search button[type=submit]")
         button.tap() if mobile else button.click()
