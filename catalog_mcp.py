@@ -12,6 +12,8 @@ from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ResourceError
 from mcp.types import ToolAnnotations
 
+from catalog_search import create_search, keywords
+
 ROOT = Path(__file__).resolve().parent
 SERVER = MCPServer("Yople", log_level="WARNING")
 READ_ONLY = ToolAnnotations(
@@ -240,25 +242,6 @@ FOLDERS = {"company": "companies", "enterprise": "enterprises", "graph": "graphs
            "role": "roles", "workflow": "workflows", "sop": "sops"}
 
 
-LIBRARY_ALIASES = {
-    term: words.split()[0]
-    for words in (
-        "company companies organization organizations virtual компания компании",
-        "workflow workflows", "graph graphs граф графы", "enterprise enterprises объединение",
-        "sop sops procedure procedures регламент регламенты", "role roles роли",
-        "medical medicine health healthcare медицина", "nonprofit charity некоммерческая",
-        "agriculture farming farm урожай", "space astronomy космос",
-    )
-    for term in words.split()
-}
-
-
-def library_terms(text):
-    text = re.sub(r"non[- ]profit", "nonprofit", text.casefold())
-    return {LIBRARY_ALIASES.get(w, ALIASES.get(w, w)) for w in re.findall(r"[^\W_]+", text)
-            if w not in {"the", "a", "in", "of", "and", "for"}}
-
-
 def library_rows(kind: str):
     if kind and kind not in FOLDERS:
         raise ResourceError("Unknown record type")
@@ -266,24 +249,65 @@ def library_rows(kind: str):
     return (r for r in library["records"] if not kind or r["kind"] == kind)
 
 
+_LIBRARY_SEARCH = None
+
+
+def _library_search():
+    """Bind public search metadata to the checked local library and raw cards."""
+    global _LIBRARY_SEARCH
+    path = ROOT / "library.json"
+    if path.resolve() != path or not path.is_file():
+        raise ResourceError("Missing or invalid local library")
+    try:
+        library = json.loads(path.read_bytes(), object_hook=_public)
+        records, snapshot = library["records"], library["snapshot"]
+        if (library["version"] != 1 or library["mode"] != "reference-only"
+                or not isinstance(records, list) or not isinstance(snapshot, str)
+                or not re.fullmatch(r"[a-f0-9]{64}", snapshot)):
+            raise ValueError("Invalid library metadata")
+        raw = json.dumps(records, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+        if hashlib.sha256(raw).hexdigest() != snapshot:
+            raise ResourceError("Library snapshot mismatch")
+        if _LIBRARY_SEARCH is not None and _LIBRARY_SEARCH[0] == snapshot:
+            return _LIBRARY_SEARCH
+        rows = [row for row in records if row["kind"] == "workflow"]
+        if len(rows) != len(ENTRIES) or {row["id"] for row in rows} != ENTRIES.keys():
+            raise ResourceError("Inconsistent workflow search snapshot")
+        vocabulary = []
+        for row in rows:
+            entry = ENTRIES[row["id"]]
+            if row["path"] != entry["path"] or row["sha256"] != entry["sha256"]:
+                raise ResourceError("Inconsistent workflow search snapshot")
+            path = ROOT / row["path"]
+            if path.resolve() != path or not path.is_file():
+                raise ResourceError("Missing or invalid local card")
+            raw = path.read_bytes()
+            if hashlib.sha256(raw).hexdigest() != row["sha256"]:
+                raise ResourceError("Workflow digest mismatch")
+            card = json.loads(raw, object_hook=_public)
+            if card["id"] != row["id"] or card["scenarios"] != entry["scenarios"]:
+                raise ResourceError("Inconsistent workflow search snapshot")
+            vocabulary.append({"id": row["id"], "sha256": row["sha256"],
+                               "scenarios": card["scenarios"], "keywords": keywords(card)})
+        _LIBRARY_SEARCH = snapshot, create_search(records, vocabulary)
+    except (KeyError, TypeError, ValueError, OSError) as error:
+        raise ResourceError("Invalid library search snapshot") from error
+    return _LIBRARY_SEARCH
+
+
 @SERVER.tool(annotations=READ_ONLY)
 def search_library(query: str = "", kind: str = "", limit: int = 5) -> dict[str, Any]:
-    """Find public records. Kinds include company, enterprise, graph, workflow, sop and role."""
+    """Find public records by labels, exact ID or prefix, with fallback and snapshot.
+
+    Kinds: company, enterprise, graph, workflow, sop and role.
+    """
     if not 1 <= limit <= 10 or len(query) > 400:
         raise ResourceError("Invalid limit or query")
-    words = library_terms(query)
-    hits = []
-    for r in library_rows(kind):
-        text = " ".join([r["id"], r["title"], r.get("description", ""), r["kind"], *r.get("topics", [])])
-        domain = library_terms(r.get("domain", ""))
-        keys = library_terms(text)
-        score = sum(1.5 if w in domain else 1 if w in keys else 0 for w in words)
-        if query.strip().casefold() == r["id"].casefold():
-            score = 1000
-        if score or not query.strip():
-            hits.append((score, r))
-    hits.sort(key=lambda item: (-item[0], item[1]["id"]))
-    return {"rows": [r for _, r in hits[:limit]]}
+    if kind and kind not in FOLDERS:
+        raise ResourceError("Unknown record type")
+    snapshot, search = _library_search()
+    result = search(query, lambda row: not kind or row["kind"] == kind)
+    return {**result, "rows": result["rows"][:limit], "snapshot": snapshot}
 
 
 @SERVER.tool(annotations=READ_ONLY)

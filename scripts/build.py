@@ -16,7 +16,7 @@ import agent_plugin
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://yople.org/"
 PUBLIC = (
-    "catalog_mcp.py", "smoke_mcp.py", "verify.py", "requirements-test.txt",
+    "catalog_mcp.py", "catalog_search.py", "smoke_mcp.py", "verify.py", "requirements-test.txt",
     "pilot-1.json", "pilot-2.json", "LICENSE", "NOTICE", "NOTICE-org-kit",
     "openapi.json", "ATTRIBUTION.md", "README.md",
 )

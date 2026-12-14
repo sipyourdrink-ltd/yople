@@ -53,6 +53,7 @@ def fixture(root: Path) -> None:
 async def smoke(root: Path) -> None:
     fixture(root)
     script = shutil.copy(Path(__file__).with_name("catalog_mcp.py"), root)
+    shutil.copy(Path(__file__).with_name("catalog_search.py"), root)
     params = StdioServerParameters(
         command=sys.executable, args=["-B", script], cwd=root.parent
     )
