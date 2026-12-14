@@ -10,6 +10,8 @@ This collection cites the [O*NET® 31.0 Database](https://www.onetcenter.org/dat
 
 The [practice](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/practice.md) and [fieldwork](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/fieldwork.md) collections are original Yople exercises under Apache-2.0. The fieldwork source notes identify the publishers, version evidence and scope of each reference. External manuals, assets and templates are excluded. The fictional settings, checks and expected outcomes come from Yople.
 
+The [Atlas collection](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/atlas.md) adds 150 original Yople exercises with fictional inputs, comparison cases and answer keys. Its [source register](https://github.com/sipyourdrink-ltd/yople/blob/main/atlas/sources.json) records the project references and revisions used for topic context. These references do not imply endorsement.
+
 Keep the following files with distributions.
 
 - [LICENSE](LICENSE) contains the full Apache License, Version 2.0.

@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 
 from scripts import release
-from scripts.release_assets import REPO, digest, metadata, semver
+from scripts.release_assets import REPO, digest, metadata, pin_note_links, semver
 
 SHA = "1" * 40
 
@@ -23,6 +23,21 @@ def tag(name="v1.0.0", sha=SHA):
 
 
 class ReleaseTests(unittest.TestCase):
+    def test_downloaded_notes_pin_repository_links_and_keep_external_targets(self):
+        notes = "\n".join((
+            "[Reader](README.md#build-the-portable-reader-separately)",
+            "[Atlas](docs/atlas.md)",
+            "[Verification](docs/releases.md)",
+            "[Website](https://yople.org/)",
+            "[Downloads](#downloads)",
+        ))
+        rendered = pin_note_links(notes, SHA)
+        source = f"https://github.com/{REPO}/blob/{SHA}/"
+        for target in ("README.md#build-the-portable-reader-separately", "docs/atlas.md", "docs/releases.md"):
+            self.assertIn(f"]({source}{target})", rendered)
+        self.assertIn("[Website](https://yople.org/)", rendered)
+        self.assertIn("[Downloads](#downloads)", rendered)
+
     def test_stable_versions(self):
         self.assertGreater(semver("1.10.1"), semver("1.9.9"))
         for invalid in ("1.0", "v1.0.0", "01.0.0", "1.2.3-rc.1", "1.2.3\n", "1.2.3+build"):

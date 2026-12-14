@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+from urllib.parse import urljoin, urlsplit
 from zipfile import ZipFile
 
 from scripts.catalog_package import build_package, NAME
@@ -45,6 +46,19 @@ def metadata(root=ROOT):
     return version, body.strip()
 
 
+def pin_note_links(notes, sha):
+    """Keep repository links usable in a release body or downloaded notes file."""
+    source = f"https://github.com/{REPO}/blob/{sha}/"
+
+    def pin(match):
+        target = match[1]
+        if urlsplit(target).scheme or target.startswith(("#", "/")):
+            return match[0]
+        return f"]({urljoin(source, target)})"
+
+    return re.sub(r"\]\(([^\s)]+)\)", pin, notes)
+
+
 def assemble(dist, out, sha):
     require(re.fullmatch("[0-9a-f]{40}", sha) and sha != "0"*40, "Invalid build commit")
     version, notes = metadata()
@@ -71,7 +85,7 @@ def assemble(dist, out, sha):
               "scenarios": sum(len(w["scenarios"]) for w in index["workflows"])}
     tag = "v" + version
     intro = f'{counts["workflows"]} workflows · {counts["scenarios"]} scenarios · {counts["records"]} catalog records'
-    notes = notes.replace("](docs/releases.md)", f"]({base}/blob/{sha}/docs/releases.md)")
+    notes = pin_note_links(notes, sha)
     body = f"""{intro}
 
 {notes}
