@@ -19,6 +19,13 @@ export async function playground(request) {
   const url = new URL(request.url);
   if (!["GET", "HEAD"].includes(request.method) || url.protocol !== "https:") return null;
   const path = url.pathname;
+  if (!url.search && ["/robots.txt", "/sitemap.xml"].includes(path)) {
+    const xml = path === "/sitemap.xml";
+    const body = xml ? '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+      ["", "ru/", "zh-hans/", "hi/"].map(lang=>"<url><loc>https://api.yople.org/"+lang+"</loc></url>").join("") + "</urlset>" :
+      "User-agent: *\nAllow: /\nDisallow: /v1/\nSitemap: https://api.yople.org/sitemap.xml\n";
+    return new Response(request.method === "HEAD" ? null : body, {headers:{"Content-Type":xml?"application/xml; charset=utf-8":"text/plain; charset=utf-8", "X-Content-Type-Options":"nosniff", "Cache-Control":"public, max-age=120, no-transform"}});
+  }
   const alias = /^\/(ru\/|zh-hans\/|hi\/)?playground\/?$/.exec(path);
   if (alias && !url.search) return Response.redirect("https://api.yople.org/" + (alias[1] || ""), 308);
   const html = pages.has(path) && !url.search && acceptsHTML(request.headers.get("Accept"));

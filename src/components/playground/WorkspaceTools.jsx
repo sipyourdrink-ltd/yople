@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { ArrowUpRight, ChevronDown, Search, SlidersHorizontal, X } from "lucide-react";
 import { LIMITS, makeRequest, operations } from "../../lib/playground/core.mjs";
+import { MASK } from "../../lib/playground/shared.mjs";
 import { Button, Field, Input, Switches, useLabels } from "./controls.jsx";
 
 function ImportPanel({ pg, state, finish }) {
@@ -120,10 +121,14 @@ function Catalog({ state, filter, select }) {
   </>;
 }
 
-export function WorkspaceTools({ pg, state, lang, panel, setPanel, prefs, update, select, chooseExample, finish, restore }) {
+export function WorkspaceTools({ pg, state, lang, panel, setPanel, prefs, update, select, chooseExample, finish, restore, actions }) {
   const t = useLabels();
   const [filter, setFilter] = useState("");
   const count = operations.length + state.imported.length;
+  const last = state.history[0];
+  const canReplay = last && ["GET", "HEAD", "OPTIONS"].includes(last.request.method) &&
+    last.request.auth.type === "none" && !JSON.stringify(last.request).includes(MASK) &&
+    !state.running && !state.importing && !actions.blocked && !actions.retry;
   function toggle(key) {
     if (state.importing) return;
     const next = panel === key ? "" : key;
@@ -164,8 +169,12 @@ export function WorkspaceTools({ pg, state, lang, panel, setPanel, prefs, update
           <Button size="small" key={key} onClick={() => { setFilter(""); chooseExample(key); }}>{t[key]}</Button>)}
       </div>
       <div className="pg-row pg-tools">
-        {["import", "history", "saved"].map(key =>
-          <Button size="small" key={key} {...disclosure(key)}>{t[key]}</Button>)}
+        <Button size="small" {...disclosure("import")}>{t.import}</Button>
+        <Button size="small" {...disclosure("history")}>{t.history}</Button>
+        <Button size="small" id="pg-replay-last" disabled={!canReplay}
+          title={canReplay ? last.request.method + " " + archiveTarget(last.request) : t.replayHint}
+          onClick={() => { if (canReplay) restore(last.id, true); }}>{t.replayLast}</Button>
+        <Button size="small" {...disclosure("saved")}>{t.saved}</Button>
       </div>
     </div>
     {panel && <section className="pg-panel" id="pg-panel" aria-labelledby="pg-panel-title">
@@ -173,7 +182,20 @@ export function WorkspaceTools({ pg, state, lang, panel, setPanel, prefs, update
         <h2 id="pg-panel-title">{t[panel]}</h2>
         <Button aria-label={t.close} onClick={finish} disabled={state.importing}><X size={17} /></Button>
       </div>
-      {panel === "operations" && <Catalog {...{state, filter}} select={request => { setFilter(""); select(request); }} />}
+      {panel === "operations" && <>
+        <div className="pg-row pg-quick-actions" role="group" aria-label={t.quickActions}>
+          <Button variant="outline" disabled={actions.runDisabled} onClick={actions.run}>
+            {state.running ? t.cancel : t.run}
+          </Button>
+          <Button disabled={actions.blocked} onClick={actions.save}>{t.save}</Button>
+          {["import", "history"].map(key => <Button key={key} disabled={state.importing} onClick={() => {
+            toggle(key);
+            document.getElementById("pg-toggle-" + key)?.focus({ preventScroll: true });
+          }}>{t[key]}</Button>)}
+          <Button onClick={actions.clear}>{t.clear}</Button>
+        </div>
+        <Catalog {...{state, filter}} select={request => { setFilter(""); select(request); }} />
+      </>}
       {panel === "settings" && <Preferences {...{prefs, update}} />}
       {panel === "import" && <ImportPanel {...{pg, state, finish}} />}
       {["saved", "history"].includes(panel) && <Archive {...{pg, state, lang, panel, restore}} />}

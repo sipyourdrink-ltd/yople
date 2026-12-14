@@ -242,6 +242,8 @@
 .pg-exports { border-top: 1px solid var(--pg-line); padding-top: .65em }
 .pg-exports .pg-row { gap: .14em }
 .playground .pg-exports details { border: none; font-size: .9em }
+.pg-guard { display: contents }
+.pg-quick-actions { margin-bottom: .7em }
 .pg-pairs-editor { border: none; padding: 0 }
 .pg-pair { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto; gap: .55em; margin-bottom: .5em }
 .playground .pg-error, .pg-warning, .pg-flag {

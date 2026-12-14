@@ -123,7 +123,7 @@ function Pairs({ pg, request, group, declared, title, hasSecrets }) {
 
 function Auth({ pg, state }) {
   const t = useLabels();
-  const { request, hasSecret, hasSecrets } = state;
+  const { request, hasSecret } = state;
   const { auth } = request;
   const set = patch => pg.patch({ auth: { ...auth, ...patch } });
   return <>
@@ -153,7 +153,6 @@ function Auth({ pg, state }) {
       </Field>}
     </div>
     <p className="pg-note">{t.secrets}</p>
-    {(hasSecret || hasSecrets) && <Button size="small" onClick={() => pg.clearSecrets()}>{t.forget}</Button>}
   </>;
 }
 
@@ -241,7 +240,7 @@ function Body({ pg, request, required, draft, setDraft, disabled }) {
   </>;
 }
 
-export function FormEditor({ pg, state, operation, draft, setDraft }) {
+export function FormEditor({ pg, state, operation, draft, setDraft, locked }) {
   const t = useLabels();
   const { request } = state;
   const yople = request.source === "yople";
@@ -266,31 +265,39 @@ export function FormEditor({ pg, state, operation, draft, setDraft }) {
   const additional = { pg, request, hasSecrets: state.hasSecrets };
   const isAuth = p => request.auth.type === "apiKey" && request.auth.in === p.in && request.auth.name === p.name;
   return <>
-    {request.source === "custom" && <CustomTarget {...{pg, request, setDraft}} draft={targetDraft} />}
-    {parameters.length > 0 && <div className="pg-fields">
-      {parameters.map((param, i) => !isAuth(param) &&
-        <Parameter key={i} id={yople ? "pg-" + param.name : "pg-param-" + i} {...{pg, state, param}} />)}
-    </div>}
-    {yople && !parameters.length && <p className="pg-note">{t.noFields}</p>}
-    {yople && media.length > 1 && <Field id="pg-accept" label={t.accept}>
-      <select id="pg-accept" value={header("accept")} onChange={e => setHeader("Accept", e.currentTarget.value)}>
-        {media.map(type => <option key={type}>{type}</option>)}
-      </select>
-    </Field>}
-    {yople && !parameters.some(p => p.in === "query") && <details>
-      <summary>{t.headers}</summary>
-      <Field id="pg-etag" label="If-None-Match">
-        <Input id="pg-etag" value={header("if-none-match")}
-          onChange={e => setHeader("If-None-Match", e.currentTarget.value)} />
-      </Field>
-    </details>}
+    {request.source === "custom" &&
+      <fieldset className="pg-guard" disabled={locked && !targetDraft}>
+        <CustomTarget {...{pg, request, setDraft}} draft={targetDraft} />
+      </fieldset>}
+    <fieldset className="pg-guard" disabled={locked}>
+      {parameters.length > 0 && <div className="pg-fields">
+        {parameters.map((param, i) => !isAuth(param) &&
+          <Parameter key={i} id={yople ? "pg-" + param.name : "pg-param-" + i} {...{pg, state, param}} />)}
+      </div>}
+      {yople && !parameters.length && <p className="pg-note">{t.noFields}</p>}
+      {yople && media.length > 1 && <Field id="pg-accept" label={t.accept}>
+        <select id="pg-accept" value={header("accept")} onChange={e => setHeader("Accept", e.currentTarget.value)}>
+          {media.map(type => <option key={type}>{type}</option>)}
+        </select>
+      </Field>}
+      {yople && !parameters.some(p => p.in === "query") && <details>
+        <summary>{t.headers}</summary>
+        <Field id="pg-etag" label="If-None-Match">
+          <Input id="pg-etag" value={header("if-none-match")}
+            onChange={e => setHeader("If-None-Match", e.currentTarget.value)} />
+        </Field>
+      </details>}
+      {!yople && <>
+        {request.source === "custom" && <Pairs {...additional} group="query" declared={[]} title={t.params} />}
+        <Pairs {...additional} group="headers" declared={parameters.filter(p => p.in === "header")} title={t.headers} />
+      </>}
+    </fieldset>
     {!yople && <>
-      {request.source === "custom" && <Pairs {...additional} group="query" declared={[]} title={t.params} />}
-      <Pairs {...additional} group="headers" declared={parameters.filter(p => p.in === "header")} title={t.headers} />
       {!["GET", "HEAD"].includes(request.method) && (request.source === "custom" || request.bodyType !== "none" ||
           operation?.bodyType !== "none") && <Body {...{pg, request, setDraft}}
-          draft={draft?.mode === "body" ? draft : null} disabled={!!targetDraft} required={!!operation?.bodyRequired} />}
-      <Auth {...{pg, state}} />
+          draft={draft?.mode === "body" ? draft : null} disabled={locked && draft?.mode !== "body"}
+          required={!!operation?.bodyRequired} />}
+      <fieldset className="pg-guard" disabled={locked}><Auth {...{pg, state}} /></fieldset>
     </>}
   </>;
 }

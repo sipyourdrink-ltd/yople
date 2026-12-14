@@ -80,15 +80,17 @@ export default function Playground({ lang = "en" }) {
   const [mode, setMode] = useState("form");
   const [tab, setTab] = useState("pretty");
   const [buffer, setBuffer] = useState(null);
+  const [editorKey, setEditorKey] = useState(0);
   const [notice, setNotice] = useState("");
   const [manualCopy, setManualCopy] = useState("");
   const noticeTimer = useRef(null);
   const retry = useRetryTimer(state.retryAt);
-  const sameTarget = buffer?.mode === "target" && request.source === "custom" &&
-    request.origin === buffer.request.origin && request.path === buffer.request.path;
-  const active = buffer?.request === request || sameTarget ? buffer : null;
-  const pending = active?.valid === false;
+  // The controller can publish new request objects while an editor is
+  // incomplete. A pending buffer ends only on correction or explicit discard.
+  const pending = buffer?.valid === false;
+  const active = pending || buffer?.request === request ? buffer : null;
   const rawBody = pending && active.mode === "body" && request.bodyType === "raw";
+  const locked = pending && (!rawBody || !!active.reason);
   const conflict = mismatchedBodyType(request);
   const blocked = pending || conflict;
   const yople = request.source === "yople";
@@ -128,6 +130,26 @@ export default function Playground({ lang = "en" }) {
     }
     setPanel("");
     document.getElementById("pg-toggle-" + panel)?.focus({ preventScroll: true });
+  }
+
+  function clear() {
+    pg.clear();
+    finish(true);
+  }
+
+  function forget() {
+    // Remount inputs so native editor undo cannot recover discarded text.
+    setBuffer(null);
+    setManualCopy("");
+    setEditorKey(key => key + 1);
+    if (panel === "import") finish();
+    pg.clearSecrets();
+  }
+
+  function save() {
+    if (blocked) return;
+    pg.save(request.method + " " + request.path);
+    if (!pg.getSnapshot().error) announce(t.savedOk);
   }
 
   function select(next) {
@@ -194,19 +216,21 @@ export default function Playground({ lang = "en" }) {
         if (!running) run();
       } else if (!e.target.closest?.('input,textarea,select,[contenteditable="true"]') && (key === "z" || key === "y")) {
         e.preventDefault();
-        if (key === "y" || e.shiftKey) pg.redo();
-        else undo();
+        if (key === "y" || e.shiftKey) {
+          if (!pending) pg.redo();
+        } else undo();
       }
     }
     window.addEventListener("keydown", shortcut);
     return () => window.removeEventListener("keydown", shortcut);
   });
 
-  const invalid = blocked || errors.length > 0;
+  const runDisabled = !running && (blocked || errors.length > 0 || importing || retry > 0);
   return <Labels.Provider value={t}>
     <div className="playground" data-theme={prefs.theme} data-density={prefs.density} data-size={prefs.size}>
       <noscript><p>{t.noScript}</p></noscript>
       <WorkspaceTools {...{pg, state, lang, panel, setPanel, prefs, update, select, finish, restore}}
+        actions={{ run, save, clear, blocked, runDisabled, retry }}
         chooseExample={key => select(example(key))} />
       {(warning || unavailable) && <p className="pg-warning" role="alert">{warning || t.storage}</p>}
       <div className="pg-workspace">
@@ -224,22 +248,27 @@ export default function Playground({ lang = "en" }) {
               <div className="pg-row">
                 <Button size="small" disabled={!state.canUndo && !pending} aria-label={t.undo} title={t.undo}
                   onClick={undo}><Undo2 size={16} /></Button>
-                <Button size="small" disabled={!state.canRedo} aria-label={t.redo} title={t.redo}
+                <Button size="small" disabled={!state.canRedo || pending} aria-label={t.redo} title={t.redo}
                   onClick={() => pg.redo()}><Redo2 size={16} /></Button>
-                <Button size="small" onClick={() => { setMode("form"); setBuffer(null); pg.clear(); }}>{t.clear}</Button>
+                <Button size="small" onClick={clear}>{t.clear}</Button>
               </div>
             </div>
-            {mode === "form" ? <FormEditor {...{pg, state, operation}}
-                draft={sameTarget || active?.mode === "body" ? active : null} setDraft={setBuffer} /> :
-              <RawEditor {...{pg, request, mode}} draft={active?.mode === mode ? active : null} setDraft={setBuffer} />}
+            {mode === "form" ? <FormEditor key={editorKey} {...{pg, state, operation, locked}}
+                draft={active} setDraft={setBuffer} /> :
+              <fieldset key={editorKey} className="pg-guard" disabled={locked && active.mode !== mode}>
+                <RawEditor {...{pg, request, mode}} draft={active?.mode === mode ? active : null} setDraft={setBuffer} />
+              </fieldset>}
+            {(state.hasSecrets || state.hasSecret || locked) &&
+              <Button size="small" onClick={forget}>{t.forget}</Button>}
             {conflict && <p className="pg-error" role="alert">{t.bodyConflict}</p>}
-            {pending && (!rawBody || active.reason) && <div className="pg-error" role="alert">
+            {locked && <div className="pg-error" role="alert">
               <p>{active.reason || (active.mode === "curl" ? t.pending : t.invalid)}</p>
+              <p>{t.finishEdit}</p>
               <Button onClick={() => setBuffer(null)}>{t.restore}</Button>
             </div>}
             <div className="pg-preview">
               <div>{t.url}</div>
-              <code>{sameTarget ? "—" : url || "—"}</code>
+              <code>{active?.mode === "target" ? "—" : url || "—"}</code>
             </div>
             {!yople && <p className="pg-note">{t.external}</p>}
             {mutates && <p className="pg-flag">{t.risk}</p>}
@@ -249,17 +278,14 @@ export default function Playground({ lang = "en" }) {
             {retry > 0 && <p className="pg-flag">{t.retry} {retry} {t.seconds}</p>}
             <div className="pg-actions">
               <Button variant="default" id="pg-run" aria-keyshortcuts="Control+Enter Meta+Enter"
-                aria-disabled={!running && (invalid || importing || retry > 0)}
+                aria-disabled={runDisabled}
                 onClick={run}>
                 {running ? <Square size={15} fill="currentColor" /> : <Play size={15} fill="currentColor" />}
                 {running ? t.cancel : t.run}
               </Button>
               <span className="pg-shortcut" aria-hidden="true"><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>Enter</kbd></span>
               {(response || error) && <a className="pg-jump" href="#pg-response-title">{t.response} ↓</a>}
-              <Button disabled={blocked} onClick={() => {
-                pg.save(request.method + " " + request.path);
-                if (!pg.getSnapshot().error) announce(t.savedOk);
-              }}><Bookmark size={16} />{t.save}</Button>
+              <Button disabled={blocked} onClick={save}><Bookmark size={16} />{t.save}</Button>
             </div>
             <Exports {...{pg, copy, blocked}} />
           </div>

@@ -28,6 +28,11 @@ export function createPlayground({
   const currentOperation = r => r.source === "custom" ? undefined :
     (r.source === "yople" ? operations : state.imported).find(op => op.id === r.operationId);
   const currentFrame = () => ({request:state.request, saved:state.saved, imported:state.imported});
+  const waitMessage = "Wait for the retry timer before trying again.";
+  function retryAt(origin) {
+    const until = cooldowns.get(origin);
+    return until > Date.now() ? until : 0;
+  }
 
   function publish(changes, write = false) {
     state = {...state,...changes};
@@ -41,9 +46,9 @@ export function createPlayground({
     const hasSecret = vault.values.has("auth");
     if (r.auth.type !== "none" && !hasSecret) errors.push(t("Enter the credential for this origin."));
     if (missing) errors.push(t("Replace the masked secret or remove that field."));
-    const retryAt = cooldowns.get(preview.url ? new URL(preview.url).origin : r.origin) ?? 0;
     Object.assign(state,{url:preview.url, errors, hasSecret, hasSecrets:vault.values.size > 0,
-      retryAt:retryAt > Date.now() ? retryAt : 0, canUndo:!!undo.length, canRedo:!!redo.length});
+      retryAt:retryAt(preview.url ? new URL(preview.url).origin : r.origin),
+      canUndo:!!undo.length, canRedo:!!redo.length});
     for (const listener of listeners) listener();
     return true;
   }
@@ -147,7 +152,9 @@ export function createPlayground({
 
   // Only the two explicit user actions below can reach fetch. The identity
   // check also covers custom transports which resolve after aborting.
-  async function network(importing, work, apply) {
+  async function network(target, importing, work, apply) {
+    const {origin} = new URL(target);
+    if (retryAt(origin)) return fail(waitMessage);
     invalidate();
     const controller = new AbortController();
     active = controller;
@@ -156,9 +163,25 @@ export function createPlayground({
     const aborted = new Promise((_,reject) => {
       signal.addEventListener("abort",() => reject(signal.reason),{once:true});
     });
+    // Observe the headers before either consumer reads (or rejects) the body.
+    async function send(url, options) {
+      const response = await fetchImpl(url,options);
+      signal.throwIfAborted();
+      const now = Date.now();
+      for (const [key,expiry] of cooldowns) if (expiry <= now) cooldowns.delete(key);
+      const until = response.redirected ? 0 : retryTime(response,now);
+      if (until > now) {
+        cooldowns.set(origin,until);
+        if (importing) {
+          response.body?.cancel().catch(() => {});
+          throw new InputError(waitMessage);
+        }
+      }
+      return response;
+    }
     publish({running:!importing, importing, error:"", response:importing ? state.response : null});
     try {
-      const result = await Promise.race([work(signal),aborted]);
+      const result = await Promise.race([work(signal,send),aborted]);
       if (active !== controller || signal.aborted) return false;
       return apply(result);
     } catch (error) {
@@ -176,9 +199,8 @@ export function createPlayground({
   }
 
   function run(expectedSnapshot) {
-    const {request:r,errors,url,retryAt} = state;
+    const {request:r,errors,url} = state;
     if (errors.length) { publish({error:errors[0]}); return false; }
-    if (retryAt > Date.now()) return fail("Wait for the retry timer before trying again.");
     const op = currentOperation(r);
     const credentials = {binding:vault.binding,values:new Map(vault.values)};
     const wire = compile(reveal(r,credentials),op,credentials.values.get("auth"));
@@ -189,14 +211,10 @@ export function createPlayground({
       wire.url = generated.href;
     }
     const start = performance.now();
-    return network(false,async signal => {
-      const response = await fetchImpl(wire.url,{...transportOptions,method:r.method,signal,
+    return network(wire.url,false,async (signal,send) => {
+      const response = await send(wire.url,{...transportOptions,method:r.method,signal,
         headers:wire.headers.map(({name,value}) => [name,value]),body:wire.body});
-      signal.throwIfAborted();
       check(!response.redirected, "Request failed. Check the network, CORS permissions and redirects.");
-      const until = retryTime(response,Date.now());
-      for (const [origin,expiry] of cooldowns) if (expiry <= Date.now()) cooldowns.delete(origin);
-      if (until) cooldowns.set(new URL(wire.url).origin,until);
       const data = await receive(response,r,url,credentials,signal,t);
       return {...data,durationMs:Math.round(performance.now()-start)};
     },response => {
@@ -245,7 +263,7 @@ export function createPlayground({
     importSpec:text => attempt(() => importSpec(text)),
     importUrl:async input => attempt(() => {
       const url = httpsUrl(input);
-      return network(true,signal => download(url,fetchImpl,signal),text => importSpec(text,url.origin));
+      return network(url,true,(signal,send) => download(url,send,signal),text => importSpec(text,url.origin));
     }),
     code:language => preview.errors.length ? "" : snippet(language,preview)
   };

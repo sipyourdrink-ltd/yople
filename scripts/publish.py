@@ -21,7 +21,7 @@ expected = {p.relative_to(dist).as_posix() for p in dist.rglob("*.html")}
 index = json.loads((dist / "index.json").read_bytes())
 expected.add("press/index.html")
 expected.add("playground.html")
-extra_paths = ["playground", "roles"] + ["roles/" + r["id"] for r in index["roles"]]
+extra_paths = ["roles"] + ["roles/" + r["id"] for r in index["roles"]]
 expected.add("roles/index.html")
 expected.update("roles/" + r["id"] + ".html" for r in index["roles"])
 extra_paths.append("press/")
@@ -36,7 +36,7 @@ for name in ("companies", "enterprises", "graphs", "sops"):
 for prefix in ("ru", "zh-hans", "hi"):
     pages[prefix + ".html"] = prefix + "/index.html"
     expected.update((prefix + "/index.html", prefix + "/agents.html", prefix + "/playground.html"))
-    extra_paths.extend((prefix + "/", prefix + "/agents", prefix + "/playground"))
+    extra_paths.extend((prefix + "/", prefix + "/agents"))
 sitemap = dist / "sitemap.xml"
 extra = "".join(f"  <url><loc>https://yople.org/{path}</loc></url>\n" for path in extra_paths)
 sitemap.write_text(sitemap.read_text().replace("</urlset>", extra + "</urlset>"))

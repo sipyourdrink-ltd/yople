@@ -10,7 +10,7 @@ The Astro pages hydrate one React island. Native Button and Input components ada
 
 The browser controller owns validation, cancellation, timeout, explicit execution, request history and origin-bound credentials. The generated client contributes URL serialization only. Imported APIs use the same validated request model and native Fetch with CORS, omitted cookies, no referrer and no redirects. No external operation runs during import, restore, editing or reload. Loading an OpenAPI URL fetches that description only.
 
-The API Worker mirrors a fixed allowlist of this repository's Pages HTML and hashed assets for its browser landing page. It does not proxy imported requests. JSON API routes retain their existing CORS, cache behavior, read-only methods and 60 requests/minute/IP/location limiter. Frontend assets do not consume API request quota. Only Playground HTML receives the HTTPS `connect-src` policy needed for explicitly imported external APIs.
+The API Worker mirrors a fixed allowlist of this repository's Pages HTML and hashed assets for its browser landing page. It does not proxy imported requests. JSON API routes retain their existing CORS, cache behavior, read-only methods and 60 requests/minute/IP/location limiter. Frontend assets do not consume API request quota. Only Playground delivery routes receive the HTTPS `connect-src` policy needed for explicitly imported external APIs.
 
 ## Bounds and recovery
 

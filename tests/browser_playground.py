@@ -391,6 +391,31 @@ class Playground(unittest.TestCase):
         expect(self.result).to_contain_text("Harvest Network")
         self.assertEqual(len(self.calls), 2)
 
+    def test_quick_actions_and_last_replay(self):
+        self.open()
+        replay = self.field("replay-last")
+        expect(replay).to_be_disabled()
+        self.page.keyboard.press("Control+k")
+        expect(self.field("operations")).to_be_focused()
+        actions = self.field("panel").locator(".pg-quick-actions")
+        for label in ("Run", "Save", "Import", "History", "Clear"):
+            expect(actions.get_by_role("button", name=label, exact=True)).to_be_visible()
+        self.send(action=actions.get_by_role("button", name="Run", exact=True).click)
+        expect(self.result).to_contain_text("Harvest Network")
+        self.field("q").fill("changed")
+        expect(replay).to_be_enabled()
+        self.send(action=replay.click)
+        expect(self.field("q")).to_have_value("harvest")
+        expect(self.result).to_contain_text("Harvest Network")
+        self.page.keyboard.press("Control+k")
+        actions.get_by_role("button", name="History", exact=True).click()
+        expect(self.field("panel").get_by_role("button", name="Edit", exact=True)).to_have_count(2)
+        self.page.keyboard.press("Escape")
+        self.import_curl(f"curl '{ECHO}/echo' --data-raw fruit")
+        self.send(ECHO + "/echo", method="POST", reply={"json": {"ok": True}})
+        expect(replay).to_be_disabled()
+        self.assertEqual(len(self.calls), 3)
+
     def test_saved_and_delete_undo(self):
         self.open()
         self.field("q").fill("apples")
@@ -546,6 +571,50 @@ class Playground(unittest.TestCase):
         request = self.send(OTHER + "/next", method="POST", reply={"json": {"ok": True}})
         self.assertEqual(request.post_data_json, {"fruit": "pear"})
 
+    def test_mixed_edits_preserve_unfinished_drafts(self):
+        self.open()
+        self.import_curl(f"""curl '{ECHO}/echo' --json '{{"fruit":"pear"}}'""")
+        body, path = self.field("body"), self.field("path")
+        for draft in ('{"fruit":', "x" * 65537):
+            body.fill(draft)
+            body.press("Tab")
+            expect(path).to_be_disabled()
+            expect(self.field("origin")).to_be_disabled()
+            expect(self.field("auth")).to_be_disabled()
+            for name in ("Run", "Save", "Copy Python"):
+                expect(self.button(name)).to_be_disabled()
+            body.press("Control+Enter")
+            self.settle()
+            self.assertEqual(body.input_value(), draft)
+            body.fill('{"fruit":"kiwi"}')
+            body.press("Tab")
+            expect(path).to_be_enabled()
+        path.fill("/echo?q=seed")
+        expect(body).to_be_disabled()
+        self.page.keyboard.press("Control+k")
+        actions = self.field("panel").locator(".pg-quick-actions")
+        for label in ("Run", "Save"):
+            expect(actions.get_by_role("button", name=label, exact=True)).to_be_disabled()
+        self.page.keyboard.press("Escape")
+        expect(path).to_have_value("/echo?q=seed")
+        path.fill("/corrected")
+        expect(body).to_be_enabled()
+        for label, field, draft in (("JSON", "json", '{"method":'), ("cURL", "curl", "curl ")):
+            self.button(label).click()
+            self.field(field).fill(draft)
+            self.button("Form").click()
+            expect(path).to_be_disabled()
+            expect(body).to_be_disabled()
+            expect(self.button("Run")).to_be_disabled()
+            self.button(label).click()
+            expect(self.field(field)).to_have_value(draft)
+            self.button("Restore valid request").click()
+            self.button("Form").click()
+            expect(path).to_be_enabled()
+        self.assertEqual(self.calls, [])
+        request = self.send(ECHO + "/corrected", method="POST", reply={"json": {"ok": True}})
+        self.assertEqual(request.post_data_json, {"fruit": "kiwi"})
+
     def test_body_limits_and_media_type(self):
         self.open()
         self.import_curl(f"curl '{ECHO}/echo' -H 'Content-Type: text/plain' --data-raw initial")
@@ -553,6 +622,7 @@ class Playground(unittest.TestCase):
         body.fill("x" * 65537)
         body.press("Tab")
         self.assertEqual(body.evaluate("el => el.value.length"), 65537)
+        expect(self.field("path")).to_be_disabled()
         for name in ("Run", "Save", "Copy Python"):
             expect(self.button(name)).to_be_disabled()
         body.press("Control+Enter")
@@ -663,6 +733,46 @@ class Playground(unittest.TestCase):
         self.assertEqual(len(self.calls), 1)
         self.send()
         expect(self.result.get_by_role("status")).to_contain_text("200")
+
+    def test_rate_limit_shared_between_url_import_and_run(self):
+        spec = ECHO + "/openapi.json"
+        limited = {"status": 429, "json": {"error": "Please wait"},
+                   "headers": {"Retry-After": "120", "Access-Control-Expose-Headers": "Retry-After"}}
+        for import_first in (False, True):
+            with self.subTest(import_first=import_first):
+                self.open()
+                self.page.clock.install()
+                self.import_curl(f"curl '{ECHO}/fruit'")
+                if not import_first:
+                    self.send(ECHO + "/fruit", reply=limited)
+                    expect(self.result).to_contain_text("429")
+                self.begin_import("URL").fill(spec)
+                load = self.button("Load OpenAPI")
+                if import_first:
+                    self.send(spec, action=load.click, reply=limited)
+                else:
+                    load.click()
+                expect(self.field("panel").get_by_role("alert")).to_contain_text("Wait for the retry timer")
+                self.page.keyboard.press("Escape")
+                self.page.clock.fast_forward(61000)
+                expect(self.button("Run")).to_be_disabled()
+                self.page.keyboard.press("Control+Enter")
+                self.settle()
+                self.assertEqual(len(self.calls), 1)
+                self.field("origin").fill(OTHER)
+                self.send(OTHER + "/fruit", reply={"json": {"ok": True}})
+                self.field("origin").fill(ECHO)
+                expect(self.button("Run")).to_be_disabled()
+                self.page.clock.fast_forward(61000)
+                expect(self.button("Run")).to_be_enabled()
+                self.assertEqual(len(self.calls), 2)
+                if import_first:
+                    self.send(ECHO + "/fruit", reply={"json": {"ok": True}})
+                else:
+                    self.begin_import("URL").fill(spec)
+                    self.send(spec, action=load.click, reply={"json": json.loads(SPEC_JSON)})
+                    expect(self.field("body-type")).to_have_value("json")
+                self.assertEqual(len(self.calls), 3)
 
     def test_offline_and_cors(self):
         self.open()

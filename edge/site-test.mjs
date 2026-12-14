@@ -56,6 +56,11 @@ assert.match((await visit("/playground")).headers.get("Content-Security-Policy")
 assert.match((await visit("/playground")).headers.get("Link"), /https:\/\/api.yople.org\/openapi.json/);
 assert(!((await visit("/")).headers.get("Content-Security-Policy").includes("connect-src https:")));
 
+for (const route of ["/RU/AGENTS", "/RU/PLAYGROUND"]) {
+  const response = await visit(route);
+  assert.equal(response.status,308);
+  assert.equal(response.headers.get("Location"),host+route.toLowerCase());
+}
 const detail = "/workflows/seed-to-news-draft";
 for (const [accept, format] of [
   ["text/markdown", "md"],

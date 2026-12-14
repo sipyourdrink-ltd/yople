@@ -139,17 +139,34 @@ export const operations = catalog(spec,"yople");
 export function makeRequest(op, overrides = {}) {
   const request = {...blankRequest(), source:op.source, operationId:op.id, method:op.method,
     origin:op.origin, path:op.path, bodyType:op.bodyType, auth:{...op.auth}};
+  // Prefer the request MIME type if only one slot is free. A declared header
+  // owns its slot even when optional and currently blank in the editor.
+  const defaults = new Map();
+  if (op.contentType) defaults.set("content-type",{name:"Content-Type",value:op.contentType});
+  if (op.mediaTypes.includes("application/json")) defaults.set("accept",{name:"Accept",value:"application/json"});
+  let headerCount = 0;
   for (const p of op.parameters) {
-    const value = String(p.schema.default ?? "");
+    const header = p.in === "header";
+    const name = header ? p.name.toLowerCase() : p.name;
+    const fallback = header ? defaults.get(name)?.value : undefined;
+    if (header) {
+      headerCount++;
+      defaults.delete(name);
+    }
+    const value = String(p.schema.default ?? fallback ?? "");
+    const isKey = op.auth.type === "apiKey" && p.in === op.auth.in &&
+      name === (header ? op.auth.name.toLowerCase() : op.auth.name);
     if (p.in === "path") {
       request.pathParams = {...request.pathParams,[p.name]:value};
-    } else if ((p.required || value) && !(op.auth.type === "apiKey" && p.name === op.auth.name && p.in === op.auth.in)) {
+    } else if ((p.required || value) && !isKey) {
       request[p.in === "header" ? "headers" : "query"].push({name:p.name,value});
     }
   }
-  if (op.mediaTypes.includes("application/json") && !request.headers.some(p => p.name.toLowerCase() === "accept"))
-    request.headers.push({name:"Accept",value:"application/json"});
-  if (op.contentType) request.headers.push({name:"Content-Type",value:op.contentType});
+  for (const entry of defaults.values()) {
+    if (headerCount >= LIMITS.fields) break;
+    request.headers.push(entry);
+    headerCount++;
+  }
   return {...request,...overrides};
 }
 

@@ -169,6 +169,60 @@ test("Retry-After blocks only the affected origin and never schedules a retry",a
   assert.equal(get(fallback.pg).retryAt,Date.now()+60_000);
 });
 
+for (const status of [429,503]) {
+  for (const importFirst of [false,true]) {
+    const direction = importFirst ? "OpenAPI import to Run" : "Run to OpenAPI import";
+    test(status + " shares Retry-After from " + direction + " for that origin only",async t => {
+      const now = Date.UTC(2026,0,1);
+      t.mock.timers.enable({apis:["Date"],now});
+      const until = now + 120_000;
+      const retry = status === 429 ? "120" : new Date(until).toUTCString();
+      const {pg,calls} = harness(n => n === 1
+        ? new Response(null,{status,headers:{"Retry-After":retry}})
+        : json({openapi:"3.1.0",paths:{"/ready":{get:{}}}}));
+      const load = () => pg.importUrl("https://API.YOPLE.ORG:443/openapi.json");
+      if (importFirst) {
+        assert.equal(await load(),false);
+        assert.match(get(pg).error,/retry timer/);
+        assert.equal(get(pg).history.length,0);
+      } else {
+        assert.ok(await pg.run());
+        assert.equal(get(pg).response.status,status);
+      }
+      assert.equal(get(pg).retryAt,until);
+      assert.equal(await (importFirst ? pg.run() : load()),false);
+      assert.equal(calls.length,1);
+      assert.match(get(pg).error,/retry timer/);
+      if (!importFirst) assert.equal(get(pg).response.status,status);
+      pg.replace(synthetic());
+      assert.equal(get(pg).retryAt,0);
+      assert.ok(await pg.run());
+      assert.equal(calls[1].url,origin + "/");
+      assert.equal(await load(),false);
+      pg.replace(example());
+      assert.equal(get(pg).retryAt,until);
+      t.mock.timers.tick(120_001);
+      assert.equal(calls.length,2);
+      assert.ok(await (importFirst ? pg.run() : load()));
+      assert.equal(calls.length,3);
+      assert.equal(get(pg).retryAt,0);
+    });
+  }
+}
+
+test("a late cancelled OpenAPI response cannot start a new cooldown",async () => {
+  const late = Promise.withResolvers();
+  const {pg,calls} = harness(n => n === 1 ? late.promise : json(sample()));
+  const pending = pg.importUrl(api + "/openapi.json");
+  pg.cancel();
+  assert.ok(calls[0].signal.aborted);
+  late.resolve(new Response(null,{status:429,headers:{"Retry-After":"120"}}));
+  assert.equal(await pending,false);
+  assert.equal(get(pg).retryAt,0);
+  assert.ok(await pg.run());
+  assert.equal(calls.length,2);
+});
+
 test("edits, cancellation, timeout and a failed transport leave no stale completion",async () => {
   for (const edit of [false,true]) {
     const delayed = Promise.withResolvers();
@@ -257,6 +311,49 @@ test("OpenAPI JSON and YAML import resolve local parameters and authenticate onl
   assert.equal(calls[0].headers.get("Content-Type"),"application/json");
   assert.equal(calls[0].body,'{"tree":"apple"}');
   assert.equal(calls[0].method,"POST");
+});
+
+const headerParameter = (name,value) => ({name,in:"header",required:true,schema:{type:"string",default:value}});
+function importHeaders(pg,parameters,contentType) {
+  const operation = {parameters,responses:{200:{content:{"application/json":{}}}}};
+  if (contentType) operation.requestBody = {content:{[contentType]:{}}};
+  const paths = {"/fruit":{[contentType ? "post" : "get"]:operation}};
+  assert.ok(pg.importSpec(JSON.stringify({openapi:"3.1.0",servers:[{url:origin}],paths})),get(pg).error);
+  return get(pg).request.headers;
+}
+
+test("OpenAPI media defaults fill missing headers once and preserve explicit values regardless of case",async () => {
+  for (const type of ["application/vnd.fruit+json",undefined]) {
+    const {pg,calls} = harness();
+    const headers = importHeaders(pg,[headerParameter("content-TYPE",type),
+      headerParameter("aCCePt","text/plain")],"application/json");
+    assert.equal(headers.length,2);
+    pg.patch({body:'{"fruit":"plum"}'});
+    assert.ok(await pg.run(),get(pg).errors.join(" "));
+    assert.equal(calls[0].headers.get("Content-Type"),type ?? "application/json");
+    assert.equal(calls[0].headers.get("Accept"),"text/plain");
+  }
+});
+
+test("all 64 header slots remain usable and a single spare slot prioritizes the request MIME type",async () => {
+  const parameters = Array.from({length:64},(_,i) => headerParameter("X-Field-" + i,String(i)));
+  const {pg,calls} = harness();
+  const headers = importHeaders(pg,parameters);
+  assert.equal(headers.length,64);
+  assert.ok(await pg.run());
+  assert.equal(calls[0].headers.get("X-Field-63"),"63");
+  assert.equal(calls[0].headers.has("Accept"),false);
+  const mime = "application/vnd.fruit+json";
+  assert.equal(importHeaders(pg,parameters.slice(0,-1),mime).length,64);
+  pg.patch({body:"{}"});
+  assert.ok(await pg.run());
+  assert.equal(calls[1].headers.get("Content-Type"),mime);
+  assert.equal(calls[1].headers.has("Accept"),false);
+  const optional = parameters.map(({name}) => ({name,in:"header",schema:{type:"string"}}));
+  const draft = importHeaders(pg,optional);
+  assert.ok(pg.patch({headers:[...draft,...headers]}));
+  assert.ok(await pg.run());
+  assert.equal(calls[2].headers.get("X-Field-63"),"63");
 });
 
 test("URL import fetches only the description and verifies inclusive document limits",async () => {

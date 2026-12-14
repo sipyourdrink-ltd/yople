@@ -26,3 +26,10 @@ test('origin errors are bounded and do not produce cached success',async t=>{
  globalThis.fetch=async()=>{throw new Error('offline');};
  const offline=await playground(req());assert.equal(offline.status,503);assert.match(await offline.text(),/\/v1/);
 });
+
+test('API browser sitemap lists canonical locales without network calls',async t=>{
+ t.mock.method(globalThis,'fetch',()=>{throw Error('No network for fixed sitemap');});
+ const xml=await playground(req('/sitemap.xml'));assert.equal(xml.status,200);assert.match(xml.headers.get('Content-Type'),/application\/xml/);
+ const text=await xml.text();assert.equal((text.match(/<loc>/g)||[]).length,4);assert(text.includes('https://api.yople.org/zh-hans/'));
+ const robots=await playground(req('/robots.txt'));assert.match(await robots.text(),/Sitemap: https:\/\/api.yople.org\/sitemap.xml/);
+});

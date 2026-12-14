@@ -31,7 +31,8 @@ function pageFor(path) {
   const localized = /^\/(ru|zh-hans|hi)(\/(?:agents|playground))?$/i.exec(clean);
   if (localized) {
     const prefix = localized[1].toLowerCase();
-    return localized[2] ? ["/" + prefix + localized[2], prefix + localized[2] + ".html"] :
+    const suffix = localized[2]?.toLowerCase();
+    return suffix ? ["/" + prefix + suffix, prefix + suffix + ".html"] :
       ["/" + prefix + "/", prefix + "/index.html"];
   }
   if (pages.has(clean)) return [clean, pages.get(clean)];
