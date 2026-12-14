@@ -83,24 +83,31 @@ The Worker maps clean public URLs to the physical Pages files. The ZIP keeps ord
 
 ## Build the portable reader separately
 
-Use Python 3.12. Building the reader requires only its standard library. The HTTP tests use Node.js 24.
+From the root of a source checkout, build and verify the reader using only the Python 3.12 standard library. This replaces any existing `dist/` directory.
 
 ```sh
 python -B scripts/build.py
 python -B scripts/verify_dist.py
-python -B -m unittest discover -s tests -v
-node edge/site-test.mjs
-node edge/test.mjs dist
 ```
 
-Open `dist/index.html` or serve the directory locally with `python -m http.server 8000 --bind 127.0.0.1 --directory dist`. To run the extra local MCP checks from a source checkout, use a fresh virtual environment.
+Open `dist/index.html` or serve the directory locally with `python -m http.server 8000 --bind 127.0.0.1 --directory dist`.
+
+For the full Python test suite and local MCP checks, install the test dependencies in a fresh virtual environment. Run these checks while `dist/` contains the portable reader.
 
 ```sh
 python -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements-test.txt
+python -B -m unittest discover -s tests -v
 python -B dist/verify.py --mcp
 python -B dist/smoke_mcp.py
+```
+
+With Node.js 24, you can also run the HTTP tests against built-in fixtures. To test the full catalog, follow the hosted site instructions above. The Astro build generates the search index that `npm test` reads from `dist/summaries/catalog.search.json`.
+
+```sh
+node edge/site-test.mjs
+node edge/test.mjs
 ```
 
 This edition combines a pinned Bernstein org-kit snapshot with original Yople pilots and organizations. Upstream code and executable plugins stay in [bernstein-addons](https://github.com/sipyourdrink-ltd/bernstein-addons). The library packages reference material only. See [operations](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/operations.md), [contributing](https://github.com/sipyourdrink-ltd/yople/blob/main/CONTRIBUTING.md), [private reporting](https://github.com/sipyourdrink-ltd/yople/blob/main/SECURITY.md) and [site terms](https://yople.org/terms).
