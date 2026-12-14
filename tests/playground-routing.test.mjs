@@ -30,6 +30,10 @@ test('origin errors are bounded and do not produce cached success',async t=>{
 test('API browser sitemap lists canonical locales without network calls',async t=>{
  t.mock.method(globalThis,'fetch',()=>{throw Error('No network for fixed sitemap');});
  const xml=await playground(req('/sitemap.xml'));assert.equal(xml.status,200);assert.match(xml.headers.get('Content-Type'),/application\/xml/);
- const text=await xml.text();assert.equal((text.match(/<loc>/g)||[]).length,4);assert(text.includes('https://api.yople.org/zh-hans/'));
- const robots=await playground(req('/robots.txt'));assert.match(await robots.text(),/Sitemap: https:\/\/api.yople.org\/sitemap.xml/);
+ const text=await xml.text();
+ assert.deepEqual([...text.matchAll(/<loc>([^<]*)<\/loc>/g)].map(match=>match[1]),[
+  'https://api.yople.org/','https://api.yople.org/ru/','https://api.yople.org/zh-hans/','https://api.yople.org/hi/'
+ ]);
+ const robots=await playground(req('/robots.txt'));
+ assert.equal(await robots.text(),'User-agent: *\nAllow: /\nDisallow: /v1/\nSitemap: https://api.yople.org/sitemap.xml\n');
 });

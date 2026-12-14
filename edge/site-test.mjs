@@ -53,7 +53,8 @@ for (const [clean, file, aliases] of routes) {
 }
 
 assert.match((await visit("/playground")).headers.get("Content-Security-Policy"), /connect-src https:/);
-assert.match((await visit("/playground")).headers.get("Link"), /https:\/\/api.yople.org\/openapi.json/);
+assert.equal((await visit("/playground")).headers.get("Link"),
+  '<https://yople.org/.well-known/api-catalog>; rel="api-catalog", <https://api.yople.org/openapi.json>; rel="service-desc"; type="application/json"');
 assert(!((await visit("/")).headers.get("Content-Security-Policy").includes("connect-src https:")));
 
 for (const route of ["/RU/AGENTS", "/RU/PLAYGROUND"]) {
