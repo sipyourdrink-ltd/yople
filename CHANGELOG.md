@@ -1,5 +1,10 @@
 # What’s new in Yople
 
+## v1.3.1 · 14 December 2026
+
+- **Find the same records online and offline.** The portable MCP `search_library` now follows the website and hosted API's search rules, including exact IDs, prefixes, language aliases and explicitly labeled fallback matches. Responses include the catalog snapshot. For example, a graph search for `harvest` selects Harvest Network consistently.
+- **Keep the offline path self-contained.** The adapter continues to run with Python and the existing MCP dependency. Cross-runtime regression checks compare the actual offline adapter with the hosted search implementation. The separate legacy `search_workflows` ranking and its published regression examples retain their existing contract.
+
 ## v1.3.0 · 14 December 2026
 
 - **Bring Yople into a compatible agent client.** The [portable Agent Plugins package](https://yople.org/yople-agent-plugin.zip) combines the existing read-only hosted MCP connection with a small skill: find a relevant workflow, read its sources and graph, then open or copy it. Installation does not run a workflow or start a second catalog service.
