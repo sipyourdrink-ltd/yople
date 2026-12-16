@@ -42,7 +42,7 @@ def verify():
             if group == "workflows":
                 ensure(record["id"] == row["id"], "Workflow ID mismatch")
                 cards[row["id"]] = record
-    ensure(len(found) == 1736 and len(cards) == 817, "Wrong snapshot size")
+    ensure(len(found) == 2120 and len(cards) == 1009, "Wrong snapshot size")
     library = read("library.json")
     records = library["records"]
     encoded = json.dumps(records, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
@@ -84,9 +84,11 @@ async def client_test(cards):
             rows = read(pilot)
             # Corpus frequencies change with new records. Keep original relevance labels.
             previous = read("community/stdio.json")[pilot]
-            ranking = read("applied/stdio.json")[pilot]
-            ensure(len(rows) == len(ranking) == len(previous) == 24, "Incomplete pilot")
-            for x, expected, old in zip(rows, ranking, previous):
+            applied = read("applied/stdio.json")[pilot]
+            ranking = read("fieldguide/stdio.json")[pilot]
+            ensure(len(rows) == len(ranking) == len(previous) == len(applied) == 24, "Incomplete pilot")
+            for x, expected, old, prior in zip(rows, ranking, previous, applied):
+                ensure(x["id"] not in prior or x["id"] in expected, "Lost applied hit")
                 ensure(x["id"] not in old or x["id"] in expected, "Lost community hit")
                 ensure(x["id"] not in x["mcp"] or x["id"] in expected, "Lost pilot hit")
                 result = await session.call_tool(

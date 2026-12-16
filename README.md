@@ -2,7 +2,7 @@
 
 **Your people. Human or otherwise.**
 
-An open library of **817 workflows, 51 roles, 17 operating procedures and 829 scenarios** across **32 departments**. Pick a task, see who owns each step, check what should stop the work and try a fictional case before giving it to a team. Use one file, keep a complete offline copy or connect an AI client.
+An open library of **1009 workflows, 51 roles, 17 operating procedures and 1021 scenarios** across **32 departments**. Pick a task, see who owns each step, check what should stop the work and try a fictional case before giving it to a team. Use one file, keep a complete offline copy or connect an AI client.
 
 [Browse Yople](https://yople.org/) · [Documentation](https://docs.yople.org/) · [Public API](https://api.yople.org/) · [Download ZIP](https://yople.org/yople.zip) · [API & MCP](https://yople.org/agents) · [Source and credits](ATTRIBUTION.md)
 
@@ -15,6 +15,8 @@ For an assistant, install the [Yople agent plugin](https://yople.org/yople-agent
 Try asking your assistant to find the Harvest Network graph, identify the first parallel steps, name the expected evidence and stop before the first review. No installation is needed for clients that can read the [public library](https://yople.org/library.json). The [ten pilot workflows](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/pilot.md) include paired synthetic checks.
 
 The [second practice collection](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/practice.md) adds ten exercises with 22 reproducible outcomes. Try [identifier loss](https://yople.org/workflows/identifier-roundtrip-loss). Compare the [fictional records](https://yople.org/practice/identifier-roundtrip-loss.json) before and after a spreadsheet import. Can you find the two distinct identifiers that now look identical?
+
+The [AI field guide](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/fieldguide.md) adds 192 tasks in spreadsheet review, software maintenance, localization, teaching, research and logistics. Each has a fictional case, a stopping condition and a separate answer with a limit on what the result establishes.
 
 The [AI exercises](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/applied.md) cover 400 decisions in model evaluation, data preparation, retrieval, serving, oversight, media and agent coordination. The [agent governance collection](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/governance.md) adds 24 paired cases. Try [a disputed crate move](https://yople.org/workflows/disputed-crate-commit) and change one operation ID. Does the evidence still support the same conclusion?
 

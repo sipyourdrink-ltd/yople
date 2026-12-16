@@ -2,10 +2,11 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { rolldown } from "rolldown";
-import { collections } from "./schema.mjs";
+import { collections, maxOffset } from "./schema.mjs";
 
 const read = path => readFileSync(path, "utf8");
 const { records, snapshot } = JSON.parse(read("dist/library.json"));
+if (records.length > maxOffset + 1) throw Error("Catalog exceeds the public pagination range");
 const portable = JSON.parse(read("dist/exports/v1/context.json"));
 if (portable.schema_version !== 1 || portable.snapshot !== snapshot) throw Error("Portable context differs from catalog");
 const seen = new Set();

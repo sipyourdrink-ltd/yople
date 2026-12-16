@@ -10,8 +10,9 @@ const array = items => ({type:"array", items});
 const object = properties => ({type:"object", required:Object.keys(properties), properties});
 const ref = name => ({$ref:"#/components/schemas/"+name});
 const param = (name,schema) => ({name,in:"query",schema});
+export const maxOffset = 9999;
 const filters = [param("q",{type:"string",maxLength:120}),param("limit",{type:"integer",default:10,minimum:1,maximum:25}),
-  param("offset",{type:"integer",default:0,minimum:0,maximum:1000})];
+  param("offset",{type:"integer",default:0,minimum:0,maximum:maxOffset})];
 const id = [{name:"id",required:true,in:"path",description:"Exact catalog ID, including SOP capitalization",schema:string}];
 const core = {id:string,kind,url:{type:"string",format:"uri"},sha256:string};
 const record = {...core,data:{type:"object"}};

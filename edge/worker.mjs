@@ -129,7 +129,8 @@ const frozen = SNAPSHOT && workflowSearch(validate(SNAPSHOT.workflows));
 const frozenLibrary = SNAPSHOT && createSearch(SNAPSHOT.records, SNAPSHOT.workflows);
 // The search summary contains both indexes and their search terms.
 function catalogLimit(path) {
-  return path === "summaries/catalog.search.json" ? 1048576 : 524288;
+  if (path === "summaries/catalog.search.json") return 1572864;
+  return path === "index.json" ? 1048576 : 524288;
 }
 async function libraryRequest(base, name, args) {
   const path = name === "search_library" ? "summaries/catalog.search.json" : "library.json";

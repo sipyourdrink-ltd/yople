@@ -85,7 +85,7 @@ test("strict Worker constraints reject invalid values and preserve explicit zero
   for (const query of [
     [pair("q","a".repeat(121))], [pair("q","🌾".repeat(61))], [pair("kind","graphs")],
     ...["0","01","26","-0","1.2"].map(v => [pair("limit",v)]),
-    ...["-0","+2","00","1001"].map(v => [pair("offset",v)]),
+    ...["-0","+2","00","10000"].map(v => [pair("offset",v)]),
     [pair("q",""),pair("q","duplicate")],[pair("unknown","x")]
   ]) {
     pg.replace({...example(),query});
@@ -95,9 +95,9 @@ test("strict Worker constraints reject invalid values and preserve explicit zero
   assert.equal(calls.length,0);
   pg.replace({...example(),query:[pair("q","a&b / אור"),pair("limit","25"),pair("offset","0")]});
   assert.equal(get(pg).url,api + "/v1/search?q=a%26b+%2F+%D7%90%D7%95%D7%A8&limit=25&offset=0");
-  pg.replace({...example(),query:[pair("q","🌾".repeat(60)),pair("limit","1"),pair("offset","1000")]});
+  pg.replace({...example(),query:[pair("q","🌾".repeat(60)),pair("limit","1"),pair("offset","9999")]});
   assert.deepEqual(get(pg).errors,[]);
-  pg.patch({query:[pair("q","orchard"),pair("limit","5"),pair("offset","1000")]});
+  pg.patch({query:[pair("q","orchard"),pair("limit","5"),pair("offset","9999")]});
   assert.ok(get(pg).url.endsWith("&offset=0"));
 });
 

@@ -2,7 +2,7 @@ import { keywords } from "../shared/fields.mjs";
 import { createSearch } from "../shared/search.mjs";
 import { Router } from "itty-router";
 import catalog from "../build/catalog.json";
-import { collections, spec } from "./schema.mjs";
+import { collections, maxOffset, spec } from "./schema.mjs";
 import { playground } from "./playground.mjs";
 import { usageRequest, nativeUsage } from "../edge/usage.mjs";
 import { portableEnvelope, portableMime, renderPortable } from "../shared/portable.mjs";
@@ -72,12 +72,12 @@ function page(req, fixedKind) {
   const {q="", kind=fixedKind, limit="10", offset="0"} = req.query;
   if ((kind !== undefined && !Object.values(collections).includes(kind)) ||
       q.length > 120 || !/^[1-9]\d?$/.test(limit) || +limit>25 ||
-      !/^(0|[1-9]\d{0,3})$/.test(offset) || +offset>1000)
-    return fail(req,400,"Use a singular kind, q up to 120 characters, limit 1–25 and offset 0–1000.");
+      !/^(0|[1-9]\d{0,3})$/.test(offset) || +offset>maxOffset)
+    return fail(req,400,`Use a singular kind, q up to 120 characters, limit 1–25 and offset 0–${maxOffset}.`);
   const {rows:result, fallback} = searchCatalog(q, row => !kind || row.kind === kind);
   const end = +offset + +limit;
   return send(req,{items:result.slice(+offset,end),total:result.length,fallback,
-    limit:+limit,offset:+offset,next_offset:end<result.length && end<=1000 ? end : null,snapshot});
+    limit:+limit,offset:+offset,next_offset:end<result.length ? end : null,snapshot});
 }
 function record({kind,id,url,sha256,data}) {
   return {kind,id,url,sha256,data};

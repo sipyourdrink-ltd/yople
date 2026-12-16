@@ -207,7 +207,7 @@ export type SearchCatalogParams = {
   limit?: number;
   /**
    * @minimum 0
-   * @maximum 1000
+   * @maximum 9999
    */
   offset?: number;
   kind?: SearchCatalogKind;
@@ -249,7 +249,7 @@ export type ListWorkflowsParams = {
   limit?: number;
   /**
    * @minimum 0
-   * @maximum 1000
+   * @maximum 9999
    */
   offset?: number;
 };
@@ -264,7 +264,7 @@ export type ListCompaniesParams = {
   limit?: number;
   /**
    * @minimum 0
-   * @maximum 1000
+   * @maximum 9999
    */
   offset?: number;
 };
@@ -279,7 +279,7 @@ export type ListGraphsParams = {
   limit?: number;
   /**
    * @minimum 0
-   * @maximum 1000
+   * @maximum 9999
    */
   offset?: number;
 };
@@ -294,7 +294,7 @@ export type ListEnterprisesParams = {
   limit?: number;
   /**
    * @minimum 0
-   * @maximum 1000
+   * @maximum 9999
    */
   offset?: number;
 };
@@ -309,7 +309,7 @@ export type ListRolesParams = {
   limit?: number;
   /**
    * @minimum 0
-   * @maximum 1000
+   * @maximum 9999
    */
   offset?: number;
 };
@@ -324,7 +324,7 @@ export type ListSopsParams = {
   limit?: number;
   /**
    * @minimum 0
-   * @maximum 1000
+   * @maximum 9999
    */
   offset?: number;
 };

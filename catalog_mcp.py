@@ -219,6 +219,9 @@ FREQUENCY = Counter(term for row in TERMS.values() for term in row)
 RELATED_TERMS = (
     "translation translator translated translate",
     "quote quoted quotation",
+    "hedge hedges qualifier caveat",
+    "rider riders passenger passengers",
+    "protocol preregistration preregistered",
     "timeout timed time times",
     "retrieval retrieve retrieved",
     "assistant chatbot",
