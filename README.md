@@ -1,5 +1,7 @@
 # Yople.
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-sipyourdrink-ltd-yople-f3ee838c/badge.svg)](https://www.tensorblock.co/mcp/servers/github-sipyourdrink-ltd-yople-f3ee838c)
+
 **Your people. Human or otherwise.**
 
 An open library of **390 workflows, 51 roles, 17 operating procedures and 402 scenarios** across **32 departments**. Pick a task, see who owns each step, check what should stop the work and try a fictional case before giving it to a team. Use one file, keep a complete offline copy or connect an AI client.
