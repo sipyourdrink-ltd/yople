@@ -240,13 +240,11 @@ NOISE = _terms("any would actually each")
 def search_workflows(query: str, limit: int = 3) -> dict[str, Any]:
     """Suggest up to three workflows by task, stage, title, topic or exact ID. Check applicability."""
     terms = _terms(query) - NOISE
-    # Keep alternate forms grouped by the source term. A word may contribute
-    # at most one expansion hit, never one score per spelling in its family.
-    related = {term: RELATED.get(term, frozenset()) - terms for term in terms}
+    related = set().union(*(RELATED.get(term, ()) for term in terms)) - terms
     return _rank(query, limit, terms, related)
 
 
-def _rank(query: str, limit: int, terms: set[str], related: dict[str, set[str]]) -> dict[str, Any]:
+def _rank(query: str, limit: int, terms: set[str], related: set[str]) -> dict[str, Any]:
     ranked = []
     for slug, entry in ENTRIES.items():
         weights = TERMS[slug]
@@ -255,15 +253,9 @@ def _rank(query: str, limit: int, terms: set[str], related: dict[str, set[str]])
             for w in sorted(terms & weights.keys())
         )
         score += sum(
-            max((
-                0.65 * weights[w] * math.log((len(ENTRIES) + 1) / (FREQUENCY[w] + 0.5))
-                for w in alternatives & weights.keys()
-            ), default=0.0)
-            for origin, alternatives in related.items() if origin not in weights
+            0.65 * weights[w] * math.log((len(ENTRIES) + 1) / (FREQUENCY[w] + 0.5))
+            for w in sorted(related & weights.keys())
         )
-        # Match breadth is primary for multiword tasks: one expanded family
-        # cannot outrank a card that matches every requested word directly.
-        directly_matched = len(terms & weights.keys())
         exact = query.strip().casefold() == slug
         if not exact and score <= 0:
             continue
@@ -274,7 +266,10 @@ def _rank(query: str, limit: int, terms: set[str], related: dict[str, set[str]])
             "department": item["department"],
             "kind": entry["kind"],
         }
-        ranked.append((not exact, -directly_matched, -score, slug, row))
+        # Prefer complete literal matches for multiword queries. Among partial
+        # matches keep term specificity, including the weight of rare words.
+        complete = len(terms) > 1 and terms <= weights.keys()
+        ranked.append((not exact, not complete, -score, slug, row))
     return {"rows": [row for *_, row in sorted(ranked)[: max(0, min(limit, 3))]]}
 
 
