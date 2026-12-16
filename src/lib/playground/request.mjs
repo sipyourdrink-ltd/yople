@@ -69,7 +69,7 @@ export function compile(request, op, secret = MASK, t = s => s) {
     });
     check(!/[{}]/.test(route) && !route.split("/").some(segment => /^\.{1,2}$/.test(segment.replace(/%2e/ig,"."))),
       "Use valid path placeholders and remove dot segments.");
-    const url = new URL(target.origin + route);
+    const url = httpsUrl(target.origin + route);
     for (const {name,value} of query) {
       check(name.trim(), "Enter a query parameter name.");
       if (source === "yople") {

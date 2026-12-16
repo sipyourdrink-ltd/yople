@@ -26,6 +26,7 @@ export function httpsUrl(input) {
   check(!url.username && !url.password && !input.split("/")[2].includes("@") &&
     /^[a-z\d.-]+\.[a-z][a-z\d-]*$/i.test(host) &&
     !/(?:^|\.)(?:localhost|local|internal|home|lan|arpa)$/i.test(host), message);
+  check(url.pathname !== "/__usage" || !["yople.org","docs.yople.org","api.yople.org"].includes(host), message);
   return url;
 }
 

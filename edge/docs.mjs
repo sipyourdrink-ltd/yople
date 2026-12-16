@@ -1,4 +1,5 @@
 // Serve only the published MkDocs pages and assets from the project's Pages mirror.
+import { usageRequest } from "./usage.mjs";
 const site = "https://docs.yople.org";
 const mirror = "https://sipyourdrink-ltd.github.io/yople/manual/";
 const pages = new Set(["index", "start", "agents", "offline", "compose", "readiness", "api", "records", "formats", "standards", "verification"]);
@@ -40,10 +41,11 @@ function fail(code, message, headers = {}) {
 }
 
 export default {
-  async fetch(request) {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    if (url.pathname === "/__usage") return usageRequest(request,env,ctx,site);
     const head = request.method === "HEAD";
     if (!head && request.method !== "GET") return fail(405, null, { Allow: "GET, HEAD" });
-    const url = new URL(request.url);
     const route = locate(url.pathname);
     if (!route) return fail(404, head ? null : "Page not found. See " + site + "/");
     if (url.origin !== site || url.pathname !== route.path)

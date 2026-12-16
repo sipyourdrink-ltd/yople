@@ -151,7 +151,7 @@ jobs:
           mkdir "$RUNNER_TEMP/yople-workers"
           cp build/api.mjs "$RUNNER_TEMP/yople-workers/yople-api.mjs"
           node edge/bundle.mjs --origin > "$RUNNER_TEMP/yople-workers/yople.mjs"
-          cp edge/docs.mjs "$RUNNER_TEMP/yople-workers/yople-docs.mjs"
+          node edge/bundle.mjs --docs > "$RUNNER_TEMP/yople-workers/yople-docs.mjs"
           node --check "$RUNNER_TEMP/yople-workers/yople-api.mjs"
           node --check "$RUNNER_TEMP/yople-workers/yople.mjs"
           node --check "$RUNNER_TEMP/yople-workers/yople-docs.mjs"

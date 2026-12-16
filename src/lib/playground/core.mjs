@@ -198,7 +198,7 @@ export function createPlayground({
     }
   }
 
-  function run(expectedSnapshot) {
+  function run(expectedSnapshot, onPublicRun) {
     const {request:r,errors,url} = state;
     if (errors.length) { publish({error:errors[0]}); return false; }
     const op = currentOperation(r);
@@ -224,7 +224,12 @@ export function createPlayground({
         patch({query:page(r,0)});
         return publish({history,error:t("The catalog changed. Restart at the first page.")},true);
       }
-      return publish({running:false,response,history},true);
+      const done = publish({running:false,response,history},true);
+      // Only a direct Run supplies the callback. It receives no request or result data.
+      if (onPublicRun && r.source === "yople" && op?.origin === "https://api.yople.org" &&
+          !["/v1","/v1/health"].includes(op.path) && response.status === 200 && !response.parseError)
+        void Promise.resolve().then(() => onPublicRun()).catch(() => {});
+      return done;
     });
   }
 
@@ -252,7 +257,7 @@ export function createPlayground({
     save:name => attempt(() => save(name)),
     remove, restore:id => attempt(() => restore(id)),
     clearHistory:() => publish({history:[]},true),
-    run:async () => attempt(() => run()),
+    run:async onPublicRun => attempt(() => run(undefined,onPublicRun)),
     nextPage:async () => attempt(nextPage),
     cancel() {
       if (!active) return false;

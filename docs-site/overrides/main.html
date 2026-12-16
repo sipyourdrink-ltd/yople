@@ -9,10 +9,14 @@
 {% endblock %}
 {% block content %}
   {% if page and page.file and page.file.src_uri %}
+    <script type="module" src="{{ 'assets/usage-client.js' | url }}"></script>
     <div class="manual-meta">
       <a href="https://yople.org/">Yople library</a>
       <a href="{{ page.file.src_uri | url }}">View Markdown</a>
     </div>
   {% endif %}
   {{ super() }}
+  {% if page and page.file and page.file.src_uri %}
+    <div hidden data-usage-choice="docs"></div>
+  {% endif %}
 {% endblock %}

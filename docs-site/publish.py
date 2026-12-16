@@ -8,6 +8,9 @@ BASE = "https://docs.yople.org/"
 def on_post_build(config):
     root = Path(config.site_dir)
     source = Path(config.docs_dir)
+    shared = Path(__file__).resolve().parents[1] / "shared"
+    for script in ("usage-client.js", "usage-policy.js"):
+        (root / "assets" / script).write_bytes((shared / script).read_bytes())
     links = ["# Yople documentation", "",
              "> Public reference material for local drafts and human review.", "",
              "- [Library](https://yople.org/library.json)",

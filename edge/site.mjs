@@ -1,4 +1,5 @@
 import mcp from "./worker.mjs";
+import { usageRequest, nativeUsage } from "./usage.mjs";
 import { playgroundPolicy } from "../api/playground.mjs";
 
 const mirror = "https://sipyourdrink-ltd.github.io/yople/";
@@ -55,15 +56,18 @@ function prefersMarkdown(accept) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
+    if (path === "/__usage") return usageRequest(request,env,ctx,canonical);
     if (path.length > 240 || !/^\/[a-zA-Z0-9._/-]*$/.test(path) || path.includes("//") ||
         path.includes("..")) return short(404, "Unknown path");
     const [clean, file] = pageFor(path);
     if (url.hostname === "www.yople.org" || url.protocol !== "https:" || clean !== path)
       return Response.redirect(canonical + clean + url.search, 308);
-    if (path === "/mcp") return mcp.fetch(request, env);
+    if (path === "/mcp") return mcp.fetch(request, env, {
+      toolCompleted: name => nativeUsage(request,env,ctx,name)
+    });
     if (request.method === "OPTIONS") {
       return short(204, null, { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": allow, "Access-Control-Allow-Headers": "Accept, If-None-Match" });
     }

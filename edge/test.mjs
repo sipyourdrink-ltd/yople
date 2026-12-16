@@ -40,12 +40,12 @@ ${body}
 }
 let ready;
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, context) {
     ready ??= unpack("${encoded}").then(text => createMirror(JSON.parse(text))).catch(error => {
       ready = undefined;
       throw error;
     });
-    return (await ready).fetch(request, env);
+    return (await ready).fetch(request, env, context);
   }
 };
 `;

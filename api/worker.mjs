@@ -4,6 +4,7 @@ import { Router } from "itty-router";
 import catalog from "../build/catalog.json";
 import { collections, spec } from "./schema.mjs";
 import { playground } from "./playground.mjs";
+import { usageRequest, nativeUsage } from "../edge/usage.mjs";
 import { portableEnvelope, portableMime, renderPortable } from "../shared/portable.mjs";
 
 const { rows, snapshot } = catalog;
@@ -160,8 +161,9 @@ for(const [plural,kind] of Object.entries(collections)) {
 router.all("*",missing);
 
 export default {
-  async fetch(request,env) {
+  async fetch(request,env,ctx) {
     const url = new URL(request.url);
+    if (url.pathname === "/__usage") return usageRequest(request,env,ctx,"https://api.yople.org");
     const path = url.pathname.replace(/\/$/,"") || "/";
     const r = {url:request.url,headers:request.headers,head:request.method==="HEAD",
       method:"GET",path,search:url.search};
@@ -188,6 +190,10 @@ export default {
       if(!allowed.includes(key) || seen.has(key)) return fail(r,400,"Unknown or duplicate query parameter.");
       seen.add(key);
     }
-    return router.fetch(r);
+    const response = await router.fetch(r);
+    if (response.status === 200 && parts[1] === "v1" &&
+        (["search","export"].includes(parts[2]) || Object.hasOwn(collections,parts[2])))
+      nativeUsage(request,env,ctx);
+    return response;
   }
 };

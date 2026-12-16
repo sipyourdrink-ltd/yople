@@ -180,7 +180,7 @@ async function invoke(base, name, args) {
 }
 
 export default {
-  async fetch(request, env = {}) {
+  async fetch(request, env = {}, context) {
     const url = new URL(request.url);
     const h = request.headers;
     const origin = h.get("origin");
@@ -238,8 +238,11 @@ export default {
     const failed = text => success({ isError: true, content: [{ type: "text", text }] });
     try {
       const value = await invoke(env.YOPLE_SOURCE || SOURCE, name, args);
-      return value ? success({ structuredContent: value, content: [{ type: "text", text: JSON.stringify(value) }] })
-        : failed("Unknown catalog ID");
+      if (!value) return failed("Unknown catalog ID");
+      const result = success({ structuredContent: value, content: [{ type: "text", text: JSON.stringify(value) }] });
+      // Report only the tool name, after a complete successful result exists.
+      try { context?.toolCompleted?.(name); } catch {}
+      return result;
     } catch {
       return failed("Catalog unavailable or content integrity check failed.");
     }

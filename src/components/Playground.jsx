@@ -1,3 +1,4 @@
+import { usage } from "../../shared/usage-client.js";
 import { yopleUrl } from "../lib/playground/yople-url.mjs";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Bookmark, Play, Redo2, Square, Undo2 } from "lucide-react";
@@ -183,7 +184,7 @@ export default function Playground({ lang = "en" }) {
     if (pending && (!rawBody || !commitBody(pg, request, active.text, setBuffer))) return;
     if (pg.getSnapshot().errors.length) return;
     if (panel) finish();
-    pg.run();
+    pg.run(() => usage?.report("yople-playground-run"));
   }
 
   function paginate(first) {

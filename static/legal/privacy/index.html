@@ -20,12 +20,12 @@
     </nav>
   </header>
   <main>
-    <p class="meta">Yople · Updated <time datetime="2026-12-15">15 December 2026</time></p>
+    <p class="meta">Yople · Updated <time datetime="2026-12-16">16 December 2026</time></p>
     <h1>Privacy</h1>
     <p class="lead">Text you type into the catalog search box on yople.org stays on your device. A search through the public MCP service sends your query to a Cloudflare Worker.</p>
 
     <h2>Catalog search and downloads</h2>
-    <p>The catalog on <a href="https://yople.org/">yople.org</a> searches data already in your browser. Its search box does not send text to the public endpoint or to an AI model. The catalog code sets no cookies, stores no search history, uses no analytics and shows no ads.</p>
+    <p>The catalog on <a href="https://yople.org/">yople.org</a> searches data already in your browser. Its search box does not send text to the public endpoint or to an AI model. The catalog code sets no cookies, stores no search history and shows no ads.</p>
     <p>When you choose a language, the menu saves its code as <code>yople.language</code> in your browser’s local storage to mark your choice on later visits. To remove it, clear site data for yople.org. You can still switch languages if storage is blocked. When you open a translated page, the host receives the language in the page address, such as <code>/hi/</code> for Hindi.</p>
     <p>The enterprise builder prepares your draft in the current tab. Copy buttons write the displayed prompt, command or address to your clipboard only when you choose to copy. Pasting text into another service shares it with that service. Your browser can keep the selected workflow ID after the <code>#</code> in a link. Downloads stay on your device unless you or your software share or sync them. Use your device controls to clear history or remove files.</p>
     <p>The export panel’s Copy and Download controls on a hosted record page request its export file. The host receives the public record ID and selected format in that URL. The portable offline reader uses its packaged files. Copying an already displayed Playground response does not make another API request.</p>
@@ -46,6 +46,14 @@
 
     <h2>Local adapter and client settings</h2>
     <p>The optional local MCP adapter reads catalog files on your machine. It does not call the public endpoint. With either adapter, your AI client may send prompts, queries or results to its own provider and retain a conversation history. Check which tools the client can call automatically and what it shares.</p>
+
+    <h2>Optional usage counts</h2>
+    <p><strong>Collection is off by default and is currently disabled for ordinary use.</strong> The studio uses aggregate hosting request counts separately to check service availability and traffic. These counts can include automated requests. They do not establish how many people used a feature or installed a download.</p>
+    <p>If the studio enables optional counts, you can choose “Share optional Yople usage counts on this site” on that site. The choice starts off. The browser stores <code>yes</code> or <code>no</code> as <code>yople.usage.v1</code> in local storage for that origin only. Your choices on yople.org, docs.yople.org and api.yople.org are independent. Uncheck the box or clear that site’s data to stop future reports. Do Not Track, Global Privacy Control and unavailable preference storage prevent reporting. Changing your choice does not remove earlier counts.</p>
+    <p>The optional browser counts cover a catalog record page opening, a documentation page opening, a successful Run of a built-in public catalog operation in the Playground, and a click on the library ZIP link. A click does not confirm a download. Imported and custom operations, history replay, pagination, archive responses, offline files and the local MCP adapter send no usage reports.</p>
+    <p>With permission, the browser sends a separate POST to <code>/__usage</code> on the same site. Its only fields are <code>version</code> (1) and <code>event</code> (one fixed action name). The browser omits cookies and the referring address. Cloudflare handles the network request as described below. Browser permission is never added to API calls, saved requests, history or exported files.</p>
+    <p>Separate counts for successful public API operations and hosted MCP tools also remain off. They would require an explicit choice on each native client request. The MCP actions are search workflows, get a workflow, search the library, get a record and export a record. Errors, health checks, handshakes, discovery and tool lists are excluded.</p>
+    <p>For an allowed action, the Worker builds an event for the studio’s self-hosted Umami service to count use of each feature separately. It supplies the site registration, fixed hostname <code>yople.org</code>, fixed label <code>/usage</code>, action name and a tag that separates verification from regular counts. The IP and user-agent fields are fixed server values. The Worker does not copy your IP address, browser details, page address, record ID, query, fragment, referrer, input, output, documents, credentials, cookies or visitor identifiers into the event. It does not load a third-party tracker or record sessions. The service keeps events for 24 months and daily totals for at least 90 days.</p>
 
     <h2>Hosting and network records</h2>
     <p>Searches on api.yople.org send your keywords in the URL to Cloudflare. Use public terms only. URLs can appear in browser history and network logs. The API Worker serves a copy of the public catalog and uses the client IP for temporary rate limiting. It keeps no application logs. The documentation at docs.yople.org uses Cloudflare and GitHub Pages.</p>

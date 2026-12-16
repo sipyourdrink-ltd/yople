@@ -38,6 +38,7 @@ const build = siteBuild(process.env);
  </div></header>
  <main id="content" class="wrap" tabindex="-1"><slot/></main>
  <footer class="wrap colophon"><div><strong>Yople.</strong> {names.notice}
+ <div hidden data-usage-choice="playground"></div>
  {build && <div class="site-build"><a href={build.commit}>{names.build} <bdi dir="ltr">v{version} · {build.short}</bdi></a></div>}</div>
  <nav aria-label={names.privacy}><a href="https://yople.org/privacy">{names.privacy}</a><a href="/THIRD-PARTY.txt">{names.licenses}</a></nav></footer>
 <script>

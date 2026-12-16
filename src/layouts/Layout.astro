@@ -30,6 +30,7 @@ const page = {"@type":kind,"@id":canonical+"#page",url:canonical,inLanguage:cont
 const graph = [site,page];
 if(path === "/") graph.push({"@type":"Dataset",name:"Yople workflow library",description,url,license:"https://www.apache.org/licenses/LICENSE-2.0",distribution:[{"@type":"DataDownload",encodingFormat:"application/zip",contentUrl:root+"yople.zip"}]});
 const schema = JSON.stringify({"@context":"https://schema.org","@graph":graph}).replaceAll("<","\\u003c");
+const isRecord = /^\/(?:workflows|graphs|companies|enterprises|roles|sops)\/[a-z0-9-]+$/.test(path);
 const legal = ["/legal","/privacy","/terms","/attribution"].includes(path);
 const playgroundURL = languages[lang].prefix + "/playground";
 const menu = [[homeURL,nav.workflows],["/departments",nav.departments],["/companies",nav.companies],[agentsURL,nav.agents],[playgroundURL,{en:"Playground",ru:"Playground","zh-Hans":"API 试用",hi:"API आज़माएँ"}[lang]]];
@@ -86,6 +87,7 @@ const resources = [[playgroundURL,playgroundName],["/about",nav.about],["https:/
     <footer class="wrap colophon">
       <div>
         <strong>Yople.</strong> {nav.tag}
+        <div hidden data-usage-choice={isRecord ? "record" : "site"}></div>
         {build && <div class="site-build">
           <a href={build.commit} hreflang="en">{nav.build} <bdi dir="ltr">v{version} · {build.short}</bdi></a>
           <span aria-hidden="true">·</span>
@@ -102,5 +104,6 @@ const resources = [[playgroundURL,playgroundName],["/about",nav.about],["https:/
         <a href="https://github.com/sipyourdrink-ltd/yople">GitHub <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" style="vertical-align:middle"><path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="1.5"/></svg></a>
       </nav>}
     </footer>
+    <script>import "../../shared/usage-client.js";</script>
   </body>
 </html>
