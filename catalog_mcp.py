@@ -4,6 +4,7 @@ import hashlib
 import json
 import math
 import re
+import unicodedata
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -277,7 +278,13 @@ LEGACY_HAN_FRAGMENTS = {
 @SERVER.tool(annotations=READ_ONLY)
 def search_workflows(query: str, limit: int = 3) -> dict[str, Any]:
     """Suggest up to three workflows by task, stage, title, topic or exact ID. Check applicability."""
-    label = query.strip().casefold().strip('!?！？「」『』“”‘’.,，。:：;；()（）[]【】 ')
+    label = query.strip().casefold()
+    # Strip only outer Unicode punctuation. Inner text is never segmented,
+    # and Han matching remains restricted to the two curated phrases.
+    while label and unicodedata.category(label[0]).startswith("P"):
+        label = label[1:].lstrip()
+    while label and unicodedata.category(label[-1]).startswith("P"):
+        label = label[:-1].rstrip()
     legacy = LEGACY_DISPLAY_TITLES.get(label) or LEGACY_HAN_FRAGMENTS.get(label)
     if legacy in ENTRIES and isinstance(limit, int) and limit > 0:
         item = ENTRIES[legacy]["scenarios"][0]

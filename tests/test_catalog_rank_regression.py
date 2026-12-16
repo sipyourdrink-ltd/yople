@@ -74,6 +74,8 @@ class CatalogRankingTests(unittest.TestCase):
             "TRACE с checkpoint": "trace-historical-window",
             "共享套件？": "kit-handoff-review",
             "「共享套件」": "kit-handoff-review",
+            "《共享套件》": "kit-handoff-review",
+            "《美术课》": "reusable-session-packing",
             "美术课！": "reusable-session-packing",
         }
         queries = [*cases, "的打", "перевод с английского"]
