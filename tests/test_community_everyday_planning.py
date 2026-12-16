@@ -33,7 +33,7 @@ class Controls(unittest.TestCase):
         answers, keys = read("expected.json"), read("keys.json")
         cards, sources = read("workflows.json"), read("sources.json")
         self.assertEqual([card["id"] for card in cards], list(IDS))
-        self.assertEqual([card["locale"] for card in cards], ["en", "zh-Hans", "ru"])
+        self.assertEqual([card["locale"] for card in cards], ["en"] * len(IDS))
         for table in (CASES, answers, keys):
             self.assertEqual(set(table), set(IDS))
         for card, source in zip(cards, sources):

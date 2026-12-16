@@ -16,15 +16,15 @@ CATALOG = ROOT / "dist"
 EXPORTS = CATALOG / "exports/v1"
 SAMPLES = {
     "workflows/access-request-coverage": "en",
-    "workflows/kit-return-readiness": "ru",
-    "workflows/kit-handoff-review": "zh-Hans",
+    "workflows/kit-return-readiness": "en",
+    "workflows/kit-handoff-review": "en",
     "roles/accounting-analyst": "en",
     "sops/SOP-ENG-01": "en",
     "companies/orchard-union": "en",
     "graphs/orchard-union": "en",
     "enterprises/harvest-network": "en",
 }
-RUSSIAN = EXPORTS / "workflows/kit-return-readiness"
+KIT_RETURN = EXPORTS / "workflows/kit-return-readiness"
 
 
 class PortableClients(unittest.TestCase):
@@ -64,7 +64,7 @@ class PortableClients(unittest.TestCase):
                 self.assertEqual(block.count('<code class="language-yople-record-v1">'), 1)
 
     def test_only_one_closed_terminal_block_supplies_data(self):
-        raw = RUSSIAN.with_suffix(".md").read_bytes()
+        raw = KIT_RETURN.with_suffix(".md").read_bytes()
         view, marker, block = raw.partition(MARKER.encode())
         edited = b"# Different heading\n\n" + marker + block
         self.assertEqual(read_record(edited, "md", CATALOG), read_record(raw, "md", CATALOG))
@@ -73,7 +73,7 @@ class PortableClients(unittest.TestCase):
                 read_record(bad, "md", CATALOG)
 
     def test_reject_wrong_format_corruption_and_inert_source_text(self):
-        raw = RUSSIAN.with_suffix(".json").read_bytes()
+        raw = KIT_RETURN.with_suffix(".json").read_bytes()
         changed = json.loads(raw)
         changed["data"]["script"] = "print('do not run')"
         changed["data"]["url"] = "https://example.invalid/reference"
@@ -85,7 +85,7 @@ class PortableClients(unittest.TestCase):
             output.assert_not_called()
         for body, format in ((raw, "yaml"), (raw, "md"), (raw, "toml"), (raw[:-3], "json"),
                              (b'{"id":"kit-return-readiness",' + raw[1:], "json"),
-                             (RUSSIAN.with_suffix(".yaml").read_bytes()[:80], "yaml")):
+                             (KIT_RETURN.with_suffix(".yaml").read_bytes()[:80], "yaml")):
             with self.assertRaises(ValueError):
                 read_record(body, format, CATALOG)
 
@@ -93,11 +93,11 @@ class PortableClients(unittest.TestCase):
         for format in ("json", "md", "yaml"):
             result = subprocess.run([sys.executable, "-B", "-E", "-S", "-m", "examples.portable.read",
                                      "dist", format], cwd=ROOT, capture_output=True,
-                                    input=RUSSIAN.with_suffix("." + format).read_bytes())
+                                    input=KIT_RETURN.with_suffix("." + format).read_bytes())
             if format == "yaml":
                 self.assertEqual(result.returncode, 2)
                 self.assertFalse(result.stdout)
                 self.assertNotIn(b"Traceback", result.stderr)
             else:
                 self.assertEqual(result.returncode, 0, result.stderr)
-                self.assertEqual(json.loads(result.stdout)["locale"], "ru")
+                self.assertEqual(json.loads(result.stdout)["locale"], "en")

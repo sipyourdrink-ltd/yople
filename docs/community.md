@@ -6,9 +6,9 @@ versus collected, and a requested alias versus a registered alias.
 
 | Workflow | Content language | Decision and output |
 | --- | --- | --- |
-| `kit-return-readiness` | Russian | Match all pieces and the actual return event before calculating ready-at. |
+| `kit-return-readiness` | English | Match all pieces and the actual return event before calculating ready-at. |
 | `kit-loan-window` | English | Compare physical readiness, separately staffed pickup and return events, and unchanged reservation buffers. |
-| `kit-handoff-review` | Simplified Chinese | Require the complete correct kit, matching request and due time, witnessed collection and a different reviewer. |
+| `kit-handoff-review` | English | Require the complete correct kit, matching request and due time, witnessed collection and a different reviewer. |
 | `onboarding-alias-state-review` | English | Reconcile a synthetic reservation receipt, confirmation and approval without creating accounts or sending messages. |
 
 The following groups add fictional decisions for independent review.
@@ -22,10 +22,10 @@ Each keeps its inputs, comparison case and expected output separate.
 | `copy-retention-completeness` | English | Match a fictional copy receipt to an explicitly exhausted inventory before calculating a supplied review date. |
 | `protected-ripple-edit-review` | English | Check the full movement of every affected timeline clip against fixed protected ranges. |
 | `volunteer-shift-reset-coverage` | English | Preserve prior duties, whole availability, eligibility and reset gaps while exposing uncovered work. |
-| `reusable-session-packing` | Simplified Chinese | Add each reusable item's simultaneous peak to all single-use supplies and compare the departure load with a tote limit. |
-| `reminder-anchor-review` | Russian | Compare fixed and completion-based recurrence using matched evidence and an explicit lead time. |
+| `reusable-session-packing` | English | Add each reusable item's simultaneous peak to all single-use supplies and compare the departure load with a tote limit. |
+| `reminder-anchor-review` | English | Compare fixed and completion-based recurrence using matched evidence and an explicit lead time. |
 | `trace-transcript-review` | English | Reconcile a declared tool call count with retries in a fictional TRACE transcript. |
-| `trace-historical-window` | Russian | Compare every independent archive observation with the stated time bounds for one record. |
+| `trace-historical-window` | English | Compare every independent archive observation with the stated time bounds for one record. |
 | `trace-outcome-brief` | English | Edit unsupported claims out of a partial appraisal, distinguishing missing and contradictory evidence. |
 
 The package reuses the existing entity schemas. Its circulation role and lending
@@ -111,5 +111,5 @@ different request or preparer even when the last receipt would pass by itself.
 This is a receipt comparison, not an execution of the company graph.
 
 Original-language terms and explicit English task terms are included in search.
-Selecting a site language does not translate the record. JSON, YAML and Markdown
+The canonical workflow text and answer keys are in English. JSON, YAML and Markdown
 exports preserve each record's `locale` and exact source-file digest.

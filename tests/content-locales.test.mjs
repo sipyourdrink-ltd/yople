@@ -9,12 +9,24 @@ import { transformSync } from "rolldown/utils";
 import { translationsByLanguage } from "../src/i18n/text.js";
 import { cards, items, label } from "../src/lib/catalog.js";
 
-const translated = cards.filter(card => card.locale && card.locale !== "en");
+const canonicalIds = ["kit-return-readiness", "kit-handoff-review", "trace-historical-window",
+  "reminder-anchor-review", "reusable-session-packing"];
+const translated = canonicalIds.map(id => cards.find(card => card.id === id));
 const read = path => readFileSync("dist/" + path, "utf8");
 
-test("Each workflow keeps its language inside the English article and department controls", () => {
-  assert(translated.some(card => card.locale === "ru"));
-  assert(translated.some(card => card.locale === "zh-Hans"));
+test("The English catalog keeps instructions, questions, answers and titles in English", () => {
+  for (const card of cards) {
+    assert.equal(card.locale ?? "en", "en", card.id);
+    const answer = JSON.parse(read(`answers/${card.id}.json`));
+    // Search vocabulary can include multilingual aliases. Check the prose seen by readers.
+    const prose = [card.scenarios.map(x => x.title), card.brief, card.stages.map(x => x.instruction),
+      card.case, card.delta, answer.check, answer.gap];
+    assert.doesNotMatch(JSON.stringify(prose), /[\p{Script=Cyrillic}\p{Script=Han}]{2,}/u, card.id);
+  }
+});
+
+test("English workflow pages, role links and department entries agree", () => {
+  assert.equal(translated.filter(Boolean).length, canonicalIds.length);
   for (const {id, locale, scenarios, stages, brief, case:example} of translated) {
     const {department, title} = scenarios[0];
     const html = read(`workflows/${id}.html`);
@@ -26,7 +38,8 @@ test("Each workflow keeps its language inside the English article and department
     assert.match(html, /<dt(?![^>]*lang=)[^>]*>Deliverable<\/dt>/);
     assert.match(html, /<h2(?![^>]*lang=)[^>]*>Try a fictional case<\/h2>/);
     const content = [...html.matchAll(/<(h1|dd|p)\b[^>]* lang="([^"]+)"[^>]*>([^<]*)<\/\1>/g)]
-      .filter(([, , lang]) => lang === locale).map(([, , , text]) => text);
+      .filter(([, , lang]) => lang === locale).map(([, , , text]) =>
+        text.replaceAll("&#39;", "'").replaceAll("&#x27;", "'").replaceAll("&amp;", "&"));
     for (const text of [title, ...Object.values(brief), ...stages.map(s => s.instruction), example])
       assert(content.includes(text), id + " missing localized text: " + text);
     const answers = JSON.parse(read(`answers/${id}.json`));
@@ -56,7 +69,7 @@ test("The directory renders translated and legacy titles in every interface lang
   }});
   const {default:Directory} = await import("../src/components/Directory.jsx").finally(() => hooks.deregister());
   const selection = [cards.find(c => c.id === "seed-to-news-draft"),
-    translated.find(c => c.locale === "ru"), translated.find(c => c.locale === "zh-Hans")];
+    ...translated];
   const rows = selection.map(c => items.find(row => row.id === c.id));
   for (const [lang, {search:labels, departments}] of Object.entries(translationsByLanguage)) {
     const html = renderToStaticMarkup(createElement(Directory, {items:rows, lang, labels, departments}));

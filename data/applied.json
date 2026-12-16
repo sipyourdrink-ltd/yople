@@ -12282,7 +12282,7 @@
     "completion_nodes": [
       "review"
     ],
-    "case": "A retrieved row for Loom shows 4, 9 and 12. The first two columns are April and May under Hours. The third is May under Pieces. Which May value answers the output question?",
+    "case": "A retrieved row for Loom shows 4, 9 and 12. The first two columns are April and May under Hours. The third is May under Pieces. How many pieces did Loom produce in May?",
     "nearest_id": "figure-data-reconciliation",
     "delta": "Reconstructs multilevel table semantics before a row enters answer context.",
     "search_topics": [

@@ -49,8 +49,8 @@ class HowToClient(unittest.TestCase):
             self.addCleanup(mock.assert_not_called)
 
     def test_real_briefs_read_offline_even_with_reversed_arrays(self):
-        for key, locale, count in ((KEY, "en", 2), ("kit-return-readiness", "ru", 2),
-                                   ("kit-handoff-review", "zh-Hans", 2), ("agent-failure-regression", "en", 5)):
+        for key, locale, count in ((KEY, "en", 2), ("kit-return-readiness", "en", 2),
+                                   ("kit-handoff-review", "en", 2), ("agent-failure-regression", "en", 5)):
             with self.subTest(key=key):
                 body, _ = project(DIST, key)
                 data = parse_json((DIST / "workflows" / (key + ".json")).read_bytes())

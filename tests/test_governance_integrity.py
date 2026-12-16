@@ -30,6 +30,16 @@ class GovernanceIntegrityTests(unittest.TestCase):
                 with patch("sys.stdout", new_callable=io.StringIO):
                     check_governance.main()
 
+    def test_shared_context_drift_is_rejected(self):
+        for key in self.cases:
+            with self.subTest(workflow=key):
+                cases = copy.deepcopy(self.cases)
+                for record in cases[key].values():
+                    record["context"] = "Only M2/P8 is approved for this fictional review."
+                self.assertEqual(check_governance.verdict(key, cases[key]["control"]), "hold")
+                with self.assertRaisesRegex(ValueError, "Invalid shared context"):
+                    self.exercise(cases)
+
     def test_valid_pairs_pass(self):
         self.exercise(self.cases)
 

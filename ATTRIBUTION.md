@@ -13,7 +13,7 @@ The [practice](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/practice
 The [Atlas collection](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/atlas.md) adds 150 original Yople exercises with fictional inputs, comparison cases and answer keys. Its [source register](https://github.com/sipyourdrink-ltd/yople/blob/main/atlas/sources.json) records the project references and revisions used for topic context. These references do not imply endorsement.
 
 The [community package](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/community.md)
-contains original lending exercises in English, Russian and Simplified Chinese,
+contains original lending exercises in English with multilingual search terms,
 plus an adaptation of Amazon's MIT-0 employee-onboarding SOP. The adaptation
 keeps only a fictional alias-state review, omitting requests for personal details,
 alias registration, email and hardware selection. [Its source register](https://github.com/sipyourdrink-ltd/yople/blob/main/community/sources.json)
@@ -132,7 +132,7 @@ provide topic context under [CC BY 4.0](https://creativecommons.org/licenses/by/
 as specified in the [documentation license](https://github.com/agentrust-io/trace-spec/blob/9cf7c2e1463f7f436a975684bcb81691544078f2/LICENSE#L37-L49).
 
 - [Verify the Tool Call Transcript](https://github.com/agentrust-io/trace-spec/blob/9cf7c2e1463f7f436a975684bcb81691544078f2/docs/tutorials/verifying-the-audit-chain.md) informed a fictional retry count exercise.
-- [Verifying a record after the freshness window](https://github.com/agentrust-io/trace-spec/blob/9cf7c2e1463f7f436a975684bcb81691544078f2/docs/verifying-after-the-freshness-window.md) informed a Russian exercise comparing archive observations.
+- [Verifying a record after the freshness window](https://github.com/agentrust-io/trace-spec/blob/9cf7c2e1463f7f436a975684bcb81691544078f2/docs/verifying-after-the-freshness-window.md) informed an exercise comparing archive observations.
 - [Verification outcome statements](https://github.com/agentrust-io/trace-spec/blob/9cf7c2e1463f7f436a975684bcb81691544078f2/docs/verification-outcome-statements.md) informed a draft review about a partial appraisal.
 
 Yople wrote the procedures, fictional reports, calculations and answers

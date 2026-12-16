@@ -2,7 +2,7 @@
 
 These fictional examples cover a complete kit's readiness, a staffed lending
 window, witnessed collection, and an onboarding alias's recorded state. They
-exercise reference workflows in English, Russian and Simplified Chinese.
+exercise English workflows with multilingual search terms.
 Additional case pairs cover exact observed demand, every support deadline,
 mandatory snapshot feeds, explicit copy inventory completion, protected edit
 ranges, volunteer reset gaps, reusable packing and recurrence anchors.

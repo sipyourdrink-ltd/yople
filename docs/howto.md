@@ -20,7 +20,7 @@ python3 -B howto_projection.py --catalog dist kit-loan-window --report > loan.re
 
 The catalog defaults to the directory containing the script. To get both results together, call `document, report = project(root, key)` from `howto_projection`. Each value is UTF-8 JSON bytes including a final line feed. Keep the report with the document. Compare its `projection_sha256` against the exact bytes before displaying the result.
 
-Try `kit-return-readiness` for Russian text, `kit-handoff-review` for Simplified Chinese or `agent-failure-regression` for five steps. A branch in `term-bank-reconciliation` and missing instructions in the graph `document-review` prevent projection. The CLI exits with status 2, explains the reason on stderr and emits no document. In a batch, catch only `IneligibleWorkflow` to skip an unsupported workflow. Stop on catalog or integrity errors.
+Try `kit-return-readiness` for a return inspection, `kit-handoff-review` for a witnessed pickup or `agent-failure-regression` for five steps. A branch in `term-bank-reconciliation` and missing instructions in the graph `document-review` prevent projection. The CLI exits with status 2, explains the reason on stderr and emits no document. In a batch, catch only `IneligibleWorkflow` to skip an unsupported workflow. Stop on catalog or integrity errors.
 
 ## What survives
 

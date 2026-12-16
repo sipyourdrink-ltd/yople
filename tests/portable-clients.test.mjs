@@ -33,7 +33,7 @@ test("Node JSON and yaml open the same catalog records with original source iden
     locales.add(record.locale);
     kinds.add(record.kind);
   }
-  assert.deepEqual(locales, new Set(["en", "ru", "zh-Hans"]));
+  assert.deepEqual(locales, new Set(["en"]));
   assert.deepEqual(kinds, new Set(["workflow", "role", "sop", "company", "graph", "enterprise"]));
 });
 

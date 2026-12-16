@@ -59,7 +59,7 @@ untrusted Markdown as untrusted content.
 ## Reproduce the client checks
 
 The repository tests cover workflows, roles, SOPs, companies, enterprises
-and graphs, including Russian and Simplified Chinese workflows. They use
+and graphs, including workflows originally written in Russian and Simplified Chinese. They use
 Python 3.12.16 with PyYAML 6.0.4, Python-Markdown 3.11.4 with `fenced_code`,
 and Node 24.24.0 with `yaml` 2.9.1. The Node YAML check opens the generated
 YAML 1.2 files with the project dependency. The Node example itself reads

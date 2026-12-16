@@ -1,21 +1,21 @@
 [
   {
     "id": "kit-return-readiness",
-    "title": "Проверить готовность возвращённого набора",
-    "locale": "ru",
+    "title": "Check when a returned kit will be ready",
+    "locale": "en",
     "department": "nonprofit",
     "sop": "SOP-LENDING-01",
     "brief": {
-      "inputs": "Условные коды набора и бронирования, полный список деталей, фактически возвращённые детали, время совпадающего события возврата и время подготовки.",
-      "deliverable": "Расчётное время готовности набора (ready_at) либо статус hold с причиной остановки.",
-      "blocked_if": "не хватает детали, код или событие не совпадает, время неизвестно либо вход неоднозначен."
+      "inputs": "Fictional kit and reservation IDs, the complete parts list, the parts actually returned, the time of the matching return event and the required turnaround time.",
+      "deliverable": "The earliest estimated time the kit will be ready (ready_at), or a hold with the reason for stopping.",
+      "blocked_if": "a part is missing, an ID or event does not match, a time is unknown or the inputs are ambiguous."
     },
     "stages": [
       {
         "id": "reconcile",
         "role": "circulation-coordinator",
         "depends_on": [],
-        "instruction": "Сравни точные коды деталей, без дублей. Сопоставь событие фактического возврата с тем же набором и бронированием. Только при полном совпадении прибавь заданное время подготовки к времени возврата. Не используй время планового возврата вместо фактического.",
+        "instruction": "Compare the expected and returned part IDs exactly. Reject duplicates. Verify that the actual return event identifies the same kit and reservation. Only after a complete match, add the turnaround time to the actual return time. Never substitute the scheduled return time.",
         "timeout_seconds": 600,
         "approval_gates": [
           "external-send",
@@ -29,7 +29,7 @@
         "depends_on": [
           "reconcile"
         ],
-        "instruction": "Независимо проверь комплектность и исходное событие. Сохрани неподтверждённые строки как hold. Результат — локальная таблица, без изменения инвентаря или общения с читателем.",
+        "instruction": "Independently check the parts list and the original return event. Keep unconfirmed rows on hold. Record the results in a local table only. Do not change inventory records or contact the borrower.",
         "timeout_seconds": 600,
         "approval_gates": [
           "external-send",
@@ -41,9 +41,9 @@
     "completion_nodes": [
       "review"
     ],
-    "case": "Учебный набор K1, бронь R1, детали P1 и P2. Обе детали вернулись по событию K1/R1 в 09:45. Подготовка занимает 15 минут. Сравни возврат только P1 и событие с неизвестным временем.",
+    "case": "In this exercise, kit K1 on reservation R1 contains parts P1 and P2. The K1/R1 return event records both parts at 09:45. Turnaround takes 15 minutes. When will the kit be ready? Compare two alternatives. In one, only P1 is returned. In the other, the return time is unknown.",
     "nearest_id": "returns-custody-reconciliation",
-    "delta": "Here the decision is the earliest physical readiness of a complete reusable kit, not reconciliation across shipping parcels.",
+    "delta": "The decision combines a complete set of parts, a matching return event and the turnaround time to determine when a reusable kit could next be available.",
     "search_topics": [
       "возврат набора",
       "готовность набора",
@@ -119,21 +119,21 @@
   },
   {
     "id": "kit-handoff-review",
-    "title": "核对共享套件的实际交接",
-    "locale": "zh-Hans",
+    "title": "Verify a shared kit pickup at the lending desk",
+    "locale": "en",
     "department": "nonprofit",
     "sop": "SOP-LENDING-01",
     "brief": {
-      "inputs": "虚构的申请编号、套件编号、借用草案、约定领取时间、应还时间、草案作者和审核人编号，以及带有领取见证人的柜台记录。",
-      "deliverable": "可复核的交接单；证据缺失时保留待核对状态。",
-      "blocked_if": "只有备货记录、编号或时间缺失或不符、组件不完整、应还时间不晚于领取时间，或审核人或领取见证人是草案作者。"
+      "inputs": "A fictional loan draft with request and kit IDs, scheduled pickup and return times, preparer and reviewer IDs, and a desk record identifying the pickup witness.",
+      "deliverable": "A handoff slip showing the evidence for collection and any discrepancies. Keep the slip on hold if evidence is missing.",
+      "blocked_if": "the desk recorded only preparation, an ID or time is missing or mismatched, the kit is incomplete, the return is due at or before pickup, or the preparer also reviewed the draft or witnessed the pickup."
     },
     "stages": [
       {
         "id": "compare",
         "role": "circulation-coordinator",
         "depends_on": [],
-        "instruction": "将申请、套件、约定领取时间和到期时间逐项与柜台记录比较。核对完整组件和实际领取事件。备货完成不代表借用人已经领取。保留每一项不一致。",
+        "instruction": "Compare the request ID, kit ID, scheduled pickup and due time with the desk record one field at a time. Check that every component is present and that the desk recorded actual collection. A kit can be ready and still be waiting at the desk. Record every discrepancy.",
         "timeout_seconds": 600,
         "approval_gates": [
           "external-send",
@@ -147,7 +147,7 @@
         "depends_on": [
           "compare"
         ],
-        "instruction": "审核人和领取见证人均不得是草案作者。审核人可以兼任见证人，也可以由另一人见证。核对见证记录；证据齐全才在本地将这张虚构交接单标为待复核（review），否则保留待核对状态（hold）。不要更新库存、发消息或推断个人资料。",
+        "instruction": "Check the witness record. The preparer may neither review the draft nor witness the pickup. The reviewer may serve as the witness, or a third person may witness the pickup. Mark the fictional slip locally as review only when the evidence is complete. Otherwise leave it on hold. Do not update inventory, send messages or infer personal details.",
         "timeout_seconds": 600,
         "approval_gates": [
           "external-send",
@@ -159,9 +159,9 @@
     "completion_nodes": [
       "review"
     ],
-    "case": "申请 Q1 的 K1 计划在 10:30 领取，11:00 归还。A 起草，B 审核。记录只有“已备货”，但组件齐全。比较同一申请和套件在 10:30 的“已领取”记录，由 B 或 C 见证。再分别改为 A 见证、A 审核或套件编号 K2，结果会怎样？",
+    "case": "Request Q1 schedules kit K1 for pickup at 10:30 and return by 11:00. A prepared the loan draft and B reviews it. All parts are present, but the desk recorded only that the kit was ready. Compare this with a matching record of collection at 10:30 witnessed by B or C. Starting from the matching record, what changes if A is the witness, A is the reviewer, or the desk lists kit K2? Test each change separately.",
     "nearest_id": "shipment-document-check",
-    "delta": "Checks actual witnessed collection and reviewer independence; matching documents alone do not establish physical handoff.",
+    "delta": "The reviewer checks for a witnessed pickup and verifies that both the reviewer and the witness are independent of the preparer. Matching paperwork alone cannot establish a physical handoff.",
     "search_topics": [
       "套件交接",
       "实际领取",
@@ -624,21 +624,21 @@
   },
   {
     "id": "reusable-session-packing",
-    "title": "核对美术课的打包清单",
-    "locale": "zh-Hans",
+    "title": "Pack supplies for art classes that share tools",
+    "locale": "en",
     "department": "nonprofit",
     "sop": "SOP-OPS-02",
     "brief": {
-      "inputs": "虚构的场次编号、起止分钟、各场所需物品及数量、每种物品的使用规则、手提包的格数，以及起草人和复核人的代号。每件物品占一格。",
-      "deliverable": "一份本地打包清单，列明每种物品至少要带多少件、共占几格、还缺几格。",
-      "blocked_if": "场次或数量有误、物品的使用规则不明确、起草人自行复核，或包的格数不够。缺格时仍要保留完整清单。"
+      "inputs": "Fictional session IDs, start and end times in minutes, item quantities per session, reuse rules for each item, tote capacity in slots, and preparer and reviewer IDs. Each item occupies one slot.",
+      "deliverable": "A local packing list showing the minimum quantity of each item, the total slots required and the number of extra slots needed.",
+      "blocked_if": "a session or quantity is invalid, an item's reuse rule is unclear, the preparer reviews their own list, or the tote lacks space. Keep the full list even when it does not fit."
     },
     "stages": [
       {
         "id": "count-supplies",
         "role": "circulation-coordinator",
         "depends_on": [],
-        "instruction": "假设出发时就要带齐所有用品。一次性耗材按品种累加各场的用量。可以重复使用的工具在下课的那一分钟就能交给下一场。每当一场课开始时，按种类统计所有正在进行的课一共需要多少工具。取每种工具的最大同时用量，再加上耗材总数。",
+        "instruction": "Pack everything before departure. Sum each type of single-use supply across all sessions. A reusable tool becomes available the minute its session ends. At every session start, add up the tools of each type needed by all sessions then in progress. Take the highest simultaneous demand for each tool type and add those quantities to the consumable totals.",
         "timeout_seconds": 600,
         "approval_gates": [
           "external-send",
@@ -652,7 +652,7 @@
         "depends_on": [
           "count-supplies"
         ],
-        "instruction": "由另一人复核清单。先看各场课的时间是否重叠，再核算每种工具的最大同时用量。将总件数与手提包的格数比较，缺几格就记几格，不删减用品。清单只供备料前核对，不能证明有现货。不要预留库存、采购或发消息。",
+        "instruction": "Have a different person review the list. Check the session overlaps, then recalculate the peak demand for each reusable tool. Compare the total item count with the tote's slots. Record any shortfall without removing supplies. The list is for planning only and cannot establish stock availability. Do not reserve inventory, buy supplies or send messages.",
         "timeout_seconds": 600,
         "approval_gates": [
           "external-send",
@@ -664,7 +664,7 @@
     "completion_nodes": [
       "review"
     ],
-    "case": "P1 为两场虚构的美术课列清单，P2 复核。第一场从第 0 分钟到第 20 分钟，第二场从第 19 分钟到第 39 分钟。每场用一张纸和一块镂空模板。纸只能用一次，模板下课时即可交给下一场。每张纸、每块模板各占一格，手提包有三格。若第二场改为第 20 分钟到第 40 分钟，清单会怎样变化？",
+    "case": "P1 prepares a packing list for two fictional art classes and P2 reviews it. The first runs from minute 0 to minute 20 and the second from minute 19 to minute 39. Each class needs one sheet of paper and one stencil. Paper is single-use. A stencil can pass to the next class the minute a class ends. Each sheet and each stencil takes one slot in a three-slot tote. How does the list change if the second class runs from minute 20 to minute 40?",
     "nearest_id": "bundle-component-ceiling",
     "delta": "The tote must leave with all consumables and the peak quantity of each reusable tool. A one-minute overlap can change the minimum packing list even when the session recipes stay the same.",
     "search_topics": [
@@ -687,21 +687,21 @@
   },
   {
     "id": "reminder-anchor-review",
-    "title": "Рассчитать день напоминания о проверке описи",
-    "locale": "ru",
+    "title": "Calculate the reminder date for an inventory check",
+    "locale": "en",
     "department": "nonprofit",
     "sop": "SOP-OPS-02",
     "brief": {
-      "inputs": "Условный код описи, плановый день проверки, запись о выполнении, правило отсчёта, интервал между проверками и текущий день. Укажи, за сколько дней нужно напомнить, и дай составителю и проверяющему разные коды.",
-      "deliverable": "Черновик с кодом записи о выполнении, следующим сроком и днём напоминания. Отметь, наступил ли день напоминания.",
-      "blocked_if": "правило отсчёта неизвестно, нет единственной записи о выполнении с нужным кодом и сроком, даты противоречат друг другу, пропущено несколько сроков или составитель проверяет себя."
+      "inputs": "A fictional inventory ID, scheduled check day, completion record, recurrence rule, interval between checks, reminder lead time in days and current day. Give the preparer and reviewer different IDs.",
+      "deliverable": "A draft listing the completion record ID, next due day and reminder day. Indicate whether the reminder day has arrived.",
+      "blocked_if": "the recurrence rule is unknown, there is no unique completion record matching the ID and due day, dates conflict, multiple due dates have passed or the preparer would review their own work."
     },
     "stages": [
       {
         "id": "calculate-reminder",
         "role": "circulation-coordinator",
         "depends_on": [],
-        "instruction": "Сверь код описи и плановый день с единственной записью о выполнении. При фиксированном графике (fixed) прибавь интервал к плановому дню. При отсчёте от выполнения (completion) прибавь его к фактическому дню проверки. Чтобы найти день напоминания, вычти из следующего срока заданное число дней. Если день напоминания уже наступил, отметь reached, иначе upcoming.",
+        "instruction": "Match the inventory ID and scheduled day to exactly one completion record. For a fixed schedule (fixed), add the interval to the scheduled day. For a completion-based schedule (completion), add it to the actual check day. Subtract the lead time from the next due day. Mark the reminder reached if today is on or after the reminder day, or upcoming if it is earlier.",
         "timeout_seconds": 600,
         "approval_gates": [
           "external-send",
@@ -715,7 +715,7 @@
         "depends_on": [
           "calculate-reminder"
         ],
-        "instruction": "Другой проверяющий сверяет код записи и повторяет расчёт по исходным данным. Остановись, если плановый и фактический дни различаются на целый интервал или больше. Так же поступи, если с момента следующего срока прошёл ещё один интервал. Сохрани только черновик. Не создавай событие в календаре и не отправляй уведомление.",
+        "instruction": "Have a separate reviewer verify the completion record ID and repeat the calculation from the original inputs. Stop if the scheduled and actual check days differ by a full interval or more. Also stop if another full interval has elapsed since the next due day. Keep only the draft. Do not create a calendar event or send a notification.",
         "timeout_seconds": 600,
         "approval_gates": [
           "external-send",
@@ -727,9 +727,9 @@
     "completion_nodes": [
       "review"
     ],
-    "case": "P1 составляет черновик, P2 проверяет. В учебном примере опись домашнего архива F1 нужно было сверить на 10-й день. По записи E1 проверку провели на 13-й день. Интервал — 7 дней, напомнить нужно за 2 дня. Сегодня 16-й день. Какой результат получится при фиксированном графике? А при отсчёте от выполнения?",
+    "case": "P1 prepares the draft and P2 reviews it. In this exercise, the home archive inventory F1 was due for a check on day 10. Record E1 shows completion on day 13. Checks recur every 7 days with a reminder 2 days ahead. Today is day 16. When is the reminder due on a fixed schedule? How does the result change if the interval starts on completion?",
     "nearest_id": "rebuild-overdue-renewal-dates",
-    "delta": "The next reminder depends on which event starts the interval. A matching completion, an explicit lead and the current day determine whether the reminder threshold has been reached.",
+    "delta": "The next reminder depends on which event starts the interval. A matching completion, an explicit lead time and the current day determine whether the reminder threshold has been reached.",
     "search_topics": [
       "напоминание о проверке",
       "день напоминания",
@@ -811,21 +811,21 @@
   },
   {
     "id": "trace-historical-window",
-    "title": "Сравнить время выпуска записи TRACE с архивными отметками",
-    "locale": "ru",
+    "title": "Check the issue time of a TRACE record against archive observations",
+    "locale": "en",
     "department": "ai-governance",
     "sop": "SOP-GOV-01",
     "brief": {
-      "inputs": "Учебный код записи, заявленная минута выпуска, допустимый возраст и допуск на опережение часов. Для каждого источника нужны минута наблюдения, код записи, признак независимости и результат проверки включения тех же данных в реестр. Составитель и проверяющий получают разные коды.",
-      "deliverable": "Таблица для проверки архива. Для каждого источника укажи минуту наблюдения, разницу с заявленным временем выпуска и вывод о попадании в интервал.",
-      "blocked_if": "нет отметок, источник повторяется, отметка относится к другой записи, независимость или включение не подтверждены, хотя бы одна разница выходит за границы или составитель проверяет себя."
+      "inputs": "A fictional record ID, claimed issue minute, maximum age and allowed clock skew. For each source, supply the observation minute, record ID, independence flag and result of checking that the registry included the same data. Use different IDs for the preparer and reviewer.",
+      "deliverable": "An archive review table with one row per source showing the observation minute, the difference from the claimed issue minute and whether it falls within the allowed window.",
+      "blocked_if": "there are no observations, a source appears twice, an observation concerns another record, independence or inclusion is unconfirmed, any difference falls outside the window or the preparer would review their own work."
     },
     "stages": [
       {
         "id": "compare-checkpoints",
         "role": "qa-eval-engineer",
         "depends_on": [],
-        "instruction": "Используй только вымышленные данные на одной шкале времени. Из минуты каждого независимого наблюдения вычти заявленную минуту выпуска. Обе границы входят в интервал от минус допуска до максимального возраста. Без подтверждения включения или независимости пометь строку как «нет основания» и не вычисляй разницу.",
+        "instruction": "Use fictional data on a single time scale. For each independent observation, subtract the claimed issue minute from the observation minute. The window includes both endpoints, from the negative of the allowed clock skew to the maximum age. If independence or inclusion is unconfirmed, mark the row unbound and leave the difference blank.",
         "timeout_seconds": 600,
         "approval_gates": [
           "legal-commitment",
@@ -840,7 +840,7 @@
         "depends_on": [
           "compare-checkpoints"
         ],
-        "instruction": "Повтори расчёт независимо и оставь в таблице все отметки. При выходе за границы отложи общий вывод. Поздняя отметка сама по себе не опровергает запись. Сравнение не устанавливает точное время подписания и не даёт разрешения использовать запись сейчас. Не обращайся к реестру.",
+        "instruction": "Repeat the calculation independently and retain every checkpoint in the table. Withhold the overall conclusion if any difference falls outside the window. A late observation alone does not disprove the record. The comparison cannot establish the exact signing time or authorize use of the record today. Do not contact the registry.",
         "timeout_seconds": 600,
         "approval_gates": [
           "legal-commitment",
@@ -853,7 +853,7 @@
     "completion_nodes": [
       "review"
     ],
-    "case": "В учебном примере P1 готовит таблицу для P2. В записи R8 указана минута выпуска 120. Допустимый возраст равен 12 минутам, часы могут спешить на минуту. Независимые архивы M1 и M2 подтвердили включение одних и тех же данных на минутах 119 и 133. Что покажут обе строки? Что изменится, если вторая отметка приходится на минуту 132?",
+    "case": "In this exercise, P1 prepares a table for P2. Record R8 gives minute 120 as its issue time. The maximum age is 12 minutes and the issuing clock may run 1 minute fast. Independent archives M1 and M2 confirm inclusion of the same data at minutes 119 and 133 respectively. What should each row show? What changes if M2 observed the data at minute 132?",
     "nearest_id": "data-freshness-triage",
     "delta": "Each independent observation supplies its own historical bound. A later checkpoint can exceed the allowed age even when another fits. Both results stay in the draft.",
     "search_topics": [

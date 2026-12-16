@@ -192,7 +192,7 @@
       "content_license": "MIT",
       "license_url": "https://github.com/OthmaneBlial/awesome-openclaw-examples/blob/a68f2250a99303676e8e2e6dbd1bf7aa825d5270/LICENSE"
     },
-    "changes": "The reference concerns packing. This original Chinese exercise counts single-use art supplies and immediately reusable tools under a tote limit. It excludes itineraries, personal preferences, stock actions and purchases."
+    "changes": "The reference concerns packing. This exercise, first written in Chinese, counts single-use art supplies and immediately reusable tools under a tote limit. It excludes itineraries, personal preferences, stock actions and purchases."
   },
   {
     "workflows": [
@@ -214,7 +214,7 @@
       "content_license": "MIT",
       "license_url": "https://github.com/OthmaneBlial/awesome-openclaw-examples/blob/a68f2250a99303676e8e2e6dbd1bf7aa825d5270/LICENSE"
     },
-    "changes": "The reference concerns household scheduling. This original Russian paperwork exercise compares two explicit recurrence rules for a fictional file index. It excludes addresses, household routines, maintenance or repair guidance, financial advice and calendar actions."
+    "changes": "The reference concerns household scheduling. This paperwork exercise, first written in Russian, compares two explicit recurrence rules for a fictional file index. It excludes addresses, household routines, maintenance or repair guidance, financial advice and calendar actions."
   },
   {
     "workflows": [
@@ -258,7 +258,7 @@
       "content_license": "CC-BY-4.0",
       "license_url": "https://github.com/agentrust-io/trace-spec/blob/9cf7c2e1463f7f436a975684bcb81691544078f2/LICENSE"
     },
-    "changes": "Original Russian exercise with two fictional archive observations, inclusive minute bounds and a rule to retain every comparison. No source translation, registry lookup or verification of signatures or inclusion proofs."
+    "changes": "English edition of an original Russian exercise with two fictional archive observations, inclusive minute bounds and a rule to retain every comparison. No source translation, registry lookup or verification of signatures or inclusion proofs."
   },
   {
     "workflows": [

@@ -222,7 +222,6 @@ RELATED_TERMS = (
     "hedge hedges qualifier caveat",
     "rider riders passenger passengers",
     "protocol preregistration preregistered",
-    "timeout timed time times",
     "retrieval retrieve retrieved",
     "assistant chatbot",
     "evaluate evaluation evaluator",
@@ -236,6 +235,7 @@ RELATED_TERMS = (
     "submit submission submitting",
 )
 RELATED = {term: group for group in map(_terms, RELATED_TERMS) for term in group}
+RELATED["timed out"] = frozenset({"timeout"})
 NOISE = _terms("any would actually each")
 
 
@@ -244,6 +244,8 @@ def search_workflows(query: str, limit: int = 3) -> dict[str, Any]:
     """Suggest up to three workflows by task, stage, title, topic or exact ID. Check applicability."""
     terms = _terms(query) - NOISE
     related = set().union(*(RELATED.get(term, ()) for term in terms)) - terms
+    if re.search(r"\btimed\s+out\b", query, re.IGNORECASE):
+        related.update(RELATED.get("timed out", frozenset()) - terms)
     return _rank(query, limit, terms, related)
 
 
