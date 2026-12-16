@@ -752,7 +752,7 @@
     "id": "trace-transcript-review",
     "title": "Reconcile a TRACE tool transcript with retries",
     "locale": "en",
-    "department": "agent-operations",
+    "department": "ai-governance",
     "sop": "SOP-GOV-01",
     "brief": {
       "inputs": "A fictional record ID, transcript ID, declared attempt count and a report on the signature, format and digest for that pair. Supply one row per attempt with a request ID, plus separate preparer and reviewer IDs.",
@@ -880,7 +880,7 @@
     "sop": "SOP-GOV-01",
     "brief": {
       "inputs": "A fictional record ID, a matching appraisal with its policy ID, required and reached depths, next evidence ID and finding, a workload policy marked declared, a list of proposed claims and distinct preparer and reviewer IDs.",
-      "deliverable": "A local editing note for the reviewer identifying the policies, depth reached, evidence gap or contradiction and which draft claims to keep or remove.",
+      "deliverable": "A local editing note for the reviewer identifying the policies, depth reached, evidence gap or contradiction and the draft claims to keep or remove.",
       "blocked_if": "the report is incomplete or inconsistent, the next evidence contradicts the record, the required depth was missed, the draft makes unsupported claims or the preparer would review it."
     },
     "stages": [

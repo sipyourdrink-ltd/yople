@@ -148,6 +148,42 @@ test("DNT, GPC, local withdrawal, automated agents and storage failures suppress
   }
 });
 
+test("privacy signals fail closed for unknown values and allow only documented off states", async () => {
+  for (const [target,field,allowed,denied] of [
+    ["navigator","doNotTrack",[undefined,null,"0"],["",0,false,"false","unspecified","2","1",true,{},[]]],
+    ["navigator","msDoNotTrack",[undefined,null,"0"],["unknown","yes",false,0]],
+    ["view","doNotTrack",[undefined,null,"0"],["unknown","true",false,0]],
+    ["navigator","globalPrivacyControl",[undefined,null,false],["false","true","0",0,1,true,{},[]]]
+  ]) {
+    for (const [values,expected] of [[allowed,true],[denied,false]]) for (const value of values) {
+      const f = fixture();
+      f.values.set(key,"yes");
+      (target === "view" ? f.view : f.view.navigator)[field] = value;
+      assert.equal(await f.usage.report(opens),expected,`${field}=${String(value)}`);
+      assert.equal(f.calls.length,expected ? 1 : 0);
+    }
+  }
+});
+
+test("silent or stale storage cannot revive a saved permission or defeat withdrawal", async () => {
+  for (const action of ["setItem","removeItem"]) for (const staleProbe of [false,true]) {
+    const f = fixture();
+    f.values.set(key,"yes");
+    if (staleProbe) f.values.set(key + ".check","1");
+    f.view.localStorage[action] = () => {};
+    assert.equal(await f.usage.report(opens),false);
+    assert.deepEqual(f.calls,[]);
+  }
+  for (const actions of [["setItem"],["removeItem"],["setItem","removeItem"]]) {
+    const f = fixture();
+    f.values.set(key,"yes");
+    for (const action of actions) f.view.localStorage[action] = () => {};
+    f.usage.choose(false);
+    assert.equal(await f.usage.report(opens),false);
+    assert.deepEqual(f.calls,[]);
+  }
+});
+
 test("unavailable receiver is isolated from the browser application", async () => {
   const f = fixture();
   f.usage.choose(true);

@@ -1,7 +1,9 @@
 import { approvedUsage, browserUsage, excludedAgent } from "./usage-policy.js";
 
 const key = "yople.usage.v1";
-const dnt = value => /^(1|yes|true)$/i.test(String(value));
+// Only absence and the documented off value permit optional reporting.
+const dnt = value => value != null && value !== "0";
+const gpc = value => value != null && value !== false;
 
 // No request model, document, URL or saved workspace is passed to report().
 export function createUsage(view, surfaces = approvedUsage) {
@@ -11,7 +13,7 @@ export function createUsage(view, surfaces = approvedUsage) {
   let unavailable = false;
   function blocked() {
     const n = view.navigator;
-    return !allowed.size || unavailable || n.globalPrivacyControl === true ||
+    return !allowed.size || unavailable || gpc(n.globalPrivacyControl) ||
       [n.doNotTrack, n.msDoNotTrack, view.doNotTrack].some(dnt) ||
       n.webdriver || excludedAgent(n.userAgent) || view.document.prerendering;
   }
@@ -22,8 +24,13 @@ export function createUsage(view, surfaces = approvedUsage) {
       if (store.getItem(key) !== "yes") return false;
       // A stale choice may still be readable after storage becomes read-only.
       // Probe a separate key to avoid overwriting a concurrent withdrawal.
-      store.setItem(key + ".check", "");
-      store.removeItem(key + ".check");
+      const probe = key + ".check";
+      store.removeItem(probe);
+      if (store.getItem(probe) !== null) throw Error("Preference storage unavailable");
+      store.setItem(probe, "1");
+      const stored = store.getItem(probe) === "1";
+      store.removeItem(probe);
+      if (!stored || store.getItem(probe) !== null) throw Error("Preference storage unavailable");
       return store.getItem(key) === "yes";
     } catch {
       unavailable = true;
@@ -36,7 +43,10 @@ export function createUsage(view, surfaces = approvedUsage) {
       const store = view.localStorage;
       // Remove any old permission first, even if saving the new choice fails.
       store.removeItem(key);
-      store.setItem(key, yes ? "yes" : "no");
+      if (store.getItem(key) !== null) throw Error("Preference storage unavailable");
+      const choice = yes ? "yes" : "no";
+      store.setItem(key, choice);
+      if (store.getItem(key) !== choice) throw Error("Preference storage unavailable");
       return consented();
     } catch {
       unavailable = true;

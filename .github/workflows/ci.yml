@@ -73,12 +73,13 @@ jobs:
         run: |
           python -m pip install playwright==1.62.0
           python -m playwright install --with-deps chromium
-      - name: Verify Playground journeys and accessibility in Chromium
+      - name: Verify catalog, Playground and export journeys in Chromium
         env:
           SCREENSHOTS: ${{ runner.temp }}/playground-chromium
         run: |
           python -B tests/browser_playground.py
           python -B tests/browser_exports.py
+          BROWSERS=chromium python -B tests/browser_search.py --preview
       - name: Check the exported data over MCP stdio
         run: |
           python dist/verify.py --mcp

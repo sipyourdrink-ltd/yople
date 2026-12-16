@@ -90,8 +90,9 @@ for the three guides and the [practice notes](../community/README.md) for input 
 
 The [case inputs](../community/inputs.json) and separate expected outputs support
 local replay with `python3 static/check_community.py`. All names and events are
-fictional. Minute-based cases use one supplied day; date and recurrence cases
-use their explicitly supplied bounds. No calendar, timezone, payments or real
+fictional. Minute-based lending and planning cases use one supplied day. The
+TRACE archive exercise uses a common timeline that can span several days;
+date and recurrence cases use their explicitly supplied bounds. No calendar, timezone, payments or real
 inventory integration is claimed. A calculation cannot verify that physical
 collection or account creation happened.
 

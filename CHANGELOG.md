@@ -1,5 +1,12 @@
 # What’s new in Yople
 
+## v1.5.0 · 16 December 2026
+
+- **Browse with search, filters and sorting together.** Choose title or step-count order, narrow by department and steps, and keep those choices when navigating Back or Forward. English title ordering ignores a leading A, An or The while the displayed title stays intact. Exact-title sorting has no featured exceptions. Search text stays in memory; only filter and sort choices appear in the address.
+- **Review a report against its evidence.** New original TRACE practice cases cover retries in a tool transcript, historical observation windows and claims supported by a partial appraisal. They include fictional inputs, independent comparison cases, pinned documentation references and material-specific rights notes in English and Russian. The exercises compare supplied findings and do not verify signatures or authorize actions.
+- **Prepare optional counts with a clear boundary.** The website, docs, Playground, API and hosted MCP have a shared, fixed-event producer and matching Privacy text. Collection remains disabled. Browser reporting requires a local choice and stops for DNT, GPC or unavailable storage; the offline ZIP and local MCP remain uninstrumented. Receiver verification and activation require separate acceptance.
+- **Explain release metadata conflicts.** A blocked release names the failed metadata checks without including release text or changing the existing release safeguards.
+
 ## v1.4.1 · 15 December 2026
 
 - **Choose an export format with a clear label.** The Playground names the record format in all four interface languages and explains when the fallback response format applies. Required record kinds no longer suggest an “All kinds” value. Browser checks cover the accessible labels and explicit-format versus fallback behavior. Catalog data, portable record bytes and API contracts are unchanged.
