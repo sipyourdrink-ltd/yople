@@ -4,7 +4,7 @@
 
 - **Work through 400 original applied AI exercises.** Inspect fictional evidence, prepare a bounded decision and compare it with a separate answer key. New cases span coordination, oversight, model evaluation, data, engineering, editorial review and localization. The exercises do not act on external services or establish real-world authority.
 - **Rehearse 24 additional agent-governance decisions.** Each original fictional workflow has two controlled variants, separate findings and a local checker. References provide technical context; external source material is not republished. The checks do not validate real signatures or grant operating permission.
-- **Use one expanded catalog across surfaces.** The site, offline ZIP, search results, public API and read-only MCP now contain 817 workflows, 829 scenarios and 907 records with consistent IDs and search coverage. The optional usage collection remains disabled.
+- **Use one expanded catalog across surfaces.** The site, offline ZIP, search results, public API and read-only MCP now contain 1,009 workflows, 1,021 scenarios and 1,099 records with consistent IDs, cross-collection validation and extended REST pagination. The additional 192 original field-guide exercises span spreadsheet review, software maintenance, localization, teaching, research and logistics. The optional usage collection remains disabled.
 
 ## v1.5.1 · 16 December 2026
 
