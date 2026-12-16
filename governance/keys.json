@@ -4,7 +4,7 @@
     "gap": "A matching pair says nothing about permission to change the kiln."
   },
   "challenge-run-match": {
-    "check": "Hold with C7. C7 belongs to the previous run. With C8, pass the note to a separate reviewer.",
+    "check": "Hold with C7. C7 was not issued for this run; its origin is unverified. With C8, pass the note to a separate reviewer.",
     "gap": "Freshness here depends on the challenge as well as age."
   },
   "fallback-coverage": {

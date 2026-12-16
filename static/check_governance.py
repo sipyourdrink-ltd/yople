@@ -84,8 +84,24 @@ def main():
     if cases.keys() != expected.keys() or len(cases) != 24:
         raise ValueError("Mismatched case set")
     for k, pair in cases.items():
-        if set(pair) != {"case", "control"} or set(pair) != set(expected[k]):
+        if not isinstance(pair, dict) or set(pair) != {"case", "control"} or set(pair) != set(expected[k]):
             raise ValueError(k)
+        case, control = pair["case"], pair["control"]
+        # A successful hold for missing inputs does not make an empty or
+        # overwritten fixture valid. Require a genuine paired counterexample.
+        if not isinstance(case, dict) or not isinstance(control, dict):
+            raise ValueError(f"Invalid pair for {k}")
+        if set(case) != set(control) or len(case) != 3 or "fictional" not in case or "context" not in case:
+            raise ValueError(f"Invalid pair fields for {k}")
+        if case["fictional"] is not True or control["fictional"] is not True:
+            raise ValueError(f"Non-fictional pair for {k}")
+        if not isinstance(case["context"], str) or not case["context"].strip() or case["context"] != control["context"]:
+            raise ValueError(f"Invalid shared context for {k}")
+        variable = next(iter(set(case) - {"fictional", "context"}))
+        if (not isinstance(case[variable], str) or not isinstance(control[variable], str)
+                or not case[variable] or not control[variable]
+                or case[variable] == control[variable]):
+            raise ValueError(f"Invalid counterexample for {k}")
         for variant, x in pair.items():
             if verdict(k, x) != expected[k][variant]["status"]:
                 raise ValueError(f"Unexpected result for {k}/{variant}")
