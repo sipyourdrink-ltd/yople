@@ -192,6 +192,15 @@ def _terms(text: str) -> set[str]:
     }
 
 
+LEGACY_DISPLAY_TITLES = {title.casefold(): slug for title, slug in (
+    ('Проверить готовность возвращённого набора', 'kit-return-readiness'),
+    ('核对共享套件的实际交接', 'kit-handoff-review'),
+    ('核对美术课的打包清单', 'reusable-session-packing'),
+    ('Рассчитать день напоминания о проверке описи', 'reminder-anchor-review'),
+    ('Сравнить время выпуска записи TRACE с архивными отметками', 'trace-historical-window'),
+)}
+
+
 def _weights(slug: str, entry: dict) -> dict[str, float]:
     # Record at most one weight per term per workflow. Never index answer keys.
     detail = get_workflow(slug)
@@ -207,7 +216,16 @@ def _weights(slug: str, entry: dict) -> dict[str, float]:
         (1.8, " ".join(s["title"] for s in entry["scenarios"])),
         (2.1, slug + " " + " ".join(s["department"] for s in entry["scenarios"])),
     ]
-    return {term: weight for weight, text in fields for term in _terms(text)}
+    weights = {term: weight for weight, text in fields for term in _terms(text)}
+    # Only the five English-migrated records gain their historical localized
+    # search vocabulary. Do not index keys or change any other workflow scores.
+    if slug in LEGACY_DISPLAY_TITLES.values():
+        # The public get_workflow projection intentionally omits search-only
+        # topics; read the already digest-checked card without exposing them.
+        topics = json.loads((ROOT / entry["path"]).read_bytes(), object_hook=_public).get("search_topics") or ()
+        for term in _terms(" ".join(topics)):
+            weights[term] = max(weights.get(term, 0.0), 1.0)
+    return weights
 
 
 TERMS = {slug: _weights(slug, entry) for slug, entry in ENTRIES.items()}
@@ -240,14 +258,6 @@ NOISE = _terms("any would actually each")
 
 # Preserve exact former localized display titles after English-only content migration.
 # Normal ranking and historical pilot scores are deliberately unchanged.
-LEGACY_DISPLAY_TITLES = {title.casefold(): slug for title, slug in (
-    ('Проверить готовность возвращённого набора', 'kit-return-readiness'),
-    ('核对共享套件的实际交接', 'kit-handoff-review'),
-    ('核对美术课的打包清单', 'reusable-session-packing'),
-    ('Рассчитать день напоминания о проверке описи', 'reminder-anchor-review'),
-    ('Сравнить время выпуска записи TRACE с архивными отметками', 'trace-historical-window'),
-)}
-
 
 @SERVER.tool(annotations=READ_ONLY)
 def search_workflows(query: str, limit: int = 3) -> dict[str, Any]:

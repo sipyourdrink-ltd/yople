@@ -36,6 +36,25 @@ class CatalogRankingTests(unittest.TestCase):
         for old_title, id in json.loads(queries).items():
             self.assertIn(id, resolved[old_title], old_title)
 
+    def test_partial_historical_titles_use_local_search_terms(self):
+        queries = {
+            "готовность возвращённого набора": "kit-return-readiness",
+            "实际交接": "kit-handoff-review",
+            "美术课的打包清单": "reusable-session-packing",
+            "время выпуска записи TRACE": "trace-historical-window",
+        }
+        script = (
+            "import json,catalog_mcp as m; "
+            "q=json.loads(" + repr(json.dumps(queries, ensure_ascii=False)) + "); "
+            "print(json.dumps({s:[row['id'] for row in m.search_workflows(s,limit=3)['rows']] for s in q}))"
+        )
+        result = subprocess.run([sys.executable, "-B", "-c", script], cwd=ROOT / "dist",
+                                text=True, capture_output=True, timeout=60)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        resolved = json.loads(result.stdout)
+        for old_query, expected in queries.items():
+            self.assertIn(expected, resolved[old_query], old_query)
+
     def test_two_direct_terms_beat_related_timeout_terms(self):
         script = "import json,catalog_mcp; print(json.dumps(catalog_mcp.search_workflows('time log', limit=3)))"
         result = subprocess.run([sys.executable, "-B", "-c", script], cwd=ROOT / "dist",
