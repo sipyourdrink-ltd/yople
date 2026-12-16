@@ -2,7 +2,7 @@
 
 ## v1.5.1 · 16 December 2026
 
-- **Read the documentation footer clearly.** Copyright and theme attribution use the footer's primary text color in light and dark themes, including narrow screens.
+- **Read the documentation footer clearly.** The “Made with” text now meets contrast requirements in light and dark themes, including narrow screens.
 - **Continue a release by its exact ID.** Draft creation, missing-file uploads and publication keep the ID returned by GitHub within each job. Metadata, tag targets, state and file digests are rechecked before proceeding. Ambiguous or unavailable readback stops the job for inspection; published files and tags are never replaced.
 
 ## v1.5.0 · 16 December 2026
