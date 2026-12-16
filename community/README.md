@@ -23,7 +23,7 @@ All original pilot hits remain covered. The historical Atlas ordering and
 original-corpus checks remain separate; shared `search_library` is the parity
 contract for the website, API and both MCP transports.
 
-Minute-based cases use integer minutes within one fictional day. Date and
+Lending and planning cases use integer minutes within one fictional day. Date and
 recurrence cases use their explicit bounds. All timestamps and required facts
 must be supplied. A ready or review result is a local calculation, not
 proof of a real-world collection or permission to perform an action.
@@ -51,3 +51,31 @@ change descriptions travel in the shared `ATTRIBUTION.md`; each file's pin,
 language and rights scope are in `sources.json`. Volunteer drafts cannot prove
 staffed events. An exhausted item count cannot attest item identity or bytes.
 Every `review` result still needs an independent human decision.
+
+## TRACE report exercises
+
+Use only the supplied fictional summaries. `check_trace_reports.py` compares
+fields, counts and times. It does not verify signatures, recompute a digest,
+check inclusion proofs, contact a registry or issue a TRACE verdict.
+`review` means a different person can review the draft. It grants no approval.
+
+- For a transcript, each row counts as one attempt. Each attempt ID must be
+  unique. A request ID can recur. Supply 0–100 rows and a declared count in
+  that range. This example requires an explicit count.
+- For the archive table, use 1–32 distinct sources and integer minutes
+  from 0 to 43,200 on one timeline. Use the same range for age and skew.
+  The observation must be independent and cover the same claim bytes.
+  An unsupported observation stays in the table as `unbound`. The other
+  rows compare observation minus issue time with the inclusive interval
+  from negative skew to maximum age. A late observation cannot establish
+  when signing occurred.
+- For the editing note, the partial report stops at `surface` or `builder`.
+  Only one deeper check is in question. The exercise covers `affirming`
+  or `contraindicated` reports with a workload policy marked `declared`.
+  A depth label credits a checked level. `named_only` records the declaration.
+  `enforced` and `completed` claim policy enforcement and action success.
+  Neither follows from these inputs.
+
+Each identifier uses the letter shown in the example and an integer from
+1 to 999 without leading zeroes. All three exercises have independent inputs.
+A result from one cannot supply evidence missing from another.

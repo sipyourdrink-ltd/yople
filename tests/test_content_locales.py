@@ -39,6 +39,7 @@ class OfflineContentLanguages(unittest.TestCase):
                 return archive.read("Yople/" + path).decode("utf-8")
 
             for wid, locale in (("kit-return-readiness", "ru"), ("kit-handoff-review", "zh-Hans"),
+                                ("trace-historical-window", "ru"),
                                 ("seed-to-news-draft", "en")):
                 with self.subTest(workflow=wid):
                     card = json.loads(read(f"workflows/{wid}.json"))

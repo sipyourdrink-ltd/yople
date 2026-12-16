@@ -46,5 +46,17 @@
   "reminder-anchor-review": {
     "check": "По графику следующий срок приходится на 17-й день, напоминание — на 15-й. К 16-му дню пора напомнить (reached). Если считать от выполнения на 13-й день, срок сдвигается на 20-й день, а напоминание — на 18-й (upcoming). В обоих расчётах укажи запись E1 и статус review.",
     "gap": "Отметка о выполнении не определяет правило отсчёта. Без явного правила или единственной подходящей записи оставь hold. Расчёт не подтверждает отправку напоминания."
+  },
+  "trace-transcript-review": {
+    "check": "R7 and T4 have three attempts across two requests. Hold the two-attempt declaration. With three declared attempts, the count agrees and P2 can review the note.",
+    "gap": "Counting requests once would erase A2. Matching supplied findings and counts establish neither complete logging nor success."
+  },
+  "trace-historical-window": {
+    "check": "Для M1 разница равна −1 минуте и попадает на нижнюю границу. Для M2 разница равна 13 минутам. Сохрани обе строки, общий вывод отложи. При отметке 132 разница равна 12 минутам, это верхняя граница. Обе строки можно передать P2 на проверку.",
+    "gap": "Время наблюдения ограничивает момент, к которому данные уже существовали. Оно не указывает точное время подписи. Нельзя выбрать только подходящую отметку или принять архивный результат за проверку на сегодня."
+  },
+  "trace-outcome-brief": {
+    "check": "Keep the builder finding under V3. Hold the first draft and remove the transitive and enforcement claims. E4 was unavailable. The second draft names W6 without asserting enforcement and is ready for P2 to review with that gap recorded.",
+    "gap": "An unavailable E4 leaves the deeper check unresolved. A contradiction would block the report even if the minimum depth had been reached. Neither draft establishes successful execution."
   }
 }

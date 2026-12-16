@@ -124,3 +124,18 @@ The original fictional Yople exercise introduces frame coordinates and tests
 the complete movement of every affected clip against supplied protected ranges.
 No form fields, prompts, wording, translation, media or third-party works are
 reproduced. This topic reference does not extend permission to linked assets.
+
+### TRACE documentation
+
+Copyright 2026 The TRACE Specification Authors. The following English guides
+provide topic context under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
+as specified in the [documentation license](https://github.com/agentrust-io/trace-spec/blob/9cf7c2e1463f7f436a975684bcb81691544078f2/LICENSE#L37-L49).
+
+- [Verify the Tool Call Transcript](https://github.com/agentrust-io/trace-spec/blob/9cf7c2e1463f7f436a975684bcb81691544078f2/docs/tutorials/verifying-the-audit-chain.md) informed a fictional retry count exercise.
+- [Verifying a record after the freshness window](https://github.com/agentrust-io/trace-spec/blob/9cf7c2e1463f7f436a975684bcb81691544078f2/docs/verifying-after-the-freshness-window.md) informed a Russian exercise comparing archive observations.
+- [Verification outcome statements](https://github.com/agentrust-io/trace-spec/blob/9cf7c2e1463f7f436a975684bcb81691544078f2/docs/verification-outcome-statements.md) informed a draft review about a partial appraisal.
+
+Yople wrote the procedures, fictional reports, calculations and answers
+independently. No source passages, translations, specification text, schemas,
+code or linked material are included. The exercises do not perform TRACE
+verification. No endorsement is implied.

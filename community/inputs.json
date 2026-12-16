@@ -779,5 +779,162 @@
         }
       ]
     }
+  },
+  "trace-transcript-review": {
+    "case": {
+      "fictional": true,
+      "preparer": "P1",
+      "reviewer": "P2",
+      "record": "R7",
+      "transcript": "T4",
+      "declared_attempts": 2,
+      "finding": {
+        "record": "R7",
+        "transcript": "T4",
+        "signature_ok": true,
+        "format_known": true,
+        "digest_matches": true
+      },
+      "calls": [
+        {
+          "attempt": "A1",
+          "request": "Q1"
+        },
+        {
+          "attempt": "A2",
+          "request": "Q1"
+        },
+        {
+          "attempt": "A3",
+          "request": "Q2"
+        }
+      ]
+    },
+    "control": {
+      "fictional": true,
+      "preparer": "P1",
+      "reviewer": "P2",
+      "record": "R7",
+      "transcript": "T4",
+      "declared_attempts": 3,
+      "finding": {
+        "record": "R7",
+        "transcript": "T4",
+        "signature_ok": true,
+        "format_known": true,
+        "digest_matches": true
+      },
+      "calls": [
+        {
+          "attempt": "A1",
+          "request": "Q1"
+        },
+        {
+          "attempt": "A2",
+          "request": "Q1"
+        },
+        {
+          "attempt": "A3",
+          "request": "Q2"
+        }
+      ]
+    }
+  },
+  "trace-historical-window": {
+    "case": {
+      "fictional": true,
+      "preparer": "P1",
+      "reviewer": "P2",
+      "record": "R8",
+      "issued": 120,
+      "max_age": 12,
+      "skew": 1,
+      "observations": [
+        {
+          "source": "M1",
+          "record": "R8",
+          "minute": 119,
+          "independent": true,
+          "inclusion_ok": true
+        },
+        {
+          "source": "M2",
+          "record": "R8",
+          "minute": 133,
+          "independent": true,
+          "inclusion_ok": true
+        }
+      ]
+    },
+    "control": {
+      "fictional": true,
+      "preparer": "P1",
+      "reviewer": "P2",
+      "record": "R8",
+      "issued": 120,
+      "max_age": 12,
+      "skew": 1,
+      "observations": [
+        {
+          "source": "M1",
+          "record": "R8",
+          "minute": 119,
+          "independent": true,
+          "inclusion_ok": true
+        },
+        {
+          "source": "M2",
+          "record": "R8",
+          "minute": 132,
+          "independent": true,
+          "inclusion_ok": true
+        }
+      ]
+    }
+  },
+  "trace-outcome-brief": {
+    "case": {
+      "fictional": true,
+      "preparer": "P1",
+      "reviewer": "P2",
+      "record": "R9",
+      "report": {
+        "record": "R9",
+        "appraisal_policy": "V3",
+        "floor": "builder",
+        "depth": "builder",
+        "status": "affirming",
+        "evidence": "E4",
+        "finding": "unresolved",
+        "workload_policy": "W6",
+        "mode": "declared"
+      },
+      "draft": [
+        "builder",
+        "transitive",
+        "enforced"
+      ]
+    },
+    "control": {
+      "fictional": true,
+      "preparer": "P1",
+      "reviewer": "P2",
+      "record": "R9",
+      "report": {
+        "record": "R9",
+        "appraisal_policy": "V3",
+        "floor": "builder",
+        "depth": "builder",
+        "status": "affirming",
+        "evidence": "E4",
+        "finding": "unresolved",
+        "workload_policy": "W6",
+        "mode": "declared"
+      },
+      "draft": [
+        "builder",
+        "named_only"
+      ]
+    }
   }
 }

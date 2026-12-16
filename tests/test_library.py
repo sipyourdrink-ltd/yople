@@ -17,16 +17,16 @@ class LibraryTests(unittest.TestCase):
         self.assertNotIn('For Ye,', html)
         self.assertIn('departments/index.html',html)
         self.assertNotIn('@@',html)
-        self.assertIn('390 workflows, 51 roles and 402 scenarios',html)
+        self.assertIn('393 workflows, 51 roles and 405 scenarios',html)
         self.assertIn('application/ld+json',html)
 
     def test_integrity(self):
         data=json.loads((DIST/'index.json').read_text())
-        self.assertEqual(len(data['workflows']),390)
+        self.assertEqual(len(data['workflows']),393)
         self.assertEqual(len(data['roles']),51)
         self.assertEqual(len(data['sops']),17)
         self.assertEqual(len(data['departments']),32)
-        self.assertEqual(sum(len(w['scenarios']) for w in data['workflows']),402)
+        self.assertEqual(sum(len(w['scenarios']) for w in data['workflows']),405)
         for entry in data['workflows']:
             raw=(DIST/entry['path']).read_bytes()
             self.assertEqual(hashlib.sha256(raw).hexdigest(),entry['sha256'])

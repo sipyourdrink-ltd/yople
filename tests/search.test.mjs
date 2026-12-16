@@ -19,6 +19,10 @@ const examples = [
   ["人工智能新闻", seed], ["एआई समाचार", seed], ["supplier zzznomatch", null],
   ["Contract clause needs counsel review", "legal-adversarial-review"],
   ["invoice mismatch", "procure-to-pay-3way"],
+  ["TRACE transcript", "trace-transcript-review"], ["журнал вызовов TRACE", "trace-transcript-review"],
+  ["TRACE historical freshness", "trace-historical-window"], ["архивная проверка TRACE", "trace-historical-window"],
+  ["TRACE appraisal", "trace-outcome-brief"], ["заключение TRACE", "trace-outcome-brief"],
+  ["журнал вызовов TRACE договор", null],
   ["edback", null], ["zzznomatch", null], ["...", null]
 ];
 async function rest(query, extra = "") {

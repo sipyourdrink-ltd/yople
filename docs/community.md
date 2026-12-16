@@ -11,7 +11,7 @@ versus collected, and a requested alias versus a registered alias.
 | `kit-handoff-review` | Simplified Chinese | Require the complete correct kit, matching request and due time, witnessed collection and a different reviewer. |
 | `onboarding-alias-state-review` | English | Reconcile a synthetic reservation receipt, confirmation and approval without creating accounts or sending messages. |
 
-Three further thematic groups add independently reviewed fictional decisions.
+The following groups add fictional decisions for independent review.
 Each keeps its inputs, comparison case and expected output separate.
 
 | Workflow | Content language | Decision and output |
@@ -24,6 +24,9 @@ Each keeps its inputs, comparison case and expected output separate.
 | `volunteer-shift-reset-coverage` | English | Preserve prior duties, whole availability, eligibility and reset gaps while exposing uncovered work. |
 | `reusable-session-packing` | Simplified Chinese | Add each reusable item's simultaneous peak to all single-use supplies and compare the departure load with a tote limit. |
 | `reminder-anchor-review` | Russian | Compare fixed and completion-based recurrence using matched evidence and an explicit lead time. |
+| `trace-transcript-review` | English | Reconcile a declared tool call count with retries in a fictional TRACE transcript. |
+| `trace-historical-window` | Russian | Compare every independent archive observation with the stated time bounds for one record. |
+| `trace-outcome-brief` | English | Edit unsupported claims out of a partial appraisal, distinguishing missing and contradictory evidence. |
 
 The package reuses the existing entity schemas. Its circulation role and lending
 SOP define the handoffs. The Story Kit Library company produces a graph through
@@ -68,6 +71,20 @@ in the offline library, plugin and data package.
 file identity, terms and changes. The Yople records and original controls use
 the repository's existing Apache-2.0 license. A linked reference does not change
 its own license or supply permission to republish its contents.
+
+### Reading a TRACE report
+
+Start with the [fictional cases](../community/inputs.json). The first report
+counts attempts. A request can have more than one. The archive case compares
+the issue time with each independent observation of the same claim bytes.
+The last case asks what a reviewer can write about a partially checked build.
+
+These are separate exercises. A matching transcript cannot substitute for an
+archive observation or an appraisal. None of the exercises verifies a signature,
+accesses a registry, checks a real log or authorizes an action. A second person
+reviews each draft. The supplied minutes, labels and decision rules belong to
+these examples. See the [TRACE credits](../ATTRIBUTION.md#trace-documentation)
+for the three guides and the [practice notes](../community/README.md) for input limits.
 
 ## Practice and limitations
 

@@ -64,7 +64,7 @@ test("Hosted pages, legacy URLs and referenced files via the production Worker",
   const sitemap = all.replace(/<loc>([^<]+)<\/loc>/g, (tag, url) =>
     translated.has(new URL(url).pathname) ? "" : tag);
   const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]);
-  assert.equal(urls.length, 526);
+  assert.equal(urls.length, 529);
   assert.deepEqual(urls.sort(), [...pages.keys()].filter(path=>path!=="/playground").map(path => host + path).sort());
   for (const route of translated.keys()) if (!route.endsWith("/playground")) assert(all.includes("<loc>" + host + route + "</loc>"));
   const links = new Map();
@@ -76,7 +76,7 @@ test("Hosted pages, legacy URLs and referenced files via the production Worker",
     return [plain(gap), plain(check)];
   });
 
-  await t.test("511 HTML responses, canonical targets, static headings and clean local links", async () => {
+  await t.test(`${pages.size} HTML responses, canonical targets, static headings and clean local links`, async () => {
     for (const [path, file] of pages) {
       const response = await get(path);
       assert.equal(response.status, 200, path);

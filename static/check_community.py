@@ -4,11 +4,11 @@ from pathlib import Path
 import re
 
 if __package__:
-    from . import check_service_signals, check_review_evidence, check_everyday_planning
+    from . import check_service_signals, check_review_evidence, check_everyday_planning, check_trace_reports
 else:
-    import check_service_signals, check_review_evidence, check_everyday_planning
+    import check_service_signals, check_review_evidence, check_everyday_planning, check_trace_reports
 
-SUPPLEMENTS = (check_service_signals, check_review_evidence, check_everyday_planning)
+SUPPLEMENTS = (check_service_signals, check_review_evidence, check_everyday_planning, check_trace_reports)
 
 
 def identifier(value):

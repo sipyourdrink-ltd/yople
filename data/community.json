@@ -747,5 +747,192 @@
     "references": [
       "https://github.com/OthmaneBlial/awesome-openclaw-examples/blob/a68f2250a99303676e8e2e6dbd1bf7aa825d5270/examples/runnable/205-home-maintenance-calendar/prompts/cron_prompt.txt"
     ]
+  },
+  {
+    "id": "trace-transcript-review",
+    "title": "Reconcile a TRACE tool transcript with retries",
+    "locale": "en",
+    "department": "agent-operations",
+    "sop": "SOP-GOV-01",
+    "brief": {
+      "inputs": "A fictional record ID, transcript ID, declared attempt count and a report on the signature, format and digest for that pair. Supply one row per attempt with a request ID, plus separate preparer and reviewer IDs.",
+      "deliverable": "A local note for the governance reviewer listing the record, transcript, declared count, observed attempts and distinct requests. Flag a count mismatch.",
+      "blocked_if": "the report belongs to another pair, any check is missing or unsuccessful, an attempt ID repeats, the declared attempt count differs from the row count or the preparer would review their own work."
+    },
+    "stages": [
+      {
+        "id": "count-attempts",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Use only the supplied report. Match both IDs and require a positive signature finding, a known producer format and a matching transcript digest. This producer counts every attempt, including retries. Count distinct requests separately. Keep both totals even when the declared count is wrong.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "legal-commitment",
+          "personal-data",
+          "production-change",
+          "public-post"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "ai-governance-officer",
+        "depends_on": [
+          "count-attempts"
+        ],
+        "instruction": "Recount the attempts independently. Hold a discrepancy for correction. Mark the note ready for review only when observed and declared attempts agree. The comparison cannot establish that all calls were logged or that any request succeeded. Do not fetch a transcript or run a tool.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "legal-commitment",
+          "personal-data",
+          "production-change",
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A fictional report for TRACE record R7 and transcript T4 marks all three checks successful. The record declares two attempts. A1 and A2 both serve request Q1, then A3 serves Q2. P1 drafts the note and P2 reviews it. Can P2 accept the count for review? What changes if the record declares three attempts?",
+    "nearest_id": "agent-trace-continuity",
+    "delta": "A complete set of request IDs can conceal a retry. This exercise compares a declared attempt count with a transcript under a supplied counting rule.",
+    "search_topics": [
+      "TRACE transcript",
+      "tool call count",
+      "transcript digest",
+      "retry count",
+      "reconcile tool attempts",
+      "журнал вызовов TRACE",
+      "повторные вызовы инструментов",
+      "число попыток"
+    ],
+    "references": [
+      "https://github.com/agentrust-io/trace-spec/blob/9cf7c2e1463f7f436a975684bcb81691544078f2/docs/tutorials/verifying-the-audit-chain.md"
+    ]
+  },
+  {
+    "id": "trace-historical-window",
+    "title": "Сравнить время выпуска записи TRACE с архивными отметками",
+    "locale": "ru",
+    "department": "ai-governance",
+    "sop": "SOP-GOV-01",
+    "brief": {
+      "inputs": "Учебный код записи, заявленная минута выпуска, допустимый возраст и допуск на опережение часов. Для каждого источника нужны минута наблюдения, код записи, признак независимости и результат проверки включения тех же данных в реестр. Составитель и проверяющий получают разные коды.",
+      "deliverable": "Таблица для проверки архива. Для каждого источника укажи минуту наблюдения, разницу с заявленным временем выпуска и вывод о попадании в интервал.",
+      "blocked_if": "нет отметок, источник повторяется, отметка относится к другой записи, независимость или включение не подтверждены, хотя бы одна разница выходит за границы или составитель проверяет себя."
+    },
+    "stages": [
+      {
+        "id": "compare-checkpoints",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Используй только вымышленные данные на одной шкале времени. Из минуты каждого независимого наблюдения вычти заявленную минуту выпуска. Обе границы входят в интервал от минус допуска до максимального возраста. Без подтверждения включения или независимости пометь строку как «нет основания» и не вычисляй разницу.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "legal-commitment",
+          "personal-data",
+          "production-change",
+          "public-post"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "ai-governance-officer",
+        "depends_on": [
+          "compare-checkpoints"
+        ],
+        "instruction": "Повтори расчёт независимо и оставь в таблице все отметки. При выходе за границы отложи общий вывод. Поздняя отметка сама по себе не опровергает запись. Сравнение не устанавливает точное время подписания и не даёт разрешения использовать запись сейчас. Не обращайся к реестру.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "legal-commitment",
+          "personal-data",
+          "production-change",
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "В учебном примере P1 готовит таблицу для P2. В записи R8 указана минута выпуска 120. Допустимый возраст равен 12 минутам, часы могут спешить на минуту. Независимые архивы M1 и M2 подтвердили включение одних и тех же данных на минутах 119 и 133. Что покажут обе строки? Что изменится, если вторая отметка приходится на минуту 132?",
+    "nearest_id": "data-freshness-triage",
+    "delta": "Each independent observation supplies its own historical bound. A later checkpoint can exceed the allowed age even when another fits. Both results stay in the draft.",
+    "search_topics": [
+      "архивная проверка TRACE",
+      "срок давности записи",
+      "время выпуска записи",
+      "архивные отметки",
+      "допуск часов",
+      "историческая проверка",
+      "TRACE historical freshness",
+      "historical age window",
+      "clock skew",
+      "registry checkpoint"
+    ],
+    "references": [
+      "https://github.com/agentrust-io/trace-spec/blob/9cf7c2e1463f7f436a975684bcb81691544078f2/docs/verifying-after-the-freshness-window.md"
+    ]
+  },
+  {
+    "id": "trace-outcome-brief",
+    "title": "Edit a TRACE report after a partial appraisal",
+    "locale": "en",
+    "department": "ai-governance",
+    "sop": "SOP-GOV-01",
+    "brief": {
+      "inputs": "A fictional record ID, a matching appraisal with its policy ID, required and reached depths, next evidence ID and finding, a workload policy marked declared, a list of proposed claims and distinct preparer and reviewer IDs.",
+      "deliverable": "A local editing note for the reviewer identifying the policies, depth reached, evidence gap or contradiction and which draft claims to keep or remove.",
+      "blocked_if": "the report is incomplete or inconsistent, the next evidence contradicts the record, the required depth was missed, the draft makes unsupported claims or the preparer would review it."
+    },
+    "stages": [
+      {
+        "id": "edit-claims",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Check the record ID. In this exercise the report stops at surface or builder, with the next level unresolved or contradicted. The depth order is surface, builder, transitive. A contradiction or a missed minimum requires a contraindicated result here and blocks all claims. An unavailable deeper check can leave the minimum satisfied.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "legal-commitment",
+          "personal-data",
+          "production-change",
+          "public-post"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "ai-governance-officer",
+        "depends_on": [
+          "edit-claims"
+        ],
+        "instruction": "Check the supplied status independently. For an affirming appraisal, keep only checked depths and a note that the workload policy was named. A declared policy supplies no evaluation evidence. Remove claims of enforcement or successful action. Hold until the draft is corrected. Do not issue approval or publish a report.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "legal-commitment",
+          "personal-data",
+          "production-change",
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "P1 drafts a note for P2 on fictional record R9. Appraisal policy V3 requires builder depth. The report is affirming at builder depth. The next evidence E4 is unavailable. Workload policy W6 is declared. P1 credits builder and transitive checks and says W6 was enforced. Which claims survive? Compare a draft citing only the builder check and the declaration of W6.",
+    "nearest_id": "model-claim-substantiation",
+    "delta": "A reviewer must distinguish the policy used to appraise a record from the policy named by the workload. The achieved depth can satisfy a minimum while a deeper claim remains unsupported.",
+    "search_topics": [
+      "TRACE appraisal",
+      "verification outcome statement",
+      "provenance depth",
+      "declared policy",
+      "partial appraisal",
+      "missing evidence",
+      "заключение TRACE",
+      "глубина проверки",
+      "заявленная политика",
+      "неполные доказательства"
+    ],
+    "references": [
+      "https://github.com/agentrust-io/trace-spec/blob/9cf7c2e1463f7f436a975684bcb81691544078f2/docs/verification-outcome-statements.md"
+    ]
   }
 ]

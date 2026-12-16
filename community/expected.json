@@ -281,5 +281,95 @@
       "reminder_day": 18,
       "threshold": "upcoming"
     }
+  },
+  "trace-transcript-review": {
+    "case": {
+      "status": "hold",
+      "record": "R7",
+      "transcript": "T4",
+      "declared_attempts": 2,
+      "attempts": 3,
+      "requests": 2
+    },
+    "control": {
+      "status": "review",
+      "record": "R7",
+      "transcript": "T4",
+      "declared_attempts": 3,
+      "attempts": 3,
+      "requests": 2
+    }
+  },
+  "trace-historical-window": {
+    "case": {
+      "status": "hold",
+      "record": "R8",
+      "comparisons": [
+        {
+          "source": "M1",
+          "minute": 119,
+          "elapsed": -1,
+          "result": "within"
+        },
+        {
+          "source": "M2",
+          "minute": 133,
+          "elapsed": 13,
+          "result": "late"
+        }
+      ]
+    },
+    "control": {
+      "status": "review",
+      "record": "R8",
+      "comparisons": [
+        {
+          "source": "M1",
+          "minute": 119,
+          "elapsed": -1,
+          "result": "within"
+        },
+        {
+          "source": "M2",
+          "minute": 132,
+          "elapsed": 12,
+          "result": "within"
+        }
+      ]
+    }
+  },
+  "trace-outcome-brief": {
+    "case": {
+      "status": "hold",
+      "record": "R9",
+      "appraisal_policy": "V3",
+      "workload_policy": "W6",
+      "floor": "builder",
+      "depth": "builder",
+      "evidence": "E4",
+      "finding": "unresolved",
+      "keep": [
+        "builder"
+      ],
+      "remove": [
+        "transitive",
+        "enforced"
+      ]
+    },
+    "control": {
+      "status": "review",
+      "record": "R9",
+      "appraisal_policy": "V3",
+      "workload_policy": "W6",
+      "floor": "builder",
+      "depth": "builder",
+      "evidence": "E4",
+      "finding": "unresolved",
+      "keep": [
+        "builder",
+        "named_only"
+      ],
+      "remove": []
+    }
   }
 }

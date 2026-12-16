@@ -215,5 +215,71 @@
       "license_url": "https://github.com/OthmaneBlial/awesome-openclaw-examples/blob/a68f2250a99303676e8e2e6dbd1bf7aa825d5270/LICENSE"
     },
     "changes": "The reference concerns household scheduling. This original Russian paperwork exercise compares two explicit recurrence rules for a fictional file index. It excludes addresses, household routines, maintenance or repair guidance, financial advice and calendar actions."
+  },
+  {
+    "workflows": [
+      "trace-transcript-review"
+    ],
+    "decision": "original-ideas",
+    "record_license": "Apache-2.0",
+    "origin": "Original fictional Yople exercise. Topic from the TRACE documentation, lines 3–5, 54–64. See TRACE documentation in ATTRIBUTION.md. No source prose, code, data or translation is included.",
+    "raw_disposition": "hold",
+    "raw_publication": "disabled",
+    "reference": {
+      "repository": "agentrust-io/trace-spec",
+      "revision": "9cf7c2e1463f7f436a975684bcb81691544078f2",
+      "file": "docs/tutorials/verifying-the-audit-chain.md",
+      "language": "en",
+      "url": "https://github.com/agentrust-io/trace-spec/blob/9cf7c2e1463f7f436a975684bcb81691544078f2/docs/tutorials/verifying-the-audit-chain.md",
+      "sha256": "4d560dee6a40285b1ed596acdadbde82719dfc5ff196a2f99573c34beae9dc78",
+      "author": "The TRACE Specification Authors",
+      "content_license": "CC-BY-4.0",
+      "license_url": "https://github.com/agentrust-io/trace-spec/blob/9cf7c2e1463f7f436a975684bcb81691544078f2/LICENSE"
+    },
+    "changes": "Original exercise about repeated requests, distinct attempt IDs and a count discrepancy. The signature, format and digest findings are fictional inputs. No tutorial code, transcript or external tool is used."
+  },
+  {
+    "workflows": [
+      "trace-historical-window"
+    ],
+    "decision": "original-ideas",
+    "record_license": "Apache-2.0",
+    "origin": "Original fictional Yople exercise. Topic from the TRACE documentation, lines 7–13, 28–50. See TRACE documentation in ATTRIBUTION.md. No source prose, code, data or translation is included.",
+    "raw_disposition": "hold",
+    "raw_publication": "disabled",
+    "reference": {
+      "repository": "agentrust-io/trace-spec",
+      "revision": "9cf7c2e1463f7f436a975684bcb81691544078f2",
+      "file": "docs/verifying-after-the-freshness-window.md",
+      "language": "en",
+      "url": "https://github.com/agentrust-io/trace-spec/blob/9cf7c2e1463f7f436a975684bcb81691544078f2/docs/verifying-after-the-freshness-window.md",
+      "sha256": "8380d63ed885107f06ed9f92445bfde72f7b0654d3a4ad7cbe65356465d6c525",
+      "author": "The TRACE Specification Authors",
+      "content_license": "CC-BY-4.0",
+      "license_url": "https://github.com/agentrust-io/trace-spec/blob/9cf7c2e1463f7f436a975684bcb81691544078f2/LICENSE"
+    },
+    "changes": "Original Russian exercise with two fictional archive observations, inclusive minute bounds and a rule to retain every comparison. No source translation, registry lookup or verification of signatures or inclusion proofs."
+  },
+  {
+    "workflows": [
+      "trace-outcome-brief"
+    ],
+    "decision": "original-ideas",
+    "record_license": "Apache-2.0",
+    "origin": "Original fictional Yople exercise. Topic from the TRACE documentation, lines 23–41, 80–94. See TRACE documentation in ATTRIBUTION.md. No source prose, code, data or translation is included.",
+    "raw_disposition": "hold",
+    "raw_publication": "disabled",
+    "reference": {
+      "repository": "agentrust-io/trace-spec",
+      "revision": "9cf7c2e1463f7f436a975684bcb81691544078f2",
+      "file": "docs/verification-outcome-statements.md",
+      "language": "en",
+      "url": "https://github.com/agentrust-io/trace-spec/blob/9cf7c2e1463f7f436a975684bcb81691544078f2/docs/verification-outcome-statements.md",
+      "sha256": "e1bc82a2043f9769293843188db908bf006aa3470c2596f903997271de9921a5",
+      "author": "The TRACE Specification Authors",
+      "content_license": "CC-BY-4.0",
+      "license_url": "https://github.com/agentrust-io/trace-spec/blob/9cf7c2e1463f7f436a975684bcb81691544078f2/LICENSE"
+    },
+    "changes": "Original editing task with two separate policy IDs, an unavailable evidence item and competing draft claims. It checks the scope of a fictional report without performing an appraisal or issuing a conformity decision."
   }
 ]
