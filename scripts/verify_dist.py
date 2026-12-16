@@ -20,8 +20,10 @@ MCP_RECORD_DIRS = {"companies", "enterprises", "graphs", "roles", "sops", "workf
 def mcp_size_limit(relative: Path) -> int | None:
     """Mirror the origin fetch limits in edge/worker.mjs. Only Astro emits the summary."""
     if relative.as_posix() == "summaries/catalog.search.json":
+        return 1572864
+    if relative.as_posix() == "index.json":
         return 1048576
-    if relative.as_posix() in {"index.json", "library.json"}:
+    if relative.as_posix() == "library.json":
         return 524288
     if relative.suffix == ".json" and relative.parent.as_posix() in MCP_RECORD_DIRS:
         return 131072

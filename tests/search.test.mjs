@@ -14,6 +14,12 @@ const keys = rows => rows.map(row => row.kind + "/" + row.id);
 const seed = "seed-to-news-draft";
 const backup = "alternate-source-readiness";
 const examples = [
+  ["rate calculation", "ai-sheet-fill-anchors"],
+  ["shifted argument", "ai-positional-slot-insertion"],
+  ["menu letters", "ai-locale-menu-mnemonics"],
+  ["recall lessons", "ai-spaced-recall-calendar"],
+  ["uneven observation intervals", "ai-observation-step-mean"],
+  ["print jobs", "ai-print-run-changeovers"],
   ["back", backup], ["backup supplier", backup], ["BACKUP SUPP", backup], [backup, backup],
   ["news draft", seed], [seed.toUpperCase(), seed], ["AI news", seed], ["новости ИИ", seed],
   ["人工智能新闻", seed], ["एआई समाचार", seed], ["supplier zzznomatch", null],

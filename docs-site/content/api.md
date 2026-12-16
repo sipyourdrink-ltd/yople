@@ -63,7 +63,7 @@ List responses include `items`, `total`, `limit`, `offset`, `next_offset` and `s
 
 - Keep `q` to 120 characters or fewer.
 - Request 1 to 25 items per page. The default is 10.
-- Use an offset from 0 to 1000. For bulk access, [download the archive](offline.md).
+- Use an offset from 0 to 9999. Follow `next_offset` until it is null. For bulk access, [download the archive](offline.md).
 
 ## Handle limits
 

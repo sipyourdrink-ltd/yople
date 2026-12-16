@@ -81,7 +81,14 @@ test("bounded search and stable pagination",async()=>{
     offset = page.next_offset;
   } while(offset!==null && all.length<=records.length);
   assert.deepEqual(all,records.map(({path,...meta})=>meta));
-  for (const query of ["limit=0","limit=26","offset=1001","limit=1.2","kind=bogus","q="+"x".repeat(121),
+  const crossing = await json("/v1/search?limit=2&offset=999");
+  assert.equal(crossing.next_offset,1001);
+  const next = await json("/v1/search?limit=1&offset="+crossing.next_offset);
+  assert.equal(next.items[0].id,records[1001].id);
+  const last = await json("/v1/search?limit=1&offset=9999");
+  assert.deepEqual(last.items,[]);
+  assert.equal(last.next_offset,null);
+  for (const query of ["limit=0","limit=26","offset=10000","limit=1.2","kind=bogus","q="+"x".repeat(121),
     "q=a&q=b","q=&q=harvest","kind=role&kind=sop","unexpected=foo"])
     assert.equal((await get("/v1/search?"+query)).status,400,query);
   assert.equal((await get("/v1/roles?kind=workflow")).status,400);
