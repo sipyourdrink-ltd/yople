@@ -82,6 +82,15 @@
     "clear": "清空搜索",
     "filter": "按部门筛选",
     "all": "全部部门",
+    "filterSteps": "按步骤数筛选",
+    "allSteps": "不限步骤数",
+    "sort": "工作流排序",
+    "featured": "精选优先",
+    "relevance": "最佳匹配",
+    "titleAsc": "标题 A–Z",
+    "titleDesc": "标题 Z–A",
+    "fewest": "步骤从少到多",
+    "most": "步骤从多到少",
     "count": {
       "one": "{n} 个工作流",
       "other": "{n} 个工作流"

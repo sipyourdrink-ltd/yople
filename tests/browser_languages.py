@@ -55,6 +55,10 @@ def search(page, query):
     expect(field).to_be_focused()
     requests = []
     def observe(request):
+        # Chromium rechecks the static icon when a history entry changes the URL.
+        if request.resource_type == "other" and request.url == ORIGIN + "/favicon.svg":
+            assert "referer" not in request.headers
+            return
         requests.append(request.url)
     page.on("request", observe)
     for text in [query, "news draft", "seed-to-news-draft"]:

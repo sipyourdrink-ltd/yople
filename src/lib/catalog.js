@@ -1,3 +1,4 @@
+import { compareTitles } from "./catalog-order.js";
 import { keywords } from "../../shared/fields.mjs";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -22,8 +23,8 @@ export const items = cards.map(card => {
     departments:[...new Set(card.scenarios.map(s => s.department))], stages:card.stages.length};
 });
 export const departments = index.departments.map(({id}) => ({
-  id, title: label(id), rows: items.filter(item => item.departments.includes(id))
-}));
+  id, title: label(id), rows: items.filter(item => item.departments.includes(id)).sort(compareTitles)
+})).sort(compareTitles);
 export const documents = {
   legal: "legal/index.html", terms: "legal/terms/index.html",
   privacy: "legal/privacy/index.html", attribution: "legal/attribution/index.html",

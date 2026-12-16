@@ -4,6 +4,7 @@ import {RecordPrompt} from "../../components/QuickStart.jsx";
 import RecordExports from "../../components/RecordExports.jsx";
 import Layout from "../../layouts/Layout.astro";
 import { index, items, label } from "../../lib/catalog.js";
+import { compareTitles } from "../../lib/catalog-order.js";
 
 export function getStaticPaths() {
   return index.roles.map(({ id, path }) => ({
@@ -13,7 +14,7 @@ export function getStaticPaths() {
 }
 
 const { role, dataPath } = Astro.props;
-const workflows = items.filter(item => item.roles.includes(role.role));
+const workflows = items.filter(item => item.roles.includes(role.role)).sort(compareTitles);
 const knownRoles = new Set(index.roles.map(row => row.id));
 const manager = role.reports_to;
 const department = index.departments.find(row => row.id === role.department);

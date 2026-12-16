@@ -1,23 +1,21 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, ChevronDown, Search, X } from "lucide-react";
-import { createSearch } from "../../shared/search.mjs";
+import { defaults, filterURL, indexDirectory, readFilters } from "../lib/directory.js";
 import "./Directory.css";
 
 const pageSize = 12;
-const featured = ["agent-delegation-boundaries", "seed-to-news-draft"];
 function label(id) {
   const words = id.replaceAll("-", " ").replace(/\b(ai|bci)\b/g, s => s.toUpperCase());
   return words[0].toUpperCase() + words.slice(1);
 }
 
-function indexItems(items) {
-  const rank = id => featured.includes(id) ? featured.indexOf(id) : featured.length;
-  const ordered = items.slice().sort((a,b) => rank(a.id) - rank(b.id) ||
-    (a.title.toLowerCase() < b.title.toLowerCase() ? -1 : a.title.toLowerCase() > b.title.toLowerCase() ? 1 : 0));
-  return {
-    search:createSearch(ordered, items),
-    departments:[...new Set(items.flatMap(item => item.departments))].sort()
-  };
+function Choice({id, label, value, onChange, children}) {
+  return <div className="dir-select">
+    <select id={id} aria-label={label} aria-controls="results" value={value} onChange={onChange}>
+      {children}
+    </select>
+    <ChevronDown size={16} strokeWidth={1.7} aria-hidden="true" />
+  </div>;
 }
 
 export default function Directory({ items, snapshot, labels, lang, departments }) {
@@ -28,11 +26,29 @@ export default function Directory({ items, snapshot, labels, lang, departments }
   const list = useRef(null);
   const pendingFocus = useRef(null);
   const [query, setQuery] = useState("");
-  const [department, setDepartment] = useState("");
+  const [filters, setFilters] = useState(defaults);
+  const {department, steps, sort} = filters;
   const [limit, setLimit] = useState(pageSize);
-  const index = useMemo(() => indexItems(items), [items]);
-  const {rows:results, fallback} = useMemo(() => index.search(query,
-    item => !department || item.departments.includes(department)), [index, query, department]);
+  const index = useMemo(() => indexDirectory(items), [items]);
+  const options = useMemo(() => {
+    const collator = new Intl.Collator(lang);
+    return index.departments.map(id => ({id, name:departments[id] || label(id)}))
+      .sort((a, b) => collator.compare(a.name, b.name));
+  }, [index, lang, departments]);
+  const {rows:results, fallback} = useMemo(() => index.find(query, filters), [index, query, filters]);
+
+  useEffect(() => {
+    function restore() {
+      pendingFocus.current = null;
+      setFilters(readFilters(new URLSearchParams(location.search), index));
+      const saved = history.state?.directoryLimit;
+      setLimit(Number.isInteger(saved) && saved >= pageSize && saved % pageSize === 0
+        ? Math.min(saved, Math.ceil(items.length / pageSize) * pageSize) : pageSize);
+    }
+    restore();
+    window.addEventListener("popstate", restore);
+    return () => window.removeEventListener("popstate", restore);
+  }, [index, items.length]);
 
   useEffect(() => {
     function shortcut(event) {
@@ -53,16 +69,42 @@ export default function Directory({ items, snapshot, labels, lang, departments }
     pendingFocus.current = null;
   }, [limit]);
 
+  function changeFilters(next) {
+    setFilters(next);
+    setLimit(pageSize);
+    const url = filterURL(location.href, next);
+    if (url.href !== location.href) {
+      history.pushState({...history.state, directoryLimit:pageSize}, "", url);
+    }
+  }
+
+  function select(event) {
+    changeFilters({...filters, [event.target.id]:event.target.value});
+  }
+
+  function changeQuery(value) {
+    setQuery(value);
+    if (limit !== pageSize) {
+      setLimit(pageSize);
+      history.replaceState({...history.state, directoryLimit:pageSize}, "");
+    }
+  }
+
   function showMore(event) {
     // Keyboard and assistive clicks have no click count. Pointer users keep their scroll position.
     pendingFocus.current = event.detail === 0 ? limit : null;
     setLimit(limit + pageSize);
+    history.replaceState({...history.state, directoryLimit:limit + pageSize}, "");
   }
 
   function clear() {
-    setQuery("");
-    setLimit(pageSize);
+    changeQuery("");
     input.current.focus();
+  }
+
+  function reset() {
+    changeFilters(defaults);
+    clear();
   }
 
   function submit(event) {
@@ -86,7 +128,7 @@ export default function Directory({ items, snapshot, labels, lang, departments }
           <input id="query" type="search" dir="auto" aria-label={labels.label} aria-describedby="search-scope"
             autoComplete="off" aria-keyshortcuts="/" aria-controls="results"
             placeholder={labels.placeholder} value={query}
-            onChange={event => { setQuery(event.target.value); setLimit(pageSize); }}
+            onChange={event => changeQuery(event.target.value)}
             onKeyDown={event => {
               if (event.key !== "Escape" || event.nativeEvent.isComposing) return;
               event.preventDefault();
@@ -98,19 +140,30 @@ export default function Directory({ items, snapshot, labels, lang, departments }
             <X size={17} aria-hidden="true" />
           </button> : <kbd aria-hidden="true">/</kbd>}
         </div>
-        <div className="dir-dept">
-          <select id="department" aria-label={labels.filter} aria-controls="results" value={department}
-            onChange={event => { setDepartment(event.target.value); setLimit(pageSize); }}>
-            <option value="">{labels.all}</option>
-            {index.departments.map(d => <option key={d} value={d}>{departmentName(d)}</option>)}
-          </select>
-          <ChevronDown size={16} strokeWidth={1.7} aria-hidden="true" />
-        </div>
+        <Choice id="department" label={labels.filter} value={department} onChange={select}>
+          <option value="">{labels.all}</option>
+          {options.map(({id, name}) => <option key={id} value={id}>{name}</option>)}
+        </Choice>
+        <Choice id="steps" label={labels.filterSteps} value={steps} onChange={select}>
+          <option value="">{labels.allSteps}</option>
+          {index.steps.map(n => <option key={n} value={n}>{phrase(labels.stepCount, Number(n))}</option>)}
+        </Choice>
+        <Choice id="sort" label={labels.sort} value={sort} onChange={select}>
+          <option value="">{query.trim() ? labels.relevance : labels.featured}</option>
+          <option value="title-asc">{labels.titleAsc}</option>
+          <option value="title-desc">{labels.titleDesc}</option>
+          <option value="steps-asc">{labels.fewest}</option>
+          <option value="steps-desc">{labels.most}</option>
+        </Choice>
       </form>
 
       {fallback && <p className="search-hint" role="status">{fallback === "partial" ? labels.partial : labels.fallback}</p>}
       <div className="dir-head">
-        <span role="status" aria-live="polite">{phrase(labels.count, results.length)}</span>
+        <div className="dir-tally">
+          <span role="status" aria-live="polite">{phrase(labels.count, results.length)}</span>
+          {results.length > 0 && (query || department || steps || sort) &&
+            <button type="button" onClick={reset}>{labels.reset}</button>}
+        </div>
         <span>{labels.department}</span><span>{labels.steps}</span>
       </div>
       <ol id="results" className="dir-list" ref={list}>
@@ -128,7 +181,7 @@ export default function Directory({ items, snapshot, labels, lang, departments }
       </ol>
       {!results.length && <div className="dir-empty">
         {labels.empty} {labels.help}{" "}
-        <button type="button" onClick={() => { setDepartment(""); clear(); }}>{labels.reset}</button>
+        <button type="button" onClick={reset}>{labels.reset}</button>
       </div>}
       {limit < results.length && <button type="button" className="dir-more" aria-controls="results"
         onClick={showMore}>

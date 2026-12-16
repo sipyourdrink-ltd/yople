@@ -22,11 +22,11 @@
 }
 .dir-filters {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 16rem;
+  grid-template-columns: minmax(0, 1fr) 17rem 12rem 13rem;
   gap: 12px;
   margin: 0;
 }
-.dir-search, .dir-dept {
+.dir-search, .dir-select {
   position: relative;
   display: flex;
   align-items: center;
@@ -35,11 +35,11 @@
   border-radius: 5px;
   background: var(--paper);
 }
-.dir-search:focus-within, .dir-dept:focus-within {
+.dir-search:focus-within, .dir-select:focus-within {
   border-color: var(--accent);
   outline: 2px solid var(--accent);
 }
-.dir-search input, .dir-dept select {
+.dir-search input, .dir-select select {
   min-width: 0;
   width: 100%;
   height: 52px;
@@ -65,8 +65,8 @@
   color: var(--muted);
   font: 13px/1.4 var(--mono);
 }
-.dir-dept select { padding: 0 40px 0 16px; font-size: 15px; }
-.dir-dept svg { position: absolute; right: 16px; pointer-events: none; }
+.dir-select select { padding: 0 32px 0 12px; font-size: 15px; text-overflow: ellipsis; }
+.dir-select svg { position: absolute; right: 12px; pointer-events: none; }
 .dir-head, .dir-list a {
   display: grid;
   align-items: center;
@@ -74,16 +74,23 @@
   padding-inline: 10px;
 }
 .dir-head {
-  margin-top: 27px;
-  padding-block: 12px;
+  margin-top: 10px;
+  padding-block: 4px;
   color: var(--muted);
   border-bottom: 1px solid var(--line);
   font: 11px/1.35 var(--mono);
   text-transform: uppercase;
   letter-spacing: .08em;
 }
-.dir-head :first-child { grid-column: span 2; }
-.dir-head :last-child, .dir-count { text-align: center; }
+.dir-tally {
+  grid-column: span 2;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  min-height: 44px;
+  gap: 0 14px;
+}
+.dir-head > :last-child, .dir-count { text-align: center; }
 .dir-list { margin: 0; padding: 0; list-style: none; }
 .dir-list li { margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
 .dir-list a {
@@ -113,18 +120,27 @@
 }
 .directory .dir-more:hover { border-color: var(--accent); color: var(--accent); }
 .dir-empty { padding: 36px 8px; text-align: center; color: var(--muted); }
-.dir-empty button { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.dir-empty button, .dir-tally button {
+  min-height: 44px;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dir-tally button { font: 14px/1.35 var(--sans); }
+@media (max-width: 1160px) {
+  .dir-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dir-search { grid-column: 1 / -1; }
+}
 @media (max-width: 820px) {
   .directory { --dir-cols: 2.6rem minmax(0, 1fr) 9rem 3rem 1.8rem; }
-  .dir-filters { grid-template-columns: minmax(0, 1fr) 13rem; }
 }
 @media (max-width: 660px) {
   .dir-filters { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .dir-search input, .dir-dept select { height: 46px; font-size: 16px; }
-  .dir-search button { flex-basis: 42px; }
-  .dir-search kbd, .dir-head span:not(:first-child) { display: none; }
+  .dir-search input, .dir-select select { height: 46px; font-size: 16px; }
+  .dir-search button { flex-basis: 44px; }
+  .dir-search kbd, .dir-head > span { display: none; }
   .dir-search input { padding-inline-end: 6px; }
-  .dir-head { display: block; margin-top: 12px; padding-inline: 0; }
+  .dir-head { display: block; margin-top: 4px; padding-inline: 0; }
   .dir-list a {
     grid-template-columns: 2rem minmax(0, 1fr) auto 1.5rem;
     grid-template-areas: "n title title arrow" ". area steps .";

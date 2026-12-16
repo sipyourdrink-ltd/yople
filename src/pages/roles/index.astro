@@ -2,16 +2,17 @@
 import { readFileSync } from "node:fs";
 import Layout from "../../layouts/Layout.astro";
 import { index, items, label } from "../../lib/catalog.js";
+import { compareTitles } from "../../lib/catalog-order.js";
 
 const roles = index.roles.map(({ id, path }) => {
   const role = JSON.parse(readFileSync("dist/" + path, "utf8"));
   return {
-    title: role.title,
+    id, title: role.title,
     path: "roles/" + id,
     department: label(role.department),
     count: items.filter(item => item.roles.includes(id)).length,
   };
-}).sort((a, b) => a.title.localeCompare(b.title, "en"));
+}).sort(compareTitles);
 ---
 
 <Layout title="Roles" kind="CollectionPage" dataPath="/roles.json" listings={roles}

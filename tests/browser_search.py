@@ -1,6 +1,8 @@
-"""Run with npm run preview in another terminal. Requires Python Playwright."""
+"""After npm run build, use --preview or run npm run preview separately. Requires Playwright."""
 import json
 import os
+import subprocess
+import sys
 from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
@@ -33,10 +35,79 @@ def check_more(page, mobile, links, dept):
     expect(links).to_have_count(12)
 
 
-def verify(browser, mobile):
-    context = browser.new_context(viewport={"width": 360 if mobile else 1280, "height": 800},
+def check_filters(page, base, field, links, dept):
+    steps, sort = page.locator("#steps"), page.locator("#sort")
+    dept.select_option("privacy")
+    dept.focus()
+    for control in (steps, sort):
+        page.keyboard.press("Tab")
+        expect(control).to_be_focused()
+        expect(control).to_have_attribute("aria-controls", "results")
+        assert control.get_attribute("aria-label")
+        assert control.evaluate("el => getComputedStyle(el.parentElement).outlineStyle !== 'none'")
+    sort.select_option("title-asc")
+    field.fill("data")
+    expect(links.first).to_have_attribute("href", "/workflows/processing-register-drift")
+    expect(links.first.locator(".dir-title")).to_have_text(
+        "The data catalog lists pipelines missing from the processing register")
+    steps.select_option("5")
+    expect(links).to_have_count(2)
+    expect(links.first).to_have_attribute("href", "/workflows/access-request-coverage")
+    sort.select_option("title-desc")
+    expect(links.first).to_have_attribute("href", "/workflows/privacy-impact-intake")
+    expect(page).to_have_url(ORIGIN + base + "?department=privacy&steps=5&sort=title-desc")
+    assert "data" not in page.evaluate("JSON.stringify(history.state)")
+    page.go_back()
+    expect(sort).to_have_value("title-asc")
+    expect(field).to_have_value("data")
+    expect(links.first).to_have_attribute("href", "/workflows/access-request-coverage")
+    page.go_forward()
+    expect(sort).to_have_value("title-desc")
+    field.press("Escape")
+    expect(links).to_have_count(4)
+    expect(dept).to_have_value("privacy")
+    expect(steps).to_have_value("5")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.add_script_tag(content=(ROOT / "node_modules/axe-core/axe.min.js").read_text())
+    violations = page.evaluate("""async () => (await axe.run('.directory', {
+        runOnly: {type:'tag', values:['wcag2a','wcag2aa','wcag21aa']}
+    })).violations""")
+    assert not violations, violations
+    page.locator(".dir-tally button").press("Enter")
+    expect(field).to_be_focused()
+    expect(links).to_have_count(12)
+    expect(page).to_have_url(ORIGIN + base)
+    for control in (dept, steps, sort):
+        expect(control).to_have_value("")
+
+
+def check_bookmark(page, base):
+    bookmark = ORIGIN + base + "?view=full&department=publishing&sort=title-asc#query"
+    page.goto(bookmark)
+    expect(page.locator("#department")).to_have_value("publishing")
+    expect(page.locator("#sort")).to_have_value("title-asc")
+    links = page.locator("#results a")
+    page.locator(".dir-more").press("Enter")
+    expect(links).to_have_count(24)
+    target = links.nth(12).get_attribute("href")
+    links.nth(12).press("Enter")
+    expect(page).to_have_url(ORIGIN + target)
+    page.go_back()
+    expect(page).to_have_url(bookmark)
+    expect(links).to_have_count(24)
+    expect(links.nth(12)).to_have_attribute("href", target)
+    page.locator("#sort").select_option("steps-desc")
+    expect(links).to_have_count(12)
+    expect(page).to_have_url(bookmark.replace("title-asc", "steps-desc"))
+    page.locator(".dir-tally button").click()
+    expect(page).to_have_url(ORIGIN + base + "?view=full#query")
+
+
+def verify(browser, mobile, width=None):
+    context = browser.new_context(viewport={"width": width or (360 if mobile else 1280), "height": 800},
                                   has_touch=mobile, is_mobile=mobile and browser.browser_type.name == "chromium")
     page = context.new_page()
+    page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(ORIGIN + "/") else route.abort())
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.set_default_timeout(3500)
@@ -47,6 +118,10 @@ def verify(browser, mobile):
         expect(page.locator(".directory")).to_have_attribute("data-snapshot", SNAPSHOT)
         requests = []
         def observe(request):
+            # Chromium rechecks the static icon when a history entry changes the URL.
+            if request.resource_type == "other" and request.url == ORIGIN + "/favicon.svg":
+                assert "referer" not in request.headers
+                return
             requests.append(request.url)
         page.on("request", observe)
         field = page.locator("#query")
@@ -75,7 +150,7 @@ def verify(browser, mobile):
         expect(page.locator(".dir-empty")).to_be_visible()
         expect(dept).to_have_value("editorial")
         expect(field).to_have_value("backup supplier")
-        expect(page).to_have_url(ORIGIN + base)
+        expect(page).to_have_url(ORIGIN + base + "?department=editorial")
         field.fill("news zzznomatch")
         expect(links).to_have_count(0)
         expect(page.locator(".directory p[role=status]")).to_have_count(0)
@@ -84,6 +159,7 @@ def verify(browser, mobile):
         expect(field).to_have_value("")
         expect(links).to_have_count(12)
         check_more(page, mobile, links, dept)
+        check_filters(page, base, field, links, dept)
         field.fill("backup supplier")
         button = page.locator(".dir-search button[type=submit]")
         button.tap() if mobile else button.click()
@@ -94,15 +170,29 @@ def verify(browser, mobile):
         assert page.evaluate("!localStorage.length && !sessionStorage.length")
         links.first.tap() if mobile else links.first.press("Enter")
         expect(page).to_have_url(ORIGIN + "/workflows/" + BACKUP)
-        print("PASS", browser.browser_type.name, browser.version, "touch" if mobile else "keyboard", base)
+        if base == "/":
+            check_bookmark(page, base)
+        assert not errors, errors
+        print("PASS", browser.browser_type.name, browser.version, page.viewport_size["width"], base)
     context.close()
 
 
 if __name__ == "__main__":
-    with sync_playwright() as pw:
-        for name in os.getenv("BROWSERS", "chromium firefox").split():
-            engine = getattr(pw, name)
-            app = engine.launch(executable_path=os.getenv(name.upper() + "_PATH"))
-            for mobile in (False, True):
-                verify(app, mobile)
-            app.close()
+    preview = None
+    try:
+        if "--preview" in sys.argv:
+            preview = subprocess.Popen(["node", "scripts/preview.mjs"], cwd=ROOT, stdout=subprocess.PIPE, text=True)
+            if ORIGIN not in preview.stdout.readline():
+                raise RuntimeError("Local preview did not start")
+        with sync_playwright() as pw:
+            for name in os.getenv("BROWSERS", "chromium firefox").split():
+                engine = getattr(pw, name)
+                app = engine.launch(executable_path=os.getenv(name.upper() + "_PATH"))
+                for width in (1280, 320, 390):
+                    verify(app, width < 660, width)
+                app.close()
+    finally:
+        if preview:
+            preview.terminate()
+            preview.wait(timeout=5)
+            preview.stdout.close()
