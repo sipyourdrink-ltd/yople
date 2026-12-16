@@ -8,7 +8,7 @@ Download all eight attached files for version 1.3.0 or later to an empty directo
 
 ```sh
 repo=sipyourdrink-ltd/yople
-version=1.5.1
+version=1.6.0
 gh release download "v$version" --repo "$repo"
 sha=$(gh api "repos/$repo/git/ref/tags/v$version" --jq '.object.sha')
 gh attestation verify SHA256SUMS --repo "$repo" --source-digest "$sha" \
@@ -22,7 +22,7 @@ Check the snapshot against `release.json`. For a browser and local MCP server, u
 
 The npm tarball contains only the public reference records, their catalog, a README and licensing notices. It has no executable entry point, install scripts or dependencies.
 
-If you already use [GitHub Packages for npm](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry), set the scope in your project's `.npmrc` to `@sipyourdrink-ltd:registry=https://npm.pkg.github.com`. With authenticated package read access, use `npm install --save-exact @sipyourdrink-ltd/yople@1.5.1`. The same tarball is freely downloadable from the release.
+If you already use [GitHub Packages for npm](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry), set the scope in your project's `.npmrc` to `@sipyourdrink-ltd:registry=https://npm.pkg.github.com`. With authenticated package read access, use `npm install --save-exact @sipyourdrink-ltd/yople@1.6.0`. The same tarball is freely downloadable from the release.
 
 ## Cut a release
 

@@ -1,6 +1,6 @@
 # Yople agent plugin
 
-The Yople 1.5.1 plugin packages a small skill and one read-only connection to `https://yople.org/mcp`. It helps an assistant find a workflow, inspect its sources and graph, and offer a canonical link or copyable material. It neither executes workflows nor creates another catalog service. Start with the [installation guide](https://docs.yople.org/agents/).
+The Yople 1.6.0 plugin packages a small skill and one read-only connection to `https://yople.org/mcp`. It helps an assistant find a workflow, inspect its sources and graph, and offer a canonical link or copyable material. It neither executes workflows nor creates another catalog service. Start with the [installation guide](https://docs.yople.org/agents/).
 
 ## Package and versions
 
@@ -8,7 +8,7 @@ Download [yople-agent-plugin.zip](https://yople.org/yople-agent-plugin.zip) with
 
 | Identifier | Value or source | What it identifies |
 | --- | --- | --- |
-| Product / plugin version | `1.5.1` | This product and plugin release |
+| Product / plugin version | `1.6.0` | This product and plugin release |
 | Agent Plugins format | `1.0.0` in both manifest schema URLs | Package structure, not catalog contents |
 | API contract | `1.1.0` in [API OpenAPI](https://api.yople.org/openapi.json) | Public API contract |
 | Hosted MCP server | `1.2.0` in discovery / `serverInfo` | Server implementation version |

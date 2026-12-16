@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "yople",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "description": "Find public workflows, read their sources and review steps, then copy or open them without executing workflows.",
   "homepage": "https://yople.org/",
   "repository": "https://github.com/sipyourdrink-ltd/yople",
