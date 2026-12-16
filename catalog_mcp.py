@@ -264,26 +264,27 @@ RELATED = {term: group for group in map(_terms, RELATED_TERMS) for term in group
 RELATED["timed out"] = frozenset({"timeout"})
 NOISE = _terms("any would actually each")
 
+# Only deliberately reviewed meaningful fragments of historical Han titles.
+# Arbitrary character slices (for example, grammatical joins) are not aliases.
+LEGACY_HAN_FRAGMENTS = {
+    "共享套件": "kit-handoff-review",
+    "美术课": "reusable-session-packing",
+}
+
 # Preserve exact former localized display titles after English-only content migration.
 # Normal ranking and historical pilot scores are deliberately unchanged.
 
 @SERVER.tool(annotations=READ_ONLY)
 def search_workflows(query: str, limit: int = 3) -> dict[str, Any]:
     """Suggest up to three workflows by task, stage, title, topic or exact ID. Check applicability."""
-    label = query.strip().casefold()
-    legacy = LEGACY_DISPLAY_TITLES.get(label)
-    # Han text has no spaces; support *only* substrings of known historical
-    # Chinese display titles, never arbitrary catalog text or answer keys.
-    if legacy is None and len(label) >= 2 and re.fullmatch(r"[\u3400-\u9fff]+", label):
-        matches = {slug for title, slug in LEGACY_DISPLAY_TITLES.items()
-                   if re.search(r"[\u3400-\u9fff]", title) and label in title}
-        if len(matches) == 1:
-            legacy = matches.pop()
+    label = query.strip().casefold().strip('!?！？「」『』“”‘’.,，。:：;；()（）[]【】 ')
+    legacy = LEGACY_DISPLAY_TITLES.get(label) or LEGACY_HAN_FRAGMENTS.get(label)
     if legacy in ENTRIES and isinstance(limit, int) and limit > 0:
         item = ENTRIES[legacy]["scenarios"][0]
         return {"rows": [{"id": legacy, "title": item["title"],
                           "department": item["department"], "kind": ENTRIES[legacy]["kind"]}]}
-    terms = _terms(query) - NOISE
+    # Apply the same Russian stopword rule to queries and the legacy index.
+    terms = _terms(query) - NOISE - LEGACY_RU_STOP
     related = set().union(*(RELATED.get(term, ()) for term in terms)) - terms
     if re.search(r"\btimed\s+out\b", query, re.IGNORECASE):
         related.update(RELATED.get("timed out", frozenset()) - terms)

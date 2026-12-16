@@ -69,6 +69,28 @@ class CatalogRankingTests(unittest.TestCase):
         self.assertIn("reusable-session-packing", got["美术课"])
         self.assertEqual(got["перевод с английского"], [])
 
+    def test_russian_stopword_and_reviewed_han_boundaries(self):
+        cases = {
+            "TRACE с checkpoint": "trace-historical-window",
+            "共享套件？": "kit-handoff-review",
+            "「共享套件」": "kit-handoff-review",
+            "美术课！": "reusable-session-packing",
+        }
+        queries = [*cases, "的打", "перевод с английского"]
+        script = (
+            "import json,catalog_mcp as m; "
+            "q=json.loads(" + repr(json.dumps(queries, ensure_ascii=False)) + "); "
+            "print(json.dumps({s:[row['id'] for row in m.search_workflows(s)['rows']] for s in q}))"
+        )
+        result = subprocess.run([sys.executable, "-B", "-c", script], cwd=ROOT / "dist",
+                                text=True, capture_output=True, timeout=60)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        got = json.loads(result.stdout)
+        for query, expected in cases.items():
+            self.assertIn(expected, got[query], query)
+        self.assertEqual(got["的打"], [])
+        self.assertEqual(got["перевод с английского"], [])
+
     def test_two_direct_terms_beat_related_timeout_terms(self):
         script = "import json,catalog_mcp; print(json.dumps(catalog_mcp.search_workflows('time log', limit=3)))"
         result = subprocess.run([sys.executable, "-B", "-c", script], cwd=ROOT / "dist",
