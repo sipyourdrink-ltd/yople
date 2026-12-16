@@ -17,7 +17,7 @@ If web access is unavailable, attach the single public JSON record from the [off
 
 ## Portable agent plugin
 
-The [Yople agent plugin](https://yople.org/yople-agent-plugin.zip) combines a small workflow-finding skill with the existing read-only MCP connection. The 1.5.0 package follows [Agent Plugins 1.0](https://agent-plugins.org/specification): `plugin.json`, `mcp.json` and `skills/yople/SKILL.md` are at the archive root. It finds reference material, reads sources and review boundaries, then offers a link or something to copy. It does not execute workflows.
+The [Yople agent plugin](https://yople.org/yople-agent-plugin.zip) combines a small workflow-finding skill with the existing read-only MCP connection. The 1.5.1 package follows [Agent Plugins 1.0](https://agent-plugins.org/specification): `plugin.json`, `mcp.json` and `skills/yople/SKILL.md` are at the archive root. It finds reference material, reads sources and review boundaries, then offers a link or something to copy. It does not execute workflows.
 
 1. Download the plugin and [SHA256SUMS](https://yople.org/SHA256SUMS). Follow the [checksum instructions](verification.md), using the line for `yople-agent-plugin.zip`. Extract it into a new folder and review its skill and manifests.
 2. In VS Code, use **Chat: Install Plugin from Source** and select that folder. Use the same agent harness to verify it. If you already use Copilot CLI, its equivalent is `copilot plugin install ./yople-agent-plugin` from the parent of the extracted folder. Existing client access and organization policy still apply.

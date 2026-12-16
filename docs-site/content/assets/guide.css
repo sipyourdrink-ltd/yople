@@ -22,6 +22,7 @@
 }
 .md-header, .md-header--shadow { box-shadow: none; border-bottom: 1px solid var(--rule); }
 .md-header__topic:first-child { font: bold 1.55rem Georgia, serif; letter-spacing: -.05em; }
+.md-footer-meta .md-copyright { color: var(--md-footer-fg-color); }
 .md-tabs { border-bottom: 1px solid var(--rule); }
 .md-tabs__link { opacity: 1; }
 .md-tabs__item--active .md-tabs__link { color: var(--md-typeset-a-color); font-weight: 650; }

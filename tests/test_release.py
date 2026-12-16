@@ -120,7 +120,7 @@ class ReleaseTests(unittest.TestCase):
             root = Path(directory)
             private_notes = "fixture notes must not appear in diagnostic output"
             (root / "RELEASE_NOTES.md").write_text(private_notes + "\n")
-            draft = dict(id=12, name="Yople v1.0.0", body=private_notes,
+            draft = dict(id=12, tag_name="v1.0.0", name="Yople v1.0.0", body=private_notes,
                          target_commitish=SHA, prerelease=False, draft=True, assets=[])
             changes = [
                 ("prerelease", dict(prerelease=True)),
@@ -142,14 +142,19 @@ class ReleaseTests(unittest.TestCase):
         with TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "RELEASE_NOTES.md").write_text("Original release notes\n")
+            draft = dict(id=12, tag_name="v1.0.0", name="Yople v1.0.0",
+                         body="Original release notes", target_commitish=SHA,
+                         prerelease=False, draft=True, assets=[])
             with patch.object(release, "check_main"), \
-                    patch.object(release, "existing_release", side_effect=[None, None]) as lookup, \
+                    patch.object(release, "existing_release", return_value=None) as lookup, \
+                    patch.object(release, "api", side_effect=[tag(), draft, None]) as api, \
                     patch.object(release, "gh") as command:
                 with self.assertRaisesRegex(ValueError, "Conflicting release metadata: release_present"):
                     release.publish_step("stage", "1.0.0", SHA, True, root)
-                self.assertEqual(lookup.call_count, 2)
-                self.assertEqual(command.call_count, 1)
-                self.assertEqual(command.call_args.args[:2], ("release", "create"))
+                self.assertEqual(lookup.call_count, 1)
+                self.assertEqual(api.call_count, 3)
+                self.assertEqual(api.call_args.args, ("releases/12",))
+                command.assert_not_called()
 
     def test_metadata_reports_all_failed_fields_but_keeps_line_ending_equivalence(self):
         with TemporaryDirectory() as directory:
@@ -158,10 +163,10 @@ class ReleaseTests(unittest.TestCase):
             path = root / "RELEASE_NOTES.md"
             asset = dict(name=path.name, size=path.stat().st_size, state="uploaded",
                          digest="sha256:" + digest(path))
-            good = dict(id=12, name="Yople v1.0.0", body="One\r\nTwo",
+            good = dict(id=12, tag_name="v1.0.0", name="Yople v1.0.0", body="One\r\nTwo",
                         target_commitish="main", prerelease=False, draft=True, assets=[asset])
             with patch.object(release, "check_main"), patch.object(release, "gh") as command, \
-                    patch.object(release, "api", return_value=tag()), \
+                    patch.object(release, "api", side_effect=lambda p: good if p == "releases/12" else tag()), \
                     patch.object(release, "existing_release", return_value=good):
                 release.publish_step("stage", "1.0.0", SHA, True, root)
                 command.assert_not_called()
@@ -178,7 +183,7 @@ class ReleaseTests(unittest.TestCase):
             path.write_text("Release\n")
             asset = dict(name=path.name, size=path.stat().st_size, state="uploaded",
                          digest="sha256:" + digest(path))
-            public = dict(id=12, name="Yople v1.0.0", body="Release", target_commitish=SHA,
+            public = dict(id=12, tag_name="v1.0.0", name="Yople v1.0.0", body="Release", target_commitish=SHA,
                           prerelease=False, draft=False, assets=[asset], html_url="fixture")
             with patch.object(release, "gh") as command, patch.object(release, "api") as api, \
                     patch.object(release, "existing_release", return_value=public):
