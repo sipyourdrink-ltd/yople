@@ -127,9 +127,13 @@ function workflowSearch(rows) {
 }
 const frozen = SNAPSHOT && workflowSearch(validate(SNAPSHOT.workflows));
 const frozenLibrary = SNAPSHOT && createSearch(SNAPSHOT.records, SNAPSHOT.workflows);
+// The search summary contains both indexes and their search terms.
+function catalogLimit(path) {
+  return path === "summaries/catalog.search.json" ? 1048576 : 524288;
+}
 async function libraryRequest(base, name, args) {
   const path = name === "search_library" ? "summaries/catalog.search.json" : "library.json";
-  const {records, snapshot, workflows} = SNAPSHOT ?? JSON.parse(decode.decode(await asset(base, path, 524288)));
+  const {records, snapshot, workflows} = SNAPSHOT ?? JSON.parse(decode.decode(await asset(base, path, catalogLimit(path))));
   if (name === "search_library") {
     const lookup = frozenLibrary || createSearch(records, validate(workflows));
     const {rows, fallback} = lookup(args.query ?? "", row => !args.kind || row.kind === args.kind);
@@ -169,7 +173,7 @@ function validArguments(tool, args) {
 async function invoke(base, name, args) {
   if (["search_library", "get_record", "export_record"].includes(name)) return libraryRequest(base, name, args);
   const path = name === "search_workflows" ? "summaries/catalog.search.json" : "index.json";
-  const payload = SNAPSHOT ?? JSON.parse(decode.decode(await asset(base, path, 524288)));
+  const payload = SNAPSHOT ?? JSON.parse(decode.decode(await asset(base, path, catalogLimit(path))));
   const rows = SNAPSHOT ? payload.workflows : validate(payload.workflows);
   if (name === "search_workflows") {
     const matches = (frozen || workflowSearch(rows))(args.query, args.limit);

@@ -1,0 +1,410 @@
+[
+  {
+    "workflows": [
+      "runtime-pair-check"
+    ],
+    "decision": "original-ideas",
+    "record_license": "Apache-2.0",
+    "origin": "Original fictional exercise. The reference supplies technical background only.",
+    "raw_disposition": "hold",
+    "raw_publication": "disabled",
+    "reference": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9334.html#section-8.5",
+      "language": "en",
+      "content_license": "IETF Trust provisions as indicated in the RFC copyright notice",
+      "license_url": "https://trustee.ietf.org/license-info/"
+    },
+    "changes": "Test joint membership in the release list. Never combine two individually familiar labels."
+  },
+  {
+    "workflows": [
+      "challenge-run-match"
+    ],
+    "decision": "original-ideas",
+    "record_license": "Apache-2.0",
+    "origin": "Original fictional exercise. The reference supplies technical background only.",
+    "raw_disposition": "hold",
+    "raw_publication": "disabled",
+    "reference": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9334.html#section-10",
+      "language": "en",
+      "content_license": "IETF Trust provisions as indicated in the RFC copyright notice",
+      "license_url": "https://trustee.ietf.org/license-info/"
+    },
+    "changes": "Bind the result to this run by exact challenge. Mark the older result historical even when recent."
+  },
+  {
+    "workflows": [
+      "fallback-coverage"
+    ],
+    "decision": "original-ideas",
+    "record_license": "Apache-2.0",
+    "origin": "Original fictional exercise. The reference supplies technical background only.",
+    "raw_disposition": "hold",
+    "raw_publication": "disabled",
+    "reference": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9334.html#section-8.5",
+      "language": "en",
+      "content_license": "IETF Trust provisions as indicated in the RFC copyright notice",
+      "license_url": "https://trustee.ietf.org/license-info/"
+    },
+    "changes": "Subtract measured components from those used. Carry forward every uncovered leg."
+  },
+  {
+    "workflows": [
+      "receipt-field-boundary"
+    ],
+    "decision": "original-ideas",
+    "record_license": "Apache-2.0",
+    "origin": "Original fictional exercise. The reference supplies technical background only.",
+    "raw_disposition": "hold",
+    "raw_publication": "disabled",
+    "reference": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9421.html#section-2.1",
+      "language": "en",
+      "content_license": "IETF Trust provisions as indicated in the RFC copyright notice",
+      "license_url": "https://trustee.ietf.org/license-info/"
+    },
+    "changes": "Locate the disputed component in the verified list. Keep host and path separate."
+  },
+  {
+    "workflows": [
+      "checkpoint-extension"
+    ],
+    "decision": "original-ideas",
+    "record_license": "Apache-2.0",
+    "origin": "Original fictional exercise. The reference supplies technical background only.",
+    "raw_disposition": "hold",
+    "raw_publication": "disabled",
+    "reference": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9162.html#section-2.1.4",
+      "language": "en",
+      "content_license": "IETF Trust provisions as indicated in the RFC copyright notice",
+      "license_url": "https://trustee.ietf.org/license-info/"
+    },
+    "changes": "Match both endpoints to the selected checkpoints. Record inclusion as a separate finding."
+  },
+  {
+    "workflows": [
+      "collector-blind-interval"
+    ],
+    "decision": "original-ideas",
+    "record_license": "Apache-2.0",
+    "origin": "Original fictional exercise. The reference supplies technical background only.",
+    "raw_disposition": "hold",
+    "raw_publication": "disabled",
+    "reference": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9162.html#section-2.1.3",
+      "language": "en",
+      "content_license": "IETF Trust provisions as indicated in the RFC copyright notice",
+      "license_url": "https://trustee.ietf.org/license-info/"
+    },
+    "changes": "Merge touching half-open intervals. Report uncovered minutes even if every delivered receipt passed its inclusion check."
+  },
+  {
+    "workflows": [
+      "principal-seat-map"
+    ],
+    "decision": "original-ideas",
+    "record_license": "Apache-2.0",
+    "origin": "Original fictional exercise. The reference supplies technical background only.",
+    "raw_disposition": "hold",
+    "raw_publication": "disabled",
+    "reference": {
+      "url": "https://www.rfc-editor.org/rfc/rfc8693.html#section-4.1",
+      "language": "en",
+      "content_license": "IETF Trust provisions as indicated in the RFC copyright notice",
+      "license_url": "https://trustee.ietf.org/license-info/"
+    },
+    "changes": "Reconcile the ledger with the order. Keep the current actor separate from the initiating desk and retain all four assignments."
+  },
+  {
+    "workflows": [
+      "broker-output-contract"
+    ],
+    "decision": "original-ideas",
+    "record_license": "Apache-2.0",
+    "origin": "Original fictional exercise. The reference supplies technical background only.",
+    "raw_disposition": "hold",
+    "raw_publication": "disabled",
+    "reference": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9700.html#section-2.3",
+      "language": "en",
+      "content_license": "IETF Trust provisions as indicated in the RFC copyright notice",
+      "license_url": "https://trustee.ietf.org/license-info/"
+    },
+    "changes": "Subtract allowed field names from the response schema. List each surplus field for the broker designer."
+  },
+  {
+    "workflows": [
+      "alias-duty-split"
+    ],
+    "decision": "original-ideas",
+    "record_license": "Apache-2.0",
+    "origin": "Original fictional exercise. The reference supplies technical background only.",
+    "raw_disposition": "hold",
+    "raw_publication": "disabled",
+    "reference": {
+      "url": "https://www.rfc-editor.org/rfc/rfc8693.html#section-1.1",
+      "language": "en",
+      "content_license": "IETF Trust provisions as indicated in the RFC copyright notice",
+      "license_url": "https://trustee.ietf.org/license-info/"
+    },
+    "changes": "Resolve aliases to seats before testing independence. A missing directory row blocks review."
+  },
+  {
+    "workflows": [
+      "expanded-batch-effect"
+    ],
+    "decision": "original-ideas",
+    "record_license": "Apache-2.0",
+    "origin": "Original fictional exercise. The reference supplies technical background only.",
+    "raw_disposition": "hold",
+    "raw_publication": "disabled",
+    "reference": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9396.html#section-2",
+      "language": "en",
+      "content_license": "IETF Trust provisions as indicated in the RFC copyright notice",
+      "license_url": "https://trustee.ietf.org/license-info/"
+    },
+    "changes": "Expand both groups and compare their combined size with the inclusive cap. Write the total and excess."
+  },
+  {
+    "workflows": [
+      "verb-map-drift"
+    ],
+    "decision": "original-ideas",
+    "record_license": "Apache-2.0",
+    "origin": "Original fictional exercise. The reference supplies technical background only.",
+    "raw_disposition": "hold",
+    "raw_publication": "disabled",
+    "reference": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9396.html#section-2",
+      "language": "en",
+      "content_license": "IETF Trust provisions as indicated in the RFC copyright notice",
+      "license_url": "https://trustee.ietf.org/license-info/"
+    },
+    "changes": "Compare the old and new effect sets for the same verb. Require fresh human review for any new effect."
+  },
+  {
+    "workflows": [
+      "audience-partition"
+    ],
+    "decision": "original-ideas",
+    "record_license": "Apache-2.0",
+    "origin": "Original fictional exercise. The reference supplies technical background only.",
+    "raw_disposition": "hold",
+    "raw_publication": "disabled",
+    "reference": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9700.html#section-2.3",
+      "language": "en",
+      "content_license": "IETF Trust provisions as indicated in the RFC copyright notice",
+      "license_url": "https://trustee.ietf.org/license-info/"
+    },
+    "changes": "Match each request to its own receiver. Preserve the valid tile row and isolate the mismatched legend row."
+  },
+  {
+    "workflows": [
+      "sponsor-transfer-gap"
+    ],
+    "decision": "original-ideas",
+    "record_license": "Apache-2.0",
+    "origin": "Original fictional exercise. The reference supplies technical background only.",
+    "raw_disposition": "hold",
+    "raw_publication": "disabled",
+    "reference": {
+      "url": "https://www.rfc-editor.org/rfc/rfc8693.html#section-1.1",
+      "language": "en",
+      "content_license": "IETF Trust provisions as indicated in the RFC copyright notice",
+      "license_url": "https://trustee.ietf.org/license-info/"
+    },
+    "changes": "Draw both intervals and report any gap or overlap. Preserve the first affected minute."
+  },
+  {
+    "workflows": [
+      "delegated-quota-return"
+    ],
+    "decision": "original-ideas",
+    "record_license": "Apache-2.0",
+    "origin": "Original fictional exercise. The reference supplies technical background only.",
+    "raw_disposition": "hold",
+    "raw_publication": "disabled",
+    "reference": {
+      "url": "https://www.rfc-editor.org/rfc/rfc8693.html#section-1.1",
+      "language": "en",
+      "content_license": "IETF Trust provisions as indicated in the RFC copyright notice",
+      "license_url": "https://trustee.ietf.org/license-info/"
+    },
+    "changes": "Subtract outstanding reservations from 20. Credit only confirmed releases and calculate the shortfall for B."
+  },
+  {
+    "workflows": [
+      "parent-stop-fanout"
+    ],
+    "decision": "original-ideas",
+    "record_license": "Apache-2.0",
+    "origin": "Original fictional exercise. The reference supplies technical background only.",
+    "raw_disposition": "hold",
+    "raw_publication": "disabled",
+    "reference": {
+      "url": "https://www.rfc-editor.org/rfc/rfc7009.html#section-2.1",
+      "language": "en",
+      "content_license": "IETF Trust provisions as indicated in the RFC copyright notice",
+      "license_url": "https://trustee.ietf.org/license-info/"
+    },
+    "changes": "Compare each queue with the cancellation generation. Retain the unresolved queue and keep its tasks frozen."
+  },
+  {
+    "workflows": [
+      "policy-cutover-queue"
+    ],
+    "decision": "original-ideas",
+    "record_license": "Apache-2.0",
+    "origin": "Original fictional exercise. The reference supplies technical background only.",
+    "raw_disposition": "hold",
+    "raw_publication": "disabled",
+    "reference": {
+      "url": "https://www.rfc-editor.org/rfc/rfc7662.html#section-4",
+      "language": "en",
+      "content_license": "IETF Trust provisions as indicated in the RFC copyright notice",
+      "license_url": "https://trustee.ietf.org/license-info/"
+    },
+    "changes": "Choose policy by requested action time. Compare it with the presented decision and record whether reevaluation is needed."
+  },
+  {
+    "workflows": [
+      "status-source-outage"
+    ],
+    "decision": "original-ideas",
+    "record_license": "Apache-2.0",
+    "origin": "Original fictional exercise. The reference supplies technical background only.",
+    "raw_disposition": "hold",
+    "raw_publication": "disabled",
+    "reference": {
+      "url": "https://www.rfc-editor.org/rfc/rfc7662.html#section-2.2",
+      "language": "en",
+      "content_license": "IETF Trust provisions as indicated in the RFC copyright notice",
+      "license_url": "https://trustee.ietf.org/license-info/"
+    },
+    "changes": "Use only the designated current reply. Mark a timeout unknown, suspend dispatch and request a fresh check from the registry owner."
+  },
+  {
+    "workflows": [
+      "exception-use-ledger"
+    ],
+    "decision": "original-ideas",
+    "record_license": "Apache-2.0",
+    "origin": "Original fictional exercise. The reference supplies technical background only.",
+    "raw_disposition": "hold",
+    "raw_publication": "disabled",
+    "reference": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9396.html#section-2",
+      "language": "en",
+      "content_license": "IETF Trust provisions as indicated in the RFC copyright notice",
+      "license_url": "https://trustee.ietf.org/license-info/"
+    },
+    "changes": "Compare the exception ID, purpose, equipment, shift and remaining uses. Route an exhausted exception to the issuer without renewing it."
+  },
+  {
+    "workflows": [
+      "unused-grant-cycle"
+    ],
+    "decision": "original-ideas",
+    "record_license": "Apache-2.0",
+    "origin": "Original fictional exercise. The reference supplies technical background only.",
+    "raw_disposition": "hold",
+    "raw_publication": "disabled",
+    "reference": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9700.html#section-2.3",
+      "language": "en",
+      "content_license": "IETF Trust provisions as indicated in the RFC copyright notice",
+      "license_url": "https://trustee.ietf.org/license-info/"
+    },
+    "changes": "List observed cycles and classify gaps before applying the three-cycle rule. Send any retirement recommendation to the business owner."
+  },
+  {
+    "workflows": [
+      "agent-exit-schedule"
+    ],
+    "decision": "original-ideas",
+    "record_license": "Apache-2.0",
+    "origin": "Original fictional exercise. The reference supplies technical background only.",
+    "raw_disposition": "hold",
+    "raw_publication": "disabled",
+    "reference": {
+      "url": "https://www.rfc-editor.org/rfc/rfc7009.html#section-2.1",
+      "language": "en",
+      "content_license": "IETF Trust provisions as indicated in the RFC copyright notice",
+      "license_url": "https://trustee.ietf.org/license-info/"
+    },
+    "changes": "Require an accepted transfer to an active desk or confirmed disablement for each job. Name every residual obligation."
+  },
+  {
+    "workflows": [
+      "disputed-crate-commit"
+    ],
+    "decision": "original-ideas",
+    "record_license": "Apache-2.0",
+    "origin": "Original fictional exercise. The reference supplies technical background only.",
+    "raw_disposition": "hold",
+    "raw_publication": "disabled",
+    "reference": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2",
+      "language": "en",
+      "content_license": "IETF Trust provisions as indicated in the RFC copyright notice",
+      "license_url": "https://trustee.ietf.org/license-info/"
+    },
+    "changes": "Match operation, crate, destination and terminal state. Hold retries in both branches. Report Q8 unresolved unless that exact commit appears."
+  },
+  {
+    "workflows": [
+      "mirror-origin-test"
+    ],
+    "decision": "original-ideas",
+    "record_license": "Apache-2.0",
+    "origin": "Original fictional exercise. The reference supplies technical background only.",
+    "raw_disposition": "hold",
+    "raw_publication": "disabled",
+    "reference": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9421.html#section-2.1",
+      "language": "en",
+      "content_license": "IETF Trust provisions as indicated in the RFC copyright notice",
+      "license_url": "https://trustee.ietf.org/license-info/"
+    },
+    "changes": "Collapse copies by collection root and count distinct origins for this event. Record why a second signature may add no witness."
+  },
+  {
+    "workflows": [
+      "rollback-net-state"
+    ],
+    "decision": "original-ideas",
+    "record_license": "Apache-2.0",
+    "origin": "Original fictional exercise. The reference supplies technical background only.",
+    "raw_disposition": "hold",
+    "raw_publication": "disabled",
+    "reference": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2",
+      "language": "en",
+      "content_license": "IETF Trust provisions as indicated in the RFC copyright notice",
+      "license_url": "https://trustee.ietf.org/license-info/"
+    },
+    "changes": "Match the return to its original event before netting. Keep gross movements visible. Flag an unlinked return and withhold the closing figure."
+  },
+  {
+    "workflows": [
+      "approval-payload-lock"
+    ],
+    "decision": "original-ideas",
+    "record_license": "Apache-2.0",
+    "origin": "Original fictional exercise. The reference supplies technical background only.",
+    "raw_disposition": "hold",
+    "raw_publication": "disabled",
+    "reference": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9396.html#section-2",
+      "language": "en",
+      "content_license": "IETF Trust provisions as indicated in the RFC copyright notice",
+      "license_url": "https://trustee.ietf.org/license-info/"
+    },
+    "changes": "Compare the complete tuple of plan, revision and hall. Return any changed tuple for a new human decision."
+  }
+]

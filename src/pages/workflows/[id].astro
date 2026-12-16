@@ -14,7 +14,7 @@ const { card } = Astro.props;
 const { id, brief, stages, scenarios, locale = "en" } = card;
 const related = usesWorkflow(id);
 const [primary, ...others] = scenarios;
-const exercise = ['practice', 'fieldwork', 'teamwork', 'atlas', 'community'].find(group => primary.id === `${group}-${id}`);
+const exercise = ['practice', 'fieldwork', 'teamwork', 'atlas', 'community', 'governance'].find(group => primary.id === `${group}-${id}`);
 const dataPath = `/workflows/${id}.json`;
 const markdown = `/workflows/${id}.md`;
 const kind = brief ? 'Detailed brief' : 'Role graph only';

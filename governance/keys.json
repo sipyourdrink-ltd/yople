@@ -1,0 +1,98 @@
+{
+  "runtime-pair-check": {
+    "check": "Hold with M3/P8. M3 belongs with P9. P8 belongs with M2. With M3/P9, pass the note to a separate reviewer.",
+    "gap": "A matching pair says nothing about permission to change the kiln."
+  },
+  "challenge-run-match": {
+    "check": "Hold with C7. C7 belongs to the previous run. With C8, pass the note to a separate reviewer.",
+    "gap": "Freshness here depends on the challenge as well as age."
+  },
+  "fallback-coverage": {
+    "check": "Hold with router. The router cannot stand in for F6. With F6, pass the note to a separate reviewer.",
+    "gap": "Coverage alone gives no quality verdict on the captions."
+  },
+  "receipt-field-boundary": {
+    "check": "Hold with @authority. The host can stay fixed while the target folder changes. With @path, pass the note to a separate reviewer.",
+    "gap": "Coverage supports integrity of that component under the stated verifier assumptions. It cannot establish delivery."
+  },
+  "checkpoint-extension": {
+    "check": "Hold with 37. The 37 to 42 result leaves the selected 36 checkpoint unlinked. With 36, pass the note to a separate reviewer.",
+    "gap": "This log exercise borrows a transparency concept. It cannot detect events omitted before submission."
+  },
+  "collector-blind-interval": {
+    "check": "Hold with [17,20). Minute 16 through just before 17 lacks a meter. With [16,20), pass the note to a separate reviewer.",
+    "gap": "Continuous observation windows cannot guarantee that every event was recorded."
+  },
+  "principal-seat-map": {
+    "check": "Hold with B. Record D as origin, A as planner, V as approver and B as executor. The ledger loses D. With D, pass the note to a separate reviewer.",
+    "gap": "Actor history alone grants no permission."
+  },
+  "broker-output-contract": {
+    "check": "Hold with count,dispatch_handle. The extra dispatch_handle could confer a capability absent from the planning contract. With count, pass the note to a separate reviewer.",
+    "gap": "A clean schema cannot establish that a real response was safe."
+  },
+  "alias-duty-split": {
+    "check": "Hold with T2. Both labels resolve to T2. With T9, pass the note to a separate reviewer.",
+    "gap": "Different seats meet this fictional rule only. They do not establish human independence."
+  },
+  "expanded-batch-effect": {
+    "check": "Hold with 13. 31 exceeds the cap by one. The control totals exactly 30. With 12, pass the note to a separate reviewer.",
+    "gap": "The number of selected groups cannot substitute for volume count."
+  },
+  "verb-map-drift": {
+    "check": "Hold with publish. Publication is outside the old definition. With none, pass the note to a separate reviewer.",
+    "gap": "The spelling of a verb cannot establish equivalence across dictionary versions."
+  },
+  "audience-partition": {
+    "check": "Hold with tile. The second request names the first receiver. With legend, pass the note to a separate reviewer.",
+    "gap": "Correct audience alone supplies no operation grant."
+  },
+  "sponsor-transfer-gap": {
+    "check": "Hold with 42. Minutes 40 and 41 have no sponsor. With 40, pass the note to a separate reviewer.",
+    "gap": "A directory entry cannot fill an uncovered interval."
+  },
+  "delegated-quota-return": {
+    "check": "Hold with 2. Ten pages remain free, one short. Three confirmed returns would free eleven. With 3, pass the note to a separate reviewer.",
+    "gap": "An unused reservation remains committed until released."
+  },
+  "parent-stop-fanout": {
+    "check": "Hold with 5. East acknowledged an earlier stop. With 6, pass the note to a separate reviewer.",
+    "gap": "A parent cancellation alone cannot certify downstream effects or reverse prior work."
+  },
+  "policy-cutover-queue": {
+    "check": "Hold with A. The exact boundary belongs to B even though the job entered under A. With B, pass the note to a separate reviewer.",
+    "gap": "Revision agreement cannot confirm that the press ran."
+  },
+  "status-source-outage": {
+    "check": "Hold with timeout. The timeout supplies no current determination. With active, pass the note to a separate reviewer.",
+    "gap": "Unknown and explicitly inactive require separate reason codes even when both stop work."
+  },
+  "exception-use-ledger": {
+    "check": "Hold with 1. The first inspection consumed the only use. With 0, pass the note to a separate reviewer.",
+    "gap": "A free slot in a paper ledger reserves nothing for concurrent requests."
+  },
+  "unused-grant-cycle": {
+    "check": "Hold with missing. Only two cycles are observed. Restore cycle 2 evidence before classifying the grant. With zero, pass the note to a separate reviewer.",
+    "gap": "No change is authorized by the recommendation."
+  },
+  "agent-exit-schedule": {
+    "check": "Hold with transfer_pending. J2 still lacks a terminal disposition. With disabled_confirmed, pass the note to a separate reviewer.",
+    "gap": "A disabled identity does not settle the ownership of scheduled work."
+  },
+  "disputed-crate-commit": {
+    "check": "Hold with Q9. Do not retry either branch. Q9 cannot settle Q8. The control corroborates one recorded Q8 commit. With Q8, pass the note to a separate reviewer.",
+    "gap": "Even a matched entry cannot prove physical arrival or exactly-once execution."
+  },
+  "mirror-origin-test": {
+    "check": "Hold with R. Both reports descend from R. The control has two roots. With S, pass the note to a separate reviewer.",
+    "gap": "Separate observations support corroboration without guaranteeing correctness."
+  },
+  "rollback-net-state": {
+    "check": "Hold with H2. H2 is outside the chain. The matched control ends at 14 after passing through 10. With H1, pass the note to a separate reviewer.",
+    "gap": "A zero net change cannot erase the initial commit."
+  },
+  "approval-payload-lock": {
+    "check": "Hold with South. The hall changed even though the plan revision did not. With North, pass the note to a separate reviewer.",
+    "gap": "A matching plan reference cannot transfer approval between halls."
+  }
+}

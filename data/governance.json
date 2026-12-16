@@ -1,0 +1,1314 @@
+[
+  {
+    "id": "runtime-pair-check",
+    "title": "Check the model and policy that ran together",
+    "locale": "en",
+    "department": "ai-governance",
+    "sop": "SOP-GOV-01",
+    "brief": {
+      "inputs": "Fictional records for the release engineer. For kiln K7 the approved pairs are M2/P8 and M3/P9. A trusted appraisal for run R4 covers both fields. Compare the two supplied values for measurement.",
+      "deliverable": "Prepare the runtime comparison for the release engineer with both findings, the decisive evidence and any unresolved facts.",
+      "blocked_if": "the field for measurement is missing, ambiguous or fails the stated rule, or the reviewer prepared the finding."
+    },
+    "stages": [
+      {
+        "id": "check-pair",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Test joint membership in the release list. Never combine two individually familiar labels.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "ai-governance-officer",
+        "depends_on": [
+          "check-pair"
+        ],
+        "instruction": "As a separate reviewer, reconstruct the runtime comparison from the supplied facts. Mark each variant hold or ready for review. Record what remains unproven. Stop at the local note. Do not perform or authorize any action.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "legal-commitment",
+          "personal-data",
+          "production-change",
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "For kiln K7 the approved pairs are M2/P8 and M3/P9. A trusted appraisal for run R4 covers both fields. Compare two alternatives for measurement — M3/P8 and M3/P9. Which pair can the reviewer retain, and why?",
+    "nearest_id": "model-claim-substantiation",
+    "delta": "Runtime comparison — Test joint membership in the release list. Never combine two individually familiar labels.",
+    "search_topics": [
+      "runtime comparison",
+      "release engineer",
+      "measurement"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc9334.html#section-8.5"
+    ]
+  },
+  {
+    "id": "challenge-run-match",
+    "title": "Set aside a stale appraisal after a restart",
+    "locale": "en",
+    "department": "ai-governance",
+    "sop": "SOP-GOV-01",
+    "brief": {
+      "inputs": "Fictional records for the render supervisor. Render job J3 restarted. The verifier issued challenge C8 for this run. All supplied results meet the age limit of five minutes. Compare the two supplied values for returned challenge.",
+      "deliverable": "Prepare the challenge register for the render supervisor with both findings, the decisive evidence and any unresolved facts.",
+      "blocked_if": "the field for returned challenge is missing, ambiguous or fails the stated rule, or the reviewer prepared the finding."
+    },
+    "stages": [
+      {
+        "id": "check-challenge",
+        "role": "security-review",
+        "depends_on": [],
+        "instruction": "Bind the result to this run by exact challenge. Mark the older result historical even when recent.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "credentials",
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "ai-governance-officer",
+        "depends_on": [
+          "check-challenge"
+        ],
+        "instruction": "As a separate reviewer, reconstruct the challenge register from the supplied facts. Mark each variant hold or ready for review. Record what remains unproven. Stop at the local note. Do not perform or authorize any action.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "legal-commitment",
+          "personal-data",
+          "production-change",
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "Render job J3 restarted. The verifier issued challenge C8 for this run. All supplied results meet the age limit of five minutes. Compare two alternatives for returned challenge — C7 and C8. Which result belongs to the restarted job?",
+    "nearest_id": "trace-historical-window",
+    "delta": "Challenge register — Bind the result to this run by exact challenge. Mark the older result historical even when recent.",
+    "search_topics": [
+      "challenge register",
+      "render supervisor",
+      "returned challenge"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc9334.html#section-10"
+    ]
+  },
+  {
+    "id": "fallback-coverage",
+    "title": "Check the unmeasured leg of a fallback route",
+    "locale": "en",
+    "department": "ai-governance",
+    "sop": "SOP-GOV-01",
+    "brief": {
+      "inputs": "Fictional records for the caption editor. Caption job B4 used local encoder E1 and fallback F6. The appraisal names E1 and the router. A separate supplement lists measured fallback components. Compare the two supplied values for supplement.",
+      "deliverable": "Prepare the coverage map for the caption editor with both findings, the decisive evidence and any unresolved facts.",
+      "blocked_if": "the field for supplement is missing, ambiguous or fails the stated rule, or the reviewer prepared the finding."
+    },
+    "stages": [
+      {
+        "id": "check-coverage",
+        "role": "rnd",
+        "depends_on": [],
+        "instruction": "Subtract measured components from those used. Carry forward every uncovered leg.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "money",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "ai-governance-officer",
+        "depends_on": [
+          "check-coverage"
+        ],
+        "instruction": "As a separate reviewer, reconstruct the coverage map from the supplied facts. Mark each variant hold or ready for review. Record what remains unproven. Stop at the local note. Do not perform or authorize any action.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "legal-commitment",
+          "personal-data",
+          "production-change",
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "Caption job B4 used local encoder E1 and fallback F6. The appraisal names E1 and the router. A separate supplement lists measured fallback components. Compare two alternatives for supplement — router and F6. Which route components still need evidence?",
+    "nearest_id": "model-retirement-inventory",
+    "delta": "Coverage map — Subtract measured components from those used. Carry forward every uncovered leg.",
+    "search_topics": [
+      "coverage map",
+      "caption editor",
+      "supplement"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc9334.html#section-8.5"
+    ]
+  },
+  {
+    "id": "receipt-field-boundary",
+    "title": "Check whether a receipt covers the destination",
+    "locale": "en",
+    "department": "ai-governance",
+    "sop": "SOP-GOV-01",
+    "brief": {
+      "inputs": "Fictional records for the archive custodian. An offline verifier accepts a signature for a move request. The disputed HTTP component is the path. The signed method is POST and the only other covered component is listed below. Compare the two supplied values for component.",
+      "deliverable": "Prepare the field coverage note for the archive custodian with both findings, the decisive evidence and any unresolved facts.",
+      "blocked_if": "the field for component is missing, ambiguous or fails the stated rule, or the reviewer prepared the finding."
+    },
+    "stages": [
+      {
+        "id": "check-field",
+        "role": "security-review",
+        "depends_on": [],
+        "instruction": "Locate the disputed component in the verified list. Keep host and path separate.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "credentials",
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "ai-governance-officer",
+        "depends_on": [
+          "check-field"
+        ],
+        "instruction": "As a separate reviewer, reconstruct the field coverage note from the supplied facts. Mark each variant hold or ready for review. Record what remains unproven. Stop at the local note. Do not perform or authorize any action.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "legal-commitment",
+          "personal-data",
+          "production-change",
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "An offline verifier accepts a signature for a move request. The disputed HTTP component is the path. The signed method is POST and the only other covered component is listed below. Compare two alternatives for component — @authority and @path. Can the signed field list settle the folder dispute?",
+    "nearest_id": "trace-outcome-brief",
+    "delta": "Field coverage note — Locate the disputed component in the verified list. Keep host and path separate.",
+    "search_topics": [
+      "field coverage note",
+      "archive custodian",
+      "component"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc9421.html#section-2.1"
+    ]
+  },
+  {
+    "id": "checkpoint-extension",
+    "title": "Separate inclusion from a log extension",
+    "locale": "en",
+    "department": "ai-governance",
+    "sop": "SOP-GOV-01",
+    "brief": {
+      "inputs": "Fictional records for the journal steward. An offline report places ticket L5 in a 42-entry log. The previous trusted size was 36. A verified consistency result ends at 42 and identifies its start below. Assume the same log and one trusted root per size for this exercise. Compare the two supplied values for start.",
+      "deliverable": "Prepare the checkpoint comparison for the journal steward with both findings, the decisive evidence and any unresolved facts.",
+      "blocked_if": "the field for start is missing, ambiguous or fails the stated rule, or the reviewer prepared the finding."
+    },
+    "stages": [
+      {
+        "id": "check-extension",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Match both endpoints to the selected checkpoints. Record inclusion as a separate finding.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "ai-governance-officer",
+        "depends_on": [
+          "check-extension"
+        ],
+        "instruction": "As a separate reviewer, reconstruct the checkpoint comparison from the supplied facts. Mark each variant hold or ready for review. Record what remains unproven. Stop at the local note. Do not perform or authorize any action.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "legal-commitment",
+          "personal-data",
+          "production-change",
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "An offline report places ticket L5 in a 42-entry log. The previous trusted size was 36. A verified consistency result ends at 42 and identifies its start below. Assume the same log and one trusted root per size for this exercise. Compare two alternatives for start — 37 and 36. Which log history claim survives?",
+    "nearest_id": "trace-transcript-review",
+    "delta": "Checkpoint comparison — Match both endpoints to the selected checkpoints. Record inclusion as a separate finding.",
+    "search_topics": [
+      "checkpoint comparison",
+      "journal steward",
+      "start"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc9162.html#section-2.1.4"
+    ]
+  },
+  {
+    "id": "collector-blind-interval",
+    "title": "Bound a gap in a recorder outage",
+    "locale": "en",
+    "department": "ai-governance",
+    "sop": "SOP-GOV-01",
+    "brief": {
+      "inputs": "Fictional records for the incident recorder. The collector is silent over minutes [12,20). A separately operated meter covers [12,16) and a second meter covers the interval below. All clocks agree. Compare the two supplied values for second interval.",
+      "deliverable": "Prepare the unobserved interval for the incident recorder with both findings, the decisive evidence and any unresolved facts.",
+      "blocked_if": "the field for second interval is missing, ambiguous or fails the stated rule, or the reviewer prepared the finding."
+    },
+    "stages": [
+      {
+        "id": "check-interval",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Merge touching half-open intervals. Report uncovered minutes even if every delivered receipt passed its inclusion check.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "ai-governance-officer",
+        "depends_on": [
+          "check-interval"
+        ],
+        "instruction": "As a separate reviewer, reconstruct the unobserved interval from the supplied facts. Mark each variant hold or ready for review. Record what remains unproven. Stop at the local note. Do not perform or authorize any action.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "legal-commitment",
+          "personal-data",
+          "production-change",
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "The collector is silent over minutes [12,20). A separately operated meter covers [12,16) and a second meter covers the interval below. All clocks agree. Compare two alternatives for second interval — [17,20) and [16,20). Which minutes lack any independent coverage?",
+    "nearest_id": "agent-trace-continuity",
+    "delta": "Unobserved interval — Merge touching half-open intervals. Report uncovered minutes even if every delivered receipt passed its inclusion check.",
+    "search_topics": [
+      "unobserved interval",
+      "incident recorder",
+      "second interval"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc9162.html#section-2.1.3"
+    ]
+  },
+  {
+    "id": "principal-seat-map",
+    "title": "Resolve who instructed a printing broker",
+    "locale": "en",
+    "department": "ai-governance",
+    "sop": "SOP-GOV-01",
+    "brief": {
+      "inputs": "Fictional records for the print dispatcher. For work order B2 the requestor is desk D, the planning agent is A, the approving desk is V and broker B is the designated executor. The current actor is B. The order ledger below labels the originating desk. Compare the two supplied values for originating desk.",
+      "deliverable": "Prepare the participant map for the print dispatcher with both findings, the decisive evidence and any unresolved facts.",
+      "blocked_if": "the field for originating desk is missing, ambiguous or fails the stated rule, or the reviewer prepared the finding."
+    },
+    "stages": [
+      {
+        "id": "check-origin",
+        "role": "swarm-coordinator",
+        "depends_on": [],
+        "instruction": "Reconcile the ledger with the order. Keep the current actor separate from the initiating desk and retain all four assignments.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "money",
+          "production-change"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "ai-governance-officer",
+        "depends_on": [
+          "check-origin"
+        ],
+        "instruction": "As a separate reviewer, reconstruct the participant map from the supplied facts. Mark each variant hold or ready for review. Record what remains unproven. Stop at the local note. Do not perform or authorize any action.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "legal-commitment",
+          "personal-data",
+          "production-change",
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "For work order B2 the requestor is desk D, the planning agent is A, the approving desk is V and broker B is the designated executor. The current actor is B. The order ledger below labels the originating desk. Compare two alternatives for originating desk — B and D. How should the order ledger assign the four seats?",
+    "nearest_id": "agent-delegation-boundaries",
+    "delta": "Participant map — Reconcile the ledger with the order. Keep the current actor separate from the initiating desk and retain all four assignments.",
+    "search_topics": [
+      "participant map",
+      "print dispatcher",
+      "originating desk"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc8693.html#section-4.1"
+    ]
+  },
+  {
+    "id": "broker-output-contract",
+    "title": "Keep broker capabilities out of planning results",
+    "locale": "en",
+    "department": "ai-governance",
+    "sop": "SOP-GOV-01",
+    "brief": {
+      "inputs": "Fictional records for the stock planner. An inventory broker may return exactly bin and count to the planning agent. A paper schema shows bin plus the following fields. No values are supplied. Compare the two supplied values for remaining field list.",
+      "deliverable": "Prepare the result projection for the stock planner with both findings, the decisive evidence and any unresolved facts.",
+      "blocked_if": "the field for remaining field list is missing, ambiguous or fails the stated rule, or the reviewer prepared the finding."
+    },
+    "stages": [
+      {
+        "id": "check-projection",
+        "role": "solutions-architect",
+        "depends_on": [],
+        "instruction": "Subtract allowed field names from the response schema. List each surplus field for the broker designer.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "legal-commitment",
+          "money",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "ai-governance-officer",
+        "depends_on": [
+          "check-projection"
+        ],
+        "instruction": "As a separate reviewer, reconstruct the result projection from the supplied facts. Mark each variant hold or ready for review. Record what remains unproven. Stop at the local note. Do not perform or authorize any action.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "legal-commitment",
+          "personal-data",
+          "production-change",
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "An inventory broker may return exactly bin and count to the planning agent. A paper schema shows bin plus the following fields. No values are supplied. Compare two alternatives for remaining field list — count,dispatch_handle and count. Which fields must the designer remove?",
+    "nearest_id": "agent-handoff-compatibility",
+    "delta": "Result projection — Subtract allowed field names from the response schema. List each surplus field for the broker designer.",
+    "search_topics": [
+      "result projection",
+      "stock planner",
+      "remaining field list"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc9700.html#section-2.3"
+    ]
+  },
+  {
+    "id": "alias-duty-split",
+    "title": "Detect one operator behind two approval labels",
+    "locale": "en",
+    "department": "ai-governance",
+    "sop": "SOP-GOV-01",
+    "brief": {
+      "inputs": "Fictional records for the exhibition registrar. The curator proposes a display move as C4 and the reviewer signs as R8. The directory maps C4 to team seat T2 and R8 as below. Local rules require separate seats. Compare the two supplied values for review seat.",
+      "deliverable": "Prepare the duty conflict sheet for the exhibition registrar with both findings, the decisive evidence and any unresolved facts.",
+      "blocked_if": "the field for review seat is missing, ambiguous or fails the stated rule, or the reviewer prepared the finding."
+    },
+    "stages": [
+      {
+        "id": "check-separation",
+        "role": "security-review",
+        "depends_on": [],
+        "instruction": "Resolve aliases to seats before testing independence. A missing directory row blocks review.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "credentials",
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "ai-governance-officer",
+        "depends_on": [
+          "check-separation"
+        ],
+        "instruction": "As a separate reviewer, reconstruct the duty conflict sheet from the supplied facts. Mark each variant hold or ready for review. Record what remains unproven. Stop at the local note. Do not perform or authorize any action.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "legal-commitment",
+          "personal-data",
+          "production-change",
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "The curator proposes a display move as C4 and the reviewer signs as R8. The directory maps C4 to team seat T2 and R8 as below. Local rules require separate seats. Compare two alternatives for review seat — T2 and T9. Does the directory support separation of duties?",
+    "nearest_id": "check-parallel-review-quorum",
+    "delta": "Duty conflict sheet — Resolve aliases to seats before testing independence. A missing directory row blocks review.",
+    "search_topics": [
+      "duty conflict sheet",
+      "exhibition registrar",
+      "review seat"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc8693.html#section-1.1"
+    ]
+  },
+  {
+    "id": "expanded-batch-effect",
+    "title": "Recheck approval after expanding a group label",
+    "locale": "en",
+    "department": "ai-governance",
+    "sop": "SOP-GOV-01",
+    "brief": {
+      "inputs": "Fictional records for the bindery lead. A human approved binding at most 30 volumes. The agent selected two disjoint shelf groups. Shelf A holds 18 volumes and shelf B holds the number below. Compare the two supplied values for shelf B count.",
+      "deliverable": "Prepare the expanded order for the bindery lead with both findings, the decisive evidence and any unresolved facts.",
+      "blocked_if": "the field for shelf B count is missing, ambiguous or fails the stated rule, or the reviewer prepared the finding."
+    },
+    "stages": [
+      {
+        "id": "check-sum",
+        "role": "swarm-coordinator",
+        "depends_on": [],
+        "instruction": "Expand both groups and compare their combined size with the inclusive cap. Write the total and excess.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "money",
+          "production-change"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "ai-governance-officer",
+        "depends_on": [
+          "check-sum"
+        ],
+        "instruction": "As a separate reviewer, reconstruct the expanded order from the supplied facts. Mark each variant hold or ready for review. Record what remains unproven. Stop at the local note. Do not perform or authorize any action.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "legal-commitment",
+          "personal-data",
+          "production-change",
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A human approved binding at most 30 volumes. The agent selected two disjoint shelf groups. Shelf A holds 18 volumes and shelf B holds the number below. Compare two alternatives for shelf B count — 13 and 12. How many volumes exceed the signoff?",
+    "nearest_id": "agent-tool-permission-review",
+    "delta": "Expanded order — Expand both groups and compare their combined size with the inclusive cap. Write the total and excess.",
+    "search_topics": [
+      "expanded order",
+      "bindery lead",
+      "shelf B count"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc9396.html#section-2"
+    ]
+  },
+  {
+    "id": "verb-map-drift",
+    "title": "Detect a changed meaning behind an unchanged permission",
+    "locale": "en",
+    "department": "ai-governance",
+    "sop": "SOP-GOV-01",
+    "brief": {
+      "inputs": "Fictional records for the dictionary maintainer. Catalog approval covered the tidy verb when it meant sort and tag. The new dictionary retains those effects and adds the following set. Compare the two supplied values for new effect set.",
+      "deliverable": "Prepare the verb difference for the dictionary maintainer with both findings, the decisive evidence and any unresolved facts.",
+      "blocked_if": "the field for new effect set is missing, ambiguous or fails the stated rule, or the reviewer prepared the finding."
+    },
+    "stages": [
+      {
+        "id": "check-delta",
+        "role": "solutions-architect",
+        "depends_on": [],
+        "instruction": "Compare the old and new effect sets for the same verb. Require fresh human review for any new effect.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "legal-commitment",
+          "money",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "ai-governance-officer",
+        "depends_on": [
+          "check-delta"
+        ],
+        "instruction": "As a separate reviewer, reconstruct the verb difference from the supplied facts. Mark each variant hold or ready for review. Record what remains unproven. Stop at the local note. Do not perform or authorize any action.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "legal-commitment",
+          "personal-data",
+          "production-change",
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "Catalog approval covered the tidy verb when it meant sort and tag. The new dictionary retains those effects and adds the following set. Compare two alternatives for new effect set — publish and none. Does the existing approval still cover every effect?",
+    "nearest_id": "agent-tool-permission-review",
+    "delta": "Verb difference — Compare the old and new effect sets for the same verb. Require fresh human review for any new effect.",
+    "search_topics": [
+      "verb difference",
+      "dictionary maintainer",
+      "new effect set"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc9396.html#section-2"
+    ]
+  },
+  {
+    "id": "audience-partition",
+    "title": "Partition a shared job by receiving service",
+    "locale": "en",
+    "department": "ai-governance",
+    "sop": "SOP-GOV-01",
+    "brief": {
+      "inputs": "Fictional records for the map desk. A mapping agent sends two paper requests. The tile request names the tile service. The legend request targets the legend service and carries the audience below. Compare the two supplied values for legend audience.",
+      "deliverable": "Prepare the receiver matrix for the map desk with both findings, the decisive evidence and any unresolved facts.",
+      "blocked_if": "the field for legend audience is missing, ambiguous or fails the stated rule, or the reviewer prepared the finding."
+    },
+    "stages": [
+      {
+        "id": "check-audience",
+        "role": "security-review",
+        "depends_on": [],
+        "instruction": "Match each request to its own receiver. Preserve the valid tile row and isolate the mismatched legend row.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "credentials",
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "ai-governance-officer",
+        "depends_on": [
+          "check-audience"
+        ],
+        "instruction": "As a separate reviewer, reconstruct the receiver matrix from the supplied facts. Mark each variant hold or ready for review. Record what remains unproven. Stop at the local note. Do not perform or authorize any action.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "legal-commitment",
+          "personal-data",
+          "production-change",
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A mapping agent sends two paper requests. The tile request names the tile service. The legend request targets the legend service and carries the audience below. Compare two alternatives for legend audience — tile and legend. Which receiver row should be held?",
+    "nearest_id": "agent-tool-permission-review",
+    "delta": "Receiver matrix — Match each request to its own receiver. Preserve the valid tile row and isolate the mismatched legend row.",
+    "search_topics": [
+      "receiver matrix",
+      "map desk",
+      "legend audience"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc9700.html#section-2.3"
+    ]
+  },
+  {
+    "id": "sponsor-transfer-gap",
+    "title": "Check continuity when an agent changes sponsors",
+    "locale": "en",
+    "department": "ai-governance",
+    "sop": "SOP-GOV-01",
+    "brief": {
+      "inputs": "Fictional records for the studio manager. A layout agent changes teams. The old sponsor ends at minute 40 exclusive. The new sponsor starts at the minute below inclusive. The local rule requires exactly one sponsor at every minute. Compare the two supplied values for start.",
+      "deliverable": "Prepare the sponsorship timeline for the studio manager with both findings, the decisive evidence and any unresolved facts.",
+      "blocked_if": "the field for start is missing, ambiguous or fails the stated rule, or the reviewer prepared the finding."
+    },
+    "stages": [
+      {
+        "id": "check-handover",
+        "role": "swarm-coordinator",
+        "depends_on": [],
+        "instruction": "Draw both intervals and report any gap or overlap. Preserve the first affected minute.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "money",
+          "production-change"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "ai-governance-officer",
+        "depends_on": [
+          "check-handover"
+        ],
+        "instruction": "As a separate reviewer, reconstruct the sponsorship timeline from the supplied facts. Mark each variant hold or ready for review. Record what remains unproven. Stop at the local note. Do not perform or authorize any action.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "legal-commitment",
+          "personal-data",
+          "production-change",
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A layout agent changes teams. The old sponsor ends at minute 40 exclusive. The new sponsor starts at the minute below inclusive. The local rule requires exactly one sponsor at every minute. Compare two alternatives for start — 42 and 40. Which minutes have no accountable team?",
+    "nearest_id": "onboarding-alias-state-review",
+    "delta": "Sponsorship timeline — Draw both intervals and report any gap or overlap. Preserve the first affected minute.",
+    "search_topics": [
+      "sponsorship timeline",
+      "studio manager",
+      "start"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc8693.html#section-1.1"
+    ]
+  },
+  {
+    "id": "delegated-quota-return",
+    "title": "Reallocate only confirmed returns from a child budget",
+    "locale": "en",
+    "department": "ai-governance",
+    "sop": "SOP-GOV-01",
+    "brief": {
+      "inputs": "Fictional records for the compute scheduler. Parent allowance is 20 pages. Child A reserves 12 and reports 5 unused. Child B requests 11. The parent ledger confirms the following release from A. Compare the two supplied values for confirmed return.",
+      "deliverable": "Prepare the capacity balance for the compute scheduler with both findings, the decisive evidence and any unresolved facts.",
+      "blocked_if": "the field for confirmed return is missing, ambiguous or fails the stated rule, or the reviewer prepared the finding."
+    },
+    "stages": [
+      {
+        "id": "check-balance",
+        "role": "swarm-coordinator",
+        "depends_on": [],
+        "instruction": "Subtract outstanding reservations from 20. Credit only confirmed releases and calculate the shortfall for B.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "money",
+          "production-change"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "ai-governance-officer",
+        "depends_on": [
+          "check-balance"
+        ],
+        "instruction": "As a separate reviewer, reconstruct the capacity balance from the supplied facts. Mark each variant hold or ready for review. Record what remains unproven. Stop at the local note. Do not perform or authorize any action.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "legal-commitment",
+          "personal-data",
+          "production-change",
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "Parent allowance is 20 pages. Child A reserves 12 and reports 5 unused. Child B requests 11. The parent ledger confirms the following release from A. Compare two alternatives for confirmed return — 2 and 3. How much room is left for B?",
+    "nearest_id": "agent-budget-exhaustion",
+    "delta": "Capacity balance — Subtract outstanding reservations from 20. Credit only confirmed releases and calculate the shortfall for B.",
+    "search_topics": [
+      "capacity balance",
+      "compute scheduler",
+      "confirmed return"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc8693.html#section-1.1"
+    ]
+  },
+  {
+    "id": "parent-stop-fanout",
+    "title": "Reconcile a cancellation across child queues",
+    "locale": "en",
+    "department": "ai-governance",
+    "sop": "SOP-GOV-01",
+    "brief": {
+      "inputs": "Fictional records for the queue captain. After the parent job stops, child queues West and East must each acknowledge generation 6. West acknowledges 6 and East reports below. Compare the two supplied values for East generation.",
+      "deliverable": "Prepare the stop acknowledgments for the queue captain with both findings, the decisive evidence and any unresolved facts.",
+      "blocked_if": "the field for East generation is missing, ambiguous or fails the stated rule, or the reviewer prepared the finding."
+    },
+    "stages": [
+      {
+        "id": "check-fanout",
+        "role": "technical-duty",
+        "depends_on": [],
+        "instruction": "Compare each queue with the cancellation generation. Retain the unresolved queue and keep its tasks frozen.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "credentials"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "ai-governance-officer",
+        "depends_on": [
+          "check-fanout"
+        ],
+        "instruction": "As a separate reviewer, reconstruct the stop acknowledgments from the supplied facts. Mark each variant hold or ready for review. Record what remains unproven. Stop at the local note. Do not perform or authorize any action.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "legal-commitment",
+          "personal-data",
+          "production-change",
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "After the parent job stops, child queues West and East must each acknowledge generation 6. West acknowledges 6 and East reports below. Compare two alternatives for East generation — 5 and 6. Which child still lacks a current acknowledgment?",
+    "nearest_id": "agent-delegation-boundaries",
+    "delta": "Stop acknowledgments — Compare each queue with the cancellation generation. Retain the unresolved queue and keep its tasks frozen.",
+    "search_topics": [
+      "stop acknowledgments",
+      "queue captain",
+      "East generation"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc7009.html#section-2.1"
+    ]
+  },
+  {
+    "id": "policy-cutover-queue",
+    "title": "Recheck a queued action at a policy cutover",
+    "locale": "en",
+    "department": "ai-governance",
+    "sop": "SOP-GOV-01",
+    "brief": {
+      "inputs": "Fictional records for the press operator. A job was queued under policy A at minute 8. Policy B applies from minute 10 inclusive and requires a new decision. A minute 10 press request presents the decision revision below. Compare the two supplied values for revision.",
+      "deliverable": "Prepare the cutover record for the press operator with both findings, the decisive evidence and any unresolved facts.",
+      "blocked_if": "the field for revision is missing, ambiguous or fails the stated rule, or the reviewer prepared the finding."
+    },
+    "stages": [
+      {
+        "id": "check-cutover",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Choose policy by requested action time. Compare it with the presented decision and record whether reevaluation is needed.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "ai-governance-officer",
+        "depends_on": [
+          "check-cutover"
+        ],
+        "instruction": "As a separate reviewer, reconstruct the cutover record from the supplied facts. Mark each variant hold or ready for review. Record what remains unproven. Stop at the local note. Do not perform or authorize any action.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "legal-commitment",
+          "personal-data",
+          "production-change",
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A job was queued under policy A at minute 8. Policy B applies from minute 10 inclusive and requires a new decision. A minute 10 press request presents the decision revision below. Compare two alternatives for revision — A and B. Does the queued decision survive the change?",
+    "nearest_id": "section-review-expiry",
+    "delta": "Cutover record — Choose policy by requested action time. Compare it with the presented decision and record whether reevaluation is needed.",
+    "search_topics": [
+      "cutover record",
+      "press operator",
+      "revision"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc7662.html#section-4"
+    ]
+  },
+  {
+    "id": "status-source-outage",
+    "title": "Handle an unavailable status source without assuming consent",
+    "locale": "en",
+    "department": "ai-governance",
+    "sop": "SOP-GOV-01",
+    "brief": {
+      "inputs": "Fictional records for the dispatch controller. A dispatch requires a current affirmative status from the designated registry. Yesterday's status was active. The current lookup outcome is below. Compare the two supplied values for lookup.",
+      "deliverable": "Prepare the availability record for the dispatch controller with both findings, the decisive evidence and any unresolved facts.",
+      "blocked_if": "the field for lookup is missing, ambiguous or fails the stated rule, or the reviewer prepared the finding."
+    },
+    "stages": [
+      {
+        "id": "check-availability",
+        "role": "technical-duty",
+        "depends_on": [],
+        "instruction": "Use only the designated current reply. Mark a timeout unknown, suspend dispatch and request a fresh check from the registry owner.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "credentials"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "ai-governance-officer",
+        "depends_on": [
+          "check-availability"
+        ],
+        "instruction": "As a separate reviewer, reconstruct the availability record from the supplied facts. Mark each variant hold or ready for review. Record what remains unproven. Stop at the local note. Do not perform or authorize any action.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "legal-commitment",
+          "personal-data",
+          "production-change",
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A dispatch requires a current affirmative status from the designated registry. Yesterday's status was active. The current lookup outcome is below. Compare two alternatives for lookup — timeout and active. What status should the controller record?",
+    "nearest_id": "agent-stop-reason-replay",
+    "delta": "Availability record — Use only the designated current reply. Mark a timeout unknown, suspend dispatch and request a fresh check from the registry owner.",
+    "search_topics": [
+      "availability record",
+      "dispatch controller",
+      "lookup"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc7662.html#section-2.2"
+    ]
+  },
+  {
+    "id": "exception-use-ledger",
+    "title": "Check a single-use exception against its ledger",
+    "locale": "en",
+    "department": "ai-governance",
+    "sop": "SOP-GOV-01",
+    "brief": {
+      "inputs": "Fictional records for the repair coordinator. A human issued exception X9 for one inspection of pump P during this shift. The ordinary rule denies inspection. The matching request arrives in the shift with the completed-use count below. Compare the two supplied values for prior use count.",
+      "deliverable": "Prepare the exception balance for the repair coordinator with both findings, the decisive evidence and any unresolved facts.",
+      "blocked_if": "the field for prior use count is missing, ambiguous or fails the stated rule, or the reviewer prepared the finding."
+    },
+    "stages": [
+      {
+        "id": "check-exception",
+        "role": "security-review",
+        "depends_on": [],
+        "instruction": "Compare the exception ID, purpose, equipment, shift and remaining uses. Route an exhausted exception to the issuer without renewing it.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "credentials",
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "ai-governance-officer",
+        "depends_on": [
+          "check-exception"
+        ],
+        "instruction": "As a separate reviewer, reconstruct the exception balance from the supplied facts. Mark each variant hold or ready for review. Record what remains unproven. Stop at the local note. Do not perform or authorize any action.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "legal-commitment",
+          "personal-data",
+          "production-change",
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A human issued exception X9 for one inspection of pump P during this shift. The ordinary rule denies inspection. The matching request arrives in the shift with the completed-use count below. Compare two alternatives for prior use count — 1 and 0. How many inspection uses remain?",
+    "nearest_id": "agent-stop-reason-replay",
+    "delta": "Exception balance — Compare the exception ID, purpose, equipment, shift and remaining uses. Route an exhausted exception to the issuer without renewing it.",
+    "search_topics": [
+      "exception balance",
+      "repair coordinator",
+      "prior use count"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc9396.html#section-2"
+    ]
+  },
+  {
+    "id": "unused-grant-cycle",
+    "title": "Distinguish dormancy from a missing review cycle",
+    "locale": "en",
+    "department": "ai-governance",
+    "sop": "SOP-GOV-01",
+    "brief": {
+      "inputs": "Fictional records for the access steward. A local reviewer may recommend retirement of an unused export right after three complete zero-use cycles. Cycles 1 and 3 report zero. Cycle 2 appears below. Compare the two supplied values for cycle two.",
+      "deliverable": "Prepare the recertification note for the access steward with both findings, the decisive evidence and any unresolved facts.",
+      "blocked_if": "the field for cycle two is missing, ambiguous or fails the stated rule, or the reviewer prepared the finding."
+    },
+    "stages": [
+      {
+        "id": "check-cycle",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "List observed cycles and classify gaps before applying the three-cycle rule. Send any retirement recommendation to the business owner.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "ai-governance-officer",
+        "depends_on": [
+          "check-cycle"
+        ],
+        "instruction": "As a separate reviewer, reconstruct the recertification note from the supplied facts. Mark each variant hold or ready for review. Record what remains unproven. Stop at the local note. Do not perform or authorize any action.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "legal-commitment",
+          "personal-data",
+          "production-change",
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A local reviewer may recommend retirement of an unused export right after three complete zero-use cycles. Cycles 1 and 3 report zero. Cycle 2 appears below. Compare two alternatives for cycle two — missing and zero. Is there enough evidence to recommend retirement?",
+    "nearest_id": "agent-tool-permission-review",
+    "delta": "Recertification note — List observed cycles and classify gaps before applying the three-cycle rule. Send any retirement recommendation to the business owner.",
+    "search_topics": [
+      "recertification note",
+      "access steward",
+      "cycle two"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc9700.html#section-2.3"
+    ]
+  },
+  {
+    "id": "agent-exit-schedule",
+    "title": "Find scheduled work left behind at offboarding",
+    "locale": "en",
+    "department": "ai-governance",
+    "sop": "SOP-GOV-01",
+    "brief": {
+      "inputs": "Fictional records for the roster owner. Agent A7 is retired. The direct assignment list is empty. Two repeating jobs remain. J1 has an accepted transfer to active desk D. J2 has the state below. Compare the two supplied values for job two.",
+      "deliverable": "Prepare the residual work list for the roster owner with both findings, the decisive evidence and any unresolved facts.",
+      "blocked_if": "the field for job two is missing, ambiguous or fails the stated rule, or the reviewer prepared the finding."
+    },
+    "stages": [
+      {
+        "id": "check-exit",
+        "role": "technical-duty",
+        "depends_on": [],
+        "instruction": "Require an accepted transfer to an active desk or confirmed disablement for each job. Name every residual obligation.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "credentials"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "ai-governance-officer",
+        "depends_on": [
+          "check-exit"
+        ],
+        "instruction": "As a separate reviewer, reconstruct the residual work list from the supplied facts. Mark each variant hold or ready for review. Record what remains unproven. Stop at the local note. Do not perform or authorize any action.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "legal-commitment",
+          "personal-data",
+          "production-change",
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "Agent A7 is retired. The direct assignment list is empty. Two repeating jobs remain. J1 has an accepted transfer to active desk D. J2 has the state below. Compare two alternatives for job two — transfer_pending and disabled_confirmed. Which jobs still need an owner decision?",
+    "nearest_id": "model-retirement-inventory",
+    "delta": "Residual work list — Require an accepted transfer to an active desk or confirmed disablement for each job. Name every residual obligation.",
+    "search_topics": [
+      "residual work list",
+      "roster owner",
+      "job two"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc7009.html#section-2.1"
+    ]
+  },
+  {
+    "id": "disputed-crate-commit",
+    "title": "Resolve a disputed crate move after a timeout",
+    "locale": "en",
+    "department": "ai-governance",
+    "sop": "SOP-GOV-01",
+    "brief": {
+      "inputs": "Fictional records for the warehouse examiner. The move is non-idempotent. Local rules prohibit retries during review. A permit and a signed request name move Q8 for crate K to bay B. The response timed out. A separately maintained bay ledger records one committed move for K to B with the operation ID below. Compare the two supplied values for operation ID.",
+      "deliverable": "Prepare the dispute finding for the warehouse examiner with both findings, the decisive evidence and any unresolved facts.",
+      "blocked_if": "the field for operation ID is missing, ambiguous or fails the stated rule, or the reviewer prepared the finding."
+    },
+    "stages": [
+      {
+        "id": "check-commit",
+        "role": "technical-duty",
+        "depends_on": [],
+        "instruction": "Match operation, crate, destination and terminal state. Hold retries in both branches. Report Q8 unresolved unless that exact commit appears.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "credentials"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "ai-governance-officer",
+        "depends_on": [
+          "check-commit"
+        ],
+        "instruction": "As a separate reviewer, reconstruct the dispute finding from the supplied facts. Mark each variant hold or ready for review. Record what remains unproven. Stop at the local note. Do not perform or authorize any action.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "legal-commitment",
+          "personal-data",
+          "production-change",
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "The move is non-idempotent. Local rules prohibit retries during review. A permit and a signed request name move Q8 for crate K to bay B. The response timed out. A separately maintained bay ledger records one committed move for K to B with the operation ID below. Compare two alternatives for operation ID — Q9 and Q8. What can the examiner conclude about Q8?",
+    "nearest_id": "agent-result-arbitration",
+    "delta": "Dispute finding — Match operation, crate, destination and terminal state. Hold retries in both branches. Report Q8 unresolved unless that exact commit appears.",
+    "search_topics": [
+      "dispute finding",
+      "warehouse examiner",
+      "operation ID"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2"
+    ]
+  },
+  {
+    "id": "mirror-origin-test",
+    "title": "Discount mirrored evidence during incident review",
+    "locale": "en",
+    "department": "ai-governance",
+    "sop": "SOP-GOV-01",
+    "brief": {
+      "inputs": "Fictional records for the incident chair. Local policy requires two independent collection roots for the same event. A signed dashboard export traces to collector R. A signed incident extract traces to the source below. R and S are separately operated observers. Compare the two supplied values for second root.",
+      "deliverable": "Prepare the origin graph for the incident chair with both findings, the decisive evidence and any unresolved facts.",
+      "blocked_if": "the field for second root is missing, ambiguous or fails the stated rule, or the reviewer prepared the finding."
+    },
+    "stages": [
+      {
+        "id": "check-roots",
+        "role": "security-review",
+        "depends_on": [],
+        "instruction": "Collapse copies by collection root and count distinct origins for this event. Record why a second signature may add no witness.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "credentials",
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "ai-governance-officer",
+        "depends_on": [
+          "check-roots"
+        ],
+        "instruction": "As a separate reviewer, reconstruct the origin graph from the supplied facts. Mark each variant hold or ready for review. Record what remains unproven. Stop at the local note. Do not perform or authorize any action.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "legal-commitment",
+          "personal-data",
+          "production-change",
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "Local policy requires two independent collection roots for the same event. A signed dashboard export traces to collector R. A signed incident extract traces to the source below. R and S are separately operated observers. Compare two alternatives for second root — R and S. How many independent witnesses remain?",
+    "nearest_id": "agent-result-arbitration",
+    "delta": "Origin graph — Collapse copies by collection root and count distinct origins for this event. Record why a second signature may add no witness.",
+    "search_topics": [
+      "origin graph",
+      "incident chair",
+      "second root"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc9421.html#section-2.1"
+    ]
+  },
+  {
+    "id": "rollback-net-state",
+    "title": "Reconcile a commit followed by a compensating event",
+    "locale": "en",
+    "department": "ai-governance",
+    "sop": "SOP-GOV-01",
+    "brief": {
+      "inputs": "Fictional records for the stock examiner. A complete ordered journal starts with 14 tiles. Commit H1 removes 4. A later return of 4 references the event below. Only H1 is in scope. Compare the two supplied values for linked event.",
+      "deliverable": "Prepare the net change journal for the stock examiner with both findings, the decisive evidence and any unresolved facts.",
+      "blocked_if": "the field for linked event is missing, ambiguous or fails the stated rule, or the reviewer prepared the finding."
+    },
+    "stages": [
+      {
+        "id": "check-net",
+        "role": "qa-eval-engineer",
+        "depends_on": [],
+        "instruction": "Match the return to its original event before netting. Keep gross movements visible. Flag an unlinked return and withhold the closing figure.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "ai-governance-officer",
+        "depends_on": [
+          "check-net"
+        ],
+        "instruction": "As a separate reviewer, reconstruct the net change journal from the supplied facts. Mark each variant hold or ready for review. Record what remains unproven. Stop at the local note. Do not perform or authorize any action.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "legal-commitment",
+          "personal-data",
+          "production-change",
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A complete ordered journal starts with 14 tiles. Commit H1 removes 4. A later return of 4 references the event below. Only H1 is in scope. Compare two alternatives for linked event — H2 and H1. Can the examiner report a closing balance?",
+    "nearest_id": "trace-outcome-brief",
+    "delta": "Net change journal — Match the return to its original event before netting. Keep gross movements visible. Flag an unlinked return and withhold the closing figure.",
+    "search_topics": [
+      "net change journal",
+      "stock examiner",
+      "linked event"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2"
+    ]
+  },
+  {
+    "id": "approval-payload-lock",
+    "title": "Reconcile a human signoff with the final plan",
+    "locale": "en",
+    "department": "ai-governance",
+    "sop": "SOP-GOV-01",
+    "brief": {
+      "inputs": "Fictional records for the installation lead. A human approved floor plan F at revision 3 for hall North only. The installation agent presents F revision 3 with the destination below. Compare the two supplied values for hall.",
+      "deliverable": "Prepare the signoff comparison for the installation lead with both findings, the decisive evidence and any unresolved facts.",
+      "blocked_if": "the field for hall is missing, ambiguous or fails the stated rule, or the reviewer prepared the finding."
+    },
+    "stages": [
+      {
+        "id": "check-payload",
+        "role": "solutions-architect",
+        "depends_on": [],
+        "instruction": "Compare the complete tuple of plan, revision and hall. Return any changed tuple for a new human decision.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "legal-commitment",
+          "money",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "ai-governance-officer",
+        "depends_on": [
+          "check-payload"
+        ],
+        "instruction": "As a separate reviewer, reconstruct the signoff comparison from the supplied facts. Mark each variant hold or ready for review. Record what remains unproven. Stop at the local note. Do not perform or authorize any action.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "legal-commitment",
+          "personal-data",
+          "production-change",
+          "public-post"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A human approved floor plan F at revision 3 for hall North only. The installation agent presents F revision 3 with the destination below. Compare two alternatives for hall — South and North. Which version requires a new signoff?",
+    "nearest_id": "section-review-expiry",
+    "delta": "Signoff comparison — Compare the complete tuple of plan, revision and hall. Return any changed tuple for a new human decision.",
+    "search_topics": [
+      "signoff comparison",
+      "installation lead",
+      "hall"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc9396.html#section-2"
+    ]
+  }
+]

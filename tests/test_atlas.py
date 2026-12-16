@@ -98,14 +98,19 @@ class Atlas(unittest.TestCase):
         self.assertEqual(len(hashes), len(RULES))
 
     def test_original_rankings_on_original_corpus(self):
-        # Isolate the historical test corpus without changing the running adapter.
+        # Recreate the historical vocabulary and corpus in an isolated subprocess.
         program = """
 import catalog_mcp as m
 import json
 from collections import Counter
-for key in [*json.load(open('atlas/inputs.json')), *json.load(open('community/inputs.json'))]:
-    del m.ENTRIES[key]
-    del m.TERMS[key]
+m.RELATED = {}
+m.NOISE = set()
+for row in json.load(open('index.json'))['workflows']:
+    if row['scenarios'][0]['id'].startswith(('atlas-', 'community-', 'governance-', 'applied-')):
+        del m.ENTRIES[row['id']]
+        del m.TERMS[row['id']]
+if len(m.ENTRIES) != 228:
+    raise SystemExit('Historical corpus changed')
 m.FREQUENCY = Counter(term for row in m.TERMS.values() for term in row)
 for pilot in ('pilot-1.json', 'pilot-2.json'):
     for row in json.load(open(pilot)):

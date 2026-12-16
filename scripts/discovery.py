@@ -257,7 +257,7 @@ Agree on inputs, deliverable, instructions and stop conditions with the reviewer
         if locale == "en" else brief["deliverable"] if brief else title
     )
     practice = ""
-    for group in ("practice", "fieldwork", "teamwork", "atlas", "community"):
+    for group in ("practice", "fieldwork", "teamwork", "atlas", "community", "governance"):
         if scenarios[0]["id"] == f"{group}-{wid}":
             practice = f'<p>{link(f"{group}/{wid}.json", "Open the case and control inputs (JSON)")}</p>'
     body = f"""<p class="eyebrow">{kind} · Reference only</p>
@@ -350,7 +350,7 @@ def workflow_text(root, card):
     if card.get("references"):
         lines += ["", "Supporting references", *["- " + url for url in card["references"]]]
     lines += ["", "Fictional case — " + card["case"]]
-    for group in ("practice", "fieldwork", "teamwork", "atlas", "community"):
+    for group in ("practice", "fieldwork", "teamwork", "atlas", "community", "governance"):
         if card["scenarios"][0]["id"] == f"{group}-{wid}":
             lines += ["", f"[Case and control inputs (JSON)]({root}{group}/{wid}.json)",
                       "Compare the outcomes before checking the answer. For an offline replay, "

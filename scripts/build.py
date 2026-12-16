@@ -85,7 +85,7 @@ def add_practice(out, collection):
     """Keep fictional inputs separate from keys in the browser and the archive."""
     source = ROOT / collection
     rows = library.read(ROOT / "data" / f"{collection}.json")
-    if collection in ("fieldwork", "teamwork", "atlas", "community"):
+    if collection in ("fieldwork", "teamwork", "atlas", "community", "governance"):
         keys = library.read(source / "keys.json")
         library.require(keys.keys() == {row["id"] for row in rows}, f"Mismatched {collection} keys")
         library.require(all("answer" not in row for row in rows), f"Keep answers out of {collection} cards")
@@ -115,7 +115,7 @@ def build(out):
         src = ROOT / folder
         if any(p.is_symlink() for p in src.rglob("*")):
             raise ValueError(f"Link in {folder}")
-        shutil.copytree(src, out, dirs_exist_ok=True, ignore=shutil.ignore_patterns("pilot.json", "practice.json", "fieldwork.json", "teamwork.json", "atlas.json", "community.json"))
+        shutil.copytree(src, out, dirs_exist_ok=True, ignore=shutil.ignore_patterns("pilot.json", "practice.json", "fieldwork.json", "teamwork.json", "atlas.json", "community.json", "governance.json", "applied.json"))
     pilots = library.read(ROOT / "data/pilot.json")
     library.extend(out, pilots)
     examples = json.loads((ROOT / "docs/pilot.md").read_text(encoding="utf8").split("```json\n")[1].split("```")[0])
@@ -125,6 +125,14 @@ def build(out):
         add_practice(out, collection)
     community.stage(out, ROOT / "community")
     add_practice(out, "community")
+    add_practice(out, "governance")
+    rows = library.read(ROOT / "data/applied.json")
+    keys = library.read(ROOT / "applied/keys.json")
+    library.require(keys.keys() == {row["id"] for row in rows}, "Mismatched applied keys")
+    library.require(all("answer" not in row for row in rows), "Keep answers out of applied cards")
+    library.extend(out, [dict(row, answer=keys[row["id"]]) for row in rows], collection="applied")
+    (out / "applied").mkdir()
+    shutil.copyfile(ROOT / "applied/stdio.json", out / "applied/stdio.json")
     organizations.build(out)
     library.publish_library(out)
     portable.build(out)

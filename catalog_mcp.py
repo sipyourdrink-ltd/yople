@@ -214,16 +214,47 @@ TERMS = {slug: _weights(slug, entry) for slug, entry in ENTRIES.items()}
 FREQUENCY = Counter(term for row in TERMS.values() for term in row)
 
 
+# Search only. Preserve the original spelling for exact identifiers and
+# the stored term weights so existing corpus snapshots remain comparable.
+RELATED_TERMS = (
+    "translation translator translated translate",
+    "quote quoted quotation",
+    "timeout timed time times",
+    "retrieval retrieve retrieved",
+    "assistant chatbot",
+    "evaluate evaluation evaluator",
+    "classify classification classifier",
+    "annotate annotation annotator",
+    "deploy deployed deployment",
+    "calibrate calibration calibrated",
+    "disagree disagreement contradictory contradict conflict",
+    "correction corrections retraction",
+    "citation cited cite",
+    "submit submission submitting",
+)
+RELATED = {term: group for group in map(_terms, RELATED_TERMS) for term in group}
+NOISE = _terms("any would actually each")
+
+
 @SERVER.tool(annotations=READ_ONLY)
 def search_workflows(query: str, limit: int = 3) -> dict[str, Any]:
     """Suggest up to three workflows by task, stage, title, topic or exact ID. Check applicability."""
-    terms = _terms(query)
+    terms = _terms(query) - NOISE
+    related = set().union(*(RELATED.get(term, ()) for term in terms)) - terms
+    return _rank(query, limit, terms, related)
+
+
+def _rank(query: str, limit: int, terms: set[str], related: set[str]) -> dict[str, Any]:
     ranked = []
     for slug, entry in ENTRIES.items():
         weights = TERMS[slug]
         score = sum(
             weights[w] * math.log((len(ENTRIES) + 1) / (FREQUENCY[w] + 0.5))
             for w in sorted(terms & weights.keys())
+        )
+        score += sum(
+            0.65 * weights[w] * math.log((len(ENTRIES) + 1) / (FREQUENCY[w] + 0.5))
+            for w in sorted(related & weights.keys())
         )
         exact = query.strip().casefold() == slug
         if not exact and score <= 0:

@@ -238,11 +238,14 @@ def create_search(records, workflows=()):
                 return []
             hits = []
             for doc in pool:
-                score, tier = 0, 2
+                score, tier, suffix = 0, 2, 0
                 for word in required:
                     heading = _field_score(doc["heading"], word)
                     topic = _field_score(doc["topics"], word)
                     tier = min(tier, max(heading, topic))
+                    if max(heading, topic) == 1:
+                        suffix += min(_length(w) for w in (*doc["heading"], *doc["topics"])
+                                      if w.startswith(word)) - _length(word)
                     weight = max(heading * 5, topic * 3, _field_score(doc["domain"], word) * 5,
                                  2 if word in doc["description"] else 0)
                     if not weight:
@@ -250,9 +253,9 @@ def create_search(records, workflows=()):
                         break
                     score += weight
                 if score:
-                    hits.append({"score": score, "tier": tier, "doc": doc})
+                    hits.append({"score": score, "tier": tier, "suffix": suffix, "doc": doc})
             hits.sort(key=lambda item: (
-                -item["tier"], -item["score"], _order(item["doc"]["id"]),
+                -item["tier"], -item["score"], item["suffix"], _order(item["doc"]["id"]),
                 _order(item["doc"]["row"]["kind"]),
             ))
             return [item["doc"]["row"] for item in hits if item["tier"] == hits[0]["tier"]]

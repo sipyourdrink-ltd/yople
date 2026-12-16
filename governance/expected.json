@@ -1,0 +1,194 @@
+{
+  "runtime-pair-check": {
+    "case": {
+      "status": "hold"
+    },
+    "control": {
+      "status": "review"
+    }
+  },
+  "challenge-run-match": {
+    "case": {
+      "status": "hold"
+    },
+    "control": {
+      "status": "review"
+    }
+  },
+  "fallback-coverage": {
+    "case": {
+      "status": "hold"
+    },
+    "control": {
+      "status": "review"
+    }
+  },
+  "receipt-field-boundary": {
+    "case": {
+      "status": "hold"
+    },
+    "control": {
+      "status": "review"
+    }
+  },
+  "checkpoint-extension": {
+    "case": {
+      "status": "hold"
+    },
+    "control": {
+      "status": "review"
+    }
+  },
+  "collector-blind-interval": {
+    "case": {
+      "status": "hold"
+    },
+    "control": {
+      "status": "review"
+    }
+  },
+  "principal-seat-map": {
+    "case": {
+      "status": "hold"
+    },
+    "control": {
+      "status": "review"
+    }
+  },
+  "broker-output-contract": {
+    "case": {
+      "status": "hold"
+    },
+    "control": {
+      "status": "review"
+    }
+  },
+  "alias-duty-split": {
+    "case": {
+      "status": "hold"
+    },
+    "control": {
+      "status": "review"
+    }
+  },
+  "expanded-batch-effect": {
+    "case": {
+      "status": "hold"
+    },
+    "control": {
+      "status": "review"
+    }
+  },
+  "verb-map-drift": {
+    "case": {
+      "status": "hold"
+    },
+    "control": {
+      "status": "review"
+    }
+  },
+  "audience-partition": {
+    "case": {
+      "status": "hold"
+    },
+    "control": {
+      "status": "review"
+    }
+  },
+  "sponsor-transfer-gap": {
+    "case": {
+      "status": "hold"
+    },
+    "control": {
+      "status": "review"
+    }
+  },
+  "delegated-quota-return": {
+    "case": {
+      "status": "hold"
+    },
+    "control": {
+      "status": "review"
+    }
+  },
+  "parent-stop-fanout": {
+    "case": {
+      "status": "hold"
+    },
+    "control": {
+      "status": "review"
+    }
+  },
+  "policy-cutover-queue": {
+    "case": {
+      "status": "hold"
+    },
+    "control": {
+      "status": "review"
+    }
+  },
+  "status-source-outage": {
+    "case": {
+      "status": "hold"
+    },
+    "control": {
+      "status": "review"
+    }
+  },
+  "exception-use-ledger": {
+    "case": {
+      "status": "hold"
+    },
+    "control": {
+      "status": "review"
+    }
+  },
+  "unused-grant-cycle": {
+    "case": {
+      "status": "hold"
+    },
+    "control": {
+      "status": "review"
+    }
+  },
+  "agent-exit-schedule": {
+    "case": {
+      "status": "hold"
+    },
+    "control": {
+      "status": "review"
+    }
+  },
+  "disputed-crate-commit": {
+    "case": {
+      "status": "hold"
+    },
+    "control": {
+      "status": "review"
+    }
+  },
+  "mirror-origin-test": {
+    "case": {
+      "status": "hold"
+    },
+    "control": {
+      "status": "review"
+    }
+  },
+  "rollback-net-state": {
+    "case": {
+      "status": "hold"
+    },
+    "control": {
+      "status": "review"
+    }
+  },
+  "approval-payload-lock": {
+    "case": {
+      "status": "hold"
+    },
+    "control": {
+      "status": "review"
+    }
+  }
+}

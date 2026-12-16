@@ -177,20 +177,25 @@ export function createSearch(records, workflows = []) {
       if (!required.length) return [];
       const hits = [];
       for (const doc of pool) {
-        let score = 0, tier = 2;
+        let score = 0, tier = 2, suffix = 0;
         for (const word of required) {
           const heading = fieldScore(doc.heading, word);
           const topic = fieldScore(doc.topics, word);
           tier = Math.min(tier, Math.max(heading,topic));
+          // Break prefix ties by the shortest completion before sorting by ID.
+          if (Math.max(heading, topic) === 1) {
+            const labels = [...doc.heading, ...doc.topics];
+            suffix += Math.min(...labels.filter(w => w.startsWith(word)).map(w => w.length)) - word.length;
+          }
           const weight = Math.max(heading * 5, topic * 3, fieldScore(doc.domain, word) * 5,
             doc.description.includes(word) ? 2 : 0);
           if (!weight) { score = 0; break; }
           score += weight;
         }
-        if (score) hits.push({score, tier, doc});
+        if (score) hits.push({score, tier, suffix, doc});
       }
       // Prefer whole words, then prefixes. Consult prose only if public labels miss.
-      hits.sort((a,b) => b.tier - a.tier || b.score - a.score || compare(a.doc.id,b.doc.id) ||
+      hits.sort((a,b) => b.tier - a.tier || b.score - a.score || a.suffix - b.suffix || compare(a.doc.id,b.doc.id) ||
         compare(a.doc.row.kind,b.doc.row.kind));
       return hits.filter(hit => hit.tier === hits[0].tier).map(hit => hit.doc.row);
     }

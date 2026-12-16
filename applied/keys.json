@@ -1,0 +1,1602 @@
+{
+  "ai-plan-hidden-prerequisite": {
+    "check": "Measure in wave one, cut in wave two and assemble in wave three. Same-wave work cannot consume the new measurement.",
+    "gap": "A valid order does not establish measurement accuracy."
+  },
+  "ai-join-revision-fence": {
+    "check": "Redo the index. Retain the cover work with its base recorded because the cover did not change.",
+    "gap": "Undeclared dependencies remain possible."
+  },
+  "ai-mixed-unit-call": {
+    "check": "Convert to 1200 and 300 millimetres. Subtract two margins to leave 600 millimetres.",
+    "gap": "The drawing still needs a separate fit check."
+  },
+  "ai-empty-page-chain": {
+    "check": "Reject the early stop. The third page is required and brings the total to 7 rows.",
+    "gap": "The end marker covers only this supplied listing."
+  },
+  "ai-single-draft-election": {
+    "check": "B wins with 9. C is late and taking the first draft would have selected A.",
+    "gap": "The ranking serves only this desk's scoring rule."
+  },
+  "ai-shared-scratch-collision": {
+    "check": "They collide during minute 5. Move B to minutes 6 through 9 with end excluded, a one-minute delay.",
+    "gap": "This only resolves the listed writers."
+  },
+  "ai-alternating-plan-loop": {
+    "check": "Pause at step 3. Steps 1 to 3 witness the A to B to A cycle. Step 4 starts a new evidence revision.",
+    "gap": "A repeated label is meaningful only when state labels capture the decision context."
+  },
+  "ai-handoff-uncertainty": {
+    "check": "No. Add 1.15 and 1.30 for a lower bound of 2.45 and 1.25 and 1.50 for an upper bound of 2.75. The point estimate 2.60 hides possible overrun.",
+    "gap": "A bound supplies no probability of overrun."
+  },
+  "ai-context-branch-isolation": {
+    "check": "Keep the blue indicator as observed, record the delay hypothesis as rejected and retain calibration only as untested. Remove the confirmation.",
+    "gap": "Ruling out one explanation cannot establish another without exhaustive alternatives."
+  },
+  "ai-repair-edit-radius": {
+    "check": "Hold the draft. Preserve cm while correcting the size type. A type-correct result still lost a protected field.",
+    "gap": "The fixed type cannot establish the correct physical size."
+  },
+  "ai-replay-clock-freeze": {
+    "check": "Four active minutes precede the pause. Five remain at resume. Record minute 16 and reject the event at minute 9 inside the pause.",
+    "gap": "An active timer cannot replace an independent external deadline."
+  },
+  "ai-branch-local-negation": {
+    "check": "Keep the thumbnail. Restore the legend to the poster because the exception was local.",
+    "gap": "This table checks instruction scope only."
+  },
+  "ai-unreachable-finish": {
+    "check": "Zero. Replace the final condition in the draft with the selected branch's completion and verify both paths.",
+    "gap": "This does not validate the branch choice itself."
+  },
+  "ai-multi-turn-clarification": {
+    "check": "Ask about destination first. Its worst answer leaves three possibilities instead of five. Further clarification is still needed.",
+    "gap": "A balanced split need not minimize effort under different intent frequencies."
+  },
+  "ai-delegated-fact-expiry": {
+    "check": "Refresh the timetable. The result expires at 27 even though it was written at 25 and the map remains current.",
+    "gap": "A fresh timetable could change the result and requires recomputation."
+  },
+  "ai-interrupt-safe-boundary": {
+    "check": "Use C2 as the last complete point. Preserve text 3 as a fragment and withhold C3.",
+    "gap": "A coherent snapshot can still contain an incorrect analysis."
+  },
+  "ai-purpose-fork": {
+    "check": "Open two files for display and restocking. Both monitors belong to display. Link the shared score to both.",
+    "gap": "Separate files alone cannot isolate failures in a shared score."
+  },
+  "ai-silent-pilot-boundary": {
+    "check": "Reclassify the trial. The median changes priority. Sending ranks only to a separate evaluation sheet would remove that path.",
+    "gap": "An isolated trial can still produce inaccurate rankings."
+  },
+  "ai-manual-baseline-breakpoint": {
+    "check": "Both take 60 minutes at 12. Add one tray to reach 63 assisted versus 65 manual minutes.",
+    "gap": "A time gain leaves accuracy untested."
+  },
+  "ai-reversal-deadline": {
+    "check": "The latest proposal is minute 16. At 17 correction ends at 31, one minute late.",
+    "gap": "The calculation assumes the supplied delays hold."
+  },
+  "ai-consequence-aggregation": {
+    "check": "Escalate the shared fault at 9. The independent fault affects 6. A total of 15 would combine different events.",
+    "gap": "Grouping does not estimate likelihood."
+  },
+  "ai-trial-abstention-path": {
+    "check": "Reserve seven slots because 6.15 rounds up. Find one extra slot or limit the batch to 40.",
+    "gap": "The planning fraction cannot guarantee actual demand."
+  },
+  "ai-pilot-stop-order": {
+    "check": "Stop at batch four. Batch two reset the streak. Batch five falls outside the decision window.",
+    "gap": "This exercise does not establish a suitable real threshold."
+  },
+  "ai-intake-baseline-match": {
+    "check": "Choose B and report 24 minutes total or 6 per tray. A cannot represent wet work.",
+    "gap": "A matched mix does not remove differences in staff experience."
+  },
+  "ai-blind-first-read": {
+    "check": "Use A. Hold B pending finer evidence because equal recorded minutes cannot establish the order.",
+    "gap": "The log cannot rule out prior familiarity with a case."
+  },
+  "ai-review-shift-stride": {
+    "check": "Select absolute positions 3, 6, 9 and 12. These are slots 3, 2, 1 and 4 respectively. All slots appear across the trial. Resetting missed slots 1, 2 and 4.",
+    "gap": "Coverage of slot numbers cannot guarantee a representative review sample."
+  },
+  "ai-override-direction": {
+    "check": "Report plus one from four minus three, with one pending. If that change proves harmful the net becomes zero.",
+    "gap": "The result describes changed labels only."
+  },
+  "ai-reviewer-anchor-drift": {
+    "check": "Yes. Positions one and three became wrong while position two recovered. The total error increase of one conceals two new misses.",
+    "gap": "Four anchors cannot represent every assignment."
+  },
+  "ai-review-window-fit": {
+    "check": "Only minutes 16 through 18 inclusive work. The first nine minutes cannot be carried across the break.",
+    "gap": "A feasible interval does not reserve the reviewer."
+  },
+  "ai-disagreement-abstention": {
+    "check": "Four votes meet the floor. Route the two to two tie to the cartographer. The abstention cannot decide it.",
+    "gap": "The tie procedure does not certify the map."
+  },
+  "ai-review-packet-sufficiency": {
+    "check": "Request the texture contribution. Totals range from 6 to 9 and cross 8. A visible score of 8 would already suffice.",
+    "gap": "Verifying arithmetic leaves the texture assessment open."
+  },
+  "ai-correction-cascade": {
+    "check": "Refresh the audio edition. The card already uses P3 and the poster has no P dependency.",
+    "gap": "Recorded revision numbers cannot confirm spoken accuracy."
+  },
+  "ai-appeal-working-days": {
+    "check": "Yes. Count 4, 6 and 7. Day 8 would be late.",
+    "gap": "Timeliness leaves the merits undecided."
+  },
+  "ai-appeal-new-evidence": {
+    "check": "Reopen for the swatch. The crop repeats the observation and the weight slip concerns another property.",
+    "gap": "Reopening cannot predict the revised grade."
+  },
+  "ai-appeal-issue-severance": {
+    "check": "Route the count to inventory first. Keep planning open until the corrected or affirmed count arrives.",
+    "gap": "Desk assignment does not settle either question."
+  },
+  "ai-appeal-remedy-reach": {
+    "check": "Include A and B. Day 7 counts and filing is irrelevant. Exclude C under S.",
+    "gap": "Cohort membership does not imply an incorrect result."
+  },
+  "ai-appeal-partial-outcome": {
+    "check": "Zero fully changed and one partially changed among two cases. Two edits in A still concern one case.",
+    "gap": "Case counts do not express the impact of each edit."
+  },
+  "ai-appeal-review-basis": {
+    "check": "Use 6 and retain qualification. Applying the appeal day cutoff of 8 would reverse the result incorrectly.",
+    "gap": "A correct edition cannot establish the original score."
+  },
+  "ai-waiver-compensation": {
+    "check": "Decline the substitution. Unit consistency remains uncovered. Add an independent unit comparison to fill that gap.",
+    "gap": "Mapped measures still need evidence of performance."
+  },
+  "ai-waiver-concurrency": {
+    "check": "Day 5 has three waivers. Starting C on 6 avoids the overlap because A has ended.",
+    "gap": "Separate limits may still apply to each waiver."
+  },
+  "ai-waiver-renewal-chain": {
+    "check": "The union spans 11 days. Day 6 counts once. End at day 10 to meet the cap.",
+    "gap": "A duration check cannot establish a continuing need."
+  },
+  "ai-waiver-sunset-proof": {
+    "check": "Keep open. Only day 7 counts in the current streak. A pass on day 8 would complete it.",
+    "gap": "Successful inspections cover the tested behavior only."
+  },
+  "ai-generated-panel-label": {
+    "check": "Add a label to B. A already complies and C has no generated material.",
+    "gap": "Placement alone says nothing about label readability."
+  },
+  "ai-spoken-notice-offset": {
+    "check": "Start by 7. Starting at 8 ends at 12 and leaves no silence.",
+    "gap": "Correct timing does not demonstrate audibility."
+  },
+  "ai-mixed-authorship-line": {
+    "check": "Credit AI for drafting, the desk for editing and the artist for illustration. The draft misassigns two tasks.",
+    "gap": "Contribution records do not resolve ownership."
+  },
+  "ai-notice-truncation": {
+    "check": "No. The phrase ends at character 14. AI draft Notes places it in the first eight characters.",
+    "gap": "A visible phrase may still need clearer wording."
+  },
+  "ai-disclosure-retraction": {
+    "check": "Remove the present claim from edition 2 and keep its change history. Retain the label on edition 1.",
+    "gap": "Current contents alone cannot reconstruct prior releases."
+  },
+  "ai-notice-language-parity": {
+    "check": "B omits the review route. C contradicts it. Keep A as the reference for both repairs.",
+    "gap": "Tag comparison cannot judge natural wording."
+  },
+  "ai-fixture-purpose-intersection": {
+    "check": "Testing is common to both. Hold training because B does not list it.",
+    "gap": "The exercise applies house cards only and offers no rights determination."
+  },
+  "ai-fixture-credit-inheritance": {
+    "check": "Add C. B appears through two paths and needs only one credit.",
+    "gap": "A complete credit list cannot establish permission."
+  },
+  "ai-fixture-modification-class": {
+    "check": "Refer the new moon for adaptation review. Resizing falls within the listed display category.",
+    "gap": "These classes belong to this studio exercise only."
+  },
+  "ai-fixture-withdrawal-descendants": {
+    "check": "Queue A, C and D. B is a parent and E has no path from A.",
+    "gap": "A lineage list cannot demonstrate removal from model behavior."
+  },
+  "ai-synthetic-share-denominator": {
+    "check": "Yes. Two of four distinct items are generated. Counting all rows would give three of five.",
+    "gap": "Distinct IDs may still describe similar examples."
+  },
+  "ai-synthetic-provenance-reversal": {
+    "check": "Tag B only. Preserve the original generation event for A in history. C requires no tag.",
+    "gap": "An origin tag cannot establish that the content is suitable for training."
+  },
+  "ai-fixture-release-window": {
+    "check": "Only days 6 through 8 overlap, giving three days. Seek one more shared day or shorten the run.",
+    "gap": "Calendar overlap leaves other use restrictions unchanged."
+  },
+  "ai-archive-trigger-selection": {
+    "check": "Schedule A for day 19. Leave B unscheduled until it closes again.",
+    "gap": "A review date does not authorize disposal."
+  },
+  "ai-archive-hold-union": {
+    "check": "Days 3 through 8 contribute six days. Review on day 26 instead of day 28.",
+    "gap": "This calculation assumes both pauses end before the original deadline."
+  },
+  "ai-archive-bucket-feasibility": {
+    "check": "No. The minimum of 8 exceeds the maximum of 6. Plan separate bundles with independent dates.",
+    "gap": "Separate planning does not prove physical separation."
+  },
+  "ai-archive-rotation-lag": {
+    "check": "The first waits 11 hours until 24. The second waits one hour. Add a review by hour 21 for the first.",
+    "gap": "Scheduled review does not establish completion."
+  },
+  "ai-archive-proof-conflict": {
+    "check": "Keep K unresolved because K item 4 reappears. J item 4 is outside the batch.",
+    "gap": "The conflict cannot identify which record is wrong."
+  },
+  "ai-provider-default-delta": {
+    "check": "Only A changes from 200 to 300. B and C retain their explicit lengths.",
+    "gap": "An unchanged setting cannot establish unchanged output quality."
+  },
+  "ai-provider-unit-conversion": {
+    "check": "Each needs three blocks. Only 83 whole jobs fit, seven short of 90. The previous 100 tickets sufficed.",
+    "gap": "The conversion ignores any workload change."
+  },
+  "ai-provider-silent-field": {
+    "check": "No. Five zeros now combine two failures and three ungraded tiles. Preserve a separate grading status.",
+    "gap": "Aggregate counts cannot restore individual classifications."
+  },
+  "ai-provider-evidence-age": {
+    "check": "Retest tables. The day 9 prose result cannot refresh table evidence and day 6 predates the change.",
+    "gap": "A current observation may still be too narrow."
+  },
+  "ai-provider-exit-rehearsal": {
+    "check": "Four export days plus two validation days require six days. Five days fit only 18 bundles under this sequence.",
+    "gap": "Capacity does not establish portability of the contents."
+  },
+  "ai-provider-route-substitution": {
+    "check": "Choose C with one optional feature. A lacks offline reading and B has no extras.",
+    "gap": "A paper shortlist cannot demonstrate working support."
+  },
+  "ai-inventory-grain": {
+    "check": "Three deployments and two families. Repeated test observations collapse while live A remains separate.",
+    "gap": "A count cannot establish whether every deployment was observed."
+  },
+  "ai-inventory-feature-discovery": {
+    "check": "Add fill to the proposed register and mark captions inactive. Fixed formulas fall outside the rule.",
+    "gap": "The result depends on complete feature descriptions."
+  },
+  "ai-inventory-attestation-sample": {
+    "check": "B is seven days overdue and A four. Assign B and flag A for another slot.",
+    "gap": "A recent confirmation cannot establish uninterrupted accuracy."
+  },
+  "ai-inventory-version-overlap": {
+    "check": "Days 12, 13 and 14 give three shared days, one too many. Starting B on day 13 fits.",
+    "gap": "Dates alone cannot establish which edition readers used."
+  },
+  "ai-inventory-consumer-balance": {
+    "check": "P to Y appears only on the producer side. Z to X appears only on the consumer side. P to X agrees.",
+    "gap": "Agreement cannot demonstrate actual data movement."
+  },
+  "ai-retirement-terminal-jobs": {
+    "check": "No. Resolve the conflict for B and obtain a terminal result for C. Only A is settled.",
+    "gap": "A recorded terminal state does not establish output correctness."
+  },
+  "ai-retirement-readability": {
+    "check": "Test D with B or another surviving reader. A cannot cover D after retirement. Text has a passing result.",
+    "gap": "Opening one sample cannot establish complete visual fidelity."
+  },
+  "ai-retirement-series-break": {
+    "check": "Mark a break. Only B and C overlap. A third paired lot is needed even to meet the bridge count.",
+    "gap": "Meeting a sample count does not validate a conversion formula."
+  },
+  "ai-retirement-shared-component": {
+    "check": "Only R qualifies. Preserve F because B depends on it through P. P is outside A.",
+    "gap": "A dependency diagram cannot prove that a component is unused elsewhere."
+  },
+  "ai-retirement-replacement-parity": {
+    "check": "No. Both parts exist but the combined deliverable is missing. Request a tested assembly step.",
+    "gap": "A composed file may still have quality defects."
+  },
+  "ai-policy-accountability-grid": {
+    "check": "Choose one accountable intake desk and assign one for appeals. Archiving already has one.",
+    "gap": "A named desk may lack capacity to fulfill the duty."
+  },
+  "ai-policy-escalation-cycle": {
+    "check": "Labeling loops through three desks with no final arbiter. Assign a terminal decision desk. Archive disputes already terminate.",
+    "gap": "A terminating path does not ensure a timely answer."
+  },
+  "ai-policy-conflict-routing": {
+    "check": "Use weekly review. The print supplement controls and the film rule is out of scope. Daily would import an unrelated rule.",
+    "gap": "The supplied hierarchy applies only to this exercise."
+  },
+  "ai-policy-training-transfer": {
+    "check": "Assign A only. B has no changed duty and C already completed edition 4.",
+    "gap": "Completion records cannot establish practical competence."
+  },
+  "ai-sample-strata-floors": {
+    "check": "Reserve four slots. Remaining sizes 12 and 4 imply 4.5 and 1.5 extra slots. A wins the tie, yielding 7 A and 3 B.",
+    "gap": "Meeting sample floors does not make the raw sample representative."
+  },
+  "ai-stream-reservoir-trace": {
+    "check": "Reject the snapshot. C replaces B, D is skipped and E replaces A. The slots should contain E and C.",
+    "gap": "A consistent trace cannot prove the draws were random."
+  },
+  "ai-active-label-frontier": {
+    "check": "Request A and C. B is closer than C but repeats the gear family. D is farther from the boundary.",
+    "gap": "Uncertainty is a selection heuristic and gives no guarantee of learning gain."
+  },
+  "ai-sampling-weight-repair": {
+    "check": "No. Use weights 4, 2 and 2. Both groups then contribute four of eight units instead of one third and two thirds.",
+    "gap": "Weighting observed rows cannot recover examples from an unsampled group."
+  },
+  "ai-label-window-censoring": {
+    "check": "A is positive. C is negative after completing day 12. B remains open through day 14 and cannot supply a negative yet.",
+    "gap": "The rule assumes complete observation up to the cutoff."
+  },
+  "ai-span-offset-units": {
+    "check": "Use [3,4). Byte boundary 5 falls before X at character index 4. Copying [3,5) as characters would include X.",
+    "gap": "The mapping must be rebuilt if the text is normalized."
+  },
+  "ai-annotation-hierarchy-cut": {
+    "check": "Keep cutters with three votes. Neither shears nor saw reaches three. Hold a leaf-only export.",
+    "gap": "A supported ancestor is weaker supervision than an agreed leaf."
+  },
+  "ai-annotation-unknown-mask": {
+    "check": "Targets are [0,1,0] and masks [1,1,0]. Keep the negative crack label active and exclude the uninspected fading field.",
+    "gap": "Masking missing labels cannot correct biased inspection coverage."
+  },
+  "ai-ordinal-label-escalation": {
+    "check": "Release A at grade 2. B has the same median but spans two steps and needs adjudication.",
+    "gap": "Grade spacing represents an ordering rather than measured physical distance."
+  },
+  "ai-preference-cycle-cut": {
+    "check": "Review A over B, B over C and C over A together. C over D is outside the cycle. No strict order fits all four edges.",
+    "gap": "The cycle does not identify which comparison should change."
+  },
+  "ai-weak-rule-lineage": {
+    "check": "Hold the row. Three emitted votes reduce to one family. A supporting vote from S would make two.",
+    "gap": "Distinct rule families may still share unobserved biases."
+  },
+  "ai-annotation-rubric-migration": {
+    "check": "Recheck B alone. Map A to inlet and retain pause for C. A default outlet for B would invent evidence.",
+    "gap": "A mechanical migration cannot verify the original labels."
+  },
+  "ai-blind-label-rotation": {
+    "check": "Reserve C for Y because B is excluded there. B can cover X. Assigning C to X first would strand Y.",
+    "gap": "Distinct reviewers alone cannot establish independent judgment."
+  },
+  "ai-annotation-pause-budget": {
+    "check": "Combined downtime is 20 minutes. Fourteen passes fit, while fifteen are needed. Defer one single-pass item or add five minutes.",
+    "gap": "A constant pilot rate ignores item difficulty."
+  },
+  "ai-synthetic-seed-concentration": {
+    "check": "Remove two A rows. Five of nine still exceeds half after one removal. Four of eight meets the cap and both other seeds have two of eight.",
+    "gap": "Balanced ancestry does not establish distinct meanings."
+  },
+  "ai-paired-example-completeness": {
+    "check": "Keep T1. T2 has reversed companion roles and needs confirmation before swapping. T3 lacks a negative.",
+    "gap": "Class equality alone cannot establish a useful semantic contrast."
+  },
+  "ai-fold-bridge-components": {
+    "check": "No placement works. A, B and C form one component even though A and C share no direct identifier. Escalate the locks and keep D separate.",
+    "gap": "Indirect linkage depends on the supplied relationship inventory."
+  },
+  "ai-target-horizon-purge": {
+    "check": "Retain 15 and 16. Origin 17 already uses day 20. Purge 17, 18 and 19 before fitting.",
+    "gap": "Removing target overlap does not eliminate serial correlation."
+  },
+  "ai-fold-local-centering": {
+    "check": "Replace 8 with 4. The reserved value becomes 16. The stored 8 was the pooled mean of all four rows.",
+    "gap": "A matching mean cannot prove the fitter used the correct rows."
+  },
+  "ai-crossfit-category-encoding": {
+    "check": "Red gets 0 from the other red. Blue gets 0.5 from the two fold 2 labels. Its own zero must stay out.",
+    "gap": "Small supporting groups can make encodings unstable."
+  },
+  "ai-join-multiplicity-influence": {
+    "check": "A would occupy three quarters of draws. Sum details first to obtain A with 3 and B with 3, restoring one half per machine.",
+    "gap": "Collapsing details can discard the order of faults."
+  },
+  "ai-missing-sentinel-collision": {
+    "check": "Retain A as observed zero. Flag B as missing. Hold C unresolved instead of imputing all three zeros.",
+    "gap": "Instrument status cannot establish measurement accuracy."
+  },
+  "ai-training-unit-order": {
+    "check": "A becomes 0.002 seconds instead of 1.5 and needs correction. B correctly ends at 2 seconds.",
+    "gap": "Clipping still suppresses genuine variation above the ceiling."
+  },
+  "ai-onehot-unseen-bucket": {
+    "check": "Cedar gives [0,0,1,0], blank gives [0,0,0,1] and pine gives [0,1,0,0]. None should become all zeros.",
+    "gap": "A shared unseen bucket cannot distinguish new species."
+  },
+  "ai-rare-bucket-boundary": {
+    "check": "Only A stays named. B and C contribute three training examples to the rare bucket. Extra reserved appearances cannot promote them.",
+    "gap": "Training frequency is not a measure of semantic importance."
+  },
+  "ai-text-normalization-clash": {
+    "check": "Hold the US pair because both map to us with different targets. The box pair is label-consistent. Retain case information for the ambiguous pair.",
+    "gap": "A collision with matching labels does not prove the records are duplicates."
+  },
+  "ai-imputation-gap-fence": {
+    "check": "Fill A positions 2 and 3 with 8. Leave A position 4 and B position 1 missing. Filled positions cannot extend the window.",
+    "gap": "A short gap still need not represent a constant signal."
+  },
+  "ai-training-window-anchor": {
+    "check": "Use 1–3 to predict 5, 3–5 to predict 7 and 5–7 to predict 9. The 7–9 window needs 11 and must be dropped.",
+    "gap": "Correct indexing cannot establish whether the chosen horizon is useful."
+  },
+  "ai-histogram-edge-ownership": {
+    "check": "Use 1,2,2. Both fives belong only to the middle bin and 10 only to the final bin. The report double-counts shared edges.",
+    "gap": "Equal membership counts reveal nothing about variation inside a bin."
+  },
+  "ai-cyclic-feature-wrap": {
+    "check": "Use +1, −1 and −12. The raw −23 wraps to +1 and the half-cycle tie stays at −12.",
+    "gap": "Offsets depend on the chosen reference phase."
+  },
+  "ai-constant-channel-scaler": {
+    "check": "Omit A under the constant-channel rule. B yields 3. The final vector has one coordinate and no division by zero.",
+    "gap": "A constant training feature may vary in later collections."
+  },
+  "ai-multilabel-cardinality": {
+    "check": "X becomes [1,0,1] and Y becomes [0,1,0]. Retain three active targets. A single-choice conversion would erase one of X's classes.",
+    "gap": "Repeated labels might carry agreement information outside this binary representation."
+  },
+  "ai-augmentation-negation-guard": {
+    "check": "Keep the first. The second negates the condition and the third omits the deadline. Exclude both from positive augmentation.",
+    "gap": "This check covers only the stated decision condition."
+  },
+  "ai-mixup-soft-target": {
+    "check": "Replace it with [0.25,0.75,0]. The proposed hard label drops A's quarter share.",
+    "gap": "Linear blending is a training assumption, not evidence of an observed intermediate class."
+  },
+  "ai-sequence-reversal-remap": {
+    "check": "Position 4 maps to 6 and position 2 maps to 8. Label positions 6 through 8 falling.",
+    "gap": "A valid coordinate mapping alone cannot justify reversing a process with irreversible dynamics."
+  },
+  "ai-perturbation-margin": {
+    "check": "Keep −3, −2, −1, 0 and 1. Offset 2 reaches 10 and loses the low label. Offset 3 also fails.",
+    "gap": "Staying within one class does not guarantee a realistic synthetic observation."
+  },
+  "ai-synthetic-row-invariants": {
+    "check": "Keep A. Hold B because its components sum to 10 rather than 11. The equation alone cannot identify the erroneous field.",
+    "gap": "Passing one invariant cannot establish that the joint distribution is realistic."
+  },
+  "ai-hard-negative-exclusion": {
+    "check": "Choose C and D. Exclude B despite its score because it shares G with the anchor. E ranks below the cutoff.",
+    "gap": "Different groups may contain undetected equivalents."
+  },
+  "ai-oversample-repeat-budget": {
+    "check": "No. B can supply at most eight draws. Use eight A draws and eight B draws for the largest balanced epoch, reserving four A examples for rotation.",
+    "gap": "Repeated draws do not add independent training observations."
+  },
+  "ai-augmentation-order-test": {
+    "check": "Remove filler first to obtain A B cue. Truncating first leaves A filler B and removing filler afterward cannot restore cue.",
+    "gap": "Preserving one cue does not prove all task information survived."
+  },
+  "ai-subword-label-projection": {
+    "check": "Use ignore, part, ignore, size, ignore. Exactly two positions are supervised and the first word contributes once.",
+    "gap": "A correct alignment does not validate the source tags."
+  },
+  "ai-merge-pair-overlap": {
+    "check": "Merge positions 1–2 and 3–4. Position 5 remains a. The output X X a has two replacements despite four candidate matches.",
+    "gap": "The trace checks a chosen merge and cannot establish the best vocabulary."
+  },
+  "ai-sequence-pack-isolation": {
+    "check": "Each of three B tokens must lose access to both A tokens, removing six links. B2 still sees B1 and B2.",
+    "gap": "An attention grid does not verify example boundaries in the loss targets."
+  },
+  "ai-next-token-shift": {
+    "check": "Use P2 to C1, C1 to C2 and C2 to E. P1 predicts a prompt token and E has no successor.",
+    "gap": "A correct shift does not guarantee a useful completion."
+  },
+  "ai-padding-loss-denominator": {
+    "check": "No. The numerator is 15 and the denominator is three, giving 5. The reported value divides by four. Averaging the two sequence means would instead give 6.",
+    "gap": "The choice of averaging unit changes which sequences dominate learning."
+  },
+  "ai-length-bucket-capacity": {
+    "check": "Pairs 9 and 2 plus 8 and 3 use 18 plus 16 slots. Pairs 9 and 8 plus 3 and 2 use 18 plus 6. Choose the latter and save ten slots.",
+    "gap": "Padded token count omits model-specific memory overhead."
+  },
+  "ai-distributed-tail-duplication": {
+    "check": "The padded order ends with A. Workers receive A and D, B and E, then C and A. A appears twice, so an exactly-once claim fails.",
+    "gap": "Equal-length worker streams do not ensure equal computation time."
+  },
+  "ai-curriculum-stage-entry": {
+    "check": "Update 2 resets the streak. Updates 3 through 5 qualify, so begin the harder stage at update 6.",
+    "gap": "A steady training loss does not establish generalization."
+  },
+  "ai-gradient-accumulation-tail": {
+    "check": "The first mean is 4. The last group contains only two gradients, so use 9 rather than 6. Both updates consume every input once.",
+    "gap": "Averaging gradients assumes equal microbatch contribution under the chosen rule."
+  },
+  "ai-global-gradient-clip": {
+    "check": "The norm is 10. Multiply both components by 0.5 to obtain 3 and 4. The draft exceeds 5 in norm and changes direction.",
+    "gap": "Norm clipping bounds this gradient without guaranteeing a bounded parameter update."
+  },
+  "ai-loss-scale-backoff": {
+    "check": "Three updates completed. Overflow resets the streak and reduces 16 to 8. Two successes restore 16 for attempt five.",
+    "gap": "A recovered scale does not prove earlier updates were numerically accurate."
+  },
+  "ai-warmup-update-clock": {
+    "check": "Use 0.06 for the third update. Attempt-based counting would reach 0.08 one successful update early.",
+    "gap": "The trace validates the schedule clock rather than the quality of the rate choice."
+  },
+  "ai-momentum-restart-state": {
+    "check": "Restored velocity becomes 3 and the parameter becomes 4.7. Reset velocity becomes 1 and gives 4.9. The two trajectories already differ by 0.2.",
+    "gap": "This recurrence applies only to the stated optimizer rule."
+  },
+  "ai-ema-weight-snapshot": {
+    "check": "The shadow moves from 2 to 4 to 7. Save 7 as averaged and 10 as raw. Their simple two-point mean of 8 ignores the initial state.",
+    "gap": "Averaging does not establish which weights are preferable."
+  },
+  "ai-checkpoint-shard-generation": {
+    "check": "Use step 40. Step 50 lacks B and step 60 lacks finalization. Combining B from another step would mix model states.",
+    "gap": "Completeness does not verify the stored values or optimizer compatibility."
+  },
+  "ai-prefetch-resume-cursor": {
+    "check": "Resume at C and replay C, D and E before F. Starting at F would omit three training examples.",
+    "gap": "The correct cursor still depends on restoring the same epoch ordering."
+  },
+  "ai-checkpoint-retention-anchors": {
+    "check": "Reserve S9 and S0 once each for 10. Skip S8 and include S7 for 13. Counting S9 twice would falsely block the plan.",
+    "gap": "The proposal assumes the listed snapshots can each be restored independently."
+  },
+  "ai-adapter-rank-budget": {
+    "check": "Two layers cost 40r. Rank 3 uses 120 and is the largest offered fit. Rank 4 needs 160.",
+    "gap": "Trainable parameter count excludes optimizer memory and activation cost."
+  },
+  "ai-frozen-block-drift": {
+    "check": "E fails with 0.02. P is on the allowed boundary. H is outside the freeze rule and does not cause a failure.",
+    "gap": "A before-and-after comparison cannot detect a transient change that was later reversed."
+  },
+  "ai-adapter-composition-weight": {
+    "check": "Use 10 plus 2 minus 2, giving 10. The draft weights full adapted values 14 and 2, leaving only three quarters of the base.",
+    "gap": "Arithmetic compatibility cannot establish that the adapters serve compatible tasks."
+  },
+  "ai-distillation-target-blend": {
+    "check": "Reorder the teacher to [0.2,0.8]. Average with [1,0] to get [0.6,0.4]. Without reordering the result would be [0.9,0.1].",
+    "gap": "A normalized target cannot establish the teacher's reliability."
+  },
+  "ai-replay-buffer-eviction": {
+    "check": "Skip B1 because B has exactly two entries. Select A1, leaving A2 and A3 alongside both B entries. One C item now fits.",
+    "gap": "Retaining counts alone cannot guarantee that old skills survive."
+  },
+  "ai-gradient-conflict-projection": {
+    "check": "The dot product is −6 and the squared primary norm is 4. Subtract −1.5 times [2,0] to obtain [0,4]. The new dot product is zero.",
+    "gap": "Removing one local conflict does not guarantee improvement on either task."
+  },
+  "ai-trainable-group-reentry": {
+    "check": "Remove H from the slow group and add V there. The fast group retains H and the slow group contains U and V. The original count of three hid one duplicate and one omission.",
+    "gap": "Correct membership does not verify optimizer state initialization for newly added layers."
+  },
+  "ai-test-set-pair-coverage": {
+    "check": "Add 110. Brevity and noise lack 11, while each of them paired with nesting lacks 10.",
+    "gap": "Pair coverage leaves some three-way combinations untested."
+  },
+  "ai-distractor-balance": {
+    "check": "B solves five of eight. Move one B answer to C and rekey that item to bring the largest count to four.",
+    "gap": "Balanced positions cannot exclude wording clues."
+  },
+  "ai-model-option-permutation": {
+    "check": "No. Oak becomes ash. A stable correct choice moves from second to third.",
+    "gap": "A stable wrong selection can still fail the item."
+  },
+  "ai-contrastive-minimal-edit": {
+    "check": "One item point and zero contrast points. The edit requires B.",
+    "gap": "A successful flip says little about unrelated conditions."
+  },
+  "ai-model-unit-covariance": {
+    "check": "No. The first prediction is 240 cm, leaving a 3 cm difference. A second value of 242 cm would qualify.",
+    "gap": "Consistent unit changes cannot establish correct measurement."
+  },
+  "ai-underspecified-question-probe": {
+    "check": "Neither. The first needs the blue capacity. The second has a unique answer of red.",
+    "gap": "The declared alternatives must be exhaustive."
+  },
+  "ai-model-memory-interference": {
+    "check": "The model reported A correctly but reported B incorrectly after the update. B should still be white.",
+    "gap": "A final-state comparison cannot identify the internal mechanism."
+  },
+  "ai-impossible-constraint-item": {
+    "check": "Reject the extra bin. Ten units exceed eight, which certifies impossibility.",
+    "gap": "Adequate total capacity alone would not prove that every block fits."
+  },
+  "ai-multiple-valid-solutions": {
+    "check": "Accept QPR because P precedes R. Reject PRR because Q is absent and R repeats.",
+    "gap": "A valid order need not be the most efficient one."
+  },
+  "ai-test-set-resolution": {
+    "check": "No. Each item adds 2.5 points. Two additional correct answers give 5 points.",
+    "gap": "An attainable change may be too uncertain to interpret."
+  },
+  "ai-model-ceiling-headroom": {
+    "check": "No. Only two unsolved items remain. Revise the comparison objective or design a separate harder form before testing.",
+    "gap": "This ceiling concerns the benchmark alone."
+  },
+  "ai-reference-free-control": {
+    "check": "B and E survive, exceeding one. D was never a full success.",
+    "gap": "Chance success remains possible on a stripped item."
+  },
+  "ai-model-difficulty-ladder": {
+    "check": "C and D both depend on failed B. Keep A and retest B before interpreting the other passes.",
+    "gap": "A reversal may indicate a faulty dependency assumption."
+  },
+  "ai-test-set-overlap-budget": {
+    "check": "The shared pair contributes 5 of 10 points or 50%. Reassigning one point from that pair to a singleton would bring it to 40%.",
+    "gap": "Family labels may conceal shared mechanisms."
+  },
+  "ai-prompt-length-cliff": {
+    "check": "At page count 4 after the pass at 3. The failure at 2 is isolated.",
+    "gap": "This bracket applies only to sampled lengths and tasks."
+  },
+  "ai-answer-budget-parity": {
+    "check": "B wins two to one. Two of A's three raw solves exceed the cap.",
+    "gap": "Word count cannot measure computation."
+  },
+  "ai-macro-micro-ranking": {
+    "check": "B scores 80% against A's 60% on equal classes. Pooled accuracy favors A at 92% versus 80%.",
+    "gap": "The preferred weighting depends on the evaluation objective."
+  },
+  "ai-empty-class-fscore": {
+    "check": "Report 6 divided by 8, or 0.75, over one defined label. List B as undefined.",
+    "gap": "B has no examples from which to judge performance."
+  },
+  "ai-precision-capacity-cutoff": {
+    "check": "M keeps seven with about 78% precision. L exceeds capacity. H retains only five.",
+    "gap": "A threshold selected on these cases still needs fresh evaluation."
+  },
+  "ai-classifier-error-cost": {
+    "check": "B loses 11 points against A's 16, despite making seven errors against four.",
+    "gap": "Changing the penalties may reverse the result."
+  },
+  "ai-multilabel-set-credit": {
+    "check": "No. Overlap averages 75% from half and full coverage, but exact matches are only 1 of 2.",
+    "gap": "Overlap weights all tags equally here."
+  },
+  "ai-top-k-boundary-ties": {
+    "check": "No. C ranks second or third. Record possible credit from zero to one until a tie rule is fixed.",
+    "gap": "The interval covers ordering ambiguity alone."
+  },
+  "ai-rank-order-discordance": {
+    "check": "No. AC, BC and BD reverse. Three of six pairs exceed one third.",
+    "gap": "All inversions carry equal weight in this exercise."
+  },
+  "ai-model-pairwise-auc": {
+    "check": "Yes. The first positive wins twice and the second earns one and a half. Total credit is 3.5 of 4 or 0.875.",
+    "gap": "Discrimination does not establish probability calibration."
+  },
+  "ai-selective-risk-coverage": {
+    "check": "No. Risk is exactly 5%, but coverage is 60%. It needs 20 additional responses to reach the coverage floor.",
+    "gap": "Adding responses can change risk as well as coverage."
+  },
+  "ai-hierarchical-label-penalty": {
+    "check": "A to B takes two edges through X. B to C takes four through X, root and Y and fails.",
+    "gap": "Tree depth may not reflect practical severity."
+  },
+  "ai-ordinal-grade-jumps": {
+    "check": "The first is two steps too high. The second is one too low and the third agrees.",
+    "gap": "Steps represent order only and have no fixed numeric value."
+  },
+  "ai-signed-residual-cancellation": {
+    "check": "No. Errors of minus 4 and plus 4 cancel in the signed average. The mean absolute error is 4.",
+    "gap": "A mean magnitude alone cannot show the error direction."
+  },
+  "ai-model-error-tail": {
+    "check": "No. The ceiling of 7.2 gives rank 8 and error 9. Rank 7 would have given 4.",
+    "gap": "Small samples make high percentiles especially sensitive to extremes."
+  },
+  "ai-repeated-solve-budget": {
+    "check": "No. Only AB, AC and AD succeed among six pairs, giving 50%.",
+    "gap": "This fixed pool cannot tell us how fresh attempts would fare."
+  },
+  "ai-model-series-consistency": {
+    "check": "No. Only A and B pass all three. C, D and E each fail once.",
+    "gap": "Observed repeatability cannot guarantee future determinism."
+  },
+  "ai-rubric-hurdle-score": {
+    "check": "No. The grade is 8.2, yet correctness falls two points below its mandatory floor.",
+    "gap": "The rubric determines the tradeoffs in this exercise."
+  },
+  "ai-confidence-reliability-bins": {
+    "check": "No. Each band misses by 20 points. Their weighted gap is 20 even though overall confidence matches overall success.",
+    "gap": "Alternative band boundaries can change the reported gap."
+  },
+  "ai-brier-loss-comparison": {
+    "check": "B has loss 0.01 against A's 0.16. Both examples favor B under this scoring rule.",
+    "gap": "A small test cannot establish calibration across the probability range."
+  },
+  "ai-prediction-interval-width": {
+    "check": "Both cover both outcomes, including B's first endpoint. B averages width 1.5 against A's 10.",
+    "gap": "These two hits cannot validate long-run coverage."
+  },
+  "ai-quantile-asymmetric-loss": {
+    "check": "B costs 0.6 for three units above truth. A costs 0.8 for one unit below.",
+    "gap": "A preferred upper quantile predictor may have larger absolute errors."
+  },
+  "ai-conformal-rank-choice": {
+    "check": "Rank 4 gives cutoff 7. Keep X and Y. Z falls outside.",
+    "gap": "This arithmetic alone cannot verify exchangeability or conditional coverage."
+  },
+  "ai-calibration-monotone-pooling": {
+    "check": "Merge the last two into 5 of 10 or 50%. The first remains at 25%.",
+    "gap": "Fit and assessment on the same outcomes give an optimistic view of the repair."
+  },
+  "ai-model-confidence-rounding": {
+    "check": "No. Values from 0.795 inclusive to 0.805 exclusive display 0.80. A raw 0.799 would fail and 0.801 would pass.",
+    "gap": "Display precision alone cannot recover the actual probability."
+  },
+  "ai-binomial-zero-error-screen": {
+    "check": "No. One half to the fourth power gives 6.25%. Five such passes would yield 3.125%.",
+    "gap": "Correlated trials invalidate this independent-trial calculation."
+  },
+  "ai-judge-median-scale": {
+    "check": "No. The ordered votes are poor, adequate, excellent, excellent. Report adequate through excellent and leave the tie for review. No judge selected good.",
+    "gap": "Ordinal positions alone do not define equal distances between grades."
+  },
+  "ai-judge-blindness-check": {
+    "check": "Replace K's ballot. J received the key after scoring closed.",
+    "gap": "Timing can establish exposure opportunity without demonstrating bias."
+  },
+  "ai-judge-kappa-audit": {
+    "check": "No. Expected agreement is 0.7 squared plus 0.3 squared, or 0.58. Kappa is 0.22 divided by 0.42, about 0.52.",
+    "gap": "Adjusted agreement cannot establish which grader is correct."
+  },
+  "ai-judge-tie-credit": {
+    "check": "No. Six wins plus two tie credits give eight of twelve, about 66.7%. Six of eight omits all ties.",
+    "gap": "The scoring convention must be fixed before model comparison."
+  },
+  "ai-judge-anchor-severity": {
+    "check": "A adjusts to 6 and B to 8. B overtakes the raw leader A.",
+    "gap": "One anchor cannot verify that severity is additive across the full scale."
+  },
+  "ai-judge-reversal-budget": {
+    "check": "No. One switch leaves 11 to 9. Two yield 10 to 10, removing the majority.",
+    "gap": "This bound assumes contested votes can switch together."
+  },
+  "ai-judge-rationale-conflict": {
+    "check": "Flag the first. Missing the mandatory unit requires a failing grade. The second is consistent with its recorded checks.",
+    "gap": "Internal consistency cannot establish whether the recorded findings are accurate."
+  },
+  "ai-judge-overlap-connectivity": {
+    "check": "Give C item 3. C then connects to B, who already connects to A via item 2.",
+    "gap": "Connectivity enables comparison but does not establish adequate overlap precision."
+  },
+  "ai-intersection-support-floor": {
+    "check": "Short informal and long formal each lack three. Every separate length and style total reaches 20 and hides those gaps.",
+    "gap": "Meeting the minimum alone cannot guarantee a precise slice comparison."
+  },
+  "ai-model-error-parity": {
+    "check": "No. Both score 80%, but miss rates differ by 20 percentage points and false alarm rates also differ by 20.",
+    "gap": "This check covers only the two specified formats and outcomes."
+  },
+  "ai-mix-standardized-gap": {
+    "check": "Raw scores favor X at 75% versus 45%. Standardized rates favor Y at 65% versus 55%.",
+    "gap": "The comparison controls only the named difficulty strata."
+  },
+  "ai-paired-slice-instability": {
+    "check": "No. A and B regress while D and E recover. Four of five pairs flip, or 80%.",
+    "gap": "A flip count alone cannot attribute errors to a particular wording feature."
+  },
+  "ai-worst-slice-release": {
+    "check": "No. The mean gains about 5.33 points but grouping loses 4 and blocks the result.",
+    "gap": "A protected floor does not distinguish noise from a genuine regression."
+  },
+  "ai-missing-slice-bounds": {
+    "check": "No. B can score 60%, 70% or 80%, so the gap can be 20, 10 or 0 points. One additional confirmed B success would settle compliance.",
+    "gap": "The calculation bounds only the listed missing outcomes."
+  },
+  "ai-model-seed-pairing": {
+    "check": "Use seeds 2 and 3. Differences are plus 5 and minus 3, averaging plus 1 point. Exclude seeds 1 and 4.",
+    "gap": "Two matched seeds provide limited evidence about variability."
+  },
+  "ai-factorial-model-interaction": {
+    "check": "No. The prediction is 65. The interaction is minus 3 despite the joint score beating both individual scores.",
+    "gap": "Interaction depends on the chosen scoring scale."
+  },
+  "ai-cluster-resampling-unit": {
+    "check": "AABC splits X because A occurs twice and B once. ABAB draws X twice, which is allowed.",
+    "gap": "A valid draw does not establish that different families are independent."
+  },
+  "ai-paired-sign-evidence": {
+    "check": "Yes. Only the all-win pattern among 32 is at least this favorable, giving 3.125%. Ties contribute no signs.",
+    "gap": "This test ignores the size of each winning margin."
+  },
+  "ai-multiple-model-screen": {
+    "check": "No. The threshold is 0.005. Even the smallest p-value exceeds it.",
+    "gap": "A failed screen cannot establish that all models are equivalent."
+  },
+  "ai-model-sequential-look": {
+    "check": "At 100. The first misses its boundary and 75 is unscheduled despite a smaller value.",
+    "gap": "Following these fictional boundaries does not validate the trial design."
+  },
+  "ai-model-noninferiority": {
+    "check": "Noninferiority passes because minus 1 exceeds minus 2. Superiority remains unsupported.",
+    "gap": "The supplied interval and margin require separate validation."
+  },
+  "ai-model-rank-sensitivity": {
+    "check": "No. Removing the first yields minus 1.5. Removing the second gives plus 4 and removing the third gives plus 3.5.",
+    "gap": "Omission sensitivity cannot determine which family deserves more weight."
+  },
+  "ai-model-crossover-order": {
+    "check": "B minus A is plus 10 in AB and minus 2 in BA. Their mean gives B plus 4. Half their difference gives second position plus 6.",
+    "gap": "An order-specific carryover would break the additive interpretation."
+  },
+  "ai-model-selection-independence": {
+    "check": "No. The effective choice occurred at 14. Treat these scores as selection evidence and reserve a fresh unseen evaluation for B.",
+    "gap": "A clean timeline cannot exclude unrecorded prior exposure."
+  },
+  "ai-index-delete-marker": {
+    "check": "No. Keep the removal at 7 and reject the stale edit at 6. A new approved edition above 7 would need a fresh check.",
+    "gap": "The feed gives no information about copies in downstream caches."
+  },
+  "ai-embedding-family-split": {
+    "check": "A falls short with just one eligible passage. B supplies two. Equal dimensions do not make P1 scores eligible.",
+    "gap": "Compatible encoders do not guarantee a meaningful nearest passage."
+  },
+  "ai-index-cutover-barrier": {
+    "check": "Hold at 6. Change 7 is absent on B even though its largest number is 9. With 7 restored both pass the cutoff.",
+    "gap": "Sequence continuity cannot establish that the edits were correct."
+  },
+  "ai-passage-reuse-key": {
+    "check": "Reuse B. Recompute A because the heading is part of its input. Changing an excluded icon does not affect B.",
+    "gap": "A reusable vector can still require fresh citation metadata."
+  },
+  "ai-index-rename-chain": {
+    "check": "A and B resolve to C. Hold D and E because their cycle never reaches a live document.",
+    "gap": "A resolved page can still lack the original paragraph."
+  },
+  "ai-retrieval-locale-fallback": {
+    "check": "Use shared setup and leave pickup unresolved. East pickup cannot fill the West gap even in the same language.",
+    "gap": "Matching locale does not establish translation quality."
+  },
+  "ai-search-snapshot-dependency": {
+    "check": "Only J lies outside the chain. H requires G and F, so keep all three together for reconstruction.",
+    "gap": "Other retention duties require a separate decision before removal."
+  },
+  "ai-search-section-withdrawal": {
+    "check": "Review the first two. The first includes line 12 and the second overlaps four lines. The third lies outside the interval.",
+    "gap": "Unchanged line spans may still depend on the withdrawn argument."
+  },
+  "ai-knowledge-cache-partition": {
+    "check": "No. Add collection identity to the key. The two requests then separate even while edition and question agree.",
+    "gap": "A collision check says nothing about entries that outlive a source correction."
+  },
+  "ai-retrieval-rights-split": {
+    "check": "Replace the A quotation with a permitted summary or omit it. Keep the B summary. Neither change requires reindexing here.",
+    "gap": "These fictional permissions cannot resolve actual licensing questions."
+  },
+  "ai-empty-extract-hold": {
+    "check": "Page 3 needs recovery. Page 2 matches the declared blank and page 1 has text available for review.",
+    "gap": "A nonzero character count cannot establish accurate transcription."
+  },
+  "ai-rebuild-token-budget": {
+    "check": "Inputs are 90, 105 and 105. Each fits, but 300 exceeds the total by 10. Defer one passage or seek a larger allowance.",
+    "gap": "Token counts alone cannot predict elapsed rebuild time."
+  },
+  "ai-knowledge-dual-clock": {
+    "check": "The replay sees five. The day 9 view sees six for the same trip date. Label the late correction explicitly.",
+    "gap": "The replay reconstructs available evidence without proving which page the model actually read."
+  },
+  "ai-knowledge-drift-route": {
+    "check": "Repeat the day 8 lookup against Green. Blue was still the selected generation on day 6.",
+    "gap": "A routing discrepancy does not prove the earlier answer text was wrong."
+  },
+  "ai-knowledge-preview-leak": {
+    "check": "Use revision 2. Revision 3 first qualifies on day 12. Draft 4 stays out regardless of its revision number.",
+    "gap": "Publication state does not settle whether the source covers the question."
+  },
+  "ai-shard-duplicate-ownership": {
+    "check": "Reconcile revision 4 of 50 into Right before retiring the misplaced Left copy. ID 51 is absent from Right. IDs 48 and 49 are correctly placed.",
+    "gap": "A balanced total of four entries hid both faults."
+  },
+  "ai-chunk-exception-boundary": {
+    "check": "Split after the background. The rule and exception take 55 tokens. Filling the first chunk to 60 separates the exception.",
+    "gap": "Keeping adjacent sentences together cannot recover an exception elsewhere in the manual."
+  },
+  "ai-chunk-table-header": {
+    "check": "Use 12 pieces. The adjacent 9 records May hours. Retain both the upper unit and lower month in the source pointer.",
+    "gap": "Correct column labels cannot verify the original measurement."
+  },
+  "ai-chunk-parent-heading": {
+    "check": "Kites alone. The new top-level heading closes both Boats and its Storage child. Carrying Storage forward would add unsupported context.",
+    "gap": "A heading supplies context but may leave the exact item ambiguous."
+  },
+  "ai-chunk-footnote-owner": {
+    "check": "Four boxes per rack. The marker belongs to chapter B even though the earlier chapter uses the same number.",
+    "gap": "Other constraints may still appear outside the retrieved passage."
+  },
+  "ai-chunk-list-continuation": {
+    "check": "No. Request item 3 of L. The restart at M is valid and cannot fill L's gap.",
+    "gap": "Continuous numbering alone cannot establish that each step is correctly transcribed."
+  },
+  "ai-chunk-overlap-union": {
+    "check": "Only 150 unique words are present. The repeated 50 do not count again. Extending the second end to 160 supplies the missing ten.",
+    "gap": "Distinct words can still express the same idea."
+  },
+  "ai-chunk-antecedent-window": {
+    "check": "Leave the cafe hours open. Either venue fits the reference. A line explicitly naming the cafe as the subject would resolve it.",
+    "gap": "Grammatical compatibility is weaker than an explicit reference."
+  },
+  "ai-chunk-column-bridge": {
+    "check": "Index A with both A1 and A2, then B with B1. The row-wise mapping misplaced A2 and hid B1.",
+    "gap": "Alignment links alone cannot verify translation quality."
+  },
+  "ai-chunk-code-caption": {
+    "check": "State the allowed range of 2 through 12 and label 8 as an example. Remove the exact requirement.",
+    "gap": "The permitted range cannot establish which configuration is best."
+  },
+  "ai-chunk-ocr-disagreement": {
+    "check": "18 fits because 6 times 18 equals 108. The alternative gives 78. Mark 18 as inferred from the supplied total pending visual confirmation.",
+    "gap": "An erroneous printed total could favor the wrong reading."
+  },
+  "ai-chunk-continuation-row": {
+    "check": "Attach washable to R6 and keep R7 separate. If page 2 began another table, hold the fragment instead.",
+    "gap": "The rule applies only to tables using this explicit continuation convention."
+  },
+  "ai-chunk-symbol-glossary": {
+    "check": "Use the local definition. Three rows give 12 boxes. Meters do not belong in this calculation.",
+    "gap": "The local meaning ends at the boundary of the packing section."
+  },
+  "ai-chunk-fixed-stride": {
+    "check": "The original first window stops at 6 and the next starts too late. The proposed [4,10) contains the whole phrase.",
+    "gap": "One recovered phrase does not prove adequate coverage elsewhere."
+  },
+  "ai-chunk-document-anchor": {
+    "check": "The retained sequence is A B E F. Cite [1,2) and [4,5) for B and E, with the omission visible.",
+    "gap": "Recovered positions do not authorize presenting omitted material as continuous speech."
+  },
+  "ai-chunk-figure-pair": {
+    "check": "Use weaving from East 3. Spatial proximity favored the caption for a different figure.",
+    "gap": "A matching label cannot verify the depicted process."
+  },
+  "ai-chunk-index-boilerplate": {
+    "check": "Keep one occurrence in the route description. Exclude all four footer instances. A global string deletion would lose the route text.",
+    "gap": "Other navigation phrases may need separate rules."
+  },
+  "ai-query-facet-preservation": {
+    "check": "Restore indoor and exclude pottery. Retain the Saturday filter. The rewrite both lost a constraint and reversed an exclusion.",
+    "gap": "A faithful rewrite cannot guarantee that every catalog entry has accurate tags."
+  },
+  "ai-query-ambiguous-alias": {
+    "check": "Ask whether PT refers to the print tray or packing table. Width alone excludes neither. A printing category would select the tray here.",
+    "gap": "A dictionary may omit additional meanings in another collection."
+  },
+  "ai-query-relative-period": {
+    "check": "Select 1 January through 31 March 2028. February through April overlaps the current quarter and is incomplete.",
+    "gap": "A calendar quarter can differ from a local fiscal quarter."
+  },
+  "ai-query-multi-hop-bridge": {
+    "check": "Use the Fir to L2 entry and the L2 to West entry. North belongs to another loom.",
+    "gap": "A missing first hop cannot be repaired by a plausible hall name."
+  },
+  "ai-query-comparison-grid": {
+    "check": "Search for Ash width. Ash is lighter by 1 kg. Leave the width comparison open.",
+    "gap": "A lighter kit is not necessarily the better fit for the requested use."
+  },
+  "ai-query-phrase-lock": {
+    "check": "Keep band AB-02. The allowed synonym preserves the identifier. Reject belt AB-2 because it drops a significant zero.",
+    "gap": "Literal identity cannot establish that two descriptions describe interchangeable items."
+  },
+  "ai-query-boolean-grouping": {
+    "check": "Keep A and C. B satisfies the material group only. Require washable on both alternatives.",
+    "gap": "The test assumes the supplied material and care labels are complete."
+  },
+  "ai-query-measure-normalization": {
+    "check": "B fits. A converts to exactly 30 cm and misses the strict boundary. Under an inclusive maximum both would fit.",
+    "gap": "Physical clearance beyond the given width is outside this lookup."
+  },
+  "ai-rank-fusion-order": {
+    "check": "B leads with one half plus one, totaling 1.5. A has 1, C has five sixths and D has one third.",
+    "gap": "Fused rank measures agreement under the chosen rule, without establishing factual support."
+  },
+  "ai-rank-diverse-evidence": {
+    "check": "Choose C at 0.66. B falls to 0.54 despite its higher starting relevance.",
+    "gap": "Lower overlap does not establish independent sourcing."
+  },
+  "ai-rank-parent-cap": {
+    "check": "Choose A1, B1 and C1. Skip A2 and A3 because A already has a place. The original top three would violate the cap.",
+    "gap": "Distinct volumes may still rely on a single underlying account."
+  },
+  "ai-rank-score-direction": {
+    "check": "A then C. Exclude B because 0.45 is outside the bound. C meets the inclusive boundary.",
+    "gap": "Small distance alone does not establish an answer to the question."
+  },
+  "ai-rank-pass-budget": {
+    "check": "Reserve A, B and D. A serves both lists but takes one slot. Give the fourth slot to E.",
+    "gap": "A reserved place guarantees consideration only."
+  },
+  "ai-rank-near-tie": {
+    "check": "Ask for the edition. The competing variant trails by 7. Comparing the two East passages would measure the wrong margin.",
+    "gap": "The local threshold gives no probability of correctness."
+  },
+  "ai-rank-whole-passage-pack": {
+    "check": "Choose the definition, C and D for 100 tokens and 10 optional points. B leaves only 20 spare and yields 8.",
+    "gap": "This exercise treats passage values as additive even when real passages may overlap."
+  },
+  "ai-rank-filter-starvation": {
+    "check": "Through rank 5. Ranks 3 and 5 qualify. An empty filtered top two gives no basis for reporting that East is absent.",
+    "gap": "The supplied list cannot reveal matches beyond its final rank."
+  },
+  "ai-answer-claim-split": {
+    "check": "Keep the opening time with G. Remove the free admission claim or say that G leaves the fee unspecified.",
+    "gap": "Silence about a fee cannot establish either free or paid admission."
+  },
+  "ai-answer-number-denominator": {
+    "check": "20 divided by 50 gives 40 percent of inspected entries. Including the 30 unknown entries gives a range of 20 to 50 passes out of 80, or 25 to 62.5 percent overall.",
+    "gap": "The inspected subset cannot establish a pass rate for the uninspected entries."
+  },
+  "ai-answer-range-inference": {
+    "check": "State 24 to 36 rolls. Thirty is possible but the source cannot distinguish it from other totals.",
+    "gap": "The endpoints assume all crates can independently reach either limit."
+  },
+  "ai-answer-conditional-converse": {
+    "check": "No. An unreserved bench could also carry blue. A rule limiting blue tags to reserved benches would support the reverse inference.",
+    "gap": "A counterexample shows uncertainty about this bench without establishing its actual status."
+  },
+  "ai-answer-mixed-editions": {
+    "check": "Keep 40 with 6 or 45 with 8. Ask which edition applies before recommending either. The mixed pair appears in neither edition.",
+    "gap": "Coherent documentation alone cannot verify compatibility with an actual installation."
+  },
+  "ai-answer-source-precedence": {
+    "check": "Cite the station notice for platform 3 and flag the conflicting digest for review. Recency alone cannot reverse the declared priority.",
+    "gap": "The priority rule applies only to this collection and service."
+  },
+  "ai-answer-disputed-intersection": {
+    "check": "Give Hall C. Attribute 9 and 10 to their respective guides and leave the start time unresolved pending confirmation.",
+    "gap": "Agreement on location cannot resolve a disagreement on time."
+  },
+  "ai-answer-citation-renumber": {
+    "check": "Use 1 for C and 2 for A. The new sequence is 1, 2, 1. Remove B from the cited list.",
+    "gap": "Correct numbering cannot establish that the cited passages support the claims."
+  },
+  "ai-answer-secondary-attribution": {
+    "check": "Attribute the count to B's account of S and cite B. Leave direct verification open until S is available.",
+    "gap": "The bulletin may omit qualifications present in the underlying survey."
+  },
+  "ai-answer-negative-coverage": {
+    "check": "Report no staffed kiosk listed at Elm for June and leave unattended kiosks unresolved. An exhaustive list of both types would permit the broader check.",
+    "gap": "Directory coverage cannot establish conditions outside June."
+  },
+  "ai-answer-aggregate-overlap": {
+    "check": "There are 25 unique guides. The membership sum of 30 counts the five shared guides twice.",
+    "gap": "The two-group calculation cannot account for additional categories without more overlap data."
+  },
+  "ai-answer-exception-priority": {
+    "check": "One for the solo booking and three for the group. Friday alone does not activate the exception.",
+    "gap": "The exercise assumes the retrieved exception list is complete for these bookings."
+  },
+  "ai-answer-table-rounding": {
+    "check": "Use 4 kg because 4.2 rounds to 4. Explain that adding the displayed rows gives 3 due to earlier rounding.",
+    "gap": "Without raw entries the same explanation may be impossible to verify."
+  },
+  "ai-answer-superlative-tie": {
+    "check": "Name B and C as joint leaders at 18 within the guide. A has four fewer units of capacity. Remove sole from the claim.",
+    "gap": "A tied maximum for capacity says nothing about floor area."
+  },
+  "ai-answer-citation-distance": {
+    "check": "The opening time lacks its local marker. Place the guide marker immediately after that sentence and leave the map marker after the entrance sentence.",
+    "gap": "Correct placement preserves attribution but cannot repair a weak source."
+  },
+  "ai-answer-retrieval-stop": {
+    "check": "Stop after round five. Round three reset the counter. Preserve address and day and leave room unanswered.",
+    "gap": "A stopping rule limits search effort without proving further evidence does not exist."
+  },
+  "ai-prefill-interleave": {
+    "check": "Process 100 tokens in the spare 25 ms and carry 30 to the next round. Taking all 130 delays decoding.",
+    "gap": "Actual processing rates can vary with context length."
+  },
+  "ai-oldest-batch-clock": {
+    "check": "Send the first three at 12 ms. The fourth starts a fresh batch at 15 ms.",
+    "gap": "Dispatch timing does not measure completion latency."
+  },
+  "ai-decode-slot-reuse": {
+    "check": "Round 2 runs B and C after A leaves. Round 3 runs C and D after B leaves.",
+    "gap": "The roster assumes every admitted sequence advances one step per round."
+  },
+  "ai-weighted-token-turns": {
+    "check": "A goes first at 15 versus 18. Its new score is 57 divided by 3, or 19, so B goes next.",
+    "gap": "Equal normalized service does not imply equal wait times."
+  },
+  "ai-admission-aging": {
+    "check": "At 19 seconds it scores 5. At 20 it reaches 6 and wins the tie.",
+    "gap": "The crossover applies at the next selection point and does not interrupt running work."
+  },
+  "ai-decode-preemption-cost": {
+    "check": "Pause L, finish S at 3 and L at 15. Running L first leaves S finishing at 11.",
+    "gap": "This schedule depends on a resumable generation state."
+  },
+  "ai-reserved-inference-backfill": {
+    "check": "Select B. Its 12 minutes leave exactly the buffer. A overruns by one and C leaves unused time.",
+    "gap": "Runtime bounds must include the complete request."
+  },
+  "ai-parallel-prompt-gang": {
+    "check": "B and C share minutes 5 through 10. A and B overlap for four minutes and A and C for two.",
+    "gap": "A common time window does not establish hardware compatibility."
+  },
+  "ai-decode-backpressure": {
+    "check": "Net growth is 5 per second. The buffer fills in 6 seconds, so request the pause by second 4 at 30 tokens.",
+    "gap": "The result assumes steady draining during the pause lag."
+  },
+  "ai-inference-refill-burst": {
+    "check": "The first leaves 2. The second sees 4 and is rejected. The last sees the capped 8 and leaves 1.",
+    "gap": "The bucket controls admission, not downstream queue length."
+  },
+  "ai-expired-generation-queue": {
+    "check": "Exclude A. B ends at 4 and C at 7. Keeping A would also make B and C late.",
+    "gap": "Skipping work requires a separate policy for reporting expired results."
+  },
+  "ai-batch-output-barrier": {
+    "check": "No. The first waits six extra seconds and misses its deadline by four. Independent delivery meets both.",
+    "gap": "Early delivery requires the consumer to accept partial batches."
+  },
+  "ai-compatibility-batch-split": {
+    "check": "Four batches are needed. Pair A with B, then keep E, C and D in separate batches.",
+    "gap": "Compatibility tags do not predict how much padding each batch needs."
+  },
+  "ai-speculative-work-yield": {
+    "check": "Ordinary decoding takes 25 ms for five tokens. Speculation takes 30 ms, despite proposing ten.",
+    "gap": "The comparison omits setup costs and any difference in output quality."
+  },
+  "ai-streaming-cancel-cutoff": {
+    "check": "The 9 ms token predates cancellation. The 12 ms token falls in the lag. Flag the 14 ms token at the prohibited boundary.",
+    "gap": "Delivery timestamps alone do not establish when computation stopped."
+  },
+  "ai-short-job-bypass-cap": {
+    "check": "S1 and S2 consume the two bypasses. L starts third even though S3 is shorter.",
+    "gap": "A bypass ceiling limits selections, not elapsed waiting time."
+  },
+  "ai-context-reserve-audit": {
+    "check": "The prompt allowance is 704. Keep the first example for 690 total and drop the final 30.",
+    "gap": "The result depends on the actual serving tokenizer."
+  },
+  "ai-cache-page-rounding": {
+    "check": "They need 2, 2 and 1 pages. The five pages would leave 32 positions unused. Four pages cannot serve the requests despite 48 total tokens.",
+    "gap": "Allocation can change if prompts share pages."
+  },
+  "ai-shared-prefix-footprint": {
+    "check": "Five distinct pages cost 10 MiB instead of eight references costing 16 MiB. Sharing saves 6 MiB.",
+    "gap": "Similar text alone does not establish physical sharing."
+  },
+  "ai-cache-eviction-pins": {
+    "check": "Choose B then D. A is oldest but remains pinned, as does C.",
+    "gap": "The plan must be rechecked if a new stream starts."
+  },
+  "ai-padded-batch-shape": {
+    "check": "Arrival order uses 356 positions for 200 tokens, wasting 156. Sorted pairs use 204 and waste 4, under 2 percent. Sorted pairs miss the start deadline. Neither plan meets both requirements. Refer the batch policy for review.",
+    "gap": "Sorting can introduce queueing delays."
+  },
+  "ai-replica-shard-fit": {
+    "check": "Usable capacities are 22, 14 and 14. After placing 21, the 15 GiB shard has no home despite 50 GiB total usable space.",
+    "gap": "Placement alone does not establish acceptable communication cost."
+  },
+  "ai-decode-state-growth": {
+    "check": "Each step adds 12 MiB. Eleven steps fit at 992 MiB. The twelfth reaches 1004 and must be deferred.",
+    "gap": "The projection assumes no stream exits or releases state."
+  },
+  "ai-workspace-peak-overlap": {
+    "check": "The interval from 3 to 4 reaches 21 GiB. At 4 the prefill space is released, leaving 19 GiB. Delaying decode until 4 removes the overlap peak.",
+    "gap": "Scheduling changes may shift response times."
+  },
+  "ai-quantized-storage-overhead": {
+    "check": "Weights need 500 bytes. Sixteen groups add 64 and the header adds 16. The total is 580 bytes, ten over.",
+    "gap": "Storage size cannot establish runtime memory or numerical quality."
+  },
+  "ai-accelerator-residency": {
+    "check": "A hits, C replaces B, B replaces A, C hits and A replaces B. Three loads add 9 seconds.",
+    "gap": "Overlapping loads could reduce elapsed time."
+  },
+  "ai-cold-replica-ramp": {
+    "check": "The first 20 seconds create 100 waiting prompts. Combined capacity then clears 5 per second, emptying the queue at second 40.",
+    "gap": "The estimate omits startup variation and bursty arrivals."
+  },
+  "ai-serving-stage-bottleneck": {
+    "check": "Add it to prefill. The bottleneck moves to decode at 65, gaining 15 per minute. The other choices leave throughput at 50.",
+    "gap": "The bottleneck estimate assumes balanced continuous flow."
+  },
+  "ai-model-copy-critical-path": {
+    "check": "The copy controls the start of deserialization. Readiness arrives at 15 seconds. Saving a second on initialization alone changes nothing.",
+    "gap": "The plan assumes the parallel tasks do not compete for bandwidth."
+  },
+  "ai-replica-failure-reserve": {
+    "check": "The target is 66. Losing the largest zone leaves 60, short by 6. Losing either other zone leaves 80 or 90.",
+    "gap": "The calculation assumes surviving replicas can serve the same request classes."
+  },
+  "ai-offload-transfer-ceiling": {
+    "check": "The plan requires 7.2 GB per second. At most 0.75 GB per step can move, so retain at least 0.15 GB from each step's load.",
+    "gap": "Meeting the bandwidth bound leaves computation and contention unresolved."
+  },
+  "ai-sustained-decode-derating": {
+    "check": "It produces 600 then 1500 for 2100 total. The remaining 300 need 10 more seconds, giving a 70-second finish.",
+    "gap": "One run cannot establish the cause of a sustained slowdown."
+  },
+  "ai-input-output-rate-card": {
+    "check": "The prompt and fee consume 51. The remaining 49 cover 12 output tokens with 1 unit left. Thirteen would cost 103 total.",
+    "gap": "A token allowance does not predict whether the answer will be complete."
+  },
+  "ai-cache-write-break-even": {
+    "check": "Four uses cost 24 either way. Five cost 27 cached versus 30 ordinary, so five uses are needed in one lifetime. With expiry the cost becomes 24 plus 15, or 39. Ordinary processing wins.",
+    "gap": "Unexpected eviction can turn planned hits into writes."
+  },
+  "ai-minimum-charge-consolidation": {
+    "check": "Separate calls cost 1 plus 1 plus 2, or 4. Combined usage is 102 tokens and costs 3 units.",
+    "gap": "Combined processing is useful only if it preserves request separation and output semantics."
+  },
+  "ai-marginal-tier-charge": {
+    "check": "The first 70 cost 140 and the next 50 cost 50. Attribute 190 units rather than 120.",
+    "gap": "The calculation assumes marginal billing within one period."
+  },
+  "ai-reserved-worker-breakpoint": {
+    "check": "At 25 choose on-demand for 50 versus 60. At 35 reserve for 60 versus 70. At 55 choose on-demand for 110 versus 120.",
+    "gap": "A cost advantage cannot establish whether capacity will be available."
+  },
+  "ai-inference-credit-expiry": {
+    "check": "Use 5 early credits on day 2. The remaining 3 expire. Day 4 has only 6, leaving 2 uncovered despite 14 initial credits.",
+    "gap": "The exercise assumes credits cannot be transferred between validity periods."
+  },
+  "ai-shared-worker-apportionment": {
+    "check": "A gets 5 overhead and totals 13. B gets 15 and totals 25. Their 38 agrees with direct plus overhead.",
+    "gap": "Time-based allocation may differ from actual device energy use."
+  },
+  "ai-forecast-token-exhaustion": {
+    "check": "Balances after days 1 to 3 are 730, 300 and 130. Day 4 falls short by 40 tokens.",
+    "gap": "The projection omits unscheduled requests."
+  },
+  "ai-residual-route-headroom": {
+    "check": "A rises to 90 percent and B to 76 percent. Choose B despite its higher current utilization.",
+    "gap": "A rate estimate does not account for per-request deadlines."
+  },
+  "ai-route-capability-intersection": {
+    "check": "Only C meets all three. A lacks the format and B falls short by 2000 tokens.",
+    "gap": "Advertised compatibility does not establish output correctness."
+  },
+  "ai-sticky-dialogue-affinity": {
+    "check": "Move Q and R. Keep P on A until turns five and six are recoverable.",
+    "gap": "A complete snapshot does not ensure the destination uses the same model revision."
+  },
+  "ai-fallback-deadline-envelope": {
+    "check": "Fallback needs 620 ms, leaving at most 280 ms for the primary. Waiting 350 would finish 70 ms late.",
+    "gap": "The bound assumes one fallback attempt and no overlap."
+  },
+  "ai-fallback-cycle-detection": {
+    "check": "Hold after C before trying B again. If C accepts the format, finish at C instead.",
+    "gap": "Acyclic routing alone cannot guarantee an available destination."
+  },
+  "ai-hedged-inference-waste": {
+    "check": "Latency improves by 10 ms. The attempts consume 95 plus 30 units, 25 more than the primary alone. Reject under the cap.",
+    "gap": "A single timing trace does not predict tail latency savings."
+  },
+  "ai-regional-route-transit": {
+    "check": "Near totals 300 ms and misses. Far totals 260 ms and qualifies despite longer transit.",
+    "gap": "The comparison models a single nonstreaming response."
+  },
+  "ai-inference-route-hysteresis": {
+    "check": "Enter overflow at sample one and exit at sample four. Samples two and three retain overflow, and five remains normal.",
+    "gap": "The thresholds do not determine how much overflow capacity to reserve."
+  },
+  "ai-tokenizer-stop-migration": {
+    "check": "Remove 7 and add 12. Keep 9. Otherwise a comma could terminate the response while an end of turn could be ignored.",
+    "gap": "The mapping check cannot prove the model will emit a terminal marker."
+  },
+  "ai-serving-readiness-streak": {
+    "check": "At second 12. The probe at 4 is premature and the failure at 8 resets the count begun at 6.",
+    "gap": "Synthetic probes do not establish capacity under production load."
+  },
+  "ai-serving-rollout-surge": {
+    "check": "Start one to reach five total and four ready. Wait until it is ready, then retire one old replica. Only then can another start.",
+    "gap": "The sequence assumes no unplanned replica failures."
+  },
+  "ai-rollout-exposure-rounding": {
+    "check": "The selected bucket carries 17 percent and breaches the cap. The alternative carries 9 percent and fits.",
+    "gap": "Observed traffic shares may shift in the next interval."
+  },
+  "ai-rollback-state-compatibility": {
+    "check": "Resume A. List B for a new generation from the prompt and isolate C for manual disposition. Full automatic rollback is incomplete.",
+    "gap": "A restarted generation may yield different text."
+  },
+  "ai-model-drain-boundary": {
+    "check": "A needs 6 seconds and B needs 8. The earliest safe end is second 10, one beyond the window.",
+    "gap": "The projection needs credible minimum rates under concurrent load."
+  },
+  "ai-first-token-tail": {
+    "check": "Only 94 of 100 first tokens arrive by 200 ms. Rank 95 lies in the open-ended bucket, so the target fails.",
+    "gap": "An open-ended bucket cannot supply the exact percentile value."
+  },
+  "ai-intertoken-stall": {
+    "check": "The gap from token three to four is 160 ms. All other gaps are 25 ms. Flag one stall.",
+    "gap": "A gap at the receiver cannot isolate network delay from model delay."
+  },
+  "ai-unfinished-request-bounds": {
+    "check": "The range is 91 to 95 percent. At least three of the four younger requests must finish on time. Hold the claim.",
+    "gap": "A final result requires closing the unresolved observations."
+  },
+  "ai-service-error-burn": {
+    "check": "The budget is 100 failures and 18 remain. Expected new failures are 24, exceeding the budget by 6. The remaining rate must stay at or below 0.45 percent.",
+    "gap": "The forecast depends on the final request count and future rate."
+  },
+  "ai-serving-counter-restart": {
+    "check": "The old process contributed 50 and the new one 42, totaling 92. Without the shutdown reading the old contribution would be unresolved.",
+    "gap": "Counters cannot show which prompts generated the tokens."
+  },
+  "ai-inference-retry-denominator": {
+    "check": "Two of five attempts succeed, or 40 percent. Two of three requests complete, about 66.7 percent. Report both denominators.",
+    "gap": "Eventual success does not imply on-time completion."
+  },
+  "ai-model-mix-shift": {
+    "check": "The average rises from 1.4 to 2.6 seconds. Reweighting current means to the old mix restores 1.4. None of the increase persists.",
+    "gap": "Unchanged means can still hide slower tail requests."
+  },
+  "ai-stream-incident-blast-radius": {
+    "check": "Only B overlaps on R, for three seconds. A ends at the boundary and C is on another host.",
+    "gap": "Overlap establishes exposure, not a failed response."
+  },
+  "ai-missing-stream-terminator": {
+    "check": "Report one normal completion, one unresolved disconnect for B and one explicit truncation for C. Keep B and C out of the completion count.",
+    "gap": "A normal marker cannot establish that the generated answer is useful."
+  },
+  "ai-stale-model-alert": {
+    "check": "Use the sample from 28, aged two minutes. Retain the delayed fault as historical evidence and investigate its transport lag.",
+    "gap": "A recent healthy sample cannot rule out an intervening outage."
+  },
+  "ai-tile-box-merge": {
+    "check": "One. The scene spans overlap by 3 over a union of 5. Keep the second box at [9,13].",
+    "gap": "Overlapping detections can still depict separate objects."
+  },
+  "ai-mask-islands": {
+    "check": "Keep two patches of two cells each. The diagonal touch cannot join them under the edge rule.",
+    "gap": "Cell connectivity alone cannot establish biological identity."
+  },
+  "ai-padded-keypoint": {
+    "check": "Recover the first at (80,10). The second maps to y 110, beyond the print. Request relabeling.",
+    "gap": "A valid location does not establish a correct label."
+  },
+  "ai-occluded-bin-range": {
+    "check": "No. The count spans six to eight, including a no-restock outcome. Ask for a second view. If one hidden slot proves empty, even the maximum drops to seven.",
+    "gap": "The range assumes no items outside the marked slots."
+  },
+  "ai-rotated-label-axis": {
+    "check": "Correct to west. Original north points right on the display, and original west points up.",
+    "gap": "This mapping applies only to the stated rotation."
+  },
+  "ai-silhouette-depth-order": {
+    "check": "Hold the order. A to B to C to A is a cycle. Rechecking C against A could resolve it, but the cycle alone cannot identify the wrong pair.",
+    "gap": "Interwoven shapes could invalidate the single-depth assumption."
+  },
+  "ai-ruler-perspective": {
+    "check": "Use 15 cm from the rear wall scale. The foreground scale halves that estimate.",
+    "gap": "The local estimate assumes uniform scale along the measured direction."
+  },
+  "ai-edge-truncated-parts": {
+    "check": "One. The first touches the left edge and the last touches the bottom. Retain both as partial records.",
+    "gap": "Interior boxes can still be occluded."
+  },
+  "ai-ocr-column-thread": {
+    "check": "Use H A C B D. Reading across the rows moves B ahead of the end of the left article.",
+    "gap": "Layout order alone cannot identify continuations on another page."
+  },
+  "ai-ocr-ledger-ditto": {
+    "check": "The first ditto becomes K. Flag the second as unresolved because the divider cleared the carry. M starts a new known value.",
+    "gap": "A later entry cannot supply missing earlier context."
+  },
+  "ai-ocr-fraction-baseline": {
+    "check": "Record 3½ cm. The stacked pair contributes one half, so 312 cm is a layout error.",
+    "gap": "The repair depends on a clearly visible fraction bar."
+  },
+  "ai-ocr-check-digit": {
+    "check": "Keep 3610 for visual review. Its sum is 10, ending in 0. The other sums to 12, ending in 2.",
+    "gap": "A valid check digit can coexist with other recognition errors."
+  },
+  "ai-ocr-margin-notes": {
+    "check": "Send the first to the margin layer and the third to the body. Hold the middle word because it crosses x 20.",
+    "gap": "Horizontal bounds alone cannot determine a note's intended insertion point."
+  },
+  "ai-ocr-overstrike": {
+    "check": "Use 9 and 4 for a total of 13. Preserve 12 as canceled in the transcript.",
+    "gap": "A visual correction does not establish its author or approval."
+  },
+  "ai-ocr-box-binding": {
+    "check": "Assign A. Its wrapped line extends through the box center. A mark at 20 would belong to B.",
+    "gap": "A checked mark alone cannot establish intent."
+  },
+  "ai-ocr-carried-total": {
+    "check": "Close at 13. Page one's 10 reappears as a carry, so its second appearance contributes zero new units.",
+    "gap": "Matching totals cannot reveal offsetting recognition errors."
+  },
+  "ai-chart-broken-origin": {
+    "check": "Use 100 divided by 90, about 1.11. Only the visible heights doubled.",
+    "gap": "This calculation assumes a linear unbroken scale above the origin."
+  },
+  "ai-chart-dual-scale": {
+    "check": "List squares at 20 crates and circles at 50 percent. Shared height does not imply a shared unit.",
+    "gap": "Co-located lines do not establish a relationship between series."
+  },
+  "ai-chart-stack-segments": {
+    "check": "Red has 4, blue 5 and gold 3. They sum to 12. The proposed values sum to 25.",
+    "gap": "The subtraction assumes a single positive stack."
+  },
+  "ai-diagram-crossings": {
+    "check": "Reject the connection. A reaches B only. A junction dot at the crossing would permit the transfer.",
+    "gap": "Other map editions could use different crossing symbols."
+  },
+  "ai-diagram-arrow-condition": {
+    "check": "At 5 the redraw sends B instead of A. At 6 it sends A instead of B. Swap the branch labels or restore the original test.",
+    "gap": "Two samples check this binary branch only."
+  },
+  "ai-diagram-scale-break": {
+    "check": "Use 15 units, adding 8 to the visible 7. The drawing intentionally compresses the middle.",
+    "gap": "The result relies on the supplied dimension labels."
+  },
+  "ai-diagram-bracket-scope": {
+    "check": "Write X A B A B A B Y. Only A B repeats. The result has eight symbols instead of twelve.",
+    "gap": "Symbol expansion cannot verify physical stitch quality."
+  },
+  "ai-diagram-exploded-parts": {
+    "check": "Hold it. Three leaders identify only two endpoints, with a conflict at Q. The cap needs a separate endpoint if Q is a clip.",
+    "gap": "Correct callouts cannot establish that the parts fit."
+  },
+  "ai-edit-mask-spill": {
+    "check": "Restore D, whose difference exceeds the limit by 1. C is exactly at the allowed boundary.",
+    "gap": "A clean exterior says nothing about the requested edit inside the mask."
+  },
+  "ai-generated-shadow-direction": {
+    "check": "Repaint the third. The first two are positive multiples of the given direction, while the third reverses the vertical component.",
+    "gap": "The rule assumes a flat surface and the specified directional light."
+  },
+  "ai-pattern-tile-closure": {
+    "check": "No. Repair positions one and three on the vertical seam. Reversing one edge would test a different repeat mode.",
+    "gap": "Matching boundary colors cannot guarantee a smooth interior pattern."
+  },
+  "ai-product-view-consistency": {
+    "check": "Hold both face assignments in the second view. It lost a front slot and gained a right slot even though the total stayed two.",
+    "gap": "Hidden faces remain untested."
+  },
+  "ai-inpaint-grid-phase": {
+    "check": "Change row 3 column 4 to light after five steps. Row 4 column 4 is dark after six steps.",
+    "gap": "A deliberately irregular design needs a different rule."
+  },
+  "ai-artwork-ink-separation": {
+    "check": "Orange requires red, a third plate. Green uses only the two approved inks and can remain.",
+    "gap": "An allowed recipe does not predict exact printed color."
+  },
+  "ai-reflection-landmarks": {
+    "check": "Keep 80 and move 66 to 65. That restores equal opposite distances for the second pair.",
+    "gap": "This check assumes a planar graphic reflection."
+  },
+  "ai-outpaint-vanishing-point": {
+    "check": "Redraw to y 7. The slope is 0.5 and the observed endpoint is one unit too high.",
+    "gap": "The guide governs only the selected straight edge."
+  },
+  "ai-separated-stem-residue": {
+    "check": "The sum is 6, 3, -1. Only the third sample fails with a residual of 2.",
+    "gap": "Exact reconstruction can still hide a poor separation between stems."
+  },
+  "ai-audio-duck-recovery": {
+    "check": "Advance the start by half a second to 6. The return at 13 keeps the narration covered.",
+    "gap": "Timing alone cannot establish audibility."
+  },
+  "ai-denoise-transient-loss": {
+    "check": "The second retains one half and needs one more amplitude unit to reach 3. The first just meets the floor.",
+    "gap": "Retaining peaks cannot guarantee unchanged timbre."
+  },
+  "ai-beat-grid-backbeat": {
+    "check": "Spacing is correct. Every mark is one second late relative to 1, 3 and 5. Shift the grid earlier by one second.",
+    "gap": "The conclusion assumes the supplied bar duration stays fixed."
+  },
+  "ai-generated-chord-voicing": {
+    "check": "No. The four notes supply only C and G. Replace one doubled note with E to complete the chord.",
+    "gap": "Pitch class coverage does not assess voice leading."
+  },
+  "ai-sample-loop-jump": {
+    "check": "Choose the third cut with a jump of 1. The second also qualifies at 2 and the first fails at 5.",
+    "gap": "A small endpoint jump does not rule out an audible rhythm change."
+  },
+  "ai-channel-cue-locality": {
+    "check": "Pan the entry toward the left because right dominates 6 to 2. Keep the exit on the right.",
+    "gap": "Strength comparisons ignore delay and room effects."
+  },
+  "ai-music-loop-note-tail": {
+    "check": "Q loses its release because 96 is outside the loop. End Q by tick 95 or revise the loop. P closes in time.",
+    "gap": "Another player might carry notes across the boundary."
+  },
+  "ai-speech-negation-scope": {
+    "check": "Retain packing red and mark packing blue prohibited. The shared verb cannot override the blue kit's negation.",
+    "gap": "A scripted statement is insufficient authority to carry out a task."
+  },
+  "ai-speech-self-repair": {
+    "check": "Record six stools and two tables. The correction replaces the original four and creates no additional order.",
+    "gap": "An uncertain pause alone cannot establish a correction."
+  },
+  "ai-overlap-speaker-floor": {
+    "check": "Restore A during [4,5). That second belongs to both voices. The combined occupied time remains six seconds.",
+    "gap": "Time overlap does not identify the words each voice spoke."
+  },
+  "ai-speech-boundary-repeat": {
+    "check": "Keep two occurrences. The first two refer to the same timed word. The last is a separate repetition.",
+    "gap": "This method assumes a shared clock and exact alignment."
+  },
+  "ai-synthesis-acronym-mode": {
+    "check": "Replace the component take with P I N. Keep the prose reading. A global substitution would damage the second occurrence.",
+    "gap": "Dictionary agreement cannot determine natural emphasis."
+  },
+  "ai-speech-pause-grammar": {
+    "check": "Move the break from after red to after dries. That preserves the material name and separates the clauses.",
+    "gap": "The exercise determines placement only, leaving duration to a listener."
+  },
+  "ai-speech-number-reading": {
+    "check": "Replace both with shelf zero zero seven and count twelve. The shelf needs all three positions while the count needs a single quantity.",
+    "gap": "These conventions are supplied by this guide."
+  },
+  "ai-speech-turn-commit": {
+    "check": "Keep the lamp assignment confirmed. The chairs question requests detail and leaves the second task pending.",
+    "gap": "A confirmed statement cannot establish completion."
+  },
+  "ai-localized-audio-fit": {
+    "check": "Budget 16 syllables in four seconds. Request a rewrite removing at least three syllables or expand the shot by 0.75 seconds.",
+    "gap": "A fitting syllable count cannot guarantee a natural dub."
+  },
+  "ai-translated-image-anchors": {
+    "check": "Swap the endpoints so tapa reaches P and base reaches Q. The terms themselves match the glossary.",
+    "gap": "This check assumes component IDs survive the redraw."
+  },
+  "ai-localized-scene-units": {
+    "check": "Replace the last 10 with 100. Equal 5 cm steps should become equal 50 mm steps.",
+    "gap": "Matching labels cannot establish instrument calibration."
+  },
+  "ai-localized-day-reference": {
+    "check": "Use May 2, one day before recording. May 5 anchors the event to presentation instead.",
+    "gap": "The calculation assumes a single shared calendar and locality."
+  },
+  "ai-translated-sign-hierarchy": {
+    "check": "Restore the destination to the main tier using the 10-cell form. Two cells remain and the note keeps its own line.",
+    "gap": "A cell count assumes the supplied display grid."
+  },
+  "ai-localized-gender-cue": {
+    "check": "Repeat the pilot role and remove the added pronoun. The source leaves that detail open and the approved paraphrase preserves it.",
+    "gap": "The available neutral form is specific to this exercise."
+  },
+  "ai-video-interpolated-motion": {
+    "check": "Replace 9 with a value between 5 and 8 inclusive. The current step from 9 to 8 moves left.",
+    "gap": "Monotonic motion does not ensure smooth acceleration."
+  },
+  "ai-video-shot-crossing": {
+    "check": "Remove the 49 to 50 blend. The other pairs share a shot and can proceed to visual review.",
+    "gap": "A within-shot blend may still create motion artifacts."
+  },
+  "ai-video-freeze-detector": {
+    "check": "Flag frames 5 through 7 for repeating C. The three A frames are intentional.",
+    "gap": "Different frame labels can still conceal near-static motion."
+  },
+  "ai-video-object-handoff": {
+    "check": "Keep the cup on the table and return the plate to the tray in the next shot. Only the cup moved.",
+    "gap": "The review assumes a continuous scene without elapsed offscreen time."
+  },
+  "ai-video-mouth-offset": {
+    "check": "No. Offsets are plus 3 and minus 3. The first needs an earlier shift and the second a later one. Retake or align them locally.",
+    "gap": "Two aligned closures cannot certify the entire dub."
+  },
+  "ai-video-exposure-pulse": {
+    "check": "Frame 3. Its brightness exceeds the previous sample by 17 and the next by 18. Review that frame before grading the shot.",
+    "gap": "Real lighting changes could produce a similar pulse."
+  },
+  "ai-alt-text-action-purpose": {
+    "check": "Use Download map and Download schedule. The common arrow description cannot distinguish the controls.",
+    "gap": "Clear labels cannot verify that the controls work."
+  },
+  "ai-screen-reader-echo": {
+    "check": "Retain two are sheltered as the supplement. The caption supplies the total and the description supplies the subset.",
+    "gap": "The edit assumes both elements are announced together."
+  },
+  "ai-description-dialogue-slot": {
+    "check": "Use seconds 9 to 11. Only one second of the first pause remains after the reveal.",
+    "gap": "A feasible gap does not establish the right narrative emphasis."
+  },
+  "ai-caption-offscreen-cue": {
+    "check": "At second 4 describe a bell ringing. Remove the inferred visitor and doorbell without asserting what caused the turn.",
+    "gap": "The cue conveys the audible event without identifying its origin."
+  }
+}

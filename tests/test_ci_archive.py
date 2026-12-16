@@ -45,6 +45,7 @@ class ArchiveTests(unittest.TestCase):
         catalogs = ("index.json", "library.json", "summaries/catalog.search.json")
         folders = ("companies", "enterprises", "graphs", "roles", "sops", "workflows")
         limits = {name: 524288 for name in catalogs}
+        limits["summaries/catalog.search.json"] = 1048576
         limits.update({f"{folder}/example.json": 131072 for folder in folders})
         for name, limit in limits.items():
             with self.subTest(name=name):
