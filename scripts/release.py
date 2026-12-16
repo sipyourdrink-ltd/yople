@@ -92,10 +92,16 @@ def publish_step(mode, version, sha, tagged, folder=Path("release")):
         gh("release", "create", tag, "--repo", REPO, "--verify-tag", "--draft", "--target", sha,
            "--title", title, "--notes-file", str(notes))
         release = existing_release(tag)
-    require(release and not release["prerelease"] and release["name"] == title
-            and release["target_commitish"] in (sha, "main")
-            and (release["body"] or "").splitlines() == notes.read_text().splitlines(),
-            "Conflicting release metadata")
+    require(release, "Conflicting release metadata: release_present")
+    metadata_checks = {
+        "prerelease": not release["prerelease"],
+        "name": release["name"] == title,
+        "target_commitish": release["target_commitish"] in (sha, "main"),
+        "body": (release["body"] or "").splitlines() == notes.read_text().splitlines(),
+    }
+    failed = [name for name, matches in metadata_checks.items() if not matches]
+    # Log fixed field names only: never remote titles, notes or other values.
+    require(not failed, "Conflicting release metadata: " + ", ".join(failed))
     require(api("git/ref/tags/" + tag)["object"]["sha"] == sha, "Unexpected tag target")
     missing = compare_assets(release, folder)
     if missing:

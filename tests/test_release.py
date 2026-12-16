@@ -115,6 +115,62 @@ class ReleaseTests(unittest.TestCase):
         with patch.object(release, "api", return_value=tag(sha="2"*40)), self.assertRaises(ValueError):
             release.check_main(SHA)
 
+    def test_metadata_failures_name_predicates_without_disclosing_values(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            private_notes = "fixture notes must not appear in diagnostic output"
+            (root / "RELEASE_NOTES.md").write_text(private_notes + "\n")
+            draft = dict(id=12, name="Yople v1.0.0", body=private_notes,
+                         target_commitish=SHA, prerelease=False, draft=True, assets=[])
+            changes = [
+                ("prerelease", dict(prerelease=True)),
+                ("name", dict(name="untrusted title must not be logged")),
+                ("target_commitish", dict(target_commitish="untrusted target")),
+                ("body", dict(body="untrusted notes must not be logged")),
+            ]
+            for predicate, change in changes:
+                with self.subTest(predicate), patch.object(release, "gh") as command, \
+                        patch.object(release, "check_main"), \
+                        patch.object(release, "existing_release", return_value={**draft, **change}):
+                    with self.assertRaisesRegex(ValueError, "Conflicting release metadata: " + predicate) as caught:
+                        release.publish_step("stage", "1.0.0", SHA, True, root)
+                    self.assertNotIn(private_notes, str(caught.exception))
+                    self.assertNotIn("untrusted", str(caught.exception))
+                    command.assert_not_called()
+
+    def test_immediate_draft_read_miss_stops_without_upload_or_automatic_retry(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "RELEASE_NOTES.md").write_text("Original release notes\n")
+            with patch.object(release, "check_main"), \
+                    patch.object(release, "existing_release", side_effect=[None, None]) as lookup, \
+                    patch.object(release, "gh") as command:
+                with self.assertRaisesRegex(ValueError, "Conflicting release metadata: release_present"):
+                    release.publish_step("stage", "1.0.0", SHA, True, root)
+                self.assertEqual(lookup.call_count, 2)
+                self.assertEqual(command.call_count, 1)
+                self.assertEqual(command.call_args.args[:2], ("release", "create"))
+
+    def test_metadata_reports_all_failed_fields_but_keeps_line_ending_equivalence(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "RELEASE_NOTES.md").write_text("One\nTwo\n")
+            path = root / "RELEASE_NOTES.md"
+            asset = dict(name=path.name, size=path.stat().st_size, state="uploaded",
+                         digest="sha256:" + digest(path))
+            good = dict(id=12, name="Yople v1.0.0", body="One\r\nTwo",
+                        target_commitish="main", prerelease=False, draft=True, assets=[asset])
+            with patch.object(release, "check_main"), patch.object(release, "gh") as command, \
+                    patch.object(release, "api", return_value=tag()), \
+                    patch.object(release, "existing_release", return_value=good):
+                release.publish_step("stage", "1.0.0", SHA, True, root)
+                command.assert_not_called()
+            with patch.object(release, "check_main"), patch.object(release, "gh") as command, \
+                    patch.object(release, "existing_release", return_value={**good, "prerelease": True, "name": "wrong"}):
+                with self.assertRaisesRegex(ValueError, "Conflicting release metadata: prerelease, name$"):
+                    release.publish_step("stage", "1.0.0", SHA, True, root)
+                command.assert_not_called()
+
     def test_public_release_replay_is_read_only_and_conflicts_stop(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)

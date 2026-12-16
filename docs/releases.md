@@ -41,6 +41,8 @@ The workflow verifies the CI run and file digests, recomputes the assets from th
 
 ## Recovery
 
+A metadata failure names the failed checks: `release_present`, `prerelease`, `name`, `target_commitish`, `body`. `release_present` means that the lookup returned no release; it does not establish why. Values and release notes are not printed. Preserve the failed attempt, read the draft again and compare it with the approved inputs before choosing a recovery. No automatic retry or metadata overwrite is performed.
+
 - For transient errors, inspect the failed job and rerun failed jobs with the same inputs while main and the artifacts still match. A matching uploaded file or package is reused. A conflicting asset, tag or package stops the run. Keep the draft until the package check passes.
 - If CI artifacts expired before staging, rerun CI on the same current main revision, verify Pages and use the new run ID. If main changed or published bytes are wrong, stop and review a forward fix with a new version. Never repoint tags or replace published bytes.
 - To restore a prior site, review and merge a targeted revert through CI and verify Pages. Pin consumers to the last known good download. A site rollback leaves existing tags, packages, API and Worker deployments intact.
