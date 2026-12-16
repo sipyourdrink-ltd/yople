@@ -33,7 +33,7 @@ test("English workflow pages, role links and department entries agree", () => {
     const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1]);
     const article = schema["@graph"][1];
     assert.equal(article.inLanguage, locale);
-    assert.equal(article.headline, title);
+    assert.equal(article.headline, label(id));
     assert.match(html, /<html lang="en"/);
     assert.match(html, /<dt(?![^>]*lang=)[^>]*>Deliverable<\/dt>/);
     assert.match(html, /<h2(?![^>]*lang=)[^>]*>Try a fictional case<\/h2>/);

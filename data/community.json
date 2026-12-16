@@ -53,7 +53,8 @@
       "missing pieces",
       "возвращенного",
       "returned kit readiness",
-      "check returned kit readiness"
+      "check returned kit readiness",
+      "Проверить готовность возвращённого набора"
     ],
     "references": [
       "https://github.com/evergreen-library-system/Evergreen/blob/3b7ed019b16dc9b4ef770d3c5afee9d9dfeb51d6/docs/modules/circulation/pages/booking.adoc"
@@ -172,7 +173,8 @@
       "实际交接",
       "witnessed collection",
       "shared kit handoff",
-      "kit collected"
+      "kit collected",
+      "核对共享套件的实际交接"
     ],
     "references": [
       "https://github.com/evergreen-library-system/Evergreen/blob/3b7ed019b16dc9b4ef770d3c5afee9d9dfeb51d6/docs/modules/circulation/pages/booking.adoc"
@@ -669,7 +671,7 @@
     "delta": "The tote must leave with all consumables and the peak quantity of each reusable tool. A one-minute overlap can change the minimum packing list even when the session recipes stay the same.",
     "search_topics": [
       "美术课打包清单",
-      "美术课的打包清单",
+      "美术课的打包清单 核对美术课的打包清单",
       "打包清单",
       "活动物料清单",
       "一次性耗材",
@@ -741,7 +743,7 @@
       "recurring reminder",
       "reminder lead time",
       "fixed cadence",
-      "completion date",
+      "completion date Рассчитать день напоминания о проверке описи",
       "calculate reminder date"
     ],
     "references": [
@@ -866,7 +868,8 @@
       "TRACE historical freshness",
       "historical age window",
       "clock skew",
-      "registry checkpoint"
+      "registry checkpoint",
+      "Сравнить время выпуска записи TRACE с архивными отметками"
     ],
     "references": [
       "https://github.com/agentrust-io/trace-spec/blob/9cf7c2e1463f7f436a975684bcb81691544078f2/docs/verifying-after-the-freshness-window.md"

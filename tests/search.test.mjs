@@ -28,6 +28,11 @@ const examples = [
   ["disputed crate", "disputed-crate-commit"], ["AI tile box", "ai-tile-box-merge"],
   ["judge tie credit", "ai-judge-tie-credit"], ["TRACE transcript", "trace-transcript-review"], ["журнал вызовов TRACE", "trace-transcript-review"],
   ["TRACE historical freshness", "trace-historical-window"], ["архивная проверка TRACE", "trace-historical-window"],
+  ["Проверить готовность возвращённого набора", "kit-return-readiness"],
+  ["核对共享套件的实际交接", "kit-handoff-review"],
+  ["核对美术课的打包清单", "reusable-session-packing"],
+  ["Рассчитать день напоминания о проверке описи", "reminder-anchor-review"],
+  ["Сравнить время выпуска записи TRACE с архивными отметками", "trace-historical-window"],
   ["TRACE appraisal", "trace-outcome-brief"], ["заключение TRACE", "trace-outcome-brief"],
   ["журнал вызовов TRACE договор", null],
   ["edback", null], ["zzznomatch", null], ["...", null]

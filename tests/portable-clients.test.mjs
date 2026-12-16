@@ -43,7 +43,7 @@ test("Reject truncated, ambiguous, malformed and wrong-format downloads", () => 
                download(sample + ".yaml"), download(sample + ".md")];
   for (const bytes of bad) assert.throws(() => readRecord(bytes, "dist"));
 
-  for (const change of [{snapshot: "0".repeat(64)}, {locale: "en"}, {provenance: {}},
+  for (const change of [{snapshot: "0".repeat(64)}, {locale: "ru"}, {provenance: {}},
                         {id: "kit-return-readiness"}, {data: []}, {sha256: "0".repeat(64)}]) {
     const bytes = Buffer.from(renderPortable({...JSON.parse(json), ...change}, "json"));
     assert.throws(() => readRecord(bytes, "dist"));

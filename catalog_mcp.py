@@ -238,10 +238,25 @@ RELATED = {term: group for group in map(_terms, RELATED_TERMS) for term in group
 RELATED["timed out"] = frozenset({"timeout"})
 NOISE = _terms("any would actually each")
 
+# Preserve exact former localized display titles after English-only content migration.
+# Normal ranking and historical pilot scores are deliberately unchanged.
+LEGACY_DISPLAY_TITLES = {title.casefold(): slug for title, slug in (
+    ('Проверить готовность возвращённого набора', 'kit-return-readiness'),
+    ('核对共享套件的实际交接', 'kit-handoff-review'),
+    ('核对美术课的打包清单', 'reusable-session-packing'),
+    ('Рассчитать день напоминания о проверке описи', 'reminder-anchor-review'),
+    ('Сравнить время выпуска записи TRACE с архивными отметками', 'trace-historical-window'),
+)}
+
 
 @SERVER.tool(annotations=READ_ONLY)
 def search_workflows(query: str, limit: int = 3) -> dict[str, Any]:
     """Suggest up to three workflows by task, stage, title, topic or exact ID. Check applicability."""
+    legacy = LEGACY_DISPLAY_TITLES.get(query.strip().casefold())
+    if legacy in ENTRIES and isinstance(limit, int) and limit > 0:
+        item = ENTRIES[legacy]["scenarios"][0]
+        return {"rows": [{"id": legacy, "title": item["title"],
+                          "department": item["department"], "kind": ENTRIES[legacy]["kind"]}]}
     terms = _terms(query) - NOISE
     related = set().union(*(RELATED.get(term, ()) for term in terms)) - terms
     if re.search(r"\btimed\s+out\b", query, re.IGNORECASE):
