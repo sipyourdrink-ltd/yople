@@ -55,6 +55,20 @@ class CatalogRankingTests(unittest.TestCase):
         for old_query, expected in queries.items():
             self.assertIn(expected, resolved[old_query], old_query)
 
+    def test_short_chinese_title_fragments_and_russian_stopwords(self):
+        script = (
+            "import json,catalog_mcp as m; "
+            "print(json.dumps({q:[r['id'] for r in m.search_workflows(q)['rows']] "
+            "for q in ['共享套件','美术课','перевод с английского']}))"
+        )
+        result = subprocess.run([sys.executable, "-B", "-c", script], cwd=ROOT / "dist",
+                                text=True, capture_output=True, timeout=60)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        got = json.loads(result.stdout)
+        self.assertIn("kit-handoff-review", got["共享套件"])
+        self.assertIn("reusable-session-packing", got["美术课"])
+        self.assertEqual(got["перевод с английского"], [])
+
     def test_two_direct_terms_beat_related_timeout_terms(self):
         script = "import json,catalog_mcp; print(json.dumps(catalog_mcp.search_workflows('time log', limit=3)))"
         result = subprocess.run([sys.executable, "-B", "-c", script], cwd=ROOT / "dist",

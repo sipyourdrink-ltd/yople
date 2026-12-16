@@ -90,9 +90,8 @@ STOP = {
 }
 
 
-@SERVER.tool(annotations=READ_ONLY)
-def get_workflow(id: str) -> dict[str, Any]:
-    """Read a digest-checked draft workflow by exact catalog ID. No execution."""
+def _verified_workflow_card(id: str) -> dict[str, Any]:
+    """Load the indexed raw card once, bound to the manifest digest."""
     entry = ENTRIES.get(id)
     if entry is None:
         raise ResourceError("Unknown workflow ID")
@@ -105,6 +104,13 @@ def get_workflow(id: str) -> dict[str, Any]:
     card = json.loads(raw.decode("utf-8"), object_hook=_public)
     if card["id"] != id:
         raise ResourceError("Workflow ID mismatch")
+    return card
+
+
+@SERVER.tool(annotations=READ_ONLY)
+def get_workflow(id: str) -> dict[str, Any]:
+    """Read one checked workflow with search topics excluded from tool output."""
+    card = _verified_workflow_card(id)
     return {
         k: card[k]
         for k in (
@@ -192,6 +198,8 @@ def _terms(text: str) -> set[str]:
     }
 
 
+# Suppress non-semantic function words only in the five historical topic sets.
+LEGACY_RU_STOP = frozenset({"с", "о", "от", "в", "к", "на", "по", "из", "для", "и", "у", "а"})
 LEGACY_DISPLAY_TITLES = {title.casefold(): slug for title, slug in (
     ('Проверить готовность возвращённого набора', 'kit-return-readiness'),
     ('核对共享套件的实际交接', 'kit-handoff-review'),
@@ -203,7 +211,7 @@ LEGACY_DISPLAY_TITLES = {title.casefold(): slug for title, slug in (
 
 def _weights(slug: str, entry: dict) -> dict[str, float]:
     # Record at most one weight per term per workflow. Never index answer keys.
-    detail = get_workflow(slug)
+    detail = _verified_workflow_card(slug)
     fields = [
         (0.75, str(detail.get("case") or "")),
         (
@@ -220,10 +228,10 @@ def _weights(slug: str, entry: dict) -> dict[str, float]:
     # Only the five English-migrated records gain their historical localized
     # search vocabulary. Do not index keys or change any other workflow scores.
     if slug in LEGACY_DISPLAY_TITLES.values():
-        # The public get_workflow projection intentionally omits search-only
-        # topics; read the already digest-checked card without exposing them.
-        topics = json.loads((ROOT / entry["path"]).read_bytes(), object_hook=_public).get("search_topics") or ()
-        for term in _terms(" ".join(topics)):
+        # Use the very same verified card bytes as other searchable fields.
+        # Keep the public get_workflow projection free of search metadata.
+        topics = detail.get("search_topics") or ()
+        for term in _terms(" ".join(topics)) - LEGACY_RU_STOP:
             weights[term] = max(weights.get(term, 0.0), 1.0)
     return weights
 
@@ -262,7 +270,15 @@ NOISE = _terms("any would actually each")
 @SERVER.tool(annotations=READ_ONLY)
 def search_workflows(query: str, limit: int = 3) -> dict[str, Any]:
     """Suggest up to three workflows by task, stage, title, topic or exact ID. Check applicability."""
-    legacy = LEGACY_DISPLAY_TITLES.get(query.strip().casefold())
+    label = query.strip().casefold()
+    legacy = LEGACY_DISPLAY_TITLES.get(label)
+    # Han text has no spaces; support *only* substrings of known historical
+    # Chinese display titles, never arbitrary catalog text or answer keys.
+    if legacy is None and len(label) >= 2 and re.fullmatch(r"[\u3400-\u9fff]+", label):
+        matches = {slug for title, slug in LEGACY_DISPLAY_TITLES.items()
+                   if re.search(r"[\u3400-\u9fff]", title) and label in title}
+        if len(matches) == 1:
+            legacy = matches.pop()
     if legacy in ENTRIES and isinstance(limit, int) and limit > 0:
         item = ENTRIES[legacy]["scenarios"][0]
         return {"rows": [{"id": legacy, "title": item["title"],
