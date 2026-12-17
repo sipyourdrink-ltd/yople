@@ -1,4 +1,9 @@
 {
+  "ecosystem": {
+    "name": "相关工具",
+    "bernstein": "用 Bernstein 协调智能体",
+    "roplu": "用 Roplu 运行智能体"
+  },
   "nav": {
     "skip": "跳到正文",
     "home": "Yople 首页",

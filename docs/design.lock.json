@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/sipyourdrink-ltd/design",
+  "revision": "24b2f73e120b9433be199fda70940d333efebe36",
+  "license": "Apache-2.0",
+  "copyright": "Copyright 2026 Alex Chernysh",
+  "asset": {
+    "source": "v1/blocks/ecosystem.json",
+    "local": "src/data/ecosystem.json",
+    "sha256": "e61adc597772cacefb2b0f511a709feb22db94171e787526636f853dd998a11a"
+  }
+}

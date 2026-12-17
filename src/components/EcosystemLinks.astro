@@ -1,0 +1,14 @@
+---
+import links from "../data/ecosystem.json";
+import {translationsByLanguage} from "../i18n/text.js";
+const {lang = "en"} = Astro.props;
+const labels = translationsByLanguage[lang].ecosystem;
+const siblings = links.filter(item => item.id !== "yople");
+---
+<nav class="ecosystem" aria-label={labels.name}>
+  {siblings.map(item => <a href={item.href}>{lang === "en" ? item.label : labels[item.id]}</a>)}
+</nav>
+<style>
+  nav.ecosystem{flex-basis:100%;align-items:baseline}
+  .ecosystem a{max-width:100%;overflow-wrap:anywhere}
+</style>

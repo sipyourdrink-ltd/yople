@@ -74,6 +74,7 @@ export function renderNotices() {
   for (const name of framework) collect(packagePath(name), false);
 
   const blocks = [...groups].map(([text, names]) => names.sort().join("\n") + "\n\n" + text);
+  const design = JSON.parse(read("docs/design.lock.json"));
   return [
     "Yople — Third-party notices",
     "The web edition uses Inter and Source Serif 4, Lucide icons, React, Radix UI\n" +
@@ -81,6 +82,9 @@ export function renderNotices() {
     "and selected build helpers. Each component retains its own license.",
     ...blocks.sort(),
     read("src/components/playground/NOTICE.md"),
+    "Ecosystem link data — " + design.repository + "\nRevision: " + design.revision +
+      "\nSource: " + design.asset.source + "\nSHA-256: " + design.asset.sha256 +
+      "\n" + design.copyright + "\nLicensed under Apache-2.0; see LICENSE.",
   ].join("\n\n" + "-".repeat(72) + "\n\n") + "\n";
 }
 

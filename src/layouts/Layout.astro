@@ -2,6 +2,7 @@
 import "../styles/base.css";
 import "../styles/languages.css";
 import LanguageMenu from "../components/LanguageMenu.astro";
+import EcosystemLinks from "../components/EcosystemLinks.astro";
 import {translationsByLanguage} from "../i18n/text.js";
 import {entryURL,languages,locales} from "../i18n/routes.js";
 import Connect from "../components/Connect.jsx";
@@ -103,6 +104,7 @@ const resources = [[playgroundURL,playgroundName],["/about",nav.about],["https:/
         <a href="/playground">Playground</a><a href="/about">About</a><a href="/press/">Press kit</a><a href="https://docs.yople.org/">Docs</a><a href="https://api.yople.org/">Public API</a><a href="/graphs">Graphs</a><a href="/sops">SOPs</a><a href="/enterprises">Enterprises</a><a href="/roles">Roles</a><a href="/legal">Legal</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/attribution">Credits</a>
         <a href="https://github.com/sipyourdrink-ltd/yople">GitHub <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" style="vertical-align:middle"><path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="1.5"/></svg></a>
       </nav>}
+      <EcosystemLinks {lang}/>
     </footer>
     <script>import "../../shared/usage-client.js";</script>
   </body>

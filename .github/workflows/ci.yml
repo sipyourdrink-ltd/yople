@@ -77,6 +77,7 @@ jobs:
         env:
           SCREENSHOTS: ${{ runner.temp }}/playground-chromium
         run: |
+          python -B tests/browser_ecosystem.py
           python -B tests/browser_playground.py
           python -B tests/browser_exports.py
           BROWSERS=chromium python -B tests/browser_search.py --preview

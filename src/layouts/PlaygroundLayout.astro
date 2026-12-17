@@ -1,6 +1,7 @@
 ---
 import '../styles/base.css';
 import '../styles/languages.css';
+import EcosystemLinks from '../components/EcosystemLinks.astro';
 import {languages} from '../i18n/routes.js';
 import {siteBuild} from '../lib/site-build.js';
 import {version} from '../../package.json';
@@ -40,7 +41,8 @@ const build = siteBuild(process.env);
  <footer class="wrap colophon"><div><strong>Yople.</strong> {names.notice}
  <div hidden data-usage-choice="playground"></div>
  {build && <div class="site-build"><a href={build.commit}>{names.build} <bdi dir="ltr">v{version} · {build.short}</bdi></a></div>}</div>
- <nav aria-label={names.privacy}><a href="https://yople.org/privacy">{names.privacy}</a><a href="/THIRD-PARTY.txt">{names.licenses}</a></nav></footer>
+ <nav aria-label={names.privacy}><a href="https://yople.org/privacy">{names.privacy}</a><a href="/THIRD-PARTY.txt">{names.licenses}</a></nav>
+ <EcosystemLinks {lang}/></footer>
 <script>
  document.querySelectorAll('[data-pg-locale]').forEach(link=>link.addEventListener('click',()=>{
   try{localStorage.setItem('yople.language',link.getAttribute('data-pg-locale') || 'en');}catch{}

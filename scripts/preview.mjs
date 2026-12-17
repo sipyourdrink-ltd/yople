@@ -14,7 +14,7 @@ globalThis.fetch=async request=>{
   try { return new Response(await readFile(file),{headers:{"Content-Type":mime[extname(file.pathname)]||"application/octet-stream"}}); }
   catch {return new Response(null,{status:404});}
 };
-http.createServer(async(req,res)=>{
+const preview = http.createServer(async(req,res)=>{
   try{
     const data=[];
     for await (const chunk of req) data.push(chunk);
@@ -24,4 +24,5 @@ http.createServer(async(req,res)=>{
     res.writeHead(r.status,{...headers,"cache-control":"no-store"});
     res.end(Buffer.from(await r.arrayBuffer()));
   } catch {res.writeHead(400);res.end();}
-}).listen(4321,"127.0.0.1",()=>console.log("Preview http://127.0.0.1:4321"));
+});
+preview.listen(Number(process.env.PORT || 4321),"127.0.0.1",()=>console.log("Preview http://127.0.0.1:" + preview.address().port));

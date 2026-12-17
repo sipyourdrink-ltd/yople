@@ -1,4 +1,9 @@
 {
+  "ecosystem": {
+    "name": "संबंधित टूल",
+    "bernstein": "Bernstein से एजेंटों का समन्वय करें",
+    "roplu": "Roplu से एजेंट चलाएँ"
+  },
   "nav": {
     "skip": "मुख्य सामग्री पर जाएँ",
     "home": "Yople का मुख्य पृष्ठ",

@@ -1,4 +1,9 @@
 {
+  "ecosystem": {
+    "name": "Related tools",
+    "bernstein": "Coordinate agents with Bernstein",
+    "roplu": "Run agents with Roplu"
+  },
   "nav": {
     "skip": "Skip to content",
     "home": "Yople home",
