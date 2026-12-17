@@ -23,7 +23,7 @@ A fictional registration form needs a receipt page and a way to recover from an 
 
 ## 3. Ask an assistant for a draft
 
-Open **View prompt** on the workflow page, then **Copy prompt**. Paste it into your assistant with this fictional task.
+Open **View prompt** on the workflow page, then **Copy prompt**. We recommend Claude. Paste it into Claude or another assistant with web access and add this fictional task.
 
 ```text
 Build R52 has a passing keyboard test for the receipt page.

@@ -24,9 +24,10 @@ export default function Connect({labels,quick,guide,lang}) {
         <span className="eyebrow">{labels.notice}</span>
         <Dialog.Title>{labels.title}</Dialog.Title>
         <Dialog.Description>{labels.body}</Dialog.Description>
-        <CopyValue value={address} label={quick.actions[2]} copied={quick.copied} manual={labels.manual}/>
-        <strong>Claude Code</strong>
+        <strong>{quick.tabs[1]}</strong>
         <CopyValue value={"claude mcp add --transport http yople " + address} label={quick.actions[1]} copied={quick.copied} manual={labels.manual}/>
+        <strong>{quick.tabs[2]}</strong>
+        <CopyValue value={address} label={quick.actions[2]} copied={quick.copied} manual={labels.manual}/>
         <p>{labels.try}</p>
         <p><a href="/yople-skill.zip" download>{labels.skill} {lang!=="en" && <small lang="en">(English)</small>} ↓</a></p>
         <a href={guide}>{labels.setup} <ArrowUpRight size={16} aria-hidden/></a>

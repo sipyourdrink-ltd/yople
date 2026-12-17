@@ -69,7 +69,7 @@ function CopyPanel({ text, label, hint, prompt = false, labels }) {
 
 export function RecordPrompt({section, id}) {
   return <div className="quick-record">
-    <CopyPanel prompt text={promptFor(section, id)} labels={en.quick} label={en.quick.actions[0]}/>
+    <CopyPanel prompt text={promptFor(section, id)} labels={en.quick} label={en.quick.actions[0]} hint={en.quick.hint}/>
   </div>;
 }
 

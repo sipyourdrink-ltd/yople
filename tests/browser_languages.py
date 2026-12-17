@@ -84,6 +84,10 @@ def search(page, query):
 
 
 def quick(page, base):
+    hint = page.locator(".quick-hint")
+    expect(hint).to_contain_text("Claude")
+    expect(hint).to_contain_text("ChatGPT")
+    assert hint.inner_text().index("Claude") < hint.inner_text().index("ChatGPT")
     tab = page.locator("#quick-tab-0")
     tab.focus()
     page.keyboard.press("ArrowRight")
@@ -135,7 +139,8 @@ def check(browser):
             trigger = page.locator(".actions-bar .connect-button")
             trigger.press("Enter")
             expect(page.locator("[role=dialog]")).to_be_visible()
-            expect(page.locator(".endpoint code").last).to_have_text(COMMAND)
+            expect(page.locator(".endpoint code").first).to_have_text(COMMAND)
+            expect(page.locator(".endpoint code").last).to_have_text("https://yople.org/mcp")
             expect(page.locator(".connect-panel a").last).to_have_attribute("href", base + "agents")
             fits(page)
             page.keyboard.press("Escape")

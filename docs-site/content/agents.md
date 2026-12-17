@@ -2,6 +2,8 @@
 
 ## Start without installation
 
+**We recommend Claude.** You can also use another assistant with web access.
+
 Open [Yople](https://yople.org/), choose **Quick start → Agent prompt** and select **Copy prompt**. Paste it into a conversation with an assistant that can fetch public web pages. A record page supplies its exact JSON address in the prompt.
 
 Try this narrow task first.
@@ -37,7 +39,7 @@ In Claude, open **Plugins** (or **Customize → Connectors** in the earlier layo
 https://yople.org/mcp
 ```
 
-For Claude Code, run this command in the project where you want the connector available.
+For local setup, we recommend Claude Code. Run this command in the project where you want the connector available.
 
 ```sh
 claude mcp add --transport http yople https://yople.org/mcp

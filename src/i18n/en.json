@@ -55,7 +55,7 @@
       "Copy command",
       "Copy URL"
     ],
-    "hint": "Paste into Claude, ChatGPT or another assistant with web access. No setup required.",
+    "hint": "We recommend Claude. Paste the prompt into Claude, ChatGPT or another assistant with web access. No setup needed.",
     "view": "View prompt",
     "hide": "Hide prompt",
     "copied": "Copied",
@@ -66,7 +66,7 @@
     "close": "Close",
     "notice": "Read-only · No API key",
     "title": "Connect your agent",
-    "body": "Add a custom connector in Claude or use Streamable HTTP in another MCP client.",
+    "body": "For local setup, we recommend Claude Code. You can also add a connector in Claude or use another Streamable HTTP client.",
     "try": "Try “Find the Harvest Network graph. Which steps need a person?” Use public keywords only.",
     "skill": "Download the Claude skill",
     "setup": "API and offline setup",
