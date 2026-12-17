@@ -22,7 +22,6 @@ test("all localized catalog and Playground footers link to both sibling tools in
       const targets = [...nav.matchAll(/href="([^"]+)"/g)].map(match => match[1]);
       assert.equal(new Set(targets).size, 2, path);
       assert.deepEqual(targets, destinations, path);
-      assert(!targets.includes("https://yople.org/"), path);
       const texts = [...nav.matchAll(/<a\b[^>]*>([^<]+)<\/a>/g)].map(match => match[1]);
       assert.deepEqual(texts, [labels.bernstein, labels.roplu], path);
       assert(footer.includes('aria-label="' + labels.name + '"'), path);
