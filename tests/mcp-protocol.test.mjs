@@ -63,7 +63,25 @@ test("encoded names are decoded before comparison, including unsupported methods
   const call = await send("tools/call", { name: "get_workflow", arguments: {} }, {
     "Mcp-Name": "=?base64?" + Buffer.from("get_workflow").toString("base64") + "?="
   });
-  assert.equal(call.body.error.code, -32602); // The name matched; the required argument is absent.
+  assert.equal(call.status, 200);
+  assert.equal(call.body.result.resultType, "complete");
+  assert.equal(call.body.result.isError, true); // The name matched; the required argument is absent.
+});
+
+test("known tool validation is a result, while malformed calls remain protocol errors", async () => {
+  for (const arguments_ of [{}, { id: 1 }]) {
+    const reply = await send("tools/call", { name: "get_workflow", arguments: arguments_ }, {
+      "Mcp-Name": "get_workflow"
+    });
+    assert.equal(reply.status, 200);
+    assert.equal(reply.body.result.isError, true);
+    assert.equal(reply.body.result.resultType, "complete");
+  }
+  for (const params of [{ name: "other", arguments: {} }, { name: "get_workflow", arguments: [] }]) {
+    const reply = await send("tools/call", params, { "Mcp-Name": params.name });
+    assert.equal(reply.status, 400);
+    assert.equal(reply.body.error.code, -32602);
+  }
 });
 
 test("modern ping is not a core RPC and this single-page catalog rejects unknown cursors", async () => {

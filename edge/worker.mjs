@@ -261,11 +261,14 @@ export default {
       return success({ tools, ...cache });
     }
     if (method !== "tools/call") return error(-32601, "Method not found", modern ? 404 : 200);
-    const { name, arguments: args } = params;
+    const { name, arguments: args = {} } = params;
     const tool = tools.find(t => t.name === name);
-    if (!validArguments(tool, args))
-      return error(-32602, "Invalid tool or arguments", modern ? 400 : 200);
+    if (!tool || !record(args))
+      return error(-32602, "Unknown tool or malformed arguments", modern ? 400 : 200);
     const failed = text => success({ isError: true, content: [{ type: "text", text }] });
+    if (!validArguments(tool, args))
+      return modern ? failed("Invalid arguments: follow the tool's inputSchema from tools/list.")
+        : error(-32602, "Invalid tool or arguments", 200);
     try {
       const value = await invoke(env.YOPLE_SOURCE || SOURCE, name, args);
       if (!value) return failed("Unknown catalog ID");
