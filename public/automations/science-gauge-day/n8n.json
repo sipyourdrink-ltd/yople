@@ -1,0 +1,118 @@
+{
+  "id": "ca6ede58b3c13959",
+  "name": "Yople | Check gauge observation-day intervals",
+  "active": false,
+  "nodes": [
+    {
+      "id": "819d0304-eba2-58ed-9d02-00c18ff09ce5",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "61cf4e8f-39fc-5bfc-b524-b31ea1ceae8d",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"start\":1440,\"end\":2880,\"basis\":\"bucket-cal-v3\",\"readings\":[{\"id\":\"block-1\",\"start\":1440,\"end\":2160,\"depthUm\":2500,\"basis\":\"bucket-cal-v3\"},{\"id\":\"block-2\",\"start\":2160,\"end\":2880,\"depthUm\":0,\"basis\":\"bucket-cal-v3\"}]}},{\"json\":{\"start\":1440,\"end\":2880,\"basis\":\"bucket-cal-v3\",\"readings\":[{\"id\":\"block-1\",\"start\":1440,\"end\":2160,\"depthUm\":2500,\"basis\":\"bucket-cal-v3\"},{\"id\":\"edge-hour\",\"start\":2820,\"end\":2910,\"depthUm\":50,\"basis\":\"bucket-cal-v3\"}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "f2c2a267-d1da-5281-a91f-53d4037e8443",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "c19e0871-b149-54a2-bf9b-17d4eacc1b2e",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst time=n=>Number.isSafeInteger(n) && n>=0;\nconst label=v=>typeof v===\"string\" && v.trim();\nif (!x || ![x.start,x.end].every(time) || x.end<=x.start || !label(x.basis) || !Array.isArray(x.readings)) throw Error(\"Invalid observation day\");\nconst gaps=[], issues=[], usable=[], seen=new Set();\nfor (const r of x.readings) {\n  if (!r || !label(r.id) || ![r.start,r.end,r.depthUm].every(time) || r.end<=r.start || !label(r.basis)) throw Error(\"Invalid gauge observation\");\n  if (seen.has(r.id)) { issues.push({id:r.id,reason:\"duplicate observation ID\"}); continue; }\n  seen.add(r.id);\n  if (r.end<=x.start || r.start>=x.end) continue;\n  if (r.start<x.start || r.end>x.end) issues.push({id:r.id,reason:\"straddles observation-day cutoff\"});\n  else if (r.basis!==x.basis) issues.push({id:r.id,reason:\"measurement basis differs\"});\n  else usable.push(r);\n}\nusable.sort((a,b)=>a.start-b.start);\nlet cursor=x.start,total=0;\nfor (const r of usable) {\n  if (r.start>cursor) gaps.push([cursor,r.start]);\n  if (r.start<cursor) issues.push({id:r.id,reason:\"overlap\"});\n  cursor=Math.max(cursor,r.end);\n  total+=r.depthUm;\n  if (!time(total)) throw Error(\"Depth total exceeds safe precision\");\n}\nif (cursor<x.end) gaps.push([cursor,x.end]);\nconst held=issues.length>0 || gaps.length>0;\nreturn {route:held ? \"hold\" : \"review\",details:{gaps,issues,dailyDepthUm:held ? null : total}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"science-gauge-day\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"science-gauge-day\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "984e59b6-6992-5d4d-a29c-29556ec289f7",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Check gauge observation-day intervals\nOne gauge reporting day supplies its resolved local-clock interval and calibrated fixed-period observations.\n\n**Input.** start and end are absolute epoch minutes for the approved observation day, basis is its nonempty calibration reference. readings is an array of {id,start,end,depthUm,basis}; depthUm is a nonnegative integer in micrometres, and only intervals compatible with the stated basis can be aggregated.\n\n**Output.** Reports gaps, overlapping and cutoff-straddling records and shares the daily total only when entirely supported.\n\n**Human decision.** The station operator validates maintenance times, counter resets and any proposed allocation of an accumulated reading.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "ca927eb1-5380-5e41-b7f2-87d7375d2240",
+  "tags": []
+}

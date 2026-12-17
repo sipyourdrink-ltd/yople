@@ -1,0 +1,118 @@
+{
+  "id": "d90735d26561e840",
+  "name": "Yople | Choose an integer split for two presses",
+  "active": false,
+  "nodes": [
+    {
+      "id": "660f9ec2-c60f-5f03-9dc4-4be5e36276bc",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "8457e4fb-c13b-5542-83bd-7e7640c1b80d",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"labels\":90,\"deadlineSec\":80,\"a\":{\"setupSec\":30,\"perMinute\":60},\"b\":{\"setupSec\":0,\"perMinute\":30}}},{\"json\":{\"labels\":90,\"deadlineSec\":75,\"a\":{\"setupSec\":30,\"perMinute\":60},\"b\":{\"setupSec\":0,\"perMinute\":30}}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "ddc3db3a-bfb4-5578-9ec1-0441037f89d5",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "4cfe4599-fcde-574f-939c-1d0b23fd1aba",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst count = value => Number.isSafeInteger(value) && value >= 0 && value <= 1e6;\nconst press = row => row && count(row.setupSec) && count(row.perMinute) && row.perMinute > 0;\nif (!x || !count(x.labels) || x.labels > 100000 || !count(x.deadlineSec) || !press(x.a) || !press(x.b)) throw new Error(\"Invalid print split packet\");\nconst finish = (quantity, machine) => quantity ? machine.setupSec + Math.ceil(60 * quantity / machine.perMinute) : 0;\nlet best = null;\nfor (let bLabels = 0; bLabels <= x.labels; bLabels++) {\n    const aLabels = x.labels - bLabels;\n    const aSec = finish(aLabels, x.a);\n    const bSec = finish(bLabels, x.b);\n    const finishSec = Math.max(aSec, bSec);\n    const active = Number(aLabels > 0) + Number(bLabels > 0);\n    if (!best || finishSec < best.finishSec || (finishSec === best.finishSec && active < best.active)) {\n        best = {aLabels, bLabels, aSec, bSec, finishSec, active};\n    }\n}\nconst overrunSec = Math.max(0, best.finishSec - x.deadlineSec);\nreturn {route: overrunSec ? \"hold\" : \"review\", details: {...best, overrunSec}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-parallel-lot-split\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-parallel-lot-split\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "a820a5a6-f9cd-527f-a246-bd278ce9cbf9",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Choose an integer split for two presses\nThe print planner supplies the usable serial count and measured setup and sustained rates for two independent presses.\n\n**Input.** labels and deadlineSec are nonnegative safe integers, with labels at most 100000. a and b contain setupSec as a nonnegative safe integer and perMinute as a positive integer, both at most 1000000. Both presses share time zero and a press with zero work incurs no setup. Round processing time up to seconds. Break equal finishes by fewer active presses and then smaller B count.\n\n**Output.** Proposed integer counts by press, each completion time, total finish and deadline overrun. Hold means even the best modelled allocation misses the deadline.\n\n**Human decision.** The print planner verifies setup and rate assumptions and the availability of distinct serials before approving a split.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "cd2d3d18-4cc8-5974-b03e-632ad1bb9770",
+  "tags": []
+}

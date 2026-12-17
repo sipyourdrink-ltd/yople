@@ -1,0 +1,118 @@
+{
+  "id": "3780771ab1b396ee",
+  "name": "Yople | Allocate independent second-label slots",
+  "active": false,
+  "nodes": [
+    {
+      "id": "23cc8f41-44db-593b-aa83-8233db976b27",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "ec57872a-7ffd-580e-8a13-b3a1760f2ce8",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"reviewers\":[{\"id\":\"A\",\"slots\":1},{\"id\":\"B\",\"slots\":1}],\"tasks\":[{\"id\":\"T1\",\"first\":\"C\",\"eligible\":[\"A\",\"B\"]},{\"id\":\"T2\",\"first\":\"B\",\"eligible\":[\"A\",\"B\"]}]}},{\"json\":{\"reviewers\":[{\"id\":\"A\",\"slots\":1},{\"id\":\"B\",\"slots\":1}],\"tasks\":[{\"id\":\"T1\",\"first\":\"B\",\"eligible\":[\"A\",\"B\"]},{\"id\":\"T2\",\"first\":\"B\",\"eligible\":[\"A\",\"B\"]}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "737ef6a4-8149-54c6-bead-cea22e210774",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "c2fccfee-a0f8-5a7c-88ab-6231de927be2",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst text = v => typeof v === \"string\" && v.trim();\nif (!Array.isArray(x?.tasks) || !x.tasks.length || x.tasks.length > 200 || !Array.isArray(x.reviewers) ||\n    x.reviewers.length > 200) throw Error(\"Invalid reviewer packet\");\nconst slotOwners = [], known = new Set();\nfor (const row of x.reviewers) {\n  if (!row || !text(row.id) || known.has(row.id) || !Number.isSafeInteger(row.slots) || row.slots < 0 ||\n      row.slots > 800 - slotOwners.length) throw Error(\"Invalid or excessive reviewer capacity\");\n  known.add(row.id);\n  for (let slot = 0; slot < row.slots; slot++) slotOwners.push(row.id);\n}\nconst eligible = new Map();\nfor (const task of x.tasks) {\n  if (!task || ![task.id, task.first].every(text) || eligible.has(task.id) || !Array.isArray(task.eligible) ||\n      task.eligible.length > 200 || !task.eligible.every(id => known.has(id))) throw Error(\"Invalid task eligibility\");\n  const approved = new Set(task.eligible.filter(id => id !== task.first));\n  eligible.set(task.id, slotOwners.flatMap((id, index) => approved.has(id) ? [index] : []));\n}\nconst slotTasks = new Map();\nfunction place(id, visited) {\n  for (const slot of eligible.get(id)) {\n    if (visited.has(slot)) continue;\n    visited.add(slot);\n    if (!slotTasks.has(slot) || place(slotTasks.get(slot), visited)) {\n      slotTasks.set(slot, id);\n      return true;\n    }\n  }\n  return false;\n}\nfor (const id of eligible.keys()) place(id, new Set());\nconst assignments = [...slotTasks].map(([slot, id]) => ({ task: id, second: slotOwners[slot] }));\nconst matched = new Set(assignments.map(row => row.task));\nconst unmatched = [...eligible.keys()].filter(id => !matched.has(id));\nreturn { route: unmatched.length ? \"hold\" : \"review\", details: { assignments, unmatched } };\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-blind-label-rotation\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-blind-label-rotation\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "e4b5d93d-2af5-5fbd-8ec3-4df8f97beb8a",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Allocate independent second-label slots\nAn annotation scheduler supplies a preselected overlap batch and the remaining anonymous reviewer capacity for that batch.\n\n**Input.** tasks is a nonempty array up to 200 {id,first,eligible} rows. first is the code of the initial reviewer; eligible lists allowed anonymous second-review codes. reviewers is an array of {id,slots} with up to 800 open one-task slots in total. Supply remaining capacity after prior commitments, without identities or first labels.\n\n**Output.** Returns one proposed independent reviewer code per covered task and unmatched task IDs. Holds when the target overlap batch cannot be covered.\n\n**Human decision.** The annotation scheduler verifies actual availability and independence, then makes assignments separately.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "5637c766-a53c-52f6-99fe-e671737f7aeb",
+  "tags": []
+}

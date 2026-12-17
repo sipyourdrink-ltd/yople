@@ -1,0 +1,118 @@
+{
+  "id": "1a201534f5180457",
+  "name": "Yople | Compare bindery completion times",
+  "active": false,
+  "nodes": [
+    {
+      "id": "bf03e319-71d2-52c0-aaf5-f158d78bbccd",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "0590a138-560c-5b93-9b15-f0b73de58767",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"collationReady\":480,\"inspectionReady\":480,\"deadline\":520,\"jobs\":[{\"id\":\"A\",\"ready\":480,\"collate\":8,\"inspect\":15},{\"id\":\"B\",\"ready\":480,\"collate\":12,\"inspect\":6}],\"candidates\":[{\"id\":\"A-first\",\"order\":[\"A\",\"B\"]},{\"id\":\"B-first\",\"order\":[\"B\",\"A\"]}]}},{\"json\":{\"collationReady\":480,\"inspectionReady\":480,\"deadline\":505,\"jobs\":[{\"id\":\"A\",\"ready\":480,\"collate\":8,\"inspect\":15},{\"id\":\"B\",\"ready\":480,\"collate\":12,\"inspect\":6}],\"candidates\":[{\"id\":\"A-first\",\"order\":[\"A\",\"B\"]},{\"id\":\"B-first\",\"order\":[\"B\",\"A\"]}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "ede08433-38ea-582e-b3bb-28973555420b",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "0ba5c4d4-1aac-5dd0-98ba-c30b5ef936f9",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst time=n=>Number.isSafeInteger(n) && n>=0;\nconst key=s=>typeof s===\"string\" && s.trim().length>0;\nif (!x || ![x.collationReady,x.inspectionReady,x.deadline].every(time) || !Array.isArray(x.jobs) || !x.jobs.length || !Array.isArray(x.candidates) || !x.candidates.length) throw Error(\"Stations, jobs and candidate sequences required\");\nconst jobs=new Map(), seen=new Set(), schedules=[];\nfor (const j of x.jobs) {\n  if (!j || !key(j.id) || jobs.has(j.id) || !time(j.ready) || !time(j.collate) || !j.collate || !time(j.inspect) || !j.inspect) throw Error(\"Invalid or duplicate job\");\n  jobs.set(j.id,j);\n}\nfor (const c of x.candidates) {\n  if (!c || !key(c.id) || seen.has(c.id) || !Array.isArray(c.order) || c.order.length!==jobs.size || new Set(c.order).size!==jobs.size || c.order.some(id=>!jobs.has(id))) throw Error(\"Invalid candidate sequence\");\n  seen.add(c.id);\n  let collation=x.collationReady, inspection=x.inspectionReady;\n  const runs=[];\n  for (const id of c.order) {\n    const j=jobs.get(id);\n    const collateStart=Math.max(collation,j.ready);\n    collation=collateStart+j.collate;\n    const inspectStart=Math.max(inspection,collation);\n    inspection=inspectStart+j.inspect;\n    if (!time(inspection)) throw Error(\"Finish time overflow\");\n    runs.push({id,collateStart,collateFinish:collation,inspectStart,inspectFinish:inspection});\n  }\n  schedules.push({id:c.id,finish:inspection,margin:x.deadline-inspection,runs});\n}\nconst feasible=schedules.filter(s=>s.margin>=0);\nconst earliest=feasible.reduce((min,s)=>Math.min(min,s.finish),Infinity);\nreturn {route:feasible.length ? \"review\" : \"hold\",details:{schedules,best:feasible.filter(s=>s.finish===earliest).map(s=>s.id)}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-bindery-flow-order\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-bindery-flow-order\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "6500c88c-0810-55c7-86f6-fad9c306a184",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Compare bindery completion times\nA bindery dispatcher supplies the approved candidate orders and one shared operating window for collation and inspection.\n\n**Input.** collationReady, inspectionReady, deadline and each job ready are nonnegative safe integer minutes on one common timeline; jobs have unique id and positive integer collate and inspect durations; each candidate {id,order} is a sequence containing all job IDs once. Both stations process that sequence and buffered work may wait between stations.\n\n**Output.** Start and finish minutes at both stations by candidate order, with feasible orders and those that finish earliest. Hold if no proposed order meets the deadline.\n\n**Human decision.** The dispatcher checks the machine and staffing availability, verifies waiting buffer and job-ready times, and approves the preferred sequence.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "980c1343-6951-5de2-8401-84ca31843ae5",
+  "tags": []
+}

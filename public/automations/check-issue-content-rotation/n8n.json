@@ -1,0 +1,118 @@
+{
+  "id": "e060d397aba94359",
+  "name": "Yople | Flag editorial topics repeated too soon",
+  "active": false,
+  "nodes": [
+    {
+      "id": "1a7f3e12-36fb-508e-8338-9f02c12a1e20",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "9c8e1ace-55b7-59e8-bf20-de93a6547762",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"minimumGap\":3,\"issues\":[{\"id\":\"M01\",\"topics\":[\"street-trees\"]},{\"id\":\"M02\",\"topics\":[\"bus-maps\"]},{\"id\":\"M03\",\"topics\":[]},{\"id\":\"M04\",\"topics\":[\"street-trees\"]}]}},{\"json\":{\"minimumGap\":3,\"issues\":[{\"id\":\"M01\",\"topics\":[\"street-trees\"]},{\"id\":\"M02\",\"topics\":[\"bus-maps\"]},{\"id\":\"M03\",\"topics\":[\"street-trees\"]}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "141eb65d-55cf-5bb8-85db-76bae8a9fd39",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "6dec78f7-ce9f-5655-a9e6-e6a817eee366",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst key = value => typeof value === \"string\" && !!value.trim();\nif (!x || !Number.isSafeInteger(x.minimumGap) || x.minimumGap < 1 || x.minimumGap > 24 ||\n    !Array.isArray(x.issues) || !x.issues.length || x.issues.length > 500) throw new Error(\"Invalid issue plan\");\nconst ids = new Set();\nconst exceptions = [];\nfor (const [index, row] of x.issues.entries()) {\n    if (!row || !key(row.id) || ids.has(row.id) || !Array.isArray(row.topics) || row.topics.length > 30 ||\n        !row.topics.every(key) || new Set(row.topics).size !== row.topics.length) throw new Error(\"Invalid issue topics\");\n    ids.add(row.id);\n    const topics = new Set(row.topics);\n    const lookback = Math.max(0, index - x.minimumGap + 1);\n    for (let previous = lookback; previous < index; previous++) {\n        const earlier = x.issues[previous];\n        for (const topic of earlier.topics) {\n            if (topics.has(topic)) exceptions.push({topic, earlier: earlier.id, later: row.id, gap: index - previous});\n        }\n    }\n}\nreturn {route: exceptions.length ? \"hold\" : \"review\", details: {exceptions}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-issue-content-rotation\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-issue-content-rotation\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "0ae5cf05-e42a-5b41-b876-cdffe5743790",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Flag editorial topics repeated too soon\nAn editor freezes the consecutive planned and published issue list for a spacing check.\n\n**Input.** issues is a complete ordered array of up to 500 issue objects with unique id and up to 30 distinct topic strings per issue. minimumGap is an integer from 1 to 24 in issue positions. A topic in consecutive issues has gap 1.\n\n**Output.** Each earlier and later issue in a pair with a gap below the minimum, by exact topic and actual issue gap. Hold means at least one spacing exception awaits editorial review.\n\n**Human decision.** The issue editor verifies that the issue sequence is complete and decides whether repeated coverage has an approved reason.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "b941e4e7-5f33-550f-8590-11d8efb7ae5a",
+  "tags": []
+}

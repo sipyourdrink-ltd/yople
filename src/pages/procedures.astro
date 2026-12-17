@@ -1,0 +1,343 @@
+---
+import Layout from '../layouts/Layout.astro';
+import procedures from '../lib/procedures.json';
+
+const defaultProcedure = procedures.find(({ id }) => id === 'receive') ?? procedures[0];
+const catalog = defaultProcedure ? [
+  defaultProcedure,
+  ...procedures.filter(({ id }) => id !== defaultProcedure.id),
+].map(({ id, title, role, trigger, deliverable, assistant_scope, human_gate,
+         steps, acceptance, challenge, sources, tool }) => ({
+  id, title, role, trigger, deliverable, assistant_scope, human_gate,
+  steps, acceptance, challenge, tool,
+  sources: sources.flatMap(({ label, url }) => {
+    try {
+      const link = new URL(url);
+      const publicLink = ['https:', 'http:'].includes(link.protocol) && !link.username && !link.password;
+      return publicLink ? [{ label, url: link.href }] : [];
+    } catch {
+      return [];
+    }
+  }),
+})) : [];
+const first = catalog[0];
+const description = 'Find a procedure by task or role. Read the steps, check what a person needs to decide, and download a task brief for an assistant.';
+---
+<Layout title="Procedures" {description} kind="CollectionPage">
+  <header class="page-heading">
+    <h1>Procedures</h1>
+    <p>Follow the steps for a task, see what an assistant can prepare, and check what a person needs to decide.</p>
+  </header>
+  {first ? (
+    <div class="procedure-library">
+      <section class="browser" aria-label="Find a procedure" data-procedure-browser hidden>
+        <form role="search" aria-label="Procedures">
+          <label for="procedure-search">Search procedures</label>
+          <input type="search" id="procedure-search" placeholder="Title, role or keyword" autocomplete="off" aria-controls="procedure-results"/>
+        </form>
+        <p id="procedure-status" role="status"></p>
+        <ul id="procedure-results" class="results"></ul>
+        <nav class="pagination" aria-label="Result pages" hidden>
+          <button type="button" data-previous>Previous</button>
+          <button type="button" data-next>Next</button>
+        </nav>
+      </section>
+
+      <div class="reading-pane">
+        <noscript><p>Enable JavaScript to search and open other procedures.</p></noscript>
+        <div class="fragments" aria-hidden="true">
+          {catalog.map(({ id }) => <span id={id}></span>)}
+        </div>
+        <article id="procedure-detail" tabindex="-1" aria-labelledby="procedure-title" data-procedure-id={first.id}>
+          <header class="article-heading">
+            <p class="role" data-field="role">{first.role}</p>
+            <h2 id="procedure-title" data-field="title">{first.title}</h2>
+          </header>
+          <dl class="overview">
+            <div><dt>When to use it</dt><dd data-field="trigger">{first.trigger}</dd></div>
+            <div><dt>Deliverable</dt><dd data-field="deliverable">{first.deliverable}</dd></div>
+            <div><dt>Assistant scope</dt><dd data-field="assistant_scope">{first.assistant_scope}</dd></div>
+            <div><dt>Human decision</dt><dd data-field="human_gate">{first.human_gate}</dd></div>
+          </dl>
+          <section class="article-section">
+            <h3>Steps</h3>
+            <ol data-steps>{first.steps.map(step => <li>{step}</li>)}</ol>
+          </section>
+          <section class="article-section">
+            <h3>Challenge</h3>
+            <p data-field="challenge">{first.challenge}</p>
+          </section>
+          <section class="article-section">
+            <h3>Acceptance criteria</h3>
+            <p data-field="acceptance">{first.acceptance}</p>
+          </section>
+          <section class="article-section" data-references hidden={!first.sources.length}>
+            <h3>References</h3>
+            <ul data-sources>{first.sources.map(({ label, url }) => <li><a href={url}>{label}</a></li>)}</ul>
+          </section>
+          <div class="article-actions">
+            <a data-automation hidden={!first.tool} href={first.tool ? '/automations#' + encodeURIComponent(first.id) : undefined}>Open workflow calculation</a>
+            <button data-brief type="button" hidden>Download task brief (JSON)</button>
+          </div>
+        </article>
+      </div>
+      <template id="procedure-catalog">{JSON.stringify(catalog)}</template>
+    </div>
+  ) : <p>No procedures are available.</p>}
+</Layout>
+
+<script>
+  import type catalogShape from '../lib/procedures.json';
+
+  type Procedure = typeof catalogShape[number];
+
+  const data = document.querySelector<HTMLTemplateElement>('#procedure-catalog');
+  if (data?.content.textContent) {
+    const catalog: Procedure[] = JSON.parse(data.content.textContent);
+    const byId = new Map(catalog.map(procedure => [procedure.id, procedure]));
+    const searchable = catalog.map(procedure => ({
+      procedure,
+      text: [
+        procedure.id, procedure.id.replaceAll('-', ' '), procedure.title, procedure.role,
+        procedure.trigger, procedure.deliverable, procedure.assistant_scope, procedure.human_gate,
+        ...procedure.steps, procedure.acceptance, procedure.challenge,
+      ].join(' ').toLowerCase(),
+    }));
+
+    const browser = document.querySelector<HTMLElement>('[data-procedure-browser]')!;
+    const search = browser.querySelector<HTMLInputElement>('#procedure-search')!;
+    const status = browser.querySelector<HTMLElement>('#procedure-status')!;
+    const results = browser.querySelector<HTMLUListElement>('#procedure-results')!;
+    const pagination = browser.querySelector<HTMLElement>('.pagination')!;
+    const previous = browser.querySelector<HTMLButtonElement>('[data-previous]')!;
+    const next = browser.querySelector<HTMLButtonElement>('[data-next]')!;
+    const article = document.querySelector<HTMLElement>('#procedure-detail')!;
+    const fields = Array.from(article.querySelectorAll<HTMLElement>('[data-field]'));
+    const steps = article.querySelector<HTMLOListElement>('[data-steps]')!;
+    const references = article.querySelector<HTMLElement>('[data-references]')!;
+    const sources = article.querySelector<HTMLUListElement>('[data-sources]')!;
+    const automation = article.querySelector<HTMLAnchorElement>('[data-automation]')!;
+    const brief = article.querySelector<HTMLButtonElement>('[data-brief]')!;
+
+    const pageSize = 8;
+    let selected = catalog[0];
+    let page = 0;
+
+    function fragment(id: string) {
+      return '#' + encodeURIComponent(id);
+    }
+
+    function selectedFromHash() {
+      try {
+        return byId.get(decodeURIComponent(location.hash.slice(1)));
+      } catch {
+        return undefined;
+      }
+    }
+
+    function listItem(content: string | Node) {
+      const row = document.createElement('li');
+      row.append(content);
+      return row;
+    }
+
+    function updateSelectionInResults() {
+      for (const link of results.querySelectorAll<HTMLAnchorElement>('a')) {
+        if (link.hash === fragment(selected.id)) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }
+
+    function renderResults() {
+      const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      const matches = searchable.filter(({ text }) => terms.every(term => text.includes(term)));
+      const start = page * pageSize;
+      results.replaceChildren(...matches.slice(start, start + pageSize).map(({ procedure }) => {
+        const link = document.createElement('a');
+        const title = document.createElement('span');
+        const role = document.createElement('small');
+        link.href = fragment(procedure.id);
+        title.textContent = procedure.title;
+        role.textContent = procedure.role;
+        link.append(title, role);
+        return listItem(link);
+      }));
+      updateSelectionInResults();
+      status.textContent = matches.length
+        ? `${start + 1}–${Math.min(start + pageSize, matches.length)} of ${matches.length} ${matches.length === 1 ? 'procedure' : 'procedures'}`
+        : 'No procedures match your search.';
+      pagination.hidden = matches.length <= pageSize;
+      previous.disabled = page === 0;
+      next.disabled = start + pageSize >= matches.length;
+    }
+
+    function selectProcedure(procedure: Procedure) {
+      if (procedure.id === selected.id) return;
+      selected = procedure;
+      article.dataset.procedureId = procedure.id;
+      for (const field of fields) {
+        const key = field.dataset.field as 'role' | 'title' | 'trigger' | 'deliverable' | 'assistant_scope' | 'human_gate' | 'challenge' | 'acceptance';
+        field.textContent = procedure[key];
+      }
+      steps.replaceChildren(...procedure.steps.map(listItem));
+      sources.replaceChildren(...procedure.sources.map(({ label, url }) => {
+        const link = document.createElement('a');
+        link.textContent = label;
+        link.href = url;
+        return listItem(link);
+      }));
+      references.hidden = !procedure.sources.length;
+      automation.hidden = !procedure.tool;
+      if (procedure.tool) automation.href = '/automations' + fragment(procedure.id);
+      else automation.removeAttribute('href');
+      updateSelectionInResults();
+    }
+
+    function showHash() {
+      const target = selectedFromHash();
+      selectProcedure(target ?? catalog[0]);
+      if (target) article.scrollIntoView();
+    }
+
+    search.form?.addEventListener('submit', event => event.preventDefault());
+    search.addEventListener('input', () => {
+      page = 0;
+      renderResults();
+    });
+    for (const [button, other, delta] of [[previous, next, -1], [next, previous, 1]] as const) {
+      button.addEventListener('click', () => {
+        page += delta;
+        renderResults();
+        if (button.disabled) other.focus();
+      });
+    }
+
+    results.addEventListener('click', event => {
+      const link = (event.target as Element).closest<HTMLAnchorElement>('a');
+      if (!link || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+      showHash();
+      article.focus({ preventScroll: true });
+    });
+    window.addEventListener('hashchange', showHash);
+
+    brief.addEventListener('click', () => {
+      const hash = fragment(selected.id);
+      const documentData = {
+        ...selected,
+        authorized: false,
+        procedure_url: 'https://yople.org/procedures' + hash,
+        ...(selected.tool ? { automation_url: 'https://yople.org/automations' + hash } : {}),
+      };
+      const url = URL.createObjectURL(new Blob([JSON.stringify(documentData, null, 2) + '\n'], {
+        type: 'application/json',
+      }));
+      const download = document.createElement('a');
+      download.href = url;
+      download.download = 'yople-' + selected.id + '-brief.json';
+      download.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    renderResults();
+    browser.hidden = false;
+    brief.hidden = false;
+    showHash();
+  }
+</script>
+
+<style>
+  [hidden] { display: none !important; }
+
+  .page-heading {
+    padding: clamp(2.4rem, 6vw, 4.6rem) 0 1.65rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .page-heading h1 { margin-bottom: .65rem; }
+  .page-heading p { color: var(--muted); max-width: 58ch; margin-bottom: 0; }
+
+  .procedure-library { display: grid; gap: 1.4rem; padding-top: 1.4rem; align-items: start; }
+  .browser, .reading-pane { min-width: 0; }
+  .browser label { display: block; font-weight: 650; font-size: .925rem; }
+  .browser input {
+    display: block;
+    width: 100%;
+    padding: .68rem .78rem;
+    margin-top: .4rem;
+    border: 1px solid var(--field-border);
+    border-radius: .3rem;
+    background: var(--paper);
+  }
+  #procedure-status { font-size: .87rem; color: var(--muted); margin: .7rem 0; min-height: 1.4em; }
+  .results { list-style: none; padding: 0; margin: 0; }
+  .results :global(li) { border-top: 1px solid var(--line); }
+  .results :global(li:last-child) { border-bottom: 1px solid var(--line); }
+  .results :global(a) {
+    display: block;
+    padding: .55rem .7rem;
+    border-inline-start: 3px solid transparent;
+    color: var(--ink);
+    line-height: 1.33;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .results :global(a:hover) { color: var(--accent); text-decoration: underline; }
+  .results :global(a[aria-current]) { border-color: var(--accent); background: var(--wash); font-weight: 650; }
+  .results :global(small) { display: block; margin-top: .2rem; color: var(--muted); font-size: .79rem; font-weight: 450; }
+
+  .pagination, .article-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+  .pagination { margin-top: .8rem; }
+  .pagination button, [data-brief] {
+    padding: .5rem .76rem;
+    border: 1px solid var(--field-border);
+    border-radius: .3rem;
+    background: var(--paper);
+    font-size: .875rem;
+    font-weight: 600;
+  }
+  .pagination button:hover:not(:disabled) { background: var(--wash); }
+  .pagination button:disabled { opacity: .55; cursor: default; }
+
+  .fragments { position: relative; height: 0; }
+  .fragments span { position: absolute; inset-block-start: 0; scroll-margin-top: 1rem; }
+  article {
+    scroll-margin-top: 1rem;
+    padding: clamp(1.1rem, 3.5vw, 2.25rem);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
+    overflow-wrap: anywhere;
+  }
+  .article-heading h2 { font-size: clamp(1.9rem, 4vw, 3rem); margin: 0; }
+  .role { margin: 0 0 .45rem; font-size: .9rem; font-weight: 650; color: var(--accent); }
+  .overview {
+    display: grid;
+    gap: .85rem 1.3rem;
+    background: var(--wash);
+    padding: 1rem;
+    margin: 1.25rem 0 1.6rem;
+  }
+  dt { font-weight: 650; font-size: .86rem; margin-bottom: .2rem; }
+  dd { margin: 0; }
+  .article-section { margin-top: 1.35rem; }
+  .article-section h3 { font-size: 1.48rem; margin-bottom: .6rem; }
+  .article-section p, .article-section ol, .article-section ul { margin: 0; }
+  .article-section ol, .article-section ul { padding-inline-start: 1.4rem; }
+  .article-section :global(li + li) { margin-top: .45rem; }
+  .article-actions { margin-top: 1.5rem; align-items: center; }
+  [data-brief] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  [data-brief]:hover { background: var(--accent); border-color: var(--accent); }
+
+  @media (min-width: 630px) {
+    .overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 830px) {
+    .procedure-library { grid-template-columns: minmax(13rem, 1fr) minmax(0, 2.6fr); gap: 1.7rem; }
+    .browser[hidden] + .reading-pane { grid-column: 1 / -1; max-width: 780px; }
+  }
+  @media print {
+    .browser, .article-actions { display: none; }
+    .procedure-library { display: block; }
+    article { border: 0; padding: 0; }
+  }
+</style>

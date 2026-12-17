@@ -1,0 +1,118 @@
+{
+  "id": "68783ead9e8cc3a3",
+  "name": "Yople | Rebuild a frozen pivot total",
+  "active": false,
+  "nodes": [
+    {
+      "id": "6c9849d9-5b8d-5f09-8881-78f2026fb58d",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "09c2a7c0-a5aa-54c7-923f-789e209b601c",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"includedStatuses\":[\"posted\"],\"details\":[{\"id\":\"L1\",\"group\":\"north\",\"status\":\"posted\",\"units\":23},{\"id\":\"L2\",\"group\":\"north\",\"status\":\"posted\",\"units\":-4},{\"id\":\"L3\",\"group\":\"west\",\"status\":\"pending\",\"units\":11}],\"cached\":[{\"group\":\"north\",\"units\":19}]}},{\"json\":{\"includedStatuses\":[\"posted\"],\"details\":[{\"id\":\"L1\",\"group\":\"north\",\"status\":\"posted\",\"units\":23},{\"id\":\"L2\",\"group\":\"north\",\"status\":\"posted\",\"units\":-4}],\"cached\":[{\"group\":\"north\",\"units\":23}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "36b2bde1-3d5d-5ff2-9d7b-53290d2cc151",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "71b8496c-cf72-58f0-8587-e36684890094",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst key = value => typeof value === \"string\" && !!value.trim();\nif (!x || !Array.isArray(x.details) || !Array.isArray(x.cached) ||\n    !Array.isArray(x.includedStatuses) || !x.includedStatuses.length || !x.includedStatuses.every(key) ||\n    new Set(x.includedStatuses).size !== x.includedStatuses.length) throw new Error(\"Invalid pivot packet\");\nconst allowed = new Set(x.includedStatuses);\nconst seen = new Set();\nconst source = new Map();\nfor (const row of x.details) {\n    if (!row || ![row.id, row.group, row.status].every(key) || seen.has(row.id) ||\n        !Number.isSafeInteger(row.units)) throw new Error(\"Invalid detail row\");\n    seen.add(row.id);\n    if (!allowed.has(row.status)) continue;\n    const total = (source.get(row.group) || 0) + row.units;\n    if (!Number.isSafeInteger(total)) throw new Error(\"Source total out of range\");\n    source.set(row.group, total);\n}\nconst cached = new Map();\nfor (const row of x.cached) {\n    if (!row || !key(row.group) || cached.has(row.group) || !Number.isSafeInteger(row.units)) throw new Error(\"Invalid cached total\");\n    cached.set(row.group, row.units);\n}\nconst groups = [...new Set([...source.keys(), ...cached.keys()])].sort().map(group => {\n    const current = source.get(group) ?? null;\n    const prior = cached.get(group) ?? null;\n    const delta = (current ?? 0) - (prior ?? 0);\n    if (!Number.isSafeInteger(delta)) throw new Error(\"Delta out of range\");\n    return {group, current, cached: prior, delta};\n});\nreturn {route: groups.some(g => g.current !== g.cached) ? \"hold\" : \"review\", details: {groups}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-sheet-pivot-snapshot\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-sheet-pivot-snapshot\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "0670c580-7c3c-5106-94bf-88561aaaf0f0",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Rebuild a frozen pivot total\nA workbook reviewer supplies the cached pivot export, its frozen current detail rows and the exact status filter.\n\n**Input.** includedStatuses is a nonempty distinct string list. details contain unique id, group, status and signed integer units of the same measure. cached contains unique group and signed integer units. Each source group is present when at least one detail row passes the filter, including a net-zero group.\n\n**Output.** Cached and reconstructed units by group, signed delta and added or missing groups. Hold means a displayed total or group differs from the reconstructed pivot.\n\n**Human decision.** The workbook reviewer verifies the frozen source and grouping and confirms the active filter before considering refresh.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "5e5db3d9-fc8d-54ee-8ab3-b9053dd1a7bf",
+  "tags": []
+}

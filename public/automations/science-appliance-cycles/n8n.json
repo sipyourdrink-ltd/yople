@@ -1,0 +1,118 @@
+{
+  "id": "5933abe9a46ffe2f",
+  "name": "Yople | Integrate metered power within a maximum hold",
+  "active": false,
+  "nodes": [
+    {
+      "id": "67d630d2-22c8-5f5f-b573-a7a2652fc00e",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "0329b8ec-43c9-5871-a515-977a2a093c0d",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"startMs\":0,\"endMs\":120000,\"maxHoldMs\":60000,\"readings\":[{\"ms\":0,\"watts\":750},{\"ms\":60000,\"watts\":360}]}},{\"json\":{\"startMs\":0,\"endMs\":180000,\"maxHoldMs\":60000,\"readings\":[{\"ms\":0,\"watts\":750},{\"ms\":120000,\"watts\":360}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "081720bc-851f-5ba7-964c-de7d20e3caf3",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "76f128fa-7ca3-55c7-9741-687636fe3a83",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x) {\n  if (!x || !Number.isSafeInteger(x.startMs) || !Number.isSafeInteger(x.endMs) || !Number.isSafeInteger(x.endMs-x.startMs) || x.endMs <= x.startMs || !Number.isSafeInteger(x.maxHoldMs) || x.maxHoldMs <= 0 || !Array.isArray(x.readings) || !x.readings.length) throw Error(\"Invalid cycle or hold interval\");\n  let previous = -Infinity;\n  for (const r of x.readings) {\n    if (!r || !Number.isSafeInteger(r.ms) || !Number.isSafeInteger(r.ms + x.maxHoldMs) || r.ms <= previous || !Number.isFinite(r.watts) || r.watts < 0) throw Error(\"Invalid or unordered reading\");\n    previous = r.ms;\n  }\n  let wh = 0, coveredMs = 0;\n  for (let i=0;i<x.readings.length;i++) {\n    const r = x.readings[i];\n    const first = Math.max(x.startMs,r.ms);\n    const last = Math.min(x.endMs,r.ms+x.maxHoldMs,x.readings[i+1]?.ms ?? x.endMs);\n    const elapsed = Math.max(0,last-first);\n    coveredMs += elapsed;\n    wh += r.watts * (elapsed/3600000);\n  }\n  if (!Number.isFinite(wh)) throw Error(\"Energy sum overflow\");\n  const uncoveredMs = x.endMs-x.startMs-coveredMs;\n  return {route: uncoveredMs ? \"hold\" : \"review\", details:{wattHours:wh,coveredMs,uncoveredMs}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"science-appliance-cycles\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"science-appliance-cycles\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "3931f741-a1c9-52de-98a0-6bcb0b5d3bf9",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Integrate metered power within a maximum hold\nFacilities supplies clock-aligned verified readings for the half-open evaluation interval of one cycle.\n\n**Input.** startMs and endMs are safe integer epoch milliseconds; maxHoldMs is a positive safe integer; readings is a nonempty chronologically sorted array of {ms, watts}, watts nonnegative finite, whose value is valid at most maxHoldMs after ms.\n\n**Output.** Integrated watt-hours, verified coverage and uncovered duration in milliseconds.\n\n**Human decision.** Facilities staff confirm meter attribution, transition rules and which operating cycles are comparable.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "c8383afb-b776-502d-a14c-a0942cdeb791",
+  "tags": []
+}

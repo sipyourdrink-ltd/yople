@@ -1,0 +1,118 @@
+{
+  "id": "dcc801dcdca2766c",
+  "name": "Yople | Compute chance-adjusted rubric agreement",
+  "active": false,
+  "nodes": [
+    {
+      "id": "504493f9-5f04-54a7-a9ef-297fc39bec5f",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "80659c13-82b7-536f-8f4f-d6c16b5ea061",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"minKappa\":0.4,\"pairs\":[{\"criterion\":\"routing\",\"a\":\"yes\",\"b\":\"yes\"},{\"criterion\":\"routing\",\"a\":\"yes\",\"b\":\"no\"},{\"criterion\":\"routing\",\"a\":\"no\",\"b\":\"no\"},{\"criterion\":\"routing\",\"a\":\"no\",\"b\":\"no\"}]}},{\"json\":{\"minKappa\":0.4,\"pairs\":[{\"criterion\":\"routing\",\"a\":\"yes\",\"b\":\"yes\"},{\"criterion\":\"routing\",\"a\":\"yes\",\"b\":\"yes\"}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "26a58834-0c06-58a8-9644-5482d88131fc",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "a7bb784b-3d2e-57ee-b280-5ddcb3f75df8",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst text = v => typeof v === \"string\" && v.trim();\nif (!Array.isArray(x?.pairs) || !x.pairs.length || x.pairs.length > 20000 ||\n    !Number.isFinite(x.minKappa) || x.minKappa < -1 || x.minKappa > 1) throw Error(\"Invalid agreement packet\");\nconst byCriterion = new Map();\nfor (const row of x.pairs) {\n  if (!row || ![row.criterion, row.a, row.b].every(text)) throw Error(\"Invalid rubric pair\");\n  const group = byCriterion.get(row.criterion) || { n: 0, matches: 0, a: new Map(), b: new Map() };\n  group.n++;\n  if (row.a === row.b) group.matches++;\n  group.a.set(row.a, (group.a.get(row.a) || 0) + 1);\n  group.b.set(row.b, (group.b.get(row.b) || 0) + 1);\n  byCriterion.set(row.criterion, group);\n}\nconst criteria = [];\nfor (const [criterion, group] of byCriterion) {\n  const { n, matches, a, b } = group;\n  const chance = [...a].reduce((sum, [label, count]) => sum + count * (b.get(label) || 0), 0);\n  const denominator = n * n - chance;\n  const kappa = denominator ? (n * matches - chance) / denominator : null;\n  criteria.push({ criterion, pairs: n, matches, observed: matches / n, expected: chance / (n * n), kappa,\n    issue: kappa === null ? \"Undefined single-category agreement\" : kappa < x.minKappa ? \"Below the approved threshold\" : null });\n}\nreturn { route: criteria.some(row => row.issue) ? \"hold\" : \"review\", details: { criteria } };\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-judge-kappa-audit\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-judge-kappa-audit\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "3720f89e-dbe4-5a9f-a963-dec23c2b5a01",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Compute chance-adjusted rubric agreement\nAn annotation auditor receives one batch of paired categorical rubric outcomes keyed by criterion.\n\n**Input.** pairs is a nonempty array up to 20000 rows with criterion and a and b as nonempty label strings. Each row is one independently paired observation and categories are identical across graders. minKappa is an approved finite threshold from -1 to 1.\n\n**Output.** Returns counts, observed and expected agreement, and unweighted Cohen's kappa per criterion. Holds undefined values and values below the supplied threshold.\n\n**Human decision.** The annotation auditor verifies the pairing unit, label equivalence and marginal totals before interpreting agreement.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "01c54f0b-4ba8-59eb-bb72-a622074930f1",
+  "tags": []
+}

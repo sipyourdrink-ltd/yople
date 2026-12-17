@@ -1,0 +1,118 @@
+{
+  "id": "b9a100e695a33fb9",
+  "name": "Yople | Prioritize overdue inventory attestations",
+  "active": false,
+  "nodes": [
+    {
+      "id": "b80adf52-0990-5b44-97c9-a4e811138196",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "58aa92d9-ce5f-51a8-8cff-40fd10ffa038",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"asOfDay\":120,\"cadence\":[{\"tier\":\"standard\",\"days\":30}],\"entries\":[{\"id\":\"I1\",\"tier\":\"standard\",\"lastDay\":90},{\"id\":\"I2\",\"tier\":\"standard\",\"lastDay\":103}]}},{\"json\":{\"asOfDay\":120,\"cadence\":[{\"tier\":\"standard\",\"days\":30}],\"entries\":[{\"id\":\"I1\",\"tier\":\"standard\",\"lastDay\":89},{\"id\":\"I2\",\"tier\":\"standard\",\"lastDay\":null}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "619845e4-f299-5fb3-a138-a2c60931d338",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "f6947bd7-0ee5-5965-a740-c9ef649563d3",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst text = v => typeof v === \"string\" && v.trim();\nconst day = v => Number.isSafeInteger(v) && v >= 0;\nif (!day(x?.asOfDay) || !Array.isArray(x.cadence) || !x.cadence.length || x.cadence.length > 1000 ||\n    !Array.isArray(x.entries) || !x.entries.length || x.entries.length > 10000) throw Error(\"Invalid attestation packet\");\nconst cadence = new Map(), used = new Set(), due = [], upcoming = [], missing = [];\nfor (const row of x.cadence) {\n  if (!row || !text(row.tier) || cadence.has(row.tier) || !day(row.days) || !row.days) throw Error(\"Invalid approved cadence\");\n  cadence.set(row.tier, row.days);\n}\nfor (const row of x.entries) {\n  if (!row || ![row.id, row.tier].every(text) || used.has(row.id) || !(row.lastDay === null || day(row.lastDay))) throw Error(\"Invalid inventory entry\");\n  used.add(row.id);\n  const days = cadence.get(row.tier);\n  if (!days || row.lastDay === null || row.lastDay > x.asOfDay) {\n    missing.push({ id: row.id, reason: !days ? \"No approved tier cadence\" : row.lastDay === null ? \"Missing attestation\" : \"Attestation after cutoff\" });\n    continue;\n  }\n  const dueDay = row.lastDay + days;\n  if (!day(dueDay)) throw Error(\"Due date out of range\");\n  if (dueDay <= x.asOfDay) due.push({ id: row.id, dueDay, overdueDays: x.asOfDay - dueDay });\n  else upcoming.push({ id: row.id, dueDay });\n}\ndue.sort((a, b) => b.overdueDays - a.overdueDays);\nreturn { route: missing.length || due.some(row => row.overdueDays > 0) ? \"hold\" : \"review\", details: { due, upcoming, missing } };\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-inventory-attestation-sample\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-inventory-attestation-sample\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "d5027921-fa7d-52a8-b132-b5a8989672c0",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Prioritize overdue inventory attestations\nA register custodian supplies a dated service list and approved review cadence by tier.\n\n**Input.** asOfDay and lastDay are nonnegative safe integer calendar day numbers on the same agreed day scale. cadence is an array of unique {tier,days} values with positive integer days; entries is a nonempty array up to 10000 {id,tier,lastDay}, with null for an unconfirmed attestation.\n\n**Output.** Returns due, overdue and future entries and questions about absent evidence or cadence. Holds any overdue, future-dated or unsupported entry.\n\n**Human decision.** The register custodian matches dates and tiers to the signed review register and chooses whom to contact separately.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "748fd92e-807b-530f-b151-a20a09da7046",
+  "tags": []
+}

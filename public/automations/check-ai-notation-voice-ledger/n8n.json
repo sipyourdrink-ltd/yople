@@ -1,0 +1,118 @@
+{
+  "id": "d12620aa63e135c1",
+  "name": "Yople | Reconcile score length within each voice",
+  "active": false,
+  "nodes": [
+    {
+      "id": "bada35cd-f2e9-529b-a9f6-055742226236",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "95a846db-e272-5786-bf84-1f4e7ae5e237",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"bars\":[{\"id\":\"17\",\"ticks\":8,\"voices\":[\"top\",\"bottom\"]}],\"events\":[{\"id\":\"a\",\"bar\":\"17\",\"voice\":\"top\",\"start\":0,\"ticks\":4},{\"id\":\"b\",\"bar\":\"17\",\"voice\":\"top\",\"start\":4,\"ticks\":4},{\"id\":\"c\",\"bar\":\"17\",\"voice\":\"bottom\",\"start\":0,\"ticks\":8}]}},{\"json\":{\"bars\":[{\"id\":\"17\",\"ticks\":8,\"voices\":[\"top\",\"bottom\"]}],\"events\":[{\"id\":\"a\",\"bar\":\"17\",\"voice\":\"top\",\"start\":0,\"ticks\":7},{\"id\":\"b\",\"bar\":\"17\",\"voice\":\"bottom\",\"start\":0,\"ticks\":9}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "59272fa7-e0a8-5abe-9724-264d204c3f77",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "a5dabec9-ebc6-5290-9e18-0db95e604f57",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst key=s=>typeof s===\"string\" && s.trim().length>0;\nconst ticks=n=>Number.isSafeInteger(n) && n>=0;\nif (!x || !Array.isArray(x.bars) || !x.bars.length || !Array.isArray(x.events)) throw Error(\"Declared bars and score events required\");\nconst bars=new Map(), seen=new Set();\nfor (const b of x.bars) {\n  if (!b || !key(b.id) || bars.has(b.id) || !ticks(b.ticks) || !b.ticks || !Array.isArray(b.voices) || !b.voices.length || b.voices.some(v=>!key(v)) || new Set(b.voices).size!==b.voices.length) throw Error(\"Invalid bar or voice definition\");\n  bars.set(b.id,{ticks:b.ticks,voices:new Map(b.voices.map(v=>[v,[]]))});\n}\nfor (const e of x.events) {\n  if (!e || !key(e.id) || seen.has(e.id) || !bars.get(e.bar)?.voices.has(e.voice) || !ticks(e.start) || !ticks(e.ticks) || !e.ticks || !ticks(e.start+e.ticks)) throw Error(\"Invalid score event\");\n  seen.add(e.id);\n  bars.get(e.bar).voices.get(e.voice).push(e);\n}\nconst ledger=[];\nfor (const [bar,b] of bars) for (const [voice,events] of b.voices) {\n  events.sort((a,z)=>a.start-z.start);\n  let end=0, writtenTicks=0;\n  const gaps=[], overlaps=[], outside=[];\n  for (const e of events) {\n    const finish=e.start+e.ticks;\n    writtenTicks+=e.ticks;\n    if (e.start>end && end<b.ticks) gaps.push([end,Math.min(e.start,b.ticks)]);\n    if (e.start<end) overlaps.push(e.id);\n    if (finish>b.ticks) outside.push(e.id);\n    end=Math.max(end,finish);\n  }\n  if (!ticks(writtenTicks)) throw Error(\"Total duration overflow\");\n  if (end<b.ticks) gaps.push([end,b.ticks]);\n  ledger.push({bar,voice,expectedTicks:b.ticks,writtenTicks,gaps,overlaps,outside});\n}\nreturn {route:ledger.some(r=>r.gaps.length || r.overlaps.length || r.outside.length) ? \"hold\" : \"review\",details:{ledger}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-notation-voice-ledger\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-notation-voice-ledger\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "43cc9d05-7e94-56d2-8a25-e4ebd2b5303d",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Reconcile score length within each voice\nA music editor supplies an encoded score extract with approved bar lengths and independent onset-duration events for each subject voice.\n\n**Input.** bars contains unique {id,ticks,voices}; ticks is a positive integer declared duration including any approved pickup and voices are distinct required voice IDs. events contains distinct {id,bar,voice,start,ticks} with ticks in the same resolution and bar-local nonnegative onset. Chord tones use one duration event and ties split at bar boundaries.\n\n**Output.** Separate covered-event durations and gap or overlap exceptions by bar and voice. Hold if any voice does not span its declared bar exactly without conflict.\n\n**Human decision.** The score editor verifies meter and pickup lengths, confirms the encoding groups chord tones correctly and examines each voice exception before proofing.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "42decf5e-2d57-5888-9d9e-9d7cf982f722",
+  "tags": []
+}

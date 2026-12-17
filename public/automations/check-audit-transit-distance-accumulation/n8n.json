@@ -1,0 +1,118 @@
+{
+  "id": "40360971a1982e19",
+  "name": "Yople | Locate cumulative route distance drift",
+  "active": false,
+  "nodes": [
+    {
+      "id": "7303264d-6bc4-5d43-b5b0-3896522037a9",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "f8e6316c-110c-5e9c-9b83-8377368a1a83",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"originMm\":0,\"toleranceMm\":500,\"segments\":[{\"marker\":\"S1\",\"lengthMm\":320000,\"declaredMm\":320000},{\"marker\":\"S2\",\"lengthMm\":180000,\"declaredMm\":500000}]}},{\"json\":{\"originMm\":0,\"toleranceMm\":500,\"segments\":[{\"marker\":\"S1\",\"lengthMm\":320000,\"declaredMm\":320000},{\"marker\":\"S2\",\"lengthMm\":180000,\"declaredMm\":507000}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "0a6a04de-1e52-5857-a868-a5a9e0fd6aa7",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "843b0fde-c1ae-5823-8141-c67043a33fef",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst mm=n=>Number.isSafeInteger(n)&&n>=0;\nif (!x || ![x.originMm,x.toleranceMm].every(mm) || !Array.isArray(x.segments) || !x.segments.length) throw Error(\"Invalid shape packet\");\nlet expected=x.originMm, previous=x.originMm;\nconst ids=new Set(), rows=[], issues=[];\nfor (const s of x.segments) {\n  if (!s || typeof s.marker!==\"string\" || !s.marker.trim() || ids.has(s.marker) || ![s.lengthMm,s.declaredMm].every(mm)) throw Error(\"Invalid segment\");\n  ids.add(s.marker);\n  expected+=s.lengthMm;\n  if (!mm(expected)) throw Error(\"Distance exceeds safe precision\");\n  const drift=s.declaredMm-expected;\n  if (Math.abs(drift)>x.toleranceMm || s.declaredMm<previous) issues.push({marker:s.marker,driftMetres:drift/1000,decreasing:s.declaredMm<previous});\n  rows.push({marker:s.marker,expectedMm:expected,declaredMm:s.declaredMm,driftMetres:drift/1000});\n  previous=s.declaredMm;\n}\nreturn {route:issues.length?\"hold\":\"review\",details:{firstDisputed:issues.length?issues[0].marker:null,rows,issues}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-audit-transit-distance-accumulation\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-audit-transit-distance-accumulation\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "adc3cfef-2914-5ba5-b8c8-2c38d4cd563e",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Locate cumulative route distance drift\nOne approved route-shape revision supplies vetted segment distances and declared marker offsets in route order.\n\n**Input.** originMm and toleranceMm are nonnegative integer millimetres. segments is a nonempty array of {marker,lengthMm,declaredMm}; marker is a unique ID, and distances are nonnegative integer millimetres. Each marker ends the corresponding segment.\n\n**Output.** Expected and declared endpoint positions, signed drift in metres and the first marker beyond tolerance. Hold on any excessive drift or decreasing declared offsets.\n\n**Human decision.** The schedule planner verifies route direction, marker order and segment units and resolves the first unsupported offset before using the shape.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "6cd7e1f9-1120-5a23-887e-99aaef264820",
+  "tags": []
+}

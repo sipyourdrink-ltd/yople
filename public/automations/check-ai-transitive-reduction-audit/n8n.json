@@ -1,0 +1,118 @@
+{
+  "id": "a78a1df9ea166b73",
+  "name": "Yople | Check category reachability after proposed edge removal",
+  "active": false,
+  "nodes": [
+    {
+      "id": "0181b29d-19ba-5519-9fbb-da6affa37825",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "374143c0-ae7a-574f-bb7f-b3bdb22b3fcb",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"categories\":[\"oral-history\",\"interview\",\"recording\"],\"edges\":[{\"child\":\"oral-history\",\"parent\":\"interview\",\"annotated\":false},{\"child\":\"interview\",\"parent\":\"recording\",\"annotated\":false},{\"child\":\"oral-history\",\"parent\":\"recording\",\"annotated\":false}],\"remove\":[{\"child\":\"oral-history\",\"parent\":\"recording\"}]}},{\"json\":{\"categories\":[\"oral-history\",\"interview\",\"recording\"],\"edges\":[{\"child\":\"oral-history\",\"parent\":\"interview\",\"annotated\":true},{\"child\":\"interview\",\"parent\":\"recording\",\"annotated\":false},{\"child\":\"oral-history\",\"parent\":\"recording\",\"annotated\":false}],\"remove\":[{\"child\":\"oral-history\",\"parent\":\"interview\"}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "2c454ce8-10d5-5ed4-9536-61a1f9af4ee5",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "36bd72f2-02d1-5172-b25e-4d2a9cd980a7",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst text = v => typeof v === \"string\" && v.trim().length>0;\nif (!x || !Array.isArray(x.categories) || !x.categories.length || x.categories.length>150 ||\n    !x.categories.every(text) || !Array.isArray(x.edges) || x.edges.length>1200 ||\n    !Array.isArray(x.remove) || !x.remove.length || x.remove.length>1200)\n  throw Error(\"Invalid reachability packet\");\nconst nodes = new Set(x.categories);\nif (nodes.size!==x.categories.length) throw Error(\"Duplicate category\");\nconst edges = new Map(), removed = new Set(), absent = [], annotated = [];\nconst key = r => JSON.stringify([r.child,r.parent]);\nfor (const e of x.edges) {\n  if (!e || !nodes.has(e.child) || !nodes.has(e.parent) || typeof e.annotated!==\"boolean\" || edges.has(key(e)))\n    throw Error(\"Invalid hierarchy edge\");\n  edges.set(key(e),e);\n}\nfor (const r of x.remove) {\n  if (!r || !nodes.has(r.child) || !nodes.has(r.parent) || removed.has(key(r)))\n    throw Error(\"Invalid proposed removal\");\n  const e = edges.get(key(r));\n  removed.add(key(r));\n  if (!e) absent.push({child:r.child,parent:r.parent});\n  else if (e.annotated) annotated.push({child:r.child,parent:r.parent});\n}\nfunction graph(exclude) {\n  const parents = new Map(x.categories.map(id => [id,[]]));\n  for (const [k,e] of edges) if (!exclude.has(k)) parents.get(e.child).push(e.parent);\n  return parents;\n}\nfunction closure(start, parents) {\n  const result = new Set(), queue = [start];\n  for (let i=0;i<queue.length;i++) for (const next of parents.get(queue[i])) {\n    if (!result.has(next)) { result.add(next); queue.push(next); }\n  }\n  return result;\n}\nconst before = graph(new Set()), after = graph(removed), lost = [], cyclic = [];\nlet lostCount = 0;\nfor (const child of nodes) {\n  const old = closure(child,before), revised = closure(child,after);\n  if (old.has(child)) cyclic.push(child);\n  for (const ancestor of old) if (!revised.has(ancestor)) {\n    lostCount++;\n    if (lost.length<100) lost.push({child,ancestor});\n  }\n}\nreturn {route:lostCount || annotated.length || absent.length || cyclic.length ? \"hold\" : \"review\",\n  details:{lostCount,lost,absent,annotated,cyclic}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-transitive-reduction-audit\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-transitive-reduction-audit\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "506c4c86-9fd4-525a-82f2-0eb979e55245",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Check category reachability after proposed edge removal\nA catalogue maintainer has selected direct links for removal from one frozen hierarchy revision.\n\n**Input.** categories are unique nonempty category IDs, at most 150. edges are up to 1,200 unique {child,parent,annotated} links. annotated is true when a link carries retained documentation or provenance. remove is a nonempty list of unique {child,parent} proposed removals. IDs are from the same version.\n\n**Output.** Counts lost ancestor pairs and lists up to 100 witnesses, missing proposed links and removed annotated edges. Holds any loss or uncertainty.\n\n**Human decision.** The vocabulary editor reviews dependencies and any annotated link before deciding whether a proposed cut can proceed.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "3a4b647f-9032-5b90-a671-c62df320fd64",
+  "tags": []
+}

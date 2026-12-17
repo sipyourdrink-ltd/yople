@@ -1,0 +1,118 @@
+{
+  "id": "088f38907be6328a",
+  "name": "Yople | Reassemble explicitly marked table fragments",
+  "active": false,
+  "nodes": [
+    {
+      "id": "4428833c-fcb1-516f-8ed5-922246d67dfb",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "6f87cbae-324c-58dc-a0cf-0ae1fe300479",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"columns\":2,\"fragments\":[{\"table\":\"t1\",\"row\":\"r6\",\"part\":\"start\",\"page\":4,\"position\":8,\"cells\":[\"Cable\",\"6\"]},{\"table\":\"t1\",\"row\":\"r6\",\"part\":\"end\",\"page\":5,\"position\":1,\"cells\":[\"clip\",\"\"]}]}},{\"json\":{\"columns\":2,\"fragments\":[{\"table\":\"t1\",\"row\":\"r6\",\"part\":\"start\",\"page\":4,\"position\":8,\"cells\":[\"Cable\",\"6\"]},{\"table\":\"t2\",\"row\":\"r6\",\"part\":\"end\",\"page\":5,\"position\":1,\"cells\":[\"clip\",\"\"]}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "49575366-49ae-5f16-b0c0-0c9195361559",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "267ade43-fe42-573a-9323-37089544dc98",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nif (!x || !Number.isSafeInteger(x.columns) || x.columns < 1 || x.columns > 32 ||\n    !Array.isArray(x.fragments) || !x.fragments.length || x.fragments.length > 1000)\n  throw Error(\"Invalid fragment packet\");\nconst source = f => ({table:f.table,row:f.row,page:f.page,position:f.position});\nconst key = f => JSON.stringify([f.table,f.row]);\nconst seenPositions = new Set(), issues = [], rows = [], seenRows = new Set();\nfor (const f of x.fragments) {\n  if (!f || ![f.table,f.row].every(v => typeof v === \"string\" && v.trim()) ||\n      ![f.page,f.position].every(v => Number.isSafeInteger(v) && v > 0) ||\n      ![\"single\",\"start\",\"continue\",\"end\"].includes(f.part) ||\n      !Array.isArray(f.cells) || f.cells.length !== x.columns || !f.cells.every(v => typeof v === \"string\"))\n    throw Error(\"Invalid fragment\");\n  const offset = JSON.stringify([f.page,f.position]);\n  if (seenPositions.has(offset)) issues.push({reason:\"duplicate document position\",source:source(f)});\n  seenPositions.add(offset);\n}\nif (issues.length) return {route:\"hold\",details:{rows,issues}};\nconst fragments = [...x.fragments].sort((a,b) => a.page-b.page || a.position-b.position);\nlet pending = null;\nfunction release(record) {\n  if (seenRows.has(key(record))) issues.push({reason:\"repeated row identity\",sources:record.sources});\n  else {\n    seenRows.add(key(record));\n    rows.push(record);\n  }\n}\nfor (const f of fragments) {\n  const same = pending && key(pending) === key(f) && f.page <= pending.lastPage+1;\n  if (pending && (!same || f.part === \"single\" || f.part === \"start\")) {\n    issues.push({reason:\"row interrupted before end\",sources:pending.sources});\n    pending = null;\n  }\n  const record = {table:f.table,row:f.row,cells:[...f.cells],sources:[source(f)],lastPage:f.page};\n  if (f.part === \"single\") release(record);\n  else if (f.part === \"start\") pending = record;\n  else if (!pending) issues.push({reason:\"orphan continuation\",source:source(f)});\n  else {\n    pending.cells = pending.cells.map((value,i) => [value,f.cells[i]].filter(v => v !== \"\").join(\" \"));\n    pending.sources.push(source(f));\n    pending.lastPage = f.page;\n    if (f.part === \"end\") { release(pending); pending = null; }\n  }\n}\nif (pending) issues.push({reason:\"row has no end\",sources:pending.sources});\nreturn {route:issues.length ? \"hold\" : \"review\",details:{rows,issues}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-chunk-continuation-row\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-chunk-continuation-row\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "34d780d2-40ce-5a46-9e36-753aadeb302f",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Reassemble explicitly marked table fragments\nA document extractor emits ordered, column-aligned fragments with stable table and row identifiers from one catalogue revision.\n\n**Input.** columns is a positive safe integer up to 32. fragments is a nonempty list of {table,row,part,page,position,cells}. IDs are nonempty, page and position positive integers, cells contains exactly columns strings. part is single, start, continue or end. Input can be unsorted. A continuation must follow the same table and row without an intervening row across the same or next page. Maximum 1,000 fragments.\n\n**Output.** Proposed reconstructed rows with source positions, plus interrupted, repeated and orphan fragments. Holds ambiguous document order or row joins.\n\n**Human decision.** The catalogue editor checks the parser-assigned row and table references and compares reconstructed cells against the original spanning pages.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "1d0c3bf8-ee64-527e-94aa-3af9a2c14fd6",
+  "tags": []
+}

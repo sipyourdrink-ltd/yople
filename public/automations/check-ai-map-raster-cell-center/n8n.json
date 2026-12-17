@@ -1,0 +1,118 @@
+{
+  "id": "4a38b58edde02cdc",
+  "name": "Yople | Verify raster cell centers against a control point",
+  "active": false,
+  "nodes": [
+    {
+      "id": "3326841a-c7b2-510a-b46b-8f5f55d6e51b",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "ec28450c-6bae-5278-8bf2-1e9022cffeb9",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"anchor\":\"corner\",\"originX\":300000,\"originY\":4200000,\"dx\":10,\"dy\":-10,\"tolerance\":0.2,\"width\":100,\"height\":80,\"controls\":[{\"column\":0,\"row\":0,\"x\":300005,\"y\":4199995}]}},{\"json\":{\"anchor\":\"center\",\"originX\":300000,\"originY\":4200000,\"dx\":10,\"dy\":-10,\"tolerance\":0.2,\"width\":100,\"height\":80,\"controls\":[{\"column\":0,\"row\":0,\"x\":300005,\"y\":4199995}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "59a31f75-0471-5274-83fe-6e14e4402192",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "8d411d6f-9bd8-56c0-a775-f2b18612b639",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nif (!x || ![\"corner\",\"center\"].includes(x.anchor) ||\n    ![x.originX,x.originY,x.dx,x.dy,x.tolerance].every(v => typeof v === \"number\" && Number.isFinite(v)) ||\n    x.dx <= 0 || x.dy >= 0 || x.tolerance < 0 ||\n    ![x.width,x.height].every(v => Number.isSafeInteger(v) && v > 0) ||\n    !Array.isArray(x.controls) || !x.controls.length || x.controls.length > 500)\n  throw Error(\"Invalid axis-aligned grid packet\");\nconst offset = x.anchor === \"corner\" ? 0.5 : 0;\nconst controls = [], mismatches = [];\nfor (const [index,c] of x.controls.entries()) {\n  if (!c || ![c.row,c.column].every(Number.isSafeInteger) || c.row < 0 ||\n      c.row >= x.height || c.column < 0 || c.column >= x.width ||\n      ![c.x,c.y].every(v => typeof v === \"number\" && Number.isFinite(v)))\n    throw Error(\"Invalid control point\");\n  const cx = x.originX+(c.column+offset)*x.dx, cy = x.originY+(c.row+offset)*x.dy;\n  const dx = cx-c.x, dy = cy-c.y;\n  if (![cx,cy,dx,dy].every(Number.isFinite)) throw Error(\"Coordinate overflow\");\n  controls.push({index,row:c.row,column:c.column,x:cx,y:cy,deltaX:dx,deltaY:dy});\n  if (Math.abs(dx) > x.tolerance || Math.abs(dy) > x.tolerance) mismatches.push(index);\n}\nreturn {route:mismatches.length ? \"hold\" : \"review\",details:{controls,mismatches}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-map-raster-cell-center\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-map-raster-cell-center\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "7615e140-dc70-5146-a1a7-e0dd85ee29ba",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Verify raster cell centers against a control point\nA raster catalogue record supplies a declared anchor convention and independently measured controls in one unchanged projected coordinate reference system.\n\n**Input.** anchor is corner or center for cell 0,0. originX, originY, dx, dy and tolerance are finite in the CRS length unit. dx is positive, dy negative, tolerance nonnegative. width and height are positive safe integer cell counts. controls is a nonempty list of {column,row,x,y} with zero-based indices and finite coordinates. Use an axis-aligned descending-row grid only, maximum 500 controls.\n\n**Output.** Computed cell center and signed residual in each axis, plus the control indexes exceeding tolerance. Holds unsupported agreement.\n\n**Human decision.** The raster cataloger verifies the CRS and anchor convention against the delivery metadata and compares a surveyed control independently.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "de67c961-f8d2-539b-a27a-61cbee62cb18",
+  "tags": []
+}

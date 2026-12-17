@@ -1,0 +1,118 @@
+{
+  "id": "bec39e1c1c49a672",
+  "name": "Yople | Check shared components for simultaneous kit offers",
+  "active": false,
+  "nodes": [
+    {
+      "id": "1f5f6fa5-ad6d-573a-979f-99f9fa7fa8ef",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "aecae88b-8b54-5982-8015-80baa259de09",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"bins\":[{\"item\":\"plug\",\"unit\":\"piece\",\"onHand\":15,\"reserved\":4}],\"offers\":[{\"id\":\"A\",\"kits\":4,\"components\":[{\"item\":\"plug\",\"unit\":\"piece\",\"perKit\":2}]},{\"id\":\"B\",\"kits\":3,\"components\":[{\"item\":\"plug\",\"unit\":\"piece\",\"perKit\":1}]}]}},{\"json\":{\"bins\":[{\"item\":\"plug\",\"unit\":\"piece\",\"onHand\":14,\"reserved\":4}],\"offers\":[{\"id\":\"A\",\"kits\":4,\"components\":[{\"item\":\"plug\",\"unit\":\"piece\",\"perKit\":2}]},{\"id\":\"B\",\"kits\":3,\"components\":[{\"item\":\"plug\",\"unit\":\"piece\",\"perKit\":1}]}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "93865966-8a6c-59b0-8256-3ffd55679078",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "914fae8d-5038-53cd-be97-fe3cfb862b35",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst id=v=>typeof v==='string' && v.trim().length>0;\n    const n=v=>Number.isSafeInteger(v) && v>=0 && v<=1e6;\n    if (!Array.isArray(x?.bins) || x.bins.length>1000 || !Array.isArray(x.offers) ||\n        !x.offers.length || x.offers.length>1000) throw Error('Invalid kit snapshot');\n    const bins=new Map(), totals=new Map(), seen=new Set(), issues=[];\n    for (const b of x.bins) {\n      if (!b || !id(b.item) || !id(b.unit) || !n(b.onHand) || !n(b.reserved) || bins.has(b.item)) throw Error('Invalid bin');\n      bins.set(b.item,{unit:b.unit,free:Math.max(0,b.onHand-b.reserved)});\n      if (b.reserved>b.onHand) issues.push({item:b.item,reason:'overreserved'});\n    }\n    for (const offer of x.offers) {\n      if (!offer || !id(offer.id) || seen.has(offer.id) || !n(offer.kits) || !offer.kits ||\n          !Array.isArray(offer.components) || !offer.components.length || offer.components.length>100) throw Error('Invalid offer');\n      seen.add(offer.id);\n      const parts=new Set();\n      for (const c of offer.components) {\n        if (!c || !id(c.item) || !id(c.unit) || parts.has(c.item) || !n(c.perKit) || !c.perKit) throw Error('Invalid component');\n        parts.add(c.item);\n        const key=JSON.stringify([c.item,c.unit]);\n        if (!totals.has(key)) totals.set(key,{item:c.item,unit:c.unit,demand:0,byOffer:[]});\n        const total=totals.get(key), units=offer.kits*c.perKit;\n        total.demand+=units;\n        if (!Number.isSafeInteger(total.demand)) throw Error('Kit demand exceeds integer range');\n        total.byOffer.push({id:offer.id,units,perKit:c.perKit});\n      }\n    }\n    const ledger=[];\n    const limits=new Map(x.offers.map(o=>[o.id,{id:o.id,requested:o.kits,keepable:o.kits,binding:[],\n      otherOffersFeasible:true,seenUnknown:0,seenShortage:0}]));\n    let unknownComponents=0, shortageComponents=0;\n    for (const total of totals.values()) {\n      const bin=bins.get(total.item);\n      const free=bin?.unit===total.unit ? bin.free : null;\n      if (free===null) issues.push({item:total.item,unit:total.unit,reason:'missing or incompatible bin'});\n      const uncovered=free===null ? null : Math.max(0,total.demand-free);\n      if (free===null) unknownComponents++;\n      if (uncovered>0) shortageComponents++;\n      ledger.push({...total,free,uncovered});\n      for (const contribution of total.byOffer) {\n        const limit=limits.get(contribution.id);\n        const others=total.demand-contribution.units;\n        if (free===null) {\n          limit.seenUnknown++;\n          limit.keepable=null;\n          limit.binding=[];\n          if (others && limit.otherOffersFeasible!==false) limit.otherOffersFeasible=null;\n          continue;\n        }\n        if (uncovered>0) limit.seenShortage++;\n        if (free<others) limit.otherOffersFeasible=false;\n        const cap=Math.max(0,Math.floor((free-others)/contribution.perKit));\n        if (limit.keepable===null || cap>=limit.requested) continue;\n        if (cap<limit.keepable) { limit.keepable=cap; limit.binding=[total.item]; }\n        else if (cap===limit.keepable) limit.binding.push(total.item);\n      }\n    }\n    const confirmedLimits=[...limits.values()].map(({seenUnknown,seenShortage,...limit})=>{\n      if (seenShortage<shortageComponents) limit.otherOffersFeasible=false;\n      else if (seenUnknown<unknownComponents && limit.otherOffersFeasible!==false) limit.otherOffersFeasible=null;\n      if (limit.otherOffersFeasible!==true) { limit.keepable=null; limit.binding=[]; }\n      return limit;\n    });\n    return {route:issues.length || shortageComponents?'hold':'review',\n      details:{ledger,limits:confirmedLimits,issues}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-bundle-component-ceiling\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-bundle-component-ceiling\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "dbdb0114-19b1-53d5-9f08-096a82612446",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Check shared components for simultaneous kit offers\nA planner submits confirmed component balances and the active kit offers under consideration.\n\n**Input.** bins is an array of unique {item,unit,onHand,reserved}. offers is a nonempty array of unique {id,kits,components}; each component has {item,unit,perKit}, unique by item within its offer. Quantities are safe integers 0 to one million, with kits and perKit positive. At most 1000 bins, 1000 offers and 100 components per offer. Unit names must match exactly.\n\n**Output.** Free stock, demand contributions, uncovered quantities and binding component for each offer if all other offers stay fixed. Hold on insufficient, over-reserved or unverified components.\n\n**Human decision.** The inventory planner checks that the counts and existing reservations refer to the same stock snapshot and chooses which orders to prioritize.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "f81932de-9d59-5fd1-a769-20ca3539b103",
+  "tags": []
+}

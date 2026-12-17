@@ -1,0 +1,118 @@
+{
+  "id": "9fbadec216b70fee",
+  "name": "Yople | Check parcel volume across unit representations",
+  "active": false,
+  "nodes": [
+    {
+      "id": "36731268-161c-520e-89d0-9b8ad0dd6949",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "904f2642-d931-58db-b715-d6013bbb5ee7",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"a\":{\"unit\":\"cm\",\"edges\":[25.4,12.7,5.08],\"predictedVolume\":1638.7064},\"b\":{\"unit\":\"in\",\"edges\":[10,5,2],\"predictedVolume\":100},\"absToleranceCm\":0.001,\"absToleranceCm3\":0.01}},{\"json\":{\"a\":{\"unit\":\"cm\",\"edges\":[25.4,12.7,5.08],\"predictedVolume\":254},\"b\":{\"unit\":\"in\",\"edges\":[10,5,2],\"predictedVolume\":100},\"absToleranceCm\":0.001,\"absToleranceCm3\":0.01}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "30f1d10b-0519-5e9c-9024-76a688c29751",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "8b2e246f-f87b-5cbe-a057-6d6d4cc4050c",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst positive = value => Number.isFinite(value) && value > 0;\nconst tolerance = value => Number.isFinite(value) && value >= 0;\nif (!x || !tolerance(x.absToleranceCm) || !tolerance(x.absToleranceCm3)) throw new Error(\"Invalid volume tolerances\");\nconst normalize = sample => {\n    if (!sample || ![\"cm\", \"in\"].includes(sample.unit) || !Array.isArray(sample.edges) || sample.edges.length !== 3 ||\n        !sample.edges.every(positive) || !positive(sample.predictedVolume)) throw new Error(\"Invalid parcel representation\");\n    const factor = sample.unit === \"in\" ? 2.54 : 1;\n    const edges = sample.edges.map(n => n * factor);\n    const volume = edges.reduce((total, n) => total * n, 1);\n    const predicted = sample.predictedVolume * factor ** 3;\n    if (![...edges, volume, predicted].every(positive)) throw new Error(\"Parcel conversion out of range\");\n    return {edges, volume, predicted};\n};\nconst a = normalize(x.a);\nconst b = normalize(x.b);\nconst edgeDeltasCm = a.edges.map((n, i) => Math.abs(n - b.edges[i]));\nconst predictedDeltaCm3 = Math.abs(a.predicted - b.predicted);\nconst equivalentEdges = edgeDeltasCm.every(delta => delta <= x.absToleranceCm);\nconst predictionErrorsCm3 = [Math.abs(a.predicted - a.volume), Math.abs(b.predicted - b.volume)];\nreturn {route: equivalentEdges && predictedDeltaCm3 <= x.absToleranceCm3 && predictionErrorsCm3.every(error => error <= x.absToleranceCm3) ? \"review\" : \"hold\",\n    details: {equivalentEdges, edgeDeltasCm, predictionErrorsCm3, derivedVolumesCm3: [a.volume, b.volume], predictionsCm3: [a.predicted, b.predicted], predictedDeltaCm3}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"edu-measurement-units\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"edu-measurement-units\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "f96fac90-185e-59ae-8e2a-38137f1e3473",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Check parcel volume across unit representations\nQA supplies both archived submissions and the estimator predictions for a single parcel sampled before tariff rounding.\n\n**Input.** a and b each contain unit equal to cm or in, edges as three positive finite lengths in that unit, and predictedVolume as a positive finite number in the cube of the label unit. absToleranceCm and absToleranceCm3 are finite nonnegative absolute tolerances. Edges have a consistent orientation across both submissions.\n\n**Output.** Edge differences in centimeters, derived and predicted volumes in cubic centimeters, and prediction errors. A non-equivalent input pair or a volume error is held for QA.\n\n**Human decision.** The carrier operations lead confirms where tariff rounding applies and verifies the disputed service tier.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "f54d3901-47aa-5ae3-9337-dcda347b5fca",
+  "tags": []
+}

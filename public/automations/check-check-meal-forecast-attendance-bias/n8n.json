@@ -1,0 +1,118 @@
+{
+  "id": "5a5cfb6ca7411da8",
+  "name": "Yople | Measure meal forecast overstatement",
+  "active": false,
+  "nodes": [
+    {
+      "id": "fa0e1442-8e46-5522-89c2-4a57fe638bcc",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "db89c406-bec0-5b98-a470-382341824e7c",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"service\":\"Lunch-A\",\"forecastAt\":500,\"serviceStart\":600,\"forecast\":90,\"served\":86,\"tolerance\":5,\"countComplete\":true}},{\"json\":{\"service\":\"Lunch-A\",\"forecastAt\":500,\"serviceStart\":600,\"forecast\":90,\"served\":81,\"tolerance\":5,\"countComplete\":true}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "0fdfddb2-2471-55fc-bfa2-f431b0369f22",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "df27762f-bd51-5cc5-a8ce-f114dfb9b9a7",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst whole=n=>Number.isSafeInteger(n)&&n>=0;\nif (!x || typeof x.service!==\"string\" || !x.service.trim() || ![x.forecastAt,x.serviceStart,x.forecast,x.served,x.tolerance].every(whole) ||\n    typeof x.countComplete!==\"boolean\") throw Error(\"Invalid service count packet\");\nconst comparable=x.countComplete&&x.forecastAt<x.serviceStart;\nconst excess=comparable?x.forecast-x.served:null;\nconst beyond=comparable?Math.max(0,excess-x.tolerance):null;\nreturn {route:comparable&&beyond===0?\"review\":\"hold\",details:{service:x.service,forecastPredatesService:x.forecastAt<x.serviceStart,\n  confirmedComplete:x.countComplete,signedExcessCovers:excess,coversAboveTolerance:beyond}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-check-meal-forecast-attendance-bias\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-check-meal-forecast-attendance-bias\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "93580e47-4fd7-59ed-b508-efa554cc9c1c",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Measure meal forecast overstatement\nOne completed meal service supplies the pre-service forecast and the verified count of diners actually served.\n\n**Input.** service is a nonempty batch ID. forecastAt and serviceStart are nonnegative integer minutes on one timeline. forecast, served and tolerance are nonnegative whole covers. countComplete is true only for a final verified count of distinct diners.\n\n**Output.** Signed forecast minus confirmed attendance, or no variance when the basis is incomplete. Hold if the forecast was not pre-service, count is incomplete or excess covers exceed the tolerance.\n\n**Human decision.** The kitchen coordinator verifies that the saved forecast predates service and that the served count covers the same meal and location once per diner.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "08b5a4a4-4363-5886-8043-9025211b92d7",
+  "tags": []
+}

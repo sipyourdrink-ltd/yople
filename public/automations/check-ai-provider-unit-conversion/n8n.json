@@ -1,0 +1,118 @@
+{
+  "id": "ea73152fce946568",
+  "name": "Yople | Normalize paired jobs to common allowance units",
+  "active": false,
+  "nodes": [
+    {
+      "id": "ada86b15-a4ba-542b-9dea-5d8309efd424",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "972b4396-de41-5eb5-8b9c-a02b14da58cb",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"a\":{\"numerator\":1,\"denominator\":1,\"increment\":10},\"b\":{\"numerator\":2,\"denominator\":1,\"increment\":5},\"maxIncrease\":0,\"jobs\":[{\"id\":\"batch-1\",\"a\":11,\"b\":9},{\"id\":\"batch-2\",\"a\":11,\"b\":9}]}},{\"json\":{\"a\":{\"numerator\":1,\"denominator\":1,\"increment\":5},\"b\":{\"numerator\":1,\"denominator\":1,\"increment\":10},\"maxIncrease\":0,\"jobs\":[{\"id\":\"batch-1\",\"a\":11,\"b\":11},{\"id\":\"batch-2\",\"a\":11,\"b\":11}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "66c6cca8-2d1a-5c4d-aa99-326ed0a7f2a1",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "6a4c0bca-a652-5c0c-8cba-26f7bc7648e0",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst positive = v => Number.isSafeInteger(v) && v > 0;\nconst natural = v => Number.isSafeInteger(v) && v >= 0;\nconst valid = v => v && [v.numerator, v.denominator, v.increment].every(positive);\nif (!valid(x?.a) || !valid(x.b) || !natural(x.maxIncrease) ||\n    !Array.isArray(x.jobs) || !x.jobs.length || x.jobs.length > 10000) throw Error(\"Invalid allowance packet\");\nconst round = (value, variant) => {\n  const step = BigInt(variant.increment);\n  const divisor = BigInt(variant.denominator) * step;\n  const scaled = BigInt(value) * BigInt(variant.numerator);\n  return ((scaled + divisor - 1n) / divisor) * step;\n};\nconst used = new Set(), rows = [];\nlet baseline = 0n, alternate = 0n;\nfor (const row of x.jobs) {\n  if (!row || typeof row.id !== \"string\" || !row.id.trim() || used.has(row.id) || ![row.a, row.b].every(natural)) throw Error(\"Invalid paired job\");\n  used.add(row.id);\n  const a = round(row.a, x.a), b = round(row.b, x.b);\n  baseline += a;\n  alternate += b;\n  rows.push({ id: row.id, baseline: a.toString(), alternate: b.toString() });\n}\nconst delta = alternate - baseline;\nconst excess = delta - BigInt(x.maxIncrease);\nreturn { route: excess > 0n ? \"hold\" : \"review\", details: { baseline: baseline.toString(), alternate: alternate.toString(),\n  increase: delta.toString(), excess: (excess > 0n ? excess : 0n).toString(), rows } };\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-provider-unit-conversion\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-provider-unit-conversion\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "7f79b12c-a8de-5ec0-a64a-b505192a8635",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Normalize paired jobs to common allowance units\nA capacity analyst supplies paired usage records for the same completed jobs and approved nonmonetary allowance conversions.\n\n**Input.** variants a and b each specify positive safe integers numerator, denominator and increment. The ratio converts one source usage unit to the common allowance unit; increment is the required whole allowance-unit step applied per job. jobs has up to 10000 unique {id,a,b} pairs of nonnegative integer source-unit counts. maxIncrease is an approved nonnegative integer tolerance in common units. Quantities only.\n\n**Output.** Returns per-job normalized allowance units, variant totals and the excess increase above the approved tolerance. Holds excess capacity use. Outputs are exact decimal strings for large values.\n\n**Human decision.** The capacity analyst verifies the documented unit ratios and per-job increments and reviews any shortage in allowed capacity.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "e939b7cb-96fa-5bbe-9809-262b12aec5c9",
+  "tags": []
+}

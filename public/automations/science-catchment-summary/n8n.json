@@ -1,0 +1,118 @@
+{
+  "id": "44ce361799242fc1",
+  "name": "Yople | Compare rainfall on a paired footprint",
+  "active": false,
+  "nodes": [
+    {
+      "id": "bcc11ce9-89e8-5087-83ce-6c2c9d7af170",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "53a56890-c9c8-5349-a8e8-324213d896e8",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"basinAreaKm2\":100,\"requiredCoverage\":0.8,\"records\":[{\"areaId\":\"A\",\"areaKm2\":50,\"observedMm\":20,\"normalMm\":30},{\"areaId\":\"B\",\"areaKm2\":40,\"observedMm\":55,\"normalMm\":41},{\"areaId\":\"C\",\"areaKm2\":10,\"observedMm\":null,\"normalMm\":37}]}},{\"json\":{\"basinAreaKm2\":100,\"requiredCoverage\":0.8,\"records\":[{\"areaId\":\"A\",\"areaKm2\":50,\"observedMm\":20,\"normalMm\":30},{\"areaId\":\"B\",\"areaKm2\":40,\"observedMm\":55,\"normalMm\":null},{\"areaId\":\"C\",\"areaKm2\":10,\"observedMm\":null,\"normalMm\":37}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "70570087-3318-53e6-9ad7-b7c9795bb34d",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "9cdd5276-327f-595e-a19d-0e02ce0931cb",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x) {\n  if (!x || !Number.isFinite(x.basinAreaKm2) || x.basinAreaKm2 <= 0 || !Number.isFinite(x.requiredCoverage) || x.requiredCoverage < 0 || x.requiredCoverage > 1 || !Array.isArray(x.records) || !x.records.length) throw Error(\"Basin footprint, coverage rule and records required\");\n  const seen = new Set(), unpaired = [];\n  let footprint = 0, paired = 0, obs = 0, normal = 0;\n  for (const r of x.records) {\n    if (!r || typeof r.areaId !== \"string\" || !r.areaId.trim() || seen.has(r.areaId) || !Number.isFinite(r.areaKm2) || r.areaKm2 <= 0 || [r.observedMm,r.normalMm].some(n => n !== null && (!Number.isFinite(n) || n < 0))) throw Error(\"Invalid paired-area record\");\n    seen.add(r.areaId);\n    footprint += r.areaKm2;\n    if (r.observedMm === null || r.normalMm === null) {\n      unpaired.push(r.areaId);\n      continue;\n    }\n    paired += r.areaKm2;\n    obs += r.observedMm * r.areaKm2;\n    normal += r.normalMm * r.areaKm2;\n  }\n  if (![footprint,paired,obs,normal].every(Number.isFinite)) throw Error(\"Area or depth sum overflow\");\n  const areaTolerance = x.basinAreaKm2 * 1e-9;\n  if (footprint > x.basinAreaKm2 + areaTolerance) throw Error(\"Clipped area exceeds basin\");\n  const coverage = Math.min(1,paired/x.basinAreaKm2);\n  return {route: !paired || coverage < x.requiredCoverage ? \"hold\" : \"review\", details:{pairedKm2:paired,coverage,observedMm:paired ? obs/paired : null,normalMm:paired ? normal/paired : null,departureMm:paired ? (obs-normal)/paired : null,unpaired}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"science-catchment-summary\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"science-catchment-summary\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "49fbf794-dddb-5297-9690-5a86d5c81430",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Compare rainfall on a paired footprint\nMonthly QC closes with vetted non-overlapping clipped influence areas and monthly rainfall and normal readings.\n\n**Input.** basinAreaKm2 is positive, requiredCoverage is a fraction from 0 to 1; records have unique areaId, positive areaKm2 and nonnegative observedMm and normalMm, either nullable where unavailable.\n\n**Output.** Rainfall and normal averaged over paired area, signed departure, paired coverage and unpaired area IDs.\n\n**Human decision.** The hydrologist approves the spatial model and decides whether incomplete coverage permits a basin-wide figure.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "136d3626-08d9-5081-97d6-30eefd58c535",
+  "tags": []
+}

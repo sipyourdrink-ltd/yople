@@ -1,0 +1,118 @@
+{
+  "id": "48330a6d37407d92",
+  "name": "Yople | Plan trips for independently movable totes",
+  "active": false,
+  "nodes": [
+    {
+      "id": "b816496d-d10f-57e9-a12b-9c6acbd4af0a",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "51390138-6ba4-5d96-9687-44f7b2ed0d6c",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"slots\":4,\"approvedTrips\":2,\"orders\":[{\"id\":\"A\",\"totes\":[\"A1\",\"A2\"]},{\"id\":\"B\",\"totes\":[\"B1\",\"B2\",\"B3\"]}]}},{\"json\":{\"slots\":4,\"approvedTrips\":1,\"orders\":[{\"id\":\"A\",\"totes\":[\"A1\",\"A2\"]},{\"id\":\"B\",\"totes\":[\"B1\",\"B2\",\"B3\"]}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "2e9e48c2-175a-5a27-8ff3-e7e6624b80c7",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "e7388a74-78dc-547a-a245-b3ba50a9e19e",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst text = v => typeof v === \"string\" && v.trim();\nif (!Array.isArray(x?.orders) || !x.orders.length || x.orders.length > 10000 || !Number.isSafeInteger(x.slots) ||\n    x.slots < 1 || x.slots > 250 || !Number.isSafeInteger(x.approvedTrips) || x.approvedTrips < 0) throw Error(\"Invalid staged cart packet\");\nconst orders = new Set(), seen = new Set(), trips = [];\nlet trip = [];\nfor (const order of x.orders) {\n  if (!order || !text(order.id) || orders.has(order.id) || !Array.isArray(order.totes) || !order.totes.length ||\n      order.totes.length > 10000 - seen.size) throw Error(\"Invalid order/tote set\");\n  orders.add(order.id);\n  for (const tote of order.totes) {\n    if (!text(tote) || seen.has(tote)) throw Error(\"Invalid or reused physical tote ID\");\n    seen.add(tote);\n    if (trip.length === x.slots) { trips.push(trip); trip = []; }\n    trip.push({ order: order.id, tote });\n  }\n}\nif (trip.length) trips.push(trip);\nconst extraTrips = Math.max(0, trips.length - x.approvedTrips);\nconst delayedOrders = [...new Set(trips.slice(x.approvedTrips).flatMap(rows => rows.map(row => row.order)))];\nreturn { route: extraTrips ? \"hold\" : \"review\", details: { toteCount: seen.size, minimumTrips: trips.length, extraTrips, delayedOrders, trips } };\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-size-a-multi-order-picking-cart\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-size-a-multi-order-picking-cart\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "7a10aaa7-d8c3-5e46-993f-50ccd1b7d229",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Plan trips for independently movable totes\nA warehouse lead supplies verified staged tote IDs and the approved number of compatible slots and dispatch trips.\n\n**Input.** orders is a nonempty array of {id,totes}, each tote ID unique across orders, up to 10000 total totes. slots is a positive integer up to 250 and approvedTrips is a nonnegative safe integer. All totes are interchangeable for slot count and may move independently.\n\n**Output.** Packs the stable input order into draft slot lists and returns minimum trip count and trips beyond allocation. Holds excess trips. Scope is slot-count planning only.\n\n**Human decision.** The warehouse lead checks tote identity, approved equipment and real loading constraints before authorizing movement.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "daf45d77-1537-5010-9fb4-d1044d94d7e2",
+  "tags": []
+}

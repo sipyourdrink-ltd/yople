@@ -1,0 +1,118 @@
+{
+  "id": "3c6202e9d4e38348",
+  "name": "Yople | Check superseded parcel labels",
+  "active": false,
+  "nodes": [
+    {
+      "id": "d0487f8f-c117-5834-a662-af62aa6620cd",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "f16ba98c-1f43-5126-83ac-aaa28aeafd0c",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"cartons\":[{\"carton\":\"C2\",\"label\":\"PAR-2\",\"old\":[\"PAR-1\"],\"needs\":[\"packing-slip\"],\"documents\":[\"packing-slip\"]}],\"booked\":[\"PAR-2\"],\"cancelled\":[\"PAR-1\"]}},{\"json\":{\"cartons\":[{\"carton\":\"C2\",\"label\":\"PAR-2\",\"old\":[\"PAR-1\"],\"needs\":[\"packing-slip\"],\"documents\":[\"packing-slip\"]}],\"booked\":[\"PAR-1\",\"PAR-2\"],\"cancelled\":[]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "1d48dcf0-694a-5e04-b9f1-a9a7dc7f1528",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "31acef8d-81ef-5314-9e36-e70aeb75c3fc",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst id = v => typeof v === \"string\" && v.trim().length > 0;\nconst list = a => Array.isArray(a) && a.every(id);\nif (!x || !Array.isArray(x.cartons) || !x.cartons.length || !list(x.booked) || !list(x.cancelled)) throw Error(\"Invalid shipment packet\");\nconst issues = [], cartons = new Set(), made = new Set(), old = new Set();\nconst booked = new Set(x.booked), cancelled = new Set(x.cancelled);\nif (booked.size !== x.booked.length || cancelled.size !== x.cancelled.length) issues.push({reason:\"duplicate carrier record\"});\nfor (const c of x.cartons) {\n  if (!c || !id(c.carton) || !id(c.label) || ![c.old,c.needs,c.documents].every(list)) throw Error(\"Invalid carton record\");\n  if (cartons.has(c.carton) || made.has(c.label)) issues.push({carton:c.carton,reason:\"duplicate carton or label\"});\n  cartons.add(c.carton);\n  made.add(c.label);\n  for (const prior of c.old) {\n    if (old.has(prior)) issues.push({label:prior,reason:\"superseded label appears more than once\"});\n    old.add(prior);\n    if (!cancelled.has(prior)) issues.push({label:prior,reason:\"carrier cancellation missing\"});\n  }\n  if (!booked.has(c.label) || cancelled.has(c.label)) issues.push({label:c.label,reason:\"current label not booked and active\"});\n  for (const required of c.needs) if (!c.documents.includes(required)) issues.push({carton:c.carton,document:required,reason:\"required document absent\"});\n}\nfor (const label of made) if (old.has(label)) issues.push({label,reason:\"label is current and superseded\"});\nfor (const label of booked) if (!made.has(label)) issues.push({label,reason:\"booking has no current carton\"});\nreturn {route:issues.length ? \"hold\" : \"review\",details:{currentCartons:cartons.size,issues}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"pack\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"pack\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "c34b4a86-8f0e-5fe2-b341-b30808e42fac",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Check superseded parcel labels\nOne packed shipment revision after the clerk has recorded carton labels and dispatch has exported booking, cancellation and paperwork evidence.\n\n**Input.** cartons is nonempty list of {carton,label,old,needs,documents}: carton and label are IDs and old, needs, documents are string arrays. booked and cancelled are string arrays containing carrier-confirmed current and cancelled label IDs.\n\n**Output.** Lists missing or extra bookings, duplicate parcel identities, missing documents and old labels lacking confirmed cancellation.\n\n**Human decision.** Clerk confirms contents and supervisor signs manifest\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "ba92967e-1d87-594f-b2b8-c5c433d7cd51",
+  "tags": []
+}

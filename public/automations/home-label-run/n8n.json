@@ -1,0 +1,118 @@
+{
+  "id": "9e132a94759354d1",
+  "name": "Yople | Check printed serial coverage",
+  "active": false,
+  "nodes": [
+    {
+      "id": "0134c157-5bcc-529e-9ccf-195334d07c0d",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "39b72156-0872-5ea3-a9ab-627a8e0c63bc",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"first\":1001,\"last\":1005,\"excluded\":[1003],\"printed\":[1001,1002,1004,1005]}},{\"json\":{\"first\":1001,\"last\":1005,\"excluded\":[1003],\"printed\":[1001,1002,1003,1004,1004]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "96487b8e-fc21-5a78-a7a1-1f8f6d1e03ba",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "db92e409-6b1d-5548-bb67-24829317979f",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x) {\n  if (!x || !Number.isSafeInteger(x.first) || !Number.isSafeInteger(x.last) || x.last < x.first || x.last - x.first >= 100000 || !Array.isArray(x.excluded) || !Array.isArray(x.printed)) throw Error(\"Invalid serial range or lists\");\n  const excluded = new Set(x.excluded);\n  if (excluded.size !== x.excluded.length || x.excluded.some(n => !Number.isSafeInteger(n) || n < x.first || n > x.last)) throw Error(\"Invalid exclusions\");\n  const expected = new Set();\n  for (let offset = 0; offset <= x.last - x.first; offset++) {\n    const n = x.first + offset;\n    if (!excluded.has(n)) expected.add(n);\n  }\n  const unique = new Set();\n  const duplicates = new Set();\n  for (const n of x.printed) {\n    if (!Number.isSafeInteger(n)) throw Error(\"Invalid printed number\");\n    if (unique.has(n)) duplicates.add(n);\n    unique.add(n);\n  }\n  const missing = [...expected].filter(n => !unique.has(n));\n  const unexpected = [...unique].filter(n => !expected.has(n));\n  return {route: missing.length || unexpected.length || duplicates.size ? \"hold\" : \"review\", details:{expected:expected.size, printed:x.printed.length, missing, unexpected, duplicates:[...duplicates]}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"home-label-run\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"home-label-run\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "fe8bed39-6ad2-5c8f-8d20-ff6289f28527",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Check printed serial coverage\nBoth printers submit the readable serial numbers for a completed run.\n\n**Input.** first and last are inclusive safe integer serials covering at most 100000 labels; excluded lists reserved serials; printed lists all readable serials including repeats.\n\n**Output.** Expected and actual counts with missing, unexpected and repeated serials.\n\n**Human decision.** The print lead approves both proofs and authorizes any reprint. The issue clerk confirms the final usable stock.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "67226988-e799-50a1-93b0-b5d0cd238c26",
+  "tags": []
+}

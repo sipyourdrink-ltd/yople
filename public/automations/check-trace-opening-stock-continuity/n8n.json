@@ -1,0 +1,118 @@
+{
+  "id": "bfe28f0e799b0740",
+  "name": "Yople | Reconcile inventory across opening cutoff",
+  "active": false,
+  "nodes": [
+    {
+      "id": "2ef0eeb3-89a5-5fd8-ac9d-715e76c65ff2",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "0b561fa0-6ae6-5af6-84e7-d98692101e6a",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"start\":100,\"end\":160,\"balances\":[{\"item\":\"BOLT-M8\",\"location\":\"A3\",\"unit\":\"ea\",\"closing\":45,\"opening\":43}],\"movements\":[{\"id\":\"move-12\",\"item\":\"BOLT-M8\",\"location\":\"A3\",\"unit\":\"ea\",\"minute\":120,\"delta\":-4,\"confirmed\":true},{\"id\":\"move-14\",\"item\":\"BOLT-M8\",\"location\":\"A3\",\"unit\":\"ea\",\"minute\":155,\"delta\":2,\"confirmed\":true}]}},{\"json\":{\"start\":100,\"end\":160,\"balances\":[{\"item\":\"BOLT-M8\",\"location\":\"A3\",\"unit\":\"ea\",\"closing\":45,\"opening\":42}],\"movements\":[{\"id\":\"move-12\",\"item\":\"BOLT-M8\",\"location\":\"A3\",\"unit\":\"ea\",\"minute\":120,\"delta\":-4,\"confirmed\":true},{\"id\":\"move-14\",\"item\":\"BOLT-M8\",\"location\":\"A3\",\"unit\":\"ea\",\"minute\":155,\"delta\":2,\"confirmed\":true}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "965a39e9-5c41-5b31-afcd-e041eff93710",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "aef6b4f5-bf43-5699-8106-52426b69c0d7",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst text=v=>typeof v===\"string\" && v.trim();\nconst int=n=>Number.isSafeInteger(n) && Math.abs(n)<=1e10;\nconst key=v=>JSON.stringify([v.item,v.location,v.unit]);\nif (!x || ![x.start,x.end].every(int) || x.start<0 || x.end<=x.start || !Array.isArray(x.balances) || !x.balances.length ||\n    !Array.isArray(x.movements)) throw Error(\"Invalid cutoff packet\");\nconst balances=new Map(), ids=new Set(), issues=[];\nfor (const b of x.balances) {\n  if (!b || ![b.item,b.location,b.unit].every(text) || ![b.closing,b.opening].every(int) || b.closing<0 || b.opening<0 || balances.has(key(b))) throw Error(\"Invalid stock balance\");\n  balances.set(key(b),{...b,net:0});\n}\nfor (const m of x.movements) {\n  if (!m || ![m.id,m.item,m.location,m.unit].every(text) || ![m.minute,m.delta].every(int) || m.minute<0 || typeof m.confirmed!==\"boolean\") throw Error(\"Invalid movement\");\n  if (m.minute<x.start || m.minute>=x.end) continue;\n  const b=balances.get(key(m));\n  if (ids.has(m.id) || !b || !m.confirmed) issues.push({id:m.id,reason:ids.has(m.id)?\"duplicate movement\":!b?\"unmapped movement\":\"unconfirmed movement\"});\n  else b.net+=m.delta;\n  if (b && !Number.isSafeInteger(b.net+b.closing)) throw Error(\"Unsafe stock total\");\n  ids.add(m.id);\n}\nconst lines=[...balances.values()].map(b=>{\n  const expected=b.closing+b.net, difference=b.opening-expected;\n  if (!Number.isSafeInteger(difference)) throw Error(\"Unsafe stock variance\");\n  if (difference || expected<0) issues.push({item:b.item,location:b.location,unit:b.unit,reason:\"opening residual\",difference});\n  return {...b,expected,difference};\n});\nreturn {route:issues.length?\"hold\":\"review\",details:{lines,issues}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-trace-opening-stock-continuity\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-trace-opening-stock-continuity\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "6afddf72-4838-5284-9fab-134879879867",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Reconcile inventory across opening cutoff\nOne warehouse cutoff packet supplies prior closing figures, current opening figures and boundary movements in agreed inventory units.\n\n**Input.** start and end are absolute integer minutes delimiting the approved movement interval [start,end). balances contains unique {item,location,unit,closing,opening} with nonnegative signed-off whole base-unit quantities. movements contains {id,item,location,unit,minute,delta,confirmed}, with integer signed base-unit deltas and confirmed boolean.\n\n**Output.** Expected opening quantity, signed difference and movement flags by item and location. Hold unresolved, duplicate or unmatched in-window movements and nonzero residuals.\n\n**Human decision.** The inventory controller verifies both signed snapshots, the interval convention and the exact movement IDs before considering any adjustment.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "02dbb3e6-5f1e-5685-8d20-ff4d258901f0",
+  "tags": []
+}

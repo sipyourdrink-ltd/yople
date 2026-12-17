@@ -1,0 +1,118 @@
+{
+  "id": "1b5799c80e1a5b5b",
+  "name": "Yople | Separate interval coverage from staffing loss",
+  "active": false,
+  "nodes": [
+    {
+      "id": "327ca00a-7626-563c-8171-2f1b271ef858",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "8eb41850-2be2-5aac-9334-a2df441a17e6",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"q\":0.9,\"targetQ\":0.9,\"floor\":0.85,\"rows\":[{\"id\":\"MV-10\",\"peak\":true,\"offered\":124,\"low\":105,\"high\":141,\"staff\":137},{\"id\":\"MV-17\",\"peak\":false,\"offered\":66,\"low\":52,\"high\":77,\"staff\":74}]}},{\"json\":{\"q\":0.9,\"targetQ\":0.9,\"floor\":0.85,\"rows\":[{\"id\":\"MV-10\",\"peak\":true,\"offered\":149,\"low\":105,\"high\":141,\"staff\":137},{\"id\":\"MV-17\",\"peak\":false,\"offered\":66,\"low\":52,\"high\":77,\"staff\":74}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "15bcd95c-fa4b-5b0b-8e41-2c258c6c1139",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "d899568b-8852-5cad-8ebf-dc53f871cc67",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst calls = v => Number.isSafeInteger(v) && v >= 0 && v <= 1e9;\nconst probability = v => Number.isFinite(v) && v >= 0 && v <= 1;\nif (!x || !Array.isArray(x.rows) || !x.rows.length || ![x.q, x.targetQ, x.floor].every(probability) ||\n    x.q === 0 || x.q === 1 || x.targetQ === 0 || x.targetQ === 1) throw new Error(\"Invalid forecast contract\");\nconst empty = () => ({hours: 0, missingOffered: 0, missingBand: 0, missingStaff: 0, comparable: 0, inside: 0, staffCount: 0, loss: 0});\nconst groups = {peak: empty(), normal: empty()};\nconst ids = new Set();\nfor (const row of x.rows) {\n    if (!row || typeof row.id !== \"string\" || !row.id.trim() || ids.has(row.id) || typeof row.peak !== \"boolean\" ||\n        ![row.offered, row.low, row.high, row.staff].every(value => value === null || calls(value)) ||\n        ((row.low === null) !== (row.high === null)) || (row.low !== null && row.low > row.high)) throw new Error(\"Invalid or repeated forecast interval\");\n    ids.add(row.id);\n    const group = row.peak ? groups.peak : groups.normal;\n    group.hours++;\n    if (row.low === null) group.missingBand++;\n    if (row.staff === null) group.missingStaff++;\n    if (row.offered === null) {\n        group.missingOffered++;\n        continue;\n    }\n    if (row.low !== null) {\n        group.comparable++;\n        if (row.offered >= row.low && row.offered <= row.high) group.inside++;\n    }\n    if (row.staff !== null && x.q === x.targetQ) {\n        const delta = row.offered - row.staff;\n        group.staffCount++;\n        group.loss += delta >= 0 ? delta * x.q : -delta * (1 - x.q);\n    }\n}\nfor (const group of Object.values(groups)) {\n    group.coverage = group.comparable ? group.inside / group.comparable : null;\n    group.staffingLoss = group.staffCount ? group.loss / group.staffCount : null;\n}\nconst active = Object.values(groups).filter(group => group.hours);\nconst bandEligible = active.every(group => group.hours === group.comparable && group.coverage >= x.floor);\nconst staffingEligible = x.q === x.targetQ && active.every(group => group.hours === group.staffCount);\nreturn {route: bandEligible && staffingEligible ? \"review\" : \"hold\", details: {bandEligible, staffingEligible, groups}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"edu-contact-volume\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"edu-contact-volume\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "508e57d6-c9bc-556a-9911-bf9a2e77d318",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Separate interval coverage from staffing loss\nA planner submits a matched candidate forecast and observed offered calls for a fixed validation period.\n\n**Input.** rows contain unique id, peak boolean, offered integer calls or null, low and high paired integer interval bounds or both null, and staff integer quantile forecast or null. q is the actual staffing quantile probability, targetQ is its required level, floor is the interval coverage minimum in [0,1]. Peak groups are predeclared.\n\n**Output.** Comparable per-peak and normal totals, missing observations or products, central coverage and asymmetric staffing loss in calls. Band and staffing eligibility are independent.\n\n**Human decision.** The workforce planner decides the consequence of understaffing and approves the target quantile and any change to rosters.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "bf3767dc-827a-5968-a0f0-7f2868d615b7",
+  "tags": []
+}

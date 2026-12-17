@@ -1,0 +1,118 @@
+{
+  "id": "f44a9feb98d9a73f",
+  "name": "Yople | Split elapsed-work interval at local midnights",
+  "active": false,
+  "nodes": [
+    {
+      "id": "ea40dabb-4800-530b-a61e-fc450e83c065",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "6bbca612-8ca8-5520-beaa-e1c939cf3854",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"start\":1410,\"end\":1500,\"days\":[{\"day\":\"Tuesday\",\"start\":0,\"end\":1440,\"reported\":30},{\"day\":\"Wednesday\",\"start\":1440,\"end\":2880,\"reported\":60}]}},{\"json\":{\"start\":1410,\"end\":1500,\"days\":[{\"day\":\"Tuesday\",\"start\":0,\"end\":1440,\"reported\":90},{\"day\":\"Wednesday\",\"start\":1440,\"end\":2880,\"reported\":0}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "bfe88615-e551-59af-a1e5-cb9e1378090b",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "27a48066-2f85-5827-b6f1-80fc6cf78720",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst int=n=>Number.isSafeInteger(n)&&n>=0&&n<=1e10;\nif (!x || ![x.start,x.end].every(int) || x.end<=x.start || !Array.isArray(x.days) || !x.days.length) throw Error(\"Invalid elapsed-work packet\");\nconst seen=new Set(), rows=[];\nlet cursor=null,total=0;\nfor (const d of x.days) {\n  if (!d || typeof d.day!==\"string\" || !d.day.trim() || seen.has(d.day) || ![d.start,d.end,d.reported].every(int) ||\n      d.end<=d.start || cursor!==null && d.start!==cursor) throw Error(\"Invalid local-day calendar\");\n  cursor=d.end;seen.add(d.day);\n  const minutes=Math.max(0,Math.min(d.end,x.end)-Math.max(d.start,x.start));\n  total+=minutes;\n  rows.push({day:d.day,minutes,reported:d.reported,difference:minutes-d.reported});\n}\nconst uncovered=x.end-x.start-total;\nreturn {route:uncovered||rows.some(r=>r.difference!==0)?\"hold\":\"review\",details:{rows,totalMinutes:total,uncoveredMinutes:uncovered}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-reconstruct-midnight-work-intervals\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-reconstruct-midnight-work-intervals\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "f880d67a-c51e-5a55-858e-172b4110d4d4",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Split elapsed-work interval at local midnights\nOne anonymous elapsed-work entry and its approved local-day boundaries are supplied to review a daily time allocation.\n\n**Input.** start and end are nonnegative absolute epoch minutes for one verified uninterrupted entry. days is a nonempty consecutive ordered array of {day,start,end,reported}, day an opaque local date label, boundaries absolute integer minutes, reported whole minutes attributed to that day for this entry.\n\n**Output.** Computed and reported minutes per local day, signed variance, and any minutes outside supplied day boundaries. Hold if a daily variance or coverage gap remains.\n\n**Human decision.** The log coordinator verifies absolute start and end evidence and the actual day boundary, including any clock change, before correcting the draft time record.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "a629417e-6101-5f31-a73e-ba5a462e489d",
+  "tags": []
+}

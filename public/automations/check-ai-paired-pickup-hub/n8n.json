@@ -1,0 +1,118 @@
+{
+  "id": "078647a15255c483",
+  "name": "Yople | Find confirmed parcel handoff windows",
+  "active": false,
+  "nodes": [
+    {
+      "id": "e6cc767b-313f-5ea0-98ec-fb2bca5c3e53",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "42954b6c-058e-55bc-afec-e109b06e58f2",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"handoff\":7,\"sites\":[{\"id\":\"west-crossdock\",\"aStart\":200,\"aEnd\":216,\"bStart\":209,\"bEnd\":220}]}},{\"json\":{\"handoff\":7,\"sites\":[{\"id\":\"west-crossdock\",\"aStart\":200,\"aEnd\":216,\"bStart\":212,\"bEnd\":220}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "2ae28355-d404-5373-b8ee-12f93a9f7ae9",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "a59f4505-a4d3-5ab2-8f44-ee1779ada239",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nif (!x || !Number.isSafeInteger(x.handoff) || x.handoff < 1 ||\n    !Array.isArray(x.sites) || !x.sites.length || x.sites.length > 250)\n  throw Error(\"Invalid hub packet\");\nconst seen = new Set(), sites = [];\nfor (const s of x.sites) {\n  if (!s || typeof s.id !== \"string\" || !s.id.trim() || seen.has(s.id) ||\n      ![s.aStart,s.aEnd,s.bStart,s.bEnd].every(v => Number.isSafeInteger(v) && v >= 0) ||\n      s.aStart >= s.aEnd || s.bStart >= s.bEnd) throw Error(\"Invalid hub window\");\n  seen.add(s.id);\n  const start = Math.max(s.aStart,s.bStart), end = Math.min(s.aEnd,s.bEnd);\n  const overlap = Math.max(0,end-start);\n  sites.push({id:s.id,sharedStart:overlap ? start : null,sharedEnd:overlap ? end : null,\n    overlapMinutes:overlap,slackMinutes:overlap-x.handoff,feasible:overlap >= x.handoff});\n}\nreturn {route:sites.some(s => s.feasible) ? \"review\" : \"hold\",details:{handoffMinutes:x.handoff,sites}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-paired-pickup-hub\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-paired-pickup-hub\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "2594798e-e600-50d8-8ca2-fbd7d1b780e0",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Find confirmed parcel handoff windows\nTwo dispatchers have recorded confirmed on-site windows at each eligible transfer hub.\n\n**Input.** handoff is a positive duration in whole minutes. sites is a nonempty set of unique {id,aStart,aEnd,bStart,bEnd} with nonnegative safe integer UTC epoch minutes; starts and ends describe confirmed availability, including permitted wait. Each interval is half-open and has positive duration. Maximum 250 eligible sites.\n\n**Output.** Lists shared windows, meeting minutes and duration slack per site. Holds when no confirmed hub covers the handoff.\n\n**Human decision.** The route coordinator confirms site eligibility and both drivers' presence windows before selecting a transfer site.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "12b5c482-cef7-5145-b138-c4575b591f6d",
+  "tags": []
+}

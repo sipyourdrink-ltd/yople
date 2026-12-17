@@ -1,0 +1,118 @@
+{
+  "id": "5307e1ce737ea3e3",
+  "name": "Yople | Find stock transfer quantities within depot floors",
+  "active": false,
+  "nodes": [
+    {
+      "id": "debadba3-3fd0-542c-8032-fc96bff5b934",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "e41f82a7-ba15-51e8-8db5-f89c6080679d",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"item\":\"blue-tote-18l\",\"shortage\":10,\"donors\":[{\"id\":\"north\",\"onHand\":18,\"committed\":0,\"floor\":8,\"pack\":6},{\"id\":\"west\",\"onHand\":17,\"committed\":3,\"floor\":6,\"pack\":4}]}},{\"json\":{\"item\":\"blue-tote-18l\",\"shortage\":11,\"donors\":[{\"id\":\"north\",\"onHand\":18,\"committed\":0,\"floor\":8,\"pack\":6},{\"id\":\"west\",\"onHand\":17,\"committed\":3,\"floor\":6,\"pack\":4}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "a4a6a61b-672d-59ea-a86e-60c0bd2801be",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "d50cda8e-df3c-5483-aae1-2c992a9e1e8f",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst n = v => Number.isSafeInteger(v) && v >= 0 && v <= 1000000000;\nif (!x || typeof x.item !== \"string\" || !x.item.trim() || !n(x.shortage) || x.shortage > 2000 ||\n    !Array.isArray(x.donors) || x.donors.length > 30) throw Error(\"Invalid transfer packet\");\nconst seen = new Set(), donors = [];\nfor (const d of x.donors) {\n  if (!d || typeof d.id !== \"string\" || !d.id.trim() || seen.has(d.id) ||\n      ![d.onHand,d.committed,d.floor,d.pack].every(n) || !d.pack) throw Error(\"Invalid donor\");\n  seen.add(d.id);\n  donors.push({...d,eligiblePacks:Math.floor(Math.max(0,d.onHand-d.committed-d.floor)/d.pack)});\n}\nconst states = Array(x.shortage+1).fill(null);\nstates[0] = {previous:null};\nfor (const d of donors) {\n  let packs = Math.min(d.eligiblePacks,Math.floor(x.shortage/d.pack));\n  for (let size=1; packs; size*=2) {\n    const part = Math.min(size,packs), units = d.pack*part;\n    packs -= part;\n    for (let total=x.shortage; total>=units; total--)\n      if (!states[total] && states[total-units]) states[total] = {previous:total-units,id:d.id,units};\n  }\n}\nlet covered = x.shortage;\nwhile (!states[covered]) covered--;\nconst allocated = new Map();\nfor (let total=covered; total>0; total=states[total].previous) {\n  const part = states[total];\n  allocated.set(part.id,(allocated.get(part.id) || 0)+part.units);\n}\nconst transfers = donors.filter(d => allocated.has(d.id)).map(d => ({id:d.id,units:allocated.get(d.id),\n  remainingAfterCommitments:d.onHand-d.committed-allocated.get(d.id),floor:d.floor}));\nconst unmatched = x.shortage-covered;\nreturn {route:unmatched ? \"hold\" : \"review\",details:{item:x.item,shortage:x.shortage,covered,unmatched,transfers}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-depot-rebalance-floor\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-depot-rebalance-floor\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "7ab0da86-3a7b-5b60-97d1-5921a6bc288b",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Find stock transfer quantities within depot floors\nThe stock planner has a verified shortage and a current list of eligible donor depots for one exact item, grade and size.\n\n**Input.** item and donor IDs are nonempty strings. shortage is 0–2,000 whole base units. donors are at most 30 unique {id,onHand,committed,floor,pack} rows in whole base units. committed units are already promised; floor applies after commitments. pack is a positive permitted transfer multiple. Candidates already match routing and stock eligibility.\n\n**Output.** An exact pack-sized proposal covering the most possible units without crossing any floor or overfilling the shortage, plus any unmatched units. Holds partial coverage.\n\n**Human decision.** The stock planner verifies the same-cutoff inventory and pack eligibility, and accepts or rejects the proposed quantities.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "311d9fdc-059a-54c8-bfa7-ac0547fa8bd3",
+  "tags": []
+}

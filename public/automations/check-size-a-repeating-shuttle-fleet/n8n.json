@@ -1,0 +1,118 @@
+{
+  "id": "df9a2a4dd49bf5a8",
+  "name": "Yople | Estimate the steady-service shuttle fleet",
+  "active": false,
+  "nodes": [
+    {
+      "id": "7a3a4734-d889-5b5d-b4b3-087f08d12ff5",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "765727d8-5097-52d6-983c-24d6662663fb",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"periods\":[{\"id\":\"AM\",\"outboundMinutes\":25,\"returnMinutes\":24,\"recoveryMinutes\":10,\"positioningMinutes\":2,\"headwayMinutes\":20,\"available\":4}]}},{\"json\":{\"periods\":[{\"id\":\"AM\",\"outboundMinutes\":25,\"returnMinutes\":24,\"recoveryMinutes\":10,\"positioningMinutes\":2,\"headwayMinutes\":20,\"available\":3}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "175bd200-f7b8-5660-ad86-44172c9699e3",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "1f3a5cf3-44f7-5ab9-be67-c0a4f7437469",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst n=v=>Number.isSafeInteger(v) && v>=0 && v<=1e9;\n    if (!Array.isArray(x?.periods) || !x.periods.length || x.periods.length>1000) throw Error('Invalid fleet plan');\n    const ids=new Set();\n    const periods=x.periods.map(p=>{\n      if (!p || typeof p.id!=='string' || !p.id.trim() || ids.has(p.id) ||\n          ![p.outboundMinutes,p.returnMinutes,p.recoveryMinutes,p.positioningMinutes,p.headwayMinutes,p.available].every(n) ||\n          !p.headwayMinutes) throw Error('Invalid service period');\n      ids.add(p.id);\n      const cycleMinutes=p.outboundMinutes+p.returnMinutes+p.recoveryMinutes+p.positioningMinutes;\n      if (!cycleMinutes) throw Error('Cycle must be positive');\n      const minimumFleet=Math.ceil(cycleMinutes/p.headwayMinutes);\n      return {period:p.id,cycleMinutes,minimumFleet,additional:Math.max(0,minimumFleet-p.available)};\n    });\n    return {route:periods.some(p=>p.additional)?'hold':'review',details:{periods}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-size-a-repeating-shuttle-fleet\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-size-a-repeating-shuttle-fleet\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "b0c85b48-68a7-5afd-8a22-e71ceffae088",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Estimate the steady-service shuttle fleet\nA planner supplies one or more approved steady headway periods with complete cycle assumptions.\n\n**Input.** periods is a nonempty array of up to 1000 unique {id,outboundMinutes,returnMinutes,recoveryMinutes,positioningMinutes,headwayMinutes,available}. All numeric fields are nonnegative integers at most one billion; headway is positive and round-trip cycle time is positive.\n\n**Output.** Cycle time, minimum whole vehicles and additional vehicles required per period. Hold any shortage. It gives no trip-level blocking plan or transition approval.\n\n**Human decision.** The service planner verifies all required cycle time and equipment availability and checks transitions separately before changing the timetable.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "2ebd3fb6-0969-505e-aeeb-61e76106144b",
+  "tags": []
+}

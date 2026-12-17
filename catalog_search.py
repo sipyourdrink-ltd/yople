@@ -255,7 +255,9 @@ def create_search(records, workflows=()):
                 if score:
                     hits.append({"score": score, "tier": tier, "suffix": suffix, "doc": doc})
             hits.sort(key=lambda item: (
-                -item["tier"], -item["score"], item["suffix"], _order(item["doc"]["id"]),
+                -item["tier"],
+                -(len(required) == 1 and item["doc"]["row"]["kind"] == required[0]),
+                -item["score"], item["suffix"], _order(item["doc"]["id"]),
                 _order(item["doc"]["row"]["kind"]),
             ))
             return [item["doc"]["row"] for item in hits if item["tier"] == hits[0]["tier"]]

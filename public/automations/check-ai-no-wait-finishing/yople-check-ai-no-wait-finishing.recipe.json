@@ -1,0 +1,473 @@
+{
+  "name": "yople-check-ai-no-wait-finishing",
+  "description": "Find uninterrupted print-to-finishing starts. Step 1. Draft for human review.",
+  "version": 1,
+  "private": true,
+  "concurrency": 1,
+  "config": [
+    {
+      "keyword": "application",
+      "name": "workato_recipe_function",
+      "provider": "workato_recipe_function",
+      "skip_validation": false,
+      "account_id": null
+    }
+  ],
+  "code": {
+    "number": 0,
+    "provider": "workato_recipe_function",
+    "name": "execute",
+    "as": "trigger",
+    "keyword": "trigger",
+    "uuid": "yople-trigger",
+    "format_version": 2,
+    "input": {
+      "parameters_schema_json": "[{\"name\":\"task_id\",\"label\":\"Task ID\",\"type\":\"string\",\"control_type\":\"text\",\"optional\":true},{\"name\":\"route\",\"label\":\"Screen route\",\"type\":\"string\",\"control_type\":\"text\",\"optional\":true},{\"name\":\"input_sha256\",\"label\":\"Input SHA-256\",\"type\":\"string\",\"control_type\":\"text\",\"optional\":true},{\"name\":\"details_json\",\"label\":\"Computed details JSON\",\"type\":\"string\",\"control_type\":\"text\",\"optional\":true}]",
+      "result_schema_json": "[{\"name\":\"task_id\",\"label\":\"Task ID\",\"type\":\"string\",\"control_type\":\"text\",\"optional\":false},{\"name\":\"route\",\"label\":\"Draft route\",\"type\":\"string\",\"control_type\":\"text\",\"optional\":false},{\"name\":\"input_sha256\",\"label\":\"Input SHA-256\",\"type\":\"string\",\"control_type\":\"text\",\"optional\":false},{\"name\":\"details_json\",\"label\":\"Computed details JSON\",\"type\":\"string\",\"control_type\":\"text\",\"optional\":false},{\"name\":\"human_action\",\"label\":\"Required human action\",\"type\":\"string\",\"control_type\":\"text\",\"optional\":false}]"
+    },
+    "extended_output_schema": [
+      {
+        "label": "Parameters",
+        "name": "parameters",
+        "type": "object",
+        "properties": [
+          {
+            "name": "task_id",
+            "label": "Task ID",
+            "type": "string",
+            "control_type": "text",
+            "optional": true
+          },
+          {
+            "name": "route",
+            "label": "Screen route",
+            "type": "string",
+            "control_type": "text",
+            "optional": true
+          },
+          {
+            "name": "input_sha256",
+            "label": "Input SHA-256",
+            "type": "string",
+            "control_type": "text",
+            "optional": true
+          },
+          {
+            "name": "details_json",
+            "label": "Computed details JSON",
+            "type": "string",
+            "control_type": "text",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "block": [
+      {
+        "number": 1,
+        "keyword": "if",
+        "as": "check_review",
+        "uuid": "yople-check-review",
+        "input": {
+          "type": "compound",
+          "operand": "and",
+          "conditions": [
+            {
+              "operand": "equals_to",
+              "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"task_id\"]}')}",
+              "uuid": "check_review-task_id",
+              "rhs": "check-ai-no-wait-finishing"
+            },
+            {
+              "operand": "equals_to",
+              "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"route\"]}')}",
+              "uuid": "check_review-route",
+              "rhs": "review"
+            },
+            {
+              "operand": "present",
+              "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"input_sha256\"]}')}",
+              "uuid": "check_review-input_sha256"
+            },
+            {
+              "operand": "present",
+              "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"details_json\"]}')}",
+              "uuid": "check_review-details_json"
+            }
+          ]
+        },
+        "block": [
+          {
+            "number": 2,
+            "keyword": "action",
+            "as": "return_review",
+            "uuid": "yople-return-review",
+            "provider": "workato_recipe_function",
+            "name": "return_result",
+            "input": {
+              "result": {
+                "task_id": "check-ai-no-wait-finishing",
+                "route": "review",
+                "human_action": "The print scheduler verifies directed setup times and gives finishing staff the proposed handoff for confirmation.",
+                "input_sha256": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"input_sha256\"]}')}",
+                "details_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"details_json\"]}')}"
+              }
+            },
+            "extended_input_schema": [
+              {
+                "label": "Result",
+                "name": "result",
+                "type": "object",
+                "properties": [
+                  {
+                    "name": "task_id",
+                    "label": "Task ID",
+                    "type": "string",
+                    "control_type": "text",
+                    "optional": false
+                  },
+                  {
+                    "name": "route",
+                    "label": "Draft route",
+                    "type": "string",
+                    "control_type": "text",
+                    "optional": false
+                  },
+                  {
+                    "name": "input_sha256",
+                    "label": "Input SHA-256",
+                    "type": "string",
+                    "control_type": "text",
+                    "optional": false
+                  },
+                  {
+                    "name": "details_json",
+                    "label": "Computed details JSON",
+                    "type": "string",
+                    "control_type": "text",
+                    "optional": false
+                  },
+                  {
+                    "name": "human_action",
+                    "label": "Required human action",
+                    "type": "string",
+                    "control_type": "text",
+                    "optional": false
+                  }
+                ]
+              }
+            ],
+            "extended_output_schema": [
+              {
+                "label": "Result",
+                "name": "result",
+                "type": "object",
+                "properties": [
+                  {
+                    "name": "task_id",
+                    "label": "Task ID",
+                    "type": "string",
+                    "control_type": "text",
+                    "optional": false
+                  },
+                  {
+                    "name": "route",
+                    "label": "Draft route",
+                    "type": "string",
+                    "control_type": "text",
+                    "optional": false
+                  },
+                  {
+                    "name": "input_sha256",
+                    "label": "Input SHA-256",
+                    "type": "string",
+                    "control_type": "text",
+                    "optional": false
+                  },
+                  {
+                    "name": "details_json",
+                    "label": "Computed details JSON",
+                    "type": "string",
+                    "control_type": "text",
+                    "optional": false
+                  },
+                  {
+                    "name": "human_action",
+                    "label": "Required human action",
+                    "type": "string",
+                    "control_type": "text",
+                    "optional": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "number": 3,
+            "keyword": "else",
+            "as": "other_route",
+            "uuid": "yople-other-route",
+            "input": {},
+            "block": [
+              {
+                "number": 4,
+                "keyword": "if",
+                "as": "check_hold",
+                "uuid": "yople-check-hold",
+                "input": {
+                  "type": "compound",
+                  "operand": "and",
+                  "conditions": [
+                    {
+                      "operand": "equals_to",
+                      "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"task_id\"]}')}",
+                      "uuid": "check_hold-task_id",
+                      "rhs": "check-ai-no-wait-finishing"
+                    },
+                    {
+                      "operand": "equals_to",
+                      "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"route\"]}')}",
+                      "uuid": "check_hold-route",
+                      "rhs": "hold"
+                    },
+                    {
+                      "operand": "present",
+                      "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"input_sha256\"]}')}",
+                      "uuid": "check_hold-input_sha256"
+                    },
+                    {
+                      "operand": "present",
+                      "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"details_json\"]}')}",
+                      "uuid": "check_hold-details_json"
+                    }
+                  ]
+                },
+                "block": [
+                  {
+                    "number": 5,
+                    "keyword": "action",
+                    "as": "return_hold",
+                    "uuid": "yople-return-hold",
+                    "provider": "workato_recipe_function",
+                    "name": "return_result",
+                    "input": {
+                      "result": {
+                        "task_id": "check-ai-no-wait-finishing",
+                        "route": "hold",
+                        "human_action": "Resolve the reported exception with the responsible human before proceeding.",
+                        "input_sha256": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"input_sha256\"]}')}",
+                        "details_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"details_json\"]}')}"
+                      }
+                    },
+                    "extended_input_schema": [
+                      {
+                        "label": "Result",
+                        "name": "result",
+                        "type": "object",
+                        "properties": [
+                          {
+                            "name": "task_id",
+                            "label": "Task ID",
+                            "type": "string",
+                            "control_type": "text",
+                            "optional": false
+                          },
+                          {
+                            "name": "route",
+                            "label": "Draft route",
+                            "type": "string",
+                            "control_type": "text",
+                            "optional": false
+                          },
+                          {
+                            "name": "input_sha256",
+                            "label": "Input SHA-256",
+                            "type": "string",
+                            "control_type": "text",
+                            "optional": false
+                          },
+                          {
+                            "name": "details_json",
+                            "label": "Computed details JSON",
+                            "type": "string",
+                            "control_type": "text",
+                            "optional": false
+                          },
+                          {
+                            "name": "human_action",
+                            "label": "Required human action",
+                            "type": "string",
+                            "control_type": "text",
+                            "optional": false
+                          }
+                        ]
+                      }
+                    ],
+                    "extended_output_schema": [
+                      {
+                        "label": "Result",
+                        "name": "result",
+                        "type": "object",
+                        "properties": [
+                          {
+                            "name": "task_id",
+                            "label": "Task ID",
+                            "type": "string",
+                            "control_type": "text",
+                            "optional": false
+                          },
+                          {
+                            "name": "route",
+                            "label": "Draft route",
+                            "type": "string",
+                            "control_type": "text",
+                            "optional": false
+                          },
+                          {
+                            "name": "input_sha256",
+                            "label": "Input SHA-256",
+                            "type": "string",
+                            "control_type": "text",
+                            "optional": false
+                          },
+                          {
+                            "name": "details_json",
+                            "label": "Computed details JSON",
+                            "type": "string",
+                            "control_type": "text",
+                            "optional": false
+                          },
+                          {
+                            "name": "human_action",
+                            "label": "Required human action",
+                            "type": "string",
+                            "control_type": "text",
+                            "optional": false
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "number": 6,
+                    "keyword": "else",
+                    "as": "invalid_parameters",
+                    "uuid": "yople-invalid-parameters",
+                    "input": {},
+                    "block": [
+                      {
+                        "number": 7,
+                        "keyword": "action",
+                        "as": "return_invalid",
+                        "uuid": "yople-return-invalid",
+                        "provider": "workato_recipe_function",
+                        "name": "return_result",
+                        "input": {
+                          "result": {
+                            "task_id": "check-ai-no-wait-finishing",
+                            "route": "hold",
+                            "human_action": "Recreate the projection from the source before human review.",
+                            "input_sha256": "UNVERIFIED",
+                            "details_json": "{\"error\":\"Missing or inconsistent parameters\"}"
+                          }
+                        },
+                        "extended_input_schema": [
+                          {
+                            "label": "Result",
+                            "name": "result",
+                            "type": "object",
+                            "properties": [
+                              {
+                                "name": "task_id",
+                                "label": "Task ID",
+                                "type": "string",
+                                "control_type": "text",
+                                "optional": false
+                              },
+                              {
+                                "name": "route",
+                                "label": "Draft route",
+                                "type": "string",
+                                "control_type": "text",
+                                "optional": false
+                              },
+                              {
+                                "name": "input_sha256",
+                                "label": "Input SHA-256",
+                                "type": "string",
+                                "control_type": "text",
+                                "optional": false
+                              },
+                              {
+                                "name": "details_json",
+                                "label": "Computed details JSON",
+                                "type": "string",
+                                "control_type": "text",
+                                "optional": false
+                              },
+                              {
+                                "name": "human_action",
+                                "label": "Required human action",
+                                "type": "string",
+                                "control_type": "text",
+                                "optional": false
+                              }
+                            ]
+                          }
+                        ],
+                        "extended_output_schema": [
+                          {
+                            "label": "Result",
+                            "name": "result",
+                            "type": "object",
+                            "properties": [
+                              {
+                                "name": "task_id",
+                                "label": "Task ID",
+                                "type": "string",
+                                "control_type": "text",
+                                "optional": false
+                              },
+                              {
+                                "name": "route",
+                                "label": "Draft route",
+                                "type": "string",
+                                "control_type": "text",
+                                "optional": false
+                              },
+                              {
+                                "name": "input_sha256",
+                                "label": "Input SHA-256",
+                                "type": "string",
+                                "control_type": "text",
+                                "optional": false
+                              },
+                              {
+                                "name": "details_json",
+                                "label": "Computed details JSON",
+                                "type": "string",
+                                "control_type": "text",
+                                "optional": false
+                              },
+                              {
+                                "name": "human_action",
+                                "label": "Required human action",
+                                "type": "string",
+                                "control_type": "text",
+                                "optional": false
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

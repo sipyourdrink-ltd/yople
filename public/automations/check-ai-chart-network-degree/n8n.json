@@ -1,0 +1,118 @@
+{
+  "id": "8a2439035b0d56a7",
+  "name": "Yople | Separate network partners from movement volumes",
+  "active": false,
+  "nodes": [
+    {
+      "id": "67437bb0-a89e-56ee-805b-68274447cde2",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "c8f0af5b-1ede-5613-9d8f-2afc73197b19",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"nodes\":[\"East\",\"West\"],\"includeSelf\":false,\"trips\":[{\"id\":\"1\",\"from\":\"East\",\"to\":\"West\"},{\"id\":\"2\",\"from\":\"East\",\"to\":\"West\"},{\"id\":\"3\",\"from\":\"East\",\"to\":\"East\"}]}},{\"json\":{\"nodes\":[\"East\",\"West\"],\"includeSelf\":false,\"trips\":[{\"id\":\"1\",\"from\":\"East\",\"to\":\"West\"},{\"id\":\"2\",\"from\":\"East\",\"to\":\"Unmapped\"}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "264a931c-5d59-5f22-8af9-528de53bc466",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "3751d470-d3ed-5c2f-9ba1-c7c5f8ee012c",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst valid=v=>typeof v===\"string\" && v.trim().length>0;\nif (!x || !Array.isArray(x.nodes) || !x.nodes.length || !Array.isArray(x.trips) || typeof x.includeSelf!==\"boolean\") throw Error(\"Branch roster, policy and trip events required\");\nconst nodes=new Map(), seen=new Set(), unknown=[];\nfor (const id of x.nodes) {\n  if (!valid(id) || nodes.has(id)) throw Error(\"Invalid or repeated branch ID\");\n  nodes.set(id,{inbound:new Set(),outbound:new Set(),arrivals:0,departures:0});\n}\nlet included=0, excludedSelf=0;\nfor (const t of x.trips) {\n  if (!t || !valid(t.id) || seen.has(t.id) || !valid(t.from) || !valid(t.to)) throw Error(\"Invalid or duplicate trip\");\n  seen.add(t.id);\n  const from=nodes.get(t.from), to=nodes.get(t.to);\n  if (!from || !to) { unknown.push(t.id); continue; }\n  if (!x.includeSelf && t.from===t.to) { excludedSelf++; continue; }\n  from.outbound.add(t.to);\n  to.inbound.add(t.from);\n  from.departures++;\n  to.arrivals++;\n  included++;\n}\nconst counts=[...nodes].map(([id,n])=>({id,inboundPartners:n.inbound.size,outboundPartners:n.outbound.size,uniquePartners:new Set([...n.inbound,...n.outbound]).size,arrivals:n.arrivals,departures:n.departures}));\nreturn {route:unknown.length ? \"hold\" : \"review\",details:{counts,included,excludedSelf,unknown}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-chart-network-degree\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-chart-network-degree\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "9f8bdb1c-b3d7-5f70-9dbd-21a522f54d91",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Separate network partners from movement volumes\nAn editor receives an approved node roster and distinct movement events for one reporting window.\n\n**Input.** nodes contains distinct branch IDs; trips contains each actual event as {id,from,to} with distinct IDs; includeSelf is a boolean that decides whether self-trips are included. Repeated distinct trips on the same directed edge remain separate.\n\n**Output.** Unique inbound and outbound partner counts, undirected partner count and directed trip totals per node. Hold if an event names an unrecognized branch.\n\n**Human decision.** The network editor confirms the chosen size legend matches unique partners or trip volumes and verifies the approved treatment of self-trips.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "cb32d9e6-0b88-58c8-81df-5029e9218fd3",
+  "tags": []
+}

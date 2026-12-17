@@ -1,0 +1,118 @@
+{
+  "id": "229cd85ed09f86bf",
+  "name": "Yople | Verify revised chapter anchors",
+  "active": false,
+  "nodes": [
+    {
+      "id": "88fb3a2d-285f-568e-86f9-1b29b09ab19a",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "9f8b0bdc-d55d-5124-975f-12a870125fa3",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"anchors\":[{\"doc\":\"intro.xhtml\",\"fragment\":\"scope\"},{\"doc\":\"details.xhtml\",\"fragment\":\"packing\"}],\"moves\":[{\"oldDoc\":\"intro.xhtml\",\"oldFragment\":\"packing\",\"newDoc\":\"details.xhtml\",\"newFragment\":\"packing\"}],\"links\":[{\"id\":\"ref-8\",\"priorDoc\":\"intro.xhtml\",\"priorFragment\":\"packing\",\"targetDoc\":\"details.xhtml\",\"targetFragment\":\"packing\"}]}},{\"json\":{\"anchors\":[{\"doc\":\"details.xhtml\",\"fragment\":\"packing\"},{\"doc\":\"intro.xhtml\",\"fragment\":\"packing\"}],\"moves\":[{\"oldDoc\":\"intro.xhtml\",\"oldFragment\":\"packing\",\"newDoc\":\"details.xhtml\",\"newFragment\":\"packing\"}],\"links\":[{\"id\":\"ref-8\",\"priorDoc\":\"intro.xhtml\",\"priorFragment\":\"packing\",\"targetDoc\":\"intro.xhtml\",\"targetFragment\":\"packing\"}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "e7903256-d8a4-5f99-9744-cfaa7a76bc3b",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "7c581387-b335-5fbb-9ff7-b0fa8c44b9c2",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nif (!x || !Array.isArray(x.anchors) || !x.anchors.length || !Array.isArray(x.moves) || !Array.isArray(x.links) || !x.links.length) throw Error(\"Anchor, move and link manifests required\");\nconst text=s=>typeof s===\"string\" && s.trim().length>0;\nfunction key(doc,fragment) {\n  if (!text(doc) || !text(fragment)) throw Error(\"Invalid document or fragment key\");\n  return JSON.stringify([doc,fragment]);\n}\nconst anchors=new Set(), moves=new Map(), seen=new Set();\nfor (const a of x.anchors) {\n  if (!a) throw Error(\"Invalid anchor\");\n  const id=key(a.doc,a.fragment);\n  if (anchors.has(id)) throw Error(\"Duplicate current anchor\");\n  anchors.add(id);\n}\nfor (const m of x.moves) {\n  if (!m) throw Error(\"Invalid moved anchor\");\n  const old=key(m.oldDoc,m.oldFragment);\n  key(m.newDoc,m.newFragment);\n  if (moves.has(old)) throw Error(\"Conflicting move source\");\n  moves.set(old,{doc:m.newDoc,fragment:m.newFragment});\n}\nconst checks=[];\nfor (const r of x.links) {\n  if (!r || !text(r.id) || seen.has(r.id)) throw Error(\"Invalid link ID\");\n  seen.add(r.id);\n  const expected=moves.get(key(r.priorDoc,r.priorFragment)) ?? {doc:r.priorDoc,fragment:r.priorFragment};\n  const actual=key(r.targetDoc,r.targetFragment), wanted=key(expected.doc,expected.fragment);\n  checks.push({id:r.id,expected,stale:actual!==wanted,missing:!anchors.has(actual),approvedTargetMissing:!anchors.has(wanted)});\n}\nreturn {route:checks.some(r=>r.stale || r.missing || r.approvedTargetMissing) ? \"hold\" : \"review\",details:{checks}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-moved-section-links\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-moved-section-links\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "3e3abc19-258d-5e46-928d-dfa5ec10ac83",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Verify revised chapter anchors\nA proof reader receives the approved moved-anchor map, new manifest and parsed local proof links after a chapter move.\n\n**Input.** anchors contains unique {doc,fragment}; moves contains unique prior {oldDoc,oldFragment,newDoc,newFragment}; links contains unique link id and {priorDoc,priorFragment,targetDoc,targetFragment}. Exact canonical relative document IDs and normalized fragment keys come from the local parser.\n\n**Output.** Per-link expected destination and separate stale-target and missing-target findings. Hold if any current link differs from the required destination or cannot resolve there.\n\n**Human decision.** The proof editor confirms the intended old fragment maps to the approved current heading and checks the marked exceptions in the rendered proof.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "b5c868f8-1165-514e-a758-91de7ad8168e",
+  "tags": []
+}

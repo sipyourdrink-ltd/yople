@@ -1,0 +1,4190 @@
+{
+  "reconcile-book-drop-processing": {
+    "id": "returns",
+    "step": 14
+  },
+  "assess-reshelving-cart-backlog": {
+    "id": "returns",
+    "step": 12
+  },
+  "kit-return-readiness": {
+    "id": "loans",
+    "step": 3
+  },
+  "kit-loan-window": {
+    "id": "loans",
+    "step": 10
+  },
+  "size-a-multi-order-picking-cart": {
+    "id": "pick",
+    "step": 7
+  },
+  "prioritize-pick-face-refills": {
+    "id": "pick",
+    "step": 4
+  },
+  "detect-lot-rotation-exceptions": {
+    "id": "pick",
+    "step": 5
+  },
+  "check-dock-wave-staging-positions": {
+    "id": "pick",
+    "step": 9
+  },
+  "test-consolidation-tote-identity-coverage": {
+    "id": "pick",
+    "step": 17
+  },
+  "check-pick-wave-cutoff-feasibility": {
+    "id": "pick",
+    "step": 9
+  },
+  "ai-pick-path-one-way": {
+    "id": "pick",
+    "step": 10
+  },
+  "measure-incomplete-stock-transfers": {
+    "id": "count",
+    "step": 7
+  },
+  "cycle-count-variance": {
+    "id": "count",
+    "step": 10
+  },
+  "ai-sheet-intertab-transfer": {
+    "id": "count",
+    "step": 7
+  },
+  "forecast-reorder-point-breach": {
+    "id": "restock",
+    "step": 7
+  },
+  "flag-expiring-stock-before-consumption": {
+    "id": "restock",
+    "step": 6
+  },
+  "check-a-replenishment-bin-ceiling": {
+    "id": "restock",
+    "step": 11
+  },
+  "purchase-pack-rounding": {
+    "id": "restock",
+    "step": 10
+  },
+  "ai-sheet-fill-anchors": {
+    "id": "rates",
+    "step": 7
+  },
+  "ai-sheet-inserted-tail": {
+    "id": "rates",
+    "step": 12
+  },
+  "ai-sheet-cycle-witness": {
+    "id": "rates",
+    "step": 10
+  },
+  "ai-sheet-literal-override": {
+    "id": "rates",
+    "step": 8
+  },
+  "ai-sheet-local-name-shadow": {
+    "id": "rates",
+    "step": 9
+  },
+  "ai-sheet-spill-footprint": {
+    "id": "rates",
+    "step": 11
+  },
+  "ai-sheet-hidden-row-policy": {
+    "id": "rates",
+    "step": 11
+  },
+  "ai-sheet-pivot-snapshot": {
+    "id": "rates",
+    "step": 12
+  },
+  "ai-sheet-range-alignment": {
+    "id": "rates",
+    "step": 12
+  },
+  "ai-sheet-subtotal-levels": {
+    "id": "rates",
+    "step": 11
+  },
+  "ai-sheet-error-origin": {
+    "id": "rates",
+    "step": 10
+  },
+  "ai-sheet-number-storage": {
+    "id": "rates",
+    "step": 5
+  },
+  "ai-sheet-percent-scale": {
+    "id": "rates",
+    "step": 5
+  },
+  "ai-sheet-date-origin": {
+    "id": "rates",
+    "step": 5
+  },
+  "ai-sheet-duration-wrap": {
+    "id": "rates",
+    "step": 5
+  },
+  "ai-sheet-lookup-bracket": {
+    "id": "rates",
+    "step": 9
+  },
+  "ai-sheet-wildcard-keys": {
+    "id": "rates",
+    "step": 9
+  },
+  "bank-reconciliation": {
+    "id": "bank",
+    "step": 10
+  },
+  "ai-sheet-bundle-reconciliation": {
+    "id": "bank",
+    "step": 6
+  },
+  "ai-sheet-reversal-pairing": {
+    "id": "bank",
+    "step": 7
+  },
+  "ai-sheet-missing-side": {
+    "id": "bank",
+    "step": 9
+  },
+  "ai-sheet-balance-vs-flow": {
+    "id": "bank",
+    "step": 10
+  },
+  "ai-service-incident-threading": {
+    "id": "ticket",
+    "step": 4
+  },
+  "ai-service-reopen-or-split": {
+    "id": "ticket",
+    "step": 5
+  },
+  "ai-service-thread-quotation": {
+    "id": "ticket",
+    "step": 1
+  },
+  "ai-service-impact-workaround": {
+    "id": "ticket",
+    "step": 6
+  },
+  "ai-service-wait-owner": {
+    "id": "ticket",
+    "step": 12
+  },
+  "ai-service-transfer-acceptance": {
+    "id": "ticket",
+    "step": 14
+  },
+  "ai-service-update-cadence": {
+    "id": "ticket",
+    "step": 11
+  },
+  "ai-service-diagnostic-history": {
+    "id": "ticket",
+    "step": 8
+  },
+  "ai-service-assumption-check": {
+    "id": "ticket",
+    "step": 10
+  },
+  "ai-service-diagnostic-fork": {
+    "id": "ticket",
+    "step": 10
+  },
+  "ai-service-closure-silence": {
+    "id": "restore",
+    "step": 9
+  },
+  "ai-service-draft-supersession": {
+    "id": "restore",
+    "step": 7
+  },
+  "ai-service-parent-closure": {
+    "id": "restore",
+    "step": 6
+  },
+  "ai-service-missing-enclosure": {
+    "id": "restore",
+    "step": 7
+  },
+  "ai-service-correction-reach": {
+    "id": "restore",
+    "step": 6
+  },
+  "ai-service-restoration-check": {
+    "id": "restore",
+    "step": 2
+  },
+  "ai-map-axis-order": {
+    "id": "map",
+    "step": 7
+  },
+  "ai-map-control-collinearity": {
+    "id": "map",
+    "step": 7
+  },
+  "ai-map-raster-cell-center": {
+    "id": "map",
+    "step": 7
+  },
+  "ai-locale-action-ellipsis": {
+    "id": "locale",
+    "step": 6
+  },
+  "ai-locale-character-budget": {
+    "id": "locale",
+    "step": 9
+  },
+  "ai-locale-font-coverage": {
+    "id": "locale",
+    "step": 9
+  },
+  "ai-locale-inflected-count": {
+    "id": "locale",
+    "step": 5
+  },
+  "ai-locale-menu-mnemonics": {
+    "id": "locale",
+    "step": 10
+  },
+  "ai-locale-number-separators": {
+    "id": "locale",
+    "step": 7
+  },
+  "ai-locale-search-folding": {
+    "id": "locale",
+    "step": 8
+  },
+  "ai-locale-sort-digraphs": {
+    "id": "locale",
+    "step": 8
+  },
+  "ai-locale-switch-polarity": {
+    "id": "locale",
+    "step": 6
+  },
+  "ai-locale-variable-roles": {
+    "id": "locale",
+    "step": 4
+  },
+  "ai-locale-week-origin": {
+    "id": "locale",
+    "step": 7
+  },
+  "translation-context-split": {
+    "id": "locale",
+    "step": 2
+  },
+  "ai-project-action-closure": {
+    "id": "project",
+    "step": 5
+  },
+  "ai-project-critical-path-switch": {
+    "id": "project",
+    "step": 8
+  },
+  "ai-project-enabler-closure": {
+    "id": "project",
+    "step": 4
+  },
+  "ai-project-reverse-milestones": {
+    "id": "project",
+    "step": 7
+  },
+  "ai-project-shared-delay": {
+    "id": "project",
+    "step": 8
+  },
+  "ai-project-vertical-slice": {
+    "id": "project",
+    "step": 9
+  },
+  "jira-ticket-blocker-cycle": {
+    "id": "project",
+    "step": 4
+  },
+  "milestone-slack": {
+    "id": "project",
+    "step": 8
+  },
+  "backup-owner-coverage": {
+    "id": "project",
+    "step": 6
+  },
+  "resolve-competing-task-predecessors": {
+    "id": "project",
+    "step": 4
+  },
+  "form-error-routing": {
+    "id": "forms",
+    "step": 8
+  },
+  "ai-reader-conditional-description": {
+    "id": "forms",
+    "step": 6
+  },
+  "ai-shortcut-writing-scope": {
+    "id": "forms",
+    "step": 5
+  },
+  "ai-annotation-unknown-mask": {
+    "id": "label",
+    "step": 6
+  },
+  "ai-blind-label-rotation": {
+    "id": "label",
+    "step": 5
+  },
+  "ai-fold-bridge-components": {
+    "id": "split",
+    "step": 5
+  },
+  "ai-fold-local-centering": {
+    "id": "split",
+    "step": 8
+  },
+  "ai-crossfit-category-encoding": {
+    "id": "split",
+    "step": 8
+  },
+  "ai-join-multiplicity-influence": {
+    "id": "split",
+    "step": 6
+  },
+  "ai-rare-bucket-boundary": {
+    "id": "split",
+    "step": 8
+  },
+  "ai-macro-micro-ranking": {
+    "id": "eval",
+    "step": 8
+  },
+  "ai-empty-class-fscore": {
+    "id": "eval",
+    "step": 8
+  },
+  "ai-classifier-error-cost": {
+    "id": "eval",
+    "step": 11
+  },
+  "ai-intersection-support-floor": {
+    "id": "eval",
+    "step": 5
+  },
+  "ai-paired-slice-instability": {
+    "id": "eval",
+    "step": 9
+  },
+  "ai-worst-slice-release": {
+    "id": "eval",
+    "step": 11
+  },
+  "ai-model-seed-pairing": {
+    "id": "eval",
+    "step": 3
+  },
+  "ai-cluster-resampling-unit": {
+    "id": "eval",
+    "step": 10
+  },
+  "ai-model-selection-independence": {
+    "id": "eval",
+    "step": 4
+  },
+  "ai-query-facet-preservation": {
+    "id": "answers",
+    "step": 8
+  },
+  "ai-query-relative-period": {
+    "id": "answers",
+    "step": 8
+  },
+  "ai-query-boolean-grouping": {
+    "id": "answers",
+    "step": 8
+  },
+  "ai-answer-claim-split": {
+    "id": "answers",
+    "step": 4
+  },
+  "ai-answer-mixed-editions": {
+    "id": "answers",
+    "step": 3
+  },
+  "ai-answer-source-precedence": {
+    "id": "answers",
+    "step": 5
+  },
+  "ai-answer-disputed-intersection": {
+    "id": "answers",
+    "step": 5
+  },
+  "section-review-expiry": {
+    "id": "edition",
+    "step": 16
+  },
+  "moved-section-links": {
+    "id": "edition",
+    "step": 15
+  },
+  "proof-mark-closure": {
+    "id": "edition",
+    "step": 14
+  },
+  "reconstruct-midnight-work-intervals": {
+    "id": "times",
+    "step": 4
+  },
+  "detect-time-rounding-accumulation": {
+    "id": "times",
+    "step": 9
+  },
+  "isolate-overlapping-activity-timers": {
+    "id": "times",
+    "step": 7
+  },
+  "verify-split-shift-break-deductions": {
+    "id": "times",
+    "step": 6
+  },
+  "audit-time-export-decimal-conversion": {
+    "id": "times",
+    "step": 9
+  },
+  "authority-record-split": {
+    "id": "authority",
+    "step": 8
+  },
+  "identifier-roundtrip-loss": {
+    "id": "authority",
+    "step": 11
+  },
+  "ai-cache-page-rounding": {
+    "id": "capacity",
+    "step": 6
+  },
+  "ai-shared-prefix-footprint": {
+    "id": "capacity",
+    "step": 6
+  },
+  "ai-decode-state-growth": {
+    "id": "capacity",
+    "step": 6
+  },
+  "ai-quantized-storage-overhead": {
+    "id": "capacity",
+    "step": 5
+  },
+  "ai-sustained-decode-derating": {
+    "id": "capacity",
+    "step": 10
+  },
+  "ai-augmentation-negation-guard": {
+    "id": "datarelease",
+    "step": 4
+  },
+  "ai-sequence-reversal-remap": {
+    "id": "datarelease",
+    "step": 4
+  },
+  "projector-overlap": {
+    "id": "venue",
+    "step": 6
+  },
+  "ai-service-room-equipment-pair": {
+    "id": "venue",
+    "step": 6
+  },
+  "ai-test-set-pair-coverage": {
+    "id": "benchmark",
+    "step": 3
+  },
+  "evaluation-split-integrity": {
+    "id": "benchmark",
+    "step": 4
+  },
+  "ai-judge-blindness-check": {
+    "id": "judges",
+    "step": 3
+  },
+  "ai-judge-kappa-audit": {
+    "id": "judges",
+    "step": 8
+  },
+  "judge-order-swap": {
+    "id": "judges",
+    "step": 5
+  },
+  "grader-calibration": {
+    "id": "judges",
+    "step": 11
+  },
+  "ai-index-cutover-barrier": {
+    "id": "handbook",
+    "step": 11
+  },
+  "ai-index-rename-chain": {
+    "id": "handbook",
+    "step": 2
+  },
+  "ai-retrieval-locale-fallback": {
+    "id": "handbook",
+    "step": 8
+  },
+  "ai-search-section-withdrawal": {
+    "id": "handbook",
+    "step": 7
+  },
+  "ai-knowledge-cache-partition": {
+    "id": "handbook",
+    "step": 3
+  },
+  "ai-retrieval-rights-split": {
+    "id": "handbook",
+    "step": 3
+  },
+  "ai-empty-extract-hold": {
+    "id": "handbook",
+    "step": 4
+  },
+  "ai-knowledge-drift-route": {
+    "id": "handbook",
+    "step": 10
+  },
+  "ai-knowledge-preview-leak": {
+    "id": "handbook",
+    "step": 3
+  },
+  "ai-chunk-exception-boundary": {
+    "id": "handbook",
+    "step": 5
+  },
+  "ai-chunk-table-header": {
+    "id": "handbook",
+    "step": 4
+  },
+  "ai-chunk-parent-heading": {
+    "id": "handbook",
+    "step": 4
+  },
+  "ai-chunk-footnote-owner": {
+    "id": "handbook",
+    "step": 5
+  },
+  "ai-chunk-list-continuation": {
+    "id": "handbook",
+    "step": 4
+  },
+  "ai-chunk-continuation-row": {
+    "id": "handbook",
+    "step": 4
+  },
+  "retrieval-grounding-audit": {
+    "id": "handbook",
+    "step": 9
+  },
+  "inbound-delay-impact": {
+    "id": "promise",
+    "step": 2
+  },
+  "quote-window-gap": {
+    "id": "promise",
+    "step": 10
+  },
+  "ai-relay-connection-margin": {
+    "id": "promise",
+    "step": 8
+  },
+  "returns-custody-reconciliation": {
+    "id": "customerreturn",
+    "step": 11
+  },
+  "refund-exposure-check": {
+    "id": "customerreturn",
+    "step": 8
+  },
+  "carton-cube-limit": {
+    "id": "pack",
+    "step": 4
+  },
+  "parcel-number-coverage": {
+    "id": "pack",
+    "step": 11
+  },
+  "shipment-document-check": {
+    "id": "pack",
+    "step": 12
+  },
+  "service-calendar-exceptions": {
+    "id": "core-holiday",
+    "step": 6
+  },
+  "locate-inverted-station-dwell": {
+    "id": "core-times",
+    "step": 7
+  },
+  "detect-broken-block-continuity": {
+    "id": "core-block",
+    "step": 9
+  },
+  "interchange-minimum-replay": {
+    "id": "core-transfer",
+    "step": 11
+  },
+  "find-uncovered-station-pathway-time": {
+    "id": "core-transfer",
+    "step": 8
+  },
+  "measure-first-train-station-access": {
+    "id": "core-transfer",
+    "step": 12
+  },
+  "count-missing-frequency-departures": {
+    "id": "core-frequency",
+    "step": 7
+  },
+  "size-a-repeating-shuttle-fleet": {
+    "id": "core-frequency",
+    "step": 11
+  },
+  "keyboard-focus-recovery": {
+    "id": "core-dialog",
+    "step": 13
+  },
+  "ai-nested-escape-depth": {
+    "id": "core-dialog",
+    "step": 8
+  },
+  "mobility-booking-access": {
+    "id": "core-dialog",
+    "step": 12
+  },
+  "assistive-status-feedback": {
+    "id": "core-stream",
+    "step": 10
+  },
+  "reflow-breakpoint-loss": {
+    "id": "core-reflow",
+    "step": 6
+  },
+  "ai-magnifier-local-context": {
+    "id": "core-reflow",
+    "step": 8
+  },
+  "ai-touch-hit-overlap": {
+    "id": "core-reflow",
+    "step": 11
+  },
+  "non-drag-task-equivalence": {
+    "id": "core-board",
+    "step": 7
+  },
+  "ai-pointer-release-cancel": {
+    "id": "core-board",
+    "step": 9
+  },
+  "table-header-paths": {
+    "id": "core-headers",
+    "step": 7
+  },
+  "ai-tab-preview-commit": {
+    "id": "core-toolbar",
+    "step": 5
+  },
+  "ai-toolbar-entry-anchor": {
+    "id": "core-toolbar",
+    "step": 8
+  },
+  "ai-tooltip-pointer-transit": {
+    "id": "core-toolbar",
+    "step": 12
+  },
+  "ai-range-thumb-identity": {
+    "id": "core-range",
+    "step": 7
+  },
+  "uncertain-attempt-reconciliation": {
+    "id": "core-missed",
+    "step": 12
+  },
+  "ai-retirement-terminal-jobs": {
+    "id": "core-sunset",
+    "step": 8
+  },
+  "ai-retirement-shared-component": {
+    "id": "core-sunset",
+    "step": 11
+  },
+  "ai-retirement-replacement-parity": {
+    "id": "core-sunset",
+    "step": 12
+  },
+  "model-retirement-inventory": {
+    "id": "core-sunset",
+    "step": 3
+  },
+  "ai-use-case-risk-intake": {
+    "id": "core-intake",
+    "step": 3
+  },
+  "ai-silent-pilot-boundary": {
+    "id": "core-intake",
+    "step": 8
+  },
+  "ai-reversal-deadline": {
+    "id": "core-intake",
+    "step": 13
+  },
+  "ai-pilot-stop-order": {
+    "id": "core-intake",
+    "step": 17
+  },
+  "ai-review-packet-sufficiency": {
+    "id": "core-intake",
+    "step": 12
+  },
+  "ai-contestability-drill": {
+    "id": "core-recourse",
+    "step": 3
+  },
+  "ai-appeal-issue-severance": {
+    "id": "core-recourse",
+    "step": 2
+  },
+  "ai-appeal-working-days": {
+    "id": "core-recourse",
+    "step": 4
+  },
+  "ai-appeal-review-basis": {
+    "id": "core-recourse",
+    "step": 5
+  },
+  "ai-appeal-new-evidence": {
+    "id": "core-recourse",
+    "step": 8
+  },
+  "ai-appeal-remedy-reach": {
+    "id": "core-recourse",
+    "step": 12
+  },
+  "ai-appeal-partial-outcome": {
+    "id": "core-recourse",
+    "step": 13
+  },
+  "accessible-service-notice": {
+    "id": "core-notice",
+    "step": 4
+  },
+  "mobility-announcement-parity": {
+    "id": "core-notice",
+    "step": 6
+  },
+  "ai-disclosure-inventory": {
+    "id": "core-notice",
+    "step": 3
+  },
+  "ai-notice-language-parity": {
+    "id": "core-notice",
+    "step": 9
+  },
+  "ai-notice-truncation": {
+    "id": "core-notice",
+    "step": 7
+  },
+  "mobility-help-continuity": {
+    "id": "core-notice",
+    "step": 11
+  },
+  "approval-payload-lock": {
+    "id": "core-approval",
+    "step": 4
+  },
+  "audience-partition": {
+    "id": "core-approval",
+    "step": 7
+  },
+  "alias-duty-split": {
+    "id": "core-approval",
+    "step": 10
+  },
+  "ai-mandate-renewal-replay": {
+    "id": "core-approval",
+    "step": 15
+  },
+  "human-override-rehearsal": {
+    "id": "core-interrupted",
+    "step": 3
+  },
+  "parent-stop-fanout": {
+    "id": "core-interrupted",
+    "step": 8
+  },
+  "collector-blind-interval": {
+    "id": "core-interrupted",
+    "step": 6
+  },
+  "rollback-net-state": {
+    "id": "core-interrupted",
+    "step": 14
+  },
+  "delegated-quota-return": {
+    "id": "core-interrupted",
+    "step": 16
+  },
+  "status-source-outage": {
+    "id": "core-interrupted",
+    "step": 10
+  },
+  "agent-context-compaction-check": {
+    "id": "core-handover",
+    "step": 5
+  },
+  "agent-handoff-compatibility": {
+    "id": "core-handover",
+    "step": 7
+  },
+  "ai-branch-local-negation": {
+    "id": "core-handover",
+    "step": 6
+  },
+  "ai-delegated-fact-expiry": {
+    "id": "core-handover",
+    "step": 9
+  },
+  "ai-context-branch-isolation": {
+    "id": "core-handover",
+    "step": 8
+  },
+  "ai-shared-scratch-collision": {
+    "id": "core-parallel",
+    "step": 5
+  },
+  "ai-join-revision-fence": {
+    "id": "core-parallel",
+    "step": 6
+  },
+  "agent-result-arbitration": {
+    "id": "core-parallel",
+    "step": 10
+  },
+  "ai-corroboration-panel": {
+    "id": "core-parallel",
+    "step": 9
+  },
+  "ai-repair-edit-radius": {
+    "id": "core-parallel",
+    "step": 13
+  },
+  "ai-alternating-plan-loop": {
+    "id": "core-trace",
+    "step": 8
+  },
+  "ai-empty-page-chain": {
+    "id": "core-trace",
+    "step": 10
+  },
+  "ai-replay-clock-freeze": {
+    "id": "core-trace",
+    "step": 6
+  },
+  "trace-transcript-review": {
+    "id": "core-trace",
+    "step": 5
+  },
+  "challenge-run-match": {
+    "id": "core-trace",
+    "step": 3
+  },
+  "ai-inventory-grain": {
+    "id": "core-inventory",
+    "step": 2
+  },
+  "ai-inventory-feature-discovery": {
+    "id": "core-inventory",
+    "step": 5
+  },
+  "ai-inventory-version-overlap": {
+    "id": "core-inventory",
+    "step": 9
+  },
+  "ai-inventory-consumer-balance": {
+    "id": "core-inventory",
+    "step": 10
+  },
+  "ai-inventory-attestation-sample": {
+    "id": "core-inventory",
+    "step": 15
+  },
+  "ai-purpose-fork": {
+    "id": "core-inventory",
+    "step": 7
+  },
+  "ai-provider-default-delta": {
+    "id": "core-provider",
+    "step": 4
+  },
+  "ai-provider-silent-field": {
+    "id": "core-provider",
+    "step": 7
+  },
+  "ai-provider-evidence-age": {
+    "id": "core-provider",
+    "step": 9
+  },
+  "ai-provider-unit-conversion": {
+    "id": "core-provider",
+    "step": 8
+  },
+  "ai-provider-route-substitution": {
+    "id": "core-provider",
+    "step": 11
+  },
+  "fallback-coverage": {
+    "id": "core-provider",
+    "step": 12
+  },
+  "model-claim-substantiation": {
+    "id": "core-provider",
+    "step": 10
+  },
+  "ai-waiver-concurrency": {
+    "id": "core-exception",
+    "step": 6
+  },
+  "ai-waiver-renewal-chain": {
+    "id": "core-exception",
+    "step": 5
+  },
+  "ai-waiver-compensation": {
+    "id": "core-exception",
+    "step": 10
+  },
+  "ai-waiver-sunset-proof": {
+    "id": "core-exception",
+    "step": 13
+  },
+  "exception-use-ledger": {
+    "id": "core-exception",
+    "step": 8
+  },
+  "ai-disclosure-retraction": {
+    "id": "core-disclosure",
+    "step": 7
+  },
+  "ai-generated-panel-label": {
+    "id": "core-disclosure",
+    "step": 11
+  },
+  "ai-mixed-authorship-line": {
+    "id": "core-disclosure",
+    "step": 9
+  },
+  "ai-synthetic-provenance-reversal": {
+    "id": "core-disclosure",
+    "step": 8
+  },
+  "ai-correction-cascade": {
+    "id": "core-disclosure",
+    "step": 12
+  },
+  "ai-contested-edition-delivery": {
+    "id": "core-disclosure",
+    "step": 5
+  },
+  "ai-fixture-credit-inheritance": {
+    "id": "core-reuse",
+    "step": 9
+  },
+  "ai-fixture-modification-class": {
+    "id": "core-reuse",
+    "step": 5
+  },
+  "ai-fixture-purpose-intersection": {
+    "id": "core-reuse",
+    "step": 7
+  },
+  "ai-fixture-release-window": {
+    "id": "core-reuse",
+    "step": 8
+  },
+  "ai-fixture-withdrawal-descendants": {
+    "id": "core-reuse",
+    "step": 11
+  },
+  "ai-archive-trigger-selection": {
+    "id": "core-archive",
+    "step": 5
+  },
+  "ai-archive-hold-union": {
+    "id": "core-archive",
+    "step": 7
+  },
+  "ai-archive-bucket-feasibility": {
+    "id": "core-archive",
+    "step": 10
+  },
+  "ai-archive-rotation-lag": {
+    "id": "core-archive",
+    "step": 11
+  },
+  "ai-archive-proof-conflict": {
+    "id": "core-archive",
+    "step": 13
+  },
+  "preservation-scope-conflict": {
+    "id": "core-archive",
+    "step": 8
+  },
+  "ai-provider-exit-rehearsal": {
+    "id": "core-exit",
+    "step": 12
+  },
+  "ai-retirement-readability": {
+    "id": "core-exit",
+    "step": 9
+  },
+  "inventory-root-overlap": {
+    "id": "core-exit",
+    "step": 4
+  },
+  "ai-intake-baseline-match": {
+    "id": "core-trial",
+    "step": 4
+  },
+  "ai-manual-baseline-breakpoint": {
+    "id": "core-trial",
+    "step": 17
+  },
+  "ai-override-direction": {
+    "id": "core-trial",
+    "step": 12
+  },
+  "ai-trial-abstention-path": {
+    "id": "core-trial",
+    "step": 8
+  },
+  "ai-review-window-fit": {
+    "id": "core-trial",
+    "step": 14
+  },
+  "ai-review-shift-stride": {
+    "id": "core-trial",
+    "step": 5
+  },
+  "ai-reviewer-anchor-drift": {
+    "id": "core-trial",
+    "step": 13
+  },
+  "ai-blind-first-read": {
+    "id": "core-trial",
+    "step": 10
+  },
+  "ai-disagreement-abstention": {
+    "id": "core-trial",
+    "step": 11
+  },
+  "ai-policy-accountability-grid": {
+    "id": "core-policy",
+    "step": 4
+  },
+  "ai-policy-escalation-cycle": {
+    "id": "core-policy",
+    "step": 6
+  },
+  "ai-policy-training-transfer": {
+    "id": "core-policy",
+    "step": 11
+  },
+  "policy-cutover-queue": {
+    "id": "core-policy",
+    "step": 8
+  },
+  "verb-map-drift": {
+    "id": "core-policy",
+    "step": 3
+  },
+  "agent-tool-permission-review": {
+    "id": "core-policy",
+    "step": 5
+  },
+  "ai-autonomy-retirement-rehearsal": {
+    "id": "core-policy",
+    "step": 10
+  },
+  "document-review": {
+    "id": "core-policy",
+    "step": 2
+  },
+  "inference-retention-map": {
+    "id": "core-export",
+    "step": 5
+  },
+  "processing-register-drift": {
+    "id": "core-export",
+    "step": 6
+  },
+  "subprocessor-change-trace": {
+    "id": "core-export",
+    "step": 7
+  },
+  "review-export-field-boundary": {
+    "id": "core-export",
+    "step": 9
+  },
+  "ai-panel-amendment-order": {
+    "id": "core-minutes",
+    "step": 6
+  },
+  "ai-panel-standing-objection": {
+    "id": "core-minutes",
+    "step": 8
+  },
+  "ai-panel-delegation-termination": {
+    "id": "core-tally",
+    "step": 5
+  },
+  "ai-panel-bloc-concurrence": {
+    "id": "core-tally",
+    "step": 11
+  },
+  "ai-panel-cumulative-budget": {
+    "id": "core-tally",
+    "step": 8
+  },
+  "ai-panel-saturation-penalty": {
+    "id": "core-shortlist",
+    "step": 8
+  },
+  "grant-outcome-report": {
+    "id": "core-grant",
+    "step": 8
+  },
+  "mobility-domain-coverage": {
+    "id": "core-simulation",
+    "step": 5
+  },
+  "mobility-simulator-comparison": {
+    "id": "core-simulation",
+    "step": 7
+  },
+  "reconcile-passenger-load-at-terminus": {
+    "id": "core-simulation",
+    "step": 13
+  },
+  "mobility-claim-boundary": {
+    "id": "core-simulation",
+    "step": 17
+  },
+  "ai-panel-head-to-head": {
+    "id": "core-ranked",
+    "step": 6
+  },
+  "ai-panel-agenda-dependence": {
+    "id": "core-ranked",
+    "step": 8
+  },
+  "ai-panel-pair-lock": {
+    "id": "core-ranked",
+    "step": 10
+  },
+  "ai-panel-positional-points": {
+    "id": "core-ranked",
+    "step": 11
+  },
+  "ai-panel-transfer-round": {
+    "id": "core-ranked",
+    "step": 12
+  },
+  "access-request-coverage": {
+    "id": "core-access",
+    "step": 9
+  },
+  "preference-sync-replay": {
+    "id": "core-preference",
+    "step": 8
+  },
+  "privacy-impact-intake": {
+    "id": "core-preference",
+    "step": 5
+  },
+  "audit-evidence-pack": {
+    "id": "core-audit",
+    "step": 11
+  },
+  "regulatory-change-crosswalk": {
+    "id": "core-audit",
+    "step": 4
+  },
+  "recover-bus-headway-regularity": {
+    "id": "core-spacing",
+    "step": 6
+  },
+  "accession-label-reuse": {
+    "id": "core-accession",
+    "step": 7
+  },
+  "ai-tokenizer-stop-migration": {
+    "id": "core-stop",
+    "step": 7
+  },
+  "ai-model-drain-boundary": {
+    "id": "core-drain",
+    "step": 9
+  },
+  "ai-rollback-state-compatibility": {
+    "id": "core-drain",
+    "step": 13
+  },
+  "check-pantry-shopping-list-units": {
+    "id": "home-pantry",
+    "step": 13
+  },
+  "reconcile-menu-ingredient-commitments": {
+    "id": "home-pantry",
+    "step": 10
+  },
+  "calculate-recipe-batch-scaling-residue": {
+    "id": "home-portions",
+    "step": 7
+  },
+  "reconcile-trimmed-produce-yield": {
+    "id": "home-portions",
+    "step": 11
+  },
+  "plan-serving-utensil-portions": {
+    "id": "home-portions",
+    "step": 15
+  },
+  "check-meal-forecast-attendance-bias": {
+    "id": "home-plate-count",
+    "step": 4
+  },
+  "check-waste-log-container-tare": {
+    "id": "home-plate-count",
+    "step": 8
+  },
+  "compare-plate-waste-per-cover": {
+    "id": "home-plate-count",
+    "step": 13
+  },
+  "volunteer-service-capacity": {
+    "id": "home-volunteers",
+    "step": 5
+  },
+  "volunteer-shift-reset-coverage": {
+    "id": "home-volunteers",
+    "step": 7
+  },
+  "ai-shift-handoff-start": {
+    "id": "home-volunteers",
+    "step": 10
+  },
+  "reusable-session-packing": {
+    "id": "home-art-totes",
+    "step": 6
+  },
+  "ai-kit-cycle-cap": {
+    "id": "home-art-totes",
+    "step": 9
+  },
+  "ai-nested-tray-allocation": {
+    "id": "home-service-trays",
+    "step": 7
+  },
+  "measure-buffet-pan-turnover": {
+    "id": "home-buffet",
+    "step": 13
+  },
+  "audit-donation-packing-leftovers": {
+    "id": "home-donations",
+    "step": 12
+  },
+  "ai-collection-route-peak": {
+    "id": "home-venue-round",
+    "step": 5
+  },
+  "ai-delivery-stack-reversal": {
+    "id": "home-venue-round",
+    "step": 7
+  },
+  "ai-returnable-crate-circuit": {
+    "id": "home-crate-pool",
+    "step": 5
+  },
+  "ai-counter-service-mix": {
+    "id": "home-cloakroom",
+    "step": 4
+  },
+  "ai-depot-rebalance-floor": {
+    "id": "home-linen-transfer",
+    "step": 8
+  },
+  "ai-component-release-multiple": {
+    "id": "home-linen-transfer",
+    "step": 7
+  },
+  "ai-paired-pickup-hub": {
+    "id": "home-branch-fair",
+    "step": 6
+  },
+  "ai-paper-festival-circuit": {
+    "id": "home-branch-fair",
+    "step": 9
+  },
+  "ai-paired-station-rebalance": {
+    "id": "home-fair-kits",
+    "step": 7
+  },
+  "ai-shop-buffer-blockage": {
+    "id": "home-fair-kits",
+    "step": 10
+  },
+  "ai-reclaimed-parts-release": {
+    "id": "home-badge-recovery",
+    "step": 8
+  },
+  "ai-material-substitution-yield": {
+    "id": "home-badge-recovery",
+    "step": 11
+  },
+  "ai-dispatch-zone-partition": {
+    "id": "home-club-orders",
+    "step": 4
+  },
+  "ai-transfer-lot-size": {
+    "id": "home-club-orders",
+    "step": 9
+  },
+  "lot-trace-reconstruction": {
+    "id": "home-trace-tags",
+    "step": 11
+  },
+  "ai-folded-city-census": {
+    "id": "home-exhibit-count",
+    "step": 15
+  },
+  "ai-single-lot-allocation": {
+    "id": "home-fabric-orders",
+    "step": 10
+  },
+  "ai-remnant-first-layout": {
+    "id": "home-remnant",
+    "step": 10
+  },
+  "ai-roll-layout-residue": {
+    "id": "home-display-roll",
+    "step": 9
+  },
+  "ai-bindery-flow-order": {
+    "id": "home-bindery",
+    "step": 7
+  },
+  "ai-parallel-lot-split": {
+    "id": "home-label-run",
+    "step": 6
+  },
+  "ai-display-job-freeze": {
+    "id": "home-color-queue",
+    "step": 5
+  },
+  "ai-print-run-changeovers": {
+    "id": "home-color-queue",
+    "step": 7
+  },
+  "ai-no-wait-finishing": {
+    "id": "home-color-queue",
+    "step": 9
+  },
+  "ai-specialist-bench-match": {
+    "id": "home-bench-booking",
+    "step": 6
+  },
+  "ai-station-visit-spacing": {
+    "id": "home-bench-booking",
+    "step": 8
+  },
+  "ai-braille-routing-cells": {
+    "id": "home-braille-proof",
+    "step": 7
+  },
+  "ai-braille-status-priority": {
+    "id": "home-braille-handoff",
+    "step": 7
+  },
+  "ai-dictation-command-fence": {
+    "id": "home-voice-letter",
+    "step": 7
+  },
+  "ai-voice-command-prefix": {
+    "id": "home-spoken-controls",
+    "step": 8
+  },
+  "ai-arrow-edge-transfer": {
+    "id": "home-calendar-keys",
+    "step": 7
+  },
+  "ai-sticky-modifier-sequence": {
+    "id": "home-calendar-keys",
+    "step": 10
+  },
+  "ai-dwell-interruption-rule": {
+    "id": "home-gaze-notes",
+    "step": 6
+  },
+  "ai-reader-virtual-position": {
+    "id": "home-reader-branch",
+    "step": 8
+  },
+  "ai-forced-colors-boundary": {
+    "id": "home-color-checklist",
+    "step": 7
+  },
+  "ai-pinch-step-reach": {
+    "id": "home-map-zoom",
+    "step": 7
+  },
+  "ai-reduced-motion-endpoint": {
+    "id": "home-motion-tray",
+    "step": 8
+  },
+  "ai-group-scan-effort": {
+    "id": "home-switch-feedback",
+    "step": 10
+  },
+  "ai-switch-scan-wrap": {
+    "id": "home-switch-feedback",
+    "step": 7
+  },
+  "ai-switch-repeat-suppression": {
+    "id": "home-switch-letters",
+    "step": 9
+  },
+  "ai-joystick-neutral-band": {
+    "id": "home-joystick-menu",
+    "step": 8
+  },
+  "ai-rotary-detent-carry": {
+    "id": "home-dial-list",
+    "step": 8
+  },
+  "wcag-release-gate": {
+    "id": "home-access-release",
+    "step": 18
+  },
+  "ai-bin-face-slotting": {
+    "id": "home-shelf-walk",
+    "step": 8
+  },
+  "ai-common-part-reservation": {
+    "id": "home-place-kits",
+    "step": 8
+  },
+  "disputed-crate-commit": {
+    "id": "home-crate-timeout",
+    "step": 10
+  },
+  "reminder-anchor-review": {
+    "id": "home-count-reminder",
+    "step": 9
+  },
+  "ai-mixed-unit-call": {
+    "id": "home-banner-units",
+    "step": 9
+  },
+  "ai-orientation-input-preservation": {
+    "id": "home-rotate-draft",
+    "step": 8
+  },
+  "verify-course-category-weights": {
+    "id": "edu-term-gradebook",
+    "step": 4
+  },
+  "check-course-exclusion-rule-feasibility": {
+    "id": "edu-term-gradebook",
+    "step": 6
+  },
+  "check-attainable-assessment-maximum": {
+    "id": "edu-term-gradebook",
+    "step": 8
+  },
+  "budget-anonymous-peer-review-rounds": {
+    "id": "edu-peer-studio",
+    "step": 3
+  },
+  "ai-peer-critique-ring": {
+    "id": "edu-peer-studio",
+    "step": 8
+  },
+  "ai-curriculum-path-migration": {
+    "id": "edu-unit-transition",
+    "step": 10
+  },
+  "degree-route-gaps": {
+    "id": "edu-unit-transition",
+    "step": 6
+  },
+  "check-module-unlock-chronology": {
+    "id": "edu-unit-transition",
+    "step": 8
+  },
+  "balance-course-outcome-assessment-coverage": {
+    "id": "edu-unit-transition",
+    "step": 4
+  },
+  "test-assignment-retry-window": {
+    "id": "edu-exam-window",
+    "step": 7
+  },
+  "plan-question-bank-variant-capacity": {
+    "id": "edu-parallel-forms",
+    "step": 5
+  },
+  "confirm-rubric-scale-continuity": {
+    "id": "edu-rubric-moderation",
+    "step": 3
+  },
+  "ai-assessment-anchor-workshop": {
+    "id": "edu-rubric-moderation",
+    "step": 12
+  },
+  "course-resource-refresh": {
+    "id": "edu-reading-list",
+    "step": 6
+  },
+  "audit-course-video-study-load": {
+    "id": "edu-reading-list",
+    "step": 10
+  },
+  "ai-area-perimeter-pair": {
+    "id": "edu-geometry-stations",
+    "step": 3
+  },
+  "ai-geometry-rotation-rehearsal": {
+    "id": "edu-geometry-stations",
+    "step": 6
+  },
+  "ai-station-visit-latin-square": {
+    "id": "edu-geometry-stations",
+    "step": 7
+  },
+  "ai-reading-pronoun-repair": {
+    "id": "edu-reading-inference",
+    "step": 3
+  },
+  "ai-guided-reading-stop": {
+    "id": "edu-reading-inference",
+    "step": 5
+  },
+  "ai-discussion-wait-time": {
+    "id": "edu-reading-inference",
+    "step": 7
+  },
+  "ai-hint-disclosure-boundary": {
+    "id": "edu-reading-inference",
+    "step": 9
+  },
+  "ai-lesson-evidence-studio": {
+    "id": "edu-reading-inference",
+    "step": 13
+  },
+  "ai-misconception-fork": {
+    "id": "edu-regrouping-clinic",
+    "step": 2
+  },
+  "ai-manipulative-regrouping": {
+    "id": "edu-regrouping-clinic",
+    "step": 4
+  },
+  "ai-worked-step-fading": {
+    "id": "edu-regrouping-clinic",
+    "step": 11
+  },
+  "ai-modular-exit-ticket": {
+    "id": "edu-regrouping-clinic",
+    "step": 13
+  },
+  "ai-fraction-strip-common-whole": {
+    "id": "edu-fraction-strip",
+    "step": 3
+  },
+  "ai-number-line-origin": {
+    "id": "edu-fraction-strip",
+    "step": 6
+  },
+  "ai-concept-frayer-sort": {
+    "id": "edu-fraction-strip",
+    "step": 9
+  },
+  "ai-bridging-analogy-limit": {
+    "id": "edu-fraction-strip",
+    "step": 10
+  },
+  "ai-probability-tree-branches": {
+    "id": "edu-tile-probability",
+    "step": 5
+  },
+  "ai-tile-draw-inquiry": {
+    "id": "edu-tile-probability",
+    "step": 13
+  },
+  "ai-fair-test-table": {
+    "id": "edu-shadow-log",
+    "step": 4
+  },
+  "ai-shadow-record-comparability": {
+    "id": "edu-shadow-log",
+    "step": 9
+  },
+  "ai-observation-inference-sort": {
+    "id": "edu-shadow-log",
+    "step": 11
+  },
+  "ai-grid-path-debug-lesson": {
+    "id": "edu-paper-debug",
+    "step": 7
+  },
+  "ai-lesson-board-persistence": {
+    "id": "edu-paper-debug",
+    "step": 4
+  },
+  "assessment-process-redesign": {
+    "id": "edu-source-check",
+    "step": 3
+  },
+  "teacher-ai-practicum": {
+    "id": "edu-source-check",
+    "step": 7
+  },
+  "ai-history-source-vantage": {
+    "id": "edu-source-check",
+    "step": 5
+  },
+  "ai-averages-outlier-contrast": {
+    "id": "edu-recall-series",
+    "step": 3
+  },
+  "ai-spaced-recall-calendar": {
+    "id": "edu-recall-series",
+    "step": 6
+  },
+  "ai-interleaved-practice-order": {
+    "id": "edu-recall-series",
+    "step": 9
+  },
+  "ai-balance-puzzle-uniqueness": {
+    "id": "edu-balance-challenge",
+    "step": 9
+  },
+  "ai-division-remainder-story": {
+    "id": "edu-remainder-lesson",
+    "step": 8
+  },
+  "ai-poetry-meter-repair": {
+    "id": "edu-verse-rehearsal",
+    "step": 7
+  },
+  "ai-rhythm-rest-placement": {
+    "id": "edu-verse-rehearsal",
+    "step": 11
+  },
+  "evaluation-transfer-gap": {
+    "id": "edu-support-rephrasing",
+    "step": 15
+  },
+  "ai-diagnostic-test-form": {
+    "id": "edu-support-rephrasing",
+    "step": 19
+  },
+  "repeated-trial-reliability": {
+    "id": "edu-repeat-check",
+    "step": 14
+  },
+  "ai-binomial-zero-error-screen": {
+    "id": "edu-repeat-check",
+    "step": 18
+  },
+  "model-route-quality-frontier": {
+    "id": "edu-support-cost",
+    "step": 19
+  },
+  "ai-classifier-exit-crosswalk": {
+    "id": "edu-ticket-ontology",
+    "step": 12
+  },
+  "ai-rubric-defect-cascade": {
+    "id": "edu-answer-key-repair",
+    "step": 17
+  },
+  "ai-model-confidence-rounding": {
+    "id": "edu-confidence-display",
+    "step": 6
+  },
+  "ai-confidence-reliability-bins": {
+    "id": "edu-confidence-display",
+    "step": 11
+  },
+  "ai-calibration-monotone-pooling": {
+    "id": "edu-confidence-display",
+    "step": 15
+  },
+  "ai-brier-loss-comparison": {
+    "id": "edu-delivery-risk",
+    "step": 10
+  },
+  "ai-conformal-rank-choice": {
+    "id": "edu-tag-shortlist",
+    "step": 10
+  },
+  "ai-prediction-interval-width": {
+    "id": "edu-contact-volume",
+    "step": 12
+  },
+  "ai-quantile-asymmetric-loss": {
+    "id": "edu-contact-volume",
+    "step": 16
+  },
+  "ai-event-detector-matching": {
+    "id": "edu-onset-audit",
+    "step": 15
+  },
+  "ai-contrastive-minimal-edit": {
+    "id": "edu-booking-amendment",
+    "step": 7
+  },
+  "ai-model-memory-interference": {
+    "id": "edu-booking-amendment",
+    "step": 11
+  },
+  "ai-distractor-balance": {
+    "id": "edu-answer-choice",
+    "step": 5
+  },
+  "ai-model-option-permutation": {
+    "id": "edu-answer-choice",
+    "step": 9
+  },
+  "ai-reference-free-control": {
+    "id": "edu-answer-choice",
+    "step": 13
+  },
+  "ai-answer-budget-parity": {
+    "id": "edu-retry-value",
+    "step": 6
+  },
+  "ai-repeated-solve-budget": {
+    "id": "edu-retry-value",
+    "step": 12
+  },
+  "ai-test-set-resolution": {
+    "id": "edu-test-capacity",
+    "step": 5
+  },
+  "ai-model-ceiling-headroom": {
+    "id": "edu-test-capacity",
+    "step": 7
+  },
+  "ai-model-difficulty-ladder": {
+    "id": "edu-test-capacity",
+    "step": 12
+  },
+  "ai-factorial-model-interaction": {
+    "id": "edu-release-comparison",
+    "step": 10
+  },
+  "ai-model-sequential-look": {
+    "id": "edu-release-comparison",
+    "step": 15
+  },
+  "ai-multiple-model-screen": {
+    "id": "edu-release-comparison",
+    "step": 17
+  },
+  "ai-model-crossover-order": {
+    "id": "edu-panel-order",
+    "step": 10
+  },
+  "ai-judge-median-scale": {
+    "id": "edu-panel-order",
+    "step": 13
+  },
+  "ai-rank-order-discordance": {
+    "id": "edu-panel-order",
+    "step": 17
+  },
+  "ai-model-unit-covariance": {
+    "id": "edu-measurement-units",
+    "step": 9
+  },
+  "ai-precision-capacity-cutoff": {
+    "id": "edu-review-capacity",
+    "step": 14
+  },
+  "ai-project-counting-split": {
+    "id": "edu-milestone-reconciliation",
+    "step": 8
+  },
+  "ai-project-goal-credit": {
+    "id": "edu-milestone-reconciliation",
+    "step": 13
+  },
+  "ai-project-blocked-aging": {
+    "id": "edu-dependency-review",
+    "step": 8
+  },
+  "ai-project-lessons-portability": {
+    "id": "edu-dependency-review",
+    "step": 14
+  },
+  "ai-project-effort-scale-break": {
+    "id": "edu-iteration-forecast",
+    "step": 7
+  },
+  "ai-project-throughput-scenarios": {
+    "id": "edu-iteration-forecast",
+    "step": 13
+  },
+  "ai-project-estimate-weights": {
+    "id": "edu-install-estimate",
+    "step": 6
+  },
+  "ai-project-contingency-credit": {
+    "id": "edu-install-estimate",
+    "step": 10
+  },
+  "ai-project-overlap-benefit": {
+    "id": "edu-capability-bundle",
+    "step": 7
+  },
+  "ai-project-feature-synergy": {
+    "id": "edu-capability-bundle",
+    "step": 13
+  },
+  "ai-project-uncertain-choice": {
+    "id": "edu-discovery-choice",
+    "step": 9
+  },
+  "ai-project-decision-value": {
+    "id": "edu-discovery-choice",
+    "step": 13
+  },
+  "ai-project-choice-semantics": {
+    "id": "edu-fulfillment-choice",
+    "step": 5
+  },
+  "ai-project-time-quantifier": {
+    "id": "edu-report-retest",
+    "step": 4
+  },
+  "ai-project-deferred-validation": {
+    "id": "edu-report-retest",
+    "step": 9
+  },
+  "ai-project-revision-retest": {
+    "id": "edu-report-retest",
+    "step": 14
+  },
+  "limit-a-timed-entry-wave": {
+    "id": "office-arrival",
+    "step": 13
+  },
+  "reconstruct-ticket-pool-releases": {
+    "id": "office-arrival",
+    "step": 5
+  },
+  "find-orphan-companion-seats": {
+    "id": "office-arrival",
+    "step": 9
+  },
+  "reconcile-ticket-scan-reentry": {
+    "id": "office-gate",
+    "step": 10
+  },
+  "check-festival-pass-entitlements": {
+    "id": "office-gate",
+    "step": 13
+  },
+  "ai-allocation-augmenting-chain": {
+    "id": "office-studio",
+    "step": 9
+  },
+  "ai-allocation-rank-profile": {
+    "id": "office-studio",
+    "step": 13
+  },
+  "ai-allocation-minimum-opening": {
+    "id": "office-studio",
+    "step": 11
+  },
+  "ai-allocation-three-way-trade": {
+    "id": "office-studio",
+    "step": 12
+  },
+  "estimate-queue-clearance-time": {
+    "id": "office-queue",
+    "step": 12
+  },
+  "detect-resource-overallocation": {
+    "id": "office-queue",
+    "step": 7
+  },
+  "executive-teammate": {
+    "id": "office-briefing",
+    "step": 14
+  },
+  "expose-fragmented-work-time": {
+    "id": "office-briefing",
+    "step": 9
+  },
+  "check-parallel-review-quorum": {
+    "id": "office-panel",
+    "step": 8
+  },
+  "budget-a-recurring-review-cadence": {
+    "id": "office-panel",
+    "step": 11
+  },
+  "bundle-component-ceiling": {
+    "id": "office-kits",
+    "step": 6
+  },
+  "ai-paper-lantern-capacity": {
+    "id": "office-kits",
+    "step": 15
+  },
+  "ai-allocation-load-balancing": {
+    "id": "office-kits",
+    "step": 11
+  },
+  "observed-feature-demand": {
+    "id": "office-feature",
+    "step": 9
+  },
+  "check-sprint-carryover-feasibility": {
+    "id": "office-iteration",
+    "step": 11
+  },
+  "onboarding-sandbox-brief": {
+    "id": "office-induction",
+    "step": 6
+  },
+  "handover-rehearsal": {
+    "id": "office-handover",
+    "step": 9
+  },
+  "role-ai-skill-map": {
+    "id": "office-learning",
+    "step": 4
+  },
+  "training-transfer-evaluation": {
+    "id": "office-learning",
+    "step": 13
+  },
+  "ai-tender-requirement-matrix": {
+    "id": "office-requirements",
+    "step": 8
+  },
+  "bid-scope-comparison": {
+    "id": "office-bids",
+    "step": 13
+  },
+  "alternate-source-readiness": {
+    "id": "office-backup",
+    "step": 10
+  },
+  "quote-to-contract-diff": {
+    "id": "office-order",
+    "step": 12
+  },
+  "paused-ticket-clock": {
+    "id": "office-service-clock",
+    "step": 10
+  },
+  "service-credit-review": {
+    "id": "office-outages",
+    "step": 12
+  },
+  "correspondence-reply-chain": {
+    "id": "office-content-case",
+    "step": 6
+  },
+  "ai-storybook-service-recovery": {
+    "id": "office-content-case",
+    "step": 13
+  },
+  "check-a-staggered-launch-train": {
+    "id": "office-release",
+    "step": 13
+  },
+  "fx-variance-bridge": {
+    "id": "office-currency",
+    "step": 14
+  },
+  "intercompany-breaks": {
+    "id": "office-counterparties",
+    "step": 13
+  },
+  "period-cutoff-review": {
+    "id": "office-cutoff",
+    "step": 13
+  },
+  "usage-billing-replay": {
+    "id": "office-metering",
+    "step": 13
+  },
+  "plan-badge-sheet-imposition": {
+    "id": "office-badges",
+    "step": 12
+  },
+  "match-reusable-cup-deposits-to-stock": {
+    "id": "office-cups",
+    "step": 14
+  },
+  "kitchen-loss-profile": {
+    "id": "office-waste",
+    "step": 15
+  },
+  "revision-distribution-recall": {
+    "id": "office-revision",
+    "step": 9
+  },
+  "saas-seat-true-up": {
+    "id": "office-seats",
+    "step": 12
+  },
+  "payout-batch-bridge": {
+    "id": "office-payout",
+    "step": 17
+  },
+  "discount-waterfall": {
+    "id": "office-concessions",
+    "step": 13
+  },
+  "pilot-evidence-review": {
+    "id": "office-trial",
+    "step": 14
+  },
+  "customer-exit-handoff": {
+    "id": "office-exit",
+    "step": 12
+  },
+  "ai-paper-theatre-order-repair": {
+    "id": "office-kit-recall",
+    "step": 20
+  },
+  "indexed-price-check": {
+    "id": "office-index",
+    "step": 12
+  },
+  "assess-supplier-fill-reliability": {
+    "id": "office-fill",
+    "step": 12
+  },
+  "check-workshop-waitlist-promotion-volume": {
+    "id": "office-waitlist",
+    "step": 12
+  },
+  "check-work-log-submission-cadence": {
+    "id": "office-project-time",
+    "step": 9
+  },
+  "compare-logged-effort-with-the-project-time-cap": {
+    "id": "office-project-time",
+    "step": 14
+  },
+  "support-cumulative-deadline-capacity": {
+    "id": "office-deadlines",
+    "step": 9
+  },
+  "ai-service-recontact-rate": {
+    "id": "office-repeat",
+    "step": 12
+  },
+  "ai-service-outcome-sampling": {
+    "id": "office-coaching",
+    "step": 8
+  },
+  "ai-service-quantity-correction": {
+    "id": "office-remedy",
+    "step": 10
+  },
+  "ai-service-remedy-sequence": {
+    "id": "office-remedy",
+    "step": 14
+  },
+  "make-buy-cost-model": {
+    "id": "office-source-options",
+    "step": 16
+  },
+  "einvoice-rule-regression": {
+    "id": "office-invoice-rules",
+    "step": 13
+  },
+  "ai-workload-energy-baseline": {
+    "id": "office-work-energy",
+    "step": 13
+  },
+  "cash-forecast-stress": {
+    "id": "office-forecast",
+    "step": 14
+  },
+  "onboarding-alias-state-review": {
+    "id": "office-staff-request",
+    "step": 10
+  },
+  "copy-retention-completeness": {
+    "id": "office-inventory-proof",
+    "step": 10
+  },
+  "ai-allocation-deferred-offers": {
+    "id": "office-projects",
+    "step": 9
+  },
+  "ai-allocation-blocking-pair": {
+    "id": "office-projects",
+    "step": 16
+  },
+  "ai-allocation-snake-draft": {
+    "id": "office-electives",
+    "step": 8
+  },
+  "ai-allocation-weighted-filling": {
+    "id": "office-memory-budget",
+    "step": 11
+  },
+  "ai-test-oracle-independence": {
+    "id": "engineering-timer-failure",
+    "step": 4
+  },
+  "ai-fixture-order-dependence": {
+    "id": "engineering-timer-failure",
+    "step": 7
+  },
+  "ai-state-transition-omission": {
+    "id": "engineering-timer-failure",
+    "step": 8
+  },
+  "ai-temporary-clock-fixture": {
+    "id": "engineering-timer-failure",
+    "step": 9
+  },
+  "ai-dependency-range-intersection": {
+    "id": "engineering-client-upgrade",
+    "step": 3
+  },
+  "ai-positional-slot-insertion": {
+    "id": "engineering-client-upgrade",
+    "step": 4
+  },
+  "ai-default-binding-time": {
+    "id": "engineering-client-upgrade",
+    "step": 5
+  },
+  "ai-public-bound-narrowing": {
+    "id": "engineering-client-upgrade",
+    "step": 6
+  },
+  "ai-enum-consumer-exhaustion": {
+    "id": "engineering-client-upgrade",
+    "step": 7
+  },
+  "consumer-contract-replay": {
+    "id": "engineering-client-upgrade",
+    "step": 9
+  },
+  "ai-merge-interaction-witness": {
+    "id": "engineering-client-upgrade",
+    "step": 11
+  },
+  "ai-documentation-example-drift": {
+    "id": "engineering-client-upgrade",
+    "step": 12
+  },
+  "ai-deprecation-removal-window": {
+    "id": "engineering-client-upgrade",
+    "step": 13
+  },
+  "ai-generated-source-owner": {
+    "id": "engineering-build-selection",
+    "step": 4
+  },
+  "ai-incremental-build-input": {
+    "id": "engineering-build-selection",
+    "step": 5
+  },
+  "ci-test-selection-audit": {
+    "id": "engineering-build-selection",
+    "step": 8
+  },
+  "release-build-reproducibility": {
+    "id": "engineering-package-diff",
+    "step": 11
+  },
+  "data-freshness-triage": {
+    "id": "engineering-freshness",
+    "step": 6
+  },
+  "dashboard-replacement-quorum": {
+    "id": "engineering-freshness",
+    "step": 10
+  },
+  "duplicate-event-reconciliation": {
+    "id": "engineering-event-replay",
+    "step": 4
+  },
+  "event-time-backfill-plan": {
+    "id": "engineering-event-replay",
+    "step": 15
+  },
+  "metric-definition-reconciliation": {
+    "id": "engineering-rate-bridge",
+    "step": 13
+  },
+  "ai-map-projection-area": {
+    "id": "engineering-district-topology",
+    "step": 3
+  },
+  "ai-map-ring-crossing": {
+    "id": "engineering-district-topology",
+    "step": 5
+  },
+  "ai-map-nested-rings": {
+    "id": "engineering-district-topology",
+    "step": 6
+  },
+  "ai-map-partition-compensation": {
+    "id": "engineering-district-topology",
+    "step": 10
+  },
+  "ai-map-junction-noding": {
+    "id": "engineering-district-topology",
+    "step": 11
+  },
+  "ai-map-snap-chain": {
+    "id": "engineering-district-topology",
+    "step": 12
+  },
+  "ai-map-neighbor-contact": {
+    "id": "engineering-district-topology",
+    "step": 14
+  },
+  "ai-map-dissolved-perimeter": {
+    "id": "engineering-district-topology",
+    "step": 15
+  },
+  "ai-map-grid-origin-phase": {
+    "id": "engineering-landcover-mosaic",
+    "step": 3
+  },
+  "ai-map-categorical-resample": {
+    "id": "engineering-landcover-mosaic",
+    "step": 6
+  },
+  "ai-map-bilinear-sample": {
+    "id": "engineering-landcover-mosaic",
+    "step": 7
+  },
+  "ai-map-mosaic-source-priority": {
+    "id": "engineering-landcover-mosaic",
+    "step": 9
+  },
+  "ai-map-zonal-partial-cells": {
+    "id": "engineering-landcover-mosaic",
+    "step": 11
+  },
+  "ai-map-frame-line-clip": {
+    "id": "engineering-access-distance",
+    "step": 4
+  },
+  "ai-map-border-point-owner": {
+    "id": "engineering-access-distance",
+    "step": 6
+  },
+  "ai-map-circle-selection": {
+    "id": "engineering-access-distance",
+    "step": 9
+  },
+  "ai-map-nearest-feature-metric": {
+    "id": "engineering-access-distance",
+    "step": 10
+  },
+  "ai-map-generalization-priority": {
+    "id": "engineering-atlas-proof",
+    "step": 5
+  },
+  "ai-map-line-simplification": {
+    "id": "engineering-atlas-proof",
+    "step": 7
+  },
+  "ai-map-shared-boundary-colors": {
+    "id": "engineering-atlas-proof",
+    "step": 9
+  },
+  "ai-map-interior-label-anchor": {
+    "id": "engineering-atlas-proof",
+    "step": 10
+  },
+  "ai-checkpoint-shard-generation": {
+    "id": "engineering-resume-check",
+    "step": 3
+  },
+  "ai-ema-weight-snapshot": {
+    "id": "engineering-resume-check",
+    "step": 6
+  },
+  "ai-prefetch-resume-cursor": {
+    "id": "engineering-resume-check",
+    "step": 10
+  },
+  "ai-loss-scale-backoff": {
+    "id": "engineering-resume-check",
+    "step": 13
+  },
+  "ai-warmup-update-clock": {
+    "id": "engineering-resume-check",
+    "step": 14
+  },
+  "ai-momentum-restart-state": {
+    "id": "engineering-resume-check",
+    "step": 16
+  },
+  "ai-stale-model-alert": {
+    "id": "engineering-canary-readout",
+    "step": 3
+  },
+  "ai-serving-readiness-streak": {
+    "id": "engineering-canary-readout",
+    "step": 4
+  },
+  "ai-serving-counter-restart": {
+    "id": "engineering-canary-readout",
+    "step": 5
+  },
+  "ai-rollout-exposure-rounding": {
+    "id": "engineering-canary-readout",
+    "step": 6
+  },
+  "ai-inference-retry-denominator": {
+    "id": "engineering-canary-readout",
+    "step": 8
+  },
+  "ai-unfinished-request-bounds": {
+    "id": "engineering-canary-readout",
+    "step": 10
+  },
+  "ai-model-mix-shift": {
+    "id": "engineering-canary-readout",
+    "step": 12
+  },
+  "ai-service-error-burn": {
+    "id": "engineering-canary-readout",
+    "step": 13
+  },
+  "canary-rollback-decision": {
+    "id": "engineering-canary-readout",
+    "step": 15
+  },
+  "ai-intertoken-stall": {
+    "id": "engineering-stream-regression",
+    "step": 8
+  },
+  "ai-missing-stream-terminator": {
+    "id": "engineering-stream-regression",
+    "step": 9
+  },
+  "agent-failure-regression": {
+    "id": "engineering-stream-regression",
+    "step": 13
+  },
+  "feature-time-parity": {
+    "id": "engineering-feature-parity",
+    "step": 7
+  },
+  "check-energy-interval-completeness": {
+    "id": "engineering-meter-calendar",
+    "step": 3
+  },
+  "recover-a-meter-rollover-increment": {
+    "id": "engineering-meter-calendar",
+    "step": 8
+  },
+  "rebuild-time-of-use-buckets": {
+    "id": "engineering-meter-calendar",
+    "step": 12
+  },
+  "test-a-demand-window-average": {
+    "id": "engineering-meter-calendar",
+    "step": 16
+  },
+  "separate-grid-imports-from-solar-use": {
+    "id": "engineering-site-balance",
+    "step": 4
+  },
+  "check-submeter-residual-fraction": {
+    "id": "engineering-site-balance",
+    "step": 7
+  },
+  "quantify-overnight-standby-drift": {
+    "id": "engineering-site-balance",
+    "step": 10
+  },
+  "check-energy-intensity-denominator": {
+    "id": "engineering-site-balance",
+    "step": 12
+  },
+  "ai-sim-balking-count": {
+    "id": "engineering-counter-staffing",
+    "step": 4
+  },
+  "ai-sim-patience-cancel": {
+    "id": "engineering-counter-staffing",
+    "step": 10
+  },
+  "ai-sim-queue-area-balance": {
+    "id": "engineering-counter-staffing",
+    "step": 12
+  },
+  "ai-sim-arrival-observer": {
+    "id": "engineering-counter-staffing",
+    "step": 13
+  },
+  "ai-sim-drain-horizon": {
+    "id": "engineering-counter-staffing",
+    "step": 14
+  },
+  "ai-sim-rework-visits": {
+    "id": "engineering-packing-bottleneck",
+    "step": 4
+  },
+  "ai-sim-join-parent-match": {
+    "id": "engineering-packing-bottleneck",
+    "step": 5
+  },
+  "ai-sim-blocked-after-service": {
+    "id": "engineering-packing-bottleneck",
+    "step": 6
+  },
+  "ai-sim-head-of-line-lock": {
+    "id": "engineering-packing-bottleneck",
+    "step": 8
+  },
+  "ai-sim-fill-threshold": {
+    "id": "engineering-packing-bottleneck",
+    "step": 9
+  },
+  "ai-sim-gated-visit": {
+    "id": "engineering-packing-bottleneck",
+    "step": 10
+  },
+  "ai-sim-preempted-progress": {
+    "id": "engineering-packing-bottleneck",
+    "step": 11
+  },
+  "ai-sim-closed-population": {
+    "id": "engineering-packing-bottleneck",
+    "step": 12
+  },
+  "ai-sim-shared-snapshot": {
+    "id": "engineering-lane-policy",
+    "step": 6
+  },
+  "ai-sim-idle-vacation": {
+    "id": "engineering-lane-policy",
+    "step": 7
+  },
+  "ai-sim-warmup-carry": {
+    "id": "engineering-lane-policy",
+    "step": 10
+  },
+  "ai-sim-draw-stream-alignment": {
+    "id": "engineering-lane-policy",
+    "step": 13
+  },
+  "ai-sim-replication-target": {
+    "id": "engineering-lane-policy",
+    "step": 15
+  },
+  "normalize-building-heat-consumption": {
+    "id": "engineering-heating-baseline",
+    "step": 11
+  },
+  "ai-class-instance-level": {
+    "id": "engineering-taxonomy-revision",
+    "step": 2
+  },
+  "ai-mutual-subsumption-group": {
+    "id": "engineering-taxonomy-revision",
+    "step": 5
+  },
+  "ai-disjoint-parent-clash": {
+    "id": "engineering-taxonomy-revision",
+    "step": 6
+  },
+  "ai-sibling-exclusion-test": {
+    "id": "engineering-taxonomy-revision",
+    "step": 7
+  },
+  "ai-covering-class-remainder": {
+    "id": "engineering-taxonomy-revision",
+    "step": 8
+  },
+  "ai-common-superclass-frontier": {
+    "id": "engineering-taxonomy-revision",
+    "step": 9
+  },
+  "ai-default-inheritance-specificity": {
+    "id": "engineering-taxonomy-revision",
+    "step": 10
+  },
+  "ai-transitive-reduction-audit": {
+    "id": "engineering-taxonomy-revision",
+    "step": 12
+  },
+  "ai-universal-empty-class": {
+    "id": "engineering-taxonomy-revision",
+    "step": 15
+  },
+  "ai-qualified-edge-pairing": {
+    "id": "engineering-parts-graph",
+    "step": 3
+  },
+  "ai-edge-constraint-self-link": {
+    "id": "engineering-parts-graph",
+    "step": 6
+  },
+  "ai-inverse-role-rewrite": {
+    "id": "engineering-parts-graph",
+    "step": 7
+  },
+  "ai-relation-endpoint-typing": {
+    "id": "engineering-parts-graph",
+    "step": 8
+  },
+  "ai-subproperty-direction": {
+    "id": "engineering-parts-graph",
+    "step": 9
+  },
+  "ai-direct-part-boundary": {
+    "id": "engineering-parts-graph",
+    "step": 10
+  },
+  "ai-qualified-count-distinct": {
+    "id": "engineering-parts-graph",
+    "step": 11
+  },
+  "ai-shared-witness-check": {
+    "id": "engineering-parts-graph",
+    "step": 12
+  },
+  "ai-relation-chain-order": {
+    "id": "engineering-parts-graph",
+    "step": 14
+  },
+  "ai-inference-seed-loop": {
+    "id": "engineering-parts-graph",
+    "step": 16
+  },
+  "ai-support-path-retraction": {
+    "id": "engineering-parts-graph",
+    "step": 17
+  },
+  "ai-feature-switch-precedence": {
+    "id": "engineering-flag-retirement",
+    "step": 6
+  },
+  "feature-flag-sunset": {
+    "id": "engineering-flag-retirement",
+    "step": 12
+  },
+  "ai-inverse-pair-oracle": {
+    "id": "engineering-iterator-export",
+    "step": 3
+  },
+  "ai-lazy-evaluation-shift": {
+    "id": "engineering-iterator-export",
+    "step": 4
+  },
+  "ai-borrowed-view-lifetime": {
+    "id": "engineering-iterator-export",
+    "step": 5
+  },
+  "ai-iterator-removal-skip": {
+    "id": "engineering-iterator-export",
+    "step": 6
+  },
+  "ai-sort-stability-contract": {
+    "id": "engineering-iterator-export",
+    "step": 7
+  },
+  "ai-loop-capture-timing": {
+    "id": "engineering-iterator-export",
+    "step": 8
+  },
+  "ai-rounding-operation-order": {
+    "id": "engineering-iterator-export",
+    "step": 9
+  },
+  "ai-boundary-mutant-witness": {
+    "id": "engineering-iterator-export",
+    "step": 10
+  },
+  "ai-exception-path-cleanup": {
+    "id": "engineering-iterator-export",
+    "step": 11
+  },
+  "ai-nested-handler-priority": {
+    "id": "engineering-iterator-export",
+    "step": 12
+  },
+  "ai-module-cycle-introduction": {
+    "id": "engineering-package-imports",
+    "step": 6
+  },
+  "ai-export-name-collision": {
+    "id": "engineering-package-imports",
+    "step": 8
+  },
+  "nested-folder-alias": {
+    "id": "engineering-archive-flattening",
+    "step": 4
+  },
+  "ai-streaming-cancel-cutoff": {
+    "id": "engineering-usage-statement",
+    "step": 7
+  },
+  "ai-marginal-tier-charge": {
+    "id": "engineering-usage-statement",
+    "step": 10
+  },
+  "ai-minimum-charge-consolidation": {
+    "id": "engineering-usage-statement",
+    "step": 11
+  },
+  "ai-input-output-rate-card": {
+    "id": "engineering-batch-quota",
+    "step": 5
+  },
+  "ai-inference-refill-burst": {
+    "id": "engineering-batch-quota",
+    "step": 8
+  },
+  "ai-inference-credit-expiry": {
+    "id": "engineering-batch-quota",
+    "step": 9
+  },
+  "ai-forecast-token-exhaustion": {
+    "id": "engineering-batch-quota",
+    "step": 10
+  },
+  "ai-shared-worker-apportionment": {
+    "id": "engineering-worker-allocation",
+    "step": 8
+  },
+  "ai-expired-generation-queue": {
+    "id": "engineering-inference-backlog",
+    "step": 5
+  },
+  "ai-weighted-token-turns": {
+    "id": "engineering-inference-backlog",
+    "step": 6
+  },
+  "ai-parallel-prompt-gang": {
+    "id": "engineering-inference-backlog",
+    "step": 7
+  },
+  "ai-reserved-inference-backfill": {
+    "id": "engineering-inference-backlog",
+    "step": 8
+  },
+  "ai-speculative-work-yield": {
+    "id": "engineering-inference-backlog",
+    "step": 10
+  },
+  "ai-decode-preemption-cost": {
+    "id": "engineering-inference-backlog",
+    "step": 11
+  },
+  "ai-batch-output-barrier": {
+    "id": "engineering-inference-backlog",
+    "step": 12
+  },
+  "ai-model-copy-critical-path": {
+    "id": "engineering-replica-rehearsal",
+    "step": 5
+  },
+  "ai-serving-rollout-surge": {
+    "id": "engineering-replica-rehearsal",
+    "step": 9
+  },
+  "ai-cold-replica-ramp": {
+    "id": "engineering-replica-rehearsal",
+    "step": 10
+  },
+  "ai-replica-failure-reserve": {
+    "id": "engineering-replica-rehearsal",
+    "step": 12
+  },
+  "ai-passage-reuse-key": {
+    "id": "engineering-index-rebuild",
+    "step": 4
+  },
+  "ai-embedding-family-split": {
+    "id": "engineering-index-rebuild",
+    "step": 5
+  },
+  "ai-chunk-fixed-stride": {
+    "id": "engineering-index-rebuild",
+    "step": 7
+  },
+  "ai-chunk-overlap-union": {
+    "id": "engineering-index-rebuild",
+    "step": 8
+  },
+  "ai-shard-duplicate-ownership": {
+    "id": "engineering-index-rebuild",
+    "step": 12
+  },
+  "ai-rebuild-token-budget": {
+    "id": "engineering-index-rebuild",
+    "step": 13
+  },
+  "ai-query-comparison-grid": {
+    "id": "engineering-manual-search",
+    "step": 2
+  },
+  "ai-query-multi-hop-bridge": {
+    "id": "engineering-manual-search",
+    "step": 3
+  },
+  "ai-rank-score-direction": {
+    "id": "engineering-manual-search",
+    "step": 6
+  },
+  "ai-rank-fusion-order": {
+    "id": "engineering-manual-search",
+    "step": 7
+  },
+  "ai-rank-pass-budget": {
+    "id": "engineering-manual-search",
+    "step": 8
+  },
+  "ai-rank-diverse-evidence": {
+    "id": "engineering-manual-search",
+    "step": 10
+  },
+  "ai-answer-retrieval-stop": {
+    "id": "engineering-manual-search",
+    "step": 14
+  },
+  "ai-answer-citation-renumber": {
+    "id": "engineering-manual-search",
+    "step": 15
+  },
+  "ai-sheet-frequency-reconciliation": {
+    "id": "engineering-workbook-repair",
+    "step": 4
+  },
+  "ai-sheet-split-sort": {
+    "id": "engineering-workbook-repair",
+    "step": 5
+  },
+  "ai-sheet-visible-paste": {
+    "id": "engineering-workbook-repair",
+    "step": 6
+  },
+  "ai-sheet-rolling-range-start": {
+    "id": "engineering-workbook-repair",
+    "step": 8
+  },
+  "ai-sheet-conditional-priority": {
+    "id": "engineering-workbook-repair",
+    "step": 10
+  },
+  "ai-sheet-control-tolerance": {
+    "id": "engineering-workbook-repair",
+    "step": 13
+  },
+  "ai-annotation-pause-budget": {
+    "id": "engineering-annotation-plan",
+    "step": 4
+  },
+  "ai-active-label-frontier": {
+    "id": "engineering-annotation-plan",
+    "step": 9
+  },
+  "ai-synthetic-seed-concentration": {
+    "id": "engineering-annotation-plan",
+    "step": 10
+  },
+  "ai-text-normalization-clash": {
+    "id": "engineering-search-training-pairs",
+    "step": 2
+  },
+  "ai-label-window-censoring": {
+    "id": "engineering-search-training-pairs",
+    "step": 4
+  },
+  "ai-preference-cycle-cut": {
+    "id": "engineering-search-training-pairs",
+    "step": 6
+  },
+  "ai-hard-negative-exclusion": {
+    "id": "engineering-search-training-pairs",
+    "step": 8
+  },
+  "ai-next-token-shift": {
+    "id": "engineering-loss-drift",
+    "step": 7
+  },
+  "ai-distributed-tail-duplication": {
+    "id": "engineering-loss-drift",
+    "step": 9
+  },
+  "ai-padding-loss-denominator": {
+    "id": "engineering-loss-drift",
+    "step": 12
+  },
+  "ai-adapter-composition-weight": {
+    "id": "engineering-adapter-review",
+    "step": 8
+  },
+  "scope-3-data-quality-triage": {
+    "id": "engineering-supplier-footprints",
+    "step": 7
+  },
+  "ai-training-unit-order": {
+    "id": "engineering-sensor-features",
+    "step": 5
+  },
+  "ai-histogram-edge-ownership": {
+    "id": "engineering-sensor-features",
+    "step": 7
+  },
+  "ai-cyclic-feature-wrap": {
+    "id": "engineering-sensor-features",
+    "step": 8
+  },
+  "ai-route-capability-intersection": {
+    "id": "engineering-region-routing",
+    "step": 4
+  },
+  "ai-sticky-dialogue-affinity": {
+    "id": "engineering-region-routing",
+    "step": 5
+  },
+  "ai-residual-route-headroom": {
+    "id": "engineering-region-routing",
+    "step": 7
+  },
+  "ai-inference-route-hysteresis": {
+    "id": "engineering-region-routing",
+    "step": 10
+  },
+  "ai-notation-manual-migration": {
+    "id": "engineering-pattern-manual",
+    "step": 10
+  },
+  "ai-map-tile-ancestor": {
+    "id": "engineering-contour-proof",
+    "step": 2
+  },
+  "ai-map-focal-edge-padding": {
+    "id": "engineering-contour-proof",
+    "step": 7
+  },
+  "ai-survey-edition-reconciliation": {
+    "id": "engineering-ocean-survey",
+    "step": 3
+  },
+  "ai-map-seam-extent": {
+    "id": "engineering-ocean-survey",
+    "step": 7
+  },
+  "ai-map-grid-conservation": {
+    "id": "engineering-ocean-survey",
+    "step": 11
+  },
+  "ai-map-spatial-like-joins": {
+    "id": "engineering-ocean-survey",
+    "step": 14
+  },
+  "code-review-merge": {
+    "id": "engineering-review-refresh",
+    "step": 13
+  },
+  "jira-intake-dry-run": {
+    "id": "engineering-jira-routing",
+    "step": 12
+  },
+  "support-resolution": {
+    "id": "engineering-remedy-selection",
+    "step": 14
+  },
+  "ai-overlap-speaker-floor": {
+    "id": "media-podcast",
+    "step": 4
+  },
+  "identify-clipped-preroll-on-an-edit": {
+    "id": "media-podcast",
+    "step": 7
+  },
+  "check-spoken-word-pickup-spacing": {
+    "id": "media-podcast",
+    "step": 9
+  },
+  "check-podcast-crossfade-duration": {
+    "id": "media-podcast",
+    "step": 11
+  },
+  "ai-audio-duck-recovery": {
+    "id": "media-podcast",
+    "step": 13
+  },
+  "rebuild-chapter-marker-positions-after-cuts": {
+    "id": "media-podcast",
+    "step": 15
+  },
+  "assess-silent-padding-in-a-voice-export": {
+    "id": "media-podcast",
+    "step": 17
+  },
+  "ai-separated-stem-residue": {
+    "id": "media-broadcast",
+    "step": 4
+  },
+  "ai-denoise-transient-loss": {
+    "id": "media-broadcast",
+    "step": 7
+  },
+  "ai-channel-cue-locality": {
+    "id": "media-broadcast",
+    "step": 8
+  },
+  "detect-a-mono-fold-peak-risk": {
+    "id": "media-broadcast",
+    "step": 9
+  },
+  "audit-a-resampled-audio-master": {
+    "id": "media-broadcast",
+    "step": 13
+  },
+  "reconcile-pcm-file-payload-length": {
+    "id": "media-broadcast",
+    "step": 14
+  },
+  "ai-music-loop-note-tail": {
+    "id": "media-loop",
+    "step": 5
+  },
+  "ai-sample-loop-jump": {
+    "id": "media-loop",
+    "step": 9
+  },
+  "caption-track-review": {
+    "id": "media-captions",
+    "step": 1
+  },
+  "plan-caption-reel-joins": {
+    "id": "media-captions",
+    "step": 6
+  },
+  "ai-speech-boundary-repeat": {
+    "id": "media-captions",
+    "step": 7
+  },
+  "ai-caption-offscreen-cue": {
+    "id": "media-captions",
+    "step": 11
+  },
+  "test-two-line-subtitle-balance": {
+    "id": "media-captions",
+    "step": 13
+  },
+  "find-mixed-subtitle-safe-area-overflow": {
+    "id": "media-captions",
+    "step": 14
+  },
+  "audit-subtitle-export-timestamp-rollover": {
+    "id": "media-captions",
+    "step": 16
+  },
+  "ai-localized-day-reference": {
+    "id": "media-dub",
+    "step": 3
+  },
+  "ai-localized-gender-cue": {
+    "id": "media-dub",
+    "step": 4
+  },
+  "ai-speech-number-reading": {
+    "id": "media-dub",
+    "step": 5
+  },
+  "ai-speech-pause-grammar": {
+    "id": "media-dub",
+    "step": 6
+  },
+  "ai-localized-audio-fit": {
+    "id": "media-dub",
+    "step": 7
+  },
+  "ai-video-mouth-offset": {
+    "id": "media-dub",
+    "step": 11
+  },
+  "check-square-pixel-display-aspect": {
+    "id": "media-reconform",
+    "step": 3
+  },
+  "protected-ripple-edit-review": {
+    "id": "media-reconform",
+    "step": 6
+  },
+  "ai-video-shot-crossing": {
+    "id": "media-reconform",
+    "step": 8
+  },
+  "ai-video-interpolated-motion": {
+    "id": "media-reconform",
+    "step": 9
+  },
+  "ai-video-freeze-detector": {
+    "id": "media-reconform",
+    "step": 10
+  },
+  "ai-video-exposure-pulse": {
+    "id": "media-reconform",
+    "step": 11
+  },
+  "ai-description-dialogue-slot": {
+    "id": "media-description",
+    "step": 5
+  },
+  "column-inch-budget": {
+    "id": "media-booklet",
+    "step": 3
+  },
+  "figure-credit-match": {
+    "id": "media-booklet",
+    "step": 5
+  },
+  "effective-image-density": {
+    "id": "media-booklet",
+    "step": 6
+  },
+  "check-print-bleed-on-both-edges": {
+    "id": "media-booklet",
+    "step": 7
+  },
+  "ai-artwork-ink-separation": {
+    "id": "media-booklet",
+    "step": 10
+  },
+  "print-signature-padding": {
+    "id": "media-booklet",
+    "step": 12
+  },
+  "ai-folded-issue-production": {
+    "id": "media-booklet",
+    "step": 17
+  },
+  "reversible-photo-edit": {
+    "id": "media-photos",
+    "step": 2
+  },
+  "ai-mask-islands": {
+    "id": "media-photos",
+    "step": 5
+  },
+  "ai-edit-mask-spill": {
+    "id": "media-photos",
+    "step": 7
+  },
+  "protect-a-subject-during-centre-crop": {
+    "id": "media-photos",
+    "step": 8
+  },
+  "verify-alpha-channel-retention": {
+    "id": "media-photos",
+    "step": 11
+  },
+  "calculate-contact-sheet-overflow": {
+    "id": "media-photos",
+    "step": 13
+  },
+  "epub-spine-resolution": {
+    "id": "media-epub",
+    "step": 3
+  },
+  "ebook-navigation-audit": {
+    "id": "media-epub",
+    "step": 6
+  },
+  "ai-screen-reader-echo": {
+    "id": "media-epub",
+    "step": 9
+  },
+  "ai-notation-repeat-endings": {
+    "id": "media-choral",
+    "step": 3
+  },
+  "ai-notation-pickup-pair": {
+    "id": "media-choral",
+    "step": 4
+  },
+  "ai-notation-voice-ledger": {
+    "id": "media-choral",
+    "step": 5
+  },
+  "ai-notation-duplicate-unison": {
+    "id": "media-choral",
+    "step": 6
+  },
+  "ai-notation-chord-tie-subset": {
+    "id": "media-choral",
+    "step": 7
+  },
+  "ai-notation-cross-staff-owner": {
+    "id": "media-choral",
+    "step": 8
+  },
+  "ai-notation-grace-anchor": {
+    "id": "media-choral",
+    "step": 9
+  },
+  "ai-notation-syllable-extension": {
+    "id": "media-choral",
+    "step": 10
+  },
+  "ai-notation-slur-continuation": {
+    "id": "media-choral",
+    "step": 12
+  },
+  "ai-notation-hairpin-anchors": {
+    "id": "media-choral",
+    "step": 13
+  },
+  "ai-notation-key-cancellations": {
+    "id": "media-part",
+    "step": 5
+  },
+  "ai-notation-accidental-scope": {
+    "id": "media-part",
+    "step": 6
+  },
+  "ai-notation-clef-coordinate": {
+    "id": "media-part",
+    "step": 7
+  },
+  "ai-notation-octave-span": {
+    "id": "media-part",
+    "step": 8
+  },
+  "ai-notation-grid-resolution": {
+    "id": "media-part",
+    "step": 9
+  },
+  "ai-notation-nested-tuplets": {
+    "id": "media-part",
+    "step": 10
+  },
+  "ai-notation-dotted-equivalence": {
+    "id": "media-part",
+    "step": 11
+  },
+  "ai-notation-beam-partition": {
+    "id": "media-part",
+    "step": 12
+  },
+  "ai-notation-metric-modulation": {
+    "id": "media-part",
+    "step": 13
+  },
+  "ai-notation-multirest-breaks": {
+    "id": "media-part",
+    "step": 14
+  },
+  "ai-notation-rest-cue-layer": {
+    "id": "media-part",
+    "step": 15
+  },
+  "ai-edge-truncated-parts": {
+    "id": "media-exploded",
+    "step": 3
+  },
+  "ai-silhouette-depth-order": {
+    "id": "media-exploded",
+    "step": 5
+  },
+  "ai-diagram-exploded-parts": {
+    "id": "media-exploded",
+    "step": 7
+  },
+  "ai-translated-image-anchors": {
+    "id": "media-exploded",
+    "step": 9
+  },
+  "ai-translated-sign-hierarchy": {
+    "id": "media-exploded",
+    "step": 10
+  },
+  "ai-motion-key-intervals": {
+    "id": "media-motion",
+    "step": 2
+  },
+  "ai-motion-protected-hold": {
+    "id": "media-motion",
+    "step": 3
+  },
+  "ai-motion-hinge-pivot": {
+    "id": "media-motion",
+    "step": 4
+  },
+  "ai-motion-angle-wrap": {
+    "id": "media-motion",
+    "step": 5
+  },
+  "ai-motion-tangent-velocity": {
+    "id": "media-motion",
+    "step": 7
+  },
+  "ai-motion-stagger-envelope": {
+    "id": "media-motion",
+    "step": 8
+  },
+  "ai-motion-invert-easing": {
+    "id": "media-motion",
+    "step": 9
+  },
+  "ai-motion-matte-phase": {
+    "id": "media-motion",
+    "step": 10
+  },
+  "ai-motion-hidden-order-swap": {
+    "id": "media-motion",
+    "step": 11
+  },
+  "ai-motion-layer-opacity": {
+    "id": "media-motion",
+    "step": 12
+  },
+  "ai-motion-premultiplied-fade": {
+    "id": "media-motion",
+    "step": 13
+  },
+  "ai-motion-key-pruning": {
+    "id": "media-motion",
+    "step": 14
+  },
+  "data-story-reproducibility-pack": {
+    "id": "media-mentions",
+    "step": 13
+  },
+  "correction-impact-map": {
+    "id": "media-mentions",
+    "step": 16
+  },
+  "ai-chart-elapsed-spacing": {
+    "id": "media-weather",
+    "step": 10
+  },
+  "ai-chart-facet-scale-pool": {
+    "id": "media-weather",
+    "step": 11
+  },
+  "ai-chart-slope-aspect": {
+    "id": "media-weather",
+    "step": 12
+  },
+  "ai-chart-crossing-fill": {
+    "id": "media-weather",
+    "step": 13
+  },
+  "ai-chart-heatmap-balance": {
+    "id": "media-weather",
+    "step": 15
+  },
+  "ai-chart-tick-collision": {
+    "id": "media-weather",
+    "step": 16
+  },
+  "ai-chart-legend-stability": {
+    "id": "media-weather",
+    "step": 17
+  },
+  "poll-reporting-check": {
+    "id": "media-poll",
+    "step": 8
+  },
+  "ai-chart-asymmetric-errors": {
+    "id": "media-poll",
+    "step": 12
+  },
+  "ai-ocr-column-thread": {
+    "id": "media-ledger",
+    "step": 5
+  },
+  "ai-ocr-margin-notes": {
+    "id": "media-ledger",
+    "step": 6
+  },
+  "ai-ocr-ledger-ditto": {
+    "id": "media-ledger",
+    "step": 9
+  },
+  "ai-ocr-fraction-baseline": {
+    "id": "media-ledger",
+    "step": 10
+  },
+  "ai-ocr-overstrike": {
+    "id": "media-ledger",
+    "step": 11
+  },
+  "ai-ocr-carried-total": {
+    "id": "media-ledger",
+    "step": 13
+  },
+  "ai-chunk-ocr-disagreement": {
+    "id": "media-ledger",
+    "step": 15
+  },
+  "ai-rotated-label-axis": {
+    "id": "media-panorama",
+    "step": 2
+  },
+  "ai-ruler-perspective": {
+    "id": "media-panorama",
+    "step": 4
+  },
+  "ai-padded-keypoint": {
+    "id": "media-panorama",
+    "step": 6
+  },
+  "compute-panorama-seam-coverage": {
+    "id": "media-panorama",
+    "step": 9
+  },
+  "ai-tile-box-merge": {
+    "id": "media-panorama",
+    "step": 13
+  },
+  "size-an-image-pyramid-level": {
+    "id": "media-panorama",
+    "step": 16
+  },
+  "term-bank-reconciliation": {
+    "id": "media-locale",
+    "step": 4
+  },
+  "ai-locale-collapsed-path": {
+    "id": "media-locale",
+    "step": 5
+  },
+  "bidi-reading-order": {
+    "id": "media-locale",
+    "step": 8
+  },
+  "ai-locale-sentence-join": {
+    "id": "media-locale",
+    "step": 11
+  },
+  "locale-message-parity": {
+    "id": "media-locale",
+    "step": 12
+  },
+  "ai-alt-text-action-purpose": {
+    "id": "media-locale",
+    "step": 13
+  },
+  "identify-forced-narrative-omissions": {
+    "id": "media-festival",
+    "step": 4
+  },
+  "budget-bilingual-subtitle-reading-rate": {
+    "id": "media-festival",
+    "step": 7
+  },
+  "locate-karaoke-timing-residue": {
+    "id": "media-festival",
+    "step": 10
+  },
+  "ai-synthesis-acronym-mode": {
+    "id": "media-radio",
+    "step": 7
+  },
+  "audio-cue-sheet": {
+    "id": "media-radio",
+    "step": 9
+  },
+  "syndicated-source-count": {
+    "id": "media-artsdesk",
+    "step": 5
+  },
+  "quote-context-review": {
+    "id": "media-artsdesk",
+    "step": 10
+  },
+  "media-provenance-brief": {
+    "id": "media-artsdesk",
+    "step": 11
+  },
+  "seed-to-news-draft": {
+    "id": "media-artsdesk",
+    "step": 14
+  },
+  "ai-motion-contact-frame": {
+    "id": "media-sprites",
+    "step": 5
+  },
+  "ai-motion-squash-area": {
+    "id": "media-sprites",
+    "step": 6
+  },
+  "ai-motion-exposure-cadence": {
+    "id": "media-sprites",
+    "step": 7
+  },
+  "ai-motion-frame-echo": {
+    "id": "media-sprites",
+    "step": 8
+  },
+  "ai-motion-pingpong-turn": {
+    "id": "media-sprites",
+    "step": 9
+  },
+  "audit-sprite-atlas-packing": {
+    "id": "media-sprites",
+    "step": 11
+  },
+  "ai-chart-bin-density": {
+    "id": "media-distribution",
+    "step": 11
+  },
+  "ai-chart-cumulative-jumps": {
+    "id": "media-distribution",
+    "step": 13
+  },
+  "ai-chart-whisker-endpoints": {
+    "id": "media-distribution",
+    "step": 15
+  },
+  "ai-chart-scatter-multiplicity": {
+    "id": "media-distribution",
+    "step": 16
+  },
+  "ai-chart-directional-ribbons": {
+    "id": "media-transfers",
+    "step": 9
+  },
+  "ai-chart-network-degree": {
+    "id": "media-transfers",
+    "step": 10
+  },
+  "ai-speech-negation-scope": {
+    "id": "media-changes",
+    "step": 5
+  },
+  "ai-speech-self-repair": {
+    "id": "media-changes",
+    "step": 6
+  },
+  "ai-speech-turn-commit": {
+    "id": "media-changes",
+    "step": 7
+  },
+  "ai-inpaint-grid-phase": {
+    "id": "media-repeat",
+    "step": 5
+  },
+  "ai-reflection-landmarks": {
+    "id": "media-repeat",
+    "step": 6
+  },
+  "ai-pattern-tile-closure": {
+    "id": "media-repeat",
+    "step": 11
+  },
+  "ai-diagram-arrow-condition": {
+    "id": "media-puzzle",
+    "step": 4
+  },
+  "ai-diagram-crossings": {
+    "id": "media-puzzle",
+    "step": 5
+  },
+  "ai-diagram-bracket-scope": {
+    "id": "media-puzzle",
+    "step": 6
+  },
+  "ai-chart-route-simplification": {
+    "id": "media-puzzle",
+    "step": 7
+  },
+  "ai-puzzle-edition-layout": {
+    "id": "media-puzzle",
+    "step": 8
+  },
+  "ai-chart-step-effective": {
+    "id": "media-backlog",
+    "step": 6
+  },
+  "ai-chart-waterfall-reset": {
+    "id": "media-backlog",
+    "step": 10
+  },
+  "headline-risk-baseline": {
+    "id": "media-backlog",
+    "step": 14
+  },
+  "ai-chart-composition-volume": {
+    "id": "media-backlog",
+    "step": 15
+  },
+  "ai-chart-broken-origin": {
+    "id": "media-backlog",
+    "step": 16
+  },
+  "ai-chart-pareto-cut": {
+    "id": "media-backlog",
+    "step": 17
+  },
+  "ai-chart-rank-flow": {
+    "id": "media-backlog",
+    "step": 18
+  },
+  "ai-notation-inversion-axis": {
+    "id": "media-reprise",
+    "step": 3
+  },
+  "ai-generated-chord-voicing": {
+    "id": "media-reprise",
+    "step": 6
+  },
+  "ai-notation-independent-meter": {
+    "id": "media-reprise",
+    "step": 9
+  },
+  "ai-locale-bilingual-spread": {
+    "id": "media-parallel",
+    "step": 5
+  },
+  "ai-locale-table-repeat-head": {
+    "id": "media-parallel",
+    "step": 7
+  },
+  "ai-locale-folio-parity": {
+    "id": "media-parallel",
+    "step": 9
+  },
+  "ai-locale-adjacent-reference": {
+    "id": "media-parallel",
+    "step": 11
+  },
+  "ai-locale-index-locators": {
+    "id": "media-parallel",
+    "step": 13
+  },
+  "ai-locale-appendix-exclusions": {
+    "id": "media-parallel",
+    "step": 15
+  },
+  "ai-locale-acrostic-constraint": {
+    "id": "media-worksheet",
+    "step": 4
+  },
+  "ai-localized-scene-units": {
+    "id": "media-worksheet",
+    "step": 7
+  },
+  "ai-locale-emphasis-scope": {
+    "id": "media-worksheet",
+    "step": 9
+  },
+  "ai-locale-instruction-sequence": {
+    "id": "media-worksheet",
+    "step": 12
+  },
+  "issue-content-rotation": {
+    "id": "media-rotation",
+    "step": 6
+  },
+  "ai-ocr-box-binding": {
+    "id": "media-display",
+    "step": 3
+  },
+  "ai-ocr-check-digit": {
+    "id": "media-display",
+    "step": 6
+  },
+  "ai-occluded-bin-range": {
+    "id": "media-display",
+    "step": 9
+  },
+  "ai-chart-venn-regions": {
+    "id": "media-audience",
+    "step": 6
+  },
+  "ai-chart-hierarchy-residual": {
+    "id": "media-audience",
+    "step": 11
+  },
+  "ai-chart-icon-remainder": {
+    "id": "media-audience",
+    "step": 14
+  },
+  "ai-editorial-correction-desk": {
+    "id": "media-prize",
+    "step": 12
+  },
+  "ai-chart-fan-nesting": {
+    "id": "media-forecast",
+    "step": 7
+  },
+  "ai-chart-log-midpoint": {
+    "id": "media-forecast",
+    "step": 11
+  },
+  "ai-motion-path-pacing": {
+    "id": "media-routeanim",
+    "step": 4
+  },
+  "ai-motion-parent-switch": {
+    "id": "media-routeanim",
+    "step": 9
+  },
+  "ai-motion-nested-reverse": {
+    "id": "media-routeanim",
+    "step": 12
+  },
+  "ai-outpaint-vanishing-point": {
+    "id": "media-plate",
+    "step": 9
+  },
+  "ai-motion-shutter-samples": {
+    "id": "media-plate",
+    "step": 13
+  },
+  "consultation-response-map": {
+    "id": "media-consultation",
+    "step": 12
+  },
+  "mirror-origin-test": {
+    "id": "media-sitrep",
+    "step": 12
+  },
+  "situation-report-evidence-assembly": {
+    "id": "media-sitrep",
+    "step": 17
+  },
+  "audit-branching-question-leakage": {
+    "id": "science-field-pilot",
+    "step": 11
+  },
+  "reconcile-multiple-choice-selection-limits": {
+    "id": "science-field-pilot",
+    "step": 12
+  },
+  "identify-excessive-questionnaire-burden": {
+    "id": "science-field-pilot",
+    "step": 15
+  },
+  "validate-reverse-coded-item-totals": {
+    "id": "science-field-pilot",
+    "step": 13
+  },
+  "reconcile-survey-disposition-codes": {
+    "id": "science-panel-close",
+    "step": 5
+  },
+  "test-panel-retention-target": {
+    "id": "science-panel-close",
+    "step": 8
+  },
+  "audit-randomized-split-allocation": {
+    "id": "science-panel-close",
+    "step": 9
+  },
+  "detect-missing-response-categories": {
+    "id": "science-panel-close",
+    "step": 11
+  },
+  "ai-survey-mixture-reversal": {
+    "id": "science-panel-close",
+    "step": 15
+  },
+  "check-anonymity-release-threshold": {
+    "id": "science-panel-close",
+    "step": 17
+  },
+  "ai-notebook-execution-order": {
+    "id": "science-figure-replay",
+    "step": 6
+  },
+  "figure-data-reconciliation": {
+    "id": "science-figure-replay",
+    "step": 15
+  },
+  "preregistration-deviation-map": {
+    "id": "science-figure-replay",
+    "step": 2
+  },
+  "ai-study-exclusion-sensitivity": {
+    "id": "science-figure-replay",
+    "step": 11
+  },
+  "ai-research-standard-error-label": {
+    "id": "science-figure-replay",
+    "step": 13
+  },
+  "ai-survey-boundary-lineage": {
+    "id": "science-zone-crosswalk",
+    "step": 7
+  },
+  "ai-research-spatial-support": {
+    "id": "science-zone-crosswalk",
+    "step": 11
+  },
+  "preservation-transfer-check": {
+    "id": "science-bag-receipt",
+    "step": 9
+  },
+  "digital-ingest-risk-triage": {
+    "id": "science-preservation-ingest",
+    "step": 5
+  },
+  "ai-archive-surrogate-chain": {
+    "id": "science-preservation-ingest",
+    "step": 10
+  },
+  "detect-accession-register-holes": {
+    "id": "science-box-accession",
+    "step": 3
+  },
+  "ai-archive-creator-context": {
+    "id": "science-box-accession",
+    "step": 6
+  },
+  "ai-archive-duplicate-enclosures": {
+    "id": "science-box-accession",
+    "step": 8
+  },
+  "ai-archive-extent-qualification": {
+    "id": "science-box-accession",
+    "step": 10
+  },
+  "plan-archive-box-shelf-expansion": {
+    "id": "science-box-accession",
+    "step": 12
+  },
+  "ai-archive-order-reconstruction": {
+    "id": "science-finding-aid",
+    "step": 5
+  },
+  "archive-folder-filing": {
+    "id": "science-finding-aid",
+    "step": 8
+  },
+  "ai-archive-series-scope": {
+    "id": "science-finding-aid",
+    "step": 10
+  },
+  "ai-archive-level-gap": {
+    "id": "science-finding-aid",
+    "step": 12
+  },
+  "ai-archive-bulk-dates": {
+    "id": "science-finding-aid",
+    "step": 13
+  },
+  "ai-archive-foliation-pairs": {
+    "id": "science-folio-proof",
+    "step": 3
+  },
+  "ai-archive-insert-position": {
+    "id": "science-folio-proof",
+    "step": 5
+  },
+  "iiif-manifest-parity": {
+    "id": "science-folio-proof",
+    "step": 10
+  },
+  "spot-missing-serial-issue-numbers": {
+    "id": "science-serial-gap",
+    "step": 8
+  },
+  "stellar-catalogue-associations": {
+    "id": "science-epoch-match",
+    "step": 11
+  },
+  "galaxy-image-registration": {
+    "id": "science-field-overlay",
+    "step": 12
+  },
+  "galaxy-spectrum-unit-parity": {
+    "id": "science-spectral-export",
+    "step": 12
+  },
+  "stellar-time-reference": {
+    "id": "science-cycle-followup",
+    "step": 6
+  },
+  "ai-stellar-cycle-disambiguation": {
+    "id": "science-cycle-followup",
+    "step": 16
+  },
+  "ai-observatory-sampling-ambiguity": {
+    "id": "science-cycle-followup",
+    "step": 11
+  },
+  "quantum-basis-order": {
+    "id": "science-subsystem-entropy",
+    "step": 6
+  },
+  "reduced-state-entropy": {
+    "id": "science-subsystem-entropy",
+    "step": 12
+  },
+  "theorem-statement-correspondence": {
+    "id": "science-proof-artifact",
+    "step": 5
+  },
+  "lemma-dependency-replay": {
+    "id": "science-proof-artifact",
+    "step": 9
+  },
+  "proof-assumption-closure": {
+    "id": "science-proof-artifact",
+    "step": 12
+  },
+  "ai-care-condition-baseline": {
+    "id": "science-condition-return",
+    "step": 4
+  },
+  "ai-care-feature-identity": {
+    "id": "science-condition-return",
+    "step": 7
+  },
+  "ai-care-observation-comparability": {
+    "id": "science-condition-return",
+    "step": 6
+  },
+  "ai-care-observation-polarity": {
+    "id": "science-condition-return",
+    "step": 9
+  },
+  "ai-care-change-resolution": {
+    "id": "science-condition-return",
+    "step": 11
+  },
+  "ai-care-report-amendment": {
+    "id": "science-condition-return",
+    "step": 14
+  },
+  "ai-museum-accession-split": {
+    "id": "science-multipart-register",
+    "step": 6
+  },
+  "ai-museum-series-hole": {
+    "id": "science-multipart-register",
+    "step": 8
+  },
+  "ai-museum-assembled-dimensions": {
+    "id": "science-multipart-register",
+    "step": 11
+  },
+  "ai-museum-component-mass": {
+    "id": "science-multipart-register",
+    "step": 13
+  },
+  "ai-museum-inscription-gaps": {
+    "id": "science-print-record",
+    "step": 4
+  },
+  "ai-museum-title-source": {
+    "id": "science-print-record",
+    "step": 5
+  },
+  "ai-museum-edition-mark": {
+    "id": "science-print-record",
+    "step": 7
+  },
+  "ai-museum-impression-state": {
+    "id": "science-print-record",
+    "step": 10
+  },
+  "ai-museum-design-attribution": {
+    "id": "science-print-record",
+    "step": 12
+  },
+  "ai-museum-date-roles": {
+    "id": "science-print-record",
+    "step": 13
+  },
+  "ai-museum-date-bracket": {
+    "id": "science-print-record",
+    "step": 14
+  },
+  "ai-museum-variant-or-copy": {
+    "id": "science-print-record",
+    "step": 16
+  },
+  "ai-museum-depicted-material": {
+    "id": "science-print-record",
+    "step": 17
+  },
+  "ai-museum-subject-vocabulary": {
+    "id": "science-print-record",
+    "step": 18
+  },
+  "exhibit-label-evidence": {
+    "id": "science-visitor-routes",
+    "step": 8
+  },
+  "ai-museum-provenance-gap": {
+    "id": "science-visitor-routes",
+    "step": 5
+  },
+  "ai-exhibition-route-proof": {
+    "id": "science-visitor-routes",
+    "step": 13
+  },
+  "collection-reuse-card": {
+    "id": "science-image-selection",
+    "step": 10
+  },
+  "ocr-sampling-plan": {
+    "id": "science-newspaper-search",
+    "step": 5
+  },
+  "archive-source-collation": {
+    "id": "science-critical-edition",
+    "step": 11
+  },
+  "rebuild-overdue-renewal-dates": {
+    "id": "science-renewal-dispute",
+    "step": 9
+  },
+  "review-screening-pilot": {
+    "id": "science-screening-trial",
+    "step": 7
+  },
+  "citation-status-sweep": {
+    "id": "science-citation-check",
+    "step": 10
+  },
+  "version-citation-target": {
+    "id": "science-citation-check",
+    "step": 5
+  },
+  "measure-collection-turnover-against-plan": {
+    "id": "science-circulation-close",
+    "step": 8
+  },
+  "balance-interlibrary-lending-reciprocity": {
+    "id": "science-circulation-close",
+    "step": 14
+  },
+  "gallery-light-budget": {
+    "id": "science-display-extension",
+    "step": 15
+  },
+  "ai-series-clock-stretch": {
+    "id": "science-display-extension",
+    "step": 4
+  },
+  "ai-observation-interior-estimate": {
+    "id": "science-display-extension",
+    "step": 8
+  },
+  "ai-research-reference-subtraction": {
+    "id": "science-aperture-dip",
+    "step": 8
+  },
+  "stellar-flux-mask-review": {
+    "id": "science-aperture-dip",
+    "step": 14
+  },
+  "ai-shared-offset-cancellation": {
+    "id": "science-aperture-dip",
+    "step": 11
+  },
+  "check-rainfall-station-uptime": {
+    "id": "science-gauge-day",
+    "step": 6
+  },
+  "recover-rain-gauge-tip-totals": {
+    "id": "science-gauge-day",
+    "step": 9
+  },
+  "check-a-precipitation-trace-bound": {
+    "id": "science-gauge-day",
+    "step": 11
+  },
+  "bound-an-accumulated-storm-split": {
+    "id": "science-gauge-day",
+    "step": 12
+  },
+  "find-nested-duration-rainfall-inversions": {
+    "id": "science-gauge-day",
+    "step": 13
+  },
+  "audit-rain-event-segmentation": {
+    "id": "science-rain-events",
+    "step": 6
+  },
+  "ai-series-peak-plateau": {
+    "id": "science-rain-events",
+    "step": 9
+  },
+  "estimate-wet-day-threshold-sensitivity": {
+    "id": "science-rain-events",
+    "step": 12
+  },
+  "locate-an-impossible-wet-spell": {
+    "id": "science-rain-events",
+    "step": 14
+  },
+  "check-area-weighted-basin-depth": {
+    "id": "science-catchment-summary",
+    "step": 10
+  },
+  "audit-monthly-anomaly-sign": {
+    "id": "science-catchment-summary",
+    "step": 12
+  },
+  "ai-seasonal-reference-anomaly": {
+    "id": "science-catchment-summary",
+    "step": 13
+  },
+  "estimate-library-hold-queue-cycles": {
+    "id": "science-hold-forecast",
+    "step": 8
+  },
+  "ai-batch-order-reproducibility": {
+    "id": "science-batch-audit",
+    "step": 10
+  },
+  "ai-reference-desk-reconstruction": {
+    "id": "science-desk-answer",
+    "step": 11
+  },
+  "ai-direction-resultant": {
+    "id": "science-traverse-closure",
+    "step": 5
+  },
+  "ai-map-traverse-closure": {
+    "id": "science-traverse-closure",
+    "step": 11
+  },
+  "landsat-reflectance-decoding": {
+    "id": "science-reflectance-export",
+    "step": 10
+  },
+  "astronomy-result-lineage": {
+    "id": "science-catalogue-count",
+    "step": 15
+  },
+  "ai-series-shift-alignment": {
+    "id": "science-appliance-cycles",
+    "step": 5
+  },
+  "ai-series-state-hysteresis": {
+    "id": "science-appliance-cycles",
+    "step": 7
+  },
+  "ai-observed-threshold-crossing": {
+    "id": "science-appliance-cycles",
+    "step": 9
+  },
+  "ai-observation-step-mean": {
+    "id": "science-appliance-cycles",
+    "step": 12
+  },
+  "ai-series-cycle-completeness": {
+    "id": "science-appliance-cycles",
+    "step": 14
+  },
+  "ai-series-annual-rebase": {
+    "id": "science-price-index",
+    "step": 7
+  },
+  "ai-series-endpoint-sensitivity": {
+    "id": "science-price-index",
+    "step": 12
+  },
+  "ai-series-cumulative-revision": {
+    "id": "science-release-revision",
+    "step": 7
+  },
+  "ai-series-moving-change": {
+    "id": "science-release-revision",
+    "step": 11
+  },
+  "ai-series-window-attribution": {
+    "id": "science-release-revision",
+    "step": 12
+  },
+  "ai-histogram-median-resolution": {
+    "id": "science-commute-table",
+    "step": 7
+  },
+  "ai-research-trim-convention": {
+    "id": "science-commute-table",
+    "step": 10
+  },
+  "ai-observation-rank-ties": {
+    "id": "science-commute-table",
+    "step": 13
+  },
+  "ai-study-null-reassignment": {
+    "id": "science-pilot-randomization",
+    "step": 8
+  },
+  "ai-study-step-down-stop": {
+    "id": "science-pilot-randomization",
+    "step": 13
+  },
+  "ai-finite-assignment-certificate": {
+    "id": "science-room-matching",
+    "step": 12
+  },
+  "variational-energy-baseline": {
+    "id": "science-spin-chain",
+    "step": 9
+  },
+  "tensor-network-convergence": {
+    "id": "science-spin-chain",
+    "step": 15
+  },
+  "product-formula-convergence": {
+    "id": "science-time-evolution",
+    "step": 10
+  },
+  "classical-shadow-reanalysis": {
+    "id": "science-shadow-replay",
+    "step": 11
+  },
+  "finite-conjecture-witness": {
+    "id": "science-graph-witness",
+    "step": 12
+  },
+  "finite-proof-certificate-replay": {
+    "id": "science-timetable-proof",
+    "step": 12
+  },
+  "rigorous-bound-review": {
+    "id": "science-interval-bound",
+    "step": 12
+  },
+  "castle-concept-brief": {
+    "id": "science-storybook-exhibit",
+    "step": 6
+  }
+}

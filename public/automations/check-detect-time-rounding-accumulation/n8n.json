@@ -1,0 +1,118 @@
+{
+  "id": "580f71b277cb2f9d",
+  "name": "Yople | Check cumulative rounding in a planning log",
+  "active": false,
+  "nodes": [
+    {
+      "id": "bb1edf21-e4c9-5b8e-b64a-430d00a25dc0",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "48ebbdd3-af67-552f-82bb-ba685f29ba4c",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"minutes\":[15,30,0],\"quantum\":15,\"allowedDifference\":0}},{\"json\":{\"minutes\":[7,8],\"quantum\":15,\"allowedDifference\":0}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "43a993c5-3f18-59b0-95be-f3b6d04a7511",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "028c4701-ca08-5999-9471-04c7b9bb5734",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst minutes = v => Number.isSafeInteger(v) && v >= 0 && v <= 1000000;\nif (!Array.isArray(x?.minutes) || !x.minutes.length || x.minutes.length > 10000 || !x.minutes.every(minutes) ||\n    !minutes(x.quantum) || !x.quantum || !minutes(x.allowedDifference)) throw Error(\"Invalid approved minute rounding packet\");\nconst ceil = duration => Math.floor((duration + x.quantum - 1) / x.quantum) * x.quantum;\nconst exactMinutes = x.minutes.reduce((sum, duration) => sum + duration, 0);\nconst perEntryMinutes = x.minutes.reduce((sum, duration) => sum + ceil(duration), 0);\nconst batchMinutes = ceil(exactMinutes);\nconst differenceMinutes = perEntryMinutes - batchMinutes;\nreturn { route: differenceMinutes > x.allowedDifference ? \"hold\" : \"review\", details: { exactMinutes, perEntryMinutes, batchMinutes, differenceMinutes } };\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-detect-time-rounding-accumulation\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-detect-time-rounding-accumulation\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "c3e26e34-3796-584d-af4e-04dfb13b9456",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Check cumulative rounding in a planning log\nA coordinator supplies verified anonymous task session durations and the rounding rule for a planning report.\n\n**Input.** minutes is a nonempty array up to 10000 of nonnegative whole-minute safe integers, capped at one million minutes per entry. quantum is a positive integer minute increment up to one million; allowedDifference is a nonnegative integer tolerance in minutes. Scope is planning QA without payroll, payments or billable time.\n\n**Output.** Returns exact minutes, the sum of individual upward ceilings, the single rounded batch total and their difference. Holds when the approved tolerance is exceeded.\n\n**Human decision.** The operations coordinator verifies the approved rounding rule and recalculates a sample for the planning report.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "511eebbb-52ee-53c7-900a-a0a71981f69b",
+  "tags": []
+}

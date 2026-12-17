@@ -1,0 +1,118 @@
+{
+  "id": "6845471b2cfcd1f3",
+  "name": "Yople | Compare typed interpolation arguments",
+  "active": false,
+  "nodes": [
+    {
+      "id": "55fa70ea-55be-58e0-9c5a-eecf5dfeaa88",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "4de3dbdd-2666-5eb0-acc3-ea3c0bf49bcf",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"rows\":[{\"key\":\"fr:receipt:one\",\"source\":[{\"name\":\"guest\",\"type\":\"text\"},{\"name\":\"amount\",\"type\":\"currency\"}],\"translated\":[{\"name\":\"amount\",\"type\":\"currency\"},{\"name\":\"guest\",\"type\":\"text\"}]}]}},{\"json\":{\"rows\":[{\"key\":\"fr:receipt:one\",\"source\":[{\"name\":\"guest\",\"type\":\"text\"},{\"name\":\"amount\",\"type\":\"currency\"}],\"translated\":[{\"name\":\"guest\",\"type\":\"text\"},{\"name\":\"amount\",\"type\":\"number\"}]}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "1af0c4f4-c273-5922-bfa3-677bdcbd1691",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "1492d961-3135-51a1-8544-351a2c1bf1e6",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nif (!Array.isArray(x?.rows) || !x.rows.length) throw Error('String rows required');\n    const differences = [];\n    const keys = new Set();\n    const count = (tokens, sign, totals) => {\n      if (!Array.isArray(tokens)) throw Error('Argument arrays required');\n      for (const token of tokens) {\n        if (!token || typeof token.name !== 'string' || !token.name.trim() ||\n            typeof token.type !== 'string' || !token.type.trim()) throw Error('Invalid argument');\n        const key = JSON.stringify([token.name,token.type]);\n        totals.set(key,(totals.get(key) || 0) + sign);\n      }\n    };\n    for (const row of x.rows) {\n      if (!row || typeof row.key !== 'string' || !row.key.trim() || keys.has(row.key)) throw Error('Invalid message key');\n      keys.add(row.key);\n      const totals = new Map();\n      count(row.source,1,totals);\n      count(row.translated,-1,totals);\n      for (const [token, missing] of totals) {\n        if (missing === 0) continue;\n        const [name,type] = JSON.parse(token);\n        differences.push({key:row.key,name,type,missing:Math.max(0,missing),extra:Math.max(0,-missing)});\n      }\n    }\n    return {route:differences.length ? 'hold' : 'review',details:{stringsChecked:keys.size,differences}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"locale\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"locale\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "653a658a-9d1d-548d-9b5f-831a73ddc451",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Compare typed interpolation arguments\nA locale candidate arrives with parser-produced argument occurrences for each changed key.\n\n**Input.** rows is a nonempty array of {key, source, translated}. key is a unique string combining locale, message key and variant. source and translated are arrays of {name,type}, both nonempty strings. Position-dependent placeholders must use parser-assigned role IDs.\n\n**Output.** Per-key missing or extra argument-type occurrence counts, allowing reordering of named roles.\n\n**Human decision.** Native reviewer completes the intended task\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "8eb141a0-a9fa-56cd-8cb6-1b439c74e9b1",
+  "tags": []
+}

@@ -1,0 +1,118 @@
+{
+  "id": "eeb612aa114680cd",
+  "name": "Yople | Screen affected kits for duplicate remedies",
+  "active": false,
+  "nodes": [
+    {
+      "id": "6a00d015-9922-5fc4-a91f-c18d07f81f2a",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "3a80271f-e83b-5b96-811a-767c31cfab1b",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"lot\":\"F-14\",\"kits\":[{\"kitId\":\"K-31\",\"lots\":[\"F-14\",\"SC-8\"]},{\"kitId\":\"K-32\",\"lots\":[\"F-14\",\"SC-12\"]}],\"remedies\":[{\"ref\":\"R-11\",\"kitId\":\"K-32\",\"status\":\"received\"}]}},{\"json\":{\"lot\":\"F-14\",\"kits\":[{\"kitId\":\"K-31\",\"lots\":[\"F-14\",\"SC-8\"]},{\"kitId\":\"K-32\",\"lots\":null}],\"remedies\":[{\"ref\":\"R-10\",\"kitId\":\"K-31\",\"status\":\"promised\"}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "98dc5c56-8277-5d60-b0eb-e98cff9a2465",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "7bb835bc-cb45-5448-a7a0-dc26ec5254c0",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst key = value => typeof value === \"string\" && !!value.trim();\nif (!x || !key(x.lot) || !Array.isArray(x.kits) || !Array.isArray(x.remedies)) throw new Error(\"Invalid kit recall packet\");\nconst kits = new Map();\nfor (const kit of x.kits) {\n    if (!kit || !key(kit.kitId) || kits.has(kit.kitId) || !(kit.lots === null || (Array.isArray(kit.lots) && kit.lots.length && kit.lots.every(key)))) throw new Error(\"Invalid or duplicate kit record\");\n    kits.set(kit.kitId, kit.lots);\n}\nconst refs = new Set();\nconst byKit = new Map();\nfor (const remedy of x.remedies) {\n    if (!remedy || !key(remedy.ref) || refs.has(remedy.ref) || !kits.has(remedy.kitId) ||\n        ![\"promised\", \"dispatched\", \"received\", \"cancelled\"].includes(remedy.status)) throw new Error(\"Invalid remedy record\");\n    refs.add(remedy.ref);\n    if (remedy.status === \"cancelled\") continue;\n    if (!byKit.has(remedy.kitId)) byKit.set(remedy.kitId, []);\n    byKit.get(remedy.kitId).push({ref: remedy.ref, status: remedy.status});\n}\nconst candidates = [];\nconst received = [];\nconst blocked = [];\nconst untraceable = [];\nfor (const [id, lots] of kits) {\n    if (lots === null) untraceable.push(id);\n    else if (lots.includes(x.lot)) {\n        const current = byKit.get(id) || [];\n        if (!current.length) candidates.push(id);\n        else if (current.length === 1 && current[0].status === \"received\") received.push(id);\n        else blocked.push({id, current});\n    }\n}\nreturn {route: blocked.length || untraceable.length ? \"hold\" : \"review\", details: {candidates, received, blocked, untraceable}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"office-kit-recall\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"office-kit-recall\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "1562472a-06d7-5adf-a142-42b4e6545674",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Screen affected kits for duplicate remedies\nQuality submits a confirmed component-lot defect and the relevant packed kit and remedy records for that run.\n\n**Input.** lot is a stable nonempty suspect lot ID. kits contain unique kitId and lots as a list of known component lot IDs or null for incomplete traceability. remedies contain unique current ref, kitId and status of promised, dispatched, received or cancelled. Return one current state per remedy ref.\n\n**Output.** Affected kit candidates free of active or completed replacements, kits already resolved, blocked open or competing refs, and untraceable kit IDs. Manager approves later proposals.\n\n**Human decision.** The quality lead confirms compatibility and the operations manager authorizes replacement commitments and any stock changes.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "a51dd6ec-e42b-574c-8924-67c8637537e2",
+  "tags": []
+}

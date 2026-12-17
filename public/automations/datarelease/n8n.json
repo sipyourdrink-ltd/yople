@@ -1,0 +1,118 @@
+{
+  "id": "c5a8cbc56866b553",
+  "name": "Yople | Find dataset groups spanning splits",
+  "active": false,
+  "nodes": [
+    {
+      "id": "12b19bfb-8a68-518a-9389-1515ccb36c09",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "3c23e13b-c6ff-5d15-aa6a-8b769781d386",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"rows\":[{\"id\":\"v1\",\"split\":\"train\",\"parents\":[\"p1\"],\"entities\":[\"e1\"],\"duplicateGroups\":[\"d1\"]},{\"id\":\"v2\",\"split\":\"test\",\"parents\":[\"p2\"],\"entities\":[\"e2\"],\"duplicateGroups\":[\"d2\"]}]}},{\"json\":{\"rows\":[{\"id\":\"v1\",\"split\":\"train\",\"parents\":[\"p1\"],\"entities\":[\"e1\"],\"duplicateGroups\":[\"d1\"]},{\"id\":\"v2\",\"split\":\"test\",\"parents\":[\"p2\"],\"entities\":[\"e1\"],\"duplicateGroups\":[\"d1\"]}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "d8fb69ae-2904-54d2-9ad0-919ad8c6e879",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "5023a122-6092-57ab-a1e8-de4b38bec39c",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nif (!Array.isArray(x?.rows) || !x.rows.length) throw Error('Candidate rows required');\n    const valid = value => typeof value === 'string' && value.trim().length > 0;\n    const groups = new Map();\n    const ids = new Set();\n    const evidenceGaps = [];\n    for (const row of x.rows) {\n      if (!row || !valid(row.id) || !valid(row.split) || ids.has(row.id)) throw Error('Invalid release row');\n      ids.add(row.id);\n      for (const field of ['parents','entities','duplicateGroups']) {\n        if (!Array.isArray(row[field]) || !row[field].every(valid)) throw Error('Invalid group IDs');\n        if (!row[field].length) evidenceGaps.push({row:row.id,field});\n        for (const group of new Set(row[field])) {\n          const key = JSON.stringify([field,group]);\n          if (!groups.has(key)) groups.set(key,new Map());\n          groups.get(key).set(row.id,row.split);\n        }\n      }\n    }\n    const crossings = [];\n    for (const [key, members] of groups) {\n      const splits = [...new Set(members.values())].sort();\n      if (splits.length < 2) continue;\n      const [field,group] = JSON.parse(key);\n      crossings.push({field,group,splits,rows:[...members.keys()].sort()});\n    }\n    return {route:crossings.length || evidenceGaps.length ? 'hold' : 'review',details:{crossings,evidenceGaps}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"datarelease\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"datarelease\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "5f4f08a8-aa4d-57de-92f0-9be14d9c5487",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Find dataset groups spanning splits\nA frozen candidate release contains source lineage and independently derived entity and duplicate-group IDs.\n\n**Input.** rows is a nonempty array of unique {id,split,parents,entities,duplicateGroups}. IDs and split are nonempty strings and the three group arrays contain nonempty ID strings. Use explicit singleton group IDs if no other row shares the group; an empty array means identity evidence is missing.\n\n**Output.** IDs lacking group evidence and each crossed split boundary with group type, group ID, splits and affected rows.\n\n**Human decision.** Reviewer decides label validity\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "17c1e4cf-6a4f-59d5-868c-4622a9c85794",
+  "tags": []
+}

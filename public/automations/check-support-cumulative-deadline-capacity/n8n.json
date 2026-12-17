@@ -1,0 +1,118 @@
+{
+  "id": "ef531d48bec6992d",
+  "name": "Yople | Find first confirmed support capacity deficit",
+  "active": false,
+  "nodes": [
+    {
+      "id": "8670910a-f56e-5f85-ac88-be994019d3e7",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "67f0bfe9-f16e-5d23-bb9c-607aee758d12",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"now\":0,\"tasks\":[{\"id\":\"r1\",\"due\":45,\"minutes\":20},{\"id\":\"r2\",\"due\":45,\"minutes\":20},{\"id\":\"r3\",\"due\":75,\"minutes\":20}],\"staff\":[{\"start\":0,\"end\":75,\"lanes\":1}]}},{\"json\":{\"now\":0,\"tasks\":[{\"id\":\"r1\",\"due\":45,\"minutes\":20},{\"id\":\"r2\",\"due\":45,\"minutes\":20},{\"id\":\"r3\",\"due\":45,\"minutes\":20}],\"staff\":[{\"start\":0,\"end\":75,\"lanes\":1}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "05edc397-eceb-5214-b84c-e6c351a65945",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "5ef6ce65-3da0-51aa-8e66-4aac47d8ba7e",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst nat=n=>Number.isSafeInteger(n)&&n>=0&&n<=1e10;\nif (!x || !nat(x.now) || !Array.isArray(x.tasks) || !x.tasks.length || !Array.isArray(x.staff)) throw Error(\"Invalid queue packet\");\nconst ids=new Set(), deadline=new Map(), rows=[];\nfor (const t of x.tasks) {\n  if (!t || typeof t.id!==\"string\" || !t.id.trim() || ids.has(t.id) || ![t.due,t.minutes].every(nat) || !t.minutes) throw Error(\"Invalid task\");\n  ids.add(t.id);deadline.set(t.due,(deadline.get(t.due)||0)+t.minutes);\n}\nlet scan=-1;\nfor (const s of x.staff) {\n  if (!s || ![s.start,s.end,s.lanes].every(nat) || s.end<=s.start || s.start<scan) throw Error(\"Invalid staffed interval\");\n  scan=s.end;\n}\nlet dueMinutes=0;\nfor (const [due,minutes] of [...deadline].sort((a,b)=>a[0]-b[0])) {\n  dueMinutes+=minutes;\n  let available=0;\n  for (const s of x.staff) available+=Math.max(0,Math.min(s.end,due)-Math.max(s.start,x.now))*s.lanes;\n  if (![dueMinutes,available].every(Number.isSafeInteger)) throw Error(\"Unsafe capacity total\");\n  rows.push({due,dueMinutes,available,shortfall:Math.max(0,dueMinutes-available)});\n}\nconst first=rows.find(r=>r.shortfall>0)||null;\nreturn {route:first?\"hold\":\"review\",details:{rows,firstDeficit:first}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-support-cumulative-deadline-capacity\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-support-cumulative-deadline-capacity\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "9ff1702c-5e5d-50b1-96ac-350f0220e019",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Find first confirmed support capacity deficit\nOne frozen ready queue supplies hard review deadlines and verified staffed intervals for interchangeable work.\n\n**Input.** now is a nonnegative integer absolute minute. tasks is a nonempty array of unique {id,due,minutes}, due an absolute minute and minutes positive estimated whole person-minutes. staff is an ordered list of disjoint {start,end,lanes} intervals, lanes whole qualified workers on duty. All tasks are ready at now, and task minutes are treated as a divisible fungible lower bound.\n\n**Output.** Cumulative work due and available person-minutes at each deadline, with first deficit. Hold when any deadline needs more staff effort than is available. A passing screen leaves task-level scheduling to the lead.\n\n**Human decision.** The support lead verifies the fixed ready queue, deadline evidence, equivalent skill pool and work estimates before using the result to revise the plan.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "29336e71-a61f-5327-8ae5-de6dcc71e1ec",
+  "tags": []
+}

@@ -1,0 +1,118 @@
+{
+  "id": "3ff796c92355b720",
+  "name": "Yople | Compare loan turnover with an approved target",
+  "active": false,
+  "nodes": [
+    {
+      "id": "871adb25-68f1-589a-8d26-8e2e61d3dde9",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "2c269c89-f788-5cdc-aba5-8fd35311cec5",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"opening\":410,\"closing\":430,\"loans\":1050,\"targetNumerator\":5,\"targetDenominator\":2}},{\"json\":{\"opening\":410,\"closing\":430,\"loans\":1025,\"targetNumerator\":5,\"targetDenominator\":2}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "64e0a29c-2304-52e6-81fc-5fe79866000e",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "0cd46134-e20f-59ff-adc7-08e84414daba",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst whole=n=>Number.isSafeInteger(n) && n>=0;\nif (!x || ![x.opening,x.closing,x.loans,x.targetNumerator,x.targetDenominator].every(whole) || !x.targetDenominator) throw Error(\"Valid comparable counts and target ratio required\");\nconst total=x.opening+x.closing;\nif (!Number.isSafeInteger(total)) throw Error(\"Combined holding count overflow\");\nif (!total) return {route:\"hold\",details:{averageItems:0,turnover:null,requiredLoans:null,shortage:null,issue:\"zero collection basis\"}};\nconst numerator=total*x.targetNumerator, divisor=2*x.targetDenominator;\nif (![numerator,divisor].every(Number.isSafeInteger)) throw Error(\"Target count outside safe whole-number range\");\nconst remainder=numerator%divisor;\nconst requiredLoans=(numerator-remainder)/divisor+(remainder>0 ? 1 : 0);\nconst shortage=Math.max(0,requiredLoans-x.loans);\nreturn {route:shortage ? \"hold\" : \"review\",details:{averageItems:total/2,turnover:x.loans/(total/2),requiredLoans,shortage}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-measure-collection-turnover-against-plan\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-measure-collection-turnover-against-plan\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "898a49fa-979b-58dc-b61c-f8232a1c64d9",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Compare loan turnover with an approved target\nA circulation librarian freezes eligible loans and opening and closing collection sizes for the same period and branch scope.\n\n**Input.** opening and closing are nonnegative safe integer item counts; loans is the eligible circulation count; targetNumerator and positive targetDenominator represent the approved loans per average item as a rational number.\n\n**Output.** Two-point average collection count, actual turnover, minimum whole loans for target and shortage. Hold on zero collection basis or a positive shortfall.\n\n**Human decision.** The circulation librarian verifies which loans and holdings are eligible and that both inventory endpoints use the same scope.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "d7b30e9b-ca95-59e9-803f-5436e7125bbb",
+  "tags": []
+}

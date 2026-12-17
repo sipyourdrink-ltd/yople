@@ -1,0 +1,118 @@
+{
+  "id": "0f618ae97f7bc96b",
+  "name": "Yople | Check unresolved export parts",
+  "active": false,
+  "nodes": [
+    {
+      "id": "5b9c136c-dba5-5794-9bb7-c4cac29c18ed",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "17851f08-074b-599c-8073-88900c3246f6",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"partIds\":[\"A\",\"B\"],\"attempts\":[{\"partId\":\"A\",\"attemptId\":\"a\",\"current\":true,\"state\":\"completed\",\"fileIds\":[\"f\"]},{\"partId\":\"B\",\"attemptId\":\"b\",\"current\":true,\"state\":\"cancelled\",\"fileIds\":[]}]}},{\"json\":{\"partIds\":[\"A\"],\"attempts\":[{\"partId\":\"A\",\"attemptId\":\"a\",\"current\":true,\"state\":\"pending\",\"fileIds\":[]},{\"partId\":\"A\",\"attemptId\":\"b\",\"current\":true,\"state\":\"completed\",\"fileIds\":[\"f\"]}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "55b860c8-739e-5f51-8324-46ab1e9eeb23",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "fa9498ce-52d1-542c-944f-96b0850ca6c2",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x) {\n  if (!x || !Array.isArray(x.partIds) || !x.partIds.length || !Array.isArray(x.attempts)) throw Error(\"Expected parts and attempt records required\");\n  const parts = new Map();\n  for (const id of x.partIds) {\n    if (typeof id !== \"string\" || !id.trim() || parts.has(id)) throw Error(\"Invalid or repeated part ID\");\n    parts.set(id, []);\n  }\n  const attempts = new Set();\n  const files = new Map();\n  const conflicts = new Set();\n  for (const a of x.attempts) {\n    if (!a || !parts.has(a.partId) || typeof a.attemptId !== \"string\" || !a.attemptId.trim() || attempts.has(a.attemptId) || typeof a.current !== \"boolean\" || ![\"completed\",\"cancelled\",\"failed\",\"pending\",\"unknown\"].includes(a.state) || !Array.isArray(a.fileIds)) throw Error(\"Invalid attempt record\");\n    attempts.add(a.attemptId);\n    parts.get(a.partId).push(a);\n    for (const file of a.fileIds) {\n      if (typeof file !== \"string\" || !file.trim()) throw Error(\"Invalid file ID\");\n      if (files.has(file)) {\n        conflicts.add(a.partId);\n        conflicts.add(files.get(file));\n      }\n      files.set(file, a.partId);\n    }\n  }\n  const counts = {completed:0, cancelled:0, failed:0};\n  const unresolved = [];\n  for (const [part, records] of parts) {\n    const current = records.filter(a => a.current);\n    if (current.length !== 1 || ![\"completed\",\"cancelled\",\"failed\"].includes(current[0].state)) unresolved.push(part);\n    else counts[current[0].state]++;\n    if (records.some(a => !a.current && a.fileIds.length) || current.some(a => a.state !== \"completed\" && a.fileIds.length)) conflicts.add(part);\n  }\n  return {route: unresolved.length || conflicts.size ? \"hold\" : \"review\", details: {counts, unresolved, outputConflicts:[...conflicts]}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"core-interrupted\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"core-interrupted\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "b88feee0-c5d4-531f-ba6c-19546e8244ee",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Check unresolved export parts\nThe operator submits a frozen post-cancellation status ledger with expected logical parts and associated attempts.\n\n**Input.** partIds is a nonempty array of distinct strings; attempts contain partId, attemptId, current (boolean), state and fileIds; state is one of completed, cancelled, failed, pending, unknown.\n\n**Output.** Per-part terminal counts, unresolved part IDs and parts with conflicting output or current-attempt designation.\n\n**Human decision.** The service owner confirms containment, any removal of files and the final message. An acknowledgement alone does not establish completion.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "eb81eace-c92d-5f8f-8175-8915fed35fd8",
+  "tags": []
+}

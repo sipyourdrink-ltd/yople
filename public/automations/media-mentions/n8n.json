@@ -1,0 +1,118 @@
+{
+  "id": "4d33f8fef79d63ff",
+  "name": "Yople | Recount a deduplicated mention union",
+  "active": false,
+  "nodes": [
+    {
+      "id": "f785b47a-b69e-5512-aafc-1e042fd82791",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "e50e3cc6-0a37-5f5a-b8b3-cfd27e4d75ae",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"week\":\"2026-W21\",\"medium\":\"online\",\"unionComplete\":true,\"candidates\":[\"A\",\"B\"],\"matches\":[{\"week\":\"2026-W21\",\"medium\":\"online\",\"item\":\"story7\",\"candidate\":\"A\"},{\"week\":\"2026-W21\",\"medium\":\"online\",\"item\":\"story7\",\"candidate\":\"B\"},{\"week\":\"2026-W21\",\"medium\":\"online\",\"item\":\"story9\",\"candidate\":\"A\"}]}},{\"json\":{\"week\":\"2026-W21\",\"medium\":\"online\",\"unionComplete\":false,\"candidates\":[\"A\",\"B\"],\"matches\":[{\"week\":\"2026-W21\",\"medium\":\"online\",\"item\":\"story7\",\"candidate\":\"A\"}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "cb7d17c9-0bd1-559b-b1ee-08d30dc27e93",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "8344675f-a077-5498-be77-d79a03d9b9c4",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst id = v => typeof v==='string' && v.trim().length>0;\n    if (!x || !id(x.week) || !['cable','online'].includes(x.medium) || typeof x.unionComplete !== 'boolean' ||\n        !Array.isArray(x.candidates) || !x.candidates.length || !x.candidates.every(id) ||\n        !Array.isArray(x.matches)) throw Error('Invalid pinned media extract');\n    const candidates = new Map(x.candidates.map(candidate=>[candidate,new Set()]));\n    if (candidates.size!==x.candidates.length) throw Error('Duplicate candidate IDs');\n    const union = new Set();\n    let pairs = 0;\n    for (const match of x.matches) {\n      if (!match || !id(match.item) || !candidates.has(match.candidate) ||\n          match.week!==x.week || match.medium!==x.medium) throw Error('Unexpected match population');\n      union.add(match.item);\n      const items = candidates.get(match.candidate);\n      if (!items.has(match.item)) pairs++;\n      items.add(match.item);\n    }\n    const denominator = x.unionComplete && union.size ? union.size : null;\n    const shares = [...candidates].map(([candidate,items])=>({candidate,count:items.size,\n      share:denominator===null ? null : items.size/denominator}));\n    return {route:denominator===null ? 'hold' : 'review',\n      details:{denominator,observedUniqueItems:union.size,repeatMatchRows:x.matches.length-pairs,shares}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"media-mentions\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"media-mentions\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "ee0a4505-2ad8-5485-a2d3-9fd176f2c648",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Recount a deduplicated mention union\nOne pinned weekly media extract supplies item-level matches to the archived candidate queries.\n\n**Input.** week is a nonempty string, medium is cable or online, and unionComplete is a boolean documenting query coverage. candidates is a nonempty array of unique candidate IDs. matches contains {item,candidate,week,medium} for qualifying matches, where item is a stable underlying clip or story ID.\n\n**Output.** Unique union size, unique matched items per candidate and overlapping candidate shares, or an unresolved denominator.\n\n**Human decision.** The reporting editor determines which claims are wrong and approves the wording and distribution of corrections.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "3013a6b8-7c0e-5679-a2e9-990eb1963186",
+  "tags": []
+}

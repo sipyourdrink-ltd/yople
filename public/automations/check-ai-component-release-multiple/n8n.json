@@ -1,0 +1,118 @@
+{
+  "id": "be86bab63ea2c207",
+  "name": "Yople | Calculate a compatible whole-pack transfer",
+  "active": false,
+  "nodes": [
+    {
+      "id": "5024c830-8706-5e9e-a87e-e34f131e5808",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "7485f3fc-735b-5be6-bea6-4e00176789fe",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"available\":48,\"reserve\":12,\"requested\":24,\"sourcePack\":6,\"targetPack\":4}},{\"json\":{\"available\":25,\"reserve\":8,\"requested\":18,\"sourcePack\":6,\"targetPack\":4}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "e2197df1-b913-5641-9516-6b23deedb57a",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "a62928f5-ebc7-547c-9583-b60d470c0dce",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst count=n=>Number.isSafeInteger(n) && n>=0;\nif (!x || ![x.available,x.reserve,x.requested,x.sourcePack,x.targetPack].every(count) || !x.sourcePack || !x.targetPack) throw Error(\"Valid piece counts and positive pack sizes required\");\nlet a=x.sourcePack, b=x.targetPack;\nwhile (b) [a,b]=[b,a%b];\nconst multiple=(x.sourcePack/a)*x.targetPack;\nif (!Number.isSafeInteger(multiple)) throw Error(\"Joint pack size outside supported whole-piece range\");\nconst transferable=Math.max(0,x.available-x.reserve);\nconst proposed=Math.floor(Math.min(transferable,x.requested)/multiple)*multiple;\nconst uncovered=x.requested-proposed;\nconst reserveDeficit=Math.max(0,x.reserve-x.available);\nreturn {route:uncovered || reserveDeficit ? \"hold\" : \"review\",details:{multiple,proposed,uncovered,reserveDeficit,sourcePacks:proposed/x.sourcePack,targetPacks:proposed/x.targetPack}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-component-release-multiple\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-component-release-multiple\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "c04d1304-5294-52f9-8ca6-587d81fe1efd",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Calculate a compatible whole-pack transfer\nA dispatch planner receives validated counts and pack sizes for one item at a specific donor and destination.\n\n**Input.** available, reserve and requested are nonnegative safe integers in pieces; sourcePack and targetPack are positive safe integers in pieces. The proposal never exceeds demand and the donor reserve remains protected.\n\n**Output.** Joint pack multiple, proposed pieces, pack counts on both sides and uncovered pieces. Hold if either the existing reserve is short or the whole-pack transfer cannot meet the request.\n\n**Human decision.** The dispatch lead verifies both pack policies apply to this exact item and confirms the actual stock and protected reserve before any release.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "7dbd6a0e-18ac-5468-b095-88e29dd0f9fb",
+  "tags": []
+}

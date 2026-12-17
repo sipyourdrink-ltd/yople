@@ -1,0 +1,118 @@
+{
+  "id": "db7c96074c9478a6",
+  "name": "Yople | Replay parcel occupancy through each stop",
+  "active": false,
+  "nodes": [
+    {
+      "id": "e2f54071-d0cc-5697-a0aa-04bf23f3778a",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "621de914-7507-5c39-b45f-b633924aec48",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"compartments\":[{\"id\":\"front\",\"limit\":8,\"start\":6}],\"stops\":[{\"id\":\"S1\",\"movements\":[{\"compartment\":\"front\",\"delta\":-2},{\"compartment\":\"front\",\"delta\":3}]}]}},{\"json\":{\"compartments\":[{\"id\":\"front\",\"limit\":8,\"start\":6}],\"stops\":[{\"id\":\"S1\",\"movements\":[{\"compartment\":\"front\",\"delta\":3},{\"compartment\":\"front\",\"delta\":-2}]}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "590dec49-e46f-52f1-9757-0e9f284723e9",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "5c4f35f4-6beb-5188-9db9-65da760eb88c",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst text = v => typeof v === \"string\" && v.trim();\nconst count = v => Number.isSafeInteger(v) && Math.abs(v) <= 1000000;\nif (!Array.isArray(x?.compartments) || !x.compartments.length || x.compartments.length > 100 ||\n    !Array.isArray(x.stops) || !x.stops.length || x.stops.length > 10000) throw Error(\"Invalid route occupancy packet\");\nconst bins = new Map(), seen = new Set();\nlet firstBreach = null, movements = 0;\nfor (const row of x.compartments) {\n  if (!row || !text(row.id) || bins.has(row.id) || !count(row.limit) || row.limit < 1 || !count(row.start) || row.start < 0) throw Error(\"Invalid compartment\");\n  bins.set(row.id, { id: row.id, limit: row.limit, current: row.start, peak: row.start });\n  if (!firstBreach && row.start > row.limit) firstBreach = { stop: null, movement: 0, compartment: row.id, count: row.start, limit: row.limit };\n}\nfor (const stop of x.stops) {\n  if (!stop || !text(stop.id) || seen.has(stop.id) || !Array.isArray(stop.movements) ||\n      stop.movements.length > 10000 - movements) throw Error(\"Invalid stop or excessive movement count\");\n  seen.add(stop.id);\n  for (let index = 0; index < stop.movements.length; index++) {\n    const row = stop.movements[index];\n    if (!row || !bins.has(row.compartment) || !count(row.delta) || row.delta === 0) throw Error(\"Invalid parcel movement\");\n    const bin = bins.get(row.compartment);\n    bin.current += row.delta;\n    bin.peak = Math.max(bin.peak, bin.current);\n    if (!firstBreach && (bin.current > bin.limit || bin.current < 0)) {\n      firstBreach = { stop: stop.id, movement: index + 1, compartment: bin.id, count: bin.current, limit: bin.limit };\n    }\n    movements++;\n  }\n}\nreturn { route: firstBreach ? \"hold\" : \"review\", details: { movements, firstBreach, compartments: [...bins.values()] } };\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-collection-route-peak\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-collection-route-peak\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "ef414f01-f423-5da0-98f7-7f05228c601f",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Replay parcel occupancy through each stop\nA dispatch planner supplies the approved movement order within each stop and verified starting compartment counts.\n\n**Input.** compartments is a nonempty array of unique {id,limit,start}. stops is a nonempty ordered array of unique {id,movements}, each movement {compartment,delta}. Counts use one approved interchangeable parcel position per unit, positive pickups and negative deliveries. At most 10000 movements and absolute counts up to one million.\n\n**Output.** Returns each compartment peak and end count and the first movement outside 0–limit. Holds any impossible starting or running count. This is a capacity worksheet for human review.\n\n**Human decision.** The dispatch planner verifies the actual movement order, approved parcel positions and physical constraints before authorizing a route.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "3158396e-9a4d-5868-8785-bc474522f7ba",
+  "tags": []
+}

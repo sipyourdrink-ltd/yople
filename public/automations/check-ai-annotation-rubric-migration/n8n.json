@@ -1,0 +1,118 @@
+{
+  "id": "c389a2e21b7decd3",
+  "name": "Yople | Prepare a label-split annotation worklist",
+  "active": false,
+  "nodes": [
+    {
+      "id": "89296cc8-8e8c-5e3c-9513-954cc14fd4fe",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "7289d643-280a-52ab-bb03-26bcfa421092",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"version\":\"class-map-v8\",\"mapping\":[{\"old\":\"short-delay\",\"targets\":[\"delay-minor\"]}],\"rows\":[{\"id\":\"sample-19\",\"old\":\"short-delay\"}]}},{\"json\":{\"version\":\"class-map-v8\",\"mapping\":[{\"old\":\"return-label\",\"targets\":[\"parcel-label\",\"counter-label\"]}],\"rows\":[{\"id\":\"sample-32\",\"old\":\"return-label\"}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "703a3487-a61e-51c5-93f7-3a94ebe8e55f",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "c63ba762-50ad-5f22-a3c5-a5e114eef667",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst key = value => typeof value === \"string\" && !!value.trim();\nif (!x || !key(x.version) || !Array.isArray(x.mapping) || !Array.isArray(x.rows) || !x.rows.length) throw new Error(\"Invalid label migration packet\");\nconst byOld = new Map();\nfor (const rule of x.mapping) {\n    if (!rule || !key(rule.old) || byOld.has(rule.old) || !Array.isArray(rule.targets) ||\n        !rule.targets.every(key) || new Set(rule.targets).size !== rule.targets.length) throw new Error(\"Invalid approved mapping\");\n    byOld.set(rule.old, rule.targets);\n}\nconst seen = new Set();\nconst proposed = [];\nconst worklist = [];\nfor (const row of x.rows) {\n    if (!row || ![row.id, row.old].every(key) || seen.has(row.id)) throw new Error(\"Invalid label manifest row\");\n    seen.add(row.id);\n    const targets = byOld.get(row.old);\n    if (targets?.length === 1) proposed.push({id: row.id, old: row.old, target: targets[0]});\n    else worklist.push({id: row.id, old: row.old, candidates: targets ? [...targets] : [],\n        reason: targets === undefined ? \"unmapped\" : targets.length ? \"split\" : \"retired\"});\n}\nreturn {route: worklist.length ? \"hold\" : \"review\", details: {version: x.version, proposed, worklist}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-annotation-rubric-migration\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-annotation-rubric-migration\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "d47d333b-99ac-511b-a232-202ace09b03e",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Prepare a label-split annotation worklist\nThe dataset steward freezes an approved old-to-new class crosswalk and a prior-label manifest.\n\n**Input.** version is the approved crosswalk identifier. mapping contains unique {old, targets} with targets as distinct approved class IDs. An empty list denotes a retired class. rows contain unique {id, old} as stable example and current class keys, with no example text.\n\n**Output.** One-to-one proposed labels and unresolved work by original row, old class and possible new labels. Hold covers a split, retired class or missing mapping and makes no class choice for it.\n\n**Human decision.** The dataset steward confirms the crosswalk version and routes held items for independent labelling before any dataset changes.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "d666162f-bd8f-5112-aaac-2ca79b17b254",
+  "tags": []
+}

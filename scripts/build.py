@@ -115,7 +115,7 @@ def build(out):
         src = ROOT / folder
         if any(p.is_symlink() for p in src.rglob("*")):
             raise ValueError(f"Link in {folder}")
-        shutil.copytree(src, out, dirs_exist_ok=True, ignore=shutil.ignore_patterns("pilot.json", "practice.json", "fieldwork.json", "teamwork.json", "atlas.json", "community.json", "governance.json", "applied.json", "fieldguide.json"))
+        shutil.copytree(src, out, dirs_exist_ok=True, ignore=shutil.ignore_patterns("pilot.json", "practice.json", "fieldwork.json", "teamwork.json", "atlas.json", "community.json", "governance.json", "applied.json", "fieldguide.json", "studio.json", "workshop.json", "longform.json"))
     pilots = library.read(ROOT / "data/pilot.json")
     library.extend(out, pilots)
     examples = json.loads((ROOT / "docs/pilot.md").read_text(encoding="utf8").split("```json\n")[1].split("```")[0])
@@ -126,7 +126,7 @@ def build(out):
     community.stage(out, ROOT / "community")
     add_practice(out, "community")
     add_practice(out, "governance")
-    for group in ("applied", "fieldguide"):
+    for group in ("applied", "fieldguide", "studio", "workshop", "longform"):
         rows = library.read(ROOT / f"data/{group}.json")
         keys = library.read(ROOT / group / "keys.json")
         library.require(keys.keys() == {row["id"] for row in rows}, f"Mismatched {group} keys")

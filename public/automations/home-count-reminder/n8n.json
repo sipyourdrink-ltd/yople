@@ -1,0 +1,118 @@
+{
+  "id": "fd6afd56c66a584b",
+  "name": "Yople | Calculate a shelf-count reminder",
+  "active": false,
+  "nodes": [
+    {
+      "id": "ce5cd32c-fa42-5404-b42c-1388c19def17",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "3370db01-e251-5b27-9a43-ee0c284c43ae",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"shelf\":\"P-03\",\"completionRecord\":\"C48\",\"originalDueDay\":20000,\"completedDay\":20002,\"todayDay\":20005,\"intervalDays\":7,\"leadDays\":2,\"anchor\":\"due\",\"activeReminderDays\":[]}},{\"json\":{\"shelf\":\"P-03\",\"completionRecord\":\"C48\",\"originalDueDay\":20000,\"completedDay\":20002,\"todayDay\":20005,\"intervalDays\":7,\"leadDays\":2,\"anchor\":\"due\",\"activeReminderDays\":[20007]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "edab309d-868f-50e6-813e-58bdd1d957ef",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "5797ee83-bab3-54ea-a57a-4c2f03996517",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst day = n => Number.isSafeInteger(n) && n>=0 && n<=3652500;\n    if (!x || typeof x.shelf !== 'string' || !x.shelf.trim() ||\n        typeof x.completionRecord !== 'string' || !x.completionRecord.trim() ||\n        !['due','completion'].includes(x.anchor) ||\n        ![x.originalDueDay,x.completedDay,x.todayDay,x.intervalDays,x.leadDays].every(day) ||\n        x.intervalDays===0 || x.completedDay>x.todayDay ||\n        !Array.isArray(x.activeReminderDays) || !x.activeReminderDays.every(day)) throw Error('Invalid shelf rule');\n    const anchorDay = x.anchor==='due' ? x.originalDueDay : x.completedDay;\n    const nextDue = anchorDay + x.intervalDays;\n    const remindFrom = nextDue - x.leadDays;\n    const duplicate = x.activeReminderDays.includes(nextDue);\n    const missedCycle = x.todayDay >= nextDue+x.intervalDays || x.completedDay>nextDue;\n    const state = x.todayDay>nextDue ? 'overdue' : x.todayDay===nextDue ? 'due' :\n      x.todayDay>=remindFrom ? 'reminder due' : 'not due';\n    return {route:duplicate || missedCycle ? 'hold' : 'review',\n      details:{shelf:x.shelf,nextDue,remindFrom,state,duplicate,missedCycle}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"home-count-reminder\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"home-count-reminder\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "87517553-3733-5832-a0ef-ef38f4c2f8ec",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Calculate a shelf-count reminder\nA signed count completion is recorded with a confirmed calendar-day recurrence rule for one shelf.\n\n**Input.** shelf and completionRecord are nonempty strings. originalDueDay, completedDay, todayDay, intervalDays and leadDays are nonnegative integer date ordinals or durations in calendar days from one fixed epoch. anchor is due or completion. activeReminderDays contains due-day ordinals already queued for this shelf. Use only for approved calendar-day rules.\n\n**Output.** Next due day, inclusive reminder threshold, due/overdue state, duplicate-reminder and missed-cycle flags.\n\n**Human decision.** A second clerk validates the count record and calendar policy before a reminder can be scheduled.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "4baec8cc-dd86-5ba9-8c15-40876bead718",
+  "tags": []
+}

@@ -1,0 +1,118 @@
+{
+  "id": "0f1c6397abccb1b7",
+  "name": "Yople | Locate blockers in a proposed sheet spill",
+  "active": false,
+  "nodes": [
+    {
+      "id": "3a137ba1-49e8-5b54-ad0f-57781cebafa0",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "2f00e523-c801-5888-8d4d-f9e08eaf7e32",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"anchor\":{\"row\":3,\"col\":2},\"height\":3,\"width\":2,\"occupied\":[{\"row\":6,\"col\":2}],\"tables\":[{\"id\":\"orders\",\"top\":1,\"left\":4,\"bottom\":8,\"right\":6}]}},{\"json\":{\"anchor\":{\"row\":3,\"col\":2},\"height\":3,\"width\":2,\"occupied\":[{\"row\":4,\"col\":3}],\"tables\":[{\"id\":\"orders\",\"top\":5,\"left\":3,\"bottom\":8,\"right\":6}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "d7bb4d74-1c0b-5ba7-936a-e845386f4581",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "6277d4b9-33a5-51b5-b72b-5c26abf23397",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst positive = n => Number.isSafeInteger(n) && n > 0;\nconst cell = r => r && positive(r.row) && positive(r.col);\nif (!x || !cell(x.anchor) || !positive(x.height) || !positive(x.width) || x.width*x.height > 100000 || !Array.isArray(x.occupied) || !Array.isArray(x.tables)) throw Error(\"Invalid spill footprint\");\nconst top=x.anchor.row, left=x.anchor.col, bottom=top+x.height-1, right=left+x.width-1;\nif (!positive(bottom) || !positive(right)) throw Error(\"Spill coordinates overflow\");\nconst occupied=[];\nconst seen=new Set();\nfor (const r of x.occupied) {\n  if (!cell(r) || (r.row===top && r.col===left)) throw Error(\"Invalid occupied cell or formula anchor included\");\n  const key=JSON.stringify([r.row,r.col]);\n  if (seen.has(key)) throw Error(\"Repeated occupied cell\");\n  seen.add(key);\n  if (r.row>=top && r.row<=bottom && r.col>=left && r.col<=right) occupied.push({row:r.row,col:r.col});\n}\nconst tables=[];\nconst ids=new Set();\nfor (const t of x.tables) {\n  if (!t || typeof t.id!==\"string\" || !t.id.trim() || ids.has(t.id) || ![t.top,t.left,t.bottom,t.right].every(positive) || t.bottom<t.top || t.right<t.left) throw Error(\"Invalid table range\");\n  ids.add(t.id);\n  const r={id:t.id,top:Math.max(top,t.top),left:Math.max(left,t.left),bottom:Math.min(bottom,t.bottom),right:Math.min(right,t.right)};\n  if (r.top<=r.bottom && r.left<=r.right) tables.push(r);\n}\nreturn {route:occupied.length || tables.length ? \"hold\" : \"review\",details:{footprint:{top,left,bottom,right},occupied,tables}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-sheet-spill-footprint\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-sheet-spill-footprint\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "aba0eb5e-6dfa-5815-b919-7e718a0dd474",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Locate blockers in a proposed sheet spill\nOne static worksheet range export supplies a proposed dynamic-array spill and the protected or occupied cells around it.\n\n**Input.** anchor is {row,col} with 1-based positive integer grid coordinates; height and width are positive integer cells with at most 100000 spill cells; occupied is a list of coordinate objects excluding the source formula itself; tables is a list of inclusive {top,left,bottom,right,id} cell rectangles.\n\n**Output.** Exact occupied cell intersections and rectangular table intersections. Hold if the area has any blocker.\n\n**Human decision.** The workbook owner verifies that the formula cell itself was omitted from occupied records and all formula-filled or table-reserved cells were included.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "bb28ec43-11e8-574f-bfa0-f28bb15fcd02",
+  "tags": []
+}

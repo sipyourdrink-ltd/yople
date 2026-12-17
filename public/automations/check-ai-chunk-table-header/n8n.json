@@ -1,0 +1,118 @@
+{
+  "id": "8211dd58b0ddb8b3",
+  "name": "Yople | Resolve table header paths and units",
+  "active": false,
+  "nodes": [
+    {
+      "id": "239937b1-4417-5779-8b49-057940234cb5",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "972996cb-11fd-5897-9d42-c543e8e9e955",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"columnCount\":2,\"headerRows\":2,\"headers\":[{\"label\":\"Rainfall\",\"unit\":\"mm\",\"rowStart\":0,\"rowEnd\":1,\"colStart\":0,\"colEnd\":2},{\"label\":\"Observed\",\"unit\":null,\"rowStart\":1,\"rowEnd\":2,\"colStart\":0,\"colEnd\":1},{\"label\":\"Normal\",\"unit\":null,\"rowStart\":1,\"rowEnd\":2,\"colStart\":1,\"colEnd\":2}],\"cells\":[{\"column\":0,\"value\":\"19.7\"},{\"column\":1,\"value\":\"32.4\"}]}},{\"json\":{\"columnCount\":2,\"headerRows\":2,\"headers\":[{\"label\":\"Rainfall\",\"unit\":\"mm\",\"rowStart\":0,\"rowEnd\":1,\"colStart\":0,\"colEnd\":2},{\"label\":\"Observed\",\"unit\":null,\"rowStart\":1,\"rowEnd\":2,\"colStart\":0,\"colEnd\":2},{\"label\":\"Normal\",\"unit\":null,\"rowStart\":1,\"rowEnd\":2,\"colStart\":1,\"colEnd\":2}],\"cells\":[{\"column\":1,\"value\":\"32.4\"}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "f9526f33-828a-52e8-a7f0-41ea67e5d1e6",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "8f441916-fcea-5eb7-a10a-517bc997508e",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst index = value => Number.isSafeInteger(value) && value >= 0;\nconst key = value => typeof value === \"string\" && !!value.trim();\nif (!x || !index(x.columnCount) || x.columnCount < 1 || x.columnCount > 512 ||\n    !index(x.headerRows) || x.headerRows < 1 || x.headerRows > 20 ||\n    !Array.isArray(x.headers) || x.headers.length > 10240 || !Array.isArray(x.cells) || !x.cells.length) throw new Error(\"Invalid table header packet\");\nconst grid = Array.from({length: x.columnCount}, () => Array(x.headerRows).fill(-1));\nlet placements = 0;\nfor (const [i, h] of x.headers.entries()) {\n    if (!h || !key(h.label) || !(h.unit === null || key(h.unit)) ||\n        ![h.rowStart, h.rowEnd, h.colStart, h.colEnd].every(index) || h.rowStart >= h.rowEnd ||\n        h.colStart >= h.colEnd || h.rowEnd > x.headerRows || h.colEnd > x.columnCount) throw new Error(\"Invalid header span\");\n    placements += (h.colEnd - h.colStart) * (h.rowEnd - h.rowStart);\n    if (placements > 4 * x.columnCount * x.headerRows) throw new Error(\"Excessive overlapping header coverage\");\n    for (let column = h.colStart; column < h.colEnd; column++) {\n        for (let row = h.rowStart; row < h.rowEnd; row++) grid[column][row] = grid[column][row] === -1 ? i : -2;\n    }\n}\nconst seen = new Set();\nconst cells = x.cells.map(cell => {\n    if (!cell || !index(cell.column) || cell.column >= x.columnCount || seen.has(cell.column) ||\n        typeof cell.value !== \"string\") throw new Error(\"Invalid source cell\");\n    seen.add(cell.column);\n    const slots = grid[cell.column];\n    const missingRows = [];\n    const overlappingRows = [];\n    const path = new Set();\n    slots.forEach((slot, row) => {\n        if (slot === -1) missingRows.push(row);\n        else if (slot === -2) overlappingRows.push(row);\n        else path.add(slot);\n    });\n    const units = [...new Set([...path].map(i => x.headers[i].unit).filter(unit => unit !== null))];\n    const blocked = missingRows.length > 0 || overlappingRows.length > 0 || units.length > 1;\n    return {column: cell.column, value: cell.value,\n        headerPath: blocked ? null : [...path].map(i => x.headers[i].label),\n        unit: !blocked && units.length === 1 ? units[0] : null, missingRows, overlappingRows, conflictingUnits: units.length > 1 ? units : [], blocked};\n});\nreturn {route: cells.some(cell => cell.blocked) ? \"hold\" : \"review\", details: {cells}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-chunk-table-header\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-chunk-table-header\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "c68602c7-1822-5332-983e-8546e574d5e7",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Resolve table header paths and units\nA table extraction reviewer supplies a parsed header grid and one extracted data row before it enters retrieval context.\n\n**Input.** columnCount and headerRows are positive integers up to 512 and 20 respectively. headers contain {label, unit, rowStart, rowEnd, colStart, colEnd} using half-open zero-based spans. unit is an explicit unit string or null. cells contain unique {column, value} where value is source text. Unit inheritance requires consistent explicit units throughout the column.\n\n**Output.** Each source cell with its ordered header path, unique unit if established and column-specific coverage or unit errors. Hold means a referenced column has a header gap, overlapping spans or conflicting units.\n\n**Human decision.** The table extraction reviewer verifies span coordinates and units against the rendered table before accepting the context.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "5b0167af-10c3-53a3-b07c-3fcf851c536d",
+  "tags": []
+}

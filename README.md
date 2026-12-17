@@ -1,8 +1,13 @@
 # Yople.
 
+[Step-by-step procedures](https://yople.org/procedures) · [Calculation kits](https://yople.org/automations)
+
+Use the hosted procedures for a supervised walk-through and the catalog exercises to practice a decision. The kits cover individual calculations. Check the included sample results before connecting your own data.
+
+
 **Your people. Human or otherwise.**
 
-An open library of **1009 workflows, 51 roles, 17 operating procedures and 1021 scenarios** across **32 departments**. Pick a task, see who owns each step, check what should stop the work and try a fictional case before giving it to a team. Use one file, keep a complete offline copy or connect an AI client.
+An open library of **1375 workflows, 51 roles, 17 operating procedures and 1387 scenarios** across **32 departments**. Pick a task, see who owns each step, check what should stop the work and try a fictional case before giving it to a team. Use one file, keep a complete offline copy or connect an AI client.
 
 [Browse Yople](https://yople.org/) · [Documentation](https://docs.yople.org/) · [Public API](https://api.yople.org/) · [Download ZIP](https://yople.org/yople.zip) · [API & MCP](https://yople.org/agents) · [Source and credits](ATTRIBUTION.md)
 
@@ -15,6 +20,12 @@ For an assistant, install the [Yople agent plugin](https://yople.org/yople-agent
 Try asking your assistant to find the Harvest Network graph, identify the first parallel steps, name the expected evidence and stop before the first review. No installation is needed for clients that can read the [public library](https://yople.org/library.json). The [ten pilot workflows](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/pilot.md) include paired synthetic checks.
 
 The [second practice collection](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/practice.md) adds ten exercises with 22 reproducible outcomes. Try [identifier loss](https://yople.org/workflows/identifier-roundtrip-loss). Compare the [fictional records](https://yople.org/practice/identifier-roundtrip-loss.json) before and after a spreadsheet import. Can you find the two distinct identifiers that now look identical?
+
+For a longer project, open the [30 multi-stage workflows](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/longform.md) or filter by 20, 30 or 40 steps in the directory. Each project gives separate teams work they can do in parallel before an independent review.
+
+The [AI workshop](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/workshop.md) adds 144 exercises. Recount a panel decision, test an allocation, repair a score or animation, check a graph inference or replay an event queue. Each case fits on paper.
+
+The [AI studio exercises](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/studio.md) add 192 decisions in interface accessibility, charts, maps, archival description, service support and project delivery. Compare a proposed action with the original material, record a finding and ask a second reviewer to check it.
 
 The [AI field guide](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/fieldguide.md) adds 192 tasks in spreadsheet review, software maintenance, localization, teaching, research and logistics. Each has a fictional case, a stopping condition and a separate answer with a limit on what the result establishes.
 

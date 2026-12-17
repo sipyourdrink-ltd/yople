@@ -232,8 +232,10 @@ def _weights(slug: str, entry: dict) -> dict[str, float]:
         # Use the very same verified card bytes as other searchable fields.
         # Keep the public get_workflow projection free of search metadata.
         topics = detail.get("search_topics") or ()
+        # Curated aliases for these five cards act as alternate titles. Use
+        # the title weight so a common word in a step cannot drown them out.
         for term in _terms(" ".join(topics)) - LEGACY_RU_STOP:
-            weights[term] = max(weights.get(term, 0.0), 1.0)
+            weights[term] = max(weights.get(term, 0.0), 1.8)
     return weights
 
 

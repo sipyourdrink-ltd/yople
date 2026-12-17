@@ -142,4 +142,4 @@ verification. No endorsement is implied.
 
 ## Applied AI and agent governance
 
-The cases, local decision rules and answer keys in the AI field guide, applied AI and agent governance collections are original fictional Yople exercises under Apache-2.0. Links in the governance cards identify technical background. Referenced standards remain subject to their own notices. No standards text, third-party code, recordings or transcripts are included in these exercises.
+The cases, local decision rules and answer keys in the multi-stage projects, AI workshop, AI studio, AI field guide, applied AI and agent governance collections are original fictional Yople exercises under Apache-2.0. Links in the governance cards identify technical background. Referenced standards remain subject to their own notices. No standards text, third-party code, recordings or transcripts are included in these exercises.

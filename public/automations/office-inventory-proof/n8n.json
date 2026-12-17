@@ -1,0 +1,118 @@
+{
+  "id": "3594c137ce5706ce",
+  "name": "Yople | Check artifact inventory pagination",
+  "active": false,
+  "nodes": [
+    {
+      "id": "ebfd4871-66be-5cc2-8eb5-07927c161a06",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "169919f5-a77a-5a64-b6ce-221f1347b2ac",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"source\":\"docs\",\"scope\":\"release\",\"snapshot\":\"s41\",\"first\":\"first\",\"pages\":[{\"token\":\"first\",\"next\":\"p2\",\"source\":\"docs\",\"scope\":\"release\",\"snapshot\":\"s41\",\"artifacts\":[\"r7\"]},{\"token\":\"p2\",\"next\":null,\"source\":\"docs\",\"scope\":\"release\",\"snapshot\":\"s41\",\"artifacts\":[\"r9\"]}]}},{\"json\":{\"source\":\"docs\",\"scope\":\"release\",\"snapshot\":\"s41\",\"first\":\"first\",\"pages\":[{\"token\":\"first\",\"next\":\"p2\",\"source\":\"docs\",\"scope\":\"release\",\"snapshot\":\"s41\",\"artifacts\":[\"r7\"]}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "9d9c2968-919b-5e19-85b1-9eb420185fb2",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "5a3e3336-5aef-547a-b3ae-a50efc277736",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst id = v => typeof v==='string' && v.trim().length>0;\n    if (!x || ![x.first,x.source,x.scope,x.snapshot].every(id) || !Array.isArray(x.pages)) throw Error('Invalid inventory receipt');\n    const pages = new Map(), duplicateTokens = new Set();\n    for (const page of x.pages) {\n      if (!page || ![page.token,page.source,page.scope,page.snapshot].every(id) ||\n          (page.next!==null && !id(page.next)) || !Array.isArray(page.artifacts) ||\n          !page.artifacts.every(id)) throw Error('Invalid saved page');\n      if (pages.has(page.token)) duplicateTokens.add(page.token);\n      else pages.set(page.token,page);\n    }\n    const visited = new Set(), keys = new Set(), duplicateArtifacts = new Set(), issues = [];\n    for (const token of duplicateTokens) issues.push({issue:'duplicate page',token});\n    let next = x.first;\n    while (next!==null) {\n      if (visited.has(next)) { issues.push({issue:'cursor cycle',token:next}); break; }\n      const page = pages.get(next);\n      if (!page) { issues.push({issue:'missing page',token:next}); break; }\n      visited.add(next);\n      if (page.snapshot!==x.snapshot || page.source!==x.source || page.scope!==x.scope) {\n        issues.push({issue:'scope or snapshot drift',token:next});\n      }\n      for (const key of page.artifacts) {\n        if (keys.has(key)) duplicateArtifacts.add(key);\n        keys.add(key);\n      }\n      next=page.next;\n    }\n    const unlinked = [...pages.keys()].filter(token=>!visited.has(token));\n    return {route:issues.length || unlinked.length || duplicateArtifacts.size ? 'hold' : 'review',\n      details:{visited:[...visited],observedUniqueArtifacts:keys.size,duplicateArtifacts:[...duplicateArtifacts],unlinked,issues}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"office-inventory-proof\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"office-inventory-proof\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "9eb1b5f3-d70a-5138-87ef-e025b17fb1ac",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Check artifact inventory pagination\nA bounded collection has ended and supplies all locally saved pages for one declared repository and scope.\n\n**Input.** source, scope and snapshot are nonempty strings. first is the first page token (use a stable locally assigned ID for the initial request). pages contains {token,next,source,scope,snapshot,artifacts}; next is null for a documented terminal response and artifacts is an array of stable artifact ID strings.\n\n**Output.** Reached tokens, visited distinct artifact count on complete chains and evidence of an incomplete or inconsistent collection.\n\n**Human decision.** The records owner resolves scope gaps and decides whether a dated review may proceed.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "f60edc71-1f44-5810-96a5-27b5c07d419a",
+  "tags": []
+}

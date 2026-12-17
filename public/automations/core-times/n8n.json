@@ -1,0 +1,118 @@
+{
+  "id": "7361f197e229cbdc",
+  "name": "Yople | Find backward stop times",
+  "active": false,
+  "nodes": [
+    {
+      "id": "50386bc3-cb1d-5e24-a018-6c1e18b87513",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "9a53478f-67ea-5295-b38c-b3b45c2fca5c",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"calls\":[{\"seq\":1,\"row\":51,\"required\":true,\"arrival\":\"23:55:00\",\"departure\":\"23:55:30\"},{\"seq\":2,\"row\":52,\"required\":false,\"arrival\":null,\"departure\":null},{\"seq\":3,\"row\":53,\"required\":true,\"arrival\":\"24:10:00\",\"departure\":\"24:10:20\"}]}},{\"json\":{\"calls\":[{\"seq\":1,\"row\":51,\"required\":true,\"arrival\":\"23:55:00\",\"departure\":\"23:55:30\"},{\"seq\":2,\"row\":52,\"required\":false,\"arrival\":null,\"departure\":null},{\"seq\":3,\"row\":53,\"required\":true,\"arrival\":\"00:10:00\",\"departure\":\"00:10:20\"}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "24f5b18b-7429-5dda-b6f2-34208a25153f",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "6e74ec6e-5a00-57a2-874a-93eef985867f",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nif (!x || !Array.isArray(x.calls) || !x.calls.length) throw Error(\"Stop calls required\");\nconst read = value => {\n  if (value === null) return null;\n  if (typeof value !== \"string\" || !/^\\d{1,3}:[0-5]\\d:[0-5]\\d$/.test(value)) throw Error(\"Invalid service time\");\n  const [h,m,s] = value.split(\":\").map(Number);\n  return h*3600+m*60+s;\n};\nconst rows = x.calls.map((c, index) => {\n  if (!c || !Number.isSafeInteger(c.seq) || c.seq < 0 || !Number.isSafeInteger(c.row) || c.row < 1 || typeof c.required !== \"boolean\") throw Error(\"Invalid call\");\n  return {seq:c.seq,row:c.row,required:c.required,a:read(c.arrival),d:read(c.departure),index};\n}).sort((a,b)=>a.seq-b.seq);\nconst issues = [], untimedRows = rows.filter(c=>c.a===null || c.d===null).map(c=>c.row);\nfor (let i=1;i<rows.length;i++) if (rows[i-1].seq === rows[i].seq) issues.push({rows:[rows[i-1].row,rows[i].row],reason:\"duplicate sequence\"});\nif (issues.length) return {route:\"hold\",details:{issues,untimedRows}};\nlet previous = null, comparisons = 0;\nfor (let i=0;i<rows.length;i++) {\n  const c = rows[i];\n  if (c.required && (c.a === null || c.d === null)) issues.push({rows:[c.row],reason:\"required time missing\"});\n  if (c.a !== null && c.d !== null) comparisons++;\n  if (previous && c.a !== null) comparisons++;\n  if (c.a !== null && c.d !== null && c.d < c.a) issues.push({rows:[c.row],negativeSeconds:c.d-c.a,reason:\"negative dwell\"});\n  if (previous && c.a !== null && c.a < previous.d) issues.push({rows:[previous.row,c.row],intermediateCalls:i-previous.position-1,negativeSeconds:c.a-previous.d,reason:\"backward span\"});\n  if (c.d !== null) previous = {row:c.row,d:c.d,position:i};\n}\nif (!comparisons) issues.push({reason:\"no comparable stop times\"});\nreturn {route:issues.length ? \"hold\" : \"review\",details:{issues,untimedRows}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"core-times\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"core-times\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "072cf3d6-be1f-53fd-affe-0493af8044d9",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Find backward stop times\nOne proposed GTFS trip is supplied as a complete stop-time slice with documented timepoints.\n\n**Input.** calls is a nonempty array of {seq,row,required,arrival,departure}; seq is a nonnegative integer, row is a positive source line number, required is boolean, and times are null or H:MM:SS to HHH:MM:SS elapsed in the service day.\n\n**Output.** Returns source lines for duplicates, missing required times, negative dwells and backward spans; preserves untimed rows and sequence gaps.\n\n**Human decision.** The schedule owner decides the true times and approves any corrected edition.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "d67f8698-430f-5f00-8a61-0fc091199c64",
+  "tags": []
+}

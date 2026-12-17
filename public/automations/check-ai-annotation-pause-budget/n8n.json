@@ -1,0 +1,118 @@
+{
+  "id": "829fba71de27ade0",
+  "name": "Yople | Budget annotation after downtime",
+  "active": false,
+  "nodes": [
+    {
+      "id": "8dd73cef-ced6-537e-b540-57333b6f8413",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "b69d36cd-bf4a-557d-b551-ff77fd7e546e",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"staff\":[[0,120]],\"downtime\":[[20,50],[40,65]],\"firstMinutes\":10,\"repeatMinutes\":5,\"requiredRepeats\":5,\"targetFirst\":5}},{\"json\":{\"staff\":[[0,120]],\"downtime\":[[20,50],[40,80]],\"firstMinutes\":10,\"repeatMinutes\":5,\"requiredRepeats\":5,\"targetFirst\":5}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "4ef95e4c-aba0-541c-a9d1-afdf2169f057",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "09c7e7ac-b6b7-501c-b845-94a4a4962f00",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst whole=n=>Number.isSafeInteger(n)&&n>=0&&n<=1e10;\nconst slot=p=>Array.isArray(p)&&p.length===2&&p.every(whole)&&p[1]>p[0];\nif (!x || !Array.isArray(x.staff) || !x.staff.length || !Array.isArray(x.downtime) || !x.downtime.every(slot) ||\n    ![x.firstMinutes,x.repeatMinutes,x.requiredRepeats,x.targetFirst].every(whole) || !x.firstMinutes || !x.repeatMinutes) throw Error(\"Invalid capacity packet\");\nconst union=[];\nfor (const [a,b] of [...x.downtime].sort((a,b)=>a[0]-b[0])) {\n  const last=union.at(-1);\n  if (last && a<=last[1]) last[1]=Math.max(last[1],b);\n  else union.push([a,b]);\n}\nlet staffed=0,downtime=0,last=-1;\nfor (const p of x.staff) {\n  if (!slot(p) || p[0]<last) throw Error(\"Invalid staffed intervals\");\n  last=p[1];staffed+=p[1]-p[0];\n  for (const [a,b] of union) downtime+=Math.max(0,Math.min(b,p[1])-Math.max(a,p[0]));\n}\nconst active=staffed-downtime, requestedRepeatMinutes=x.requiredRepeats*x.repeatMinutes;\nif (!Number.isSafeInteger(requestedRepeatMinutes)) throw Error(\"Unsafe repeat minute total\");\nconst feasibleRepeats=Math.min(x.requiredRepeats,Math.floor(active/x.repeatMinutes));\nconst firstCapacity=Math.floor((active-feasibleRepeats*x.repeatMinutes)/x.firstMinutes);\nreturn {route:feasibleRepeats<x.requiredRepeats||firstCapacity<x.targetFirst?\"hold\":\"review\",\n  details:{staffedMinutes:staffed,downtimeMinutes:downtime,activeMinutes:active,requestedRepeatMinutes,feasibleRepeats,firstCapacity}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-annotation-pause-budget\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-annotation-pause-budget\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "0ae2c5fc-d852-55dc-8dd1-6371dc62dee4",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Budget annotation after downtime\nOne annotation lane has approved staffed intervals, recorded unavailable intervals and a repeat-review target.\n\n**Input.** staff and downtime are arrays of integer minute pairs [start,end] on the same absolute timeline. Staff intervals are disjoint and sorted; downtime can overlap. firstMinutes and repeatMinutes are positive integer minutes per task. requiredRepeats and targetFirst are nonnegative integer item counts.\n\n**Output.** Unioned downtime within staffed minutes, net staffed minutes, repeat reservation and feasible first pass count. Hold if either required repeats or first-pass target cannot fit under the supplied durations.\n\n**Human decision.** The labeling coordinator verifies the lane is measured in person-minutes and confirms typical first and repeat durations before staffing.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "8b19754c-7899-535d-bb8c-71800424847b",
+  "tags": []
+}

@@ -1,0 +1,118 @@
+{
+  "id": "1ed56844066f86bf",
+  "name": "Yople | Find role refresher coverage gaps",
+  "active": false,
+  "nodes": [
+    {
+      "id": "22d5067b-adcb-5282-8457-d35f12311d8c",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "7b5335a1-6c06-5bf3-b48b-981eca6d6bb4",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"required\":[{\"role\":\"Catalog editor\",\"duty\":\"Citation review\",\"edition\":\"v3\",\"assignments\":8}],\"completions\":[{\"role\":\"Catalog editor\",\"duty\":\"Citation review\",\"edition\":\"v3\",\"complete\":8}]}},{\"json\":{\"required\":[{\"role\":\"Catalog editor\",\"duty\":\"Citation review\",\"edition\":\"v3\",\"assignments\":8}],\"completions\":[{\"role\":\"Catalog editor\",\"duty\":\"Citation review\",\"edition\":\"v2\",\"complete\":8},{\"role\":\"Catalog editor\",\"duty\":\"Citation review\",\"edition\":\"v3\",\"complete\":6}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "08c3163f-ac10-5fa8-8cc0-e965980a17cf",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "23f3d800-763e-5054-8ce8-125a3c16804f",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst id=v=>typeof v===\"string\"&&v.trim();\nconst nat=n=>Number.isSafeInteger(n)&&n>=0;\nconst scope=r=>JSON.stringify([r.role,r.duty]);\nconst key=r=>JSON.stringify([r.role,r.duty,r.edition]);\nif (!x || !Array.isArray(x.required) || !x.required.length || !Array.isArray(x.completions)) throw Error(\"Invalid training snapshot\");\nconst source=new Map(), scopes=new Set(), rows=[], issues=[];\nfor (const c of x.completions) {\n  if (!c || ![c.role,c.duty,c.edition].every(id) || !nat(c.complete) || source.has(key(c))) throw Error(\"Invalid aggregate completion\");\n  source.set(key(c),c.complete);\n}\nfor (const r of x.required) {\n  if (!r || ![r.role,r.duty,r.edition].every(id) || !nat(r.assignments) || scopes.has(scope(r))) throw Error(\"Invalid role-duty requirement\");\n  scopes.add(scope(r));\n  const complete=source.get(key(r))||0;\n  const difference=r.assignments-complete;\n  rows.push({...r,complete,missing:Math.max(0,difference),excess:Math.max(0,-difference)});\n  if (difference) issues.push({role:r.role,duty:r.duty,edition:r.edition,reason:difference>0?\"required edition outstanding\":\"completion base exceeds assignments\"});\n}\nreturn {route:issues.length?\"hold\":\"review\",details:{rows,issues}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-policy-training-transfer\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-policy-training-transfer\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "afb9aeaa-0485-52ed-824a-e82dfd340ed8",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Find role refresher coverage gaps\nOne rollout packet supplies approved role-duty edition requirements and aggregate validated completion counts.\n\n**Input.** required is a nonempty array of unique {role,duty,edition,assignments}; completions is an array of unique {role,duty,edition,complete}. IDs are nonempty role, course-scope and edition labels. Counts are nonnegative whole assignments deduplicated and validated by the coordinator. Do not include individual records.\n\n**Output.** Required-versus-covered assignments per role and duty using the exact edition, plus the gap. Hold if the active edition is missing coverage or completions exceed the applicable assignments.\n\n**Human decision.** The learning coordinator verifies the approved edition mapping and confirms that aggregate completions include only current assignments eligible for credit.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "0f259472-328a-5d94-8bcf-88cc5d3f6a39",
+  "tags": []
+}

@@ -1,0 +1,118 @@
+{
+  "id": "b772004e6a00fbb1",
+  "name": "Yople | Reconcile parsed PCM payload bytes with decoded frames",
+  "active": false,
+  "nodes": [
+    {
+      "id": "060c1e04-e683-5c43-9454-dad0f634569f",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "e079af05-9132-5677-83c4-4a2cfd9ba62d",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"codec\":\"integer-pcm\",\"channels\":2,\"storedBits\":24,\"headerBlockAlign\":6,\"payloadBytes\":6000,\"decodedFrames\":1000}},{\"json\":{\"codec\":\"integer-pcm\",\"channels\":2,\"storedBits\":24,\"headerBlockAlign\":6,\"payloadBytes\":6002,\"decodedFrames\":1000}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "5a3bf812-df1d-54e9-a219-bb7dcf2f41a3",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "206326ce-5a3e-5e1c-8d6f-af4ede6f7a91",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst n = v => Number.isSafeInteger(v) && v >= 0;\nif (!x || x.codec !== \"integer-pcm\" || !n(x.channels) || !x.channels || x.channels > 64 ||\n    ![8,16,24,32].includes(x.storedBits) ||\n    ![x.headerBlockAlign,x.payloadBytes,x.decodedFrames].every(n) || !x.headerBlockAlign)\n  throw Error(\"Unsupported PCM packet\");\nconst expectedBlockAlign = x.channels*x.storedBits/8;\nconst expectedPayloadBytes = expectedBlockAlign*x.decodedFrames;\nif (!Number.isSafeInteger(expectedPayloadBytes)) throw Error(\"Unsafe decoded byte count\");\nconst blockAlignMismatch = x.headerBlockAlign !== expectedBlockAlign;\nconst differenceBytes = x.payloadBytes-expectedPayloadBytes;\nconst trailingBytes = x.payloadBytes%expectedBlockAlign;\nreturn {route:blockAlignMismatch || differenceBytes || trailingBytes ? \"hold\" : \"review\",\n  details:{expectedBlockAlign,headerBlockAlign:x.headerBlockAlign,blockAlignMismatch,\n    expectedPayloadBytes,observedPayloadBytes:x.payloadBytes,differenceBytes,trailingBytes}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-reconcile-pcm-file-payload-length\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-reconcile-pcm-file-payload-length\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "92ddba5f-b2ce-5449-a7dc-76495d5e8d1e",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Reconcile parsed PCM payload bytes with decoded frames\nAn ingest operator supplies the parsed audio data chunk size and independently decoded frame count for the same PCM asset.\n\n**Input.** codec is integer-pcm for packed, interleaved PCM only. channels is an integer 1–64. storedBits is 8, 16, 24 or 32 bits per stored sample. headerBlockAlign is positive bytes per frame. payloadBytes excludes headers, metadata and pad bytes. decodedFrames counts full multi-channel frames. Byte and frame values are nonnegative safe integers.\n\n**Output.** Returns exact expected block alignment, expected payload bytes, payload discrepancy and trailing partial-frame bytes. Holds a format or length mismatch.\n\n**Human decision.** The audio ingest editor checks that the parser and decoder used the same file and that the byte count excludes chunk padding.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "40dc7635-4b8f-5b00-adf2-d6d94a3599a2",
+  "tags": []
+}

@@ -1,0 +1,118 @@
+{
+  "id": "74bfc4443206dd10",
+  "name": "Yople | Reconcile outstanding replacement quantities",
+  "active": false,
+  "nodes": [
+    {
+      "id": "d2862598-8e5b-51c3-96c0-aaf39d2cf6fc",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "3c50b787-de8e-566d-a5f1-7c29f312113e",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"obligations\":[{\"item\":\"shelf-clip\",\"variant\":\"black\",\"unit\":\"ea\",\"quantity\":4}],\"remedies\":[{\"id\":\"r1\",\"item\":\"shelf-clip\",\"variant\":\"black\",\"unit\":\"ea\",\"quantity\":2,\"state\":\"confirmed\"},{\"id\":\"r1\",\"item\":\"shelf-clip\",\"variant\":\"black\",\"unit\":\"ea\",\"quantity\":2,\"state\":\"confirmed\"},{\"id\":\"r2\",\"item\":\"shelf-clip\",\"variant\":\"black\",\"unit\":\"ea\",\"quantity\":2,\"state\":\"confirmed\"}]}},{\"json\":{\"obligations\":[{\"item\":\"shelf-clip\",\"variant\":\"black\",\"unit\":\"ea\",\"quantity\":4}],\"remedies\":[{\"id\":\"r1\",\"item\":\"shelf-clip\",\"variant\":\"black\",\"unit\":\"ea\",\"quantity\":2,\"state\":\"confirmed\"},{\"id\":\"r1\",\"item\":\"shelf-clip\",\"variant\":\"black\",\"unit\":\"ea\",\"quantity\":2,\"state\":\"confirmed\"},{\"id\":\"r2\",\"item\":\"shelf-clip\",\"variant\":\"black\",\"unit\":\"ea\",\"quantity\":2,\"state\":\"pending\"}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "013e9dfe-343d-51a6-a461-0dfe3703ccd3",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "0fe2a95c-bad9-528e-a2dc-47121e4f31cb",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst text=v=>typeof v===\"string\"&&v.trim();\nconst qty=n=>Number.isSafeInteger(n)&&n>0&&n<=1e9;\nconst key=r=>JSON.stringify([r.item,r.variant,r.unit]);\nif (!x || !Array.isArray(x.obligations) || !x.obligations.length || !Array.isArray(x.remedies)) throw Error(\"Invalid remedy packet\");\nconst expected=new Map(), receipts=new Map(), conflicts=new Set(), issues=[];\nlet duplicates=0;\nfor (const o of x.obligations) {\n  if (!o || ![o.item,o.variant,o.unit].every(text) || !qty(o.quantity) || expected.has(key(o))) throw Error(\"Invalid obligation\");\n  expected.set(key(o),{...o,confirmed:0});\n}\nfor (const r of x.remedies) {\n  if (!r || ![r.id,r.item,r.variant,r.unit].every(text) || !qty(r.quantity) || ![\"confirmed\",\"pending\",\"failed\"].includes(r.state)) throw Error(\"Invalid remedy receipt\");\n  const prior=receipts.get(r.id);\n  if (!prior) receipts.set(r.id,r);\n  else if (key(prior)===key(r)&&prior.state===r.state&&prior.quantity===r.quantity) duplicates++;\n  else conflicts.add(r.id);\n}\nfor (const id of conflicts) issues.push({id,reason:\"conflicting copies of one remedy\"});\nfor (const [id,r] of receipts) {\n  if (conflicts.has(id)||r.state!==\"confirmed\") continue;\n  const line=expected.get(key(r));\n  if (!line) issues.push({id,reason:\"confirmed remedy has no matching obligation\"});\n  else {\n    line.confirmed+=r.quantity;\n    if (!Number.isSafeInteger(line.confirmed)) throw Error(\"Unsafe remedy total\");\n  }\n}\nconst lines=[...expected.values()].map(l=>({...l,outstanding:Math.max(0,l.quantity-l.confirmed),excess:Math.max(0,l.confirmed-l.quantity)}));\nreturn {route:issues.length||lines.some(l=>l.outstanding||l.excess)?\"hold\":\"review\",details:{lines,duplicates,issues}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-service-quantity-correction\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-service-quantity-correction\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "760394aa-64f4-5ffb-9f21-9bbd1afe4860",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Reconcile outstanding replacement quantities\nOne replacement case supplies agreed item quantities and a list of captured remedy outcomes.\n\n**Input.** obligations contains unique {item,variant,unit,quantity}, where identifiers and unit are nonempty strings and quantities are positive whole common units. remedies is an array of {id,item,variant,unit,quantity,state}; states are confirmed, pending or failed. IDs refer to individual immutable remedy lines. Repeated identical receipts are the same event.\n\n**Output.** Confirmed quantities and outstanding balances for each exact variant, alongside duplicate counts and conflicting or unplanned remedies. Hold outstanding, excess, conflicting or unmapped amounts.\n\n**Human decision.** The replacement desk reviewer verifies the approved quantities and independent fulfillment evidence for each confirmed remedy before closing the case.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "62921492-7350-58ba-81bf-91984e63f395",
+  "tags": []
+}

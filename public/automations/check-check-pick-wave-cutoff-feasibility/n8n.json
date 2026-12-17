@@ -1,0 +1,118 @@
+{
+  "id": "101254f4518b865f",
+  "name": "Yople | Back-schedule a carrier pick wave",
+  "active": false,
+  "nodes": [
+    {
+      "id": "4ac3f08d-e01b-540d-ac93-3d1f9b01ffd3",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "aec62afd-4286-580f-a6ea-f6aeacab527e",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"earliest\":585,\"cutoff\":670,\"stages\":[{\"id\":\"picking\",\"minutes\":35,\"windows\":[[570,650]]},{\"id\":\"checking\",\"minutes\":10,\"windows\":[[620,655]]},{\"id\":\"packing\",\"minutes\":20,\"windows\":[[630,665]]},{\"id\":\"handoff\",\"minutes\":5,\"windows\":[[650,690]]}]}},{\"json\":{\"earliest\":585,\"cutoff\":670,\"stages\":[{\"id\":\"picking\",\"minutes\":35,\"windows\":[[570,650]]},{\"id\":\"checking\",\"minutes\":10,\"windows\":[[620,655]]},{\"id\":\"packing\",\"minutes\":20,\"windows\":[[650,675]]},{\"id\":\"handoff\",\"minutes\":5,\"windows\":[[650,690]]}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "683a24d2-0cbf-5925-8fdf-2e678d878746",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "699b8ac1-ebb6-56b8-917e-048c64a25d2e",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst t=v=>Number.isSafeInteger(v)&&v>=0&&v<=1e10;\nconst order=[\"picking\",\"checking\",\"packing\",\"handoff\"];\nif (!x || ![x.earliest,x.cutoff].every(t) || !Array.isArray(x.stages) || x.stages.length!==4) throw Error(\"Invalid wave packet\");\nfor (let i=0;i<4;i++) {\n  const s=x.stages[i];\n  if (!s || s.id!==order[i] || !t(s.minutes) || !s.minutes || !Array.isArray(s.windows)) throw Error(\"Invalid phase\");\n  let end=-1;\n  for (const w of s.windows) {\n    if (!Array.isArray(w) || w.length!==2 || !w.every(t) || w[0]<end || w[1]<=w[0]) throw Error(\"Invalid work window\");\n    end=w[1];\n  }\n}\nlet time=x.earliest, forward=[], failedPhase=null;\nfor (const s of x.stages) {\n  const w=s.windows.find(([start,end])=>Math.max(start,time)+s.minutes<=end);\n  if (!w) {failedPhase=s.id;break;}\n  const start=Math.max(time,w[0]);\n  time=start+s.minutes;\n  forward.push({phase:s.id,start,end:time});\n}\nlet limit=x.cutoff, backward=[], cutoffFeasible=true;\nfor (let i=x.stages.length-1;i>=0;i--) {\n  const s=x.stages[i];\n  const w=[...s.windows].reverse().find(([start,end])=>Math.min(limit,end)-s.minutes>=start);\n  if (!w) {cutoffFeasible=false;break;}\n  const end=Math.min(limit,w[1]);\n  limit=end-s.minutes;\n  backward.unshift({phase:s.id,start:limit,end});\n}\nconst handoff=failedPhase===null ? time : null;\nreturn {route:handoff!==null && handoff<=x.cutoff?\"review\":\"hold\",details:{earliestHandoff:handoff,\n  minutesBeyond:handoff===null?null:Math.max(0,handoff-x.cutoff),latestWaveStart:cutoffFeasible?limit:null,failedPhase,forward,backward:cutoffFeasible?backward:[]}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-check-pick-wave-cutoff-feasibility\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-check-pick-wave-cutoff-feasibility\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "d9bc457c-e128-5fd5-9107-d19c0c62d759",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Back-schedule a carrier pick wave\nOne proposed pick wave supplies its carrier cutoff and confirmed work windows for sequential picking, checking, packing and handoff.\n\n**Input.** earliest and cutoff are nonnegative integer minutes on one timeline. stages contains exactly picking, checking, packing and handoff in that order, each as {id,minutes,windows}; minutes is a positive nonpreemptive duration and windows is a chronological list of disjoint [start,end] half-open staffed intervals.\n\n**Output.** Returns latest feasible pick start and earliest attainable handoff with its minute shortfall, where supported. Hold if the earliest start cannot complete by cutoff or a required stage lacks a feasible window.\n\n**Human decision.** The dispatch lead verifies non-overlapping phase assumptions, the reserved packing slot and the carrier's actual cutoff before releasing work.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "c344dc20-0a0f-597f-8359-b59bcbcb3e48",
+  "tags": []
+}

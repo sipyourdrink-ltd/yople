@@ -1,0 +1,118 @@
+{
+  "id": "3cb62bf5ad6de1a8",
+  "name": "Yople | Flag deliveries that reverted to an obsolete revision",
+  "active": false,
+  "nodes": [
+    {
+      "id": "66b20315-6860-54b5-a562-a92428a97c4e",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "27b45de6-0db3-5841-beb7-a0ce412e2a2d",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"cutoff\":600,\"revisions\":[{\"id\":\"v1\",\"effectiveMinute\":400},{\"id\":\"v2\",\"effectiveMinute\":500}],\"stations\":[\"North\"],\"events\":[{\"id\":\"s2\",\"kind\":\"delivered\",\"station\":\"North\",\"revision\":\"v2\",\"minute\":510},{\"id\":\"a2\",\"kind\":\"ack\",\"station\":\"North\",\"revision\":\"v2\",\"minute\":520,\"deliveryId\":\"s2\"}]}},{\"json\":{\"cutoff\":600,\"revisions\":[{\"id\":\"v1\",\"effectiveMinute\":400},{\"id\":\"v2\",\"effectiveMinute\":500}],\"stations\":[\"North\"],\"events\":[{\"id\":\"s2\",\"kind\":\"delivered\",\"station\":\"North\",\"revision\":\"v2\",\"minute\":510},{\"id\":\"a2\",\"kind\":\"ack\",\"station\":\"North\",\"revision\":\"v2\",\"minute\":520,\"deliveryId\":\"s2\"},{\"id\":\"s1\",\"kind\":\"delivered\",\"station\":\"North\",\"revision\":\"v1\",\"minute\":550}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "756279a0-7610-591b-9174-2cd05943b8ec",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "941ebee4-407e-5870-8de1-33e0cb39be96",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst key=s=>typeof s===\"string\" && s.trim().length>0;\nconst time=t=>Number.isSafeInteger(t) && t>=0;\nif (!x || !time(x.cutoff) || !Array.isArray(x.revisions) || !x.revisions.length || !Array.isArray(x.stations) || !x.stations.length || !Array.isArray(x.events)) throw Error(\"Revision, station and cutoff ledgers required\");\nconst revisions=new Map(), stations=new Map(), seen=new Set(), deliveries=new Map(), regressions=[];\nlet lastEffective=-1, active=null;\nfor (const [rank,r] of x.revisions.entries()) {\n  if (!r || !key(r.id) || revisions.has(r.id) || !time(r.effectiveMinute) || r.effectiveMinute<=lastEffective) throw Error(\"Invalid revision schedule\");\n  lastEffective=r.effectiveMinute;\n  revisions.set(r.id,{...r,rank});\n  if (r.effectiveMinute<=x.cutoff) active=r.id;\n}\nfor (const station of x.stations) {\n  if (!key(station) || stations.has(station)) throw Error(\"Invalid or duplicate station\");\n  stations.set(station,{ackRank:-1,ackRevision:null,activeDelivered:false});\n}\nlet lastMinute=-1;\nfor (const e of x.events) {\n  if (!e || !key(e.id) || seen.has(e.id) || ![\"delivered\",\"ack\"].includes(e.kind) || !stations.has(e.station) || !revisions.has(e.revision) || !time(e.minute) || e.minute<lastMinute || e.minute>x.cutoff) throw Error(\"Invalid or unordered distribution record\");\n  lastMinute=e.minute;\n  seen.add(e.id);\n  const station=stations.get(e.station), revision=revisions.get(e.revision);\n  if (e.kind===\"delivered\") {\n    deliveries.set(e.id,e);\n    if (revision.rank<station.ackRank) regressions.push({id:e.id,station:e.station,obsolete:e.revision,previouslyAcknowledged:station.ackRevision});\n    if (e.revision===active) station.activeDelivered=true;\n    continue;\n  }\n  const delivery=deliveries.get(e.deliveryId);\n  if (!delivery || delivery.station!==e.station || delivery.revision!==e.revision) throw Error(\"Acknowledgment does not match a prior delivery\");\n  if (e.minute>=revision.effectiveMinute && revision.rank>station.ackRank) {\n    station.ackRank=revision.rank;\n    station.ackRevision=e.revision;\n  }\n}\nconst unsent=[...stations].filter(([,v])=>!v.activeDelivered).map(([id])=>id);\nconst unacknowledged=[...stations].filter(([,v])=>v.ackRevision!==active).map(([id])=>id);\nreturn {route:!active || regressions.length || unsent.length || unacknowledged.length ? \"hold\" : \"review\",details:{active,regressions,unsent,unacknowledged}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-revision-distribution-recall\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-revision-distribution-recall\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "05081bcf-fc0f-597b-964f-8c9b54e5802e",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Flag deliveries that reverted to an obsolete revision\nA document controller freezes the revision schedule and ordered station delivery and acknowledgment ledger for one document.\n\n**Input.** cutoff is a nonnegative epoch minute; revisions contains unique id and strictly ascending effectiveMinute; stations contains unique required station IDs; events is in chronological ledger order. Each event is {id,kind,station,revision,minute} and an ack also has deliveryId pointing to a prior matching delivered event.\n\n**Output.** Old revisions delivered after newer effective acknowledgments, stations missing the active revision and stations lacking confirmed receipt. Hold on regressions or incomplete current distribution.\n\n**Human decision.** The document controller compares the affected station receipts with the approved effective revision and decides any recall or redelivery.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "2ddda29d-c9b6-54f1-881b-f29def499c97",
+  "tags": []
+}

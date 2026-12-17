@@ -1,0 +1,118 @@
+{
+  "id": "95a9fcbcf1883753",
+  "name": "Yople | Reconcile crate custody after pool changes",
+  "active": false,
+  "nodes": [
+    {
+      "id": "9c837aca-e498-560d-a02e-a77c1137d1b6",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "159984ae-84a3-5a68-9c13-490a4b002be1",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"opening\":[\"C-09\",\"C-10\",\"C-11\"],\"added\":[\"C-15\"],\"removed\":[\"C-11\"],\"closing\":[{\"id\":\"C-09\",\"status\":\"held\"},{\"id\":\"C-10\",\"status\":\"outstanding\"},{\"id\":\"C-15\",\"status\":\"cleared\"}]}},{\"json\":{\"opening\":[\"C-09\",\"C-10\",\"C-11\"],\"added\":[\"C-15\"],\"removed\":[\"C-11\"],\"closing\":[{\"id\":\"C-09\",\"status\":\"held\"},{\"id\":\"C-15\",\"status\":\"outstanding\"},{\"id\":\"C-15\",\"status\":\"cleared\"}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "e20d7c01-c969-532a-8ed4-4a3f7e2c0dbf",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "b4a7eb41-f5e4-5234-9d27-50c45662cbfb",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst valid = id => typeof id === \"string\" && id.length > 0 && id === id.trim();\nconst uniqueList = list => Array.isArray(list) && list.every(valid) && new Set(list).size === list.length;\nif (!x || ![x.opening, x.added, x.removed].every(uniqueList) || !Array.isArray(x.closing)) throw new Error(\"Invalid pool record\");\nconst expected = new Set(x.opening);\nfor (const id of x.added) {\n    if (expected.has(id)) throw new Error(\"Addition already in opening pool\");\n    expected.add(id);\n}\nfor (const id of x.removed) if (!expected.delete(id)) throw new Error(\"Removal is outside the pool\");\nconst observed = new Set();\nconst duplicate = new Set();\nconst unexpected = new Set();\nconst unavailable = new Set();\nfor (const row of x.closing) {\n    if (!row || !valid(row.id) || ![\"cleared\", \"held\", \"outstanding\"].includes(row.status)) throw new Error(\"Invalid custody record\");\n    if (observed.has(row.id)) duplicate.add(row.id);\n    observed.add(row.id);\n    if (!expected.has(row.id)) unexpected.add(row.id);\n    if (row.status !== \"cleared\") unavailable.add(row.id);\n}\nconst missing = [...expected].filter(id => !observed.has(id));\nreturn {route: missing.length || duplicate.size || unexpected.size ? \"hold\" : \"review\",\n    details: {expected: expected.size, reconciled: expected.size - missing.length, missing, duplicate: [...duplicate], unexpected: [...unexpected], unavailable: [...unavailable]}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"home-crate-pool\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"home-crate-pool\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "f65ad517-551f-5265-8382-86d45a427a2c",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Reconcile crate custody after pool changes\nA fair coordinator submits the opening crate IDs, approved pool changes and closing scans.\n\n**Input.** opening, added and removed are arrays of nonempty stable crate IDs. closing is an array of {id,status} where status is cleared, held or outstanding. Each opening or change list has unique IDs, and additions must be new IDs. An approved removal can follow an addition. Closing duplicates represent a custody conflict.\n\n**Output.** Expected and reconciled unique counts, missing IDs, unexpected IDs, duplicate closing IDs and unavailable IDs to be checked by the coordinator.\n\n**Human decision.** The coordinator releases complete crates after a physical check and agrees any reduced booth service with the organizer.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "6a05d768-92f1-51bc-bebc-6bd1b209eac5",
+  "tags": []
+}

@@ -1,0 +1,118 @@
+{
+  "id": "3c15b793f8f5e18d",
+  "name": "Yople | Find overlapping staging positions shortfall",
+  "active": false,
+  "nodes": [
+    {
+      "id": "35c6e105-18ca-537f-b759-761f71f1563f",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "fa62cdc0-ac75-5d63-8e88-782196f91080",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"bay\":\"dock-west\",\"capacity\":10,\"waves\":[{\"id\":\"AM\",\"start\":60,\"end\":90,\"positions\":6},{\"id\":\"PM\",\"start\":90,\"end\":120,\"positions\":5}]}},{\"json\":{\"bay\":\"dock-west\",\"capacity\":10,\"waves\":[{\"id\":\"AM\",\"start\":60,\"end\":100,\"positions\":6},{\"id\":\"PM\",\"start\":90,\"end\":120,\"positions\":5}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "0ffa5442-7f3e-574f-a985-7380d0c320be",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "d47588cc-5bb6-59ba-ac87-79054c583058",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst text=v=>typeof v===\"string\" && v.trim();\nconst nat=n=>Number.isSafeInteger(n)&&n>=0&&n<=1e10;\nif (!x || !text(x.bay) || !nat(x.capacity) || !Array.isArray(x.waves) || !x.waves.length || x.waves.length>5000) throw Error(\"Invalid staging packet\");\nconst ids=new Set(), events=new Map();\nconst add=(minute,kind,w)=>{if(!events.has(minute))events.set(minute,{start:[],end:[]});events.get(minute)[kind].push(w);};\nfor (const w of x.waves) {\n  if (!w || !text(w.id) || ids.has(w.id) || ![w.start,w.end,w.positions].every(nat) || !w.positions || w.end<=w.start) throw Error(\"Invalid wave\");\n  ids.add(w.id);add(w.start,\"start\",w);add(w.end,\"end\",w);\n}\nconst times=[...events.keys()].sort((a,b)=>a-b), active=new Set(), overload=[];\nlet used=0,peak=0;\nfor (let i=0;i+1<times.length;i++) {\n  const t=times[i], event=events.get(t);\n  for (const w of event.end) {used-=w.positions;active.delete(w.id);}\n  for (const w of event.start) {used+=w.positions;active.add(w.id);}\n  peak=Math.max(peak,used);\n  if (used>x.capacity) overload.push({start:t,end:times[i+1],positions:used,short:used-x.capacity,waves:[...active]});\n}\nreturn {route:overload.length?\"hold\":\"review\",details:{bay:x.bay,peak,maximumShort:Math.max(0,peak-x.capacity),first:overload.at(0)||null,overload}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-check-dock-wave-staging-positions\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-check-dock-wave-staging-positions\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "d292687e-ac9b-50b6-b3be-a76f6b680e0b",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Find overlapping staging positions shortfall\nOne warehouse dock plan supplies fixed staging windows and position demand for each wave using a specific bay.\n\n**Input.** bay is a nonempty identifier and capacity is a nonnegative whole number of usable positions. waves is a nonempty array of {id,start,end,positions}, IDs unique, positions positive whole counts and endpoints nonnegative integer minutes on one shared timeline. Windows are half-open.\n\n**Output.** Peak occupied positions, first overloaded interval and active waves in each interval exceeding capacity. Hold whenever concurrent demand exceeds available positions.\n\n**Human decision.** The warehouse lead verifies the usable capacity and that each wave's start and end cover actual physical staging before changing sequence.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "8c6a33fa-bf87-57b8-8dcc-9ccc452959fc",
+  "tags": []
+}

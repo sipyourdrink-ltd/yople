@@ -1,0 +1,118 @@
+{
+  "id": "ed4f951e11db190c",
+  "name": "Yople | Compare outcomes under a common difficulty mix",
+  "active": false,
+  "nodes": [
+    {
+      "id": "1c56fdd0-1559-56cf-9906-ea69a037c550",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "b5305014-06e8-58a9-a078-06167e7fc5fe",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"minimum\":10,\"strata\":[{\"id\":\"routine\",\"weight\":0.5,\"aTotal\":20,\"aCorrect\":18,\"bTotal\":90,\"bCorrect\":80},{\"id\":\"complex\",\"weight\":0.5,\"aTotal\":80,\"aCorrect\":48,\"bTotal\":10,\"bCorrect\":5}]}},{\"json\":{\"minimum\":10,\"strata\":[{\"id\":\"routine\",\"weight\":0.5,\"aTotal\":20,\"aCorrect\":18,\"bTotal\":90,\"bCorrect\":80},{\"id\":\"complex\",\"weight\":0.5,\"aTotal\":80,\"aCorrect\":48,\"bTotal\":2,\"bCorrect\":1}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "927a3749-866c-5f8e-9695-a29dc5a45670",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "7efddfb2-53c9-5a3f-a628-0ccff7a83e19",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst int=n=>Number.isSafeInteger(n) && n>=0 && n<=1e9;\nif (!x || !int(x.minimum) || !x.minimum || !Array.isArray(x.strata) || !x.strata.length) throw Error(\"Invalid comparison packet\");\nconst ids=new Set(), unsupported=[];\nlet weights=0,a=0,b=0,at=0,bt=0,ac=0,bc=0;\nfor (const s of x.strata) {\n  if (!s || typeof s.id!==\"string\" || !s.id.trim() || ids.has(s.id) || !Number.isFinite(s.weight) || s.weight<0 || s.weight>1 ||\n      ![s.aTotal,s.aCorrect,s.bTotal,s.bCorrect].every(int) || s.aCorrect>s.aTotal || s.bCorrect>s.bTotal) throw Error(\"Invalid stratum\");\n  ids.add(s.id);\n  weights+=s.weight;at+=s.aTotal;bt+=s.bTotal;ac+=s.aCorrect;bc+=s.bCorrect;\n  if (![at,bt,ac,bc].every(Number.isSafeInteger)) throw Error(\"Unsafe aggregate count\");\n  if (s.weight>0) {\n    if (s.aTotal<x.minimum || s.bTotal<x.minimum) unsupported.push({stratum:s.id,aTotal:s.aTotal,bTotal:s.bTotal});\n    else {a+=s.weight*s.aCorrect/s.aTotal;b+=s.weight*s.bCorrect/s.bTotal;}\n  }\n}\nif (Math.abs(weights-1)>1e-9) throw Error(\"Target shares must sum to one\");\nconst crudeA=at ? ac/at : null, crudeB=bt ? bc/bt : null;\nconst blocked=unsupported.length>0;\nconst direction=n=>Math.abs(n)<1e-12 ? 0 : Math.sign(n);\nreturn {route:blocked?\"hold\":\"review\",details:{crudeA,crudeB,standardA:blocked?null:a/weights,standardB:blocked?null:b/weights,\n  rankReversed:blocked?null:direction(crudeA-crudeB)*direction(a-b)===-1,unsupported}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-mix-standardized-gap\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-mix-standardized-gap\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "4594f911-b784-51bb-98eb-b9f18ade757c",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Compare outcomes under a common difficulty mix\nOne comparison supplies aggregate eligible outcome counts for both cohorts and a shared approved difficulty mix.\n\n**Input.** minimum is a positive integer eligible count per cohort in each weighted stratum. strata is a nonempty array of {id,weight,aTotal,aCorrect,bTotal,bCorrect}; share weights are nonnegative finite fractions summing to 1, counts whole eligible cases and correct outcomes. Weight zero explicitly excludes a stratum from standardization.\n\n**Output.** Returns crude and mix-standardized accuracy for A and B plus a ranking-reversal flag. Hold if a positively weighted stratum lacks required support and omit standardized rates.\n\n**Human decision.** The benchmark statistician verifies that both cohorts use the same outcome definition and that the target difficulty mix was fixed independently of results.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "08a08e4b-c690-5fb8-890a-b07add93c28b",
+  "tags": []
+}

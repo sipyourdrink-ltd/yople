@@ -1,0 +1,118 @@
+{
+  "id": "7bbf6ea5368ea862",
+  "name": "Yople | Rebuild passage heading paths",
+  "active": false,
+  "nodes": [
+    {
+      "id": "5087905f-9433-534f-b482-fe74ce5c3e47",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "c1bd1015-f7d9-5dbd-9696-08f277431842",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"rows\":[{\"id\":\"A\",\"kind\":\"heading\",\"level\":1},{\"id\":\"B\",\"kind\":\"heading\",\"level\":2},{\"id\":\"P1\",\"kind\":\"passage\"},{\"id\":\"C\",\"kind\":\"heading\",\"level\":1},{\"id\":\"P2\",\"kind\":\"passage\"}]}},{\"json\":{\"rows\":[{\"id\":\"A\",\"kind\":\"heading\",\"level\":1},{\"id\":\"C\",\"kind\":\"heading\",\"level\":3},{\"id\":\"P1\",\"kind\":\"passage\"}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "0ac09b9d-9351-5830-8847-86aa78517ae2",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "d7ffd2e2-1025-51fe-9457-f812b137dc74",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nif (!Array.isArray(x?.rows) || !x.rows.length || x.rows.length > 5000) throw Error(\"Ordered document rows required\");\nconst text = v => typeof v === \"string\" && v.trim();\nconst seen = new Set(), stack = new Map(), passages = [];\nfor (const row of x.rows) {\n  if (!row || !text(row.id) || seen.has(row.id) || ![\"heading\", \"passage\"].includes(row.kind)) throw Error(\"Invalid or reused document row ID\");\n  seen.add(row.id);\n  if (row.kind === \"heading\") {\n    if (!Number.isInteger(row.level) || row.level < 1 || row.level > 6) throw Error(\"Invalid heading level\");\n    for (const level of stack.keys()) if (level >= row.level) stack.delete(level);\n    stack.set(row.level, row.id);\n  } else {\n    const deepest = Math.max(1, ...stack.keys());\n    const headingIds = [], missingLevels = [];\n    for (let level = 1; level <= deepest; level++) {\n      if (stack.has(level)) headingIds.push(stack.get(level));\n      else missingLevels.push(level);\n    }\n    passages.push({ id: row.id, headingIds, missingLevels });\n  }\n}\nif (!passages.length) throw Error(\"No passages supplied\");\nreturn { route: passages.some(row => row.missingLevels.length) ? \"hold\" : \"review\", details: { passages } };\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-chunk-parent-heading\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-chunk-parent-heading\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "5ebdf397-b4a7-5c09-a282-0c79156a4f2f",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Rebuild passage heading paths\nA technical writer provides the ordered heading and passage rows from one document partition.\n\n**Input.** rows is an ordered nonempty array up to 5000 entries with unique nonempty id strings and kind heading or passage. Headings have integer level 1–6; passages carry stable IDs. Begin at the document start or independently supplied headings.\n\n**Output.** Returns passage IDs, active heading IDs and any missing heading levels. Hold when a passage has no heading or the active path skips a level.\n\n**Human decision.** The technical writer locates each held passage in the source and confirms its governing heading before indexing it.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "2521c616-4b90-5303-86b1-ded27786cbbc",
+  "tags": []
+}

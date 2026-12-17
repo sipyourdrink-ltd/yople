@@ -1,0 +1,118 @@
+{
+  "id": "575eea5477645e92",
+  "name": "Yople | Rebuild a circulation renewal deadline",
+  "active": false,
+  "nodes": [
+    {
+      "id": "44af3c32-b4f0-592f-9f8b-19ffd46afb57",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "123bc7b6-0b45-503d-856d-015c41bc5675",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"rule\":\"receipt\",\"dispatchDay\":98,\"receiptDay\":100,\"currentDueDay\":104,\"today\":105,\"calendarStart\":101,\"period\":3,\"unit\":\"open\",\"rollClosed\":true,\"open\":[true,false,true,true,true]}},{\"json\":{\"rule\":\"receipt\",\"dispatchDay\":98,\"receiptDay\":100,\"currentDueDay\":103,\"today\":105,\"calendarStart\":101,\"period\":3,\"unit\":\"open\",\"rollClosed\":true,\"open\":[true,false,true,true,true]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "24ab9ced-b4ff-581f-86dd-3982e4af5dc5",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "789b7192-af5c-50f0-a316-4a94b049f97c",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst day=n=>Number.isSafeInteger(n)&&n>=0&&n<=1e10;\nif (!x || ![\"dispatch\",\"receipt\"].includes(x.rule) || ![\"calendar\",\"open\"].includes(x.unit) || typeof x.rollClosed!==\"boolean\" ||\n    ![x.dispatchDay,x.currentDueDay,x.today,x.calendarStart,x.period].every(day) || !x.period || x.period>3650 ||\n    !(x.receiptDay===null||day(x.receiptDay)) || !Array.isArray(x.open) || !x.open.every(v=>typeof v===\"boolean\")) throw Error(\"Invalid renewal snapshot\");\nif (x.receiptDay!==null&&x.receiptDay<x.dispatchDay) return {route:\"hold\",details:{dueDay:null,reason:\"receipt predates dispatch\"}};\nconst anchor=x.rule===\"dispatch\"?x.dispatchDay:x.receiptDay;\nif (anchor===null) return {route:\"hold\",details:{dueDay:null,reason:\"required receipt anchor absent\"}};\nconst isOpen=d=>x.open[d-x.calendarStart];\nlet due=anchor, counted=0;\nif (x.unit===\"calendar\") due+=x.period;\nelse while (counted<x.period) {\n  due++;\n  const open=isOpen(due);\n  if (open===undefined) return {route:\"hold\",details:{dueDay:null,anchor,reason:\"calendar truncated before due date\"}};\n  if (open) counted++;\n}\nif (x.rollClosed) {\n  while (isOpen(due)===false) due++;\n  if (isOpen(due)===undefined) return {route:\"hold\",details:{dueDay:null,anchor,reason:\"due-date closure coverage absent\"}};\n}\nconst difference=x.currentDueDay-due;\nreturn {route:difference?\"hold\":\"review\",details:{dueDay:due,anchor,recordedMinusExpectedDays:difference,overdueDays:Math.max(0,x.today-due)}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-rebuild-overdue-renewal-dates\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-rebuild-overdue-renewal-dates\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "2ec1fc3d-ed6c-5489-abe6-2e4f0ed0477d",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Rebuild a circulation renewal deadline\nOne de-identified loan record supplies approved dispatch or receipt anchoring and the branch's historical open-day calendar.\n\n**Input.** rule is dispatch or receipt. dispatchDay, currentDueDay, today, calendarStart are nonnegative integer day ordinals. receiptDay may be null for missing receipt. period is a positive whole number of days, unit is calendar or open, rollClosed is boolean, and open is an array of booleans for consecutive dates starting at calendarStart. Counting starts the day after the anchor.\n\n**Output.** Reconstructed due day, recorded drift and overdue days. Hold if the required anchor or calendar evidence is unavailable, chronology conflicts or the recorded due date differs.\n\n**Human decision.** The circulation librarian verifies the approved anchor event, closure calendar and renewal interval before correcting any date.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "128ada17-c7df-5335-8d8a-d7027cfbc7bb",
+  "tags": []
+}

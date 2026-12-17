@@ -1,0 +1,118 @@
+{
+  "id": "60c27c2b17f69967",
+  "name": "Yople | Reconcile promised and prepared enclosures",
+  "active": false,
+  "nodes": [
+    {
+      "id": "3e251cb5-169b-5bd0-b59b-beb02d321daf",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "acce3b9f-6d7c-5547-a1e3-1f22eeaea0d0",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"promised\":[{\"id\":\"note\",\"revision\":\"r2\"},{\"id\":\"form\",\"revision\":\"r1\"}],\"prepared\":[{\"id\":\"form\",\"revision\":\"r1\"},{\"id\":\"note\",\"revision\":\"r2\"}]}},{\"json\":{\"promised\":[{\"id\":\"note\",\"revision\":\"r2\"},{\"id\":\"form\",\"revision\":\"r1\"}],\"prepared\":[{\"id\":\"note\",\"revision\":\"r1\"},{\"id\":\"form\",\"revision\":\"r1\"},{\"id\":\"form\",\"revision\":\"r1\"}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "0ab3524a-9a72-5872-a9ce-38585fe680b8",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "10a5329f-f1e8-54a7-b112-70370c7b252c",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst text = v => typeof v === \"string\" && v.trim();\nconst list = v => Array.isArray(v) && v.length <= 2000 && v.every(row => row && [row.id, row.revision].every(text));\nif (!list(x?.promised) || !list(x.prepared)) throw Error(\"Both enclosure manifests are required\");\nconst expected = new Map(), actual = new Map(), missing = [], stale = [], extras = [], repeated = [];\nfor (const row of x.promised) {\n  if (expected.has(row.id)) throw Error(\"Duplicate promised enclosure identity\");\n  expected.set(row.id, row.revision);\n}\nfor (const row of x.prepared) {\n  if (!actual.has(row.id)) actual.set(row.id, []);\n  actual.get(row.id).push(row.revision);\n}\nfor (const [id, revision] of expected) {\n  const found = actual.get(id);\n  if (!found) missing.push({ id, revision });\n  else if (!found.includes(revision) || found.some(value => value !== revision)) stale.push({ id, expected: revision, actual: found });\n}\nfor (const [id, revisions] of actual) {\n  if (!expected.has(id)) extras.push({ id, revisions });\n  if (revisions.length > 1) repeated.push({ id, copies: revisions.length });\n}\nreturn { route: missing.length || stale.length || extras.length || repeated.length ? \"hold\" : \"review\",\n  details: { missing, stale, extras, repeated } };\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-service-missing-enclosure\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-service-missing-enclosure\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "2b040312-ccb7-5265-885e-affefcf04db6",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Reconcile promised and prepared enclosures\nA support reviewer provides the promised enclosure manifest and the attachments prepared for the same draft.\n\n**Input.** promised and prepared are arrays of up to 2000 {id,revision} rows, using opaque document and revision identifiers. Each promised ID has one approved revision. Empty lists must be explicitly supplied.\n\n**Output.** Reports missing IDs, wrong revision lists, unexpected IDs and repetitions. Holds any discrepancy. The result is a review note for the draft.\n\n**Human decision.** The dispatch reviewer opens the actual attachments and verifies the approved revisions and intended draft before deciding whether to send separately.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "884e358d-bedd-57b4-89ee-408c1d9f59da",
+  "tags": []
+}

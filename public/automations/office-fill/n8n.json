@@ -1,0 +1,118 @@
+{
+  "id": "995e378ad8448622",
+  "name": "Yople | Limit timely receipt credit per order line",
+  "active": false,
+  "nodes": [
+    {
+      "id": "4ffba0b6-a48d-5e28-8a6c-31ebe1e6b4aa",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "25d71bf0-1b75-5a1c-ba36-cb49a215c2b3",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"lines\":[{\"id\":\"PO22-4\",\"item\":\"T24\",\"quantity\":24,\"deadline\":900}],\"allocations\":[{\"id\":\"I81-4\",\"line\":\"PO22-4\",\"quantity\":24,\"acceptedAt\":900}]}},{\"json\":{\"lines\":[{\"id\":\"PO22-4\",\"item\":\"T24\",\"quantity\":24,\"deadline\":900},{\"id\":\"PO22-8\",\"item\":\"D12\",\"quantity\":12,\"deadline\":900}],\"allocations\":[{\"id\":\"I81-4\",\"line\":\"PO22-4\",\"quantity\":30,\"acceptedAt\":895},{\"id\":\"I81-8\",\"line\":\"PO22-8\",\"quantity\":12,\"acceptedAt\":925}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "b045c3b3-1a9e-5d69-8a8e-74563ea20ea5",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "089215d5-9be8-5f03-b34b-6f078b48fcb1",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst id = value => typeof value === 'string' && value.trim().length>0;\n    const nonnegative = n => Number.isSafeInteger(n) && n>=0;\n    if (!Array.isArray(x?.lines) || !x.lines.length || !Array.isArray(x.allocations)) throw Error('Due lines and allocations required');\n    const lines = new Map();\n    for (const line of x.lines) {\n      if (!line || !id(line.id) || !id(line.item) || lines.has(line.id) ||\n          !nonnegative(line.quantity) || !line.quantity || !nonnegative(line.deadline)) throw Error('Invalid due line');\n      lines.set(line.id,{...line,timely:0,late:0});\n    }\n    const seen = new Set(), unknown = [];\n    for (const a of x.allocations) {\n      if (!a || !id(a.id) || !id(a.line) || seen.has(a.id) ||\n          !nonnegative(a.quantity) || !a.quantity || !nonnegative(a.acceptedAt)) throw Error('Invalid allocation');\n      seen.add(a.id);\n      const line = lines.get(a.line);\n      if (!line) { unknown.push(a.id); continue; }\n      const bucket = a.acceptedAt <= line.deadline ? 'timely' : 'late';\n      line[bucket] += a.quantity;\n      if (!nonnegative(line[bucket]) || !nonnegative(line.timely+line.late)) throw Error('Unrepresentable receipt totals');\n    }\n    const results = [...lines.values()].map(line => {\n      const timely = Math.min(line.timely,line.quantity);\n      const late = Math.min(line.late,line.quantity-timely);\n      return {line:line.id,item:line.item,timely,late,excess:line.timely+line.late-timely-late,\n        missing:line.quantity-timely-late,timelyShortfall:line.quantity-timely};\n    });\n    return {route:unknown.length || results.some(r=>r.timelyShortfall || r.excess) ? 'hold' : 'review',\n      details:{lines:results,unknown}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"office-fill\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"office-fill\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "8a1d296e-ba60-5929-9293-ef935632d073",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Limit timely receipt credit per order line\nA supplier scorecard export supplies closed due lines and accepted receipt allocations.\n\n**Input.** lines is a nonempty array of unique {id,item,quantity,deadline}; integer quantity is positive and deadline is an agreed service-cutoff minute. allocations is an array of unique {id,line,quantity,acceptedAt}; quantities use the line base unit and acceptedAt is an approved comparable service timestamp in integer minutes. Supply only accepted allocations whose physical receipt quantities have already been reconciled and attributed once.\n\n**Output.** Timely credited, late credited, excess and missing quantities by exact line, plus receipts with no listed line.\n\n**Human decision.** The buyer confirms the promised-date basis and approves any supplier-facing conclusions.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "1287aca0-d224-50b0-983d-a6775b61d6a5",
+  "tags": []
+}

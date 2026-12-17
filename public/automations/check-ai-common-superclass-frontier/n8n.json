@@ -1,0 +1,118 @@
+{
+  "id": "2b061a1ee80c74fa",
+  "name": "Yople | Find the most specific shared catalogue classes",
+  "active": false,
+  "nodes": [
+    {
+      "id": "183854e7-3576-5454-af0d-d33743a1ade2",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "55874659-6aea-54a7-a887-00247503fd04",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"categories\":[\"video-interview\",\"audio-interview\",\"recording\",\"interview\",\"collection-item\"],\"edges\":[{\"child\":\"video-interview\",\"parent\":\"recording\"},{\"child\":\"video-interview\",\"parent\":\"interview\"},{\"child\":\"audio-interview\",\"parent\":\"recording\"},{\"child\":\"audio-interview\",\"parent\":\"interview\"},{\"child\":\"recording\",\"parent\":\"collection-item\"},{\"child\":\"interview\",\"parent\":\"collection-item\"}],\"selected\":[\"video-interview\",\"audio-interview\"]}},{\"json\":{\"categories\":[\"video-interview\",\"audio-interview\",\"recording\",\"interview\",\"periodical\"],\"edges\":[{\"child\":\"video-interview\",\"parent\":\"recording\"},{\"child\":\"audio-interview\",\"parent\":\"interview\"}],\"selected\":[\"audio-interview\",\"periodical\"]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "22c226c2-3d49-5776-99b4-a148cb539f48",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "81e96ea6-3f06-5cfc-8f10-12e04b727ef5",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst text = v => typeof v === \"string\" && v.trim().length > 0;\nif (!x || !Array.isArray(x.categories) || !x.categories.length || x.categories.length>250 ||\n    !x.categories.every(text) || !Array.isArray(x.edges) || x.edges.length>2500 ||\n    !Array.isArray(x.selected) || x.selected.length<2 || x.selected.length>16)\n  throw Error(\"Invalid category packet\");\nconst categories = new Set(x.categories);\nif (categories.size!==x.categories.length || new Set(x.selected).size!==x.selected.length ||\n    !x.selected.every(v => categories.has(v))) throw Error(\"Invalid category IDs\");\nconst parents = new Map(x.categories.map(id => [id,new Set()]));\nconst degree = new Map(x.categories.map(id => [id,0]));\nfor (const e of x.edges) {\n  if (!e || !categories.has(e.child) || !categories.has(e.parent) || parents.get(e.child).has(e.parent))\n    throw Error(\"Invalid or duplicate hierarchy edge\");\n  parents.get(e.child).add(e.parent);\n  degree.set(e.parent,degree.get(e.parent)+1);\n}\nconst ready = x.categories.filter(id => degree.get(id)===0);\nfor (let i=0;i<ready.length;i++) {\n  for (const p of parents.get(ready[i])) {\n    degree.set(p,degree.get(p)-1);\n    if (degree.get(p)===0) ready.push(p);\n  }\n}\nif (ready.length!==categories.size)\n  return {route:\"hold\",details:{reason:\"hierarchy contains a cycle\",unresolved:x.categories.filter(id => degree.get(id)>0)}};\nfunction ancestors(id) {\n  const visited = new Set([id]), queue = [id];\n  for (let i=0;i<queue.length;i++) for (const p of parents.get(queue[i])) {\n    if (!visited.has(p)) { visited.add(p); queue.push(p); }\n  }\n  return visited;\n}\nconst lists = x.selected.map(ancestors);\nconst common = x.categories.filter(id => lists.every(set => set.has(id)));\nconst shared = new Set(common), broader = new Set();\nfor (const id of common) for (const p of parents.get(id)) if (shared.has(p)) broader.add(p);\nconst frontier = common.filter(id => !broader.has(id));\nreturn {route:frontier.length ? \"review\" : \"hold\",details:{selected:x.selected,common,frontier}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-common-superclass-frontier\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-common-superclass-frontier\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "985dd333-5f8f-5f5b-94bd-16577692cc49",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Find the most specific shared catalogue classes\nA vocabulary maintainer provides a frozen category hierarchy and at least two selected category identifiers.\n\n**Input.** categories are unique nonempty ID strings, at most 250. edges are unique {child,parent} category links, at most 2,500. selected contains 2–16 distinct known category IDs. A category counts as its own ancestor. Use a single hierarchy version.\n\n**Output.** All common ancestors and the frontier with broader parents removed. Holds a cycle or an empty common set.\n\n**Human decision.** The vocabulary maintainer checks the hierarchy version and decides whether any of the returned categories fit the proposed merge.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "20a54ce2-2e64-5980-8b23-f09f34605266",
+  "tags": []
+}

@@ -1,0 +1,578 @@
+{
+  "ai-panel-transfer-round": {
+    "check": "No. C drops with two. One list transfers to B and one expires. A and B each have four of eight active lists. Stop at the unresolved tie.",
+    "gap": "An exhausted list supplies no preference between the surviving formats."
+  },
+  "ai-panel-positional-points": {
+    "check": "A receives 9, B receives 10 and C receives 6. B leads. The totals use all 25 available points.",
+    "gap": "A different point schedule could change the result on these same rankings."
+  },
+  "ai-panel-head-to-head": {
+    "check": "B beats A by four to three and C by five to two. A loses to B despite leading the first-place count. Choose B.",
+    "gap": "Some full rankings can yield no option that beats every rival."
+  },
+  "ai-panel-pair-lock": {
+    "check": "Keep A to B and B to C. Skip C to A because the first two imply a path from A to C. A alone has no incoming arrow.",
+    "gap": "The method discards a real recorded preference, which should remain visible in the report."
+  },
+  "ai-panel-approval-depth": {
+    "check": "First choices are split two, one and two. At depth two A appears three times, B four and C three. Select B at depth two.",
+    "gap": "Reaching the threshold does not imply that B is the first choice of most agents."
+  },
+  "ai-panel-cumulative-budget": {
+    "check": "Discard the last list because six exceeds five. X has seven dots and Y has eight. Y wins by one.",
+    "gap": "The local rule permits concentrated preferences and leaves unused dots unassigned."
+  },
+  "ai-panel-saturation-penalty": {
+    "check": "AB scores 5.5 from three double matches and one single. AC scores 6 from six singles. BC scores 5. Choose AC.",
+    "gap": "The second-match weight expresses the supplied preference for broader representation."
+  },
+  "ai-panel-bloc-concurrence": {
+    "check": "No. Structure exceeds three but wording falls one short. Keep the two tallies separate and send the style for wording review.",
+    "gap": "Extra support in one team cannot satisfy another team's independent mandate."
+  },
+  "ai-panel-delegation-termination": {
+    "check": "A, B and C each resolve to Elm for three. F gives Pine one. D and E contribute two unresolved origins. The six entries now reconcile.",
+    "gap": "Tracing a preference cannot grant authority to perform any external action."
+  },
+  "ai-panel-standing-objection": {
+    "check": "Address C's missing R and verify it is present. Keep B's title concern as a reservation. Under the stated rule it cannot stop the proposal.",
+    "gap": "Consent under this rule does not mean that every agent prefers the title."
+  },
+  "ai-panel-amendment-order": {
+    "check": "Blue survives. Gold changed only the pending replacement. Its parent failed, so neither Green nor Gold entered the base text.",
+    "gap": "The text history cannot establish why the replacement failed."
+  },
+  "ai-panel-agenda-dependence": {
+    "check": "In X Y Z, X beats Y then loses to Z. In Y Z X, Y beats Z then loses to X. Record Z and X as order-dependent outcomes.",
+    "gap": "The comparison establishes dependence on these agendas without selecting a preferred order."
+  },
+  "ai-panel-overlap-guarantee": {
+    "check": "Four fails because groups ABCD and DEFG share only D. Two groups of five from seven must share at least three agents, exceeding the allowance of one. Require five.",
+    "gap": "The guarantee excludes simultaneous approvals without ensuring that either heading earns enough support."
+  },
+  "ai-panel-gain-product": {
+    "check": "Z gives the second agent no gain. X yields gains of 9 and 1 for product 9. Y yields 4 and 4 for product 16 and wins.",
+    "gap": "Different starting arrangements can alter which compromises qualify."
+  },
+  "ai-panel-leximin-allocation": {
+    "check": "C loses at the minimum of 2. A and B start at 3. B's next value of 6 beats A's 4, so choose B.",
+    "gap": "Sorting hides which agent occupies each position in the profile."
+  },
+  "ai-panel-relaxation-radius": {
+    "check": "One step leaves a lower bound of 7 above an upper bound of 5. At two steps both bounds equal 6. Only 6 works.",
+    "gap": "An available concession still needs the agents' agreement to use it."
+  },
+  "ai-panel-package-consent": {
+    "check": "Title only has A and B. Caption only has A and C. Only B accepts the combination. Both single-feature alternatives qualify, so return those two for selection.",
+    "gap": "A choice among qualifying packages requires a separate decision rule."
+  },
+  "ai-panel-amendment-minimum": {
+    "check": "A is required for headings. It excludes C, so B must supply spacing. A and B cover all three with two edits and no single edit suffices.",
+    "gap": "Addressing listed concerns requires a fresh read before declaring consent."
+  },
+  "ai-panel-precedence-merge": {
+    "check": "A must open and D must close. Either B or C may come next. Preserve ABCD and ACBD as equally feasible.",
+    "gap": "Partial requirements cannot resolve the order of unrelated headings."
+  },
+  "ai-panel-conditional-loop": {
+    "check": "Start with A and then activate D. B and C have no active starting supporter. The fixed set has two, so three cannot be reached.",
+    "gap": "A different rule permitting simultaneous commitments could change the result."
+  },
+  "ai-panel-repeat-consensus": {
+    "check": "The first overlap is BC and the next is CD. Only rounds three and four share three supporters, ACD. Record stability at round four.",
+    "gap": "Overlapping support for different draft versions would need a new comparison."
+  },
+  "ai-panel-issue-separation": {
+    "check": "Each trait passes two to one. Both collective premises hold, so the panel qualifies the draft. Record that the direct qualification tally was one to two.",
+    "gap": "The two aggregation orders need not produce the same collective verdict."
+  },
+  "ai-panel-weighted-pivots": {
+    "check": "No. For B only the group containing A alone changes status. For C the same group is pivotal. A changes B alone, C alone and BC. Counts are 3, 1 and 1.",
+    "gap": "Counting possible groups does not estimate how often those groups will actually form."
+  },
+  "ai-panel-ordinal-mediation": {
+    "check": "ABC costs 0, 1 and 2 for a total of 3. BAC costs 1, 0 and 1 for a total of 2. Select BAC.",
+    "gap": "Only the supplied compromise orders were compared."
+  },
+  "ai-allocation-own-valuation": {
+    "check": "Each row totals 12, so 4 suffices for a third. All three reach it. A values Y at 5 against its own 4, so the second claim fails.",
+    "gap": "These comparisons use the supplied valuations without comparing scores across teams."
+  },
+  "ai-allocation-removal-witness": {
+    "check": "Only removing the 6 works. Rival values after the three possible removals are 4, 7 and 9. The first meets the rule while the other two do not.",
+    "gap": "The removals are hypothetical and concern A's comparison alone."
+  },
+  "ai-allocation-guaranteed-partition": {
+    "check": "Pair 7 with 2 and 5 with 4. Both equal 9, so 9 is guaranteed. No division of 18 can make both bundles exceed 9.",
+    "gap": "The guarantee concerns the divider's values, regardless of how the chooser ranks the bundles."
+  },
+  "ai-allocation-three-way-trade": {
+    "check": "Yes. Give Y to A, Z to B and X to C. Each gets its first choice. In each two-way swap one side would receive its last choice.",
+    "gap": "The trade requires simultaneous reassignment of the entire cycle."
+  },
+  "ai-allocation-weighted-envy": {
+    "check": "No. A compares 8 divided by 2 with 5 divided by 1 and prefers B's adjusted share. B compares 6 divided by 2 with 4 divided by 1 and prefers its own.",
+    "gap": "The specified weights are inputs, not conclusions about deserved shares."
+  },
+  "ai-allocation-cut-choice": {
+    "check": "Cut after section two, leaving 5 on either side for A. B chooses the right section worth 7 over the left worth 3. A keeps the first two sections.",
+    "gap": "Equal value for the divider does not imply equal physical lengths."
+  },
+  "ai-allocation-contiguous-obstruction": {
+    "check": "No. Each needs 5 and the only prefix values are 2 and 7. The proposed split reaches 5 apiece only by disconnecting B's zones.",
+    "gap": "The obstruction assumes zones cannot be divided and every zone must be assigned."
+  },
+  "ai-allocation-equal-loss": {
+    "check": "The shortage is 7. A gives up its only unit. Split the remaining loss of 6 equally between B and C. Awards are 0, 3 and 5.",
+    "gap": "An equal loss rule can leave a small request entirely unfilled."
+  },
+  "ai-allocation-weighted-filling": {
+    "check": "Fix B at 3. The other 9 hours split equally between A and C. Allocate 4.5, 3 and 4.5 hours.",
+    "gap": "This calculation depends on divisible time and unchanged weights after each cap."
+  },
+  "ai-allocation-quota-bound": {
+    "check": "Quotas are 5.5, 3.3 and 2.2. Move one slot from A to B to get 6, 3 and 2. Every award now fits its interval.",
+    "gap": "Quota bounds need not determine a unique allocation."
+  },
+  "ai-allocation-expansion-paradox": {
+    "check": "At four, floors 0, 1, 2 leave one slot for A with remainder 4/9. At five, floors 0, 1, 2 leave two slots for C and B with remainders 7/9 and 6/9. A falls from 1 to 0.",
+    "gap": "This counterexample concerns recalculation under the specified allocation method."
+  },
+  "ai-allocation-dominant-share": {
+    "check": "No. Counts must satisfy three times A equals twice B, so try 2 A and 3 B. They use 9 compute and 8 storage and each team's larger share is half. Doubling would exceed both capacities.",
+    "gap": "Exact equality with whole tasks can leave usable capacity unallocated."
+  },
+  "ai-allocation-blocking-pair": {
+    "check": "A and Y block because A prefers Y and Y prioritizes A over B. B prefers X but X prioritizes A. C seeks no change.",
+    "gap": "A blocking pair identifies a defect without specifying a complete replacement assignment."
+  },
+  "ai-allocation-deferred-offers": {
+    "check": "X holds B and rejects A. Y initially holds C, then replaces C with A. C moves to Z. Final assignments are B at X, A at Y and C at Z.",
+    "gap": "The result follows the stated team-proposing procedure with strict priorities."
+  },
+  "ai-allocation-augmenting-chain": {
+    "check": "Move C to Z, then B to Y, then place A at X. Every move stays within the accepted sets and no team is displaced at completion.",
+    "gap": "Finding a full match does not establish that it optimizes preference ranks."
+  },
+  "ai-allocation-scarcity-witness": {
+    "check": "At most three. A, B and C share only two eligible slots. Give X to A, Y to B and Z to D to reach three. W cannot help the uncovered group.",
+    "gap": "This identifies one shortage without choosing which eligible team should wait."
+  },
+  "ai-allocation-rank-profile": {
+    "check": "Choose the first plan for three first choices against two. Its mean rank is 2.6 versus 1.6 for the second, but the primary count settles the decision.",
+    "gap": "The prescribed rule can leave some teams with low-ranked assignments."
+  },
+  "ai-allocation-random-priority": {
+    "check": "C gets Y when first or second. If C goes second, the first team has taken X. Only the two orders with C last lose Y. Four of six gives two thirds.",
+    "gap": "Uniform turn order need not give every team the same chance of a preferred resource."
+  },
+  "ai-allocation-minimum-opening": {
+    "check": "Open X alone and assign all three there. Both spaces would require four teams. Y alone cannot meet its minimum because only C accepts it.",
+    "gap": "The solution depends on the stated opening thresholds and eligibility sets."
+  },
+  "ai-allocation-roster-lottery": {
+    "check": "Use P three times and Q once. A gets X only under P. The single Q day supplies both B at Z and C at X. Alternating evenly would give A only two X days.",
+    "gap": "The counts leave the order of the four rosters unspecified."
+  },
+  "ai-allocation-load-balancing": {
+    "check": "No. The greedy loads finish at 7 and 5 hours. Give both three-hour jobs to one processor and all three two-hour jobs to the other. Both finish at 6, matching the lower bound from 12 total hours.",
+    "gap": "Equal resource speeds and independent jobs are essential to this grouping."
+  },
+  "ai-allocation-snake-draft": {
+    "check": "The order is A, B, B, A. A takes W and Z. B takes X and Y because it opens round two. The AI repeated the first-round order.",
+    "gap": "Reversing turns cannot guarantee equal bundle values for all preference profiles."
+  },
+  "ai-allocation-cumulative-deficit": {
+    "check": "Targets at ten are 5, 3 and 2. The deficits are 0, 1 and 0. Give B the slot, bringing all three exactly to target.",
+    "gap": "The result is sensitive to how the historical accounting window is chosen."
+  },
+  "ai-allocation-contested-fraction": {
+    "check": "X runs out after half an hour. C has taken half of Y. All three then consume the other half in one sixth of an hour. C gets two thirds of Y and one third of Z.",
+    "gap": "The fractions describe divisible resources and need a separate rule for indivisible items."
+  },
+  "ai-notation-pickup-pair": {
+    "check": "Remove the added silence. Three opening units plus five closing units already make eight. Padding the closing bar would raise the pair to eleven.",
+    "gap": "This pairing rule applies only to the declared edition."
+  },
+  "ai-notation-voice-ledger": {
+    "check": "The upper voice spans five beats and exceeds the bar by one. The lower spans three and lacks one. Both fail the four-beat test independently.",
+    "gap": "A duration discrepancy alone cannot identify the intended notes."
+  },
+  "ai-notation-nested-tuplets": {
+    "check": "The inner subgroup contributes two units before the outer scaling. Four plus two gives six, which becomes four units under the outer bracket. The proposed result ignores inner compression.",
+    "gap": "The calculation assumes both brackets cover exactly the supplied members."
+  },
+  "ai-notation-dotted-equivalence": {
+    "check": "The original occupies fourteen ticks, from eight plus four plus two. Choose the three tied values. The AI pair occupies sixteen and runs two ticks long.",
+    "gap": "Matching duration does not settle the preferred grouping at a beat boundary."
+  },
+  "ai-notation-beam-partition": {
+    "check": "Break after notes two and four. The draft implies three plus two plus two. Both total seven but they mark different pulse groups.",
+    "gap": "The grouping follows the supplied meter annotation and cannot be inferred from seven notes alone."
+  },
+  "ai-notation-grace-anchor": {
+    "check": "Keep G1 then G2 attached immediately before H at its original anchor of 12. Preserve the next onset at 16. The grace group adds no grid time.",
+    "gap": "The symbolic grid does not prescribe performance timing for the ornaments."
+  },
+  "ai-notation-chord-tie-subset": {
+    "check": "Tie 7 alone. Pitch 3 returns as a fresh attack and 12 enters for the first time. Pitch 10 has no continuation.",
+    "gap": "Pitch membership alone cannot identify which repeated notes should be sustained."
+  },
+  "ai-notation-metric-modulation": {
+    "check": "The common rate is 180 eighth units per minute. Dividing by three gives 60 new pulses per minute. Retaining 90 would imply 270 eighth units per minute.",
+    "gap": "The calculation covers the written equivalence only."
+  },
+  "ai-notation-repeat-endings": {
+    "check": "The traversal is 1, 2, 3, 1, 2, 4, 5. Written bar 5 occupies position 7. The first ending occurs only once.",
+    "gap": "The traversal assumes the two specified passes with no additional jumps."
+  },
+  "ai-notation-multirest-breaks": {
+    "check": "Use two bars for 8 through 9, show 10 alone, use three for 11 through 13, show 14 alone and use two for 15 through 16. The total remains nine.",
+    "gap": "The supplied list of visible changes controls which silences may be compressed."
+  },
+  "ai-notation-clef-coordinate": {
+    "check": "The original step is 24. Place it at new position 7 because 17 plus 7 gives 24. Leaving it at 4 would produce step 21.",
+    "gap": "This exercise tracks diatonic placement only and assumes no independent pitch alterations."
+  },
+  "ai-notation-accidental-scope": {
+    "check": "Keep the explicit sharp and its effect on later F4 notes in that bar. Restore both the same-bar F5 and next-bar F4 to natural.",
+    "gap": "Other editions can specify different accidental conventions."
+  },
+  "ai-notation-enharmonic-choice": {
+    "check": "Use E flat. It meets both the three-semitone distance and the required E letter. D sharp advances only one letter step.",
+    "gap": "The spelling rule applies to this isolated interval and says nothing about surrounding harmony."
+  },
+  "ai-notation-key-cancellations": {
+    "check": "Cancel C sharp and G sharp. The former reverses and the latter disappears. Retain F sharp without cancellation, then print F sharp and C flat as specified.",
+    "gap": "The sign set is fictional and the cancellation style is local to the exercise."
+  },
+  "ai-notation-octave-span": {
+    "check": "D is inside the bracket and becomes 52. E stays at 40. The correction adds D to the shifted group while preserving both outside neighbors.",
+    "gap": "The bracket changes interpreted register while leaving the printed note positions intact."
+  },
+  "ai-notation-cross-staff-owner": {
+    "check": "Keep E in voice A and change only its displayed staff. Both voices retain eight ticks. The proposed transfer leaves A with five and B with eleven.",
+    "gap": "A correct voice ledger does not decide the best visual placement."
+  },
+  "ai-notation-slur-continuation": {
+    "check": "Report one logical slur from E2 to E6 drawn in two fragments. The system break contributes neither another start nor another end.",
+    "gap": "Joining the printed fragments does not infer phrase intent beyond the supplied slur identity."
+  },
+  "ai-notation-syllable-extension": {
+    "check": "Start X at head 1, Y at 4 and Z at 5. Mark heads 2 and 3 as extensions of X and head 6 as an extension of Z.",
+    "gap": "The span record controls text placement without supplying actual lyrics or phrasing."
+  },
+  "ai-notation-rest-cue-layer": {
+    "check": "Keep the twelve-tick rest. The four-tick cue fits entirely inside it and leaves one tick after its end. It adds no elapsed time to the receiving voice.",
+    "gap": "The notation rule describes an overlay and does not assign the cue to the resting part for performance."
+  },
+  "ai-notation-grid-resolution": {
+    "check": "Use 24 ticks per beat. The positions become 8, 9 and 4 ticks. Twelve gives 4.5 ticks for three eighths. No smaller multiple of both 3 and 8 works.",
+    "gap": "The result applies to these subdivisions only and excludes other possible denominators."
+  },
+  "ai-notation-independent-meter": {
+    "check": "A reaches 6, 12 and 18. B reaches 10 and 18. Use tick 18 after three A bars and two B bars. Tick 24 lies inside a B bar.",
+    "gap": "The coincidence assumes fixed bar lengths with no incomplete bars after the given entries."
+  },
+  "ai-notation-duplicate-unison": {
+    "check": "No. Preserve two voice entries lasting two and five ticks. One combined duration would extend the upper voice three ticks beyond its written release.",
+    "gap": "Some formats support multiple stems on one head. This exercise uses the stated single-duration rule."
+  },
+  "ai-notation-inversion-axis": {
+    "check": "Differences are 4, zero and minus 8. All three sums equal 60, so the edit is an inversion about 30. Only the first pair supports the proposed shift.",
+    "gap": "Pitch index relations leave rhythm and spelling undecided."
+  },
+  "ai-notation-hairpin-anchors": {
+    "check": "Use tick 8 for a six-tick span. Tick 4 belongs to B and the mark at tick 5 in A does not increase the level. The first qualifying A mark is at 8.",
+    "gap": "The written span does not specify a continuous curve between its endpoints."
+  },
+  "ai-motion-key-intervals": {
+    "check": "There are five gaps. Advance by 4 each time. Frame 7 is three steps from frame 4, so x is 14. The fifth step reaches 22.",
+    "gap": "The result assumes constant motion between these keys."
+  },
+  "ai-motion-protected-hold": {
+    "check": "Reserve 3 for the hold. Split the remaining 18 into 6 and 12. The disk arrives at frame 6, departs at 9 and finishes at 21.",
+    "gap": "Retiming preserves the specified durations without determining the new speed profile."
+  },
+  "ai-motion-pingpong-turn": {
+    "check": "Repeat 0, 2, 5, 9, 5, 2. Use the single 9 at the turn and the next cycle's 0 for the return. The proposed list pauses at both ends.",
+    "gap": "Unequal spatial steps can still produce unequal speeds."
+  },
+  "ai-motion-stagger-envelope": {
+    "check": "Use 3. The starts are 0, 3, 6, 9 and 12. The final square finishes at 19. Four gaps of 4 would push its finish to 23.",
+    "gap": "The calculation permits overlapping movements."
+  },
+  "ai-motion-nested-reverse": {
+    "check": "Source 8 appears after five steps on parent frame 15. Source 7 never appears because only even source frames are sampled. Parent frame 19 shows source 0.",
+    "gap": "The result assumes discrete sampling with no frame blending."
+  },
+  "ai-motion-exposure-cadence": {
+    "check": "Keep A on 0 to 2, B on 3, the star on 4, B again on 5 and C on 6 to 8. Replace the middle exposure without shifting C.",
+    "gap": "The sheet specifies visible drawing IDs and leaves the transition style open."
+  },
+  "ai-motion-ease-in-distance": {
+    "check": "At frame 6 the time fraction is one half. Squaring gives one quarter of the 80-unit movement, so x is 30. The proposed 50 assumes linear progress.",
+    "gap": "This sample tests one interior point on the specified curve."
+  },
+  "ai-motion-invert-easing": {
+    "check": "Use frame 6. At 5 the disk has covered 75 units. At 6 it has covered 84 because 0.4 squared leaves 16 units. The motion only advances, so frame 8 is late.",
+    "gap": "Only integer-frame cues are allowed in this exercise."
+  },
+  "ai-motion-tangent-velocity": {
+    "check": "The incoming slope is 6 divided by 2, or 3. The outgoing span lasts four frames and needs a rise of 12. Set outgoing x to 32. The draft slope is only 1.5.",
+    "gap": "Matching first derivatives does not guarantee continuous acceleration."
+  },
+  "ai-motion-control-midpoint": {
+    "check": "The pair midpoints are (2,4) and (6,4). Their midpoint is (4,4). The control point pulls the curve upward but sits four units above the halfway pose.",
+    "gap": "Half the curve parameter need not mean half the traveled distance on an arbitrary path."
+  },
+  "ai-motion-key-pruning": {
+    "check": "No. Linear positions are 0, 2, 4, 6 and 8. The absolute changes are 0, 1, 2, 1 and 0. Keep the middle key because frame 2 exceeds the limit.",
+    "gap": "The test covers the supplied frame samples and cannot bound unobserved subframe behavior."
+  },
+  "ai-motion-path-pacing": {
+    "check": "The distance is 24, so move 2 units per interval. Turn at frame 3. By frame 6 the circle has climbed 6 units to (6,6). Equal durations would give unequal speeds.",
+    "gap": "A sharp change in direction can occur despite constant speed."
+  },
+  "ai-motion-angle-wrap": {
+    "check": "Represent the last angle as 380. The change is plus 30 instead of minus 330. Halfway is 365, displayed as 5 degrees.",
+    "gap": "The small-arc rule would erase a deliberately choreographed extra turn."
+  },
+  "ai-motion-hinge-pivot": {
+    "check": "The local vector is (4,0), which becomes (0,4). Adding the hinge gives (3,6). AI rotated the world coordinates instead of the displacement.",
+    "gap": "The rule is defined for the supplied coordinate orientation."
+  },
+  "ai-motion-squash-area": {
+    "check": "Use 10. The area must remain 60. The draft covers 50.4 because a 40 percent increase cannot undo a 40 percent decrease.",
+    "gap": "This constraint applies to the two-dimensional drawing only."
+  },
+  "ai-motion-parent-switch": {
+    "check": "Keep local 4. The original world position is 18. The new offset is (18 minus 6) divided by 3, also 4. Both parent transforms agree at this specific point.",
+    "gap": "World position at one frame does not establish matching velocities across the switch."
+  },
+  "ai-motion-morph-pairing": {
+    "check": "Rotate the end list by two places to A B C D. The draft pairs opposite corners and puts all four midpoints at (1,1). Matched corners remain fixed.",
+    "gap": "The ordering fix assumes equal corner counts and identical shapes."
+  },
+  "ai-motion-contact-frame": {
+    "check": "The initial edge gap is 15 and closes by 3 each interval. On frame 5 the centers are 10 and 15, exactly five apart. At frame 6 the disks would already overlap by three.",
+    "gap": "The task stops at first contact and makes no prediction about later movement."
+  },
+  "ai-motion-layer-opacity": {
+    "check": "The front contributes 60 percent. Half of the remaining 40 percent adds 20. Combined opacity is 80 percent, leaving 20 percent transparent.",
+    "gap": "The calculation covers a fully overlapping point and does not determine its color."
+  },
+  "ai-motion-premultiplied-fade": {
+    "check": "Store 50. Dividing 12.5 by 0.25 gives a straight value of 50 instead of 200. The draft attenuates the channel twice.",
+    "gap": "At zero opacity this division cannot recover the hidden color."
+  },
+  "ai-motion-matte-phase": {
+    "check": "Delay by three. The first openings are 3 and 4, followed by 7 and 8. A one-frame delay reveals 1 and 2 instead.",
+    "gap": "The synchronization assumes the two tracks keep the same cycle length."
+  },
+  "ai-motion-hidden-order-swap": {
+    "check": "Use frame 9. The strip covers the complete overlap then. On frame 8 the exposed spans from 3 to 4 and from 6 to 7 would change color.",
+    "gap": "This test covers the specified sampled frames only."
+  },
+  "ai-motion-shutter-samples": {
+    "check": "The first span excludes 2. The next two include it and contribute weights 2 and 1. Coverage is 3 out of 4, or 75 percent.",
+    "gap": "A discrete shutter model approximates movement between samples."
+  },
+  "ai-motion-frame-echo": {
+    "check": "Use frame 3 at 60 percent and frame 1 at 30 percent. The final slot requests frame −1 and must be empty. Do not substitute frame 0.",
+    "gap": "The source list determines exposure timing but leaves the blend operation unspecified."
+  },
+  "ai-class-instance-level": {
+    "check": "Record Cedar as an instance of Stool and derive its membership in Seat. Keep the subclass link between Stool and Seat only.",
+    "gap": "Membership does not describe any physical features beyond the supplied classes."
+  },
+  "ai-disjoint-parent-clash": {
+    "check": "No. R would be both Closed and Open. With no members the empty Ribbon class could satisfy both parent rules, but adding R creates a conflict.",
+    "gap": "The conflict alone cannot identify which parent to remove."
+  },
+  "ai-common-superclass-frontier": {
+    "check": "Keep Instrument and Signal. Each is more specific than Object and neither is below the other. The hierarchy supplies no unique winner.",
+    "gap": "A later link between the parents could change the shortlist."
+  },
+  "ai-sibling-exclusion-test": {
+    "check": "Yes. Give the object Painted, Folded and Sheet without Flat. This satisfies every exclusion and disproves the proposed ban.",
+    "gap": "A possible combination is no evidence that a particular sheet has both traits."
+  },
+  "ai-covering-class-remainder": {
+    "check": "Only A must be Wood. B could have an unlisted material, so leave its material open.",
+    "gap": "Exhaustiveness is local to the stated parent."
+  },
+  "ai-relation-endpoint-typing": {
+    "check": "A is a Frame. B is a Panel by both edges. C is a Story. Story for B lacks support from these facts.",
+    "gap": "Additional types can coexist unless another rule excludes them."
+  },
+  "ai-symmetric-neighbor-limit": {
+    "check": "List A to B, B to A, B to C and C to B. C reaches A through B but direct contact is unconfirmed.",
+    "gap": "Absence of a derived edge cannot establish physical separation."
+  },
+  "ai-subproperty-direction": {
+    "check": "For A and B retain Stitches, Joins and Connects. C and D support Connects alone. No rule narrows their relation to Stitches.",
+    "gap": "A complete list of inferred labels is relative to this predicate hierarchy."
+  },
+  "ai-qualified-edge-pairing": {
+    "check": "Keep East with day 2 on Show One and West with day 5 on Show Two. The shared puppet cannot join East to day 5.",
+    "gap": "No additional performances can be inferred from these two events."
+  },
+  "ai-transitive-reduction-audit": {
+    "check": "Remove A to C alone. A still reaches C through B. D has no other path to C, so retain D to C.",
+    "gap": "The reduction preserves ancestry but loses the distinction between explicit and derived links."
+  },
+  "ai-mutual-subsumption-group": {
+    "check": "Group A, B and C. They reach one another around the cycle. D stays separate because it cannot reach any of them. Keep a group link to D.",
+    "gap": "Equal implied membership does not establish interchangeable wording."
+  },
+  "ai-direct-part-boundary": {
+    "check": "The stage has two direct parts and four parts across all levels. The two rails enter only the broader containment list for the stage.",
+    "gap": "Counting components at all levels does not give a count of indivisible pieces."
+  },
+  "ai-functional-value-collision": {
+    "check": "Only B is contradictory. For A the rule implies P and Q name the same base. For B the necessary equality contradicts the stated difference.",
+    "gap": "Equality follows only under the supplied single-base assumption."
+  },
+  "ai-qualified-count-distinct": {
+    "check": "No. Dawn and Sun count once and Dusk once. The moon cannot supply the third star. The board has exactly two qualifying objects.",
+    "gap": "The result relies on the list being complete."
+  },
+  "ai-shared-witness-check": {
+    "check": "No. The blue set contains the first bead and the reflective set contains the second. Their intersection is empty.",
+    "gap": "The rule concerns a single bead and says nothing about the combined appearance."
+  },
+  "ai-universal-empty-class": {
+    "check": "Both satisfy CleanOnly. Only B is Ready. A has no offending piece but also no piece at all.",
+    "gap": "An unknown inventory would not establish emptiness."
+  },
+  "ai-anonymous-witness-bound": {
+    "check": "At least one and at most two spools are used. Both could use Q, or one could use each. No assignment to P is forced.",
+    "gap": "A possible assignment cannot serve as an observed link."
+  },
+  "ai-inference-seed-loop": {
+    "check": "Round one adds Bright for A and round two adds Glowing for A. No fact starts either rule for B. Leave both B labels unconfirmed.",
+    "gap": "Lack of derivation is not an explicit negative label."
+  },
+  "ai-support-path-retraction": {
+    "check": "Carved still supports Decorated, which supports DisplayPiece. Remove Colorful from the derived set because its only support was Painted.",
+    "gap": "Withdrawing support does not assert the opposite."
+  },
+  "ai-inverse-role-rewrite": {
+    "check": "Normalize both inverse facts to S holds M and S holds H. The first repeats the original edge. The contents are M and H.",
+    "gap": "The query covers the supplied statements only."
+  },
+  "ai-relation-chain-order": {
+    "check": "Keep A references S. The B path starts with belongs to and ends with depicts, so it cannot trigger this rule.",
+    "gap": "No inference follows from an unstated reverse composition."
+  },
+  "ai-default-inheritance-specificity": {
+    "check": "A remains unresolved between bright and matte. Both outrank plain. B keeps satin because the explicit value overrides both defaults.",
+    "gap": "These are revisable defaults under the exercise rules."
+  },
+  "ai-context-scoped-facts": {
+    "check": "Oak is necessarily Ready in all three worlds. Pine is possible but not necessary because A and C include it while B excludes it. Elm is impossible because none of the three includes it.",
+    "gap": "The classification applies only to these exhaustive alternatives and assigns no likelihood to them."
+  },
+  "ai-edge-constraint-self-link": {
+    "check": "No. Both proposals together make A and C identical, turning Above into a forbidden self-link. Either proposal alone leaves the endpoints separate if no other equalities apply.",
+    "gap": "The conflict does not identify which proposed equality is wrong."
+  },
+  "ai-sim-release-tie": {
+    "check": "A leaves first, bringing occupancy to zero. B then enters and occupies the booth. The rejection came from reading the state before the tied departure.",
+    "gap": "Another tie convention could yield a different admission even with the same event times."
+  },
+  "ai-sim-patience-cancel": {
+    "check": "The star waited four ticks. Cancel the timer at 6, leave the star in service at 7 and record completion at 10.",
+    "gap": "This timer governs time in line only. It sets no service duration limit."
+  },
+  "ai-sim-shared-snapshot": {
+    "check": "Both see the first lane as shorter. The final counts are three and two. The proposed two and three depend on exposing an intermediate update.",
+    "gap": "This snapshot rule alone gives no guarantee of balanced lanes."
+  },
+  "ai-sim-preempted-progress": {
+    "check": "The kite has five ticks left. Resume at 7 and finish at 12. Remove the original tick 9 completion. Tick 16 would restart all nine ticks.",
+    "gap": "The clock assumes instant switching with no setup delay."
+  },
+  "ai-sim-gated-visit": {
+    "check": "Serve A until 2 and B until 4. Depart at 4 with C still waiting. Including C would change the visit rule.",
+    "gap": "The next visit time depends on other lanes and travel times."
+  },
+  "ai-sim-fill-threshold": {
+    "check": "The third card enables the first batch at 5. Three cards finish at 9. The fourth waits alone through 10 while the desk is idle.",
+    "gap": "An incomplete batch can wait indefinitely without a separate release rule."
+  },
+  "ai-sim-blocked-after-service": {
+    "check": "The folding desk remains blocked for five ticks. Transfer at 9, start the next fold then and finish at 12.",
+    "gap": "Blocked time consumes the station without adding processing effort."
+  },
+  "ai-sim-balking-count": {
+    "check": "Two of five sampled arrivals are refused, giving 40 percent. Three join and one of those three abandons, giving one third of sampled admissions.",
+    "gap": "These rates describe only the sampled tokens. The full line history is unavailable."
+  },
+  "ai-sim-head-of-line-lock": {
+    "check": "Nobody boards before 4. At 4 the first group takes all three seats and the single token remains queued. Initial idle seats are consistent with the rule.",
+    "gap": "Strict arrival order can leave usable space idle for an unknown duration."
+  },
+  "ai-sim-rework-visits": {
+    "check": "Three first visits occupy nine ticks. Both completed repeats belong to B and take two ticks together. Rework uses 2 of 11 busy ticks, about 18.2 percent. A and B exit. C still waits and contributes no repeat time yet.",
+    "gap": "The busy-time fraction excludes idle periods and future visits."
+  },
+  "ai-sim-join-parent-match": {
+    "check": "No parent is complete at 3. Release A at 5 and B at 8. Tail B must remain buffered until its own frame arrives.",
+    "gap": "Completion times assume the join itself consumes no time."
+  },
+  "ai-sim-empty-clock-loop": {
+    "check": "No. Bell and Echo recreate the same calendar at tick 2 every two events. End stays pending. Flag the zero-time cycle for a rule change before interpreting results.",
+    "gap": "A finite same-tick sequence would not by itself imply a cycle."
+  },
+  "ai-sim-warmup-carry": {
+    "check": "Retain A in service but exclude A from the arrival cohort. B starts at 14, giving a measured wait of three ticks.",
+    "gap": "Discarding early measurements alone cannot establish that the remaining process has stabilized."
+  },
+  "ai-sim-drain-horizon": {
+    "check": "Exclude C at the boundary. A finishes at 9 and B at 11. End at 11 after the second accepted item leaves.",
+    "gap": "This end condition differs from a fixed observation horizon for throughput."
+  },
+  "ai-sim-queue-area-balance": {
+    "check": "A contributes three token-ticks, B six and C three. Total waiting exposure is twelve token-ticks, so mean queue length is 1.2.",
+    "gap": "This time average cannot be read as mean wait per arriving token."
+  },
+  "ai-sim-arrival-observer": {
+    "check": "All three arrivals found it busy, giving 100 percent for arriving pieces. It was occupied for four of ten ticks, or 40 percent of elapsed time.",
+    "gap": "This clustered arrival trace does not establish a general relationship between the two measures."
+  },
+  "ai-sim-replication-target": {
+    "check": "Run means are five and one. Equal run weights give three ticks. The 1.8 estimate divides eighteen by ten and weights the larger run more heavily.",
+    "gap": "Two runs do not establish precision for future replications."
+  },
+  "ai-sim-draw-stream-alignment": {
+    "check": "The variant consumes 5 for decoration and gets 8 as its second gap. Reserve 2 and 5 for arrivals in both runs and assign 8 to the extra duration separately.",
+    "gap": "Aligned arrivals do not force identical queue outcomes under different rules."
+  },
+  "ai-sim-discrete-draw-boundary": {
+    "check": "The breakpoints are 0.2 and 0.7. The first two draws map to three ticks and the last to six. Total sampled duration is twelve ticks.",
+    "gap": "A short fixed draw list need not reproduce the full probability distribution."
+  },
+  "ai-sim-gap-clock-origin": {
+    "check": "The absolute times are 5, 5, 9 and 12. Count the first three, including both events at 5. The last falls beyond the cutoff.",
+    "gap": "Arrival timestamps alone do not determine service order at a tie."
+  },
+  "ai-sim-residual-visit": {
+    "check": "Remaining times are 1, 3, 2 and 1. Their mean is 7 divided by 4, or 1.75 ticks. The longer visit occupies three observation opportunities.",
+    "gap": "Continuous sampling or sampling only at service starts would define a different experiment."
+  },
+  "ai-sim-empty-cycle-cut": {
+    "check": "Use lengths four and seven for a mean of 5.5 ticks. The interval from 11 to 16 is unfinished and must be listed separately.",
+    "gap": "Returning to an empty line alone does not prove cycles are statistically independent."
+  },
+  "ai-sim-closed-population": {
+    "check": "No. Three plus two plus four accounts for all nine. Keep the four in transit until tick 20. Creating more would raise the total to thirteen.",
+    "gap": "Conservation checks can miss two offsetting errors in individual identities."
+  },
+  "ai-sim-idle-vacation": {
+    "check": "The desk returns empty at 4 and leaves again until 8. The token waits three ticks, starts at 8 and finishes at 10.",
+    "gap": "Arrival-triggered wakeup would be a separate service discipline."
+  }
+}

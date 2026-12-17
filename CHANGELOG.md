@@ -1,5 +1,11 @@
 # What’s new in Yople
 
+## v1.7.0 · 17 December 2026
+
+- **Follow a job from intake to handoff.** [Browse 382 procedures](https://yople.org/procedures) with an expected result, exceptions and a human decision. Try [receiving a delivery](https://yople.org/procedures#receive) against a purchase order. These are guides for supervised use. Field validation is pending.
+- **Check one part of a task.** [Choose from 165 calculation kits](https://yople.org/automations). Each includes an inactive n8n workflow, Zapier source, a Workato recipe with a local helper and sample inputs. Zapier and Workato workspace imports remain unverified.
+- **Practice with 366 additional fictional exercises**, including 30 longer projects. The catalog now has 1,375 workflow records. Existing IDs and client interfaces are unchanged.
+
 ## v1.6.0 · 16 December 2026
 
 - **Work through 400 original applied AI exercises.** Inspect fictional evidence, prepare a bounded decision and compare it with a separate answer key. New cases span coordination, oversight, model evaluation, data, engineering, editorial review and localization. The exercises do not act on external services or establish real-world authority.

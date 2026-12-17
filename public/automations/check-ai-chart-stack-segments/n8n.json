@@ -1,0 +1,118 @@
+{
+  "id": "b8f0463dff595b0f",
+  "name": "Yople | Recover stacked chart segment values",
+  "active": false,
+  "nodes": [
+    {
+      "id": "82bdac84-8e13-5821-90e9-f38794b516d9",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bc9f1782-5486-5274-89e7-b86d8297eb1d",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"unit\":\"visits\",\"tolerance\":0,\"bars\":[{\"id\":\"Saturday\",\"base\":0,\"segments\":[{\"id\":\"morning\",\"top\":8,\"expected\":8},{\"id\":\"afternoon\",\"top\":13,\"expected\":5},{\"id\":\"evening\",\"top\":20,\"expected\":7}]}]}},{\"json\":{\"unit\":\"visits\",\"tolerance\":0,\"bars\":[{\"id\":\"Saturday\",\"base\":0,\"segments\":[{\"id\":\"morning\",\"top\":8,\"expected\":8},{\"id\":\"afternoon\",\"top\":13,\"expected\":13},{\"id\":\"evening\",\"top\":20,\"expected\":7}]}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "d60997da-7797-5b2d-9af5-fe03175a2f32",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "ad9aa72d-297b-5f97-a80e-b46ccc163e57",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst text=v=>typeof v===\"string\" && v.trim();\nconst value=v=>Number.isFinite(v) && Math.abs(v)<=1e12;\nif (!x || !text(x.unit) || !value(x.tolerance) || x.tolerance<0 || !Array.isArray(x.bars) || !x.bars.length) throw Error(\"Invalid stack proof\");\nconst ids=new Set(), bars=[], issues=[];\nfor (const b of x.bars) {\n  if (!b || !text(b.id) || ids.has(b.id) || !value(b.base) || !Array.isArray(b.segments) || !b.segments.length) throw Error(\"Invalid bar\");\n  ids.add(b.id);\n  let prior=b.base;\n  const seen=new Set(), segments=[];\n  for (const s of b.segments) {\n    if (!s || !text(s.id) || seen.has(s.id) || !value(s.top) || !value(s.expected) || s.expected<0) throw Error(\"Invalid segment\");\n    seen.add(s.id);\n    const recovered=s.top-prior, difference=recovered-s.expected;\n    if (recovered<0 || Math.abs(difference)>x.tolerance) issues.push({bar:b.id,segment:s.id,recovered,difference});\n    segments.push({id:s.id,recovered,difference});\n    prior=s.top;\n  }\n  bars.push({id:b.id,total:prior-b.base,segments});\n}\nreturn {route:issues.length?\"hold\":\"review\",details:{unit:x.unit,bars,issues}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-chart-stack-segments\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-chart-stack-segments\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "0102ffba-af7b-5d60-a4b0-bb05a162c52c",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Recover stacked chart segment values\nOne graphics proof supplies the observed cumulative segment tops and the approved component table.\n\n**Input.** unit is a nonempty value unit. tolerance is a finite nonnegative amount in that unit. bars is a nonempty array of {id,base,segments}; unique bar IDs, finite baselines, and bottom-to-top segments of {id,top,expected} with unique IDs per bar, finite tops and nonnegative expected values. Supply additive, nonnegative stacks on a linear value scale.\n\n**Output.** Per-segment increment and signed difference from the approved value, with per-bar totals. Hold if levels descend or any increment exceeds the stated tolerance.\n\n**Human decision.** The graphics editor verifies the observation scale, baseline and segment order against the approved artwork and source table.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "b2f66246-1c5b-5198-831b-d9e513c163bb",
+  "tags": []
+}

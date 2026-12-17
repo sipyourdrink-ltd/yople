@@ -1,0 +1,118 @@
+{
+  "id": "b51869275b117f10",
+  "name": "Yople | Check the approved turnaround rule",
+  "active": false,
+  "nodes": [
+    {
+      "id": "9443e198-c923-5825-964b-dee5e793870a",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "831ad6ec-b193-5763-88d9-1f8d5b9f13d4",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"rule\":\"mean\",\"limitMinutes\":30,\"rows\":[{\"id\":\"r1\",\"minutes\":10},{\"id\":\"r2\",\"minutes\":40}]}},{\"json\":{\"rule\":\"every\",\"limitMinutes\":30,\"rows\":[{\"id\":\"r1\",\"minutes\":10},{\"id\":\"r2\",\"minutes\":40}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "a0013cab-5ec9-5217-881a-7ee0255a7147",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "a6bb1449-f69e-5766-94d7-7124d081d698",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x) {\n  if (!x || ![\"mean\",\"every\"].includes(x.rule) || !Number.isFinite(x.limitMinutes) || x.limitMinutes < 0 || !Array.isArray(x.rows) || !x.rows.length) throw Error(\"Invalid turnaround rule or manifest\");\n  const ids = new Set(), missing = [], breaches = [];\n  let sum = 0;\n  for (const r of x.rows) {\n    if (!r || typeof r.id !== \"string\" || !r.id.trim() || ids.has(r.id) || (r.minutes !== null && (!Number.isFinite(r.minutes) || r.minutes < 0))) throw Error(\"Invalid or duplicate duration row\");\n    ids.add(r.id);\n    if (r.minutes === null) missing.push(r.id);\n    else {\n      sum += r.minutes;\n      if (r.minutes > x.limitMinutes) breaches.push(r.id);\n    }\n  }\n  if (!Number.isFinite(sum)) throw Error(\"Duration sum overflow\");\n  const mean = missing.length ? null : sum / x.rows.length;\n  const ruleFailed = x.rule === \"every\" ? breaches.length > 0 : mean !== null && mean > x.limitMinutes;\n  return {route: missing.length || ruleFailed ? \"hold\" : \"review\", details:{meanMinutes:mean, breaches, missing, rule:x.rule}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"edu-report-retest\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"edu-report-retest\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "b90cbba8-d6f1-5019-abed-76abdd180bdf",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Check the approved turnaround rule\nQA receives one frozen, complete manifest of eligible requests and measured durations for the staged query.\n\n**Input.** rule is mean or every, limitMinutes is nonnegative; rows have distinct id and finite nonnegative minutes or null for unknown duration.\n\n**Output.** Mean duration, individual breaches, missing records and the selected rule's disposition.\n\n**Human decision.** The operations owner chooses the intended service commitment and confirms exclusions before QA issues a pass decision.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "95b8fe4f-c1aa-5efa-99f7-d3a09c4aad68",
+  "tags": []
+}

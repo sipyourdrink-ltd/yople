@@ -1,0 +1,118 @@
+{
+  "id": "a5a31b7a76bc803a",
+  "name": "Yople | Pool waste rates within each shift",
+  "active": false,
+  "nodes": [
+    {
+      "id": "13cd504c-dbfc-5bdd-bdb5-61b15b357433",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "75d1e2f9-f7c9-5260-a2cc-4c63b042e11c",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"services\":[{\"id\":\"b1\",\"shift\":\"breakfast\",\"meals\":40,\"observedStages\":[\"prep\",\"surplus\",\"plates\"],\"tickets\":[{\"id\":\"b1p\",\"stage\":\"plates\",\"netGrams\":500}]},{\"id\":\"l1\",\"shift\":\"lunch\",\"meals\":125,\"observedStages\":[\"prep\",\"surplus\",\"plates\"],\"tickets\":[{\"id\":\"l1p\",\"stage\":\"plates\",\"netGrams\":2400}]}]}},{\"json\":{\"services\":[{\"id\":\"b1\",\"shift\":\"breakfast\",\"meals\":40,\"observedStages\":[\"prep\",\"plates\"],\"tickets\":[{\"id\":\"b1p\",\"stage\":\"plates\",\"netGrams\":500}]},{\"id\":\"l1\",\"shift\":\"lunch\",\"meals\":0,\"observedStages\":[\"prep\",\"surplus\",\"plates\"],\"tickets\":[]}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "4e0c9205-4568-56d6-9cf4-6afe4b27e2a2",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "0fd82fdc-699b-5d83-8f5c-df7757b75057",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x) {\n  if (!x || !Array.isArray(x.services) || !x.services.length) throw Error(\"Service records required\");\n  const stages = [\"prep\",\"surplus\",\"plates\"];\n  const total = {breakfast:{meals:0,grams:{prep:0,surplus:0,plates:0}}, lunch:{meals:0,grams:{prep:0,surplus:0,plates:0}}};\n  const seenServices = new Set(), seenTickets = new Set(), excluded = [];\n  for (const s of x.services) {\n    if (!s || typeof s.id !== \"string\" || !s.id.trim() || seenServices.has(s.id) || ![\"breakfast\",\"lunch\"].includes(s.shift) || !Number.isSafeInteger(s.meals) || s.meals < 0 || !Array.isArray(s.observedStages) || !Array.isArray(s.tickets) || s.observedStages.some(stage => !stages.includes(stage)) || new Set(s.observedStages).size !== s.observedStages.length) throw Error(\"Invalid service\");\n    seenServices.add(s.id);\n    const included = s.meals > 0 && s.observedStages.length === stages.length;\n    for (const t of s.tickets) {\n      if (!t || typeof t.id !== \"string\" || !t.id.trim() || seenTickets.has(t.id) || !s.observedStages.includes(t.stage) || !Number.isFinite(t.netGrams) || t.netGrams < 0) throw Error(\"Invalid or duplicate weigh-in\");\n      seenTickets.add(t.id);\n      if (included) total[s.shift].grams[t.stage] += t.netGrams;\n    }\n    if (included) total[s.shift].meals += s.meals;\n    else excluded.push(s.id);\n  }\n  const rates = {};\n  for (const [shift, row] of Object.entries(total)) {\n    if (!Number.isSafeInteger(row.meals) || Object.values(row.grams).some(v => !Number.isFinite(v))) throw Error(\"Shift sum overflow\");\n    rates[shift] = row.meals ? Object.fromEntries(stages.map(stage => [stage, row.grams[stage] / row.meals / 10])) : null;\n  }\n  return {route: excluded.length || !rates.breakfast || !rates.lunch ? \"hold\" : \"review\", details:{totals:total, kilogramsPerHundredMeals:rates, excluded}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"office-waste\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"office-waste\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "e61971df-a408-51d3-a31a-d5237bc4cb61",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Pool waste rates within each shift\nComparable breakfast and lunch meal-count forms and their audited weigh-in tickets are available.\n\n**Input.** services contain unique id, shift (breakfast or lunch), nonnegative integer meals, three expected observed stages including true zero readings via observedStages, and tickets with unique id, stage and nonnegative netGrams.\n\n**Output.** Per-shift kilograms per hundred meals by stage and service IDs excluded for incomplete observations or zero covers.\n\n**Human decision.** Kitchen staff confirm classification and weighing practice. The manager authorizes any operational trial.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "eb775fbc-377f-5fd5-b028-953d7705691b",
+  "tags": []
+}

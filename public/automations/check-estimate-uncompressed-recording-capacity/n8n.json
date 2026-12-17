@@ -1,0 +1,118 @@
+{
+  "id": "9cbf2bf80c64adbe",
+  "name": "Yople | Estimate whole-frame PCM recording capacity",
+  "active": false,
+  "nodes": [
+    {
+      "id": "08b66f4c-55f3-5092-a16b-9f15ea06c7d5",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "6df1cdb5-e6fc-5591-9b7f-d8d1f938424f",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"freeBytes\":193024,\"reserveBytes\":1000,\"overheadBytes\":24,\"formatMaxDataBytes\":4000000,\"channels\":2,\"bytesPerSample\":2,\"blockAlignment\":4,\"sampleRate\":48000,\"requestedSeconds\":1}},{\"json\":{\"freeBytes\":193024,\"reserveBytes\":1000,\"overheadBytes\":24,\"formatMaxDataBytes\":4000000,\"channels\":2,\"bytesPerSample\":2,\"blockAlignment\":4,\"sampleRate\":48000,\"requestedSeconds\":2}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "f881b266-d945-5a38-9fdb-bd2027f4b34c",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "e62eca2b-fdd2-5b64-9731-de9a8e957e9d",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst natural = v => Number.isSafeInteger(v) && v >= 0;\nif (!x || ![x.freeBytes, x.reserveBytes, x.overheadBytes, x.formatMaxDataBytes, x.channels, x.bytesPerSample,\n    x.blockAlignment, x.sampleRate, x.requestedSeconds].every(natural) || x.channels < 1 || x.channels > 64 ||\n    x.bytesPerSample < 1 || x.bytesPerSample > 8 || x.blockAlignment < 1 || x.sampleRate < 1 ||\n    x.sampleRate > 1000000 || x.requestedSeconds < 1 || x.formatMaxDataBytes < 1) throw Error(\"Invalid fixed-width PCM capacity packet\");\nconst bytesPerFrame = x.channels * x.bytesPerSample;\nif (x.blockAlignment !== bytesPerFrame) {\n  return { route: \"hold\", details: { expectedBlockAlignment: bytesPerFrame, statedBlockAlignment: x.blockAlignment } };\n}\nconst spaceBytes = Math.max(0, Math.max(0, x.freeBytes - x.reserveBytes) - x.overheadBytes);\nconst usableBytes = Math.min(spaceBytes, x.formatMaxDataBytes);\nconst wholeFrames = (usableBytes - usableBytes % bytesPerFrame) / bytesPerFrame;\nconst wholeSeconds = Math.floor(wholeFrames / x.sampleRate);\nconst shortSeconds = Math.max(0, x.requestedSeconds - wholeSeconds);\nreturn { route: shortSeconds ? \"hold\" : \"review\", details: { bytesPerFrame, usableBytes, wholeFrames, wholeSeconds,\n  shortSeconds, limit: spaceBytes < x.formatMaxDataBytes ? \"storage\" : spaceBytes > x.formatMaxDataBytes ? \"format\" : \"both\" } };\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-estimate-uncompressed-recording-capacity\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-estimate-uncompressed-recording-capacity\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "a2bea386-93ea-5301-8a91-399a2528c0c1",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Estimate whole-frame PCM recording capacity\nThe studio provides a verified storage snapshot, recording format and planned recording duration.\n\n**Input.** freeBytes, reserveBytes, overheadBytes and formatMaxDataBytes are nonnegative safe integer bytes; formatMaxDataBytes is the approved file data cap. channels 1–64, bytesPerSample 1–8 and blockAlignment are whole numbers. sampleRate 1–1000000 frames/second and requestedSeconds is a positive integer. Fixed-width interleaved PCM only.\n\n**Output.** Returns exact whole-frame capacity, whole seconds, limiting constraint and any second shortfall. Holds inconsistent block alignment or an insufficient estimate.\n\n**Human decision.** The audio producer verifies the actual PCM format cap, recorder's overhead and free-byte snapshot before planning a session.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "bfeb81fc-1fc2-54b0-9f98-a0a71545539e",
+  "tags": []
+}

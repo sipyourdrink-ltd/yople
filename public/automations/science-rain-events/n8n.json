@@ -1,0 +1,118 @@
+{
+  "id": "858dbb28a289a200",
+  "name": "Yople | Separate rain events with observed dry runs",
+  "active": false,
+  "nodes": [
+    {
+      "id": "9ad97dcd-a6b5-58cd-b9e5-27f3d0c2b440",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "33f77300-f4e3-5528-8b53-693197b81178",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"stepMinutes\":15,\"dryMinutes\":30,\"depthsTenthMm\":[0,10,0,7,0,0,5,0]}},{\"json\":{\"stepMinutes\":15,\"dryMinutes\":30,\"depthsTenthMm\":[0,10,0,null,7,0,0,5]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "878daaf0-465c-52d2-8afb-16213051a30c",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "1347b11c-501a-548e-8a21-6b023c170fb4",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst positive = value => Number.isSafeInteger(value) && value > 0 && value <= 1e9;\nif (!x || !positive(x.stepMinutes) || !positive(x.dryMinutes) || !Array.isArray(x.depthsTenthMm) ||\n    !x.depthsTenthMm.length || !x.depthsTenthMm.every(value => value === null || value === 0 || positive(value))) throw new Error(\"Invalid gauge intervals\");\nconst events = [];\nconst missing = [];\nconst uncertainLinks = [];\nlet current = null;\nlet dry = 0;\nlet certifiedBreak = false;\nlet unknownGap = false;\nfor (const [i, depth] of x.depthsTenthMm.entries()) {\n    if (depth === null) {\n        missing.push(i);\n        unknownGap = true;\n        dry = 0;\n    } else if (depth === 0) {\n        dry += x.stepMinutes;\n        if (dry >= x.dryMinutes) certifiedBreak = true;\n    } else {\n        if (!current || certifiedBreak || unknownGap) {\n            if (current) {\n                events.push(current);\n                if (unknownGap && !certifiedBreak) uncertainLinks.push({fromWet: current.last, toWet: i});\n            }\n            current = {first: i, last: i, depthTenthMm: depth};\n        } else {\n            current.last = i;\n            current.depthTenthMm += depth;\n            if (!Number.isSafeInteger(current.depthTenthMm)) throw new Error(\"Rain depth exceeds integer range\");\n        }\n        dry = 0;\n        certifiedBreak = false;\n        unknownGap = false;\n    }\n}\nif (current) events.push(current);\nreturn {route: missing.length ? \"hold\" : \"review\", details: {events, missing, uncertainLinks}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"science-rain-events\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"science-rain-events\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "63282d9e-eb8a-57e5-9a8c-53ad877cb516",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Separate rain events with observed dry runs\nA hydrologist submits regular-gauge observation depths for an event study window.\n\n**Input.** stepMinutes is positive integer interval duration; dryMinutes is a positive integer inclusive separation threshold. depthsTenthMm is a nonempty ordered array of nonnegative safe integers representing tenths of millimeters per contiguous interval, or null for missing data. The station owner certifies the fixed interval grid.\n\n**Output.** Wet interval groups with inclusive first and last zero-based index and measured depth in tenths of millimeters, missing intervals, and pairs whose separation cannot be established.\n\n**Human decision.** The hydrologist approves the dry period, event inclusion criteria and treatment of incomplete records.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "988f98c4-597a-5978-b6eb-a72bdeba3205",
+  "tags": []
+}

@@ -1,0 +1,118 @@
+{
+  "id": "cff251c8ac027226",
+  "name": "Yople | Map cleaned text offsets to source spans",
+  "active": false,
+  "nodes": [
+    {
+      "id": "4b472315-ea18-514b-9021-8e34e87f26b6",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "1d220af4-dd08-53d4-8a8a-a05b66d31dfc",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"revision\":\"manual-r7\",\"cleanedLength\":5,\"sourceLength\":30,\"segments\":[{\"start\":0,\"end\":3,\"sourceStart\":10},{\"start\":3,\"end\":5,\"sourceStart\":20}],\"requests\":[{\"id\":\"cite-a\",\"start\":2,\"end\":5}]}},{\"json\":{\"revision\":\"manual-r7\",\"cleanedLength\":5,\"sourceLength\":30,\"segments\":[{\"start\":0,\"end\":3,\"sourceStart\":10},{\"start\":3,\"end\":4,\"sourceStart\":null},{\"start\":4,\"end\":5,\"sourceStart\":20}],\"requests\":[{\"id\":\"cite-a\",\"start\":2,\"end\":5}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "e2212725-bf12-51f1-a1ca-c95be230c5d8",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "9dd059c7-63b9-58a2-bda9-90d7cc480577",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst n=v=>Number.isSafeInteger(v) && v>=0 && v<=1e9;\n    const range=(r,limit)=>r && n(r.start) && n(r.end) && r.end>r.start && r.end<=limit;\n    if (!x || typeof x.revision!=='string' || !x.revision.trim() || !n(x.cleanedLength) || !n(x.sourceLength) ||\n        !Array.isArray(x.segments) || x.segments.length>5000 ||\n        !Array.isArray(x.requests) || !x.requests.length || x.requests.length>1000) throw Error('Invalid offset-map packet');\n    for (const segment of x.segments) {\n      if (!range(segment,x.cleanedLength) || (segment.sourceStart!==null &&\n          (!n(segment.sourceStart) || segment.sourceStart+segment.end-segment.start>x.sourceLength))) throw Error('Invalid offset-map segment');\n    }\n    const segments=[...x.segments].sort((a,b)=>a.start-b.start);\n    if (segments.some((s,i)=>i>0 && s.start<segments[i-1].end)) throw Error('Overlapping cleaned segments');\n    const ids=new Set(), results=[];\n    for (const q of x.requests) {\n      if (!range(q,x.cleanedLength) || typeof q.id!=='string' || !q.id.trim() || ids.has(q.id)) throw Error('Invalid offset request');\n      ids.add(q.id);\n      const spans=[], unmapped=[];\n      let position=q.start;\n      const hole=(start,end)=>{\n        const prior=unmapped[unmapped.length-1];\n        if (prior && prior.end===start) prior.end=end;\n        else unmapped.push({start,end});\n      };\n      for (const segment of segments) {\n        if (segment.end<=q.start) continue;\n        if (segment.start>=q.end) break;\n        const start=Math.max(q.start,segment.start), end=Math.min(q.end,segment.end);\n        if (position<start) hole(position,start);\n        if (segment.sourceStart===null) hole(start,end);\n        else {\n          const sourceStart=segment.sourceStart+start-segment.start;\n          const sourceEnd=sourceStart+end-start;\n          const prior=spans[spans.length-1];\n          if (prior && prior.cleanEnd===start && prior.sourceEnd===sourceStart) {\n            prior.cleanEnd=end;\n            prior.sourceEnd=sourceEnd;\n          } else spans.push({cleanStart:start,cleanEnd:end,sourceStart,sourceEnd});\n        }\n        position=end;\n      }\n      if (position<q.end) hole(position,q.end);\n      results.push({id:q.id,spans,unmapped});\n    }\n    return {route:results.some(r=>r.unmapped.length)?'hold':'review',details:{revision:x.revision,results}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-chunk-document-anchor\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-chunk-document-anchor\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "721f51ea-0918-5fe3-88b5-3f9a2fa41457",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Map cleaned text offsets to source spans\nA publisher supplies one source revision, the pipeline offset map and requested cleaned-text ranges.\n\n**Input.** revision is a nonempty source revision ID. cleanedLength and sourceLength are nonnegative integer UTF-16 code units at most one billion. segments is an array of disjoint {start,end,sourceStart}; ends are exclusive, sourceStart is null for generated material, and mapped segments preserve unit length. requests is a nonempty array of unique {id,start,end} ranges. At most 5000 segments and 1000 requests.\n\n**Output.** Ordered source spans and cleaned-coordinate holes for each requested range. Hold any requested code units without exact provenance.\n\n**Human decision.** The citation tooling editor verifies the revision and inspects each returned source span against the original snapshot before citing it.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "d23a3e39-7594-59fd-82ab-921d3486b267",
+  "tags": []
+}

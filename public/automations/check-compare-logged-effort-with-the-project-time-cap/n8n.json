@@ -1,0 +1,118 @@
+{
+  "id": "5242fd04b066c285",
+  "name": "Yople | Separate posted and pending effort against a cap",
+  "active": false,
+  "nodes": [
+    {
+      "id": "91d89226-b53b-5fd3-9c09-9087dc8447db",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "1b9e8823-cf2e-570e-8add-27d34e3caf36",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"authorizedMinutes\":600,\"items\":[{\"id\":\"WP-A\",\"postedMinutes\":300,\"pendingDeltaMinutes\":25},{\"id\":\"WP-B\",\"postedMinutes\":250,\"pendingDeltaMinutes\":-10}]}},{\"json\":{\"authorizedMinutes\":600,\"items\":[{\"id\":\"WP-A\",\"postedMinutes\":300,\"pendingDeltaMinutes\":75},{\"id\":\"WP-B\",\"postedMinutes\":260,\"pendingDeltaMinutes\":-10}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "c46a0319-0b3c-5bf2-b8bc-47dd328a8276",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "3fd3a81a-cde3-5cc2-bd07-82e71a16a87b",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst integer = value => Number.isSafeInteger(value) && Math.abs(value) <= 1e12;\nif (!x || !integer(x.authorizedMinutes) || x.authorizedMinutes < 0 ||\n    !Array.isArray(x.items) || !x.items.length || x.items.length > 10000) throw new Error(\"Invalid project effort pack\");\nconst ids = new Set();\nconst invalidProjected = [];\nlet postedMinutes = 0;\nlet pendingDeltaMinutes = 0;\nfor (const row of x.items) {\n    if (!row || typeof row.id !== \"string\" || !row.id.trim() || ids.has(row.id) ||\n        !integer(row.postedMinutes) || row.postedMinutes < 0 || !integer(row.pendingDeltaMinutes)) throw new Error(\"Invalid work package\");\n    ids.add(row.id);\n    if (row.postedMinutes + row.pendingDeltaMinutes < 0) invalidProjected.push(row.id);\n    postedMinutes += row.postedMinutes;\n    pendingDeltaMinutes += row.pendingDeltaMinutes;\n    if (![postedMinutes, pendingDeltaMinutes, postedMinutes + pendingDeltaMinutes].every(Number.isSafeInteger)) throw new Error(\"Effort totals exceed integer range\");\n}\nconst projectedMinutes = invalidProjected.length ? null : postedMinutes + pendingDeltaMinutes;\nconst postedOverrun = Math.max(0, postedMinutes - x.authorizedMinutes);\nconst projectedOverrun = projectedMinutes === null ? null : Math.max(0, projectedMinutes - x.authorizedMinutes);\nreturn {route: invalidProjected.length || postedOverrun || projectedOverrun ? \"hold\" : \"review\",\n    details: {postedMinutes, pendingDeltaMinutes, projectedMinutes, postedOverrun, projectedOverrun, invalidProjected}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-compare-logged-effort-with-the-project-time-cap\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-compare-logged-effort-with-the-project-time-cap\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "4ccb28af-3c8b-514c-9c36-cec4042c6a6b",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Separate posted and pending effort against a cap\nA project owner supplies a frozen work-package allowance and reconciled work summaries for one approval period.\n\n**Input.** authorizedMinutes is the overall nonnegative safe integer approved cap. items contains distinct {id, postedMinutes, pendingDeltaMinutes} with postedMinutes nonnegative and pendingDeltaMinutes a signed safe integer representing additional effort or a correction. Pending effects exclude work already posted and are pre-reconciled by work ID.\n\n**Output.** Posted and pending scenario minutes, posted and projected overruns and work IDs with impossible negative projected time. Hold means a cap is breached or a proposed correction makes its item's time negative.\n\n**Human decision.** The project owner verifies the cap revision and approves any carryover or exception separately from the posted position.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "bb055e24-3d67-5a9f-b3f8-35d7def49d17",
+  "tags": []
+}

@@ -13,11 +13,16 @@ class CatalogRankingTests(unittest.TestCase):
     def test_timekeeping_and_timeout_are_distinct(self):
         script = ("import json,catalog_mcp as m; "
                   "print(json.dumps([[r['id'] for r in m.search_workflows(q)['rows']] "
-                  "for q in ('time', 'timed out', 'timeout')]))")
+                  "for q in ('time', 'timed out', 'timeout', 'time export')]))")
         result = subprocess.run([sys.executable, "-B", "-c", script], cwd=ROOT / "dist",
                                 text=True, capture_output=True, timeout=60, check=True)
-        ordinary, elapsed, timeout = json.loads(result.stdout)
-        self.assertIn("audit-time-export-decimal-conversion", ordinary)
+        ordinary, elapsed, timeout, exported = json.loads(result.stdout)
+        # More than three records can tie on the single word. Require literal
+        # hits, then check the named export task with the specific second term.
+        self.assertEqual(len(ordinary), 3)
+        for wid in ordinary:
+            self.assertIn("time", wid.split("-"))
+        self.assertIn("audit-time-export-decimal-conversion", exported)
         self.assertNotIn("disputed-crate-commit", ordinary)
         for rows in (elapsed, timeout):
             self.assertIn("disputed-crate-commit", rows)
@@ -78,7 +83,7 @@ class CatalogRankingTests(unittest.TestCase):
             "《美术课》": "reusable-session-packing",
             "美术课！": "reusable-session-packing",
         }
-        queries = [*cases, "的打", "перевод с английского"]
+        queries = [*cases, "的打", "перевод с английского", "TRACE checkpoint"]
         script = (
             "import json,catalog_mcp as m; "
             "q=json.loads(" + repr(json.dumps(queries, ensure_ascii=False)) + "); "
@@ -90,6 +95,8 @@ class CatalogRankingTests(unittest.TestCase):
         got = json.loads(result.stdout)
         for query, expected in cases.items():
             self.assertIn(expected, got[query], query)
+        self.assertEqual(got["TRACE checkpoint"][0], "trace-historical-window")
+        self.assertEqual(got["TRACE checkpoint"], got["TRACE с checkpoint"])
         self.assertEqual(got["的打"], [])
         self.assertEqual(got["перевод с английского"], [])
 

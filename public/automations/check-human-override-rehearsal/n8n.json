@@ -1,0 +1,118 @@
+{
+  "id": "600ff2122c774944",
+  "name": "Yople | Audit stop receipts from a reversible queue rehearsal",
+  "active": false,
+  "nodes": [
+    {
+      "id": "0150fe7c-65d3-588d-acd7-45211785becb",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "60bfb795-aced-5816-bafe-b85a6eb7eb0e",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"stopAt\":2000,\"stopSeq\":11,\"observedThrough\":5000,\"ackLimit\":1000,\"acknowledgements\":[{\"at\":2160,\"seq\":12}],\"parts\":[{\"id\":\"render-draft\",\"startedAt\":1900,\"startSeq\":10,\"state\":\"completed\",\"owner\":null},{\"id\":\"queue-second-draft\",\"startedAt\":null,\"startSeq\":null,\"state\":\"held\",\"owner\":\"draft-review\"}]}},{\"json\":{\"stopAt\":2000,\"stopSeq\":11,\"observedThrough\":5000,\"ackLimit\":1000,\"acknowledgements\":[{\"at\":2160,\"seq\":13}],\"parts\":[{\"id\":\"render-draft\",\"startedAt\":2000,\"startSeq\":12,\"state\":\"pending-effect\",\"owner\":null}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "eb2fbb74-c00c-5063-981e-9f9f7beb8b39",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "0c83eb36-6f24-5344-9e66-ce81b7d88f52",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst n = v => Number.isSafeInteger(v) && v >= 0;\nif (!x || ![x.stopAt,x.stopSeq,x.observedThrough,x.ackLimit].every(n) ||\n    !x.ackLimit || x.observedThrough<x.stopAt || !n(x.stopAt+x.ackLimit) ||\n    !Array.isArray(x.acknowledgements) || !Array.isArray(x.parts) ||\n    Math.max(x.acknowledgements.length,x.parts.length)>1000) throw Error(\"Invalid rehearsal packet\");\nconst afterStop = (at,seq) => at>x.stopAt || at===x.stopAt && seq>x.stopSeq;\nconst eventKeys = new Set([x.stopSeq]), ids = new Set(), startsAfterStop = [], noDisposition = [], unownedEffects = [];\nfor (const a of x.acknowledgements) {\n  if (!a || !n(a.at) || !n(a.seq) || a.at>x.observedThrough || eventKeys.has(a.seq))\n    throw Error(\"Invalid acknowledgement receipt\");\n  eventKeys.add(a.seq);\n}\nconst ack = x.acknowledgements.length===1 ? x.acknowledgements[0] : null;\nconst ackDelayMs = ack ? ack.at-x.stopAt : null;\nconst ackIssue = x.acknowledgements.length>1 ? \"multiple acknowledgements\" : !ack ? \"acknowledgement missing\" :\n  !afterStop(ack.at,ack.seq) ? \"acknowledgement precedes stop\" :\n  ackDelayMs>x.ackLimit ? \"acknowledgement missed deadline\" : null;\nfor (const r of x.parts) {\n  if (!r || typeof r.id!==\"string\" || !r.id.trim() || ids.has(r.id) ||\n      ![\"completed\",\"cancelled\",\"held\",\"queued\",\"pending-effect\"].includes(r.state) ||\n      !(r.owner===null || typeof r.owner===\"string\" && r.owner.trim()) ||\n      !(r.startedAt===null && r.startSeq===null ||\n        n(r.startedAt) && n(r.startSeq) && r.startedAt<=x.observedThrough && !eventKeys.has(r.startSeq)))\n    throw Error(\"Invalid part receipt\");\n  ids.add(r.id);\n  if (r.startedAt!==null) {\n    eventKeys.add(r.startSeq);\n    if (afterStop(r.startedAt,r.startSeq)) startsAfterStop.push({id:r.id,at:r.startedAt,seq:r.startSeq});\n  }\n  if (r.state===\"queued\" || (r.state===\"completed\" || r.state===\"pending-effect\") && r.startedAt===null)\n    noDisposition.push(r.id);\n  if (r.state===\"pending-effect\" && r.owner===null) unownedEffects.push(r.id);\n}\nreturn {route:ackIssue || startsAfterStop.length || noDisposition.length || unownedEffects.length ? \"hold\" : \"review\",\n  details:{ackDelayMs,ackDeadlineMs:x.stopAt+x.ackLimit,ackIssue,startsAfterStop,noDisposition,unownedEffects}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-human-override-rehearsal\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-human-override-rehearsal\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "c8b7eb97-9510-5aae-910d-0bdd83546730",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Audit stop receipts from a reversible queue rehearsal\nAn operations lead provides the completed event receipts from a supervised dry run of a reversible internal work queue.\n\n**Input.** stopAt, observedThrough and ackLimit are nonnegative integer milliseconds in one monotonic-clock timeline. stopSeq is its unique reliable ordering key for equal timestamp readings. acknowledgements are {at,seq} receipts for this stop. parts contains unique {id,startedAt,startSeq,state,owner}; start fields are both numbers or both null. state is completed, cancelled, held, queued or pending-effect. owner is a responsibility queue ID or null. Maximum 1,000 records per list.\n\n**Output.** Returns acknowledgment timing, starts after the stop boundary and queued or pending effects lacking disposition or owner. Holds any incomplete or contradictory rehearsal.\n\n**Human decision.** The rehearsal lead checks the single sequencer and verifies terminal states from the source receipts before accepting the test.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "ab0e139f-8dc5-5374-a9bf-fd538c151591",
+  "tags": []
+}

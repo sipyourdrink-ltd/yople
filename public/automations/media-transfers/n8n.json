@@ -1,0 +1,118 @@
+{
+  "id": "7bcd67aa0cf51e86",
+  "name": "Yople | Reconcile interbranch transit by ID",
+  "active": false,
+  "nodes": [
+    {
+      "id": "2cef28f0-2169-5dce-bba4-85c838b24091",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "0e267d81-1436-5fc2-b8b8-317f2c4a4195",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"opening\":[\"m1\"],\"dispatched\":[\"m2\",\"m3\"],\"received\":[\"m1\",\"m2\"],\"closing\":[\"m3\"]}},{\"json\":{\"opening\":[\"m1\"],\"dispatched\":[\"m2\"],\"received\":[\"m3\"],\"closing\":[\"m2\"]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "7b296124-919d-5be0-8a9e-be44db4bc59b",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "f673debe-f06b-5f60-9954-f967cfdce920",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x) {\n  if (!x) throw Error(\"Movement sets required\");\n  function read(values) {\n    if (!Array.isArray(values) || values.some(id => typeof id !== \"string\" || !id.trim()) || new Set(values).size !== values.length) throw Error(\"Invalid or repeated movement ID\");\n    return new Set(values);\n  }\n  const opening = read(x.opening), dispatched = read(x.dispatched), received = read(x.received), closing = read(x.closing);\n  const repeatedDeparture = [...dispatched].filter(id => opening.has(id));\n  const inScope = new Set([...opening,...dispatched]);\n  const unexplainedReceipts = [...received].filter(id => !inScope.has(id));\n  const calculatedClosing = [...inScope].filter(id => !received.has(id));\n  const calculatedSet = new Set(calculatedClosing);\n  const missingFromClosing = calculatedClosing.filter(id => !closing.has(id));\n  const extraClosing = [...closing].filter(id => !calculatedSet.has(id));\n  return {route: repeatedDeparture.length || unexplainedReceipts.length || missingFromClosing.length || extraClosing.length ? \"hold\" : \"review\", details:{openingCount:opening.size,dispatchCount:dispatched.size,receivedCount:received.size,calculatedClosing,repeatedDeparture,unexplainedReceipts,missingFromClosing,extraClosing}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"media-transfers\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"media-transfers\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "13d791bd-3a53-5c6b-a0ba-f40f90835148",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Reconcile interbranch transit by ID\nCirculation freezes opening, dispatched, received and closing movement IDs at the agreed period cutoff.\n\n**Input.** opening, dispatched, received and closing are arrays of unique movement ID strings for eligible interbranch trips; a movement ID represents one trip.\n\n**Output.** Opening, outbound and received counts with calculated closing movement IDs, duplicate openings and unexplained closing or received movements.\n\n**Human decision.** The circulation lead confirms counting rules for repeat movements, returns and transfers still in transit.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "9c9a9843-8e16-5cee-952c-c1a5cc4270a6",
+  "tags": []
+}

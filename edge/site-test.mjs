@@ -22,7 +22,12 @@ async function expectAsset(path, file, options) {
   return response;
 }
 
+await expectAsset("/automations/receive/n8n.json", "automations/receive/n8n.json");
+await expectAsset("/automations/receive.zip", "automations/receive.zip");
+
 const routes = [
+  ["/procedures", "procedures.html", ["/procedures.html", "/procedures/"]],
+  ["/automations", "automations.html", ["/automations.html", "/automations/"]],
   ["/", "index.html", ["/index.html"]],
   ["/departments", "departments/index.html", ["/departments/", "/departments/index.html"]],
   ["/departments/privacy", "departments/privacy.html", ["/departments/privacy.html", "/departments/privacy/"]],

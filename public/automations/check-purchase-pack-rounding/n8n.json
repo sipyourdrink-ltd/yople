@@ -1,0 +1,118 @@
+{
+  "id": "bb4a0c81b4ef818d",
+  "name": "Yople | Size the smallest whole-pack order",
+  "active": false,
+  "nodes": [
+    {
+      "id": "5dd8b570-f82b-5f36-b5c7-5a3b3ac094c7",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "4f4a52c3-8b61-56f6-98d0-1b6fdd7adb26",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"needUnits\":17,\"packUnits\":6,\"minimumUnits\":20,\"maxExcessUnits\":7}},{\"json\":{\"needUnits\":17,\"packUnits\":6,\"minimumUnits\":20,\"maxExcessUnits\":5}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "6894cd28-95eb-527b-b1ec-b62cffe78257",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "c11ac442-0f96-5277-bd21-f0d5595d7e4e",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst n=v=>Number.isSafeInteger(v) && v>=0 && v<=1e9;\n    if (!x || ![x.needUnits,x.minimumUnits,x.maxExcessUnits,x.packUnits].every(n) || !x.packUnits) throw Error('Invalid packing constraint');\n    const threshold=x.needUnits ? Math.max(x.needUnits,x.minimumUnits) : 0;\n    const packs=Math.ceil(threshold/x.packUnits);\n    const orderUnits=packs*x.packUnits, excess=orderUnits-x.needUnits;\n    return {route:excess>x.maxExcessUnits?'hold':'review',details:{packs,orderUnits,excess}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-purchase-pack-rounding\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-purchase-pack-rounding\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "12c9a723-caed-5e4a-9236-ae2e72aed3fd",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Size the smallest whole-pack order\nA buyer supplies a confirmed net unit requirement and the supplier packing constraints for one item.\n\n**Input.** needUnits, minimumUnits and maxExcessUnits are nonnegative safe integers at most one billion. packUnits is a positive integer on the same unit basis. A zero net need means zero packs, with the minimum applying only to a nonzero order.\n\n**Output.** Smallest permissible pack count, order units and surplus. Hold if the supplier constraint creates more surplus than the buyer has approved for review.\n\n**Human decision.** The buyer verifies the item, eligible unit conversions and approved excess tolerance before any separate purchase decision.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "d70f2215-d27b-5974-81ba-95f3f2a9e1c2",
+  "tags": []
+}

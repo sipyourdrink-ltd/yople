@@ -1,0 +1,118 @@
+{
+  "id": "be1e5c0543e743c3",
+  "name": "Yople | Remap chapter markers through audio removals",
+  "active": false,
+  "nodes": [
+    {
+      "id": "e2e1fde3-3a9b-5e5d-bafb-cbb156b2f1fb",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "ec8b9a24-37a2-5266-be3d-4b3c9ee24717",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"durationMs\":8000,\"cuts\":[{\"start\":1000,\"end\":3000}],\"markers\":[{\"id\":\"intro\",\"at\":0},{\"id\":\"interview\",\"at\":3000}]}},{\"json\":{\"durationMs\":8000,\"cuts\":[{\"start\":1000,\"end\":3000}],\"markers\":[{\"id\":\"intro\",\"at\":0},{\"id\":\"interview\",\"at\":1000}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "06ba9128-b315-5e63-9ca1-2b4e83ee0e60",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "b18a4894-9b4b-57c7-84a6-1a3ba5322db2",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst ms=v=>Number.isSafeInteger(v) && v>=0 && v<=1e9;\n    if (!ms(x?.durationMs) || !x.durationMs || !Array.isArray(x.cuts) || x.cuts.length>5000 ||\n        !Array.isArray(x.markers) || x.markers.length>5000) throw Error('Invalid edit map');\n    for (const cut of x.cuts) if (!cut || !ms(cut.start) || !ms(cut.end) ||\n      cut.end<=cut.start || cut.end>x.durationMs) throw Error('Invalid cut');\n    const cuts=[...x.cuts].sort((a,b)=>a.start-b.start), seen=new Set();\n    let removed=0, last=0;\n    for (const cut of cuts) {\n      if (cut.start<last) throw Error('Overlapping cut intervals');\n      last=cut.end;\n      removed+=cut.end-cut.start;\n    }\n    const moved=[], withinCut=[];\n    for (const marker of x.markers) {\n      if (!marker || typeof marker.id!=='string' || !marker.id.trim() || seen.has(marker.id) ||\n          !ms(marker.at) || marker.at>=x.durationMs) throw Error('Invalid marker');\n      seen.add(marker.id);\n      let offset=0, inside=null;\n      for (const cut of cuts) {\n        if (cut.start>marker.at) break;\n        if (cut.end>marker.at) { inside=cut; break; }\n        offset+=cut.end-cut.start;\n      }\n      if (inside) withinCut.push({id:marker.id,originalMs:marker.at,cutStartMs:inside.start,cutEndMs:inside.end});\n      else moved.push({id:marker.id,originalMs:marker.at,newMs:marker.at-offset,displacementMs:offset?-offset:0});\n    }\n    const durationMs=x.durationMs-removed;\n    return {route:withinCut.length || !durationMs?'hold':'review',details:{durationMs,removedMs:removed,moved,withinCut}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-rebuild-chapter-marker-positions-after-cuts\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-rebuild-chapter-marker-positions-after-cuts\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "6de769fd-ff23-5ded-8aff-c8070d0c69ac",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Remap chapter markers through audio removals\nThe producer exports original chapter offsets and a cut-only edit list from the same audio revision.\n\n**Input.** durationMs is a positive integer up to one billion. cuts is an array of nonoverlapping {start,end} integer millisecond offsets with exclusive end. markers is an array of up to 5000 unique {id,at} entries before the original exclusive end. Cuts share the original timebase and may be supplied out of order.\n\n**Output.** New duration, moved marker offsets and signed displacement in milliseconds, plus anchors removed by a cut for manual relocation. Hold any removed anchor or an empty edited timeline.\n\n**Human decision.** The producer confirms the edit list contains removals only and listens to the revised chapter starts before publication.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "d1ffd1f0-b89b-5724-b8d4-2e45a3a3b24a",
+  "tags": []
+}

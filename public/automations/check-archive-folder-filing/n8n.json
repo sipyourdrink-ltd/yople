@@ -1,0 +1,118 @@
+{
+  "id": "825cbdfea466efb1",
+  "name": "Yople | Resolve inherited filing codes",
+  "active": false,
+  "nodes": [
+    {
+      "id": "f998c1f9-4206-5145-8af2-ababbc750d0d",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "7dc0864d-f54b-56e8-81ba-93f97ae7155d",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"folders\":[{\"id\":\"root\",\"parent\":null,\"code\":\"A\"},{\"id\":\"series\",\"parent\":\"root\",\"code\":\"B\"},{\"id\":\"file\",\"parent\":\"series\",\"code\":null}],\"targets\":[\"file\",\"root\"]}},{\"json\":{\"folders\":[{\"id\":\"root\",\"parent\":null,\"code\":\"A\"},{\"id\":\"file\",\"parent\":\"missing\",\"code\":null}],\"targets\":[\"file\"]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "2a2fab9e-37cf-5927-84fc-8f07d0a29a71",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "f01831ba-053b-51df-b3d5-ee53d0ce220c",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst text=s=>typeof s===\"string\" && s.trim().length>0;\nif (!x || !Array.isArray(x.folders) || !x.folders.length || !Array.isArray(x.targets) || !x.targets.length) throw Error(\"Folder tree and target IDs required\");\nconst folders=new Map();\nfor (const f of x.folders) {\n  if (!f || !text(f.id) || folders.has(f.id) || (f.parent!==null && !text(f.parent)) || (f.code!==null && !text(f.code))) throw Error(\"Invalid or repeated folder\");\n  folders.set(f.id,f);\n}\nif (x.targets.some(id=>!text(id)) || new Set(x.targets).size!==x.targets.length) throw Error(\"Invalid target IDs\");\nconst rows=x.targets.map(id=>{\n  const visited=new Set();\n  let cursor=id;\n  while (cursor!==null) {\n    if (visited.has(cursor)) return {id,code:null,source:null,issue:\"ancestry cycle\",unresolvedAt:cursor};\n    visited.add(cursor);\n    const folder=folders.get(cursor);\n    if (!folder) return {id,code:null,source:null,issue:\"missing folder\",unresolvedAt:cursor};\n    if (folder.code!==null) return {id,code:folder.code,source:cursor,issue:null};\n    cursor=folder.parent;\n  }\n  return {id,code:null,source:null,issue:\"no applicable code\"};\n});\nreturn {route:rows.some(r=>r.issue) ? \"hold\" : \"review\",details:{rows}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-archive-folder-filing\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-archive-folder-filing\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "a5a69b34-efe4-5bb0-9775-8d872062fc44",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Resolve inherited filing codes\nAn archivist supplies a stable folder tree and the IDs of folders with disputed filing labels.\n\n**Input.** folders contains unique {id,parent,code}; parent is a folder ID or null at the root, and code is an approved nonempty string or null. targets is a nonempty list of distinct existing or requested IDs.\n\n**Output.** Effective code and exact supplying ancestor for each target. Hold if a target has an unresolved parent, a cycle or no applicable code.\n\n**Human decision.** The records archivist verifies the tree revision and checks whether an explicit local code overrides the broader collection designation.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "337331b1-502f-5de5-a976-875992c1888b",
+  "tags": []
+}

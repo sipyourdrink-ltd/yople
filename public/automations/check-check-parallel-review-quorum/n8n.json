@@ -1,0 +1,118 @@
+{
+  "id": "4462a500bdc0dae3",
+  "name": "Yople | Check simultaneous independent review seats",
+  "active": false,
+  "nodes": [
+    {
+      "id": "b237b39a-5195-5f6f-a3a0-ccc3fc750f1e",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "b70e26f6-be4e-59f9-9631-a9fa3f6e8604",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"available\":[\"A\",\"B\"],\"seats\":[{\"id\":\"panel-1/expert\",\"eligible\":[\"A\",\"B\"]},{\"id\":\"panel-2/expert\",\"eligible\":[\"A\"]}]}},{\"json\":{\"available\":[\"A\",\"B\"],\"seats\":[{\"id\":\"panel-1/expert\",\"eligible\":[\"A\"]},{\"id\":\"panel-2/expert\",\"eligible\":[\"A\"]}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "b803d068-d928-5819-a5f5-517fc6ff7f23",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "33dfc58e-d649-57b6-abda-f844623ddc21",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst text = v => typeof v === \"string\" && v.trim();\nif (!Array.isArray(x?.seats) || !x.seats.length || x.seats.length > 250 || !Array.isArray(x.available) ||\n    x.available.length > 250 || !x.available.every(text) || new Set(x.available).size !== x.available.length) throw Error(\"Invalid simultaneous panel block\");\nconst available = new Set(x.available), choices = new Map(), matching = new Map();\nfor (const row of x.seats) {\n  if (!row || !text(row.id) || choices.has(row.id) || !Array.isArray(row.eligible) || row.eligible.length > 250 ||\n      !row.eligible.every(text)) throw Error(\"Invalid or duplicated seat\");\n  choices.set(row.id, [...new Set(row.eligible.filter(id => available.has(id)))]);\n}\nfunction fill(seat, checked) {\n  for (const reviewer of choices.get(seat)) {\n    if (checked.has(reviewer)) continue;\n    checked.add(reviewer);\n    if (!matching.has(reviewer) || fill(matching.get(reviewer), checked)) {\n      matching.set(reviewer, seat);\n      return true;\n    }\n  }\n  return false;\n}\nfor (const seat of choices.keys()) fill(seat, new Set());\nconst assignments = [...matching].map(([reviewer, seat]) => ({ seat, reviewer }));\nconst placed = new Set(assignments.map(row => row.seat));\nconst unfilled = [...choices.keys()].filter(seat => !placed.has(seat));\nconst constrainedSeats = new Set(unfilled), constrainedReviewers = new Set();\nfor (const seat of constrainedSeats) {\n  for (const reviewer of choices.get(seat)) {\n    constrainedReviewers.add(reviewer);\n    if (matching.has(reviewer)) constrainedSeats.add(matching.get(reviewer));\n  }\n}\nreturn { route: unfilled.length ? \"hold\" : \"review\", details: { assignments, unfilled,\n  constrainedSeats: [...constrainedSeats], constrainedReviewers: [...constrainedReviewers] } };\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-check-parallel-review-quorum\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-check-parallel-review-quorum\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "502c9033-fa07-5ad3-a177-b74827656c7d",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Check simultaneous independent review seats\nA program coordinator supplies one simultaneous panel block with required seats and approved eligible anonymous reviewer codes.\n\n**Input.** seats is a nonempty array up to 250 {id,eligible}; available is an array of up to 250 distinct anonymous reviewer codes. Each actual reviewer has one code and can fill one seat in this block. Eligibility already accounts for recusals and roles.\n\n**Output.** Returns a maximum distinct-reviewer assignment, unfilled seats and a constrained group of seats and eligible reviewers. Holds any uncovered seat.\n\n**Human decision.** The panel chair verifies mandates and current availability and authorizes independent alternates or changes separately.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "58b507f1-c717-5f31-bd76-b4465789cbfd",
+  "tags": []
+}

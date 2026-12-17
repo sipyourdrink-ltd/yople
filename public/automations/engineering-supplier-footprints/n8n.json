@@ -1,0 +1,118 @@
+{
+  "id": "78aa8c387cca0241",
+  "name": "Yople | Screen purchase lines for declaration coverage",
+  "active": false,
+  "nodes": [
+    {
+      "id": "2abddb5c-ee31-52a4-a0b0-f6408dba8b29",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "7deb1fde-054a-519e-9ee3-ceea08fc6110",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"purchases\":[{\"line\":\"PO-85-2\",\"sku\":\"BOARD-R6\",\"group\":\"paperboard\",\"unit\":\"kg\",\"day\":20710,\"quantityMilliunits\":85000}],\"declarations\":[{\"revision\":\"BOARD-R6-v3\",\"sku\":\"BOARD-R6\",\"unit\":\"kg\",\"fromDay\":20690,\"toDay\":20750,\"approved\":true}]}},{\"json\":{\"purchases\":[{\"line\":\"PO-85-2\",\"sku\":\"BOARD-R6\",\"group\":\"paperboard\",\"unit\":\"kg\",\"day\":20710,\"quantityMilliunits\":85000}],\"declarations\":[{\"revision\":\"BOARD-R6-v3\",\"sku\":\"BOARD-R6\",\"unit\":\"kg\",\"fromDay\":20690,\"toDay\":20750,\"approved\":true},{\"revision\":\"BOARD-R6-v4\",\"sku\":\"BOARD-R6\",\"unit\":\"kg\",\"fromDay\":20700,\"toDay\":20750,\"approved\":true}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "adb82594-6869-53a0-88dd-5e7294383685",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "5ef9ebdf-dba4-5768-a591-da08f0b72170",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst key = value => typeof value === \"string\" && !!value.trim();\nconst day = value => Number.isSafeInteger(value) && Math.abs(value) <= 1e8;\nif (!x || !Array.isArray(x.purchases) || !x.purchases.length || !Array.isArray(x.declarations)) throw new Error(\"Invalid coverage packet\");\nconst revisions = new Set();\nconst bySku = new Map();\nfor (const row of x.declarations) {\n    if (!row || ![row.revision, row.sku, row.unit].every(key) || revisions.has(row.revision) ||\n        !day(row.fromDay) || !day(row.toDay) || row.fromDay > row.toDay || typeof row.approved !== \"boolean\") throw new Error(\"Invalid or duplicate declaration\");\n    revisions.add(row.revision);\n    if (!bySku.has(row.sku)) bySku.set(row.sku, []);\n    bySku.get(row.sku).push(row);\n}\nconst lines = new Set();\nconst totals = new Map();\nconst exceptions = [];\nfor (const row of x.purchases) {\n    if (!row || ![row.line, row.sku, row.group, row.unit].every(key) || lines.has(row.line) || !day(row.day) ||\n        !Number.isSafeInteger(row.quantityMilliunits) || row.quantityMilliunits < 0) throw new Error(\"Invalid or repeated purchase line\");\n    lines.add(row.line);\n    if (!row.quantityMilliunits) continue;\n    const active = (bySku.get(row.sku) || []).filter(item => row.day >= item.fromDay && row.day <= item.toDay);\n    const compatible = active.filter(item => item.unit === row.unit);\n    const eligible = compatible.filter(item => item.approved);\n    const groupKey = JSON.stringify([row.group, row.unit]);\n    if (!totals.has(groupKey)) totals.set(groupKey, {group: row.group, unit: row.unit, covered: 0, unresolved: 0});\n    const total = totals.get(groupKey);\n    if (eligible.length === 1) total.covered += row.quantityMilliunits;\n    else {\n        total.unresolved += row.quantityMilliunits;\n        const status = eligible.length > 1 ? \"overlapping_approved\" : compatible.length ? \"unapproved\" : active.length ? \"incompatible_unit\" : \"missing\";\n        exceptions.push({line: row.line, status, revisions: active.map(item => item.revision)});\n    }\n    if (![total.covered, total.unresolved].every(Number.isSafeInteger)) throw new Error(\"Coverage exceeds integer range\");\n}\nreturn {route: exceptions.length ? \"hold\" : \"review\", details: {totals: [...totals.values()], exceptions}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"engineering-supplier-footprints\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"engineering-supplier-footprints\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "3af4836b-7776-5f30-aece-59a6658b7039",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Screen purchase lines for declaration coverage\nA reporting analyst submits reconciled purchase lines and a versioned supplier-declaration roster.\n\n**Input.** purchases have unique line, sku, group and unit as nonempty strings, day as integer ordinal, and quantityMilliunits as nonnegative integer thousandths of unit. declarations have unique revision, sku, unit, fromDay and toDay as inclusive integer ordinals and approved boolean. The analyst supplies exact SKU and compatible-unit mappings upstream.\n\n**Output.** Covered and unresolved quantities in milliunits by product group and unit, with exact missing, unapproved, incompatible-unit or overlapping declaration references by line.\n\n**Human decision.** The reporting lead approves the inventory boundary, proxy selection and any externally reported figure.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "13d463f5-d62a-5818-a43e-0730029e8495",
+  "tags": []
+}

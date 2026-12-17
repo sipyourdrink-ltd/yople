@@ -1,0 +1,118 @@
+{
+  "id": "2c1e9ddec2ea4237",
+  "name": "Yople | Check joint coverage of evaluation slices",
+  "active": false,
+  "nodes": [
+    {
+      "id": "878819ef-77dd-5eb6-b485-695899ee1993",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "f54b337c-d443-5164-b5f2-222a99a6cdb0",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"floor\":10,\"expected\":[{\"a\":\"mobile\",\"b\":\"pickup\"},{\"a\":\"web\",\"b\":\"pickup\"}],\"counts\":[{\"a\":\"mobile\",\"b\":\"pickup\",\"n\":12},{\"a\":\"web\",\"b\":\"pickup\",\"n\":10}]}},{\"json\":{\"floor\":10,\"expected\":[{\"a\":\"mobile\",\"b\":\"pickup\"},{\"a\":\"web\",\"b\":\"pickup\"}],\"counts\":[{\"a\":\"mobile\",\"b\":\"pickup\",\"n\":12}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "e2a8ddff-a7d3-5ba8-b00b-7793702df365",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "aef2bae0-8ace-5cc7-8f6a-944f4ef43bf7",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nif (!x || !Number.isSafeInteger(x.floor) || x.floor < 1 || !Array.isArray(x.expected) || !x.expected.length || !Array.isArray(x.counts)) throw Error(\"Expected slices, counts and positive floor required\");\nfunction key(row) {\n  if (!row || typeof row.a !== \"string\" || !row.a.trim() || typeof row.b !== \"string\" || !row.b.trim()) throw Error(\"Invalid category pair\");\n  return JSON.stringify([row.a,row.b]);\n}\nconst wanted = new Set(x.expected.map(key));\nif (wanted.size !== x.expected.length) throw Error(\"Repeated expected slice\");\nconst counts = new Map();\nconst unexpected = [];\nfor (const row of x.counts) {\n  const pair = key(row);\n  if (!Number.isSafeInteger(row.n) || row.n < 0 || counts.has(pair)) throw Error(\"Invalid or repeated slice count\");\n  counts.set(pair,row.n);\n  if (!wanted.has(pair)) unexpected.push({a:row.a,b:row.b,n:row.n});\n}\nconst slices = x.expected.map(({a,b}) => {\n  const cases = counts.get(key({a,b})) ?? 0;\n  return {a,b,cases,deficit:Math.max(0,x.floor-cases)};\n});\nreturn {route:unexpected.length || slices.some(row=>row.deficit) ? \"hold\" : \"review\",details:{slices,unexpected}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-intersection-support-floor\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-intersection-support-floor\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "1a1512de-3488-554b-bc30-25c0e99194d9",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Check joint coverage of evaluation slices\nOne frozen evaluation supplies aggregated counts and explicitly required two-dimensional intersections.\n\n**Input.** floor is a positive case count; expected contains {a,b} coded category pairs; counts contains {a,b,n} with nonnegative integer case counts and at most one row per pair; omitted expected pairs have zero eligible cases.\n\n**Output.** Case count and deficit per expected pair. Hold if a required pair is below the floor or a count falls outside predeclared coverage.\n\n**Human decision.** The evaluation owner verifies that cases were counted once and that the required combinations and floor were set before scoring.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "bfd9ccdf-6350-51f9-a330-8cb48fceede4",
+  "tags": []
+}

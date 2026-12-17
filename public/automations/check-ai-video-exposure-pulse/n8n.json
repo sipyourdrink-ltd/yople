@@ -1,0 +1,118 @@
+{
+  "id": "748a7b8a85a78621",
+  "name": "Yople | Flag isolated video exposure excursions",
+  "active": false,
+  "nodes": [
+    {
+      "id": "e6dd36df-ebe0-505c-9d18-c3449539436a",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "3336155f-1209-55f3-81b5-9e945fcc5fe0",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"firstFrame\":100,\"values\":[0.4,0.41,0.42,0.39,0.4],\"baseline\":0.4,\"tolerance\":0.05,\"maxPulseFrames\":2}},{\"json\":{\"firstFrame\":100,\"values\":[0.4,0.41,0.58,0.39,0.4],\"baseline\":0.4,\"tolerance\":0.05,\"maxPulseFrames\":2}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "612d85fa-d18a-5154-a6c9-c3d5697c1598",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "75b3ee1e-b719-5d51-8c10-2a40ec8ca9b4",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst luma = value => Number.isFinite(value) && value >= 0 && value <= 1;\nif (!x || !Number.isSafeInteger(x.firstFrame) || x.firstFrame < 0 ||\n    !Array.isArray(x.values) || !x.values.length || x.values.length > 20000 ||\n    !x.values.every(luma) || !Number.isSafeInteger(x.firstFrame + x.values.length - 1) ||\n    !luma(x.baseline) || !luma(x.tolerance) || !Number.isSafeInteger(x.maxPulseFrames) ||\n    x.maxPulseFrames < 1) throw new Error(\"Invalid stable-region trace\");\nconst runs = [];\nlet current = null;\nfor (const [i, level] of [...x.values, x.baseline].entries()) {\n    const delta = level - x.baseline;\n    const outside = level < x.baseline - x.tolerance || level > x.baseline + x.tolerance;\n    if (!outside && current) {\n        const before = current.startIndex > 0;\n        const after = i < x.values.length;\n        const frames = i - current.startIndex;\n        runs.push({startFrame: x.firstFrame + current.startIndex, endFrame: x.firstFrame + i - 1, frames,\n            highestRise: current.rise, greatestDrop: current.drop,\n            kind: before && after && frames <= x.maxPulseFrames ? \"isolated\" : \"extended_or_boundary\"});\n        current = null;\n    } else if (outside) {\n        if (!current) current = {startIndex: i, rise: 0, drop: 0};\n        current.rise = Math.max(current.rise, delta);\n        current.drop = Math.max(current.drop, -delta);\n    }\n}\nreturn {route: runs.length ? \"hold\" : \"review\", details: {runs}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-video-exposure-pulse\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-video-exposure-pulse\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "dbb67045-18f4-5944-b0ef-e81df61ae114",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Flag isolated video exposure excursions\nA color reviewer supplies calibrated frame luminance from a verified stable region of one restored shot.\n\n**Input.** firstFrame is a nonnegative safe integer. values is a nonempty ordered consecutive sequence of up to 20000 luminance samples, each in normalized linear-light units from 0 to 1. baseline and tolerance are finite values in that same range. maxPulseFrames is a positive integer. The baseline and region must come from approved source imagery or an independently reviewed stable reference.\n\n**Output.** Beyond-tolerance frame runs, direction, largest deviation and whether each is an isolated short pulse or needs broader source comparison. Hold means at least one run needs review.\n\n**Human decision.** The color reviewer compares flagged frame spans with the source and verifies that the region remains unchanged by motion or masking.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "8e28de2f-850a-522f-a55a-e0db53b455f2",
+  "tags": []
+}

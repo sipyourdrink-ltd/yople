@@ -1,0 +1,118 @@
+{
+  "id": "936f4e2a52ae84e1",
+  "name": "Yople | Reconcile exact shuttle boarding times",
+  "active": false,
+  "nodes": [
+    {
+      "id": "b3ef6091-67f2-5d54-83f4-61427b001d84",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "478490ed-0683-599a-8d9f-5012014ca14b",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"offset\":120,\"windows\":[{\"start\":85800,\"end\":87000,\"headway\":600}],\"published\":[85920,86520]}},{\"json\":{\"offset\":120,\"windows\":[{\"start\":85800,\"end\":87000,\"headway\":600}],\"published\":[85920,87120]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "8b909baa-1fd7-5719-8015-c626e173226c",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "efc0c3e4-dc2e-5fe5-9224-69806883a3f1",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst seconds = n => Number.isSafeInteger(n) && n >= 0 && n <= 259200;\n    if (!seconds(x?.offset) || !Array.isArray(x.windows) || !x.windows.length ||\n        !Array.isArray(x.published) || !x.published.every(seconds)) throw Error('Invalid boarding snapshot');\n    const expected = new Set();\n    const windows = [...x.windows];\n    for (const w of windows) {\n      if (!w || ![w.start,w.end,w.headway].every(seconds) || w.end <= w.start ||\n          !w.headway || !seconds(w.end-1+x.offset)) throw Error('Invalid exact frequency window');\n    }\n    windows.sort((a,b)=>a.start-b.start);\n    let coveredThrough = -1;\n    const overlapping = [];\n    for (const w of windows) {\n      if (w.start < coveredThrough) overlapping.push(w);\n      coveredThrough = Math.max(coveredThrough,w.end);\n      for (let time=w.start;time<w.end;time+=w.headway) expected.add(time+x.offset);\n    }\n    const found = new Set();\n    const repeated = new Set();\n    for (const time of x.published) {\n      if (found.has(time)) repeated.add(time);\n      found.add(time);\n    }\n    const missing = [...expected].filter(t=>!found.has(t));\n    const extra = [...found].filter(t=>!expected.has(t));\n    return {route:missing.length || extra.length || repeated.size || overlapping.length ? 'hold' : 'review',\n      details:{missing,extra,repeated:[...repeated],overlapping}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"core-frequency\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"core-frequency\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "3a9224ae-c8b6-5052-bad1-9a5d4d8766ef",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Reconcile exact shuttle boarding times\nA nominated boarding occurrence has exact frequency windows and a published departure list for the same service day.\n\n**Input.** offset is nonnegative integer seconds from trip origin. windows is a nonempty array of {start,end,headway} integers in service-day seconds with an exclusive end. published is an array of integer service-day boarding seconds, including values greater than 86400. Supply only exact-service windows.\n\n**Output.** Missing, extra and repeated boarding seconds plus overlapping exact windows.\n\n**Human decision.** An operations planner confirms actual cycles, vehicle availability and dispatch feasibility.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "10520c30-179e-5773-b67d-efddb942c7e8",
+  "tags": []
+}

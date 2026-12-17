@@ -1,0 +1,118 @@
+{
+  "id": "5ae51acd3310b7de",
+  "name": "Yople | Compare buffer consumption with progress",
+  "active": false,
+  "nodes": [
+    {
+      "id": "85cf8fb4-dbea-5d8c-b988-515e1225876b",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "1db4fbdc-211f-5aeb-8a4c-8f68a01b574c",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"plannedMinutes\":100,\"consumedMinutes\":40,\"progressBps\":3000,\"allowedLeadBps\":1000}},{\"json\":{\"plannedMinutes\":100,\"consumedMinutes\":55,\"progressBps\":3000,\"allowedLeadBps\":1000}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "34407225-2366-5966-9b77-531b1dd4c0ef",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "72487c6c-7044-5f35-b954-206fd924f4a0",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst n = (v,m) => Number.isSafeInteger(v) && v>=0 && v<=m;\n    if (!x || !n(x.plannedMinutes,1e9) || x.plannedMinutes===0 || !n(x.consumedMinutes,1e9) ||\n        !n(x.progressBps,10000) || !n(x.allowedLeadBps,10000)) throw Error('Invalid buffer snapshot');\n    const deltaScaled=x.consumedMinutes*10000-x.plannedMinutes*x.progressBps;\n    const over=deltaScaled>x.allowedLeadBps*x.plannedMinutes;\n    return {route:over?'hold':'review',details:{usedPercent:100*x.consumedMinutes/x.plannedMinutes,\n      progressPercent:x.progressBps/100,leadPercentagePoints:deltaScaled/x.plannedMinutes/100,over}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-bound-project-buffer-consumption\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-bound-project-buffer-consumption\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "07fc2d36-1792-5ca3-a794-d98abcd9ed8c",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Compare buffer consumption with progress\nA delivery lead freezes the planned buffer and approved progress at one status date.\n\n**Input.** plannedMinutes is a positive integer. consumedMinutes is a nonnegative integer. Both are at most one billion minutes. progressBps and allowedLeadBps are integers 0 to 10000, where 100 basis points equals one percentage point.\n\n**Output.** Consumed buffer percent, progress percent, percentage-point lead and over-tolerance flag. Hold when consumption leads progress by more than the approved tolerance.\n\n**Human decision.** The delivery lead checks that buffer consumption and approved scope progress use the same status date and baseline.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "95f77d5b-dc70-5294-8134-3327cc451402",
+  "tags": []
+}

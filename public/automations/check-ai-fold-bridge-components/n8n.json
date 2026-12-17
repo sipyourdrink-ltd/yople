@@ -1,0 +1,118 @@
+{
+  "id": "2425153ae3ab7c7b",
+  "name": "Yople | Find linked data that crosses frozen folds",
+  "active": false,
+  "nodes": [
+    {
+      "id": "035212a2-2467-5283-b92c-0a5d56433c9d",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "90f7a3cd-cda3-56d3-b05d-0beea43304db",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"rows\":[{\"id\":\"r1\",\"firstGroup\":\"u\",\"secondGroup\":\"x\",\"fold\":\"train\"},{\"id\":\"r2\",\"firstGroup\":\"u\",\"secondGroup\":\"y\",\"fold\":\"train\"},{\"id\":\"r3\",\"firstGroup\":\"v\",\"secondGroup\":\"y\",\"fold\":\"train\"}]}},{\"json\":{\"rows\":[{\"id\":\"r1\",\"firstGroup\":\"u\",\"secondGroup\":\"x\",\"fold\":\"train\"},{\"id\":\"r2\",\"firstGroup\":\"u\",\"secondGroup\":\"y\",\"fold\":\"train\"},{\"id\":\"r3\",\"firstGroup\":\"v\",\"secondGroup\":\"y\",\"fold\":\"test\"}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "6641638c-760b-543b-b2a4-d4253543a664",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "7276832b-d13d-5bd5-b8bc-f21f532f9bcd",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst key=v=>typeof v==='string' && v.trim().length>0;\n    if (!Array.isArray(x?.rows) || !x.rows.length || x.rows.length>20000) throw Error('Invalid fold manifest');\n    const root=x.rows.map((_,i)=>i), size=x.rows.map(()=>1);\n    const find = i => {\n      while (root[i]!==i) { root[i]=root[root[i]]; i=root[i]; }\n      return i;\n    };\n    const join = (a,b) => {\n      a=find(a); b=find(b);\n      if (a===b) return;\n      if (size[a]<size[b]) [a,b]=[b,a];\n      root[b]=a;\n      size[a]+=size[b];\n    };\n    const first=new Map(), second=new Map(), ids=new Set();\n    for (const [i,row] of x.rows.entries()) {\n      if (!row || ![row.id,row.firstGroup,row.secondGroup,row.fold].every(key) || ids.has(row.id)) throw Error('Invalid or repeated fold row');\n      ids.add(row.id);\n      for (const [group,table] of [[row.firstGroup,first],[row.secondGroup,second]]) {\n        if (table.has(group)) join(i,table.get(group));\n        else table.set(group,i);\n      }\n    }\n    const components=new Map();\n    for (const [i,row] of x.rows.entries()) {\n      const leader=find(i);\n      if (!components.has(leader)) components.set(leader,{rows:[],folds:new Set()});\n      components.get(leader).rows.push(row.id);\n      components.get(leader).folds.add(row.fold);\n    }\n    const crossed=[...components.values()].filter(c=>c.folds.size>1)\n      .map(c=>({rows:c.rows,folds:[...c.folds].sort()}));\n    return {route:crossed.length?'hold':'review',details:{componentCount:components.size,crossed}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-fold-bridge-components\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-fold-bridge-components\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "2867fcbf-3655-503f-838a-62e790666e0e",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Find linked data that crosses frozen folds\nA split designer supplies a versioned manifest with two independently assigned opaque group keys per row.\n\n**Input.** rows is a nonempty array up to 20000 of unique {id,firstGroup,secondGroup,fold}, all nonempty strings. The two namespaces are distinct. Use a distinct singleton key where one grouping has no other members.\n\n**Output.** Number of connected components and full member and fold lists for each transitive component that crosses a fold. Hold conflicting frozen folds.\n\n**Human decision.** The split designer verifies that group keys are complete and decides which frozen groups to move or quarantine.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "85fedd8f-2764-598f-9029-968369c46dcb",
+  "tags": []
+}

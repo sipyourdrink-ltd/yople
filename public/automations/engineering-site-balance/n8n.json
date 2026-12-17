@@ -1,0 +1,118 @@
+{
+  "id": "cebe1181b0a6b9f1",
+  "name": "Yople | Reconcile aligned site energy",
+  "active": false,
+  "nodes": [
+    {
+      "id": "205a7743-7a48-5ac1-a607-abbc58df647f",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "1fee4d86-52b1-5553-8aaf-62a8a8a3e3a4",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"toleranceWh\":30,\"intervals\":[{\"id\":\"2026-11-03T08\",\"importWh\":440,\"generationWh\":2190,\"exportWh\":780,\"mainWh\":1835}]}},{\"json\":{\"toleranceWh\":30,\"intervals\":[{\"id\":\"2026-11-03T08\",\"importWh\":440,\"generationWh\":2190,\"exportWh\":780,\"mainWh\":1780}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "bc5a0d3e-19b3-59fe-b955-752ede312ae8",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "9494ea4a-c058-525f-ac5a-af811584fe43",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x) {\n  if (!x || !Number.isFinite(x.toleranceWh) || x.toleranceWh < 0 || !Array.isArray(x.intervals) || !x.intervals.length) throw Error(\"Aligned intervals and meter tolerance required\");\n  const seen = new Set();\n  const rows = [];\n  for (const r of x.intervals) {\n    if (!r || typeof r.id !== \"string\" || !r.id.trim() || seen.has(r.id)) throw Error(\"Invalid interval ID\");\n    seen.add(r.id);\n    const v = [r.importWh, r.generationWh, r.exportWh, r.mainWh];\n    if (v.some(n => n !== null && (!Number.isFinite(n) || n < 0))) throw Error(\"Invalid interval quantity\");\n    if (v.includes(null)) {\n      rows.push({id:r.id,state:\"missing\"});\n      continue;\n    }\n    const siteWh = r.importWh + r.generationWh - r.exportWh;\n    const residualWh = siteWh - r.mainWh;\n    if (!Number.isFinite(residualWh)) throw Error(\"Energy sum overflow\");\n    rows.push({id:r.id,siteWh,residualWh,state:siteWh < 0 || Math.abs(residualWh) > x.toleranceWh ? \"unbalanced\" : \"matched\"});\n  }\n  return {route: rows.some(r => r.state !== \"matched\") ? \"hold\" : \"review\", details:{rows}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"engineering-site-balance\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"engineering-site-balance\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "c689440c-aa9a-544b-a587-b1512c59f113",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Reconcile aligned site energy\nThe engineer supplies validated aligned intervals for a site with no storage or other energy flows.\n\n**Input.** intervals contain unique id and importWh, generationWh, exportWh, mainWh, each a finite nonnegative number or null for unavailable; toleranceWh is nonnegative.\n\n**Output.** Reconstructed consumption and signed main-meter residual per interval, with missing or out-of-tolerance intervals.\n\n**Human decision.** The site engineer verifies the metering boundary and approves any investigation or change to equipment schedules.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "35a0cfd1-0757-5968-822c-4add1afc8ec3",
+  "tags": []
+}

@@ -1,0 +1,118 @@
+{
+  "id": "f53b24c1d95889f2",
+  "name": "Yople | Reconstruct reciprocal borrowing at cutoff",
+  "active": false,
+  "nodes": [
+    {
+      "id": "2b3c3750-42f9-5a6a-9bd3-e657140203f3",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "a36981c2-3a8d-5be9-a011-fb339851c14e",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"start\":29900000,\"cutoff\":30000000,\"events\":[{\"eventId\":\"ILL-E1\",\"request\":\"ILL-21\",\"partner\":\"NORTH\",\"direction\":\"inbound\",\"effective\":29901000,\"seq\":0,\"state\":\"fulfilled\"},{\"eventId\":\"ILL-E2\",\"request\":\"ILL-21\",\"partner\":\"NORTH\",\"direction\":\"inbound\",\"effective\":30000010,\"seq\":0,\"state\":\"reversed\"}]}},{\"json\":{\"start\":29900000,\"cutoff\":30000000,\"events\":[{\"eventId\":\"ILL-E1\",\"request\":\"ILL-21\",\"partner\":\"NORTH\",\"direction\":\"inbound\",\"effective\":29901000,\"seq\":0,\"state\":\"fulfilled\"},{\"eventId\":\"ILL-E2\",\"request\":\"ILL-21\",\"partner\":\"NORTH\",\"direction\":\"inbound\",\"effective\":29901000,\"seq\":0,\"state\":\"reversed\"}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "80133859-aa17-58e1-90b5-1a08e82b0c78",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "f6f70bfb-b35b-5984-ae42-55a9bda3a95c",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst key = value => typeof value === \"string\" && !!value.trim();\nconst time = value => Number.isSafeInteger(value) && Math.abs(value) <= 1e10;\nif (!x || !time(x.start) || !time(x.cutoff) || x.start > x.cutoff || !Array.isArray(x.events)) throw new Error(\"Invalid reporting dates\");\nconst eventKeys = new Map();\nconst requests = new Map();\nconst issues = new Set();\nconst laterEvents = [];\nlet duplicates = 0;\nfor (const row of x.events) {\n    if (!row || ![row.eventId, row.request, row.partner].every(key) || ![\"inbound\", \"outbound\"].includes(row.direction) ||\n        !time(row.effective) || !Number.isSafeInteger(row.seq) || row.seq < 0 ||\n        ![\"pending\", \"fulfilled\", \"cancelled\", \"reversed\"].includes(row.state)) throw new Error(\"Invalid circulation event\");\n    const signature = JSON.stringify([row.request, row.partner, row.direction, row.effective, row.seq, row.state]);\n    const priorEvent = eventKeys.get(row.eventId);\n    if (priorEvent) {\n        if (priorEvent.signature === signature) duplicates++;\n        else {\n            issues.add(row.request);\n            issues.add(priorEvent.request);\n        }\n        continue;\n    }\n    eventKeys.set(row.eventId, {signature, request: row.request});\n    if (row.effective > x.cutoff) {\n        laterEvents.push(row.eventId);\n        continue;\n    }\n    if (!requests.has(row.request)) requests.set(row.request, []);\n    requests.get(row.request).push(row);\n}\nconst partners = new Map();\nfor (const [request, history] of requests) {\n    history.sort((a, b) => a.effective - b.effective || a.seq - b.seq);\n    const latest = history[history.length - 1];\n    const competing = history.some((row, index) => {\n        const prior = history[index - 1];\n        return row.partner !== latest.partner || row.direction !== latest.direction ||\n            (prior && row.effective === prior.effective && row.seq === prior.seq && row.state !== prior.state);\n    });\n    if (competing) issues.add(request);\n    if (issues.has(request) || latest.state !== \"fulfilled\") continue;\n    let since = latest.effective;\n    for (let i = history.length - 2; i >= 0 && history[i].state === \"fulfilled\"; i--) since = history[i].effective;\n    if (since < x.start) continue;\n    if (!partners.has(latest.partner)) partners.set(latest.partner, {partner: latest.partner, inbound: 0, outbound: 0});\n    partners.get(latest.partner)[latest.direction]++;\n}\nreturn {route: issues.size ? \"hold\" : \"review\", details: {partners: [...partners.values()], duplicates, laterEvents, issues: [...issues]}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"science-circulation-close\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"science-circulation-close\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "aca4a345-327b-50d3-9637-59e6f808bb57",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Reconstruct reciprocal borrowing at cutoff\nThe reporting librarian supplies one dated export of normalized interlibrary request events for a reporting period, including reversals.\n\n**Input.** start and cutoff are inclusive safe integer UTC epoch minutes. events contain eventId, request, partner, direction inbound/outbound, effective epoch minute, seq as nonnegative proposal-independent sequence for same-instant ordering, and state pending, fulfilled, cancelled or reversed. Partner scope and internal transfers are filtered upstream.\n\n**Output.** Fulfilled request counts per partner and direction as of cutoff, repeated event IDs, post-cutoff references, and undecidable conflicting effective states. Post-cutoff cancellations are recorded separately from the reported period.\n\n**Human decision.** Branch staff resolve unrecorded movements. The reporting librarian signs off the quarterly figures and any partner correspondence.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "4dc8eaf5-08a9-552f-ba55-a568b010524f",
+  "tags": []
+}

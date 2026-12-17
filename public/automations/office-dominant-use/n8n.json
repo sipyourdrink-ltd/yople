@@ -1,0 +1,118 @@
+{
+  "id": "051ad6a62545e331",
+  "name": "Yople | Replay dominant-share worker fit",
+  "active": false,
+  "nodes": [
+    {
+      "id": "0e584051-9ab3-59ff-92b0-2637ff8b664a",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "43acd6eb-0047-55d1-8d24-56db19da69d3",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"policy\":\"equal_weight_cpu_memory_skip\",\"cpu\":8000,\"memory\":16000,\"tieOrder\":[\"ledger\",\"mail\"],\"observedQueue\":\"mail\",\"queues\":[{\"id\":\"ledger\",\"cpu\":1000,\"memory\":2000,\"next\":{\"cpu\":500,\"memory\":5000,\"workerIds\":[\"w1\",\"w2\"]}},{\"id\":\"mail\",\"cpu\":2500,\"memory\":8000,\"next\":{\"cpu\":500,\"memory\":2000,\"workerIds\":[\"w2\"]}}],\"workers\":[{\"id\":\"w1\",\"cpu\":2000,\"memory\":4000},{\"id\":\"w2\",\"cpu\":1500,\"memory\":4000}]}},{\"json\":{\"policy\":\"equal_weight_cpu_memory_skip\",\"cpu\":8000,\"memory\":16000,\"tieOrder\":[\"ledger\",\"mail\"],\"observedQueue\":\"ledger\",\"queues\":[{\"id\":\"ledger\",\"cpu\":1000,\"memory\":2000,\"next\":{\"cpu\":500,\"memory\":5000,\"workerIds\":[\"w1\",\"w2\"]}},{\"id\":\"mail\",\"cpu\":2500,\"memory\":8000,\"next\":{\"cpu\":500,\"memory\":2000,\"workerIds\":[\"w2\"]}}],\"workers\":[{\"id\":\"w1\",\"cpu\":2000,\"memory\":4000},{\"id\":\"w2\",\"cpu\":1500,\"memory\":4000}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "69b680ca-bf30-5fc7-9b52-6d401db0db51",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "f997af87-48fc-558e-ad12-d2d3d3b70528",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst nat=n=>Number.isSafeInteger(n) && n>=0;\nconst id=s=>typeof s===\"string\" && s.trim();\nif (!x || ![\"equal_weight_cpu_memory_skip\",\"unsupported\"].includes(x.policy) || ![x.cpu,x.memory].every(n=>nat(n)&&n>0) ||\n    !Array.isArray(x.queues) || x.queues.length!==2 || !Array.isArray(x.workers) || !x.workers.length || !Array.isArray(x.tieOrder) ||\n    x.tieOrder.length!==2 || new Set(x.tieOrder).size!==2 || !x.tieOrder.every(id) || !(x.observedQueue===null || id(x.observedQueue))) throw Error(\"Invalid scheduler snapshot\");\nconst workers=new Map();\nfor (const w of x.workers) {\n  if (!w || !id(w.id) || ![w.cpu,w.memory].every(nat) || w.cpu>x.cpu || w.memory>x.memory || workers.has(w.id)) throw Error(\"Invalid worker\");\n  workers.set(w.id,w);\n}\nconst denominator=BigInt(x.cpu)*BigInt(x.memory), seen=new Set(), ranked=[];\nfor (const q of x.queues) {\n  if (!q || !id(q.id) || seen.has(q.id) || !x.tieOrder.includes(q.id) || ![q.cpu,q.memory].every(nat) || q.cpu>x.cpu || q.memory>x.memory) throw Error(\"Invalid queue\");\n  seen.add(q.id);\n  let fits=[];\n  if (q.next!==null) {\n    const n=q.next;\n    if (!n || ![n.cpu,n.memory].every(nat) || !n.cpu || !n.memory || !Array.isArray(n.workerIds) ||\n        !n.workerIds.every(k=>id(k)&&workers.has(k)) || new Set(n.workerIds).size!==n.workerIds.length) throw Error(\"Invalid request placement\");\n    fits=n.workerIds.filter(k=>workers.get(k).cpu>=n.cpu && workers.get(k).memory>=n.memory);\n  }\n  const c=BigInt(q.cpu)*BigInt(x.memory), m=BigInt(q.memory)*BigInt(x.cpu);\n  ranked.push({id:q.id,share:c>m?c:m,fits});\n}\nif (x.observedQueue!==null && !seen.has(x.observedQueue)) throw Error(\"Observed queue absent\");\nif (x.policy===\"unsupported\") return {route:\"hold\",details:{reason:\"requires policy-specific review\"}};\nranked.sort((a,b)=>a.share===b.share ? x.tieOrder.indexOf(a.id)-x.tieOrder.indexOf(b.id) : a.share<b.share ? -1 : 1);\nconst prediction=ranked.find(q=>q.fits.length)?.id || null;\nreturn {route:prediction===x.observedQueue ? \"review\" : \"hold\",\n  details:{predictedQueue:prediction,queues:ranked.map(q=>({id:q.id,share:Number(q.share)/Number(denominator),fittingWorkers:q.fits}))}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"office-dominant-use\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"office-dominant-use\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "4384cdab-818a-5cd4-a1df-38919fcd5e82",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Replay dominant-share worker fit\nOne disputed equal-weight two-resource scheduler decision supplies the pre-decision worker and queue snapshot.\n\n**Input.** policy is equal_weight_cpu_memory_skip or unsupported. cpu and memory are positive integer total milli-CPUs and MiB. queues contains 2 {id,cpu,memory,next} records; next is null or {cpu,memory,workerIds} for the next otherwise eligible request. workers are {id,cpu,memory} with free amounts. tieOrder lists both queue IDs in scheduler order; observedQueue is selected queue ID or null.\n\n**Output.** Returns exact-comparison queue order, largest allocation shares, fitting worker IDs and whether the observed decision is reproduced.\n\n**Human decision.** The scheduler owner confirms the policy and whether a discrepancy requires investigation. No queue, job or capacity setting is changed.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "3fdcc529-fd8a-5558-972a-5867624f0498",
+  "tags": []
+}

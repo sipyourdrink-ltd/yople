@@ -1,0 +1,118 @@
+{
+  "id": "a24e1660724122bb",
+  "name": "Yople | Decompose a rolling publication revision",
+  "active": false,
+  "nodes": [
+    {
+      "id": "d5b445e2-f4e1-51f3-ad21-71600e800ca7",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "c3093044-47ea-5c5f-9cd6-f0f2401d7439",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"before\":[{\"month\":\"2026-01\",\"status\":\"reported\",\"count\":72},{\"month\":\"2026-02\",\"status\":\"reported\",\"count\":81}],\"after\":[{\"month\":\"2026-02\",\"status\":\"reported\",\"count\":84},{\"month\":\"2026-03\",\"status\":\"reported\",\"count\":67}]}},{\"json\":{\"before\":[{\"month\":\"2026-01\",\"status\":\"reported\",\"count\":72},{\"month\":\"2026-02\",\"status\":\"reported\",\"count\":81}],\"after\":[{\"month\":\"2026-02\",\"status\":\"withdrawn\",\"count\":null},{\"month\":\"2026-03\",\"status\":\"reported\",\"count\":67}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "b31d45de-ddf9-517d-9b96-e1c85c16d21c",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "ee987293-a2fa-54ca-947e-0736052026a8",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nif (!x || !Array.isArray(x.before) || !Array.isArray(x.after) || !x.before.length || x.before.length!==x.after.length) throw Error(\"Two comparable rolling windows required\");\nconst missing=[];\nconst read=(rows, side)=>{\n  const map=new Map();\n  let previous=null;\n  for (const row of rows) {\n    if (!row || typeof row.month!==\"string\" || !/^\\d{4}-(0[1-9]|1[0-2])$/.test(row.month) || ![\"reported\",\"missing\",\"withdrawn\"].includes(row.status) ||\n        (row.status===\"reported\" ? !Number.isSafeInteger(row.count)||row.count<0 : row.count!==null)) throw Error(\"Invalid month observation\");\n    const [year,month]=row.month.split(\"-\").map(Number);\n    const serial=year*12+month-1;\n    if (previous!==null && serial!==previous+1) throw Error(\"Window months must be consecutive in ascending order\");\n    previous=serial;\n    map.set(row.month,row.count);\n    if (row.status!==\"reported\") missing.push({window:side,month:row.month,status:row.status});\n  }\n  return map;\n};\nconst before=read(x.before,\"before\"), after=read(x.after,\"after\");\nif (x.after.at(-1).month<x.before.at(-1).month) throw Error(\"Revised window ends before prior window\");\nif (missing.length) return {route:\"hold\",details:{withheld:missing,difference:null}};\nconst sum=values=>{\n  let total=0;\n  for (const value of values) {total+=value;if(!Number.isSafeInteger(total)) throw Error(\"Rolling count exceeds safe precision\");}\n  return total;\n};\nconst entering=sum([...after].filter(([key])=>!before.has(key)).map(([,n])=>n));\nconst expiring=sum([...before].filter(([key])=>!after.has(key)).map(([,n])=>n));\nconst revised=sum([...after].filter(([key])=>before.has(key)).map(([key,n])=>n-before.get(key)));\nconst prior=sum(before.values()), current=sum(after.values());\nreturn {route:\"review\",details:{prior,current,difference:current-prior,entering,expiring,revised}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"science-release-revision\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"science-release-revision\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "463c6623-d940-5f7e-9a64-085546b13e7b",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Decompose a rolling publication revision\nOne series and two frozen vintage-specific rolling windows are supplied after monthly and geographic scope have been reconciled.\n\n**Input.** before and after are equally long arrays of consecutive {month,status,count}; month is an ISO YYYY-MM period, status is reported, missing or withdrawn. count is a nonnegative integer monthly count when reported and null otherwise.\n\n**Output.** Reports both window totals and the entering, expiring and retained-revision contributions, or withholds the difference and lists the incomplete months.\n\n**Human decision.** The editor confirms the comparison window and how to describe unresolved revisions in the bulletin.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "ddc18989-7cf7-5a9b-99f8-4c0c164c336f",
+  "tags": []
+}

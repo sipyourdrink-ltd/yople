@@ -1,0 +1,118 @@
+{
+  "id": "d42d7566a9c802a8",
+  "name": "Yople | Project staffed queue carryover",
+  "active": false,
+  "nodes": [
+    {
+      "id": "e5cabd1e-5c81-5b13-b84f-3aefa92c7e62",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "4450e55f-ced0-5b0a-abf3-fd7804f29491",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"opening\":18,\"target\":8,\"days\":[{\"day\":\"Monday\",\"arrivals\":4,\"productiveMinutes\":240,\"casesPerHour\":4}]}},{\"json\":{\"opening\":18,\"target\":8,\"days\":[{\"day\":\"Monday\",\"arrivals\":9,\"productiveMinutes\":240,\"casesPerHour\":4}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "670f3158-3c68-5592-b604-a03db2bb9234",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "6c84e3da-55d3-5b50-8bcf-9d5b0a2b8b64",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst count = n => Number.isSafeInteger(n) && n>=0;\n    const amount = n => Number.isFinite(n) && n>=0;\n    if (!count(x?.opening) || !count(x.target) || !Array.isArray(x.days) || !x.days.length) throw Error('Invalid recovery scenario');\n    let opening = x.opening;\n    let firstTarget = null;\n    const rows = [], seen = new Set();\n    for (const d of x.days) {\n      if (!d || typeof d.day !== 'string' || !d.day.trim() || seen.has(d.day) || !count(d.arrivals) ||\n          !amount(d.productiveMinutes) || !amount(d.casesPerHour)) throw Error('Invalid staffed day');\n      seen.add(d.day);\n      const available = opening+d.arrivals;\n      const capacity = Math.floor(d.productiveMinutes*d.casesPerHour/60);\n      if (!count(available) || !count(capacity)) throw Error('Unrepresentable queue totals');\n      const completions = Math.min(available,capacity);\n      const closing = available-completions;\n      rows.push({day:d.day,opening,arrivals:d.arrivals,capacity,completions,closing});\n      if (firstTarget===null && closing<=x.target) firstTarget=d.day;\n      opening=closing;\n    }\n    return {route:firstTarget===null ? 'hold' : 'review',details:{firstTarget,remaining:opening,days:rows}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"office-queue\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"office-queue\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "a355c9b2-caaa-54c5-82ea-4d5e0a9cc0c3",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Project staffed queue carryover\nOne approved ready-queue recovery scenario is prepared from the opening backlog and daily staffing assumptions.\n\n**Input.** opening and target are nonnegative integer ready cases. days is a nonempty array in consecutive order of {day,arrivals,productiveMinutes,casesPerHour}. day is a unique date label and arrivals is an integer. Minutes and rate are finite nonnegative numbers after skill and escalation allocations. Arrivals in this model can be handled that day.\n\n**Output.** Opening, arrivals, integral completion capacity and closing count for each day, with first projected target day.\n\n**Human decision.** Team leads confirm skills, release time and service priorities before any rota change.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "ef8c6187-99e4-5652-9a3d-4f6ce58d387a",
+  "tags": []
+}

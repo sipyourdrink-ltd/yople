@@ -13,6 +13,8 @@ const pages = new Map([
   ["/", "index.html"],
   ["/agents", "agents.html"],
   ["/playground", "playground.html"],
+  ["/automations", "automations.html"],
+  ["/procedures", "procedures.html"],
   ["/roles", "roles/index.html"],
   ...["companies","enterprises","graphs","sops"].map(k => ["/" + k, k + "/index.html"]),
   ["/about", "about.html"],

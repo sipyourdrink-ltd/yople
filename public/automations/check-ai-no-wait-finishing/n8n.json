@@ -1,0 +1,118 @@
+{
+  "id": "f5ab678becafaa87",
+  "name": "Yople | Find uninterrupted print-to-finishing starts",
+  "active": false,
+  "nodes": [
+    {
+      "id": "6e933c2d-ec77-5646-a232-e6bbe157dfd8",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "229b5876-0c52-5b3d-8981-b22ad5bdd921",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"press\":[{\"id\":\"press-a\",\"start\":500,\"end\":600}],\"finishing\":[{\"id\":\"table-a\",\"start\":545,\"end\":590}],\"setupBefore\":10,\"setupAfter\":8,\"print\":25,\"transfer\":5,\"finish\":20}},{\"json\":{\"press\":[{\"id\":\"press-a\",\"start\":500,\"end\":560}],\"finishing\":[{\"id\":\"table-a\",\"start\":555,\"end\":570}],\"setupBefore\":10,\"setupAfter\":8,\"print\":25,\"transfer\":5,\"finish\":20}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "ba924629-0520-5835-83f5-01372b9d7de2",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "29acbbdf-d542-5434-8373-3270173bd96a",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst minute=v=>Number.isSafeInteger(v) && v>=0 && v<=1e9;\n    const windows=a=>{\n      if (!Array.isArray(a) || a.length>100) return false;\n      const ids=new Set();\n      for (const w of a) {\n        if (!w || typeof w.id!=='string' || !w.id.trim() || ids.has(w.id) ||\n            !minute(w.start) || !minute(w.end) || w.end<=w.start) return false;\n        ids.add(w.id);\n      }\n      return true;\n    };\n    if (!x || ![x.setupBefore,x.setupAfter,x.transfer,x.print,x.finish].every(minute) ||\n        !x.print || !x.finish || !windows(x.press) || !windows(x.finishing)) throw Error('Invalid shop timings');\n    const candidates=[];\n    for (const press of x.press) {\n      for (const finish of x.finishing) {\n        const earliest=Math.max(press.start+x.setupBefore,finish.start-x.print-x.transfer);\n        const latest=Math.min(press.end-x.print-x.setupAfter,finish.end-x.print-x.transfer-x.finish);\n        if (earliest<=latest) candidates.push({press:press.id,finishing:finish.id,earliest,latest});\n      }\n    }\n    return {route:candidates.length?'review':'hold',details:{candidates}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-no-wait-finishing\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-no-wait-finishing\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "490e0a6e-66c7-5cd1-96b9-adbacabd6c74",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Find uninterrupted print-to-finishing starts\nA print scheduler supplies available press intervals and staffed finishing times for one edited job.\n\n**Input.** press and finishing are arrays of up to 100 unique {id,start,end} free half-open intervals on the same integer-minute timeline. setupBefore, setupAfter and transfer are nonnegative integer minutes, and print and finish are positive integer minutes. All numeric inputs are at most one billion.\n\n**Output.** Feasible integer-minute print-start ranges with inclusive endpoints, linked to each press and finishing slot. Hold if no range allows setup, run, immediate transfer and complete finishing.\n\n**Human decision.** The print scheduler verifies directed setup times and gives finishing staff the proposed handoff for confirmation.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "f5eb2f64-8551-51f9-9fda-849f30c19465",
+  "tags": []
+}

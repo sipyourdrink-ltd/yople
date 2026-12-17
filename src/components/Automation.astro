@@ -1,0 +1,59 @@
+---
+const { task, link, gallery = false } = Astro.props;
+const root = '/automations/' + task.id;
+const standalone = task.id.startsWith('check-');
+const related = link?.scope === 'RELATED';
+---
+<section class="tool" id={task.id} data-tool={task.id} data-kind={standalone ? 'check' : 'job'}>
+  <header>
+    <p>{related ? 'Related calculation' : standalone ? 'Standalone check' : 'Workflow calculation'}
+      {!standalone && <span> · Step {task.step} of {task.steps.length}</span>}
+    </p>
+    {!gallery && <a href="/automations">Browse all calculations</a>}
+  </header>
+  <h2>{task.name}</h2>
+  <p class="parent">{standalone ? task.job : <a href={`/procedures#${task.id}`}>{task.job}</a>}</p>
+  {link && <p>{link.reason}</p>}
+  {related ? <a href={`/automations#${task.id}`}>See this related step and its files →</a> :
+    <Fragment>
+      <p>{task.when}</p>
+      <details>
+        <summary>Inputs, result and human review</summary>
+        <dl>
+          <dt>Supply</dt><dd>{task.input}</dd>
+          <dt>Expect</dt><dd>{task.output}</dd>
+          <dt>Verify</dt><dd>{task.acceptance}</dd>
+          <dt>Decision owner</dt><dd>{task.gate}</dd>
+        </dl>
+      </details>
+      {!standalone && <details><summary>Read all {task.steps.length} steps</summary>
+        <ol>{task.steps.map((step, index) => <li class:list={[{selected: index + 1 === task.step}]}>{step}</li>)}</ol>
+      </details>}
+      <div class="platforms">
+        <div><a href={root + '/n8n.json'} download={task.id + '.n8n.json'}>n8n workflow ↓</a>
+          <span>JSON · Tested locally in n8n</span></div>
+        <div><a href={root + '/zapier.json'} download={task.id + '.zapier.json'}>Zapier source ↓</a>
+          <span>Next Gen · Local SDK test only</span></div>
+        <div><a href={root + '/yople-' + task.id + '.recipe.json'} download>Workato recipe ↓</a>
+          <span>Draft · Requires local helper in kit</span></div>
+      </div>
+      <div class="kit"><a href={root + '.zip'} download>Download complete kit ↓</a>
+        <small>Includes setup notes, test inputs, Classic Zapier code and the Workato helper.</small></div>
+      <small>Drafts only. Zapier and Workato workspace imports are unverified. A person must check the result.</small>
+    </Fragment>}
+</section>
+<style>
+  .tool{scroll-margin-top:1rem;min-width:0;overflow-wrap:anywhere;border:1px solid var(--line);border-top:3px solid var(--accent);padding:clamp(1rem,3vw,1.8rem);margin:1.45rem 0;background:var(--paper)}
+  .tool:target{outline:2px solid var(--accent);outline-offset:4px}
+  header,.kit{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;justify-content:space-between}
+  header{color:var(--accent);font-weight:600;font-size:.85rem;margin-bottom:.85rem}
+  header p{margin:0} h2{font-size:clamp(1.6rem,3vw,2.05rem);margin:0 0 .4rem;line-height:1.16}
+  .parent,small,span{color:var(--muted)}.parent{font-size:.94rem}
+  summary{padding:.6rem 0;cursor:pointer;font-weight:550} details{border-top:1px solid var(--line)}
+  li{padding:.32rem .2rem} .selected{background:#fff0e6} dt{font-weight:600}dd{margin:0 0 .65rem} ol{padding-left:1.5rem}
+  .platforms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:1rem;background:var(--wash);padding:1rem;margin:.85rem 0}
+  .platforms a{font-weight:600;display:inline-block;padding:.2rem 0}
+  .platforms span,small{display:block;font-size:.835rem;line-height:1.55}
+  .kit{justify-content:flex-start;margin:1rem 0}.kit a{background:var(--ink);color:white;border-radius:4px;font-weight:550;font-size:.94rem;padding:.7rem .95rem;text-decoration:none}.kit a:hover{background:var(--accent)}
+  .kit small{flex:1 1 220px}
+</style>

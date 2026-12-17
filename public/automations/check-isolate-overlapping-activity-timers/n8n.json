@@ -1,0 +1,118 @@
+{
+  "id": "7f148385444b2430",
+  "name": "Yople | Measure overlaps on one shared capacity unit",
+  "active": false,
+  "nodes": [
+    {
+      "id": "6cd055e9-7403-5265-890c-d4fc5a384feb",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "6750ac43-6f67-552e-9cdf-920926769910",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"unit\":\"bench-4\",\"intervals\":[{\"ref\":\"span-01\",\"task\":\"trial-a\",\"start\":300,\"end\":308},{\"ref\":\"span-02\",\"task\":\"trial-b\",\"start\":308,\"end\":320}]}},{\"json\":{\"unit\":\"bench-4\",\"intervals\":[{\"ref\":\"span-01\",\"task\":\"trial-a\",\"start\":300,\"end\":311},{\"ref\":\"span-02\",\"task\":\"trial-b\",\"start\":307,\"end\":320},{\"ref\":\"span-03\",\"task\":\"trial-c\",\"start\":309,\"end\":314}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "170fbce4-5b3d-5280-911d-2bb0b1a71d80",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "53966007-39ce-5393-82f7-c7942d439273",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst text = v => typeof v===\"string\" && v.trim().length>0;\nconst minute = v => Number.isSafeInteger(v) && v>=0;\nif (!x || !text(x.unit) || !Array.isArray(x.intervals) || !x.intervals.length || x.intervals.length>1000)\n  throw Error(\"Invalid capacity packet\");\nconst refs = new Set(), tasks = new Set(), events = new Map();\nfunction add(at, task, delta) {\n  const event = events.get(at) || [];\n  event.push({task,delta});\n  events.set(at,event);\n}\nfor (const r of x.intervals) {\n  if (!r || ![r.ref,r.task].every(text) || refs.has(r.ref) ||\n      ![r.start,r.end].every(minute) || r.end<=r.start) throw Error(\"Invalid capacity interval\");\n  refs.add(r.ref);\n  tasks.add(r.task);\n  add(r.start,r.task,1);\n  add(r.end,r.task,-1);\n}\nif (tasks.size>40) throw Error(\"Too many task identities\");\nconst boundaries = [...events.keys()].sort((a,b)=>a-b);\nconst active = new Map(), conflicts = [], pairs = new Map();\nlet disputedMinutes = 0;\nfor (const [i,at] of boundaries.entries()) {\n  for (const {task,delta} of events.get(at)) {\n    const count = (active.get(task) || 0)+delta;\n    if (count) active.set(task,count); else active.delete(task);\n  }\n  if (active.size<2 || i+1>=boundaries.length) continue;\n  const until = boundaries[i+1], minutes = until-at;\n  disputedMinutes += minutes;\n  const concurrent = [...active.keys()].sort();\n  conflicts.push({from:at,until,minutes,tasks:concurrent});\n  for (let a=0;a<concurrent.length;a++) for (let b=a+1;b<concurrent.length;b++) {\n    const first = concurrent[a], second = concurrent[b], key = JSON.stringify([first,second]);\n    const pair = pairs.get(key) || {first,second,minutes:0};\n    pair.minutes += minutes;\n    pairs.set(key,pair);\n  }\n}\nreturn {route:disputedMinutes ? \"hold\" : \"review\",details:{unit:x.unit,disputedMinutes,conflicts,pairs:[...pairs.values()]}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-isolate-overlapping-activity-timers\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-isolate-overlapping-activity-timers\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "07424cca-7a42-5fbc-8a3f-3c926a5e8b90",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Measure overlaps on one shared capacity unit\nA planner provides aggregate usage intervals for abstract tasks competing for one exclusive work unit. No person, attendance or compensation fields are collected.\n\n**Input.** unit is an opaque nonpersonal capacity identifier. intervals is a nonempty list of up to 1,000 unique {ref,task,start,end} rows. Task and interval IDs are opaque nonpersonal strings. Start and end are nonnegative integer epoch minutes on one common timeline; intervals are half-open with end greater than start. At most 40 distinct task IDs.\n\n**Output.** Returns exact overlap minutes by task pair and distinct disputed minutes across the capacity unit. Concurrent records for the same task count as one claim. Holds any overlap between distinct tasks.\n\n**Human decision.** The capacity planner verifies that all intervals refer to the same exclusive unit and resolves which task can keep each disputed interval.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "5da76541-e3ca-5b78-8e6e-1878be3ecdb6",
+  "tags": []
+}

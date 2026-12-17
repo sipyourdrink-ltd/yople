@@ -1,0 +1,118 @@
+{
+  "id": "7db7f1d3e6ece35b",
+  "name": "Yople | Reconcile transfer legs at cutoff",
+  "active": false,
+  "nodes": [
+    {
+      "id": "61ae72cb-52bd-574a-9a2a-f20f34952ba5",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "a4fcfba7-4876-5374-a74c-acd6fdf49b57",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"cutoff\":200,\"legs\":[{\"transfer\":\"T5\",\"item\":\"JAR\",\"lot\":\"L2\",\"side\":\"out\",\"minute\":194,\"cutoffOrder\":\"unknown\",\"packs\":2,\"factor\":12},{\"transfer\":\"T5\",\"item\":\"JAR\",\"lot\":\"L2\",\"side\":\"in\",\"minute\":203,\"cutoffOrder\":\"unknown\",\"packs\":24,\"factor\":1}]}},{\"json\":{\"cutoff\":200,\"legs\":[{\"transfer\":\"T5\",\"item\":\"JAR\",\"lot\":\"L2\",\"side\":\"out\",\"minute\":200,\"cutoffOrder\":\"unknown\",\"packs\":2,\"factor\":12}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "75031741-1219-563a-90a9-fdc60f32d6d2",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "ee1975ce-79a6-5da0-a8db-3e38336a0baa",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nif (!x || !Number.isSafeInteger(x.cutoff) || !Array.isArray(x.legs) || !x.legs.length) throw Error(\"Invalid cutoff packet\");\nconst groups = new Map(), issues = [], transit = [];\nfor (const leg of x.legs) {\n  if (!leg || ![leg.transfer, leg.item, leg.lot].every(v => typeof v === \"string\" && v.trim()) ||\n      ![\"out\", \"in\"].includes(leg.side) || ![\"before\", \"after\", \"unknown\"].includes(leg.cutoffOrder) ||\n      ![leg.minute, leg.packs, leg.factor].every(Number.isSafeInteger) || leg.packs <= 0 || leg.factor <= 0 ||\n      !Number.isSafeInteger(leg.packs * leg.factor)) throw Error(\"Invalid transfer leg\");\n  const key = JSON.stringify([leg.transfer, leg.item, leg.lot]);\n  const group = groups.get(key) || [];\n  group.push(leg);\n  groups.set(key, group);\n}\nfor (const [key, legs] of groups) {\n  const out = legs.filter(leg => leg.side === \"out\");\n  const received = legs.filter(leg => leg.side === \"in\");\n  if (out.length !== 1 || received.length > 1) { issues.push({key, reason:\"missing or duplicate leg\"}); continue; }\n  const departure = out[0], arrival = received[0];\n  if (arrival && (arrival.minute < departure.minute || arrival.packs * arrival.factor !== departure.packs * departure.factor)) {\n    issues.push({key, reason:\"arrival chronology or base quantity mismatch\"}); continue;\n  }\n  if (legs.some(leg => leg.minute === x.cutoff && leg.cutoffOrder === \"unknown\")) {\n    issues.push({key, reason:\"cutoff order unknown\"}); continue;\n  }\n  const before = leg => leg.minute < x.cutoff || leg.minute === x.cutoff && leg.cutoffOrder === \"before\";\n  if (arrival && before(arrival) && !before(departure)) issues.push({key, reason:\"arrival precedes departure at cutoff\"});\n  if (before(departure) && (!arrival || !before(arrival))) {\n    transit.push({transfer:departure.transfer,item:departure.item,lot:departure.lot,baseUnits:departure.packs * departure.factor});\n  }\n}\nreturn {route:issues.length ? \"hold\" : \"review\",details:{transit,issues}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"count\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"count\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "4d085d4b-daf2-5fe3-8e4e-d282e93d6ef8",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Reconcile transfer legs at cutoff\nOne signed stock-count cutoff packet with both recorded transfer legs and effective pack factors.\n\n**Input.** cutoff is an absolute epoch minute integer. legs is a nonempty array of {transfer,item,lot,side,minute,cutoffOrder,packs,factor}. IDs are nonempty strings, lot uses an explicit marker for untracked stock, side is out or in, cutoffOrder is before, after or unknown, packs and factor are positive integers and factor is base units per pack.\n\n**Output.** Counts in-transit base units per transfer, item and lot and reports duplicate legs, quantity mismatches and ambiguous ordering.\n\n**Human decision.** Counter verifies stock and controller approves adjustment\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "fda8f601-1283-5fa3-813a-a8dccdf08aec",
+  "tags": []
+}

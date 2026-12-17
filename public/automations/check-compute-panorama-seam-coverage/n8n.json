@@ -1,0 +1,118 @@
+{
+  "id": "da8abdd0d82989df",
+  "name": "Yople | Find uncovered pixels in a seam strip",
+  "active": false,
+  "nodes": [
+    {
+      "id": "603f89a5-6d7f-5400-b6e5-67715a12864d",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "8ca48cd5-ee7c-5d01-ac45-76deec446ae6",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"startPx\":100,\"endPx\":240,\"spans\":[{\"frame\":\"left\",\"startPx\":80,\"endPx\":180},{\"frame\":\"right\",\"startPx\":165,\"endPx\":260}]}},{\"json\":{\"startPx\":100,\"endPx\":240,\"spans\":[{\"frame\":\"left\",\"startPx\":80,\"endPx\":170},{\"frame\":\"right\",\"startPx\":185,\"endPx\":260}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "51d2c780-31de-53a5-9c3e-0a1964bfd640",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "7e4b96d4-5cc7-5e63-b2a3-c1df35374eab",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst range=(a,b)=>Number.isSafeInteger(a) && Number.isSafeInteger(b) && b>a && Number.isSafeInteger(b-a);\nif (!x || !range(x.startPx,x.endPx) || !Array.isArray(x.spans)) throw Error(\"Valid seam and projected source spans required\");\nconst clipped=[];\nfor (const s of x.spans) {\n  if (!s || typeof s.frame!==\"string\" || !s.frame.trim() || !range(s.startPx,s.endPx)) throw Error(\"Invalid source span\");\n  const start=Math.max(x.startPx,s.startPx), end=Math.min(x.endPx,s.endPx);\n  if (start<end) clipped.push([start,end]);\n}\nclipped.sort((a,b)=>a[0]-b[0] || a[1]-b[1]);\nconst gaps=[];\nlet cursor=x.startPx;\nfor (const [start,end] of clipped) {\n  if (start>cursor) gaps.push({startPx:cursor,endPx:start});\n  cursor=Math.max(cursor,end);\n}\nif (cursor<x.endPx) gaps.push({startPx:cursor,endPx:x.endPx});\nconst missingPx=gaps.reduce((sum,g)=>sum+(g.endPx-g.startPx),0);\nreturn {route:missingPx ? \"hold\" : \"review\",details:{gaps,missingPx,coveredPx:x.endPx-x.startPx-missingPx}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-compute-panorama-seam-coverage\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-compute-panorama-seam-coverage\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "4005f06f-0d46-5913-82c7-ccb6a014264d",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Find uncovered pixels in a seam strip\nThe stitching editor provides one projected seam cross-section and verified completely covered horizontal spans.\n\n**Input.** startPx and endPx are safe integer pixel boundary coordinates for a nonempty half-open seam strip; spans contains {frame,startPx,endPx} with half-open valid projected coverage. Each span covers the assessed strip height, and the editor supplies separate checks for nonuniform strips.\n\n**Output.** Non-overlapping uncovered intervals and covered and missing pixel widths. Hold if any part of the seam strip lacks verified source coverage.\n\n**Human decision.** The stitching editor verifies projection and source masks and confirms uncovered spans remain visible or are marked for a reshoot.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "2f4b1d2b-6160-53ba-9e05-b63dbed64858",
+  "tags": []
+}

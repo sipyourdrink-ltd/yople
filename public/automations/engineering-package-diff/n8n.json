@@ -1,0 +1,118 @@
+{
+  "id": "6c59fdd05a94335a",
+  "name": "Yople | Compare raw archive member manifests",
+  "active": false,
+  "nodes": [
+    {
+      "id": "cd32efde-fef4-52a0-b8f9-ef27a55de297",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "f5c6e5ef-0ff0-598b-a092-3baca4f00c2d",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"before\":[{\"path\":\"guide\",\"kind\":\"link\",\"mode\":511,\"mtime\":1700000000,\"size\":0,\"digest\":null,\"target\":\"manual.md\"}],\"after\":[{\"path\":\"guide\",\"kind\":\"link\",\"mode\":511,\"mtime\":1700000000,\"size\":0,\"digest\":null,\"target\":\"manual.md\"}]}},{\"json\":{\"before\":[{\"path\":\"guide\",\"kind\":\"link\",\"mode\":511,\"mtime\":1700000000,\"size\":0,\"digest\":null,\"target\":\"manual.md\"}],\"after\":[{\"path\":\"guide\",\"kind\":\"link\",\"mode\":511,\"mtime\":1700000000,\"size\":0,\"digest\":null,\"target\":\"guide-v2.md\"}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "b3c83738-75ed-5752-8448-2e16fe0d6c96",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "89f867fd-68cf-5499-8c40-044bb62b97c7",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nif (!x || !Array.isArray(x.before) || !x.before.length || !Array.isArray(x.after) || !x.after.length) throw Error(\"Archive manifests required\");\nconst duplicates=[], changes=[];\nconst index = (rows, side) => {\n  const occurrences=new Map(), members=new Map();\n  for (let i=0;i<rows.length;i++) {\n    const m=rows[i];\n    if (!m || typeof m.path!==\"string\" || !m.path || ![\"file\",\"dir\",\"link\"].includes(m.kind) ||\n        ![m.mode,m.size,m.mtime].every(Number.isSafeInteger) || m.mode<0 || m.size<0 ||\n        (m.kind===\"file\" ? typeof m.digest!==\"string\" || !/^[a-f0-9]{64}$/i.test(m.digest) : m.digest!==null) ||\n        (m.kind===\"link\" ? typeof m.target!==\"string\" || !m.target : m.target!==null)) throw Error(\"Invalid archive member\");\n    const count=(occurrences.get(m.path)||0)+1;\n    if (count>1) duplicates.push({side,path:m.path,ordinal:i+1});\n    occurrences.set(m.path,count);\n    members.set(JSON.stringify([m.path,count]),{...m,ordinal:i+1,digest:m.digest===null ? null : m.digest.toLowerCase()});\n  }\n  return members;\n};\nconst left=index(x.before,\"before\"), right=index(x.after,\"after\");\nfor (const [key,m] of left) {\n  const n=right.get(key);\n  if (!n) changes.push({path:m.path,beforeOrdinal:m.ordinal,kind:\"removed\"});\n  else {\n    const fields=[\"kind\",\"mode\",\"mtime\",\"size\",\"digest\",\"target\",\"ordinal\"].filter(k=>m[k]!==n[k]);\n    if (fields.length) changes.push({path:m.path,beforeOrdinal:m.ordinal,afterOrdinal:n.ordinal,kind:\"changed\",fields});\n  }\n}\nfor (const [key,m] of right) if (!left.has(key)) changes.push({path:m.path,afterOrdinal:m.ordinal,kind:\"added\"});\nreturn {route:duplicates.length || changes.length ? \"hold\" : \"review\",details:{duplicates,changes}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"engineering-package-diff\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"engineering-package-diff\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "2cafbfd8-990f-5660-ad2c-82658da4d07e",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Compare raw archive member manifests\nOne same-revision package comparison supplies the raw ordered member manifests from both build jobs.\n\n**Input.** before and after are nonempty arrays in archive order of {path,kind,mode,mtime,size,digest,target}. kind is file, dir or link; mtime is epoch seconds, size whole bytes, mode a numeric permission mask, digest a SHA-256 hex string for files and null otherwise, target a string for links and null otherwise.\n\n**Output.** Reports duplicate path occurrences and each added, removed or changed member field, separating bytes, link targets and metadata changes.\n\n**Human decision.** The release owner decides whether metadata differences are permitted by the written target and authorizes independent rebuilds.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "25ccd4f5-9527-590c-ba02-b25148da0c20",
+  "tags": []
+}

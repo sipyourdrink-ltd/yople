@@ -1,0 +1,118 @@
+{
+  "id": "8cb65560a9e3d400",
+  "name": "Yople | Find a dated collection concentration interval",
+  "active": false,
+  "nodes": [
+    {
+      "id": "0967c990-7f1e-58e7-9dd6-631f594c53cf",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bd9b5bf6-479c-5dc9-8280-98c5d67217e9",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"days\":[1,4,5,20],\"undatedCount\":2,\"coveragePermille\":500,\"maxBulkSpanDays\":4}},{\"json\":{\"days\":[1,4,10,20],\"undatedCount\":2,\"coveragePermille\":750,\"maxBulkSpanDays\":4}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "dc56ee5c-a3b8-5f70-b4ab-9f370fe352dc",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "52a2505d-b740-5015-9ce3-257fde36c363",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst day=v=>Number.isSafeInteger(v) && Math.abs(v)<=1e7;\n    const count=v=>Number.isSafeInteger(v) && v>=0 && v<=1e9;\n    if (!Array.isArray(x?.days) || !x.days.length || x.days.length>20000 || !x.days.every(day) ||\n        !count(x.undatedCount) || !count(x.maxBulkSpanDays) || !count(x.coveragePermille) ||\n        !x.coveragePermille || x.coveragePermille>1000) throw Error('Invalid bulk date evidence');\n    const days=[...x.days].sort((a,b)=>a-b);\n    const target=Math.ceil(days.length*x.coveragePermille/1000);\n    let start=days[0],end=days[target-1],span=end-start+1;\n    const ties=new Set([start]);\n    for (let i=1;i+target<=days.length;i++) {\n      const a=days[i], b=days[i+target-1], length=b-a+1;\n      if (length<span) { start=a;end=b;span=length;ties.clear(); }\n      if (length===span) ties.add(a);\n    }\n    const covered=days.filter(d=>d>=start && d<=end).length;\n    return {route:span>x.maxBulkSpanDays?'hold':'review',details:{start,end,span,covered,target,\n      shortestIntervals:ties.size,fullStart:days[0],fullEnd:days[days.length-1],dated:days.length,undated:x.undatedCount}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-archive-bulk-dates\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-archive-bulk-dates\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "d499ca84-cbff-57ee-81eb-f55f60d05663",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Find a dated collection concentration interval\nAn archivist supplies confirmed per-unit dates, the number of undated units and an approved bulk coverage criterion.\n\n**Input.** days is a nonempty array of up to 20000 integer day ordinals between -10000000 and 10000000, with one entry per independently dated unit. undatedCount and maxBulkSpanDays are nonnegative integers up to one billion, and coveragePermille is an integer 1 to 1000.\n\n**Output.** Earliest shortest inclusive interval covering the target, actual coverage count, count of equally short intervals and full date span, in calendar days. Hold if the shortest span exceeds the approved bulk limit.\n\n**Human decision.** The series description analyst verifies eligible dated units and reviews tied intervals and undated holdings before writing the description.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "92b72590-a103-53c0-aae0-9c0dc1f9b50f",
+  "tags": []
+}

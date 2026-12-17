@@ -1,0 +1,118 @@
+{
+  "id": "79919293c133da29",
+  "name": "Yople | Compare repeated dispatch row frequencies",
+  "active": false,
+  "nodes": [
+    {
+      "id": "4ecd7991-43f7-5813-ba77-320d17896fb8",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "b0682ea6-494e-5f34-bbe0-e17b5eda06de",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"signatureRule\":\"dispatch-v2\",\"before\":[\"BX|12\",\"BX|12\",\"CX|08\"],\"after\":[\"CX|08\",\"BX|12\",\"BX|12\"]}},{\"json\":{\"signatureRule\":\"dispatch-v2\",\"before\":[\"BX|12\",\"BX|12\",\"CX|08\"],\"after\":[\"CX|08\",\"BX|12\"]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "850fd1ad-de3f-5e0d-9f02-fd8d1326e0f2",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "919c3eed-4120-5ca7-835d-7abcaa7fb6e7",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst text = v => typeof v === \"string\" && v.trim();\nconst list = v => Array.isArray(v) && v.length <= 25000 && v.every(text);\nif (!text(x?.signatureRule) || !list(x.before) || !list(x.after)) throw Error(\"Complete signature lists and approved rule required\");\nconst counts = new Map();\nfor (const [side, values] of [[\"before\", x.before], [\"after\", x.after]]) {\n  for (const value of values) {\n    const totals = counts.get(value) || { before: 0, after: 0 };\n    totals[side]++;\n    counts.set(value, totals);\n  }\n}\nconst differences = [...counts].flatMap(([signature, totals]) => totals.before === totals.after ? [] :\n  [{ signature, ...totals, delta: totals.after - totals.before }]);\nreturn { route: differences.length ? \"hold\" : \"review\", details: { signatureRule: x.signatureRule, beforeRows: x.before.length,\n  afterRows: x.after.length, differences } };\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-sheet-frequency-reconciliation\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-sheet-frequency-reconciliation\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "6a07bfcc-f621-5a78-b177-5010c0038657",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Compare repeated dispatch row frequencies\nA workbook reviewer supplies two complete signature columns from the same dispatch scope.\n\n**Input.** before and after are arrays of up to 25000 nonempty string signatures built by the same approved typed key rule. One array entry represents one physical dispatch row, including legitimate duplicates. signatureRule identifies the approved normalization. Empty sides represent verified empty extracts.\n\n**Output.** Returns total row counts and a signed occurrence difference per changed signature. Holds any unexplained multiplicity difference.\n\n**Human decision.** The workbook reviewer checks the signature definition and source scope and resolves each changed row count before relying on the new version.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "0d7a170e-2e5b-5e44-a07f-b6caf65d7ff9",
+  "tags": []
+}

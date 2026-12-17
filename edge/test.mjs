@@ -26,6 +26,28 @@ async function unpack(encoded) {
   return new Response(stream).text();
 }
 
+// Store the original card bytes once. Rebuild the search fields from the same
+// public inputs as the origin worker, retaining the published order and digests.
+function restoreSnapshot({ entries, records, ...rest }) {
+  const cards = Object.create(null);
+  const workflows = entries.map(([kind, sha256, raw]) => {
+    const card = JSON.parse(raw);
+    const { id, scenarios } = card;
+    cards[id] = raw;
+    return { id, kind, sha256, path: "workflows/" + id + ".json", scenarios, keywords: keywords(card) };
+  });
+  // Workflow entries already carry the bytes, identity and digest. The record
+  // list needs only their positions. Preserve all other record kinds verbatim.
+  const library = records.map(value => {
+    if (!Number.isInteger(value)) return value;
+    const {id, path, sha256, scenarios} = workflows[value];
+    const topics = [...new Set(scenarios.map(s => s.department))].sort();
+    return {id, kind:"workflow", path, sha256, title:scenarios[0].title,
+      topics, url:"https://yople.org/workflows/" + id};
+  });
+  return { workflows, cards, records:library, ...rest };
+}
+
 // Keep one export for bundle.mjs. Initialize the original module and both search
 // indexes on first use, sharing only the local decode across concurrent calls.
 function mirror(encoded) {
@@ -34,6 +56,8 @@ function mirror(encoded) {
   assert.equal(moduleText.split(marker).length, 2);
   const body = moduleText.replace(marker, "snapshot").replace(entry, "return {");
   return `${unpack}
+${keywords}
+${restoreSnapshot}
 function createMirror(snapshot) {
   if (!snapshot) throw Error("Missing frozen snapshot");
 ${body}
@@ -41,7 +65,7 @@ ${body}
 let ready;
 export default {
   async fetch(request, env, context) {
-    ready ??= unpack("${encoded}").then(text => createMirror(JSON.parse(text))).catch(error => {
+    ready ??= unpack("${encoded}").then(text => createMirror(restoreSnapshot(JSON.parse(text)))).catch(error => {
       ready = undefined;
       throw error;
     });
@@ -83,10 +107,14 @@ async function bundle(read) {
   if (context) assert.equal(context.snapshot, snapshot);
   const json = JSON.stringify({ workflows, cards, records, snapshot, assets, context });
   assert(!json.includes("NEVER_EXPOSE"));
-  const encoded = pack(json);
+  const entries = workflows.map(row => [row.kind, row.sha256, cards[row.id]]);
+  const positions = new Map(workflows.map(({id}, i) => [id, i]));
+  const refs = records.map(r => r.kind === "workflow" ? positions.get(r.id) : r);
+  const encoded = pack(JSON.stringify({ entries, records:refs, snapshot, assets, context }));
   const source = mirror(encoded);
   assert(Buffer.byteLength(source) < 1200000, "Review bundle size");
-  assert.equal(await unpack(encoded), json);
+  const restored = restoreSnapshot(JSON.parse(await unpack(encoded)));
+  assert.equal(JSON.stringify(restored), json, "Frozen snapshot must round-trip byte for byte");
   return { source, workflows, records };
 }
 

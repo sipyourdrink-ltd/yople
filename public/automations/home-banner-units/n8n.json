@@ -1,0 +1,118 @@
+{
+  "id": "bc6a60fc5f9ec0bb",
+  "name": "Yople | Check banner artwork and stock width",
+  "active": false,
+  "nodes": [
+    {
+      "id": "3a1163a5-e90d-556a-96c6-acb7ab6c7190",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "c8c314a8-9369-5e15-982e-e5a584542ba4",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"finished\":{\"value\":100,\"unit\":\"cm\"},\"left\":{\"value\":15,\"unit\":\"mm\"},\"right\":{\"value\":15,\"unit\":\"mm\"},\"artwork\":{\"value\":38,\"unit\":\"in\"},\"panel\":{\"value\":1000,\"unit\":\"mm\"},\"shopAllowance\":{\"value\":10,\"unit\":\"mm\"},\"stock\":{\"value\":102,\"unit\":\"cm\"}}},{\"json\":{\"finished\":{\"value\":100,\"unit\":\"cm\"},\"left\":{\"value\":15,\"unit\":\"mm\"},\"right\":{\"value\":15,\"unit\":\"mm\"},\"artwork\":{\"value\":38,\"unit\":\"in\"},\"panel\":{\"value\":1000,\"unit\":\"mm\"},\"shopAllowance\":{\"value\":25,\"unit\":\"mm\"},\"stock\":{\"value\":102,\"unit\":\"cm\"}}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "2dca6f56-9079-5d34-aa46-a6197f80600b",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "5e879a37-e995-57e6-8227-44fb67a9570b",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst factors = new Map([[\"mm\",1000],[\"cm\",10000],[\"m\",1000000],[\"in\",25400],[\"ft\",304800]]);\nif (!x || typeof x !== \"object\") throw Error(\"Banner dimensions required\");\nconst length = (d, positive) => {\n  if (!d || !factors.has(d.unit) || !Number.isFinite(d.value) || d.value < 0 || d.value > 1000000 || positive && d.value === 0) throw Error(\"Invalid length\");\n  const scaled = d.value*factors.get(d.unit), rounded = Math.round(scaled);\n  if (!Number.isSafeInteger(rounded) || Math.abs(scaled-rounded)>0.00001 || positive && !rounded) throw Error(\"Length precision exceeds one micron\");\n  return rounded;\n};\nconst available = length(x.finished,true)-length(x.left,false)-length(x.right,false);\nconst artworkHeadroom = available-length(x.artwork,true);\nconst stockHeadroom = length(x.stock,true)-length(x.panel,true)-length(x.shopAllowance,false);\nreturn {route: artworkHeadroom < 0 || stockHeadroom < 0 ? \"hold\" : \"review\",\n  details:{availableArtworkMm:available/1000,artworkHeadroomMm:artworkHeadroom/1000,stockHeadroomMm:stockHeadroom/1000}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"home-banner-units\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"home-banner-units\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "35bdedb3-07f7-5453-ac04-8c3900ce2fad",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Check banner artwork and stock width\nOne approved dimensioned banner order with oriented panel and shop stock dimensions.\n\n**Input.** finished, left, right, artwork, panel, shopAllowance and stock are {value,unit}; allowed units mm, cm, m, in and ft. Values convert exactly to a whole micron; width fields are positive, allowances may be zero. panel is oriented across the stock and shopAllowance is the total additional width.\n\n**Output.** Returns artwork and stock headroom separately in millimetres, with either deficit held.\n\n**Human decision.** The print lead confirms which margins apply and accepts a dimensioned proof before fabrication.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "5d8ab74b-afdc-5725-b0f2-976f49517c57",
+  "tags": []
+}

@@ -1,0 +1,118 @@
+{
+  "id": "e2091fb267244046",
+  "name": "Yople | Reconcile annotation export membership",
+  "active": false,
+  "nodes": [
+    {
+      "id": "1adddeea-d286-5fb4-9617-e077d42abf96",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "099e6e6a-1ca6-5bbe-aed3-3e6b4d87432c",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"manifest\":[{\"id\":\"t1\",\"group\":\"returns\",\"eligible\":true},{\"id\":\"t2\",\"group\":\"returns\",\"eligible\":false}],\"exportedIds\":[\"t1\"]}},{\"json\":{\"manifest\":[{\"id\":\"t1\",\"group\":\"returns\",\"eligible\":true},{\"id\":\"t2\",\"group\":\"returns\",\"eligible\":false}],\"exportedIds\":[\"t2\",\"t2\"]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "028e9c9f-d212-59a3-9f4e-b43eef285fb7",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "f982e551-53b8-5793-9806-b2eceb42a2e9",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x) {\n  if (!x || !Array.isArray(x.manifest) || !x.manifest.length || !Array.isArray(x.exportedIds)) throw Error(\"Manifest and exported IDs required\");\n  const seen = new Set();\n  const eligible = new Set();\n  const counts = new Map();\n  for (const row of x.manifest) {\n    if (!row || typeof row.id !== \"string\" || !row.id.trim() || typeof row.group !== \"string\" || !row.group.trim() || typeof row.eligible !== \"boolean\") throw Error(\"Invalid manifest row\");\n    if (seen.has(row.id)) throw Error(\"Manifest ID repeated\");\n    seen.add(row.id);\n    if (row.eligible) {\n      eligible.add(row.id);\n      counts.set(row.group, (counts.get(row.group) ?? 0) + 1);\n    }\n  }\n  const exported = new Set();\n  const duplicated = [];\n  for (const id of x.exportedIds) {\n    if (typeof id !== \"string\" || !id.trim()) throw Error(\"Invalid exported ID\");\n    if (exported.has(id)) duplicated.push(id);\n    exported.add(id);\n  }\n  const missing = [...eligible].filter(id => !exported.has(id));\n  const unexpected = [...exported].filter(id => !eligible.has(id));\n  return {route: missing.length || unexpected.length || duplicated.length ? \"hold\" : \"review\", details: {eligibleByGroup: Object.fromEntries(counts), missing, unexpected, duplicated}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"label\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"label\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "157d26cf-b58f-5fd4-be32-2d2adc562c90",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Reconcile annotation export membership\nAn approved annotation manifest and the corresponding candidate export arrive together.\n\n**Input.** manifest is an array of {id, group, eligible}; exportedIds is an array of task ID strings; ineligible IDs remain local.\n\n**Output.** Eligible counts per group and missing, unexpected, or duplicate export identifiers.\n\n**Human decision.** Adjudicator resolves contested labels\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "f61e1f33-ccaf-5281-aab1-cbc1759651cd",
+  "tags": []
+}

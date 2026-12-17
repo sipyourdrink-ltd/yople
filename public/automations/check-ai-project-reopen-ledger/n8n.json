@@ -1,0 +1,118 @@
+{
+  "id": "c3310156ecb471e0",
+  "name": "Yople | Reconcile close and reopen events",
+  "active": false,
+  "nodes": [
+    {
+      "id": "83183c86-2d9d-5a81-a96c-66410e53a324",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "b0c77bab-ee42-5629-a0f5-9f24c4b029f7",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"opening\":[{\"id\":\"M-27\",\"state\":\"open\",\"closedBefore\":false}],\"events\":[{\"sequence\":1,\"item\":\"M-27\",\"action\":\"close\"},{\"sequence\":2,\"item\":\"M-27\",\"action\":\"reopen\"},{\"sequence\":3,\"item\":\"M-27\",\"action\":\"close\"}]}},{\"json\":{\"opening\":[{\"id\":\"M-27\",\"state\":\"open\",\"closedBefore\":false}],\"events\":[{\"sequence\":1,\"item\":\"M-27\",\"action\":\"close\"},{\"sequence\":2,\"item\":\"M-27\",\"action\":\"close\"}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "f0f72b71-3563-58c1-b2d9-3cba055a724c",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "6d2ba751-9692-5bcd-8ad6-f9ccc06b5ce0",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst key = value => typeof value === \"string\" && !!value.trim();\nif (!x || !Array.isArray(x.opening) || !x.opening.length || !Array.isArray(x.events)) throw new Error(\"Invalid progress ledger\");\nconst state = new Map();\nfor (const row of x.opening) {\n    if (!row || !key(row.id) || state.has(row.id) || ![\"open\", \"closed\"].includes(row.state) ||\n        typeof row.closedBefore !== \"boolean\" || (row.state === \"closed\" && !row.closedBefore)) throw new Error(\"Invalid opening item\");\n    state.set(row.id, {closed: row.state === \"closed\", everClosed: row.closedBefore});\n}\nconst sequences = new Set();\nfor (const event of x.events) {\n    if (!event || !state.has(event.item) || ![\"close\", \"reopen\"].includes(event.action) || !Number.isSafeInteger(event.sequence) ||\n        event.sequence < 0 || sequences.has(event.sequence)) throw new Error(\"Invalid ordered event\");\n    sequences.add(event.sequence);\n}\nlet firstCloses = 0;\nlet repeatCloses = 0;\nlet reopens = 0;\nconst conflicts = [];\nfor (const event of [...x.events].sort((a, b) => a.sequence - b.sequence)) {\n    const item = state.get(event.item);\n    const close = event.action === \"close\";\n    if (close === item.closed) {\n        conflicts.push({item: event.item, sequence: event.sequence, action: event.action});\n        continue;\n    }\n    if (close && item.everClosed) repeatCloses++;\n    else if (close) firstCloses++;\n    else reopens++;\n    item.closed = close;\n    if (close) item.everClosed = true;\n}\nconst closed = [...state].filter(([, item]) => item.closed).map(([id]) => id);\nreturn {route: conflicts.length ? \"hold\" : \"review\",\n    details: {closeEvents: firstCloses + repeatCloses, firstCloses, repeatCloses, reopens, closed, conflicts}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-project-reopen-ledger\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-project-reopen-ledger\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "5c5e74db-d8a1-566e-8df7-72b708d5163c",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Reconcile close and reopen events\nAn iteration closes and the delivery lead provides opening item states and a frozen in-window transition list.\n\n**Input.** opening contains unique {id, state, closedBefore}, state open or closed and closedBefore boolean. events contain distinct integer sequence, item and action close or reopen. Opening contains every item in scope and source sequence breaks ties. Identities and data are aggregate planning records.\n\n**Output.** Total valid close events, first-time closes, repeat closes, reopenings and distinct items still closed at cutoff. Invalid state transitions appear with their sequence and cause a hold.\n\n**Human decision.** The delivery lead verifies opening completions and resolves any invalid transition before reporting finished scope.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "341c986d-3e2a-5890-94ab-11135f1d183b",
+  "tags": []
+}

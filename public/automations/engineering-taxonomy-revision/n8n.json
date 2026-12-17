@@ -1,0 +1,118 @@
+{
+  "id": "cba0b1c471fd8c25",
+  "name": "Yople | Find category hierarchy cycles",
+  "active": false,
+  "nodes": [
+    {
+      "id": "d46e4dcc-9ed0-551f-a517-2902580cece9",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "c18947b2-f651-55b5-9761-a140ca1f6aab",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"edges\":[{\"child\":\"Hiking shoes\",\"parent\":\"Footwear\"},{\"child\":\"Footwear\",\"parent\":\"Clothing\"}]}},{\"json\":{\"edges\":[{\"child\":\"Hiking shoes\",\"parent\":\"Footwear\"},{\"child\":\"Footwear\",\"parent\":\"Clothing\"},{\"child\":\"Clothing\",\"parent\":\"Hiking shoes\"}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "a4b4acf4-0aca-5968-9efa-84279f4cedf7",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "b91fbd8a-7511-58d8-bf60-7429230a81c4",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst id = s => typeof s==='string' && s.trim().length>0;\n    if (!Array.isArray(x?.edges)) throw Error('Parent edges required');\n    const graph = new Map();\n    for (const e of x.edges) {\n      if (!e || !id(e.child) || !id(e.parent)) throw Error('Invalid category edge');\n      if (!graph.has(e.child)) graph.set(e.child,new Set());\n      if (!graph.has(e.parent)) graph.set(e.parent,new Set());\n      graph.get(e.child).add(e.parent);\n    }\n    const state = new Map(), pathIndex = new Map(), witnesses = [];\n    for (const root of graph.keys()) {\n      if (state.has(root)) continue;\n      const stack = [{id:root,next:graph.get(root).values()}];\n      state.set(root,'active');\n      pathIndex.set(root,0);\n      while (stack.length) {\n        const node = stack[stack.length-1];\n        const parent = node.next.next();\n        if (parent.done) {\n          state.set(node.id,'done');\n          pathIndex.delete(node.id);\n          stack.pop();\n        } else if (state.get(parent.value)==='active') {\n          witnesses.push([...stack.slice(pathIndex.get(parent.value)).map(frame=>frame.id),parent.value]);\n        } else if (!state.has(parent.value)) {\n          state.set(parent.value,'active');\n          pathIndex.set(parent.value,stack.length);\n          stack.push({id:parent.value,next:graph.get(parent.value).values()});\n        }\n      }\n    }\n    return {route:witnesses.length ? 'hold' : 'review',details:{nodes:graph.size,witnesses}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"engineering-taxonomy-revision\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"engineering-taxonomy-revision\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "9e209f9f-82c7-50af-b721-a987cb048df1",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Find category hierarchy cycles\nA catalog steward stages one draft edge list for the category hierarchy.\n\n**Input.** edges is an array of {child,parent}, both nonempty category-ID strings; use category-to-category links only.\n\n**Output.** A closed category path for each detected back edge, including self-loops. Paths are witnesses, not a count of all possible cycles.\n\n**Human decision.** The taxonomy steward decides whether changed meanings, merged concepts and reporting losses are acceptable.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "e36ac3ea-45f8-5fbf-8901-b1999caded4c",
+  "tags": []
+}

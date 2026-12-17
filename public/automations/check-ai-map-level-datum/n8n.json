@@ -1,0 +1,118 @@
+{
+  "id": "2ae1301c8f2ea5a1",
+  "name": "Yople | Compare heights using approved point corrections",
+  "active": false,
+  "nodes": [
+    {
+      "id": "2dbd5114-2fa6-523d-b31e-e2237790c64a",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "76e18ea2-cf7a-5eaa-aa27-9c0c98e2fd3e",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"approved\":{\"level\":\"surveyed-ground\",\"coverage\":\"east-grid-1\",\"coordinateFrame\":\"approved-grid-v2\",\"unit\":\"mm\",\"sourceDatum\":\"source-chart\",\"targetDatum\":\"target-survey\",\"sourceVersion\":\"grid-4\",\"targetVersion\":\"grid-8\",\"modelId\":\"approved-offset-grid\",\"modelVersion\":\"corr-12\",\"toleranceMm\":3},\"source\":{\"level\":\"surveyed-ground\",\"coverage\":\"east-grid-1\",\"coordinateFrame\":\"approved-grid-v2\",\"unit\":\"mm\",\"datum\":\"source-chart\",\"version\":\"grid-4\",\"points\":[{\"id\":\"P1\",\"location\":\"cell-18-04\",\"heightMm\":10200},{\"id\":\"P2\",\"location\":\"cell-18-05\",\"heightMm\":12000}]},\"target\":{\"level\":\"surveyed-ground\",\"coverage\":\"east-grid-1\",\"coordinateFrame\":\"approved-grid-v2\",\"unit\":\"mm\",\"datum\":\"target-survey\",\"version\":\"grid-8\",\"points\":[{\"id\":\"P1\",\"location\":\"cell-18-04\",\"heightMm\":10302},{\"id\":\"P2\",\"location\":\"cell-18-05\",\"heightMm\":11921}]},\"corrections\":{\"level\":\"surveyed-ground\",\"coverage\":\"east-grid-1\",\"coordinateFrame\":\"approved-grid-v2\",\"unit\":\"mm\",\"fromDatum\":\"source-chart\",\"toDatum\":\"target-survey\",\"sourceVersion\":\"grid-4\",\"targetVersion\":\"grid-8\",\"modelId\":\"approved-offset-grid\",\"modelVersion\":\"corr-12\",\"points\":[{\"id\":\"P1\",\"location\":\"cell-18-04\",\"covered\":true,\"deltaMm\":100},{\"id\":\"P2\",\"location\":\"cell-18-05\",\"covered\":true,\"deltaMm\":-80}]}}},{\"json\":{\"approved\":{\"level\":\"surveyed-ground\",\"coverage\":\"east-grid-1\",\"coordinateFrame\":\"approved-grid-v2\",\"unit\":\"mm\",\"sourceDatum\":\"source-chart\",\"targetDatum\":\"target-survey\",\"sourceVersion\":\"grid-4\",\"targetVersion\":\"grid-8\",\"modelId\":\"approved-offset-grid\",\"modelVersion\":\"corr-12\",\"toleranceMm\":3},\"source\":{\"level\":\"surveyed-ground\",\"coverage\":\"east-grid-1\",\"coordinateFrame\":\"approved-grid-v2\",\"unit\":\"mm\",\"datum\":\"source-chart\",\"version\":\"grid-4\",\"points\":[{\"id\":\"P1\",\"location\":\"cell-18-04\",\"heightMm\":10200},{\"id\":\"P2\",\"location\":\"cell-18-05\",\"heightMm\":12000}]},\"target\":{\"level\":\"surveyed-ground\",\"coverage\":\"east-grid-1\",\"coordinateFrame\":\"approved-grid-v2\",\"unit\":\"mm\",\"datum\":\"target-survey\",\"version\":\"grid-8\",\"points\":[{\"id\":\"P1\",\"location\":\"cell-18-04\",\"heightMm\":10302},{\"id\":\"P2\",\"location\":\"cell-18-06\",\"heightMm\":11921}]},\"corrections\":{\"level\":\"surveyed-ground\",\"coverage\":\"east-grid-1\",\"coordinateFrame\":\"approved-grid-v2\",\"unit\":\"mm\",\"fromDatum\":\"source-chart\",\"toDatum\":\"target-survey\",\"sourceVersion\":\"grid-4\",\"targetVersion\":\"grid-8\",\"modelId\":\"approved-offset-grid\",\"modelVersion\":\"corr-12\",\"points\":[{\"id\":\"P1\",\"location\":\"cell-18-04\",\"covered\":true,\"deltaMm\":100},{\"id\":\"P2\",\"location\":\"cell-18-05\",\"covered\":true,\"deltaMm\":-80}]}}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "1bd98459-b2b1-53ee-9c17-e2a960aa6e6d",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "3ea6265f-c040-5e18-915a-4236e883923c",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst token = v => typeof v === \"string\" && v.trim();\nconst mm = v => Number.isSafeInteger(v) && Math.abs(v) <= 1000000000000;\nconst shared = [\"level\", \"coverage\", \"coordinateFrame\", \"unit\"];\nconst approved = x?.approved;\nconst keys = [...shared, \"sourceDatum\", \"targetDatum\", \"sourceVersion\", \"targetVersion\", \"modelId\", \"modelVersion\"];\nif (!approved || !keys.every(key => token(approved[key])) || approved.unit !== \"mm\" ||\n    approved.sourceDatum === approved.targetDatum || !mm(approved.toleranceMm) || approved.toleranceMm < 0 ||\n    !x.source || !x.target || !x.corrections) throw Error(\"Approved scope and extract references required\");\nconst sharedFields = shared.map(key => [key, key]);\nconst sourceFields = [...sharedFields, [\"datum\", \"sourceDatum\"], [\"version\", \"sourceVersion\"]];\nconst targetFields = [...sharedFields, [\"datum\", \"targetDatum\"], [\"version\", \"targetVersion\"]];\nconst correctionFields = [...sharedFields, [\"fromDatum\", \"sourceDatum\"], [\"toDatum\", \"targetDatum\"],\n  [\"sourceVersion\", \"sourceVersion\"], [\"targetVersion\", \"targetVersion\"], [\"modelId\", \"modelId\"], [\"modelVersion\", \"modelVersion\"]];\nconst scopeIssues = [];\nfor (const [table, fields] of [[\"source\", sourceFields], [\"target\", targetFields], [\"corrections\", correctionFields]]) {\n  for (const [field, approvedKey] of fields) {\n    if (x[table][field] !== approved[approvedKey]) scopeIssues.push({ table, field, expected: approved[approvedKey], actual: x[table][field] ?? null });\n  }\n}\nif (scopeIssues.length) return { route: \"hold\", details: { comparisons: [], scopeIssues, pointIssues: [] } };\nfunction pointIndex(rows, correction) {\n  if (!Array.isArray(rows) || !rows.length || rows.length > 10000) throw Error(\"Invalid point list\");\n  const points = new Map();\n  for (const row of rows) {\n    if (!row || ![row.id, row.location].every(token) || points.has(row.id)) throw Error(\"Invalid or repeated point ID\");\n    const valid = correction ? (row.covered === true && mm(row.deltaMm)) || (row.covered === false && row.deltaMm === null) : mm(row.heightMm);\n    if (!valid) throw Error(\"Invalid integer millimeter value or point coverage\");\n    points.set(row.id, row);\n  }\n  return points;\n}\nconst source = pointIndex(x.source.points, false), target = pointIndex(x.target.points, false);\nconst corrections = pointIndex(x.corrections.points, true), comparisons = [], pointIssues = [];\nfor (const id of new Set([...source.keys(), ...target.keys(), ...corrections.keys()])) {\n  const a = source.get(id), b = target.get(id), c = corrections.get(id);\n  if (!a || !b || !c) { pointIssues.push({ id, reason: \"Point absent from one or more tables\" }); continue; }\n  if (a.location !== b.location || a.location !== c.location) { pointIssues.push({ id, reason: \"Exact coordinate keys disagree\" }); continue; }\n  if (!c.covered) { pointIssues.push({ id, reason: \"Point outside approved correction coverage\" }); continue; }\n  const correctedMm = a.heightMm + c.deltaMm;\n  const residualMm = b.heightMm - correctedMm;\n  comparisons.push({ id, location: a.location, sourceMm: a.heightMm, correctionMm: c.deltaMm, correctedMm, targetMm: b.heightMm, residualMm });\n  if (Math.abs(residualMm) > approved.toleranceMm) pointIssues.push({ id, residualMm, reason: \"Outside approved tolerance\" });\n}\nreturn { route: pointIssues.length ? \"hold\" : \"review\", details: { comparisons, scopeIssues, pointIssues,\n  modelVersion: approved.modelVersion, unit: \"mm\", toleranceMm: approved.toleranceMm } };\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-map-level-datum\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-map-level-datum\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "ebf6e9ff-28f1-5ac7-a15b-2f91b913e3c1",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Compare heights using approved point corrections\nA survey reviewer provides two versioned height extracts and a separate approved table of precomputed corrections.\n\n**Input.** approved has sourceDatum, targetDatum, sourceVersion, targetVersion, modelId, modelVersion, level, coverage, coordinateFrame, unit mm and toleranceMm. source and target each declare datum, version, level, coverage, coordinateFrame and unit, plus up to 10000 {id,location,heightMm} points. corrections declares fromDatum, toDatum, both extract versions, modelId, modelVersion, level, coverage, coordinateFrame and unit, plus {id,location,covered,deltaMm} points. Exact location keys are in the declared coordinate frame. All numeric heights and signed corrections are integer millimeters within ±1e12. Uncovered points carry null deltaMm.\n\n**Output.** Applies each verified source-to-target correction and returns signed residuals against the target. Holds incompatible metadata, absent or unmatched points, uncovered locations or out-of-tolerance values. No model transform, interpolation or extrapolation.\n\n**Human decision.** The survey data reviewer confirms the approval record, model provenance, point identity, coverage and precision tolerance before combining levels.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "690cdf01-afb6-5e4d-8354-dd040832cb69",
+  "tags": []
+}

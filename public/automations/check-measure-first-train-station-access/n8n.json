@@ -1,0 +1,118 @@
+{
+  "id": "f75927de17fd5cff",
+  "name": "Yople | Check the first train against confirmed access windows",
+  "active": false,
+  "nodes": [
+    {
+      "id": "f8537b10-e623-5e72-8138-ea80bca826e0",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "ff1c2d3d-cb41-5268-b387-eaf750b0ad6f",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"departure\":21600,\"boardingLead\":120,\"readyAt\":20900,\"segments\":[{\"id\":\"entrance\",\"seconds\":120,\"windows\":[{\"opens\":21000,\"closes\":21350}]},{\"id\":\"lift-and-platform\",\"seconds\":180,\"windows\":[{\"opens\":21180,\"closes\":21600}]}]}},{\"json\":{\"departure\":21600,\"boardingLead\":120,\"readyAt\":20900,\"segments\":[{\"id\":\"entrance\",\"seconds\":120,\"windows\":[{\"opens\":21300,\"closes\":21600}]},{\"id\":\"lift-and-platform\",\"seconds\":180,\"windows\":[{\"opens\":21400,\"closes\":21700}]}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "a22877d8-3e7e-54c6-ba92-a6f9f8247eaa",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "dfc43688-0a00-57d6-901e-7cb7aad727f1",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst integer = v => Number.isSafeInteger(v) && v>=0 && v<=10000000000;\nif (!x || ![x.departure,x.readyAt,x.boardingLead].every(integer) || x.boardingLead>x.departure ||\n    !Array.isArray(x.segments) || !x.segments.length || x.segments.length>24)\n  throw Error(\"Invalid timetable packet\");\nconst ids = new Set(), segments = [], missing = [];\nlet total = 0, horizon = x.readyAt;\nfor (const s of x.segments) {\n  if (!s || typeof s.id!==\"string\" || !s.id.trim() || ids.has(s.id) || !integer(s.seconds) ||\n      !s.seconds || s.seconds>86400 || !(s.windows===null || Array.isArray(s.windows) && s.windows.length<=100))\n    throw Error(\"Invalid route segment\");\n  ids.add(s.id);\n  const aligned = [], merged = [];\n  if (s.windows===null) missing.push(s.id);\n  else {\n    for (const w of s.windows) {\n      if (!w || ![w.opens,w.closes].every(integer) || w.closes<=w.opens ||\n          merged.length && w.opens<merged[merged.length-1][1]) throw Error(\"Invalid opening window\");\n      if (merged.length && w.opens===merged[merged.length-1][1]) merged[merged.length-1][1]=w.closes;\n      else merged.push([w.opens,w.closes]);\n      horizon = Math.max(horizon,w.closes);\n    }\n    for (const [from,to] of merged) {\n      if (to-from>=s.seconds) aligned.push([from-total,to-total-s.seconds]);\n    }\n  }\n  segments.push({id:s.id,aligned});\n  total += s.seconds;\n}\nconst latestTimetableEntry = x.departure-x.boardingLead-total;\nif (missing.length) return {route:\"hold\",details:{routeSeconds:total,latestTimetableEntry,\n  latestEvidencedEntry:null,earliestEvidencedEntry:null,observedDelaySeconds:null,missing,onTimeRanges:[]}};\nfunction intersect(a,b) {\n  const common = [];\n  let i = 0, j = 0;\n  while (i<a.length && j<b.length) {\n    const left=Math.max(a[i][0],b[j][0]), right=Math.min(a[i][1],b[j][1]);\n    if (left<=right) common.push([left,right]);\n    if (a[i][1]<=b[j][1]) i++; else j++;\n  }\n  return common;\n}\nlet starts = [[x.readyAt,horizon]];\nfor (const s of segments) starts = intersect(starts,s.aligned);\nconst onTime = intersect(starts,[[x.readyAt,latestTimetableEntry]]);\nconst earliest = starts.length ? starts[0][0] : null;\nreturn {route:onTime.length ? \"review\" : \"hold\",details:{routeSeconds:total,latestTimetableEntry,\n  latestEvidencedEntry:onTime.length ? onTime[onTime.length-1][1] : null,\n  earliestEvidencedEntry:earliest,observedDelaySeconds:earliest===null ? null : Math.max(0,earliest-latestTimetableEntry),\n  missing,onTimeRanges:onTime.map(([from,through])=>({from,through}))}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-measure-first-train-station-access\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-measure-first-train-station-access\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "d39e0cfb-ec25-5539-b17f-769f01823f04",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Check the first train against confirmed access windows\nA timetable planner has the first eligible departure and confirmed opening windows for each ordered segment of the same entrance-to-platform route.\n\n**Input.** departure and readyAt are nonnegative integer UTC epoch seconds, boardingLead is nonnegative seconds. segments is an ordered list of 1–24 unique {id,seconds,windows}, with positive traversal durations and up to 100 chronological non-overlapping {opens,closes} windows per segment. All windows use the same timeline. Null windows identify missing evidence. Model a continuous traversal with no waits between segments.\n\n**Output.** Returns the latest entry time allowed by the timetable, the evidenced on-time entry ranges and any delay to the first later evidenced traversal. Holds absent evidence or a route that cannot reach the platform in time. This is a schedule consistency check and does not guarantee station access.\n\n**Human decision.** The timetable planner verifies the effective service date and checked door and lift windows with station staff before using the result in rider advice.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "eaf96049-56fb-5606-8fda-9715af531980",
+  "tags": []
+}

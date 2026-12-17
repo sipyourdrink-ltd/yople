@@ -195,7 +195,11 @@ export function createSearch(records, workflows = []) {
         if (score) hits.push({score, tier, suffix, doc});
       }
       // Prefer whole words, then prefixes. Consult prose only if public labels miss.
-      hits.sort((a,b) => b.tier - a.tier || b.score - a.score || a.suffix - b.suffix || compare(a.doc.id,b.doc.id) ||
+      // A type-only query such as "virtual companies" should list that kind
+      // before incidental title matches. Keep the remaining results and filters.
+      const kindMatch = hit => Number(required.length === 1 && hit.doc.row.kind === required[0]);
+      hits.sort((a,b) => b.tier - a.tier || kindMatch(b) - kindMatch(a) ||
+        b.score - a.score || a.suffix - b.suffix || compare(a.doc.id,b.doc.id) ||
         compare(a.doc.row.kind,b.doc.row.kind));
       return hits.filter(hit => hit.tier === hits[0].tier).map(hit => hit.doc.row);
     }

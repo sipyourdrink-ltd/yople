@@ -1,0 +1,118 @@
+{
+  "id": "b5045e635dd88bc8",
+  "name": "Yople | Find the last review date before forecast depletion",
+  "active": false,
+  "nodes": [
+    {
+      "id": "607b83df-bb45-576e-8321-ee2d03d8ec7d",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "427941c6-00c9-5435-956c-14d49e29fe3f",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"asOf\":\"2026-10-07\",\"firstUncovered\":\"2026-10-12\",\"calendarFrom\":\"2026-10-01\",\"calendarThrough\":\"2026-10-20\",\"workingWeekdays\":[1,2,3,4,5],\"exceptions\":[{\"date\":\"2026-10-09\",\"working\":false},{\"date\":\"2026-10-10\",\"working\":true}],\"leadWorkingDays\":2,\"sameDayArrivalEligible\":true}},{\"json\":{\"asOf\":\"2026-10-09\",\"firstUncovered\":\"2026-10-12\",\"calendarFrom\":\"2026-10-01\",\"calendarThrough\":\"2026-10-20\",\"workingWeekdays\":[1,2,3,4,5],\"exceptions\":[{\"date\":\"2026-10-09\",\"working\":false},{\"date\":\"2026-10-10\",\"working\":true}],\"leadWorkingDays\":2,\"sameDayArrivalEligible\":true}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "9846def8-66ed-5edc-affe-00b420946507",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "f4fa4661-2838-5d3c-8b88-ca31d9a704dd",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst dayMs = 86400000;\nfunction parse(v) {\n  if (typeof v!==\"string\" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(v)) throw Error(\"Expected ISO calendar date\");\n  const ms = Date.parse(v+\"T00:00:00Z\");\n  if (!Number.isFinite(ms) || new Date(ms).toISOString().slice(0,10)!==v) throw Error(\"Invalid date\");\n  return ms/dayMs;\n}\nconst format = day => new Date(day*dayMs).toISOString().slice(0,10);\nif (!x || !Number.isSafeInteger(x.leadWorkingDays) || x.leadWorkingDays<0 || x.leadWorkingDays>366 ||\n    typeof x.sameDayArrivalEligible!==\"boolean\" || !Array.isArray(x.workingWeekdays) || !x.workingWeekdays.length ||\n    !x.workingWeekdays.every(v=>Number.isInteger(v) && v>=0 && v<=6) ||\n    new Set(x.workingWeekdays).size!==x.workingWeekdays.length || !Array.isArray(x.exceptions) || x.exceptions.length>730)\n  throw Error(\"Invalid working calendar packet\");\nconst asOf=parse(x.asOf), from=parse(x.calendarFrom), through=parse(x.calendarThrough);\nconst shortage=x.firstUncovered===null ? null : parse(x.firstUncovered);\nif (through<from || through-from>730 || asOf<from || asOf>through) throw Error(\"Invalid coverage window\");\nconst overrides=new Map();\nfor (const e of x.exceptions) {\n  if (!e || typeof e.working!==\"boolean\") throw Error(\"Invalid date override\");\n  const day=parse(e.date);\n  if (day<from || day>through || overrides.has(day)) throw Error(\"Invalid or duplicate exception date\");\n  overrides.set(day,e.working);\n}\nconst weekdays=new Set(x.workingWeekdays);\nconst working = day => overrides.get(day) ?? weekdays.has(((day+4)%7+7)%7);\nconst skipped=[], counted=[];\nconst details={firstUncovered:x.firstUncovered,lastReceiptDate:null,latestReviewDate:null,\n  countedWorkingDates:counted,skippedDates:skipped,reason:null};\nif (shortage===null) return {route:\"review\",details:{...details,reason:\"no uncovered day in supplied forecast\"}};\nif (shortage<from || shortage>through)\n  return {route:\"hold\",details:{...details,reason:\"uncovered date outside confirmed calendar\"}};\nlet day=shortage-(x.sameDayArrivalEligible?0:1);\nwhile (day>=from && !working(day)) skipped.push(format(day--));\nif (day<from) return {route:\"hold\",details:{...details,reason:\"no eligible receipt date in confirmed calendar\"}};\ndetails.lastReceiptDate=format(day);\nfor (let remaining=x.leadWorkingDays; remaining>0; remaining--) {\n  counted.unshift(format(day));\n  day--;\n  while (day>=from && !working(day)) skipped.push(format(day--));\n  if (day<from) return {route:\"hold\",details:{...details,reason:\"insufficient calendar coverage for lead time\"}};\n}\ndetails.latestReviewDate=format(day);\nif (day<asOf) details.reason=\"latest review date has passed\";\nreturn {route:details.reason ? \"hold\" : \"review\",details};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-estimate-storage-depletion-horizon\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-estimate-storage-depletion-horizon\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "a001bb7e-5556-5812-82e5-f2f667d71d04",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Find the last review date before forecast depletion\nA stock planner supplies the first uncovered date from the approved stock forecast and the site working calendar for replenishment before that date.\n\n**Input.** asOf, firstUncovered, calendarFrom and calendarThrough are ISO YYYY-MM-DD dates; firstUncovered may be null if the supplied forecast has no uncovered date through calendarThrough. workingWeekdays contains distinct integers 0 Sunday through 6 Saturday. exceptions contains distinct {date,working} overrides within the approved inclusive calendar. leadWorkingDays is an integer count from 0 to 366 of working days after the review day. sameDayArrivalEligible says whether stock may arrive before withdrawal on the first uncovered date.\n\n**Output.** Returns the last eligible receipt date and latest working date to review, exact intervening counted working dates and nonworking dates skipped. Holds a missed date or incomplete calendar coverage.\n\n**Human decision.** The stock planner verifies the forecast boundary, the supplier's working-day lead convention and the latest same-day receipt cutoff before accepting the review date.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "f0ecc79d-33b6-559e-abf5-23e3ad1f0a75",
+  "tags": []
+}

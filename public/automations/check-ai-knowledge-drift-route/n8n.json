@@ -1,0 +1,118 @@
+{
+  "id": "7571d577d2f9ef07",
+  "name": "Yople | Compare an index trace with its effective generation",
+  "active": false,
+  "nodes": [
+    {
+      "id": "b9cd232d-009a-5d79-a847-477796b20bfb",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "a33d3395-66b8-587f-a125-bd0f0afe1755",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"trace\":{\"id\":\"q7\",\"alias\":\"public-cards\",\"at\":1700000100,\"index\":\"g2\"},\"mappings\":[{\"alias\":\"public-cards\",\"from\":1700000000,\"until\":1700000100,\"index\":\"g1\",\"receipt\":\"release-1\"},{\"alias\":\"public-cards\",\"from\":1700000100,\"until\":null,\"index\":\"g2\",\"receipt\":\"release-2\"}]}},{\"json\":{\"trace\":{\"id\":\"q7\",\"alias\":\"public-cards\",\"at\":1700000100,\"index\":\"g1\"},\"mappings\":[{\"alias\":\"public-cards\",\"from\":1700000000,\"until\":1700000100,\"index\":\"g1\",\"receipt\":\"release-1\"},{\"alias\":\"public-cards\",\"from\":1700000100,\"until\":null,\"index\":\"g2\",\"receipt\":\"release-2\"}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "e74f5812-712a-597f-967f-169658187cf4",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "a5853943-c594-5af1-97b2-973feecfaf6c",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst text = v => typeof v === \"string\" && v.trim().length > 0;\nconst seconds = v => Number.isSafeInteger(v) && v >= 0;\nif (!x || !x.trace || !Array.isArray(x.mappings) || x.mappings.length > 2000)\n  throw Error(\"Invalid trace packet\");\nconst t = x.trace;\nif (![t.id,t.alias,t.index].every(text) || !seconds(t.at)) throw Error(\"Invalid saved trace\");\nconst matches = [], receipts = new Set();\nfor (const m of x.mappings) {\n  if (!m || ![m.alias,m.index,m.receipt].every(text) || receipts.has(m.receipt) ||\n      !seconds(m.from) || !(m.until === null || seconds(m.until) && m.until > m.from))\n    throw Error(\"Invalid deployment interval\");\n  receipts.add(m.receipt);\n  if (m.alias === t.alias && m.from <= t.at && (m.until === null || t.at < m.until))\n    matches.push({index:m.index,receipt:m.receipt,from:m.from,until:m.until});\n}\nconst expectedIndex = matches.length === 1 ? matches[0].index : null;\nconst issue = matches.length === 0 ? \"no mapping\" : matches.length > 1 ? \"overlapping mappings\" :\n  expectedIndex !== t.index ? \"generation mismatch\" : null;\nreturn {route:issue ? \"hold\" : \"review\",details:{trace:t.id,alias:t.alias,\n  at:t.at,observedIndex:t.index,expectedIndex,matches,issue}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-knowledge-drift-route\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-knowledge-drift-route\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "c52243e7-ffae-5d4d-90bd-dca87ae5af85",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Compare an index trace with its effective generation\nAn approved redacted search trace and the deployment record for its logical search alias have been exported.\n\n**Input.** trace has {id,alias,at,index}; mappings has {alias,from,until,index,receipt}, with distinct receipt IDs. Times are nonnegative integer UTC epoch seconds. Effective intervals are half-open with null only for an ongoing interval. IDs are nonempty strings. Maximum 2,000 mappings.\n\n**Output.** Returns matching deployment receipts and observed and expected generations. Holds missing, overlapping or divergent evidence.\n\n**Human decision.** The search operations analyst confirms timestamp provenance and alias scope, then opens the implicated deployment receipt.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "3b243ddf-c445-5f7d-ba37-c3e300bf9525",
+  "tags": []
+}

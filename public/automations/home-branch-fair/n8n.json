@@ -1,0 +1,118 @@
+{
+  "id": "8ceb8590d56b162a",
+  "name": "Yople | Reconcile signed case handoff",
+  "active": false,
+  "nodes": [
+    {
+      "id": "56ce2ad7-6f07-5068-a9f2-dc2f294c4d8e",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "719ac787-2bec-5ae1-999f-b4a8fa403e35",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"handoff\":\"BR2-RETURN\",\"sent\":[{\"caseId\":\"C-17\",\"seal\":\"S-091\",\"pieces\":14,\"ref\":\"rep-12\"}],\"received\":[{\"caseId\":\"C-17\",\"seal\":\"S-091\",\"pieces\":14,\"ref\":\"carrier-8\"}]}},{\"json\":{\"handoff\":\"BR2-RETURN\",\"sent\":[{\"caseId\":\"C-17\",\"seal\":\"S-091\",\"pieces\":14,\"ref\":\"rep-12\"}],\"received\":[{\"caseId\":\"C-17\",\"seal\":\"S-092\",\"pieces\":13,\"ref\":\"carrier-8\"}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "c83cd934-1bbc-53d9-8708-c8087934cd40",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "37888997-1987-5558-a272-5995e374f49c",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst text = v => typeof v === \"string\" && v.trim();\nif (!x || !text(x.handoff) || !Array.isArray(x.sent) || !x.sent.length || !Array.isArray(x.received)) throw Error(\"Invalid handoff packet\");\nconst issues = [];\nconst index = (rows, side) => {\n  const result = new Map();\n  for (const row of rows) {\n    if (!row || ![row.caseId,row.seal,row.ref].every(text) || !Number.isSafeInteger(row.pieces) || row.pieces < 0) throw Error(\"Invalid case count\");\n    if (result.has(row.caseId)) issues.push({side,caseId:row.caseId,reason:\"duplicate case\"});\n    else result.set(row.caseId,row);\n  }\n  return result;\n};\nconst sent = index(x.sent,\"sent\"), received = index(x.received,\"received\");\nfor (const [caseId, dispatch] of sent) {\n  const receipt = received.get(caseId);\n  if (!receipt) issues.push({caseId,ref:dispatch.ref,reason:\"no return receipt\"});\n  else if (dispatch.seal !== receipt.seal || dispatch.pieces !== receipt.pieces) {\n    issues.push({caseId,refs:[dispatch.ref,receipt.ref],sealMismatch:dispatch.seal!==receipt.seal,pieceDelta:receipt.pieces-dispatch.pieces});\n  }\n}\nfor (const caseId of received.keys()) if (!sent.has(caseId)) issues.push({caseId,reason:\"case not on repack count\"});\nreturn {route:issues.length ? \"hold\" : \"review\",details:{handoff:x.handoff,expected:sent.size,received:received.size,issues}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"home-branch-fair\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"home-branch-fair\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "97aeac3d-717e-564e-b4c4-e6dcf5d767cc",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Reconcile signed case handoff\nOne branch return handoff packet contains the signed repack count and the return courier's signed receipt.\n\n**Input.** handoff is a nonempty leg ID. sent and received are arrays of {caseId,seal,pieces,ref}. The IDs, seals and source references are nonempty strings, and pieces is a nonnegative integer count of reusable pieces.\n\n**Output.** Lists absent and unexpected cases, duplicate case IDs, seal mismatches and discrepancies in reusable-piece counts.\n\n**Human decision.** The program coordinator approves the route and any change of custody. Each courier confirms the physical transfer.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "1aaa91f1-d1ca-522e-91e1-aae2de11b1ed",
+  "tags": []
+}

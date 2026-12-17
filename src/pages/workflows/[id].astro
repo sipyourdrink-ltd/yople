@@ -1,5 +1,9 @@
 ---
 import {RecordPrompt} from "../../components/QuickStart.jsx";
+import procedureLinks from "../../lib/procedure-links.json";
+import guideLibrary from "../../lib/procedures.json";
+import Automation from "../../components/Automation.astro";
+import automationCatalog from "../../lib/automations.json";
 import RecordExports from "../../components/RecordExports.jsx";
 import Layout from '../../layouts/Layout.astro';
 import Practice from '../../components/Practice.jsx';
@@ -12,6 +16,9 @@ export function getStaticPaths() {
 
 const { card } = Astro.props;
 const { id, brief, stages, scenarios, locale = "en" } = card;
+const guide = procedureLinks[id as keyof typeof procedureLinks];
+const procedure = guide && guideLibrary.find(item => item.id === guide.id);
+const toolLink = automationCatalog.links[id as keyof typeof automationCatalog.links];
 const related = usesWorkflow(id);
 const [primary, ...others] = scenarios;
 const exercise = ['practice', 'fieldwork', 'teamwork', 'atlas', 'community', 'governance'].find(group => primary.id === `${group}-${id}`);
@@ -46,7 +53,13 @@ const procedures = [...new Set(scenarios.map(s => s.sop).filter(Boolean))];
       <a href={`#practice-${id}`}>Try the case</a>
     </div>
 
+    {procedure && <aside class="procedure-link">
+      <span>Related procedure · {procedure.steps.length} steps</span>
+      <a href={`/procedures#${procedure.id}`}>{procedure.title} →</a>
+      <p>Step {guide.step} · {procedure.steps[guide.step - 1]}</p>
+    </aside>}
     <RecordExports client:load section="workflows" id={id}/>
+    {toolLink && <Automation task={automationCatalog.items[toolLink.id as keyof typeof automationCatalog.items]} link={toolLink}/>}
     <RecordPrompt client:load section="workflows" id={id}/>
     {brief ? (
       <dl class="brief">
@@ -149,6 +162,10 @@ const procedures = [...new Set(scenarios.map(s => s.sop).filter(Boolean))];
 </Layout>
 
 <style>
+  .procedure-link {padding:1rem 1.25rem;margin:1rem 0;border-left:3px solid var(--accent);background:var(--wash);overflow-wrap:anywhere}
+  .procedure-link span {color:var(--muted);font-size:.85rem}
+  .procedure-link a {display:block;font-size:1.08rem;font-weight:600;margin:.38rem 0}
+  .procedure-link p {font-size:.95rem;line-height:1.56}
   .workflow {
     width: min(780px, 100% - 2.5rem);
     margin: clamp(1.5rem, 4vw, 3rem) auto 5rem;

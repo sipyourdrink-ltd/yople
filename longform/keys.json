@@ -1,0 +1,122 @@
+{
+  "ai-lesson-evidence-studio": {
+    "check": "Replace line 3 to remove the early answer. Stop after line 4 for the earliest informed prediction. Line 5 repeats known evidence and line 6 resolves the mystery.",
+    "gap": "A defensible prediction can differ from the eventual ending. Accept alternatives supported by visible clues."
+  },
+  "ai-assessment-anchor-workshop": {
+    "check": "Route the first and second criteria to moderation. Their absolute differences are two each and cancel in the total. Keep the third at two, pending reconciliation of the others.",
+    "gap": "Agreement on one anchor does not demonstrate consistency on the full range of work."
+  },
+  "ai-geometry-rotation-rehearsal": {
+    "check": "The rounds take 24 minutes. Transitions now require seven and reflection four, totaling 35. Recover at least one minute from the extra reset or extend the session. Shortening reflection violates the brief.",
+    "gap": "A schedule that fits on paper still needs verification against the specific kit contents and simulated movement constraints."
+  },
+  "ai-curriculum-path-migration": {
+    "check": "New routes take N for three units. Routes retaining O take B afterward for three total. O plus N would exceed the limit and violate the exclusion. Both routes must still demonstrate G and C before capstone.",
+    "gap": "Listed equivalences establish eligibility within the fictional catalog only. They provide no evidence of individual attainment."
+  },
+  "ai-tile-draw-inquiry": {
+    "check": "Twelve ordered pairs exist. Four sum above 5, four below and four equal 5. Give A the two sum-5 pairs with the smaller tile first and give B the other two. Each team now has six winning pairs.",
+    "gap": "Equal theoretical chances depend on uniform draws. A short trial ledger can show unequal counts even with the corrected rule."
+  },
+  "ai-delegated-edition-partition": {
+    "check": "Give Draft sections 1 through 5 and Polish sections 6 through 8. Keep Polish as a commenter on 5. Moving 5 to Polish would require four Polish drafts. The union alone hid the conflicting assignment.",
+    "gap": "A consistent plan says nothing about whether the drafts were produced or checked."
+  },
+  "ai-mandate-renewal-replay": {
+    "check": "Hold revision 3. The A decision predates B and the later B decision covers only revision 2. A B decision explicitly covering the unchanged revision 3 before minute 13 would satisfy the stated renewal condition.",
+    "gap": "A matching decision supports a review finding only. It cannot establish execution or completion."
+  },
+  "ai-corroboration-panel": {
+    "check": "The press and its dashboard contribute one root. The bench gives 24 morning pairs or 48 booklets, providing a second root. Retain the two original observations and label the dashboard as a copy.",
+    "gap": "Agreement in the supplied observations cannot establish that every finished booklet was observed exactly once."
+  },
+  "ai-contested-edition-delivery": {
+    "check": "Only East qualifies. West has evidence of a partial desk receipt and a separate sorting room delivery. Neither confirms the full edition at the West reading desk. Keep West unresolved pending its own complete acknowledgment.",
+    "gap": "The dispute record cannot establish whether anyone read the booklet or whether the missing insert was later collected."
+  },
+  "ai-autonomy-retirement-rehearsal": {
+    "check": "Without retries the desk starts at 20, 22, 24, 26 and 28 and finishes exactly at 30. The first two jobs leave the queue before minute 23. At minute 28 the original retry takes the last waiting job before its manual start. Hold the plan until that automatic assignment is removed and the revised schedule passes replay.",
+    "gap": "Paper capacity assumes uninterrupted work and exact arrivals. A rehearsal cannot confirm that a real feature has stopped."
+  },
+  "ai-folded-issue-production": {
+    "check": "Keep the front. The third reverse needs 6 then 11. Sheet four starts with 10 then 7, so the draft duplicates 7 and 10 and omits 6 and 11 even though each proposed pair sums to 17.",
+    "gap": "A reconstructed paper sequence cannot establish physical trimming or binding quality."
+  },
+  "ai-editorial-correction-desk": {
+    "check": "Remove two duplicate circles, then transfer one square to circle. The final count is 11 circles and 7 squares out of 18. Two thirds requires 12. Circles lead by four but fall one short of the stated threshold. Replace the claim with the exact count.",
+    "gap": "The corrected tally describes these fictional responses only and cannot establish preferences beyond the poll."
+  },
+  "ai-puzzle-edition-layout": {
+    "check": "Print the heading, clue and example together in nine lines. Put the solution on a separate page reached by a deliberate page turn. Use a separate heading screen, then a seven-line clue and example screen, then a reveal action for the five-line solution. In plain text order the heading, clue, example, marker and solution. Reject the AI split because it separates required companions and exposes the solution alongside the example.",
+    "gap": "The page and screen proofs assume fixed supplied heights. A plain text marker signals a boundary but cannot prevent deliberate reading beyond it."
+  },
+  "ai-notation-manual-migration": {
+    "check": "Use circle R2 square triangle R1. Both the original and corrected strips expand to three circles, one square and two triangles, six tiles total. The unchanged AI copy expands to four circles, two squares and three triangles, nine tiles total. Omit the redundant square repeat because R0 is forbidden.",
+    "gap": "Matching tile counts alone cannot verify order. The conversion applies only to the supplied repetition rules and does not define behavior for nested groups."
+  },
+  "ai-exhibition-route-proof": {
+    "check": "Add one 10-word copy of the definition in Court. Keep the existing Hall copy and the 8-word comparison in Fold. Each entrance retains 2 spare words and Fold retains 1. Join is too late and Fold lacks room for the definition even without the timing rule. One additional placement is necessary and sufficient.",
+    "gap": "The proof covers the two supplied routes, word budgets and fictional evidence only. It cannot establish actual reading time or how visitors interpret an object."
+  },
+  "ai-paper-festival-circuit": {
+    "check": "Visit Ink at ticks 2 to 3 and collect one first, reaching six, then drop two to leave with four. At Cedar from 5 to 6 drop three and collect four to leave with five. Defer the second Ink collection. Cedar first leaves six aboard and no room for any Ink pickup.",
+    "gap": "A later collection still needs a confirmed window and carrier allocation."
+  },
+  "ai-paper-lantern-capacity": {
+    "check": "The first desk can finish five. The second adds two. Six forms are ready at 4 and six more at 8, so neither desk lacks work. Even with the extra desk only seven finish. Defer at least three of the ten promised forms.",
+    "gap": "The second finishing desk is an option in the exercise. The plan cannot assume it is staffed outside the stated window."
+  },
+  "ai-folded-city-census": {
+    "check": "Display has A, B and C. Storage has D and E. F is in transit at noon. These six unique buildings include four ready pieces A, B, C and E, one under repair and one moving. Remove the obsolete storage listing of C from the proposed snapshot only.",
+    "gap": "A later receipt can locate F after noon. It cannot retroactively establish readiness at the cutoff."
+  },
+  "ai-storybook-service-recovery": {
+    "check": "Oak can close after the successful R test. Lake stays open for the missing copy receipt. Birch needs a separate edition S investigation for scene 2. The R test cannot settle it.",
+    "gap": "One successful scripted reading addresses only the tested edition and scene. Preparation of a copy does not demonstrate receipt."
+  },
+  "ai-paper-theatre-order-repair": {
+    "check": "A lacks one red and B lacks one blue after its confirmed replacement. Reserve one fresh red for A and one fresh blue for B, leaving one fresh blue. Keep A's blue and B's two reds in the return queue. Do not count future returns or close the cases before replacement receipts and return dispositions are documented.",
+    "gap": "These reservations describe a proposed correction only. The records cannot establish whether any returned curtain will pass inspection."
+  },
+  "ai-event-detector-matching": {
+    "check": "Use 5 with 3 and 7 with 6 for two hits. The errors are two and one ticks. Both references are used, so a third hit is impossible.",
+    "gap": "Maximum hit count alone does not select the best timing alignment when several pairings reach that count."
+  },
+  "ai-classifier-exit-crosswalk": {
+    "check": "The first survives by counting curved versus angular. The second fails because three angular items could be three squares or three triangles. Preserve the old distinction for the second report.",
+    "gap": "This is an offline compatibility decision. Preserving label meaning cannot establish sorting accuracy or authorize a switch."
+  },
+  "ai-diagnostic-test-form": {
+    "check": "A and B leave P tied with Q and R tied with S. A and C give signatures 00, 01, 10 and 11 respectively. B and C also work. A single binary card cannot distinguish four behaviors.",
+    "gap": "The form identifies only the listed deterministic patterns. An unlisted explanation can mimic a known response signature."
+  },
+  "ai-rubric-defect-cascade": {
+    "check": "X loses a point and falls to three. On the second form the old answer was C and the new answer is B. Y gains one and reaches four. Both decisions reverse in opposite directions.",
+    "gap": "Rescoring stored answers measures the effect of the key correction only. A revised prompt would require a separate evaluation."
+  },
+  "ai-batch-order-reproducibility": {
+    "check": "No. A alone wins the single batch. B wins its singleton and A wins AC, even under alphabetical ties. Both A and B receive stars in run two. Matching global winners would also require competition across the whole item set.",
+    "gap": "The fixture distinguishes batch membership from ordering effects under the supplied rule. It cannot identify the internals of an unrelated system."
+  },
+  "ai-reference-desk-reconstruction": {
+    "check": "Allow four in the evening and six by day. Cite the correction with the handbook for the evening exception. The FAQ cannot cancel that exception. On day 9 the same evening question still gives six.",
+    "gap": "A correct answer for one date and desk type does not establish that every correction was indexed."
+  },
+  "ai-collection-authority-migration": {
+    "check": "Link X to A and Y to B. Hold Z because neither Reed interval covers its whole range. Keep Reed and Loom as dated names of A and retain the literal inscriptions on every card.",
+    "gap": "Dated names can resolve these links under the supplied rules. They cannot authenticate an object or establish unrecorded workshop history."
+  },
+  "ai-survey-edition-reconciliation": {
+    "check": "After correction the stations contribute 12 and 11. Subtract four confirmed overlaps from 23 for an upper bound of 19. If the remaining pair matches, the lower bound is 18. Report 18 to 19 distinct events.",
+    "gap": "The interval is conditional on complete logs and the supplied matching rules. Events outside station coverage remain unknown."
+  },
+  "ai-stellar-cycle-disambiguation": {
+    "check": "All four periods fit. Tick 2 separates one period from three, resolving three pairs. Ticks 4 and 8 separate two from two, resolving four pairs, the maximum for two possible readings. Choose tick 4. A dip leaves 2 and 4. A bright reading leaves 3 and 6. Neither outcome gives a unique period.",
+    "gap": "This test compares only the supplied toy periods, fixed origin and dip rule. It cannot identify a physical cause or a unique period outside that model."
+  },
+  "ai-finite-assignment-certificate": {
+    "check": "A1, B2, D3 and E4 achieve four. A, B and C share only two slots, so four is optimal. Adding A to 3 leaves A, B, C and D competing for three slots. Adding A to 4 permits A4, B1, C2, D3 and E5. The original ceiling rules out a zero-change repair.",
+    "gap": "The proof concerns only this finite allowed-pair list. A different capacity, added token or omitted rule would require new evidence."
+  }
+}

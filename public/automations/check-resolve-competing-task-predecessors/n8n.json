@@ -1,0 +1,118 @@
+{
+  "id": "696ae0f0c81537aa",
+  "name": "Yople | Find the binding task predecessor",
+  "active": false,
+  "nodes": [
+    {
+      "id": "3863d481-3f12-5492-b900-a6121d7ca9ca",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "2ea7b268-f0f2-5cb2-ac16-42bbd56843cb",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"proposedDay\":108,\"startDays\":[104,107,108,109],\"predecessors\":[{\"id\":\"proof\",\"completedDay\":104,\"lagDays\":1,\"workingDays\":[104,107,108]},{\"id\":\"stock\",\"completedDay\":103,\"lagDays\":1,\"workingDays\":[104,107,108]}]}},{\"json\":{\"proposedDay\":104,\"startDays\":[104,107,108,109],\"predecessors\":[{\"id\":\"proof\",\"completedDay\":104,\"lagDays\":1,\"workingDays\":[104,107,108]},{\"id\":\"stock\",\"completedDay\":103,\"lagDays\":1,\"workingDays\":[104,107,108]}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "41761d29-243e-567f-98da-b3bc2714a930",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "f63d9ffb-fa1f-5a9d-98a5-0fe13766df92",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst day=v=>Number.isSafeInteger(v) && Math.abs(v)<=1e6;\n    const calendar=a=>Array.isArray(a) && a.length<=10000 &&\n      a.every((v,i)=>day(v) && (i===0 || v>a[i-1]));\n    if (!x || !day(x.proposedDay) || !calendar(x.startDays) || !Array.isArray(x.predecessors) ||\n        !x.predecessors.length || x.predecessors.length>1000) throw Error('Invalid successor proposal');\n    const ids=new Set(), releases=[], unresolved=[];\n    for (const p of x.predecessors) {\n      if (!p || typeof p.id!=='string' || !p.id.trim() || ids.has(p.id) || !day(p.completedDay) ||\n          !Number.isSafeInteger(p.lagDays) || p.lagDays<0 || p.lagDays>10000 ||\n          !calendar(p.workingDays)) throw Error('Invalid predecessor');\n      ids.add(p.id);\n      const later=p.workingDays.findIndex(d=>d>p.completedDay);\n      const release=p.lagDays===0 ? p.completedDay : later<0 ? undefined : p.workingDays[later+p.lagDays-1];\n      if (release===undefined) unresolved.push(p.id);\n      else releases.push({id:p.id,release});\n    }\n    const maximum=unresolved.length ? null : releases.reduce((m,r)=>Math.max(m,r.release),-Infinity);\n    const binding=maximum===null ? [] : releases.filter(r=>r.release===maximum).map(r=>r.id);\n    const earliest=maximum===null ? null : x.startDays.find(d=>d>=maximum) ?? null;\n    const prematureDays=earliest===null ? null : Math.max(0,earliest-x.proposedDay);\n    const proposalAvailable=x.startDays.includes(x.proposedDay);\n    return {route:earliest!==null && !prematureDays && proposalAvailable ? 'review' : 'hold',\n      details:{releases,unresolved,binding,earliest,prematureDays,proposalAvailable}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-resolve-competing-task-predecessors\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-resolve-competing-task-predecessors\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "19c1ab30-a180-5fe9-977c-65ca8ffb7bd0",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Find the binding task predecessor\nThe scheduler freezes one successor start proposal and the approved lag calendars for all its finish-to-start predecessors.\n\n**Input.** proposedDay and every date are integer calendar-day ordinals between -1000000 and 1000000. startDays and each predecessor workingDays are strictly increasing day arrays covering their approved planning interval, including all eligible days after the respective completion. predecessors is a nonempty array of unique {id,completedDay,lagDays,workingDays}. Lag is nonnegative; zero permits release on the completion day and positive lag counts working days strictly after it.\n\n**Output.** Each predecessor release, tied binding predecessors, first available successor day and premature calendar days. Hold on an early or unavailable proposal or insufficient calendar coverage.\n\n**Human decision.** The scheduler verifies lag semantics, calendar coverage and that all predecessors are finish-to-start dependencies.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "50d22cb3-8122-50a9-8fdc-69dd20d823e6",
+  "tags": []
+}

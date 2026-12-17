@@ -1,0 +1,118 @@
+{
+  "id": "3185431aafa672e1",
+  "name": "Yople | Verify promised status updates",
+  "active": false,
+  "nodes": [
+    {
+      "id": "6adf3d1f-7d1c-5e66-a8bc-cd8df2095015",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "064aca38-a5d2-51d2-ab7f-a691750166be",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"cutoff\":520,\"promises\":[{\"id\":\"u1\",\"made\":470,\"due\":500},{\"id\":\"u2\",\"made\":501,\"due\":540}],\"delivery\":[{\"id\":\"d1\",\"promise\":\"u1\",\"minute\":495,\"visible\":true}]}},{\"json\":{\"cutoff\":520,\"promises\":[{\"id\":\"u1\",\"made\":470,\"due\":500}],\"delivery\":[{\"id\":\"n1\",\"promise\":\"u1\",\"minute\":495,\"visible\":false}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "f515de78-9ab5-5c9f-b4ee-036cf3d61abc",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "eac6e1a4-6516-5155-b9b1-aab774a66dfd",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst instant=v=>Number.isSafeInteger(v) && v>=0;\nconst key=v=>typeof v===\"string\" && v.trim().length>0;\nif (!x || !instant(x.cutoff) || !Array.isArray(x.promises) || !x.promises.length || !Array.isArray(x.delivery)) throw Error(\"Cutoff, promises and delivery receipts required\");\nconst promises=new Map(), receipts=new Set(), unresolvedReceipts=[];\nfor (const p of x.promises) {\n  if (!p || !key(p.id) || promises.has(p.id) || !instant(p.made) || !instant(p.due) || p.made>x.cutoff || p.due<p.made) throw Error(\"Invalid promise\");\n  promises.set(p.id,{...p,receiptMinute:null});\n}\nfor (const d of x.delivery) {\n  if (!d || !key(d.id) || !key(d.promise) || receipts.has(d.id) || !instant(d.minute) || typeof d.visible!==\"boolean\") throw Error(\"Invalid receipt\");\n  receipts.add(d.id);\n  if (!d.visible || d.minute>x.cutoff) continue;\n  const promise=promises.get(d.promise);\n  if (!promise || d.minute<promise.made) unresolvedReceipts.push(d.id);\n  else if (promise.receiptMinute===null || d.minute<promise.receiptMinute) promise.receiptMinute=d.minute;\n}\nlet nextDue=null;\nconst timeline=[...promises.values()].map(p=>{\n  if (p.receiptMinute===null && p.due>x.cutoff && (nextDue===null || p.due<nextDue)) nextDue=p.due;\n  const state=p.receiptMinute!==null ? (p.receiptMinute>p.due ? \"late\" : \"on time\") : p.due<=x.cutoff ? \"overdue\" : \"pending\";\n  return {...p,state,lateMinutes:p.receiptMinute!==null ? Math.max(0,p.receiptMinute-p.due) : state===\"overdue\" ? x.cutoff-p.due : null};\n});\nreturn {route:unresolvedReceipts.length || timeline.some(p=>p.state===\"late\" || p.state===\"overdue\") ? \"hold\" : \"review\",details:{timeline,nextDue,unresolvedReceipts}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-service-update-cadence\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-service-update-cadence\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "e66426be-266d-5bc0-b0eb-0c1f94f2fcd3",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Verify promised status updates\nA support lead closes a review window for one case and provides discrete customer update commitments and their delivery receipts.\n\n**Input.** cutoff is a nonnegative absolute epoch minute; promises is a nonempty array of distinct {id,made,due}; delivery is an array of distinct {id,promise,minute,visible}, where visible is true only for a confirmed outward delivery, and internal ticket notes are false.\n\n**Output.** Earliest qualifying receipt and signed lateness per specific promise plus the next outstanding due time. Hold on late or overdue commitments or a receipt pointing to a nonexistent promise.\n\n**Human decision.** The support lead confirms that outward receipts refer to the matching promise and that neither internal status changes nor drafts count as delivery.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "cc06dfb9-b78e-56a5-b80f-fa8573ebb89a",
+  "tags": []
+}

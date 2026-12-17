@@ -1,0 +1,118 @@
+{
+  "id": "50a7265f08ca4292",
+  "name": "Yople | Identify point-in-time feature observations",
+  "active": false,
+  "nodes": [
+    {
+      "id": "6edd7d40-13f2-59b5-b60c-0d1aa400045a",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "e4ca1bf9-510c-52b5-ada0-190f92edf269",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"entity\":\"A7\",\"view\":\"rolling-count-v3\",\"predicted\":120,\"lookback\":60,\"candidates\":[{\"id\":\"r1\",\"entity\":\"A7\",\"view\":\"rolling-count-v3\",\"event\":90,\"visible\":91},{\"id\":\"r2\",\"entity\":\"A7\",\"view\":\"rolling-count-v3\",\"event\":111,\"visible\":123}]}},{\"json\":{\"entity\":\"A7\",\"view\":\"rolling-count-v3\",\"predicted\":120,\"lookback\":60,\"candidates\":[{\"id\":\"r1\",\"entity\":\"A7\",\"view\":\"rolling-count-v3\",\"event\":90,\"visible\":91},{\"id\":\"r2\",\"entity\":\"A7\",\"view\":\"rolling-count-v3\",\"event\":111,\"visible\":null}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "73db9d88-ec9a-57e1-b1cb-ce51f2a02736",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "ba38069b-cab2-5675-9aa7-9d1181508523",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst text=s=>typeof s===\"string\" && s.trim();\nconst time=n=>Number.isSafeInteger(n) && n>=0;\nif (!x || !text(x.entity) || !text(x.view) || !time(x.predicted) || !time(x.lookback) || !x.lookback ||\n    !Array.isArray(x.candidates)) throw Error(\"Invalid prediction packet\");\nconst seen=new Set(), eligible=[], late=[], unknown=[], outside=[], wrongScope=[];\nfor (const c of x.candidates) {\n  if (!c || ![c.id,c.entity,c.view].every(text) || seen.has(c.id) || !time(c.event) ||\n      !(c.visible===null || time(c.visible))) throw Error(\"Invalid feature observation\");\n  seen.add(c.id);\n  if (c.entity!==x.entity || c.view!==x.view) { wrongScope.push(c.id); continue; }\n  if (c.event<x.predicted-x.lookback || c.event>x.predicted) { outside.push(c.id); continue; }\n  if (c.visible===null || c.visible<c.event) unknown.push(c.id);\n  else if (c.visible>x.predicted) late.push(c.id);\n  else eligible.push(c);\n}\neligible.sort((a,b)=>b.event-a.event);\nconst latest=eligible.length ? eligible.filter(c=>c.event===eligible[0].event).map(c=>c.id) : [];\nreturn {route:unknown.length || wrongScope.length || latest.length!==1 ? \"hold\" : \"review\",\n  details:{eligibleInOrder:eligible.map(c=>c.id),latest,late,unknown,outside,wrongScope}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"engineering-feature-parity\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"engineering-feature-parity\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "4b2929f0-d81b-5b44-a9c8-59d7e4d88744",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Identify point-in-time feature observations\nOne recorded prediction and its candidate historical feature records are supplied on the same absolute clock.\n\n**Input.** entity and view are nonempty identifiers. predicted and lookback are nonnegative epoch minute and positive duration. candidates contains {id,entity,view,event,visible}; event is an epoch minute and visible is the verified serving-visible epoch minute or null.\n\n**Output.** Returns eligible observation IDs in event order, excluded late rows, unresolved visibility and latest timestamp ties.\n\n**Human decision.** The feature owner confirms timestamp semantics and authorizes training data replacement or a change to online defaults.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "e948189d-3143-5572-8cda-879b35331ea5",
+  "tags": []
+}

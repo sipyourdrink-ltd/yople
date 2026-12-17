@@ -1,0 +1,118 @@
+{
+  "id": "b8b25771cfc9f184",
+  "name": "Yople | Localize a stock count crossfoot discrepancy",
+  "active": false,
+  "nodes": [
+    {
+      "id": "bab99a0f-69cd-5c5c-a2fc-55cd54827d94",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "c2d8feb7-b1f6-54f7-9b33-47b296080237",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"rows\":[{\"id\":\"row-a\",\"observed\":31,\"expected\":31},{\"id\":\"row-b\",\"observed\":19,\"expected\":19}],\"columns\":[{\"id\":\"col-a\",\"observed\":28,\"expected\":28},{\"id\":\"col-b\",\"observed\":22,\"expected\":22}]}},{\"json\":{\"rows\":[{\"id\":\"row-a\",\"observed\":33,\"expected\":31},{\"id\":\"row-b\",\"observed\":19,\"expected\":19}],\"columns\":[{\"id\":\"col-a\",\"observed\":28,\"expected\":28},{\"id\":\"col-b\",\"observed\":24,\"expected\":22}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "d7d4b6d1-d13f-597f-b812-84a9f9d90390",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "30b5d415-47b8-524c-a338-b81124bd99a4",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nif (!x || !Array.isArray(x.rows) || !Array.isArray(x.columns) ||\n    !x.rows.length || !x.columns.length || Math.max(x.rows.length,x.columns.length) > 1000)\n  throw Error(\"Two sets of margins are required\");\nfunction read(margins) {\n  const used = new Set(), deltas = [];\n  let observed = 0, expected = 0;\n  for (const m of margins) {\n    if (!m || typeof m.id !== \"string\" || !m.id.trim() || used.has(m.id) ||\n        ![m.observed,m.expected].every(v => Number.isSafeInteger(v) && v >= 0))\n      throw Error(\"Invalid margin\");\n    used.add(m.id);\n    observed += m.observed;\n    expected += m.expected;\n    if (!Number.isSafeInteger(observed) || !Number.isSafeInteger(expected)) throw Error(\"Unsafe total\");\n    if (m.observed !== m.expected) deltas.push({id:m.id,delta:m.observed-m.expected});\n  }\n  return {observed,expected,deltas};\n}\nconst rows = read(x.rows), columns = read(x.columns);\nconst axesAgree = rows.observed === columns.observed && rows.expected === columns.expected;\nconst unique = axesAgree && rows.deltas.length === 1 && columns.deltas.length === 1 &&\n  rows.deltas[0].delta === columns.deltas[0].delta;\nconst candidate = unique ? {row:rows.deltas[0].id,column:columns.deltas[0].id,\n  proposedCorrection:-rows.deltas[0].delta} : null;\nreturn {route:axesAgree && !rows.deltas.length && !columns.deltas.length ? \"review\" : \"hold\",\n  details:{axesAgree,rows,columns,candidate}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-sheet-crossfoot-localization\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-sheet-crossfoot-localization\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "314d4b6e-6d12-5167-8cbf-32f9c58b3803",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Localize a stock count crossfoot discrepancy\nIndependent expected row and column margins are approved for an exported table of observed stock counts.\n\n**Input.** rows and columns are nonempty lists of unique {id,observed,expected} margins with nonnegative safe integer counts in one stock unit. Both observed axes describe the same table. Each list has at most 1,000 margins.\n\n**Output.** Returns signed observed-minus-expected margins and a candidate coordinate only when the one-cell explanation fits both axes. Holds any disagreement.\n\n**Human decision.** The inventory reviewer verifies that row and column expected margins were collected independently and recounts any candidate intersection.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "91799831-7fce-5041-9beb-043c3fd3a5cf",
+  "tags": []
+}

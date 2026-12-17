@@ -1,0 +1,118 @@
+{
+  "id": "3d35b4c70303482c",
+  "name": "Yople | Remap labeled events under sequence reversal",
+  "active": false,
+  "nodes": [
+    {
+      "id": "f9ad754c-e9ef-53b2-aad0-90ddae7a66e5",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "2cff98f6-fde4-57a9-802b-edf20219fa61",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"length\":8,\"events\":[{\"id\":\"E1\",\"index\":1,\"label\":\"rising\"},{\"id\":\"E2\",\"index\":4,\"label\":\"marker\"}],\"rules\":[{\"from\":\"rising\",\"to\":\"falling\"},{\"from\":\"falling\",\"to\":\"rising\"},{\"from\":\"marker\",\"to\":\"marker\"}]}},{\"json\":{\"length\":8,\"events\":[{\"id\":\"E1\",\"index\":1,\"label\":\"rising\"}],\"rules\":[{\"from\":\"rising\",\"to\":\"falling\"}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "ca9f87ea-9a3d-5667-90b4-eb1e28902f7d",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "8b1d88e2-4410-570a-a720-8645b21b457d",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst text = v => typeof v === \"string\" && v.trim();\nif (!Number.isSafeInteger(x?.length) || x.length < 1 || !Array.isArray(x.events) || !x.events.length ||\n    !Array.isArray(x.rules) || !x.rules.length || x.events.length > 10000 || x.rules.length > 10000) throw Error(\"Invalid sequence packet\");\nconst rules = new Map(), seen = new Set(), mapped = [], issues = [];\nfor (const row of x.rules) {\n  if (!row || !text(row.from) || !text(row.to) || rules.has(row.from)) throw Error(\"Invalid or duplicated mapping\");\n  rules.set(row.from, row.to);\n}\nfor (const event of x.events) {\n  if (!event || !text(event.id) || seen.has(event.id) || !Number.isSafeInteger(event.index) || !text(event.label)) throw Error(\"Invalid event row\");\n  seen.add(event.id);\n  const reverse = rules.get(event.label);\n  if (event.index < 0 || event.index >= x.length) issues.push({ id: event.id, reason: \"Index outside source sequence\" });\n  else if (!reverse || rules.get(reverse) !== event.label) issues.push({ id: event.id, reason: \"No reversible approved label pair\" });\n  else mapped.push({ id: event.id, index: x.length - 1 - event.index, label: reverse });\n}\nmapped.sort((a, b) => a.index - b.index);\nreturn { route: issues.length ? \"hold\" : \"review\", details: { mapped, issues } };\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-sequence-reversal-remap\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-sequence-reversal-remap\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "9e0732d4-67ca-5023-9181-9fae69d683e9",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Remap labeled events under sequence reversal\nAn augmentation designer supplies an approved directional label mapping and event positions for one nonclinical sequence.\n\n**Input.** length is a positive safe integer in samples. events is a nonempty array of unique id, zero-based integer index and string label. rules is an array of {from,to} labels including both directions or explicit self-maps. Each array has at most 10000 rows.\n\n**Output.** Calculates new index and reversed label for each resolved event. Holds out-of-bounds events, missing directions and ambiguous nonreversible mappings.\n\n**Human decision.** The sequence curator checks one mirrored marker against the source and confirms the directional map before admitting augmented data.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "62285745-1928-530f-b454-779cfaae3584",
+  "tags": []
+}

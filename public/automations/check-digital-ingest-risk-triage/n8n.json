@@ -1,0 +1,118 @@
+{
+  "id": "f0f968e441e4dbd4",
+  "name": "Yople | Screen declared formats against preservation readers",
+  "active": false,
+  "nodes": [
+    {
+      "id": "11419ea5-d8e3-56a6-b7ca-7298832c4aba",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "c73278c1-65da-56f3-90d2-aeede2c79995",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"objects\":[{\"id\":\"drawing-21\",\"format\":\"SVG\",\"edition\":\"1.1\",\"dependencies\":[\"archive-font\"]}],\"readers\":[{\"id\":\"preview\",\"format\":\"SVG\",\"edition\":\"1.1\",\"dependencies\":[\"svg-runtime\"]}],\"installed\":[\"archive-font\",\"svg-runtime\"]}},{\"json\":{\"objects\":[{\"id\":\"drawing-21\",\"format\":\"SVG\",\"edition\":\"1.1\",\"dependencies\":[\"archive-font\"]}],\"readers\":[{\"id\":\"preview\",\"format\":\"SVG\",\"edition\":\"1.1\",\"dependencies\":[\"svg-runtime\"]}],\"installed\":[\"svg-runtime\"]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "1657173c-3fb2-58c3-a1ff-89aefbad1013",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "65144349-f9d9-53f9-a091-fa8a303f5e91",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst key=v=>typeof v==='string' && v.trim().length>0;\n    const deps=a=>Array.isArray(a) && a.length<=100 && a.every(key);\n    if (!Array.isArray(x?.objects) || !x.objects.length || x.objects.length>1000 ||\n        !Array.isArray(x.readers) || x.readers.length>1000 || !Array.isArray(x.installed) ||\n        x.installed.length>5000 || !x.installed.every(key)) throw Error('Invalid preservation manifest');\n    const installed=new Set(x.installed), byFormat=new Map(), readers=new Set();\n    for (const reader of x.readers) {\n      if (!reader || ![reader.id,reader.format,reader.edition].every(key) || readers.has(reader.id) ||\n          !deps(reader.dependencies)) throw Error('Invalid reader inventory');\n      readers.add(reader.id);\n      const format=JSON.stringify([reader.format,reader.edition]);\n      if (!byFormat.has(format)) byFormat.set(format,[]);\n      byFormat.get(format).push({id:reader.id,missing:[...new Set(reader.dependencies)].filter(d=>!installed.has(d))});\n    }\n    const ids=new Set();\n    const results=x.objects.map(obj=>{\n      if (!obj || !key(obj.id) || ids.has(obj.id) || (obj.format!==null && !key(obj.format)) ||\n          (obj.edition!==null && !key(obj.edition)) || !deps(obj.dependencies)) throw Error('Invalid staged object');\n      ids.add(obj.id);\n      const known=obj.format!==null && obj.edition!==null;\n      const candidates=byFormat.get(JSON.stringify([obj.format,obj.edition])) || [];\n      const missing=[...new Set(obj.dependencies)].filter(d=>!installed.has(d));\n      const usable=candidates.filter(r=>!r.missing.length && !missing.length).map(r=>r.id);\n      const reason=!known?'unidentified format or edition':!candidates.length?'unsupported format edition':\n        missing.length?'missing object dependencies':!usable.length?'missing reader dependencies':null;\n      return {object:obj.id,candidates,missing,usable,reason};\n    });\n    return {route:results.some(r=>r.reason)?'hold':'review',details:{results}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-digital-ingest-risk-triage\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-digital-ingest-risk-triage\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "854c69d1-7cb6-5ce1-8cc7-dcbe0e2a028f",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Screen declared formats against preservation readers\nAn archivist supplies a staged object manifest and the approved reader and dependency inventory, without opening objects.\n\n**Input.** objects is a nonempty array of up to 1000 unique {id,format,edition,dependencies}. format and edition are nonempty strings or null when unidentified. readers is an array of up to 1000 unique {id,format,edition,dependencies} confirmed available and approved for the stated format and edition. Every dependencies array has at most 100 nonempty approved dependency IDs. installed is an array of at most 5000 dependency IDs in the verified test inventory.\n\n**Output.** Per-object compatible and usable reader IDs, missing object and reader dependencies and unsupported or unknown versions. Hold any object without a compatible reader and complete supplied dependencies.\n\n**Human decision.** The processing archivist checks the format identification report and approved reader inventory, then schedules any manual rendering check.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "61cd13df-aa59-5fa1-a022-dbd21a847fb9",
+  "tags": []
+}

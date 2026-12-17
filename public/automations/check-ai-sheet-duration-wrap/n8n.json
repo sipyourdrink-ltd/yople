@@ -1,0 +1,118 @@
+{
+  "id": "9a187a1d0e1af2ab",
+  "name": "Yople | Detect elapsed duration hidden by a clock format",
+  "active": false,
+  "nodes": [
+    {
+      "id": "0b76e32a-90d1-512b-bafa-95fe91b2f197",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "c8f4a0db-11e5-580d-8ece-87d9ae2210f8",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"entries\":[0.75,0.375],\"total\":1.125,\"shown\":\"27:00:00\",\"format\":\"elapsed\"}},{\"json\":{\"entries\":[0.75,0.375],\"total\":1.125,\"shown\":\"03:00:00\",\"format\":\"clock\"}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "b668b6aa-0107-55b6-a92b-2f9c2865c862",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "c5a02b09-b74d-5e91-808c-9a8aaac0f838",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst days = v => typeof v === \"number\" && Number.isFinite(v) && v >= 0 && v <= 3660;\nif (!x || !Array.isArray(x.entries) || !x.entries.length || x.entries.length > 5000 ||\n    !x.entries.every(days) || !days(x.total) || ![\"clock\",\"elapsed\"].includes(x.format) ||\n    typeof x.shown !== \"string\") throw Error(\"Invalid duration packet\");\nconst shown = /^(\\d{1,6}):([0-5]\\d):([0-5]\\d)$/.exec(x.shown);\nif (!shown || x.format === \"clock\" && Number(shown[1]) > 23) throw Error(\"Invalid display value\");\nconst displayedSeconds = Number(shown[1])*3600+Number(shown[2])*60+Number(shown[3]);\nconst summedSeconds = Math.round(x.entries.reduce((a,b) => a+b,0)*86400);\nconst storedSeconds = Math.round(x.total*86400);\nconst expectedDisplayedSeconds = x.format === \"clock\" ? storedSeconds%86400 : storedSeconds;\nconst hiddenSeconds = storedSeconds-expectedDisplayedSeconds;\nconst sumDeltaSeconds = storedSeconds-summedSeconds;\nconst displayDeltaSeconds = displayedSeconds-expectedDisplayedSeconds;\nreturn {route:hiddenSeconds || sumDeltaSeconds || displayDeltaSeconds ? \"hold\" : \"review\",\n  details:{summedSeconds,storedSeconds,expectedDisplayedSeconds,displayedSeconds,hiddenSeconds,\n    sumDeltaSeconds,displayDeltaSeconds}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-sheet-duration-wrap\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-sheet-duration-wrap\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "5a8c301c-4387-5165-98c8-df5e564d2883",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Detect elapsed duration hidden by a clock format\nA spreadsheet export supplies plain duration-day fractions, the stored total and its actual display format.\n\n**Input.** entries is a nonempty list of nonnegative finite spreadsheet day fractions, maximum 5,000. total is the stored nonnegative finite day fraction up to 3,660 days. shown is the displayed H:MM:SS with up to six hour digits. format is clock (hours 0–23) or elapsed. This check rounds the summed duration once to the nearest second.\n\n**Output.** Recomputed and stored seconds, expected display under the declared format, and seconds hidden by day wrap. Holds inconsistent or misleading totals.\n\n**Human decision.** The time register reviewer verifies that all values represent durations, then switches a copy of the total to elapsed-hour format.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "1f76cf88-a8f5-5493-abc5-769c398d4487",
+  "tags": []
+}

@@ -30,6 +30,7 @@ const totals = [
         alt={home.alt}/>
     </figure>
   </section>
+  {lang === "en" && <p class="automation-entry"><a href="/procedures">382 step-by-step procedures →</a> <a href="/automations">165 calculation kits →</a> <span>n8n · Zapier · Workato</span></p>}
   <QuickStart client:load labels={quick} guide={entryURL(lang,true)}/>
   <div class="library-heading">
     <h2>{search.directory}</h2>
@@ -77,4 +78,9 @@ const totals = [
   @media (max-width:680px) {
     .suggestion { align-items:flex-start; flex-direction:column; gap:.4rem; }
   }
+</style>
+
+<style>
+  .automation-entry{display:flex;gap:.4rem 1rem;flex-wrap:wrap;align-items:baseline;border-block:1px solid var(--line);padding:1rem 0;margin:0 0 1.2rem}
+  .automation-entry a{font-weight:600}.automation-entry span{font-size:.93rem;color:var(--muted)}
 </style>

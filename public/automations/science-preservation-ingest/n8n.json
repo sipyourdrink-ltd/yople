@@ -1,0 +1,118 @@
+{
+  "id": "c9ed891553c50429",
+  "name": "Yople | Compare staged preservation generations",
+  "active": false,
+  "nodes": [
+    {
+      "id": "4b8b95a2-bacb-5990-85b4-5597cb399b58",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "5efd0785-f977-5b66-b27e-5dd4c4135f0f",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"approved\":[{\"id\":\"plate-7\",\"generation\":\"normalized-2\",\"kind\":\"derivative\",\"sha\":\"2222222222222222222222222222222222222222222222222222222222222222\",\"ref\":\"conversion-review-2\"}],\"packaged\":[{\"id\":\"plate-7\",\"generation\":\"normalized-2\",\"kind\":\"derivative\",\"manifestSha\":\"2222222222222222222222222222222222222222222222222222222222222222\",\"observedSha\":\"2222222222222222222222222222222222222222222222222222222222222222\"}]}},{\"json\":{\"approved\":[{\"id\":\"plate-7\",\"generation\":\"normalized-2\",\"kind\":\"derivative\",\"sha\":\"2222222222222222222222222222222222222222222222222222222222222222\",\"ref\":\"conversion-review-2\"}],\"packaged\":[{\"id\":\"plate-7\",\"generation\":\"normalized-2\",\"kind\":\"derivative\",\"manifestSha\":\"3333333333333333333333333333333333333333333333333333333333333333\",\"observedSha\":\"3333333333333333333333333333333333333333333333333333333333333333\"}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "c01e3150-5a18-5cd0-97a9-c6db3486da13",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "5a240bba-6990-5634-ac88-717c5d27dd96",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst id=s=>typeof s===\"string\" && s.trim();\nconst sha=s=>typeof s===\"string\" && /^[0-9a-f]{64}$/i.test(s);\nif (!x || !Array.isArray(x.approved) || !x.approved.length || !Array.isArray(x.packaged)) throw Error(\"Invalid preservation packet\");\nconst issues=[];\nconst index=(rows,side)=>{\n  const map=new Map();\n  for (const row of rows) {\n    if (!row || ![row.id,row.generation].every(id) || ![\"original\",\"derivative\"].includes(row.kind)) throw Error(\"Invalid member identity\");\n    if (side===\"approved\" ? !sha(row.sha) || !id(row.ref) : !sha(row.manifestSha) || !sha(row.observedSha)) throw Error(\"Invalid digest or missing approval source\");\n    const key=JSON.stringify([row.id,row.generation,row.kind]);\n    if (map.has(key)) issues.push({key,side,reason:\"duplicate member generation\"});\n    else map.set(key,row);\n  }\n  return map;\n};\nconst approved=index(x.approved,\"approved\"), packed=index(x.packaged,\"packaged\");\nfor (const [key,a] of approved) {\n  const member=packed.get(key);\n  if (!member) issues.push({key,ref:a.ref,reason:\"approved generation absent\"});\n  else {\n    if (member.manifestSha.toLowerCase()!==member.observedSha.toLowerCase()) issues.push({key,reason:\"manifest differs from packaged bytes\"});\n    if (a.sha.toLowerCase()!==member.observedSha.toLowerCase()) issues.push({key,ref:a.ref,reason:\"packaged bytes differ from approved generation\"});\n  }\n}\nfor (const key of packed.keys()) if (!approved.has(key)) issues.push({key,reason:\"packaged generation unapproved\"});\nreturn {route:issues.length ? \"hold\" : \"review\",details:{approved:approved.size,packaged:packed.size,issues}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"science-preservation-ingest\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"science-preservation-ingest\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "adf6a090-aaa1-5ea8-a8b5-77381d24917f",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Compare staged preservation generations\nOne preservation-package inspection supplies independent approval records and staged package digest observations.\n\n**Input.** approved has {id,generation,kind,sha,ref}; packaged has {id,generation,kind,manifestSha,observedSha}. kind is original or derivative, IDs, generation and approval references are nonempty strings, and SHA fields are SHA-256 hexadecimal.\n\n**Output.** Identifies missing, unexpected, repeated or changed member generations and distinguishes manifest mismatches from changes since approval.\n\n**Human decision.** The archivist selects the preservation action and approves the archival package after inspecting representative objects.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "1b91f026-4bdd-511e-b95d-7bf1748bdf61",
+  "tags": []
+}

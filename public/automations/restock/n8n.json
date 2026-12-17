@@ -1,0 +1,118 @@
+{
+  "id": "e1af81ef125be37d",
+  "name": "Yople | Project expiry-adjusted shelf stock",
+  "active": false,
+  "nodes": [
+    {
+      "id": "a5e786bf-cf9f-5932-a822-7c000970ec3a",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "8e89f143-0c32-582f-bd62-3c1f8064f426",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"horizonDays\":3,\"minimum\":2,\"lots\":[{\"id\":\"L18\",\"quantity\":6,\"availableDay\":0,\"expiresDay\":2},{\"id\":\"L21\",\"quantity\":8,\"availableDay\":1,\"expiresDay\":4}],\"demand\":[3,4,4]}},{\"json\":{\"horizonDays\":3,\"minimum\":2,\"lots\":[{\"id\":\"L18\",\"quantity\":6,\"availableDay\":0,\"expiresDay\":1},{\"id\":\"L21\",\"quantity\":8,\"availableDay\":2,\"expiresDay\":4}],\"demand\":[3,4,4]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "e98dd387-cc29-5865-88a1-54e915fd7174",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "ca3554b4-735f-50d3-9dbc-400c11b9588b",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst count = value => Number.isSafeInteger(value) && value >= 0 && value <= 1e9;\nif (!x || !Number.isSafeInteger(x.horizonDays) || x.horizonDays < 1 || x.horizonDays > 366 ||\n    !count(x.minimum) || !Array.isArray(x.lots) || x.lots.length > 10000 ||\n    !Array.isArray(x.demand) || x.demand.length !== x.horizonDays || !x.demand.every(count)) throw new Error(\"Invalid stock projection\");\nconst seen = new Set();\nconst lots = x.lots.map(lot => {\n    if (!lot || typeof lot.id !== \"string\" || !lot.id.trim() || seen.has(lot.id) ||\n        !count(lot.quantity) || !count(lot.availableDay) || !count(lot.expiresDay) ||\n        lot.expiresDay <= lot.availableDay) throw new Error(\"Invalid or repeated lot\");\n    seen.add(lot.id);\n    return {...lot, remaining: lot.quantity};\n}).sort((a, b) => a.expiresDay - b.expiresDay);\nlet firstFailure = null;\nconst days = x.demand.map((required, day) => {\n    let unfilled = required;\n    let expired = 0;\n    let closing = 0;\n    for (const lot of lots) {\n        if (lot.availableDay > day) continue;\n        if (lot.expiresDay <= day) {\n            expired += lot.remaining;\n            lot.remaining = 0;\n            continue;\n        }\n        const withdrawn = Math.min(unfilled, lot.remaining);\n        lot.remaining -= withdrawn;\n        unfilled -= withdrawn;\n        closing += lot.remaining;\n    }\n    if (firstFailure === null && (unfilled > 0 || closing < x.minimum)) firstFailure = day;\n    return {day, fulfilled: required - unfilled, unfilled, expired, closing};\n});\nreturn {route: firstFailure === null ? \"review\" : \"hold\", details: {firstFailure, days}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"restock\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"restock\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "73b0ba58-24fe-58fa-8fee-0431a3e2eade",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Project expiry-adjusted shelf stock\nA buyer submits a confirmed usable-lot and demand projection for one SKU.\n\n**Input.** horizonDays is a safe integer from 1 to 366. lots have unique id, quantity in units, availableDay and expiresDay as nonnegative integer site-day offsets; expiresDay is the first unusable day. demand is exactly horizonDays net nonnegative integer unit counts, one per day from today. minimum is the post-withdrawal display minimum in units. Exclude quarantine and uncertain supply upstream.\n\n**Output.** Day-indexed fulfilled demand, unfilled demand, expired units and usable closing stock, plus first day with shortage or stock below minimum.\n\n**Human decision.** Buyer confirms dates and commits spend\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "d317c672-1700-5758-8edd-c3a1848bcfb4",
+  "tags": []
+}

@@ -20,8 +20,8 @@ sources = {p.relative_to(site).as_posix(): p for p in site.rglob("*") if p.is_fi
 expected = {p.relative_to(dist).as_posix() for p in dist.rglob("*.html")}
 index = json.loads((dist / "index.json").read_bytes())
 expected.add("press/index.html")
-expected.add("playground.html")
-extra_paths = ["roles"] + ["roles/" + r["id"] for r in index["roles"]]
+expected.update(("playground.html", "automations.html", "procedures.html"))
+extra_paths = ["roles", "procedures", "automations"] + ["roles/" + r["id"] for r in index["roles"]]
 expected.add("roles/index.html")
 expected.update("roles/" + r["id"] + ".html" for r in index["roles"])
 extra_paths.append("press/")
@@ -46,7 +46,11 @@ actual = {pages.get(p, p) for p in sources if p.endswith(".html")}
 if actual != expected:
     raise ValueError(f"Page set mismatch: {sorted(actual ^ expected)[:12]}")
 for name, src in sources.items():
-    if not (name.endswith(".html") or name.startswith(("_astro/", "summaries/"))):
+    if name.startswith("automations/"):
+        source = ROOT / "public" / name
+        if src.suffix not in {".json", ".zip"} or not source.is_file() or src.read_bytes() != source.read_bytes():
+            raise ValueError(f"Unknown automation file {name}")
+    elif not (name.endswith(".html") or name.startswith(("_astro/", "summaries/"))):
         raise ValueError(f"Unexpected build output {name}")
     dest = dist / pages.get(name, name)
     dest.parent.mkdir(parents=True, exist_ok=True)

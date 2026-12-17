@@ -1,0 +1,118 @@
+{
+  "id": "2485fa0629d97288",
+  "name": "Yople | Reveal empty strata in a reset-based review queue",
+  "active": false,
+  "nodes": [
+    {
+      "id": "8390d545-2894-5afe-8d27-923f943c9343",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "dfe8b9ea-81a2-579b-837e-4fc03142bc43",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"stride\":2,\"minimumEligible\":2,\"events\":[{\"id\":\"r0\",\"kind\":\"reset\"},{\"id\":\"e1\",\"kind\":\"arrival\",\"shift\":\"early\",\"category\":\"intake\"},{\"id\":\"e2\",\"kind\":\"arrival\",\"shift\":\"late\",\"category\":\"intake\"},{\"id\":\"e3\",\"kind\":\"arrival\",\"shift\":\"late\",\"category\":\"intake\"},{\"id\":\"e4\",\"kind\":\"arrival\",\"shift\":\"early\",\"category\":\"intake\"}]}},{\"json\":{\"stride\":2,\"minimumEligible\":2,\"events\":[{\"id\":\"r0\",\"kind\":\"reset\"},{\"id\":\"e1\",\"kind\":\"arrival\",\"shift\":\"early\",\"category\":\"intake\"},{\"id\":\"e2\",\"kind\":\"arrival\",\"shift\":\"late\",\"category\":\"intake\"},{\"id\":\"r1\",\"kind\":\"reset\"},{\"id\":\"e3\",\"kind\":\"arrival\",\"shift\":\"early\",\"category\":\"intake\"},{\"id\":\"e4\",\"kind\":\"arrival\",\"shift\":\"late\",\"category\":\"intake\"}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "24fab90e-2be2-5568-81a4-f236a30d0143",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "f40fb833-44dc-5d03-839a-48d95326ea01",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst positive=v=>Number.isSafeInteger(v) && v>0;\nconst id=v=>typeof v===\"string\" && v.trim().length>0;\nif (!x || !positive(x.stride) || !positive(x.minimumEligible) || !Array.isArray(x.events) || !x.events.length) throw Error(\"Stride and ordered event ledger required\");\nconst seen=new Set(), strata=new Map(), selected=[];\nlet position=0, resets=0;\nfor (const e of x.events) {\n  if (!e || !id(e.id) || seen.has(e.id) || ![\"reset\",\"arrival\"].includes(e.kind)) throw Error(\"Invalid or repeated event\");\n  seen.add(e.id);\n  if (e.kind===\"reset\") {\n    position=0;\n    resets++;\n    continue;\n  }\n  if (!id(e.shift) || !id(e.category)) throw Error(\"Missing arrival group\");\n  const key=JSON.stringify([e.shift,e.category]);\n  const row=strata.get(key) ?? {shift:e.shift,category:e.category,eligible:0,selected:0};\n  strata.set(key,row);\n  row.eligible++;\n  if (++position===x.stride) {\n    selected.push(e.id);\n    row.selected++;\n    position=0;\n  }\n}\nif (!strata.size) throw Error(\"No eligible arrivals\");\nconst rows=[...strata.values()];\nconst missing=rows.filter(r=>r.eligible>=x.minimumEligible && r.selected===0);\nreturn {route:missing.length ? \"hold\" : \"review\",details:{rows,selected,resets,missing}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-review-shift-stride\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-review-shift-stride\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "0ac71709-368e-5125-b6da-c0173521f28d",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Reveal empty strata in a reset-based review queue\nAn oversight planner receives an approved chronological sequence of queue arrivals and counter-reset markers.\n\n**Input.** stride and minimumEligible are positive integer counts; events is an ordered array with unique id, kind reset or arrival, and for arrivals shift and category codes. Resets set the counter to zero and every stride-th arrival after reset is selected.\n\n**Output.** Eligible and selected counts by shift and category with the IDs selected under the documented counter rule. Hold on a stratum with at least minimumEligible arrivals and no selected cases.\n\n**Human decision.** The oversight planner verifies event order, recorded resets and sampling rule, then investigates repeated omissions without changing any individual outcome.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "523ccfa0-7fc3-5194-b3d6-120117830cee",
+  "tags": []
+}

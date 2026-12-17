@@ -1,0 +1,118 @@
+{
+  "id": "a0cb0b4300e8fde2",
+  "name": "Yople | Reconcile parent-specific assembly receipts",
+  "active": false,
+  "nodes": [
+    {
+      "id": "4bad61bb-b79d-565d-b43c-a760e5bc962c",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "c41fef45-9273-50a1-929e-dba8972fcc9f",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"parents\":[{\"id\":\"A\",\"children\":[\"S\",\"T\"]},{\"id\":\"B\",\"children\":[\"S\"]}],\"receipts\":[{\"id\":\"R1\",\"parent\":\"A\",\"child\":\"S\",\"minute\":105},{\"id\":\"R2\",\"parent\":\"A\",\"child\":\"T\",\"minute\":109},{\"id\":\"R3\",\"parent\":\"B\",\"child\":\"S\",\"minute\":110}]}},{\"json\":{\"parents\":[{\"id\":\"A\",\"children\":[\"S\",\"T\"]},{\"id\":\"B\",\"children\":[\"S\"]}],\"receipts\":[{\"id\":\"R1\",\"parent\":\"A\",\"child\":\"S\",\"minute\":105},{\"id\":\"R2\",\"parent\":\"A\",\"child\":\"T\",\"minute\":109},{\"id\":\"R3\",\"parent\":\"A\",\"child\":\"S\",\"minute\":110}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "7b68c43b-9f32-5f71-861f-9a3cd4309567",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "2e8a0ce6-f507-54a4-a9c8-d8ae9fd0e52d",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst text = v => typeof v === \"string\" && v.trim();\nif (!Array.isArray(x?.parents) || !x.parents.length || x.parents.length > 5000 ||\n    !Array.isArray(x.receipts) || x.receipts.length > 10000) throw Error(\"Invalid assembly packet\");\nconst expected = new Map(), used = new Map(), issues = [], held = new Set();\nlet size = 0;\nfor (const row of x.parents) {\n  if (!row || !text(row.id) || expected.has(row.id) || !Array.isArray(row.children) || !row.children.length ||\n      row.children.length > 10000 - size || !row.children.every(text) || new Set(row.children).size !== row.children.length) throw Error(\"Invalid parent/child manifest\");\n  expected.set(row.id, new Map(row.children.map(child => [child, null])));\n  size += row.children.length;\n}\nfor (const row of x.receipts) {\n  if (!row || ![row.id, row.parent, row.child].every(text) || !Number.isSafeInteger(row.minute) || row.minute < 0) throw Error(\"Invalid completion receipt\");\n  const children = expected.get(row.parent);\n  const prior = used.get(row.id);\n  let issue = null;\n  if (prior) { held.add(prior); issue = \"Duplicate receipt ID\"; }\n  else if (!children?.has(row.child)) issue = \"Unexpected parent and child pair\";\n  else if (children.get(row.child) !== null) issue = \"Repeated child receipt\";\n  else children.set(row.child, row.minute);\n  if (issue) {\n    issues.push({ id: row.id, parent: row.parent, child: row.child, issue });\n    held.add(row.parent);\n  }\n  if (!prior) used.set(row.id, row.parent);\n}\nconst assemblies = [];\nfor (const [parent, children] of expected) {\n  const missing = [...children].filter(([, minute]) => minute === null).map(([child]) => child);\n  if (missing.length) held.add(parent);\n  assemblies.push({ parent, missing, completionMinute: held.has(parent) ? null : Math.max(...children.values()) });\n}\nreturn { route: held.size ? \"hold\" : \"review\", details: { assemblies, issues } };\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-sim-join-parent-match\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-sim-join-parent-match\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "99575a30-de9b-591c-8f06-546c5193fee8",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Reconcile parent-specific assembly receipts\nAn assembly planner supplies the approved child list and completion receipts from one split-order batch.\n\n**Input.** parents is a nonempty array up to 5000 {id,children} rows with unique child keys per parent and at most 10000 expected pairs. receipts is up to 10000 {id,parent,child,minute} rows with receipt IDs and nonnegative safe integer UTC epoch minutes.\n\n**Output.** Returns each parent's missing children and latest completion minute when all required receipts reconcile. Holds missing, repeated or unexpected receipts without pooling children across parents.\n\n**Human decision.** The assembly lead verifies the physical custody and completion evidence for each parent before deciding release.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "a9dfc98d-5224-58bf-bcc1-03e6ea114557",
+  "tags": []
+}

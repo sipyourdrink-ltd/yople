@@ -1,0 +1,118 @@
+{
+  "id": "6d38bf7606018710",
+  "name": "Yople | Check contiguous index cutover coverage",
+  "active": false,
+  "nodes": [
+    {
+      "id": "bf0a53a4-8cb6-5bf8-ac03-420fcfa61eee",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "146fbf6e-39c7-526b-9e1d-791af4c4a133",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"rollbackReceipt\":\"ready\",\"partitions\":[{\"id\":\"docs-A\",\"baseline\":100,\"watermark\":103,\"applied\":[103,101,102,102]},{\"id\":\"docs-B\",\"baseline\":20,\"watermark\":20,\"applied\":[]}]}},{\"json\":{\"rollbackReceipt\":\"ready\",\"partitions\":[{\"id\":\"docs-A\",\"baseline\":100,\"watermark\":103,\"applied\":[103,101,105]}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "c9563f35-d089-5e8f-a5c8-a68ed6cc1637",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "b8fff38b-5114-51cd-b0f1-b5cb0561f9a4",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst offset = value => Number.isSafeInteger(value) && value >= 0;\nif (!x || !Array.isArray(x.partitions) || !x.partitions.length ||\n    ![\"ready\", \"missing\", \"failed\"].includes(x.rollbackReceipt)) throw new Error(\"Invalid cutover packet\");\nconst ids = new Set();\nconst partitions = x.partitions.map(p => {\n    if (!p || typeof p.id !== \"string\" || !p.id.trim() || ids.has(p.id) ||\n        !offset(p.baseline) || !offset(p.watermark) || p.watermark < p.baseline ||\n        !Array.isArray(p.applied) || !p.applied.every(offset)) throw new Error(\"Invalid partition evidence\");\n    ids.add(p.id);\n    const offsets = new Set(p.applied);\n    let contiguous = p.baseline;\n    let highest = p.baseline;\n    for (const value of offsets) if (value > highest) highest = value;\n    while (contiguous < highest && offsets.has(contiguous + 1)) contiguous++;\n    return {id: p.id, verifiedThrough: contiguous, highest, firstGap: contiguous < p.watermark ? contiguous + 1 : null};\n});\nconst gaps = partitions.filter(p => p.firstGap !== null).map(p => p.id);\nreturn {route: gaps.length || x.rollbackReceipt !== \"ready\" ? \"hold\" : \"review\", details: {partitions, gaps, rollbackReceipt: x.rollbackReceipt}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-index-cutover-barrier\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-index-cutover-barrier\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "1283a777-f842-5bf8-9194-20bb6c868a98",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Check contiguous index cutover coverage\nA search release coordinator submits a frozen per-partition applied-offset digest and cutover watermarks.\n\n**Input.** partitions is a nonempty array of unique {id, baseline, watermark, applied}. baseline and watermark are nonnegative safe integer offsets with watermark at or above baseline. baseline is the last independently verified contiguous offset. applied contains observed offsets, possibly repeated, after baseline or from replay. rollbackReceipt is ready, missing or failed.\n\n**Output.** Contiguous applied offset, first missing offset, highest seen offset and blocking partitions. Rollback proof is reported as a separate condition. Hold means a partition gap or missing rollback proof.\n\n**Human decision.** The search release coordinator verifies each baseline and the separate rollback receipt before using the coverage report.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "2347a7e5-c020-534a-a677-6cdd097a60c9",
+  "tags": []
+}

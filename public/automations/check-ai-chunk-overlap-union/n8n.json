@@ -1,0 +1,118 @@
+{
+  "id": "5aa8785b180ce925",
+  "name": "Yople | Count unique source tokens in overlapping chunks",
+  "active": false,
+  "nodes": [
+    {
+      "id": "c8053cd6-1631-590b-a3fc-73d9d0249b8a",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "a6354e6c-4d36-5c7f-9b7d-89360a044bdb",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"tokenizer\":\"doc-v2\",\"budget\":20,\"spans\":[{\"chunk\":\"c7\",\"document\":\"manual\",\"revision\":\"p3\",\"start\":0,\"end\":12},{\"chunk\":\"c8\",\"document\":\"manual\",\"revision\":\"p3\",\"start\":8,\"end\":20}]}},{\"json\":{\"tokenizer\":\"doc-v2\",\"budget\":19,\"spans\":[{\"chunk\":\"c7\",\"document\":\"manual\",\"revision\":\"p3\",\"start\":0,\"end\":12},{\"chunk\":\"c8\",\"document\":\"manual\",\"revision\":\"p3\",\"start\":8,\"end\":20}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "34571c3c-1add-5b69-b111-3154e3c7a6fa",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "f1cde493-c23d-520e-ae0c-48e5558c04da",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst id=v=>typeof v===\"string\"&&v.trim();\nconst nat=n=>Number.isSafeInteger(n)&&n>=0;\nif (!x || !id(x.tokenizer) || !nat(x.budget) || !Array.isArray(x.spans) || !x.spans.length) throw Error(\"Invalid anchor packet\");\nconst chunks=new Set(), groups=new Map(), sources=[];\nfor (const p of x.spans) {\n  if (!p || ![p.chunk,p.document,p.revision].every(id) || chunks.has(p.chunk) ||\n      ![p.start,p.end].every(nat) || p.end<=p.start) throw Error(\"Invalid source span\");\n  chunks.add(p.chunk);\n  const key=JSON.stringify([p.document,p.revision]);\n  if (!groups.has(key)) groups.set(key,[]);\n  groups.get(key).push(p);\n}\nlet all=0,distinct=0;\nfor (const spans of groups.values()) {\n  let raw=0, unique=0, cursor=0;\n  const union=[];\n  for (const s of spans.sort((a,b)=>a.start-b.start)) {\n    raw+=s.end-s.start;\n    unique+=Math.max(0,s.end-Math.max(cursor,s.start));\n    cursor=Math.max(cursor,s.end);\n    if (union.length&&s.start<=union.at(-1)[1]) union.at(-1)[1]=Math.max(union.at(-1)[1],s.end);\n    else union.push([s.start,s.end]);\n  }\n  all+=raw;distinct+=unique;\n  if (![all,distinct].every(nat)) throw Error(\"Unsafe token total\");\n  sources.push({document:spans[0].document,revision:spans[0].revision,raw,unique,repeated:raw-unique,union});\n}\nreturn {route:distinct>x.budget?\"hold\":\"review\",details:{sources,raw:all,distinct,repeated:all-distinct,budgetHeadroom:x.budget-distinct}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-chunk-overlap-union\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-chunk-overlap-union\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "9f76710a-0dc5-50f3-ade3-9afa22937480",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Count unique source tokens in overlapping chunks\nOne draft answer context supplies exact source-token spans from a common tokenizer.\n\n**Input.** tokenizer is a nonempty tokenizer revision and budget is a nonnegative whole count of distinct source tokens. spans is a nonempty array of {chunk,document,revision,start,end}, each chunk ID unique and each span a nonempty zero-based half-open token interval in that precise document revision.\n\n**Output.** Raw token count, interval union length and repeated positions by document revision, with distinct-token budget variance. Hold if the distinct source count exceeds budget.\n\n**Human decision.** The context editor verifies the tokenizer and anchored source revisions and checks the ranges against the original extracts.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "f5740e5a-480e-57ac-a301-11bdee37ddd9",
+  "tags": []
+}

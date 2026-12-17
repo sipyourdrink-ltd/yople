@@ -1,0 +1,118 @@
+{
+  "id": "de7c7a373ef44403",
+  "name": "Yople | Find mandatory dashboard partition gaps",
+  "active": false,
+  "nodes": [
+    {
+      "id": "3a99e0fc-2ae8-5efc-b58b-c5980420ef67",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "51825c89-395d-58bd-9d27-017019febb4c",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"snapshot\":\"daily-739\",\"fromDay\":20710,\"throughDay\":20710,\"metrics\":[{\"id\":\"fulfilled\",\"feeds\":[\"orders\",\"dispatch\"]}],\"receipts\":[{\"snapshot\":\"daily-739\",\"feed\":\"orders\",\"day\":20710,\"evidence\":\"orders-r2\",\"status\":\"verified\"},{\"snapshot\":\"daily-739\",\"feed\":\"dispatch\",\"day\":20710,\"evidence\":\"dispatch-r1\",\"status\":\"verified_empty\"}]}},{\"json\":{\"snapshot\":\"daily-739\",\"fromDay\":20710,\"throughDay\":20710,\"metrics\":[{\"id\":\"fulfilled\",\"feeds\":[\"orders\",\"dispatch\"]}],\"receipts\":[{\"snapshot\":\"daily-739\",\"feed\":\"orders\",\"day\":20710,\"evidence\":\"orders-r2\",\"status\":\"verified\"},{\"snapshot\":\"daily-738\",\"feed\":\"dispatch\",\"day\":20710,\"evidence\":\"dispatch-r1\",\"status\":\"verified\"}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "6683a267-835b-5dc5-83b7-91fc78cc20c5",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "12029aa5-131b-5988-b64e-275eb4613f11",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst key = value => typeof value === \"string\" && !!value.trim();\nconst day = value => Number.isSafeInteger(value) && Math.abs(value) <= 1e8;\nif (!x || !key(x.snapshot) || !day(x.fromDay) || !day(x.throughDay) || x.fromDay > x.throughDay ||\n    x.throughDay - x.fromDay >= 366 || !Array.isArray(x.metrics) || !x.metrics.length || !Array.isArray(x.receipts)) throw new Error(\"Invalid snapshot window\");\nconst feedDays = new Map();\nlet otherSnapshotReceipts = 0;\nfor (const row of x.receipts) {\n    if (!row || !key(row.snapshot) || !key(row.feed) || !day(row.day) || !key(row.evidence) ||\n        ![\"verified\", \"verified_empty\", \"failed\"].includes(row.status)) throw new Error(\"Invalid partition receipt\");\n    if (row.snapshot !== x.snapshot) {\n        otherSnapshotReceipts++;\n        continue;\n    }\n    if (!feedDays.has(row.feed)) feedDays.set(row.feed, new Map());\n    const days = feedDays.get(row.feed);\n    const prior = days.get(row.day);\n    if (!prior) days.set(row.day, row);\n    else if (prior.status !== row.status) days.set(row.day, {status: \"conflict\"});\n}\nconst ids = new Set();\nconst metrics = x.metrics.map(metric => {\n    if (!metric || !key(metric.id) || ids.has(metric.id) || !Array.isArray(metric.feeds) || !metric.feeds.length ||\n        !metric.feeds.every(key) || new Set(metric.feeds).size !== metric.feeds.length) throw new Error(\"Invalid mandatory feed set\");\n    ids.add(metric.id);\n    for (let current = x.fromDay; current <= x.throughDay; current++) {\n        const gaps = metric.feeds.flatMap(feed => {\n            const row = feedDays.get(feed)?.get(current);\n            return row && [\"verified\", \"verified_empty\"].includes(row.status) ? [] : [{feed, status: row?.status || \"missing\"}];\n        });\n        if (gaps.length) return {id: metric.id, verifiedThrough: current === x.fromDay ? null : current - 1, firstGap: current, gaps};\n    }\n    return {id: metric.id, verifiedThrough: x.throughDay, firstGap: null, gaps: []};\n});\nreturn {route: metrics.some(metric => metric.firstGap !== null) ? \"hold\" : \"review\", details: {metrics, otherSnapshotReceipts}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"engineering-freshness\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"engineering-freshness\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "dd1bde2b-860e-5b7c-9eab-13a163f51934",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Find mandatory dashboard partition gaps\nAn ETL run submits verified partition receipts for a candidate dashboard snapshot and named metric feed requirements.\n\n**Input.** snapshot is a stable nonempty version string. fromDay and throughDay are inclusive integer partition ordinals from a common calendar with at most 366 days. metrics contain unique id and nonempty unique feeds. receipts contain snapshot, feed, day, evidence reference and status verified, verified_empty or failed. Receipts for another snapshot do not count.\n\n**Output.** Earliest missing or conflicting mandatory partition and contiguous verified-through day for each metric, with receipts from other snapshots counted separately.\n\n**Human decision.** The reporting owner approves any display change or replacement snapshot.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "d934cc0f-e471-5e24-a90e-73d4cb988a58",
+  "tags": []
+}

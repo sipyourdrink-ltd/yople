@@ -1,0 +1,118 @@
+{
+  "id": "cb5d94a3b7a8ef44",
+  "name": "Yople | Calculate continuous blocker age",
+  "active": false,
+  "nodes": [
+    {
+      "id": "c69b5d22-8ea9-5c02-b4f8-d0bface30c0e",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "74b33560-e34d-5cfb-a95a-535f9f6aa809",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"cutoff\":1400,\"currentBlocked\":true,\"events\":[{\"minute\":100,\"state\":\"blocked\",\"evidence\":\"ticket-8\"},{\"minute\":190,\"state\":\"resumed\",\"evidence\":null},{\"minute\":1320,\"state\":\"blocked\",\"evidence\":\"ticket-11\"}],\"working\":[[80,200],[1300,1420]]}},{\"json\":{\"cutoff\":1400,\"currentBlocked\":true,\"events\":[{\"minute\":100,\"state\":\"blocked\",\"evidence\":\"ticket-8\"},{\"minute\":190,\"state\":\"resumed\",\"evidence\":\"signed-acceptance\"}],\"working\":[[80,200],[1300,1420]]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "9a762068-2228-5253-9102-dde6f64318f8",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "df44211c-74fc-5477-862a-a31d4d476adc",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nif (!x || !Number.isSafeInteger(x.cutoff) || x.cutoff<0 || typeof x.currentBlocked !== \"boolean\" ||\n    !Array.isArray(x.events) || !Array.isArray(x.working) || !x.working.length) throw Error(\"Invalid blocker snapshot\");\nlet open = null, last = -1, ignoredResumes = 0;\nfor (const e of x.events) {\n  if (!e || !Number.isSafeInteger(e.minute) || e.minute<0 || e.minute<last || e.minute>x.cutoff ||\n      ![\"blocked\",\"resumed\"].includes(e.state) || !(e.evidence===null || typeof e.evidence===\"string\" && e.evidence.trim())) throw Error(\"Invalid dependency event\");\n  last = e.minute;\n  if (e.state===\"blocked\" && open===null) open=e.minute;\n  if (e.state===\"resumed\") {\n    if (e.evidence===null) ignoredResumes++;\n    else open=null;\n  }\n}\nlet age=0, end=-1;\nfor (const pair of x.working) {\n  if (!Array.isArray(pair) || pair.length!==2 || !pair.every(Number.isSafeInteger) || pair[0]<0 || pair[0]<end || pair[1]<=pair[0]) throw Error(\"Invalid calendar\");\n  end=pair[1];\n  if (open!==null) age+=Math.max(0,Math.min(pair[1],x.cutoff)-Math.max(pair[0],open));\n}\nconst mismatch=(open!==null)!==x.currentBlocked;\nreturn {route:mismatch ? \"hold\" : \"review\",details:{blockedSince:open,workingMinutes:open===null ? null : age,ignoredResumes,stateMismatch:mismatch}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"edu-dependency-review\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"edu-dependency-review\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "1311d401-379f-5fa4-92af-97526b272df1",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Calculate continuous blocker age\nOne dependency review snapshot includes a cut-off, ordered effective history and approved working intervals.\n\n**Input.** cutoff is an absolute epoch minute integer and currentBlocked is boolean. events contains ordered {minute,state,evidence}; state is blocked or resumed, evidence is a nonempty accepted reference or null. working is a chronological array of non-overlapping [start,end] epoch minute pairs.\n\n**Output.** Reports the continuous known start, elapsed staffed minutes and unverified attempts to clear it; holds unknown or contradictory current state.\n\n**Human decision.** The integration owner confirms a real unblock event and accepts or rejects changes to the supplier onboarding checklist.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "987f70fb-f036-590f-b46f-359fc975535f",
+  "tags": []
+}

@@ -1,0 +1,118 @@
+{
+  "id": "37e6d1d717c6c34d",
+  "name": "Yople | Estimate separate badge print runs",
+  "active": false,
+  "nodes": [
+    {
+      "id": "2f6c8697-4922-5031-9bfe-4b56c1bff133",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "6ba82d30-ef8b-5212-8726-e08eeff1fc21",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"templates\":[{\"id\":\"B60\",\"sheetWidth\":210000,\"sheetHeight\":297000,\"badgeWidth\":60000,\"badgeHeight\":55000,\"left\":10000,\"right\":10000,\"top\":15000,\"bottom\":15000,\"gapX\":5000,\"gapY\":6000}],\"runs\":[{\"id\":\"VOL-STANDARD\",\"template\":\"B60\",\"badges\":25,\"sheetLimit\":3}]}},{\"json\":{\"templates\":[{\"id\":\"B60\",\"sheetWidth\":210000,\"sheetHeight\":297000,\"badgeWidth\":60000,\"badgeHeight\":55000,\"left\":10000,\"right\":10000,\"top\":15000,\"bottom\":15000,\"gapX\":5000,\"gapY\":6000}],\"runs\":[{\"id\":\"VOL-STANDARD\",\"template\":\"B60\",\"badges\":25,\"sheetLimit\":2}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "de879fd8-c7b3-57da-9d47-a5a3d1a412c2",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "5a8ccab9-86b7-5400-8394-dd4fd49275dd",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst key = value => typeof value === \"string\" && !!value.trim();\nconst count = value => Number.isSafeInteger(value) && value >= 0 && value <= 1e7;\nif (!x || !Array.isArray(x.templates) || !x.templates.length || !Array.isArray(x.runs) || !x.runs.length) throw new Error(\"Invalid imposition packet\");\nconst formats = new Map();\nfor (const t of x.templates) {\n    if (!t || !key(t.id) || formats.has(t.id) ||\n        ![t.sheetWidth, t.sheetHeight, t.badgeWidth, t.badgeHeight].every(v => count(v) && v > 0) ||\n        ![t.left, t.right, t.top, t.bottom, t.gapX, t.gapY].every(count)) throw new Error(\"Invalid template dimensions\");\n    const width = Math.max(0, t.sheetWidth - t.left - t.right);\n    const height = Math.max(0, t.sheetHeight - t.top - t.bottom);\n    const columns = Math.floor((width + t.gapX) / (t.badgeWidth + t.gapX));\n    const rows = Math.floor((height + t.gapY) / (t.badgeHeight + t.gapY));\n    formats.set(t.id, {columns, rows, slots: columns * rows});\n}\nconst ids = new Set();\nconst runs = x.runs.map(run => {\n    if (!run || !key(run.id) || ids.has(run.id) || !formats.has(run.template) ||\n        !count(run.badges) || !count(run.sheetLimit)) throw new Error(\"Invalid distinct print run\");\n    ids.add(run.id);\n    const format = formats.get(run.template);\n    const impossible = run.badges > 0 && format.slots === 0;\n    const sheets = impossible ? null : run.badges ? Math.ceil(run.badges / format.slots) : 0;\n    return {id: run.id, ...format, sheets,\n        unusedSlots: sheets === null ? null : sheets * format.slots - run.badges,\n        extraSheets: sheets === null ? null : Math.max(0, sheets - run.sheetLimit)};\n});\nreturn {route: runs.some(run => run.sheets === null || run.extraSheets > 0) ? \"hold\" : \"review\", details: {runs}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-plan-badge-sheet-imposition\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-plan-badge-sheet-imposition\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "81f65149-9386-5a47-aa1b-5cdd494d96aa",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Estimate separate badge print runs\nA print lead supplies fixed-orientation approved badge templates and the distinct runs assigned to each template.\n\n**Input.** templates have unique id, positive integer sheetWidth, sheetHeight, badgeWidth and badgeHeight and nonnegative integer left, right, top, bottom, gapX and gapY, all in micrometers. runs list unique id, template, nonnegative integer badges and nonnegative sheetLimit. Runs cannot share a partially filled sheet.\n\n**Output.** Rows, columns, sheets, unused slots and additional sheets beyond the limit for each run. Hold means an active run has no fit or exceeds its sheet allowance.\n\n**Human decision.** The print lead verifies the approved margins, orientation and separation of stock or artwork before relying on the estimate.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "33fdf36d-1e6f-5351-8f31-3dac9ac1a580",
+  "tags": []
+}

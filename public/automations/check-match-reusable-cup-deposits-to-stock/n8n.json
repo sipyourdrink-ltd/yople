@@ -1,0 +1,118 @@
+{
+  "id": "290979bbf37f6414",
+  "name": "Yople | Reconcile physical cups and movement tokens",
+  "active": false,
+  "nodes": [
+    {
+      "id": "86c70be1-d49c-5314-94ae-8d888f4b1679",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "08be1865-7a85-5ffe-a67a-16d8d6e60033",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"rows\":[{\"station\":\"STAND-W\",\"direction\":\"issue\",\"eligibleCups\":120,\"tokens\":120,\"tokensPerCup\":1},{\"station\":\"STAND-W\",\"direction\":\"return\",\"eligibleCups\":51,\"tokens\":51,\"tokensPerCup\":1}]}},{\"json\":{\"rows\":[{\"station\":\"STAND-W\",\"direction\":\"issue\",\"eligibleCups\":120,\"tokens\":120,\"tokensPerCup\":1},{\"station\":\"STAND-W\",\"direction\":\"return\",\"eligibleCups\":51,\"tokens\":48,\"tokensPerCup\":1}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "f1cd6726-9cad-5465-9f62-fd83c7d48594",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "c81cff1a-4dd6-53ff-bed8-d4b513777dff",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst count = value => Number.isSafeInteger(value) && value >= 0 && value <= 1e9;\nif (!x || !Array.isArray(x.rows) || !x.rows.length) throw new Error(\"Invalid station tally\");\nconst seen = new Set();\nconst rows = x.rows.map(row => {\n    if (!row || typeof row.station !== \"string\" || !row.station.trim() ||\n        ![\"issue\", \"return\"].includes(row.direction) || !count(row.eligibleCups) ||\n        !count(row.tokensPerCup) || !(row.tokens === null || count(row.tokens))) throw new Error(\"Invalid cup movement\");\n    const key = JSON.stringify([row.station, row.direction]);\n    if (seen.has(key)) throw new Error(\"Repeated station and direction tally\");\n    seen.add(key);\n    const expected = row.eligibleCups * row.tokensPerCup;\n    if (!Number.isSafeInteger(expected)) throw new Error(\"Token count exceeds integer range\");\n    return {station: row.station, direction: row.direction, expected, recorded: row.tokens,\n        difference: row.tokens === null ? null : row.tokens - expected};\n});\nreturn {route: rows.some(row => row.difference !== 0) ? \"hold\" : \"review\", details: {rows}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-match-reusable-cup-deposits-to-stock\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-match-reusable-cup-deposits-to-stock\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "03cc345d-6487-5a40-b554-d153019e049d",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Reconcile physical cups and movement tokens\nA venue coordinator submits confirmed eligible cup counts and recorded token counts for a fixed closing period by station and direction.\n\n**Input.** rows is a nonempty list with distinct {station, direction, eligibleCups, tokens, tokensPerCup}. direction is issue or return. Counts are nonnegative safe integers up to 1e9 except tokens may be null for a missing count. tokensPerCup is the verified whole token-count rule, inclusive of zero for an explicitly exempt movement group. Mixed rules must already be reconciled into separate closing packets.\n\n**Output.** Expected token count, signed recorded-minus-expected difference and any missing observations per station and direction. Hold means a count is missing or differs. Values are physical cups and tokens only.\n\n**Human decision.** The venue coordinator confirms classification of returns, reversals and exemptions and resolves discrepancies with shift leads outside the screen.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "468b6fad-cc0a-5b1f-a601-cd30c960937c",
+  "tags": []
+}

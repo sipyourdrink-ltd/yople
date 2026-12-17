@@ -1,10 +1,11 @@
 """Print a one-way HowTo view of a checked local workflow, or its loss report."""
 import argparse
+from functools import partial
 from hashlib import sha256
 from pathlib import Path
 import sys
 
-from portable_record import IDENTIFIER, MAX_BYTES, canonical, load_record, parse_json, serialize
+from portable_record import COLLECTIONS, IDENTIFIER, MAX_BYTES, canonical, envelope, load_record, parse_json, serialize
 
 
 class IneligibleWorkflow(ValueError):
@@ -18,9 +19,7 @@ def _file(root, relative):
     return path
 
 
-def _source(root, key):
-    if not isinstance(key, str) or not IDENTIFIER.fullmatch(key):
-        raise ValueError("Invalid workflow ID")
+def _catalog(root):
     library = parse_json(_file(root, "library.json").read_bytes())
     context = parse_json(_file(root, "exports/v1/context.json").read_bytes())
     if (type(library["version"]) is not int or library["version"] != 1 or library["mode"] != "reference-only"
@@ -29,15 +28,23 @@ def _source(root, key):
     rows = library["records"]
     if not isinstance(rows, list) or sha256(canonical(rows).encode()).hexdigest() != library["snapshot"]:
         raise ValueError("Catalog snapshot mismatch")
-    identities = {(row["kind"], row["id"]) for row in rows}
+    identities = {(row["kind"], row["id"]): row for row in rows}
     if len(identities) != len(rows):
         raise ValueError("Duplicate catalog identity")
+    roles = frozenset(key for kind, key in identities if kind == "role")
+    return library["snapshot"], context, identities, roles
+
+
+def _source(root, key, read_record, catalog):
+    if not isinstance(key, str) or not IDENTIFIER.fullmatch(key):
+        raise ValueError("Invalid workflow ID")
+    snapshot, _, identities, roles = _catalog(root) if catalog is None else catalog
     if ("workflow", key) not in identities:
         raise ValueError("Unknown catalog workflow")
 
     _file(root, f"workflows/{key}.json")
-    record = load_record(root, "workflow", key)
-    if record["snapshot"] != library["snapshot"]:
+    record = read_record("workflow", key)
+    if record["snapshot"] != snapshot:
         raise ValueError("Workflow snapshot mismatch")
     # The source digest checked by load_record covers the original file bytes.
     # Independently check the exact JSON envelope named by isBasedOn.
@@ -45,7 +52,7 @@ def _source(root, key):
     envelope = _file(root, path).read_bytes()
     if envelope != serialize(record, "json").encode():
         raise ValueError("Portable JSON envelope mismatch")
-    return record, envelope, {key for kind, key in identities if kind == "role"}
+    return record, envelope, roles
 
 
 def _fields(obj, path, required, optional=()):
@@ -68,7 +75,7 @@ def _gates(value, path):
     return set(value)
 
 
-def _check(root, record, roles):
+def _check(root, record, roles, read_record):
     data = record["data"]
     if (type(data.get("version")) is not int or data["version"] != 1 or data.get("kind") != "brief"
             or data.get("mode") != "reference-only"):
@@ -108,7 +115,7 @@ def _check(root, record, roles):
             raise IneligibleWorkflow(f"{path} has an unknown role")
         if role not in required:
             _file(root, f"roles/{role}.json")
-            charter = load_record(root, "role", role)
+            charter = read_record("role", role)
             if charter["snapshot"] != record["snapshot"] or charter["data"].get("role") != role:
                 raise ValueError("Role identity or snapshot mismatch")
             required[role] = _gates(charter["data"].get("approval_gates"), f"roles/{role}")
@@ -158,8 +165,33 @@ def _encode(value):
 def project(root, key):
     """Return (JSON-LD bytes, report bytes). Skip only IneligibleWorkflow in batches."""
     root = Path(root).resolve()
-    record, envelope, roles = _source(root, key)
-    _check(root, record, roles)
+    return _project(root, key, partial(load_record, root))
+
+
+def prepare_batch(root):
+    """Validate one build's catalog and return its snapshot, workflow IDs and projector."""
+    root = Path(root).resolve()
+    catalog = _catalog(root)
+    snapshot, context, identities, _ = catalog
+    if context["snapshot"] != snapshot:
+        raise ValueError("Export context snapshot mismatch")
+    workflow_ids = tuple(key for kind, key in identities if kind == "workflow")
+
+    def read_record(kind, key):
+        row = identities.get((kind, key))
+        if row is None or row["path"] != f"{COLLECTIONS[kind]}/{key}.json":
+            raise ValueError("Unknown catalog record")
+        raw = _file(root, row["path"]).read_bytes()
+        if sha256(raw).hexdigest() != row["sha256"]:
+            raise ValueError("Catalog record digest mismatch")
+        return envelope(row, parse_json(raw), context)
+
+    return snapshot, workflow_ids, partial(_project, root, read_record=read_record, catalog=catalog)
+
+
+def _project(root, key, read_record, catalog=None):
+    record, envelope, roles = _source(root, key, read_record, catalog)
+    _check(root, record, roles, read_record)
     data, url = record["data"], record["url"]
     brief = data["brief"]
     source = "https://yople.org/exports/v1/" + record["provenance"]["record_path"]

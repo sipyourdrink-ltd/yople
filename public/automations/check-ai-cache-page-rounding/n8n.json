@@ -1,0 +1,118 @@
+{
+  "id": "573b37278461c9a5",
+  "name": "Yople | Calculate cache pages per sequence",
+  "active": false,
+  "nodes": [
+    {
+      "id": "745d2732-b84e-5766-81da-8d50c36ea626",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "3f94cb37-6dd6-572f-aaca-a5aaf1c188d4",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"tokensPerPage\":16,\"bytesPerPage\":4096,\"budgetBytes\":13000,\"sequences\":[{\"id\":\"build-A\",\"tokens\":17},{\"id\":\"build-B\",\"tokens\":1}]}},{\"json\":{\"tokensPerPage\":16,\"bytesPerPage\":4096,\"budgetBytes\":8192,\"sequences\":[{\"id\":\"build-A\",\"tokens\":17},{\"id\":\"build-B\",\"tokens\":1}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "a3470c0c-df74-5af0-be2a-6d29c928a139",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "6684eb26-d774-5088-92de-91261ba90ee9",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst nat=n=>Number.isSafeInteger(n)&&n>=0;\nif (!x || ![x.tokensPerPage,x.bytesPerPage,x.budgetBytes].every(n=>nat(n)&&n>0) ||\n    !Array.isArray(x.sequences) || !x.sequences.length) throw Error(\"Invalid cache packet\");\nconst ids=new Set(), rows=[];\nlet pages=0,tokens=0;\nfor (const s of x.sequences) {\n  if (!s || typeof s.id!==\"string\" || !s.id.trim() || ids.has(s.id) || !nat(s.tokens)) throw Error(\"Invalid sequence\");\n  ids.add(s.id);\n  const usedPages=Math.floor(s.tokens/x.tokensPerPage)+(s.tokens%x.tokensPerPage?1:0);\n  const slots=usedPages*x.tokensPerPage;\n  pages+=usedPages;tokens+=s.tokens;\n  if (![slots,pages,tokens].every(nat)) throw Error(\"Cache totals exceed safe precision\");\n  rows.push({id:s.id,pages:usedPages,unusedSlots:slots-s.tokens});\n}\nconst bytes=pages*x.bytesPerPage;\nif (!nat(bytes)) throw Error(\"Allocation byte count exceeds safe precision\");\nreturn {route:bytes>x.budgetBytes?\"hold\":\"review\",details:{rows,pages,tokens,bytes,headroomBytes:x.budgetBytes-bytes}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-cache-page-rounding\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-cache-page-rounding\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "46823ece-e321-5d6f-afbe-9b9f66fb8fd4",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Calculate cache pages per sequence\nOne memory-planning snapshot supplies current sequence token lengths and the usable budget for a declared paged-cache format.\n\n**Input.** tokensPerPage, bytesPerPage and budgetBytes are positive whole numbers. sequences is a nonempty array of unique {id,tokens}, tokens a nonnegative whole length. Supply uniform independent pages only, with prefix-sharing and fixed reserves already excluded from this budget.\n\n**Output.** Allocated pages and bytes, unused token slots per sequence, total demand and headroom. Hold when total demand exceeds available bytes.\n\n**Human decision.** The memory planner verifies the page format, byte footprint and budget after other allocations, including any unsupported sharing behavior.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "b2fd4751-5c87-57da-be98-4e52795f8b23",
+  "tags": []
+}

@@ -1,0 +1,118 @@
+{
+  "id": "0d0d0618e9f0c4d9",
+  "name": "Yople | Find interpretation receiver shortages",
+  "active": false,
+  "nodes": [
+    {
+      "id": "6c8373e8-af88-5847-bb1d-0f48e47abd86",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "364df4c9-3533-5c19-9186-6d7d318ad073",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"pool\":36,\"sessions\":[{\"id\":\"hall-a\",\"checkout\":535,\"returned\":580,\"turnaround\":10,\"receivers\":32},{\"id\":\"hall-b\",\"checkout\":590,\"returned\":650,\"turnaround\":10,\"receivers\":34}]}},{\"json\":{\"pool\":36,\"sessions\":[{\"id\":\"hall-a\",\"checkout\":535,\"returned\":580,\"turnaround\":10,\"receivers\":32},{\"id\":\"hall-b\",\"checkout\":585,\"returned\":650,\"turnaround\":10,\"receivers\":34}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "85e0acfc-7d37-50c0-aef6-aaba4389c6fb",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "85096c4b-5354-5c70-9e30-a4baacb9252b",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst n = v => Number.isSafeInteger(v) && v >= 0;\nif (!x || !n(x.pool) || !Array.isArray(x.sessions) || !x.sessions.length || x.sessions.length > 500)\n  throw Error(\"Invalid receiver packet\");\nconst events = new Map(), seen = new Set();\nfunction append(minute, event) {\n  const list = events.get(minute) || [];\n  list.push(event);\n  events.set(minute,list);\n}\nfor (const s of x.sessions) {\n  if (!s || typeof s.id !== \"string\" || !s.id.trim() || seen.has(s.id) ||\n      ![s.checkout,s.returned,s.turnaround,s.receivers].every(n) || s.returned <= s.checkout ||\n      s.receivers < 1 || !n(s.returned+s.turnaround)) throw Error(\"Invalid receiver booking\");\n  seen.add(s.id);\n  append(s.checkout,{id:s.id,delta:s.receivers});\n  append(s.returned+s.turnaround,{id:s.id,delta:-s.receivers});\n}\nconst boundaries = [...events.keys()].sort((a,b) => a-b), active = new Set(), shortages = [];\nlet reserved = 0, peak = 0;\nfor (const [i,minute] of boundaries.entries()) {\n  for (const {id,delta} of events.get(minute)) {\n    reserved += delta;\n    if (!Number.isSafeInteger(reserved)) throw Error(\"Unsafe reservation total\");\n    if (delta > 0) active.add(id); else active.delete(id);\n  }\n  peak = Math.max(peak,reserved);\n  if (reserved > x.pool && i+1 < boundaries.length)\n    shortages.push({from:minute,until:boundaries[i+1],missing:reserved-x.pool,sessions:[...active]});\n}\nreturn {route:shortages.length ? \"hold\" : \"review\",details:{pool:x.pool,peak,shortages}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-split-interpretation-receiver-demand\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-split-interpretation-receiver-demand\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "e0fa27cd-1131-5637-b044-ceb7c8f1fba6",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Find interpretation receiver shortages\nThe event producer freezes confirmed interpretation bookings and counts a single pool of compatible working receivers.\n\n**Input.** pool is the nonnegative usable receiver count. sessions is a nonempty list of unique {id,checkout,returned,turnaround,receivers}. Times are nonnegative safe integer venue minutes on one continuous timeline. turnaround is nonnegative cleaning and turnaround minutes. receivers is a positive count. Capacity is reserved over the half-open interval from checkout to returned plus turnaround. Maximum 500 sessions.\n\n**Output.** Returns peak concurrent demand and shortage intervals with active session IDs. Holds any interval with uncovered receivers.\n\n**Human decision.** The equipment lead verifies return and turnaround times against the actual working pool and confirms the event plan.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "e001ee85-40b4-5fd0-b137-030cf3ddae2b",
+  "tags": []
+}

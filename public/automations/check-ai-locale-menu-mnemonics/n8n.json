@@ -1,0 +1,118 @@
+{
+  "id": "bfe100dedc886811",
+  "name": "Yople | Find conflicting localized menu keys",
+  "active": false,
+  "nodes": [
+    {
+      "id": "56e107b6-eb24-5c60-ad7f-da5cc32325e4",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "eba31ade-12df-5aa8-89da-a51277e6e537",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"items\":[{\"group\":\"File\",\"id\":\"open\",\"key\":\"KeyO\",\"required\":true},{\"group\":\"File\",\"id\":\"save\",\"key\":\"KeyS\",\"required\":true},{\"group\":\"Tools\",\"id\":\"options\",\"key\":\"KeyO\",\"required\":true}]}},{\"json\":{\"items\":[{\"group\":\"File\",\"id\":\"open\",\"key\":\"KeyO\",\"required\":true},{\"group\":\"File\",\"id\":\"openRecent\",\"key\":\"KeyO\",\"required\":true},{\"group\":\"File\",\"id\":\"save\",\"key\":null,\"required\":true}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "8ce08525-9220-5bbb-aa78-814a625a88ec",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "5db91481-6c14-5f06-8705-634ef9e100e3",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst text=v=>typeof v===\"string\" && v.trim().length>0;\nif (!x || !Array.isArray(x.items) || !x.items.length) throw Error(\"Simultaneously visible menu items required\");\nconst groups=new Map(), seen=new Set(), missing=[];\nfor (const i of x.items) {\n  if (!i || !text(i.group) || !text(i.id) || typeof i.required!==\"boolean\" || (i.key!==null && !text(i.key))) throw Error(\"Invalid menu item\");\n  const id=JSON.stringify([i.group,i.id]);\n  if (seen.has(id)) throw Error(\"Repeated action within a menu group\");\n  seen.add(id);\n  if (i.key===null) {\n    if (i.required) missing.push({group:i.group,id:i.id});\n    continue;\n  }\n  const k=JSON.stringify([i.group,i.key]);\n  const match=groups.get(k) ?? {group:i.group,key:i.key,items:[]};\n  match.items.push(i.id);\n  groups.set(k,match);\n}\nconst conflicts=[...groups.values()].filter(r=>r.items.length>1);\nreturn {route:missing.length || conflicts.length ? \"hold\" : \"review\",details:{missing,conflicts}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-locale-menu-mnemonics\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-locale-menu-mnemonics\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "176536e5-3a6d-53c4-a6fd-f732adfd49da",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Find conflicting localized menu keys\nA localization build supplies an approved manifest of menus and concurrently visible actions in one locale.\n\n**Input.** items contains {group,id,key,required}; group is the simultaneously visible menu scope, id is the action key within that scope, required is whether a mnemonic is mandated, and key is a canonical platform key token or null. The supplied platform normalization defines equivalent keys.\n\n**Output.** Required-but-missing mnemonic assignments and groups with conflicting action IDs per key. Hold if either exception exists.\n\n**Human decision.** The localization editor verifies keyboard equivalence on the target platform and assigns corrected access keys in the build.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "b32ed9e0-4c34-5b8b-ace8-03ad4c56ffdb",
+  "tags": []
+}

@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Automation from '../components/Automation.astro';
+import catalog from '../lib/automations.json';
+const tools = Object.values(catalog.items);
+---
+<Layout title="Workflow calculations" description="Find a tested calculation for a task. Get a workflow for n8n, Zapier source and a Workato recipe with a local helper." kind="CollectionPage">
+  <div class="library">
+    <p class="eyebrow"><a href="/">Yople</a> / Automations</p>
+    <h1>Workflow calculations</h1>
+    <p>Choose the part of the job you can verify. Each kit includes a working example, a case to hold and an invalid input. The files prepare a result for a person to review.</p>
+    <form role="search" onsubmit="return false">
+      <label>Search calculations<input type="search" placeholder="Try stock, timetable or delivery" id="find-tool"/></label>
+      <label>Scope<select id="tool-type"><option value="">All calculations</option><option value="job">Steps in a procedure</option><option value="check">Standalone checks</option></select></label>
+    </form>
+    <p role="status" id="tool-total">{tools.length} calculations</p>
+    {tools.map(task => <Automation {task} gallery/>)}
+  </div>
+</Layout>
+<script>
+  const find = document.querySelector<HTMLInputElement>('#find-tool')!;
+  const scope = document.querySelector<HTMLSelectElement>('#tool-type')!;
+  const total = document.querySelector('#tool-total')!;
+  const rows = Array.from(document.querySelectorAll<HTMLElement>('[data-tool]'), el =>
+    ({ el, text: (el.dataset.tool + ' ' + el.textContent).toLowerCase() }));
+  function filterTools() {
+    const words = find.value.toLowerCase().trim().split(/\s+/);
+    let count = 0;
+    for (const {el,text} of rows) {
+      el.hidden = Boolean(scope.value && scope.value !== el.dataset.kind) || !words.every(word => text.includes(word));
+      if (!el.hidden) count++;
+    }
+    total.textContent = count ? count + (count === 1 ? ' calculation' : ' calculations') : 'No matches. Clear a filter or try another term.';
+  }
+  find.addEventListener('input', filterTools);
+  scope.addEventListener('change', filterTools);
+  window.addEventListener('hashchange', () => {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.hidden) { find.value = ''; scope.value = ''; filterTools(); target.scrollIntoView(); }
+  });
+</script>
+<style>
+.library{max-width:855px;margin:3rem auto 5rem}.eyebrow{font-size:.95rem}
+form{display:flex;gap:1rem;flex-wrap:wrap;margin:1.6rem 0 .8rem}label{font-size:.88rem;font-weight:600;flex:1 1 180px;min-width:0}
+label:first-child{flex-grow:2}input,select{font-size:1rem;font-weight:400;background:white;padding:.75rem;width:100%;height:3.1rem;margin-top:.35rem;border:1px solid var(--field-border);border-radius:.3rem}
+#tool-total{font-size:.9rem;color:var(--muted)}
+</style>

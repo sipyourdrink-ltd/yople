@@ -1,0 +1,118 @@
+{
+  "id": "5ca2b0869ace0797",
+  "name": "Yople | Calculate repeat-answer consistency",
+  "active": false,
+  "nodes": [
+    {
+      "id": "44a840f2-6163-517f-ad65-4cd4e2c00be9",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "2521a177-592d-5315-b920-c417d2a94f19",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"cases\":[{\"id\":\"r1\",\"plannedIds\":[\"a\",\"b\"]},{\"id\":\"r2\",\"plannedIds\":[\"c\",\"d\"]}],\"results\":[{\"runId\":\"a\",\"outcome\":\"pass\"},{\"runId\":\"b\",\"outcome\":\"pass\"},{\"runId\":\"c\",\"outcome\":\"pass\"},{\"runId\":\"d\",\"outcome\":\"pass\"}],\"floor\":0.9}},{\"json\":{\"cases\":[{\"id\":\"r1\",\"plannedIds\":[\"a\",\"b\"]},{\"id\":\"r2\",\"plannedIds\":[\"c\",\"d\"]}],\"results\":[{\"runId\":\"a\",\"outcome\":\"pass\"},{\"runId\":\"b\",\"outcome\":\"fail\"},{\"runId\":\"c\",\"outcome\":\"pass\"}],\"floor\":0.9}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "212b9232-9bae-5544-a2ec-401344dc195c",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "d22ecd6c-dabb-51ce-ab27-a61b3fc0bbae",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x) {\n  if (!x || !Array.isArray(x.cases) || !x.cases.length || !Array.isArray(x.results) || !Number.isFinite(x.floor) || x.floor < 0 || x.floor > 1) throw Error(\"Invalid comparison inputs\");\n  const planned = new Set();\n  const caseIds = new Set();\n  for (const c of x.cases) {\n    if (!c || typeof c.id !== \"string\" || !c.id.trim() || caseIds.has(c.id) || !Array.isArray(c.plannedIds) || c.plannedIds.length < 2) throw Error(\"Invalid case\");\n    caseIds.add(c.id);\n    for (const id of c.plannedIds) {\n      if (typeof id !== \"string\" || !id.trim() || planned.has(id)) throw Error(\"Invalid or repeated planned run ID\");\n      planned.add(id);\n    }\n  }\n  const rows = new Map();\n  const exceptions = [];\n  for (const r of x.results) {\n    if (!r || typeof r.runId !== \"string\" || !r.runId.trim() || ![\"pass\",\"fail\",\"timeout\",\"refusal\"].includes(r.outcome)) throw Error(\"Invalid run result\");\n    if (!planned.has(r.runId) || rows.has(r.runId)) exceptions.push(r.runId);\n    rows.set(r.runId, r.outcome);\n  }\n  const incomplete = [];\n  let complete = 0, all = 0, any = 0;\n  for (const c of x.cases) {\n    if (c.plannedIds.some(id => !rows.has(id))) {\n      incomplete.push(c.id);\n      continue;\n    }\n    complete++;\n    if (c.plannedIds.every(id => rows.get(id) === \"pass\")) all++;\n    if (c.plannedIds.some(id => rows.get(id) === \"pass\")) any++;\n  }\n  const allRate = complete ? all / complete : null;\n  return {route: incomplete.length || exceptions.length || allRate === null || allRate < x.floor ? \"hold\" : \"review\", details:{complete, allRate, anyRate:complete ? any / complete : null, incomplete, exceptions}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"edu-repeat-check\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"edu-repeat-check\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "8618fad9-09cb-50a5-96d7-3947652c91e0",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Calculate repeat-answer consistency\nAn evaluation closes with the approved planned run IDs and independently scored saved results.\n\n**Input.** cases is a nonempty array of {id, plannedIds}; results has {runId, outcome} where outcome is pass, fail, timeout or refusal; floor is a fraction from 0 to 1.\n\n**Output.** All-attempt and any-attempt success with incomplete cases and unknown or duplicated run IDs.\n\n**Human decision.** A support lead checks the policy interpretation and a statistician approves the sampling assumptions for any rate claim.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "cfc58d76-26db-502e-81e7-e61c446e1cf3",
+  "tags": []
+}

@@ -1,0 +1,118 @@
+{
+  "id": "8817bde5238e6455",
+  "name": "Yople | Find frames outside a whole-cell atlas",
+  "active": false,
+  "nodes": [
+    {
+      "id": "d46da894-87d4-5748-9ed1-09612047b911",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "570f2949-e31e-5e93-9731-28fffed8d409",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"widthPx\":256,\"heightPx\":128,\"cellWidthPx\":64,\"cellHeightPx\":64,\"frames\":[\"idle-1\",\"idle-2\",\"turn-1\",\"turn-2\",\"blink-1\",\"blink-2\",\"return-1\",\"return-2\"]}},{\"json\":{\"widthPx\":250,\"heightPx\":128,\"cellWidthPx\":64,\"cellHeightPx\":64,\"frames\":[\"idle-1\",\"idle-2\",\"turn-1\",\"turn-2\",\"blink-1\",\"blink-2\",\"return-1\"]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "238bb2e1-06e4-59c7-a29d-e5e6a7c0ac90",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "034c02a9-0e5c-5729-83b7-5fba29d8b4ee",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nif (!x || ![x.widthPx,x.heightPx,x.cellWidthPx,x.cellHeightPx].every(n=>Number.isSafeInteger(n) && n>0) || !Array.isArray(x.frames) || !x.frames.length || x.frames.some(id=>typeof id!==\"string\" || !id.trim()) || new Set(x.frames).size!==x.frames.length) throw Error(\"Invalid atlas dimensions or frame sequence\");\nconst columns=Math.floor(x.widthPx/x.cellWidthPx), rows=Math.floor(x.heightPx/x.cellHeightPx);\nconst capacity=columns*rows;\nif (!Number.isSafeInteger(capacity)) throw Error(\"Atlas capacity overflow\");\nconst unplaced=x.frames.slice(capacity);\nreturn {route:unplaced.length ? \"hold\" : \"review\",details:{columns,rows,capacity,placed:x.frames.length-unplaced.length,unplaced}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-audit-sprite-atlas-packing\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-audit-sprite-atlas-packing\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "d9591f9e-bca6-52cb-b640-c48c04c1d83a",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Find frames outside a whole-cell atlas\nAn art editor supplies one approved row-major frame sequence and the usable atlas size.\n\n**Input.** widthPx and heightPx are positive safe integer usable pixels; cellWidthPx and cellHeightPx are positive safe integer pixels including required margins or padding within each cell; frames is a nonempty list of unique frame IDs in export order.\n\n**Output.** Complete columns, rows and cell capacity plus exact IDs of frames beyond the available grid. Hold if any frame is unplaced.\n\n**Human decision.** The atlas owner verifies the usable texture dimensions and confirms the padded cell captures gutter and alignment requirements before export.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "1c0e95e1-c59c-5e9d-aa89-de8f81991584",
+  "tags": []
+}

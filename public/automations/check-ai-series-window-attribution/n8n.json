@@ -1,0 +1,118 @@
+{
+  "id": "923ee324cb25e6af",
+  "name": "Yople | Audit a plotted statistic's dated inputs",
+  "active": false,
+  "nodes": [
+    {
+      "id": "3a438209-fc5e-508a-b8ca-d96a0e3f8977",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "3c9dcb07-5d49-5b95-b8f4-77665ba3a8b5",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"plottedMonth\":\"2026-02\",\"months\":2,\"cutoffDay\":20520,\"units\":\"visits\",\"reported\":32,\"tolerance\":0,\"observations\":[{\"month\":\"2026-01\",\"availableDay\":20490,\"value\":30},{\"month\":\"2026-02\",\"availableDay\":20515,\"value\":34}]}},{\"json\":{\"plottedMonth\":\"2026-02\",\"months\":2,\"cutoffDay\":20520,\"units\":\"visits\",\"reported\":32,\"tolerance\":0,\"observations\":[{\"month\":\"2026-01\",\"availableDay\":20490,\"value\":30},{\"month\":\"2026-02\",\"availableDay\":20525,\"value\":34}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "c5935f98-fb05-58ce-a2d2-da104106c561",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "b7a9ad4c-1811-54da-ac07-9bf1c37d28e3",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst month=m=>{\n  if (typeof m!==\"string\"||!/^\\d{4}-(0[1-9]|1[0-2])$/.test(m)) throw Error(\"Invalid month\");\n  const [y,v]=m.split(\"-\").map(Number);\n  if (!y) throw Error(\"Invalid year\");\n  return y*12+v-1;\n};\nconst label=n=>String(Math.floor(n/12)).padStart(4,\"0\")+\"-\"+String(n%12+1).padStart(2,\"0\");\nconst day=n=>Number.isSafeInteger(n)&&n>=0;\nconst val=n=>Number.isFinite(n)&&Math.abs(n)<=1e12;\nif (!x || typeof x.units!==\"string\" || !x.units.trim() || !day(x.cutoffDay) || !Number.isSafeInteger(x.months) ||\n    x.months<1 || x.months>120 || ![x.reported,x.tolerance].every(val) || x.tolerance<0 || !Array.isArray(x.observations)) throw Error(\"Invalid chart point\");\nconst end=month(x.plottedMonth), start=end-x.months+1;\nif (start<12) throw Error(\"Window before supported calendar\");\nconst counted=new Map(), seen=new Set(), issues=[];\nfor (const row of x.observations) {\n  if (!row || !day(row.availableDay) || !val(row.value)) throw Error(\"Invalid observation\");\n  const n=month(row.month);\n  if (seen.has(n)) issues.push({month:row.month,reason:\"duplicate month\"});\n  else if (n<start || n>end) issues.push({month:row.month,reason:n>end?\"future month\":\"outside trailing window\"});\n  else if (row.availableDay>x.cutoffDay) issues.push({month:row.month,reason:\"vintage not yet available\"});\n  else counted.set(n,row.value);\n  seen.add(n);\n}\nconst missing=[], expected=[];\nfor (let n=start;n<=end;n++) {\n  expected.push(label(n));\n  if (!counted.has(n)) missing.push(label(n));\n}\nconst mean=issues.length||missing.length?null:[...counted.values()].reduce((s,v)=>s+v,0)/x.months;\nconst difference=mean===null?null:x.reported-mean;\nreturn {route:mean===null||Math.abs(difference)>x.tolerance?\"hold\":\"review\",details:{units:x.units,expected,missing,issues,mean,difference}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-series-window-attribution\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-series-window-attribution\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "4e622f1d-f85c-5e23-8e0e-fb209c9f44e1",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Audit a plotted statistic's dated inputs\nOne published trailing-average point supplies its label month, publication cutoff and the exact vintage input rows used.\n\n**Input.** plottedMonth is YYYY-MM, months is positive trailing-window length up to 120, and cutoffDay is a nonnegative absolute date ordinal. units is nonempty. reported and tolerance are finite numbers in units, with tolerance nonnegative. observations contains {month,availableDay,value}; availableDay is the relevant vintage's date ordinal and value is finite.\n\n**Output.** Required calendar months, late or future inputs, missing/duplicate observations, and the recomputed mean when supported. Hold if the stated vintage cannot support the value or its numeric difference exceeds tolerance.\n\n**Human decision.** The chart editor verifies the publication dates and trailing-window convention against the released source vintage and caption.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "152d90cd-dbb2-5f69-9b8e-0f983bd45936",
+  "tags": []
+}

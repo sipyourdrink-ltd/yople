@@ -1,0 +1,118 @@
+{
+  "id": "9bfc68e0cb6145e8",
+  "name": "Yople | Identify passages requiring re-encoding",
+  "active": false,
+  "nodes": [
+    {
+      "id": "a472aa89-8e53-5785-9796-963da93fc8cd",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "b487d690-0dd5-516d-8d90-6658722450a2",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"old\":[{\"id\":\"p1\",\"inputDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"encoderKey\":\"e1\",\"tokens\":70}],\"candidate\":[{\"id\":\"p1\",\"inputDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"encoderKey\":\"e1\",\"tokens\":70},{\"id\":\"p2\",\"inputDigest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"encoderKey\":\"e1\",\"tokens\":92}],\"budgetTokens\":100}},{\"json\":{\"old\":[{\"id\":\"p1\",\"inputDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"encoderKey\":\"e1\",\"tokens\":70}],\"candidate\":[{\"id\":\"p1\",\"inputDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"encoderKey\":\"e2\",\"tokens\":70}],\"budgetTokens\":60}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "44641490-13a4-56c4-8b1c-f52ffb5a312f",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "12c6171c-0bfa-529a-800d-3666c7dc713b",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x) {\n  if (!x || !Array.isArray(x.old) || !Array.isArray(x.candidate) || !Number.isSafeInteger(x.budgetTokens) || x.budgetTokens < 0) throw Error(\"Invalid manifests or budget\");\n  function index(rows) {\n    const result = new Map();\n    for (const p of rows) {\n      if (!p || typeof p.id !== \"string\" || !p.id.trim() || result.has(p.id) || typeof p.inputDigest !== \"string\" || !/^[0-9a-f]{64}$/.test(p.inputDigest) || typeof p.encoderKey !== \"string\" || !p.encoderKey.trim() || !Number.isSafeInteger(p.tokens) || p.tokens < 0) throw Error(\"Invalid or duplicate passage\");\n      result.set(p.id,p);\n    }\n    return result;\n  }\n  const old = index(x.old), candidate = index(x.candidate), reuse = [], rebuild = [];\n  let freshTokens = 0;\n  for (const [id,p] of candidate) {\n    const previous = old.get(id);\n    if (previous?.inputDigest === p.inputDigest && previous.encoderKey === p.encoderKey) reuse.push(id);\n    else {\n      rebuild.push(id);\n      freshTokens += p.tokens;\n    }\n  }\n  if (!Number.isSafeInteger(freshTokens)) throw Error(\"Fresh token total overflow\");\n  const retired = [...old.keys()].filter(id => !candidate.has(id));\n  const overage = Math.max(0,freshTokens-x.budgetTokens);\n  return {route: overage ? \"hold\" : \"review\", details:{reuse,rebuild,retired,freshTokens,overage}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"engineering-index-rebuild\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"engineering-index-rebuild\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "6eff524b-3ec5-5c95-be8d-9c2e8d73fdef",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Identify passages requiring re-encoding\nA revised manual manifest arrives alongside its previously indexed manifest and the owner's token budget.\n\n**Input.** old and candidate are arrays of {id, inputDigest, encoderKey, tokens}; digest is lowercase SHA-256 of exact encoder input; encoderKey covers revision and preprocessing; tokens is a nonnegative safe integer; budgetTokens uses the same tokenizer unit.\n\n**Output.** Reusable, retired and re-encode passage IDs with fresh token total and any budget overage.\n\n**Human decision.** The search owner approves compatibility assumptions and authorizes any actual index rebuild or traffic switch.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "bfb7ca48-9211-5c5c-af18-0e305b550182",
+  "tags": []
+}

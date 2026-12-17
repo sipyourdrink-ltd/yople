@@ -1,0 +1,118 @@
+{
+  "id": "01820c2fd76c21ae",
+  "name": "Yople | Measure booked equipment coverage",
+  "active": false,
+  "nodes": [
+    {
+      "id": "abe7e2e5-bd50-5355-9fbb-69725372d54a",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "f5fd9d12-913f-528a-b973-45a3c8a78d1c",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"site\":\"Library\",\"deviceSite\":\"Library\",\"bookingId\":\"A\",\"need\":{\"start\":520,\"end\":640},\"available\":[{\"start\":500,\"end\":700}],\"reservations\":[{\"start\":640,\"end\":700,\"bookingId\":\"B\"}]}},{\"json\":{\"site\":\"Library\",\"deviceSite\":\"Library\",\"bookingId\":\"A\",\"need\":{\"start\":520,\"end\":640},\"available\":[{\"start\":500,\"end\":700}],\"reservations\":[{\"start\":615,\"end\":660,\"bookingId\":\"B\"}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "320a2688-4f24-5a8c-9710-87add165bdc4",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "191d90da-daf9-5fa7-b6c6-14629e4ce944",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst id = value => typeof value === 'string' && value.trim().length > 0;\n    const interval = v => v && Number.isSafeInteger(v.start) && Number.isSafeInteger(v.end) &&\n      v.start >= 0 && v.end > v.start;\n    if (!x || ![x.site,x.deviceSite,x.bookingId].every(id) || !interval(x.need) ||\n        !Array.isArray(x.available) || !x.available.every(interval) ||\n        !Array.isArray(x.reservations) ||\n        !x.reservations.every(v => interval(v) && id(v.bookingId))) throw Error('Invalid booking windows');\n    const {start,end} = x.need;\n    const clip = v => ({...v,start:Math.max(v.start,start),end:Math.min(v.end,end)});\n    const available = x.site === x.deviceSite ? x.available.map(clip).filter(interval) : [];\n    const blocked = x.reservations.filter(v => v.bookingId !== x.bookingId).map(clip).filter(interval);\n    const endpoints = [...new Set([start,end,...available.flatMap(v=>[v.start,v.end]),\n      ...blocked.flatMap(v=>[v.start,v.end])])].sort((a,b)=>a-b);\n    const gaps = [];\n    let uncoveredMinutes = 0;\n    for (let i=1;i<endpoints.length;i++) {\n      const a = endpoints[i-1], b = endpoints[i];\n      const covers = v => v.start <= a && v.end >= b;\n      if (available.some(covers) && !blocked.some(covers)) continue;\n      uncoveredMinutes += b-a;\n      const last = gaps[gaps.length-1];\n      if (last && last.end === a) last.end = b;\n      else gaps.push({start:a,end:b});\n    }\n    return {route:uncoveredMinutes ? 'hold' : 'review',details:{\n      uncoveredMinutes,gaps,wrongSite:x.site !== x.deviceSite,conflicts:[...new Set(blocked.map(v=>v.bookingId))]\n    }};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"venue\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"venue\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "6e458bce-8e57-52d6-ad58-8b08d9b641d6",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Measure booked equipment coverage\nA revised function sheet supplies a selected room, a compatible named device and both booking ledgers.\n\n**Input.** site, deviceSite and bookingId are nonempty strings. need is {start,end} nonnegative integer minutes on one common timeline, including setup and transport. available contains {start,end} device availability intervals. reservations contains {start,end,bookingId} for the same device. All intervals are half-open.\n\n**Output.** Uncovered minutes, unbroken uncovered intervals and conflicting booking IDs for the named device.\n\n**Human decision.** Floor supervisor checks the actual setup\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "c57e747f-d559-59ce-8de9-91ea42cc109f",
+  "tags": []
+}

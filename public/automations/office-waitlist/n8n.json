@@ -1,0 +1,118 @@
+{
+  "id": "404f7b78b662b708",
+  "name": "Yople | Budget seats and shared kits",
+  "active": false,
+  "nodes": [
+    {
+      "id": "66cc9e22-85c2-5a88-be7f-dbcc14a2a2e0",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "79b54856-0550-50f6-a1ce-68f9148fa61f",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"kits\":28,\"reconciled\":true,\"sessions\":[{\"id\":\"kiln-am\",\"capacity\":15,\"confirmed\":11,\"offers\":2,\"demand\":5},{\"id\":\"kiln-pm\",\"capacity\":17,\"confirmed\":11,\"offers\":2,\"demand\":9}]}},{\"json\":{\"kits\":24,\"reconciled\":true,\"sessions\":[{\"id\":\"kiln-am\",\"capacity\":15,\"confirmed\":11,\"offers\":2,\"demand\":5},{\"id\":\"kiln-pm\",\"capacity\":17,\"confirmed\":11,\"offers\":2,\"demand\":9}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "59357910-05dc-530f-a8ae-5c2f5517a802",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "6d341ea6-7d37-50ae-acbe-c2b947d52046",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst whole = n => Number.isSafeInteger(n) && n>=0 && n<=1000000;\nif (!x || !whole(x.kits) || typeof x.reconciled!==\"boolean\" || !Array.isArray(x.sessions) || !x.sessions.length) throw Error(\"Invalid registration snapshot\");\nconst seen=new Set(), budgets=[], overbooked=[];\nlet reserved=0;\nfor (const s of x.sessions) {\n  if (!s || typeof s.id!==\"string\" || !s.id.trim() || ![s.capacity,s.confirmed,s.offers,s.demand].every(whole)) throw Error(\"Invalid session\");\n  if (seen.has(s.id)) throw Error(\"Duplicate session ID\");\n  seen.add(s.id);\n  const claimed=s.confirmed+s.offers;\n  reserved+=claimed;\n  if (!Number.isSafeInteger(reserved)) throw Error(\"Kit count outside numeric range\");\n  if (claimed>s.capacity) overbooked.push({id:s.id,excess:claimed-s.capacity});\n}\nconst kitDeficit=Math.max(0,reserved-x.kits);\nconst blocked=!x.reconciled || overbooked.length>0 || kitDeficit>0;\nlet remaining=Math.max(0,x.kits-reserved);\nfor (const s of x.sessions) {\n  const seatOpenings=Math.max(0,s.capacity-s.confirmed-s.offers);\n  const draft=blocked ? 0 : Math.min(seatOpenings,s.demand,remaining);\n  remaining-=draft;\n  budgets.push({id:s.id,seatOpenings,draftInvitations:draft});\n}\nreturn {route:blocked ? \"hold\" : \"review\",details:{reservedKits:reserved,kitDeficit,remainingKits:remaining,overbooked,budgets,sourceReconciled:x.reconciled}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"office-waitlist\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"office-waitlist\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "3e531c94-f620-58ab-8f0f-cb3259593ef4",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Budget seats and shared kits\nOne confirmed cancellation refresh supplies all affected sessions in the organizer's approved invitation priority order.\n\n**Input.** kits is a nonnegative integer number of complete shared, single-use kits. reconciled is boolean for confirmed attendance and active offers at the common cutoff. sessions are {id,capacity,confirmed,offers,demand} with distinct IDs and nonnegative integer participant counts. capacity is already limited by staffing, seats and workstations.\n\n**Output.** Returns seat and kit reservations, deficit by session, and a capped new-invitation budget for organizer review.\n\n**Human decision.** The organizer confirms cancellations and release rules before authorizing any invitations.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "23e70b14-41f8-5a1d-8ae8-aaacbaf4021e",
+  "tags": []
+}

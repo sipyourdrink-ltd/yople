@@ -1,0 +1,118 @@
+{
+  "id": "e7e5ebef3d4a905d",
+  "name": "Yople | Check localized byte and width budgets",
+  "active": false,
+  "nodes": [
+    {
+      "id": "945c023a-d6af-5c2a-bc01-4957297abebc",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "57efe557-9c5e-5029-b891-34e0566138fe",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"labels\":[{\"id\":\"confirm-order\",\"text\":\"\\u05d0\\u00e9\",\"maximumBytes\":4,\"renderedWidthPx\":29,\"maximumWidthPx\":34}]}},{\"json\":{\"labels\":[{\"id\":\"confirm-order\",\"text\":\"\\u05d0\\u00e9\",\"maximumBytes\":3,\"renderedWidthPx\":38,\"maximumWidthPx\":34}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "87e9526d-5bb6-5646-aa45-8a8e819fc432",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "a0cedc6d-9c83-5fc6-a785-6bf24123f033",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nif (!x || !Array.isArray(x.labels) || !x.labels.length) throw new Error(\"Invalid label packet\");\nconst ids = new Set();\nconst widths = value => Number.isFinite(value) && value >= 0;\nconst labels = x.labels.map(row => {\n    if (!row || typeof row.id !== \"string\" || !row.id.trim() || ids.has(row.id) || typeof row.text !== \"string\" ||\n        !Number.isSafeInteger(row.maximumBytes) || row.maximumBytes < 0 ||\n        ![row.renderedWidthPx, row.maximumWidthPx].every(widths)) throw new Error(\"Invalid label budget\");\n    ids.add(row.id);\n    let bytes = 0;\n    for (const symbol of row.text) {\n        const code = symbol.codePointAt(0);\n        if (code >= 0xD800 && code <= 0xDFFF) throw new Error(\"Invalid UTF-8 source string\");\n        bytes += code < 128 ? 1 : code < 2048 ? 2 : code < 65536 ? 3 : 4;\n    }\n    return {id: row.id, bytes, byteOverage: Math.max(0, bytes - row.maximumBytes),\n        widthOveragePx: Math.max(0, row.renderedWidthPx - row.maximumWidthPx)};\n});\nreturn {route: labels.some(row => row.byteOverage > 0 || row.widthOveragePx > 0) ? \"hold\" : \"review\", details: {labels}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-locale-character-budget\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-locale-character-budget\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "4df09b6a-4fb3-5b83-b9fd-bf532c0bd60d",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Check localized byte and width budgets\nAn interface editor supplies localized strings and width measurements for an approved font and layout.\n\n**Input.** labels is a nonempty list of unique {id, text, maximumBytes, renderedWidthPx, maximumWidthPx}. text is the exact stored UTF-8 string without a delimiter or terminator. Bytes are nonnegative safe integers. Widths are finite nonnegative CSS pixels measured in the named build by the reviewer.\n\n**Output.** UTF-8 byte count, byte overage and measured width overage separately per label. Hold means at least one approved limit is exceeded.\n\n**Human decision.** The interface copy editor verifies the build, font and measurement state and reviews text fit and wording before release.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "aff3a617-4036-5a4f-a4f4-77a8ed0ac654",
+  "tags": []
+}

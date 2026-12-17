@@ -1,0 +1,118 @@
+{
+  "id": "997bb809b97491ef",
+  "name": "Yople | Split circular longitude search bounds",
+  "active": false,
+  "nodes": [
+    {
+      "id": "0f9f76ea-f9f9-5810-bc86-3ddca60c94a2",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "5a7c7538-8112-5a1d-9de7-b38395ebbf34",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"seam\":-180,\"west\":170,\"east\":-175,\"expectsWrap\":true}},{\"json\":{\"seam\":-180,\"west\":170,\"east\":-175,\"expectsWrap\":false}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "eb5dba03-a4ee-5460-9108-b4bb0388ac85",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "1eccecf9-1382-5f93-b9f8-a8d98491e5ab",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nif (!x || ![-180, 0].includes(x.seam) || typeof x.expectsWrap !== \"boolean\") throw new Error(\"Invalid longitude convention\");\nconst end = x.seam + 360;\nconst longitude = value => Number.isFinite(value) && value >= x.seam && value < end;\nif (!longitude(x.west) || !longitude(x.east) || x.east === x.west) throw new Error(\"Invalid longitude bounds\");\nconst wraps = x.west > x.east;\nconst extents = wraps ? [{west: x.west, east: end}] : [{west: x.west, east: x.east}];\nif (wraps && x.east > x.seam) extents.push({west: x.seam, east: x.east});\nconst spanDegrees = extents.reduce((sum, range) => sum + range.east - range.west, 0);\nreturn {route: wraps === x.expectsWrap ? \"review\" : \"hold\", details: {wraps, spanDegrees, extents}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-map-seam-extent\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-map-seam-extent\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "2390ec3a-53c5-5d92-af3d-40326f6d57d9",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Split circular longitude search bounds\nAn atlas indexer submits one directed eastward longitude range and the intended seam convention.\n\n**Input.** seam is -180 or 0 degrees. west and east are distinct finite longitudes in the half-open interval from seam through seam + 360. expectsWrap is an explicit boolean from the source metadata. The interval is west-inclusive and east-exclusive and full-world requests are outside this contract.\n\n**Output.** One or two nonoverlapping half-open longitude extents, the span in degrees, and whether source wrap metadata agrees with the normalized bounds. Hold means the supplied wrap flag and endpoints disagree.\n\n**Human decision.** The atlas indexer verifies the coordinate convention and applies the half-open bounds when submitting the search for review.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "212aab08-948b-5ef3-8355-ad2ba4a77f4d",
+  "tags": []
+}

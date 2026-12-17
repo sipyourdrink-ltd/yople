@@ -1,0 +1,770 @@
+{
+  "ai-toolbar-entry-anchor": {
+    "check": "Move the entry to Crop and clear it from Fill. Otherwise Tab skips the whole toolbar.",
+    "gap": "The entry check leaves arrow movement untested."
+  },
+  "ai-shortcut-writing-scope": {
+    "check": "The shape rotates and the title becomes ED. Skip the shortcut while text editing so all three letters enter the title.",
+    "gap": "The example covers one letter binding only."
+  },
+  "ai-nested-escape-depth": {
+    "check": "The palette and brush menu must remain. The proposed chain leaves only the palette. Consume the press when the list closes.",
+    "gap": "The exercise tests dismissal depth only."
+  },
+  "ai-arrow-edge-transfer": {
+    "check": "Rows one and two form a closed set. Direct Down from row two to Done. Two Down presses then reach Done.",
+    "gap": "Other directions and return paths require separate tests."
+  },
+  "ai-tab-preview-commit": {
+    "check": "Highlight Sources while keeping Text displayed. AI would have opened Notes then Sources too early. Enter may now display Sources.",
+    "gap": "The trace does not test the content inside each panel."
+  },
+  "ai-range-thumb-identity": {
+    "check": "Both should stop at 4. The AI rule sorts 5 and 4 into 4 and 5, moving End instead. Clamp Start at 4.",
+    "gap": "This assumes coincident handles are permitted."
+  },
+  "ai-paired-key-echo": {
+    "check": "It returns to off after two toggles. Handle the generated click alone in this event model to finish on.",
+    "gap": "Other devices may generate different event sequences."
+  },
+  "ai-sticky-modifier-sequence": {
+    "check": "The first P should open Preview and consume the latch. The second is plain P. Checking held keys alone misses the first shortcut.",
+    "gap": "This rule applies only to the supplied latch mode."
+  },
+  "ai-switch-scan-wrap": {
+    "check": "Two full six-second cycles have elapsed. Pen begins at second 12. Fill was highlighted immediately before that boundary.",
+    "gap": "A time trace cannot establish whether the pace is comfortable."
+  },
+  "ai-group-scan-effort": {
+    "check": "Flat needs six advances and one selection. Grouped needs two advances, one group selection, one advance and the final selection, exactly five.",
+    "gap": "A lower press count need not mean a shorter scan time."
+  },
+  "ai-dwell-interruption-rule": {
+    "check": "No. The 70 millisecond absence resets the first 350. The last visit lasts 380 milliseconds and needs another 220 uninterrupted milliseconds.",
+    "gap": "The example assumes exact interval measurements."
+  },
+  "ai-joystick-neutral-band": {
+    "check": "Choose 3. It suppresses the rest magnitude of 3 and leaves 5 and 6 active. A threshold of 5 would miss the weaker deliberate movement.",
+    "gap": "These readings describe only the supplied controller sample."
+  },
+  "ai-rotary-detent-carry": {
+    "check": "Retain 3, then emit one forward step at 5 and carry 1. The last pulse cancels the carry. AI would emit no movement.",
+    "gap": "The rule describes pulse grouping for this fictional dial."
+  },
+  "ai-pointer-release-cancel": {
+    "check": "Only Ink is valid. Gold should remain pending until release and then cancel. The correct final color alone hides the extra selection.",
+    "gap": "This covers completed pointer sequences only."
+  },
+  "ai-touch-hit-overlap": {
+    "check": "The spans are 2 to 38 and 32 to 68 with six units shared. Move the second center six units to 56 so its span begins at 38.",
+    "gap": "Disjoint regions do not establish comfortable target size."
+  },
+  "ai-pinch-step-reach": {
+    "check": "The buttons reach 100, 150 and 200 only. Add a 25 percentage point increment or a direct 125 preset to cover the missing level.",
+    "gap": "The local goal specifies three settings and leaves continuous control untested."
+  },
+  "ai-voice-command-prefix": {
+    "check": "Wait for the end marker and execute Open palette. Acting on Open alone would prematurely consume the shared prefix.",
+    "gap": "No speech recognition accuracy is inferred."
+  },
+  "ai-voice-visible-name": {
+    "check": "No. Blank interrupts the phrase. Add row below preserves the displayed words together and retains the direction.",
+    "gap": "A matching name does not establish recognition in noisy surroundings."
+  },
+  "ai-dictation-command-fence": {
+    "check": "Insert Open palette as text. Switch modes at the marker and execute only Close. Open should cause no interface action.",
+    "gap": "The mode marker is assumed to be identified correctly."
+  },
+  "ai-braille-routing-cells": {
+    "check": "Cell two begins th and therefore targets character one. The status cell has no text position. The e cell targets character three.",
+    "gap": "The fictional expansion list is specific to this row."
+  },
+  "ai-braille-status-priority": {
+    "check": "Ten message cells fit per page. Use three pages containing 10, 10 and 1 message cells. The proposed second page leaves only one status cell.",
+    "gap": "Cell counts assume the supplied message is already encoded."
+  },
+  "ai-reader-conditional-description": {
+    "check": "Keep Enter pixels and Use a positive value. Remove Enter rows from the field associations so two incompatible units are not announced.",
+    "gap": "The remaining wording still needs comprehension review."
+  },
+  "ai-reader-outline-landmarks": {
+    "check": "Use names such as Chapters and Text size. Hearing Menu twice gives no way to choose the intended region from the list.",
+    "gap": "Distinct words do not prove the region contents match their names."
+  },
+  "ai-reader-batch-announcement": {
+    "check": "Speak completion at 4 only. Cancel the queued update due at 6, which would otherwise describe obsolete progress.",
+    "gap": "The timing rule does not guarantee that a listener hears the message."
+  },
+  "ai-reader-virtual-position": {
+    "check": "Announce 24 of 60. The first visible item is 21, so the fourth is three positions later.",
+    "gap": "The count assumes a fixed ordering during review."
+  },
+  "ai-reader-error-summary-count": {
+    "check": "Two fields initially and two afterward. Title still has one warning. The detail count falls from three to two.",
+    "gap": "The count does not establish that the warnings themselves are correct."
+  },
+  "ai-tooltip-pointer-transit": {
+    "check": "Four ticks. Three closes at 8 before entry. With four, entry at 9 cancels the scheduled close at 9.",
+    "gap": "A successful crossing does not establish keyboard access."
+  },
+  "ai-magnifier-local-context": {
+    "check": "No. The combined span is 115. Move the unit label at least 15 units left to end at 110, allowing one window from 10 to 110.",
+    "gap": "A fitting span does not test legibility."
+  },
+  "ai-forced-colors-boundary": {
+    "check": "Add a check shape only on the selected tile. Both fills become white, but the shape survives the override.",
+    "gap": "Distinct shapes do not establish their visibility at every size."
+  },
+  "ai-reduced-motion-endpoint": {
+    "check": "The controls stay hidden. Set controls visible directly on the motion off path and leave the slide out.",
+    "gap": "Static visibility alone does not establish usable focus order."
+  },
+  "ai-orientation-input-preservation": {
+    "check": "The preserved selection yields WIE. The restored cursor yields WAVEI. Restore the selection as well as the characters.",
+    "gap": "The trace covers a single editing operation during rotation."
+  },
+  "ai-switch-repeat-suppression": {
+    "check": "Choose 50. It rejects 20 and 100 while accepting 85. Delay 10 admits extra pulses and 90 suppresses the intended 85.",
+    "gap": "The chosen delay fits this fictional trace only."
+  },
+  "ai-chart-bubble-area": {
+    "check": "Use radius 6. Four times the area needs twice the radius. A radius of 12 implies sixteen times the reference area and therefore 64 bundles.",
+    "gap": "The comparison assumes circles are drawn without clipping."
+  },
+  "ai-chart-icon-remainder": {
+    "check": "Keep two and a half icons for 25. Draw two whole icons and add a label for 7 books on the second row. A half icon there loses two books.",
+    "gap": "A changed icon key would require recalculating every row."
+  },
+  "ai-chart-waffle-snake": {
+    "check": "Keep RRRRB and print GGGBB below it. The last B on top connects to the two B cells at the right end of the lower row. Traversal now gives RRRRBBBGGG.",
+    "gap": "The counts alone cannot confirm that a reader will follow the turn. Mark the direction explicitly."
+  },
+  "ai-chart-linked-selection": {
+    "check": "Shade one of two units in red and two of three in blue. This accounts for all three selected points and leaves A and D visible but unshaded.",
+    "gap": "The count reconciliation assumes disjoint groups and unique point IDs."
+  },
+  "ai-chart-whisker-endpoints": {
+    "check": "The fences are −2 and 14. End the whiskers at 1 and 13, the observed extremes inside them. Plot 18 as a separate point.",
+    "gap": "The quartiles and whisker convention are supplied for this drawing."
+  },
+  "ai-chart-bin-density": {
+    "check": "Use heights 6 and 3. The narrower first bar is twice as tall even though its count is smaller. Areas recover 12 and 18, totaling 30.",
+    "gap": "These heights represent counts per horizontal unit and do not sum to the sample size."
+  },
+  "ai-chart-log-midpoint": {
+    "check": "Place 100 midway. Both steps multiply by ten. The proposed 505 halves the arithmetic distance only.",
+    "gap": "The recovered midpoint applies to this ratio scale."
+  },
+  "ai-chart-composition-volume": {
+    "check": "Use count stacks reaching 10 and 20 on a common scale. The percentage stacks both show 80 percent blue and 20 percent white and hide the doubling.",
+    "gap": "Absolute heights alone can make small share changes harder to compare."
+  },
+  "ai-chart-waterfall-reset": {
+    "check": "Draw the subtotal from 0 to 23 and the last gain from 23 to 25. Opening, gain and loss already account for the entire subtotal.",
+    "gap": "The supplied signs determine the direction of each movement."
+  },
+  "ai-chart-crossing-fill": {
+    "check": "The gap moves from −4 to 4 and reaches zero at hour 3. Shade for B before 3 and A after 3. The lines tie at the boundary.",
+    "gap": "A crossing computed from straight segments is not an observed sample."
+  },
+  "ai-chart-scatter-multiplicity": {
+    "check": "Show three positions and add 3 at (1,2). The two unmarked positions count once each, recovering five observations without shifting coordinates.",
+    "gap": "Nearby but unequal positions may still overlap at low resolution."
+  },
+  "ai-chart-elapsed-spacing": {
+    "check": "Move it to pixel 20. Six minutes occupy 120 pixels, so the first one-minute interval needs 20 and the next five need 100.",
+    "gap": "The axis describes elapsed time without implying observations between samples."
+  },
+  "ai-chart-step-effective": {
+    "check": "Draw a horizontal run at 2 until the change, then step to 8 at minute 6. At minute 3 the ramp would incorrectly imply 5.",
+    "gap": "The step is justified by effective changes and would need different evidence for a continuously varying measure."
+  },
+  "ai-chart-slope-aspect": {
+    "check": "A rises 50 pixels over 50 while B rises 25 over 50. Make B 100 pixels tall to give both the same visual slope. Both rates are one point per day.",
+    "gap": "Equal geometry cannot validate the underlying readings."
+  },
+  "ai-chart-facet-scale-pool": {
+    "check": "Use −5 through 20. That makes five intervals and six labels including both endpoints. Request a sixth position before using these axes.",
+    "gap": "A shared range may compress detail in the narrower panel."
+  },
+  "ai-chart-asymmetric-errors": {
+    "check": "Supply 3 below and 6 above. A symmetric distance of 6 would place the lower end at 6, three units too low.",
+    "gap": "The chart does not specify how the supplied interval was estimated."
+  },
+  "ai-chart-cumulative-jumps": {
+    "check": "Jump from one fifth to four fifths at 2. At 3 the curve stays at four fifths because no additional value has entered. Reach one at 5.",
+    "gap": "The staircase represents the supplied sample only."
+  },
+  "ai-chart-diverging-center": {
+    "check": "Neutral spans −2 to 2, negative −5 to −2 and positive 2 to 9. The full width is 14. Starting neutral at zero shifts the reference by two votes.",
+    "gap": "The split is graphical and does not allocate neutral votes to either side."
+  },
+  "ai-chart-heatmap-balance": {
+    "check": "Use one quarter strength for both 40 and 60 with opposite hues. Each is 10 from 50 and the maximum deviation is 40 at 90. Keep 90 at full strength.",
+    "gap": "Equal numerical strengths do not ensure equal perceived contrast."
+  },
+  "ai-chart-legend-stability": {
+    "check": "Use teal for Ash and violet for Elm in both the panel key and marks. Leave amber unused while Oak is absent.",
+    "gap": "Stable color assignments do not check the plotted values."
+  },
+  "ai-chart-rank-flow": {
+    "check": "Show A going from 1 to 2, B from 1 to 3 and C from 3 to 1. Label both A and B at the shared first position. No series starts at 2.",
+    "gap": "The paths show rank movement without measuring score differences."
+  },
+  "ai-chart-pareto-cut": {
+    "check": "Draw B, D, C, A. The first two cover 70 percent and adding C reaches 90. Mark B, D and C. The line ends at 100 after A.",
+    "gap": "A contribution threshold alone cannot identify the cause of a defect."
+  },
+  "ai-chart-fan-nesting": {
+    "check": "Horizon one passes. At two the upper inner edge exceeds the outer edge by one. Hold that horizon for a source check even though the inner width is smaller.",
+    "gap": "Containment cannot establish forecast accuracy."
+  },
+  "ai-chart-point-jitter": {
+    "check": "Use −3, 0, 3. Centers 7, 10 and 13 leave a gap of one between disks. The smaller offsets place centers only one apart for two-unit diameters.",
+    "gap": "Jitter is acceptable here only because horizontal position denotes a category."
+  },
+  "ai-chart-sankey-balance": {
+    "check": "Add width 20. P has 30 minus 8 minus 2 left to send. Q needs 25 minus 5, also 20. Both balances close.",
+    "gap": "Unique recovery depends on the restriction to one possible missing link."
+  },
+  "ai-chart-directional-ribbons": {
+    "check": "Draw 18 from A to B and 13 from B to A. Label total exchanges 31. A ribbon of 5 from A to B represents only net movement.",
+    "gap": "Exchange counts do not establish how many distinct sketches circulated."
+  },
+  "ai-chart-hierarchy-residual": {
+    "check": "Use 60 for the first child and 100 for the second. The remaining 10 projects take 40 square units. All three fill 200 at four units per project.",
+    "gap": "The remainder has no known breakdown beyond the supplied groups."
+  },
+  "ai-chart-route-simplification": {
+    "check": "Remove A to C. The path through B preserves that connection and still reaches D. Each other arrow is the sole route between its endpoints.",
+    "gap": "A removed arrow could carry independent meaning in a direct-contract diagram."
+  },
+  "ai-chart-two-column-crossing": {
+    "check": "The initial positions 2, 3, 1 produce two crossings. Swapping to Y, X, Z gives 1, 3, 2 with one crossing. Accept the swap and retain the final crossing.",
+    "gap": "A different routing style could change the visible intersections."
+  },
+  "ai-chart-venn-regions": {
+    "check": "Put 1 in the center and 2 in each pair-only lens. Each single-only region gets 3. The union is 16, leaving 4 outside.",
+    "gap": "The result relies on pair counts that include the triple overlap."
+  },
+  "ai-chart-network-degree": {
+    "check": "Assign 2. All three exchanges with B represent one neighbor, C contributes another and the self-link contributes none.",
+    "gap": "The resulting count discards both frequency and direction by design."
+  },
+  "ai-chart-tick-collision": {
+    "check": "Keep 0, 20 and 40. Centers need at least 14 pixels of separation. Both 10 and 30 conflict with a mandatory endpoint and the center label clears both.",
+    "gap": "Removing a text label need not remove its tick mark."
+  },
+  "ai-map-axis-order": {
+    "check": "Swap the axes to plot (4,8). The equal-coordinate control permits either order, while the second requires the swap.",
+    "gap": "This check assumes the raw pairs share a single axis convention."
+  },
+  "ai-map-control-collinearity": {
+    "check": "Use D. With C the determinant is 8 minus 8 or zero. With D it is 6 minus 8 or minus 2, giving a nonzero triangle area.",
+    "gap": "A usable triangle can still contain incorrectly identified points."
+  },
+  "ai-map-projection-area": {
+    "check": "A represents 10 square units and B represents 12. B is larger by 2 after undoing the distinct area factors.",
+    "gap": "A single factor per axis works here because each region has constant perpendicular stretch."
+  },
+  "ai-map-seam-extent": {
+    "check": "Index [96,100) and [0,4). Each contains four columns. The proposed 92 columns form the complement.",
+    "gap": "The supplied direction determines which of the two arcs the band occupies."
+  },
+  "ai-map-raster-cell-center": {
+    "check": "The center lies at (20,23). Move right by 2.5 cell widths and down by 3.5 cell heights. The draft marks the upper-left corner.",
+    "gap": "The calculation assumes an unrotated rectangular raster."
+  },
+  "ai-map-level-datum": {
+    "check": "A reaches 17 and B reaches 14. A is 3 higher. The raw ranking reverses after both offsets are applied.",
+    "gap": "The supplied zero offsets apply only to these two synthetic layers."
+  },
+  "ai-map-scale-resize": {
+    "check": "Use 250 atlas units. A former five-unit segment now measures four printed units but still represents 1000 atlas units.",
+    "gap": "A uniform correction cannot fix a sheet stretched differently along its two axes."
+  },
+  "ai-map-tile-ancestor": {
+    "check": "The level 3 parent is (5,3), then level 2 gives (2,1). Its level 4 descendants occupy columns 8 through 11 and rows 4 through 7.",
+    "gap": "The ancestry assumes all levels share the same origin and axis directions."
+  },
+  "ai-map-ring-crossing": {
+    "check": "No. AB and CD cross at (2,2). Closing the last edge does not remove the interior crossing. A, D, B, C, A gives a simple perimeter on these points.",
+    "gap": "The intended boundary order still requires the source sketch."
+  },
+  "ai-map-nested-rings": {
+    "check": "Use 100 minus 25 plus 4 for 79. Subtracting the island again removes four units that should be restored.",
+    "gap": "Alternating depth assumes a clear containment tree without crossing rings."
+  },
+  "ai-map-partition-compensation": {
+    "check": "No. The strip [3,4) has two owners and [6,7) has none. Each has area 3, so the total conceals both defects.",
+    "gap": "This strip method relies on the shared vertical extent."
+  },
+  "ai-map-neighbor-contact": {
+    "check": "B shares one unit on x equal to 2 from y 1 to 2. C touches the first square only at (2,2). Retain B alone for that square.",
+    "gap": "A contact test for one square does not validate the partition elsewhere."
+  },
+  "ai-map-dissolved-perimeter": {
+    "check": "The initial sum is 48. Each of the five shared units appears on two original outlines, so remove ten to get 38.",
+    "gap": "The arithmetic assumes the supplied list covers every disappearing interface."
+  },
+  "ai-map-junction-noding": {
+    "check": "The horizontal edge lacks a vertex at (4,2). Split it into lengths 4 and 2 there. The vertical edge already has the required endpoint.",
+    "gap": "A stored junction cannot establish that both edges carry the correct zone attributes."
+  },
+  "ai-map-snap-chain": {
+    "check": "The full cluster spans 4 and fails. Either the first two or the last two may merge. A rule is needed to choose between those overlapping pairs.",
+    "gap": "The distance rule cannot decide which distinct features should remain separate."
+  },
+  "ai-map-line-simplification": {
+    "check": "The replacement lies along y equal to zero. The first bend is one unit away, while (3,3) is three away. The latter exceeds the limit by one.",
+    "gap": "A small deviation alone cannot preserve every boundary relationship with other features."
+  },
+  "ai-map-grid-origin-phase": {
+    "check": "No. The horizontal offset spans two cells but the vertical offset spans one and a half. A half-cell phase difference remains vertically.",
+    "gap": "Matching edges does not imply equal coverage or equal data meaning."
+  },
+  "ai-map-categorical-resample": {
+    "check": "Both classes cover two cells. Use class 8 under the tie rule. Class 5 is absent from all four source cells.",
+    "gap": "A coarse class loses the mixture of its contributing cells."
+  },
+  "ai-map-bilinear-sample": {
+    "check": "The bottom interpolation gives 2 and the top gives 8. Their midpoint is 5. The proposed 8 uses only the upper edge.",
+    "gap": "A bilinear surface is an assumption between sampled locations."
+  },
+  "ai-map-zonal-partial-cells": {
+    "check": "The weighted numerator is 24 over four measured square units. Report 6 and identify two unmeasured square units out of six.",
+    "gap": "The covered-area mean cannot determine the missing cells' values."
+  },
+  "ai-map-focal-edge-padding": {
+    "check": "The extended rows are [1,1,4], [1,1,4] and [7,7,10]. Their sum is 36, so the mean is 4. The unextended mean would be 5.5.",
+    "gap": "An alternative boundary convention would require a different calculation."
+  },
+  "ai-map-mosaic-source-priority": {
+    "check": "Use [0, 4, 6, blank] from N, O, N and no source respectively. The first zero is measured. The final zero was invented.",
+    "gap": "Cell priority cannot remove visible discontinuities between source layers."
+  },
+  "ai-map-contour-saddle": {
+    "check": "The center is 5, above the level. Enclose the low northeast and southwest corners by pairing north with east and south with west.",
+    "gap": "This decision resolves the specified cell under the chosen contour convention."
+  },
+  "ai-map-grid-conservation": {
+    "check": "The first zone receives 6 plus 2 or 8. The second receives 6 plus 6 or 12. Both allocations conserve 20, but the equal split ignores the intersections.",
+    "gap": "Uniform redistribution cannot recover the original marker locations."
+  },
+  "ai-map-border-point-owner": {
+    "check": "Only the cell with both coordinates in [5,10) owns (5,5). No cell owns (10,3) because the outer upper edge is excluded.",
+    "gap": "The convention must also be shared by adjacent map sheets."
+  },
+  "ai-map-interior-label-anchor": {
+    "check": "The mean is (1,6/7). The proposed center is empty. Choose (1,0), at distance 6/7. Every other occupied center differs by at least one horizontally.",
+    "gap": "An interior anchor alone cannot guarantee that the full label fits."
+  },
+  "ai-map-nearest-feature-metric": {
+    "check": "Choose A. Its squared distance is 18 against B's 25. Adding absolute differences would give 6 against 5 and reverse the result.",
+    "gap": "A straight-line metric depends on the supplied planar coordinates."
+  },
+  "ai-map-shared-boundary-colors": {
+    "check": "Three. A and B must differ and C needs a third color. Let D reuse A's color because it touches only B.",
+    "gap": "The assignment does not address readability of the chosen colors."
+  },
+  "ai-map-spatial-like-joins": {
+    "check": "Each grid has seven pairs. A has two equal horizontal pairs and two equal vertical pairs, while B has none. A leads four to zero.",
+    "gap": "This descriptive comparison cannot establish statistical significance."
+  },
+  "ai-map-frame-line-clip": {
+    "check": "Retain (0,2) to (4,2) to (4,6). The horizontal and vertical parts each contribute 4, for a total of 8.",
+    "gap": "The calculation measures map units on the stated plane."
+  },
+  "ai-map-circle-selection": {
+    "check": "A touches at (0,2) with squared distance 4. B comes no closer than (0,3), with squared distance 9. Include only A.",
+    "gap": "A single touch cannot establish that any positive length lies inside the circle."
+  },
+  "ai-map-generalization-priority": {
+    "check": "Merge P into B, which shares 4 eligible units and becomes area 13. A stays at 12. Exclude C before comparing lengths.",
+    "gap": "The local generalization rule preserves total area but removes P as a separate region."
+  },
+  "ai-museum-object-level": {
+    "check": "Record one set, three objects and four pieces. The lid raises the physical piece count without creating another object.",
+    "gap": "This inventory describes recorded composition without confirming condition or presence."
+  },
+  "ai-museum-title-source": {
+    "check": "Use Evening Mill as the inscribed title and Last Light as a former exhibition title. Omit Mill at Dusk.",
+    "gap": "Title priority does not establish who selected the original words."
+  },
+  "ai-museum-date-roles": {
+    "check": "Record 1880 for the depicted event, 1912 for making and 1985 for acquisition. The scene and receipt concern separate events.",
+    "gap": "The dates alone cannot reconstruct the print's intervening history."
+  },
+  "ai-museum-inscription-gaps": {
+    "check": "Record R..E. ROSE and RUNE both fit the four positions. RYE is too short. List the two possibilities separately.",
+    "gap": "Matching the visible pattern cannot identify a workshop."
+  },
+  "ai-museum-impression-state": {
+    "check": "Group A and B in the first state. C begins the second because the star changed the block. Record the two ink choices within the first state.",
+    "gap": "Shared printing state cannot establish the order of impressions made before the alteration."
+  },
+  "ai-museum-edition-mark": {
+    "check": "Two numbered impressions and one proof are documented. The planned numbered edition is 40. Production of every planned impression remains unconfirmed.",
+    "gap": "A missing number in the museum's holdings does not establish that an impression was never made."
+  },
+  "ai-museum-variant-or-copy": {
+    "check": "Keep R as the 1820 relief and C as the 1950 cast. Add a link from C to R indicating that C reproduces R.",
+    "gap": "A reproduction link cannot establish the fidelity of the cast."
+  },
+  "ai-museum-depicted-material": {
+    "check": "Use ceramic and paint for composition. Keep the silver jug and wooden stool as depicted subjects. Remove silver and wood from the plate materials.",
+    "gap": "The supplied composition list says nothing about materials hidden beneath the surface."
+  },
+  "ai-museum-assembled-dimensions": {
+    "check": "The assembled object measures 64 cm because 42 plus 28 includes the joint twice. With the separate base the displayed height is 74 cm.",
+    "gap": "A reconstructed dimension remains an estimate until independently documented."
+  },
+  "ai-museum-component-mass": {
+    "check": "Deduct the combined 230 g once for a bowl mass of 730 g. The separate pad reading is already covered by the combined tare.",
+    "gap": "The calculation assumes the same tray and pad appear in the two archived readings."
+  },
+  "ai-museum-provenance-gap": {
+    "check": "Retain both recorded intervals. Mark 1907 through 1909 undocumented and omit the proposed direct transfer. The next record begins in 1910.",
+    "gap": "A documentary gap cannot establish where the object was or how many transfers occurred."
+  },
+  "ai-museum-accession-split": {
+    "check": "Keep separate deposit records. Record the shared blue band as a possible association pending the specified join evidence. Do not assert a single vessel.",
+    "gap": "Distinct deposits alone cannot prove that the fragments came from different vessels."
+  },
+  "ai-museum-design-attribution": {
+    "check": "Credit the pattern to Studio Pine in 1920, weaving to Workshop Reed in 1940 and mounting to Museum South in 1980. Use 1940 for panel production.",
+    "gap": "A workshop attribution cannot establish who performed individual tasks."
+  },
+  "ai-museum-series-hole": {
+    "check": "Work 3 is missing from the holding. The two panels together complete work 2. Four physical parts represent three works.",
+    "gap": "An absent work in this holding may exist in another collection."
+  },
+  "ai-museum-subject-vocabulary": {
+    "check": "Index boat. A mast alone fails the sail requirement and no oars support the alternative. Retain the mast in the description.",
+    "gap": "A broad indexing term leaves the actual means of propulsion unresolved."
+  },
+  "ai-museum-date-bracket": {
+    "check": "Record 1872 through 1878 inclusive. The emblem supplies the lower bound and the inventory the upper. The proposed 1875 is possible but unconfirmed.",
+    "gap": "The interval depends on identifying the same object in the inventory."
+  },
+  "ai-archive-order-reconstruction": {
+    "check": "Use Pine, Reed, Moss. The predecessor links determine that sequence. Keep the alphabetical labels as alternate lookup terms without assigning chronological meaning.",
+    "gap": "An original filing sequence need not match the dates of the documents inside."
+  },
+  "ai-archive-creator-context": {
+    "check": "Name Blue as creator and Red as receiving custodian from 1935. Explain the later stamp in the custody note.",
+    "gap": "Custody marks alone cannot establish who authored every document."
+  },
+  "ai-archive-level-gap": {
+    "check": "Keep 1902 through 1915 for the collection. Give A the span 1908 to 1915, mark B undated and give C the single year 1902. Preserve both undated files in the totals.",
+    "gap": "A broad collection span cannot establish continuous annual coverage."
+  },
+  "ai-archive-extent-qualification": {
+    "check": "Record 0.35 m for the folders. The 0.45 m figure describes shelf space. The difference is 0.10 m under this convention.",
+    "gap": "Material width cannot determine a document count."
+  },
+  "ai-archive-bulk-dates": {
+    "check": "At least 9 of 13 folders are needed. Years 2 and 3 contain 9. No single year qualifies and no other pair reaches 9. Keep years 1 through 5 as the overall span.",
+    "gap": "Concentration by folder count need not reflect the volume of writing."
+  },
+  "ai-archive-series-scope": {
+    "check": "Keep weaving and the shared script. Theater belongs to the collection summary and lacks item-level support for K.",
+    "gap": "A sparse item record cannot rule out subjects omitted from the description."
+  },
+  "ai-archive-duplicate-enclosures": {
+    "check": "Record four documents, L, E, F and G. Keep E and F linked to L. File B's reference to F adds no physical item.",
+    "gap": "Reference links alone cannot establish that a detached enclosure is still present."
+  },
+  "ai-archive-foliation-pairs": {
+    "check": "Four sides have images and one omission is explained. The reverse of 7 remains undocumented among six possible sides. Request its status before marking completion.",
+    "gap": "A listed image cannot establish that its contents are readable."
+  },
+  "ai-archive-surrogate-chain": {
+    "check": "List drawing, film photograph, paper print and digital scan in that order. The scan used the paper print and sits three copying steps from the drawing.",
+    "gap": "Generation count alone cannot establish the visual quality of the surrogate."
+  },
+  "ai-archive-insert-position": {
+    "check": "Keep leaves 8 and 9. Describe the slip separately after the reverse of 8 and before the front of 9. Give it an insert reference independent of the leaf numbering.",
+    "gap": "The recorded position cannot establish when the slip entered the volume."
+  },
+  "ai-care-observation-comparability": {
+    "check": "The front mark is unchanged in the supplied notes. The reverse mark is newly documented and its onset is unknown because the earlier review omitted that surface.",
+    "gap": "Two matching descriptions do not establish that every condition feature stayed constant."
+  },
+  "ai-care-feature-identity": {
+    "check": "Count two features. Nick and notch both refer to N, while J is a separate right-rim observation. Keep all three documentary references.",
+    "gap": "The count covers recorded features only and says nothing about severity."
+  },
+  "ai-care-change-resolution": {
+    "check": "The smallest difference is 50.1 minus 50.2, or minus 0.1 cm. The largest is 50.5 minus 49.8, or plus 0.7 cm. Growth is unresolved.",
+    "gap": "A positive measured difference alone cannot establish its cause."
+  },
+  "ai-care-report-amendment": {
+    "check": "Retain day 3 for the observation and day 5 for entry. Add the correction from left to right on day 9 citing the photograph. Preserve the original wording as superseded.",
+    "gap": "Correcting the side does not document the object's condition on day 9."
+  },
+  "ai-care-condition-baseline": {
+    "check": "Compare day 7 with day 1. Their recorded widths agree. The intervening body-only width cannot serve as the complete model baseline.",
+    "gap": "Equal total widths cannot establish that each component was unchanged."
+  },
+  "ai-care-observation-polarity": {
+    "check": "Record two with folds, three examined without folds and one unknown. Two of five examined panels showed folds. The sixth cannot enter either confirmed class.",
+    "gap": "The observed fraction cannot establish the condition of the unexamined panel."
+  },
+  "ai-service-incident-threading": {
+    "check": "Link P only. Keep Q separate by room and R separate by time. Preserve P as an individual contact under F.",
+    "gap": "A shared incident classification does not establish identical causes."
+  },
+  "ai-service-reopen-or-split": {
+    "check": "Reopen the cover problem at the three-day boundary. Record the page-order error separately and link the two records by booklet J.",
+    "gap": "Recurrence of the symptom does not establish that the same process failed."
+  },
+  "ai-service-thread-quotation": {
+    "check": "Keep the booking and request a one-hour shift for review. Label cancellation as withdrawn in the quoted history. Do not claim the new time is available.",
+    "gap": "A current request is distinct from an accepted booking change."
+  },
+  "ai-service-impact-workaround": {
+    "check": "Only the template workshop remains blocked. Use normal priority under the stated rule and preserve a separate paper-service follow-up.",
+    "gap": "An accepted temporary alternative does not restore the original service."
+  },
+  "ai-service-repeat-escalation": {
+    "check": "There is one distinct failure. Record the larger format as untested. A confirmed failure of that alternative would meet the threshold.",
+    "gap": "The count cannot determine why either remedy failed."
+  },
+  "ai-service-first-useful-reply": {
+    "check": "The edition question is the first qualifying reply. It arrives twelve minutes after intake, two minutes late. The receipt took one minute.",
+    "gap": "A timely first response would not establish a complete resolution."
+  },
+  "ai-service-wait-owner": {
+    "check": "Mark the case waiting on the archive and carry edition 3 into the check. No further requester input is due under the stated requirements.",
+    "gap": "A change in wait ownership does not promise a replacement date."
+  },
+  "ai-service-transfer-acceptance": {
+    "check": "Print still owns it. Packing declined and Archive has only acknowledged delivery. Leave Archive as a pending transfer candidate.",
+    "gap": "Ownership does not identify the technical cause of the missing insert."
+  },
+  "ai-service-update-cadence": {
+    "check": "The commitment fell at minute 23. It is two minutes overdue. Draft a status update for review and retain minute 19 as internal history.",
+    "gap": "An update deadline is independent of any repair estimate."
+  },
+  "ai-service-specialist-routing": {
+    "check": "Start with Print to reconcile its intake against Layout's completion. Keep Pickup's report as a symptom and avoid assigning fault.",
+    "gap": "An incomplete record could also explain the missing receipt."
+  },
+  "ai-service-diagnostic-history": {
+    "check": "Keep the two prior observations and request a full-size comparison using the new scan. Repeating the original proof adds no evidence under this rule.",
+    "gap": "A different result can narrow the inquiry without proving the source of blur."
+  },
+  "ai-service-closure-silence": {
+    "check": "Five days have elapsed. The case qualifies for inactivity closure only. Keep it out of confirmed fixes.",
+    "gap": "Silence gives no evidence about whether the original problem persists."
+  },
+  "ai-service-draft-supersession": {
+    "check": "Nothing. Retire the minute 4 draft and retain the minute 7 delivery record. A second ready notice would duplicate the latest message.",
+    "gap": "A delivered notice does not confirm collection."
+  },
+  "ai-service-recontact-rate": {
+    "check": "A and B have full follow-up. Only A qualifies, once. Report one of two, or 50 percent. Exclude C until its interval ends.",
+    "gap": "A repeat contact does not establish that the initial response was incorrect."
+  },
+  "ai-service-parent-closure": {
+    "check": "Close X under the rule. Keep Y open for the transcript and mark only its restoration request complete.",
+    "gap": "Restoration cannot recreate content missed during the interruption."
+  },
+  "ai-service-assumption-check": {
+    "check": "Record the change at 5 and the unreadable label at 8. State that the cause remains under review and omit the blame statement.",
+    "gap": "The order of events is useful evidence but does not establish a causal link."
+  },
+  "ai-service-room-equipment-pair": {
+    "check": "Offer South with B for review. A leaves the final half hour uncovered in North. B covers the interval but cannot move to North. Request confirmation for both parts together.",
+    "gap": "A compatible pair on this sheet still requires a confirmed reservation for each item."
+  },
+  "ai-service-remedy-sequence": {
+    "check": "Describe the insert as the current offer. Mention full replacement only if the insert fails, and ask for the result before advancing.",
+    "gap": "The planned sequence does not confirm that either remedy has been delivered."
+  },
+  "ai-service-promise-strength": {
+    "check": "Promise the day 3 update. Describe days 4 through 6 as the estimated readiness window and leave delivery unconfirmed.",
+    "gap": "Readiness and delivery may occur on different days."
+  },
+  "ai-service-diagnostic-fork": {
+    "check": "Ask whether the audio track is absent or present but muted. In the first case request a replacement recording. In the second offer the playback tip. If neither fits, keep the diagnosis open.",
+    "gap": "The answer selects a remedy path without confirming fulfillment."
+  },
+  "ai-service-outcome-wording": {
+    "check": "Keep a readable script before rehearsal as the goal. List both large print and clear digital delivery as permitted methods. Do not narrow the request to one format.",
+    "gap": "A permitted method may still be unavailable before rehearsal."
+  },
+  "ai-service-quantity-correction": {
+    "check": "Only A and C are corrected. Retain B and D for follow-up. One repeated confirmation and one failed replacement explain the overcount.",
+    "gap": "A successful correction for one unit cannot settle a different unit."
+  },
+  "ai-service-followup-scope": {
+    "check": "Ask which binding is intended, spiral or stitched. Retain A5 and remove color because it is outside the stated requirements.",
+    "gap": "Clarifying the conflict does not establish that the selected binding is available."
+  },
+  "ai-service-missing-enclosure": {
+    "check": "Keep timetable 2. Replace map 3 with map 4 and remove the seating chart. Hold the draft until the current map is available.",
+    "gap": "A correct enclosure list does not confirm that the files are readable."
+  },
+  "ai-service-context-pruning": {
+    "check": "Keep the program delay, replacement preparation and noon update. Leave the shift trade in the internal note.",
+    "gap": "Removing internal detail must not hide a material change in the service impact."
+  },
+  "ai-service-correction-reach": {
+    "check": "List Reed for another delivery review and Clay for its first correction. Exclude Pine and Oak for different reasons. Two groups still need the corrected day.",
+    "gap": "A delivery record does not prove the correction was understood."
+  },
+  "ai-service-retry-conditions": {
+    "check": "Compare matte and gloss using the same edition, such as edition 2 on both. The current pair changes stock and edition together.",
+    "gap": "A controlled pair describes these samples and cannot rule out variation across print runs."
+  },
+  "ai-service-symptom-minimum": {
+    "check": "Use fold then insert. This tested pair still fails without wrapping. No single action was checked alone, so a globally minimal cause remains unknown.",
+    "gap": "An omission trial may change interactions between the retained actions."
+  },
+  "ai-service-temporary-cap": {
+    "check": "Days 3 and 5 consume the two uses. Day 7 needs a new decision even though the date is still valid.",
+    "gap": "A review point does not imply the substitute will be renewed."
+  },
+  "ai-service-restoration-check": {
+    "check": "Report successful cover printing and continuing insert failure. Hold the local all-clear until a fresh insert test passes.",
+    "gap": "Local test results cannot determine the condition of other rooms."
+  },
+  "ai-service-issue-recurrence": {
+    "check": "No. Gaps are 6, 5, 10, 4 and 15 minutes. The groups start at 0, 21 and 40. Minute 11 belongs with 6. Only three incidents count, so keep monitoring.",
+    "gap": "Time clusters under this desk rule cannot establish a common cause."
+  },
+  "ai-service-outcome-sampling": {
+    "check": "Use A and B. Their service and unresolved outcome match while next-step wording differs. C would change the need for further action.",
+    "gap": "One coaching pair cannot estimate the prevalence of the defect."
+  },
+  "ai-project-vertical-slice": {
+    "check": "Choose poem reading and counting for four points. Essay completion needs five. Reading both files leaves no supported counting path.",
+    "gap": "A complete task in one format gives no evidence about other formats."
+  },
+  "ai-project-feature-synergy": {
+    "check": "Select S and T. The pair earns 11 against 9 for G. Neither member alone earns the bonus and G cannot fit beside either.",
+    "gap": "The ranking depends on the supplied usefulness estimates."
+  },
+  "ai-project-enabler-closure": {
+    "check": "Yes, exactly. Include sorting, grouping, one index and one parser for eight. The draft omits three points and charging the shared chain twice would produce eleven.",
+    "gap": "The calculation assumes the same implementation of each enabler serves both capabilities."
+  },
+  "ai-project-scope-turnover": {
+    "check": "Yes. F and G enter while B and C leave. Gross turnover is four of five or 80% despite zero net growth.",
+    "gap": "Snapshots cannot reveal items added and withdrawn between snapshots."
+  },
+  "ai-project-goal-credit": {
+    "check": "Report two of four original items, A and B. C remains open, D was dropped and E is accepted additional work. Current scope completion is separately three of four.",
+    "gap": "A fixed baseline does not assess whether changing the scope was sensible."
+  },
+  "ai-project-overlap-benefit": {
+    "check": "Choose Y for E and F. X adds only D even though its full list is longer. With Y the product supports five distinct tasks.",
+    "gap": "Task counts assign the same importance to each capability."
+  },
+  "ai-project-priority-dominance": {
+    "check": "Remove A because B adds sort at the same effort. B and C survive. Choosing between them requires a tradeoff between effort and capability.",
+    "gap": "Dominance cannot choose a single winner among incomparable alternatives."
+  },
+  "ai-project-uncertain-choice": {
+    "check": "Pattern maxima are 10 and 9. Worst gaps are 7 for A, 3 for B and 7 for C. Select B.",
+    "gap": "The result applies only to the listed patterns and scoring scale."
+  },
+  "ai-project-revision-retest": {
+    "check": "Retest sorting on revision 2. Keep its completeness pass and mark sorting untested until checked. The insertion could have changed row order. A missing result is not a failed test.",
+    "gap": "A pass on this revision covers only the declared report and checks."
+  },
+  "ai-project-choice-semantics": {
+    "check": "Only selecting both changes from forbidden to allowed. Require either compact or full, never both and never neither.",
+    "gap": "The comparison covers the two named modes only."
+  },
+  "ai-project-conditional-commitment": {
+    "check": "Remove it. At eleven pages the index is required. At ten the brief leaves the choice open. An optional index on ten pages would satisfy the original clause.",
+    "gap": "Silence in this brief cannot resolve rules in other documents."
+  },
+  "ai-project-minimal-conflict": {
+    "check": "All three together form the minimal conflict. Drop the first to use B, the second to use A, or the last to use both. No pair conflicts alone.",
+    "gap": "This witness need not identify the only conflict in a larger brief."
+  },
+  "ai-project-change-substitution": {
+    "check": "Keep B and E. A became C, the withdrawn D proposal had no effect and E then replaced C.",
+    "gap": "The effective scope says nothing about work already performed on earlier versions."
+  },
+  "ai-project-trace-orphans": {
+    "check": "R2 lacks a completed check for D2. D3 has evidence but no approved requirement. Only R1 has a complete chain.",
+    "gap": "Trace completeness cannot establish whether the checks are sufficiently demanding."
+  },
+  "ai-project-time-quantifier": {
+    "check": "Defer the verdict. The mean is exactly four and passes, but seven violates an every-task ceiling. Ask the project owner to specify the intended test.",
+    "gap": "Clarifying the aggregation does not fix the representativeness of the sample."
+  },
+  "ai-project-decision-value": {
+    "check": "Choose the effort investigation. Five selects A and eight selects B. Label length leaves the choice unresolved.",
+    "gap": "A decision-changing investigation can still be difficult or inconclusive."
+  },
+  "ai-project-critical-path-switch": {
+    "check": "The original takes 12 days. Reducing the first stream makes the second control at 8, yielding 11. Shortening the shared finish gives 10 and wins.",
+    "gap": "The result assumes durations can be reduced without changing dependencies."
+  },
+  "ai-project-finish-lag": {
+    "check": "Editing must finish from 14 through 15 inclusive. Start from hour 10 through 11. Starting at 12 would finish at 16, one hour late.",
+    "gap": "The calculation allows overlap only because the brief explicitly permits it."
+  },
+  "ai-project-reverse-milestones": {
+    "check": "Review at 28 leaves only two hours. Choose 22, so freeze by 17. A freeze at 20 misses that slot and finishes no earlier than 32.",
+    "gap": "An available slot on paper does not reserve it."
+  },
+  "ai-project-shared-delay": {
+    "check": "A finishes at 17 and B at 15. The project slips five hours from 12 to 17. The shared pause contributes three elapsed hours only once.",
+    "gap": "The result assumes the local interruption does not overlap the shared pause."
+  },
+  "ai-project-handoff-batching": {
+    "check": "Separate reviews occupy hours 3 to 5, 6 to 8 and 9 to 11. One combined review lasts from 9 to 13. Use separate handoffs to finish two hours earlier.",
+    "gap": "The comparison assumes every draft can be reviewed independently."
+  },
+  "ai-project-counting-split": {
+    "check": "Two of three. The three P children together satisfy one commitment, Q supplies the second and R is still open.",
+    "gap": "Item counts ignore differences in effort among commitments."
+  },
+  "ai-project-reopen-ledger": {
+    "check": "Three closure events include two first closures and one repeat closure of A. Only A ends done. B needs further work.",
+    "gap": "The event history does not identify why work was reopened."
+  },
+  "ai-project-blocked-aging": {
+    "check": "Escalate B at five days. A's current episode is only two days old despite eight earlier blocked days.",
+    "gap": "An older unresolved block may have less impact than a newer one."
+  },
+  "ai-project-work-entry-limit": {
+    "check": "No. Drafting has a local slot but all four overall places are used. Completing the review and moving its item out of active work would allow one start.",
+    "gap": "A permitted start says nothing about which item has priority."
+  },
+  "ai-project-effort-scale-break": {
+    "check": "Convert 18 to 36 new points. The normalized mean is 33. Raw point growth therefore cannot support a claim of higher throughput.",
+    "gap": "A single reference works only under the stipulated uniform scaling."
+  },
+  "ai-project-throughput-scenarios": {
+    "check": "At two iterations cumulative totals are 9, 10 and 9, so only one qualifies. At three they are 11, 11 and 12. Choose three iterations.",
+    "gap": "Three examples illustrate a planning rule and cannot establish a delivery probability."
+  },
+  "ai-project-estimate-weights": {
+    "check": "Use six days. The weighted numerator is 2 plus 20 plus 14, or 36, and the weights sum to six. Seven comes from weighting the three estimates equally.",
+    "gap": "This convention gives a planning estimate without a confidence guarantee."
+  },
+  "ai-project-contingency-credit": {
+    "check": "Base effort is eleven hours. Three reserve hours are included, so add one to reach fifteen. The AI total of eighteen would contain seven hours of reserve.",
+    "gap": "An allowance is countable only if it covers the same stated uncertainty pool."
+  },
+  "ai-project-deferred-validation": {
+    "check": "A still passes. B fails the new condition on recorded evidence. Only C needs a new observation because an old pass allows anything from zero through five errors.",
+    "gap": "Reclassification assumes the measurements and underlying deliverables remain unchanged."
+  },
+  "ai-project-action-closure": {
+    "check": "Mark the fix complete and the outcome pending. One of two required catalogs has been observed. Inspect the next catalog for all five sections before closing.",
+    "gap": "Observing both results would cover the stated window only."
+  },
+  "ai-project-lessons-portability": {
+    "check": "Recommend parallel review only for P. Q first needs a stable glossary and R requires a review order that respects its section dependencies.",
+    "gap": "Matching the prerequisites does not guarantee the earlier time saving will recur."
+  }
+}

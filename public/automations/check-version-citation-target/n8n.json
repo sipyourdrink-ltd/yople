@@ -1,0 +1,118 @@
+{
+  "id": "8fa80f2069938e76",
+  "name": "Yople | Match manuscript citations to exact run versions",
+  "active": false,
+  "nodes": [
+    {
+      "id": "a2e70be7-3fff-5753-9661-b6f9b82452ab",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "c50d8849-c099-5413-aa05-2643d151b12a",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"runs\":[{\"id\":\"R1\",\"version\":\"package@2.4.1\"}],\"citations\":[{\"artifact\":\"Fig-2a\",\"run\":\"R1\",\"version\":\"package@2.4.1\"}]}},{\"json\":{\"runs\":[{\"id\":\"R1\",\"version\":\"package@2.4.1\"}],\"citations\":[{\"artifact\":\"Fig-2a\",\"run\":\"R1\",\"version\":\"package@2.4.0\"}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "366d29ee-abc1-554a-848c-517a30db7dff",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "e82b2d87-8354-54e2-9904-8017831c8dfe",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst text = v => typeof v === \"string\" && v.trim();\nconst rows = v => Array.isArray(v) && v.length && v.length <= 10000;\nif (!rows(x?.runs) || !rows(x.citations)) throw Error(\"Run and citation manifests required\");\nconst runs = new Map(), used = new Set(), expected = [], issues = [];\nfor (const run of x.runs) {\n  if (!run || ![run.id, run.version].every(text) || runs.has(run.id)) throw Error(\"Invalid or duplicated run identity\");\n  runs.set(run.id, run.version);\n}\nfor (const cite of x.citations) {\n  if (!cite || ![cite.artifact, cite.run, cite.version].every(text) || used.has(cite.artifact)) throw Error(\"Invalid or duplicated artifact citation\");\n  used.add(cite.artifact);\n  const version = runs.get(cite.run);\n  if (!version) issues.push({ artifact: cite.artifact, run: cite.run, reason: \"Run absent from manifest\" });\n  else {\n    expected.push({ artifact: cite.artifact, run: cite.run, version });\n    if (version !== cite.version) issues.push({ artifact: cite.artifact, found: cite.version, expected: version });\n  }\n}\nreturn { route: issues.length ? \"hold\" : \"review\", details: { expected, issues } };\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-version-citation-target\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-version-citation-target\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "8da09f1a-9857-54ac-b4ff-db904a7ac7aa",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Match manuscript citations to exact run versions\nAn author supplies the run manifests and the manuscript's proposed citations for one software component.\n\n**Input.** runs is a nonempty array up to 10000 {id,version} rows, one unique run ID per immutable canonical version locator. citations is a nonempty array up to 10000 {artifact,run,version} rows, one artifact ID per panel or table and one expected software locator per row. Tags must be pinned upstream.\n\n**Output.** Returns expected targets per artifact and any missing run or mismatched citation. Hold unresolved targets before editorial signoff.\n\n**Human decision.** The manuscript author verifies that each figure was produced by the referenced run and confirms the pinned locator and citation wording.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "6f0e4167-bba3-557a-8d32-8cb5d0fa381c",
+  "tags": []
+}

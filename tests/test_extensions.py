@@ -25,12 +25,12 @@ class ExtensionTests(unittest.TestCase):
         community_keys = read(ROOT / "community/keys.json")
         community = [dict(row, answer=community_keys[row["id"]]) for row in read(ROOT / "data/community.json")]
         additions = []
-        for group in ("governance", "applied", "fieldguide"):
+        for group in ("governance", "applied", "fieldguide", "studio", "workshop", "longform"):
             group_keys = read(ROOT / group / "keys.json")
             additions.extend(dict(r, answer=group_keys[r["id"]]) for r in read(ROOT / f"data/{group}.json"))
         for kind in ("workflows", "answers"):
             current = {r["id"]: r for r in index[kind]}
-            self.assertEqual(len(current), 1009)
+            self.assertEqual(len(current), 1375)
             for row in old[kind]:
                 self.assertEqual(row, current.pop(row["id"]))
             self.assertEqual(set(current), {p["id"] for p in pilots + practice + fieldwork + teamwork + atlas + community + additions})
@@ -45,7 +45,7 @@ class ExtensionTests(unittest.TestCase):
     def test_practice_sources_and_examples(self):
         index = read(DIST / "index.json")
         self.assertEqual(index["extensions"], read(DIST / "departments.json")["extensions"])
-        self.assertEqual([url.rsplit("/", 1)[1] for url in index["extensions"]], ["pilot.md", "practice.md", "fieldwork.md", "teamwork.md", "atlas.md", "community.md", "governance.md", "applied.md", "fieldguide.md"])
+        self.assertEqual([url.rsplit("/", 1)[1] for url in index["extensions"]], ["pilot.md", "practice.md", "fieldwork.md", "teamwork.md", "atlas.md", "community.md", "governance.md", "applied.md", "fieldguide.md", "studio.md", "workshop.md", "longform.md"])
         earlier = {r["id"] for r in read(ROOT / "data/index.json")["workflows"]}
         earlier.update(r["id"] for r in read(ROOT / "data/pilot.json"))
         inputs = read(DIST / "practice/inputs.json")
@@ -63,7 +63,7 @@ class ExtensionTests(unittest.TestCase):
 
     def test_machine_catalog(self):
         rows = read(DIST / "library.json")["records"]
-        self.assertEqual(len(rows), 1099)
+        self.assertEqual(len(rows), 1465)
         self.assertEqual(len({r["url"] for r in rows}), len(rows))
         self.assertEqual(len({r["path"] for r in rows}), len(rows))
         for row in rows:

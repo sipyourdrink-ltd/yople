@@ -1,0 +1,118 @@
+{
+  "id": "d3bdcb131ff5e18a",
+  "name": "Yople | Locate overlapping recorded break minutes",
+  "active": false,
+  "nodes": [
+    {
+      "id": "d578a1b6-78a4-5119-bee2-f384e3e618d9",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "d87ea0ea-e103-57f8-8a06-d81aaeafd6ae",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"durationMinutes\":180,\"excludedGaps\":[{\"start\":60,\"end\":90}],\"separateBreaks\":[{\"start\":90,\"end\":100}]}},{\"json\":{\"durationMinutes\":180,\"excludedGaps\":[{\"start\":60,\"end\":90},{\"start\":110,\"end\":130}],\"separateBreaks\":[{\"start\":75,\"end\":100},{\"start\":80,\"end\":115}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "5dd85ce1-96b6-5559-9537-9b9a9f30ea4a",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "3d92467d-b440-5d11-8d17-52a4e69f6c24",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nif (!x || !Number.isSafeInteger(x.durationMinutes) || x.durationMinutes < 1 ||\n    x.durationMinutes > 10080) throw new Error(\"Invalid shift duration\");\nconst mask = intervals => {\n    if (!Array.isArray(intervals) || intervals.length > 10000) throw new Error(\"Invalid break list\");\n    const delta = Array(x.durationMinutes + 1).fill(0);\n    for (const row of intervals) {\n        if (!row || !Number.isSafeInteger(row.start) || !Number.isSafeInteger(row.end) ||\n            row.start < 0 || row.start >= row.end || row.end > x.durationMinutes) throw new Error(\"Invalid break interval\");\n        delta[row.start]++;\n        delta[row.end]--;\n    }\n    let active = 0;\n    return delta.map(change => (active += change) > 0);\n};\nconst excluded = mask(x.excludedGaps);\nconst separate = mask(x.separateBreaks);\nconst overlaps = [];\nlet start = null;\nlet overlapMinutes = 0;\nfor (let m = 0; m <= x.durationMinutes; m++) {\n    if (excluded[m] && separate[m]) {\n        if (start === null) start = m;\n    } else if (start !== null) {\n        overlaps.push({start, end: m});\n        overlapMinutes += m - start;\n        start = null;\n    }\n}\nreturn {route: overlapMinutes ? \"hold\" : \"review\", details: {overlaps, overlapMinutes}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-verify-split-shift-break-deductions\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-verify-split-shift-break-deductions\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "3a3b3845-e56e-565b-baec-c44ab24a536b",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Locate overlapping recorded break minutes\nA supervisor supplies already-excluded break gaps and separately recorded break intervals on a verified elapsed-time grid for one anonymous shift.\n\n**Input.** durationMinutes is a positive safe integer at most 10080. excludedGaps and separateBreaks are lists of {start, end} using half-open integer minute offsets from the same shift start and lying inside the shift. excludedGaps contains only intervals verified already outside the recorded worked-time base. separateBreaks contains confirmed separate break records.\n\n**Output.** Overlapping time ranges in minutes and their total, counted once even if source records overlap inside a list. Hold means at least one minute appears in both lists. No payroll calculation is performed.\n\n**Human decision.** The timesheet supervisor verifies the worked-time base and each claimed interval before deciding how to correct the records.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "6c4fcf93-430a-5ab4-914b-0a76023a0771",
+  "tags": []
+}

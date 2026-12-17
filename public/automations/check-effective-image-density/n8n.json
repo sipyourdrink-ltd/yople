@@ -1,0 +1,118 @@
+{
+  "id": "9ce28c3c58970148",
+  "name": "Yople | Calculate effective print resolution",
+  "active": false,
+  "nodes": [
+    {
+      "id": "4c74fb67-7238-5e56-9748-7eb21bb82597",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "98059331-e04a-537c-8f0e-a27bcf0258ff",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"floorPpi\":300,\"placements\":[{\"id\":\"panel-A\",\"sourceWidthPx\":1600,\"sourceHeightPx\":1200,\"leftPx\":200,\"topPx\":150,\"rightPx\":1400,\"bottomPx\":1050,\"placedAcrossUm\":101600,\"placedDownUm\":76200}]}},{\"json\":{\"floorPpi\":300,\"placements\":[{\"id\":\"panel-A\",\"sourceWidthPx\":1600,\"sourceHeightPx\":1200,\"leftPx\":200,\"topPx\":150,\"rightPx\":1400,\"bottomPx\":1050,\"placedAcrossUm\":127000,\"placedDownUm\":76200}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "e8402eeb-aec7-5db6-a6c9-d67115ceb2f1",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "4eaee494-0267-5026-a767-b3cb95a314ed",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst int=n=>Number.isSafeInteger(n)&&n>=0&&n<=1e9;\nif (!x || !int(x.floorPpi) || !x.floorPpi || x.floorPpi>10000 || !Array.isArray(x.placements) || !x.placements.length) throw Error(\"Invalid proof packet\");\nconst seen=new Set(), rows=[], issues=[];\nfor (const p of x.placements) {\n  if (!p || typeof p.id!==\"string\" || !p.id.trim() || seen.has(p.id) ||\n      ![p.sourceWidthPx,p.sourceHeightPx,p.leftPx,p.topPx,p.rightPx,p.bottomPx,p.placedAcrossUm,p.placedDownUm].every(int) ||\n      !p.sourceWidthPx || !p.sourceHeightPx || !p.placedAcrossUm || !p.placedDownUm) throw Error(\"Invalid placement\");\n  seen.add(p.id);\n  const w=p.rightPx-p.leftPx,h=p.bottomPx-p.topPx;\n  if (w<=0 || h<=0 || p.rightPx>p.sourceWidthPx || p.bottomPx>p.sourceHeightPx) {issues.push({id:p.id,reason:\"crop outside source image\"});continue;}\n  const acrossPpi=w*25400/p.placedAcrossUm,downPpi=h*25400/p.placedDownUm;\n  rows.push({id:p.id,retainedWidthPx:w,retainedHeightPx:h,acrossPpi,downPpi,minimumPpi:Math.min(acrossPpi,downPpi)});\n  if (w*25400<x.floorPpi*p.placedAcrossUm || h*25400<x.floorPpi*p.placedDownUm) issues.push({id:p.id,reason:\"density below print floor\"});\n}\nreturn {route:issues.length?\"hold\":\"review\",details:{floorPpi:x.floorPpi,rows,issues}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-effective-image-density\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-effective-image-density\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "6e849e4e-ce4f-5011-ac20-b65b6a8d067e",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Calculate effective print resolution\nOne print-proof export supplies cropped pixel dimensions and physical placement size for each raster asset.\n\n**Input.** floorPpi is a positive whole printer minimum. placements is a nonempty array of unique {id,sourceWidthPx,sourceHeightPx,leftPx,topPx,rightPx,bottomPx,placedAcrossUm,placedDownUm}. Crop bounds are half-open integer pixel coordinates, and final placed widths and heights are positive integer micrometres. Axes correspond to retained source pixels after orientation is resolved.\n\n**Output.** Post-crop PPI on both axes, lowest PPI and any mismatch or crop outside original bounds. Hold if any supported placement falls below the printer's floor or the crop cannot be physically resolved.\n\n**Human decision.** The prepress reviewer checks the crop coordinates, alignment of image axes and final physical placement against the printed job ticket.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "bc67b9c4-c884-5f81-8c29-c7d40d7ba9c5",
+  "tags": []
+}

@@ -14,6 +14,24 @@ const keys = rows => rows.map(row => row.kind + "/" + row.id);
 const seed = "seed-to-news-draft";
 const backup = "alternate-source-readiness";
 const examples = [
+  ["invented causes", "ai-lesson-evidence-studio"],
+  ["paper festival", "ai-paper-festival-circuit"],
+  ["AI editorial mandate", "ai-delegated-edition-partition"],
+  ["AI event detector", "ai-event-detector-matching"],
+  ["folded sheet", "ai-folded-issue-production"],
+  ["changing handbook", "ai-reference-desk-reconstruction"],
+  ["ranked choice", "ai-panel-transfer-round"],
+  ["envy-free split", "ai-allocation-own-valuation"],
+  ["balance a pickup", "ai-notation-pickup-pair"],
+  ["animation keys", "ai-motion-key-intervals"],
+  ["AI taxonomy", "ai-class-instance-level"],
+  ["simulated instant", "ai-sim-release-tie"],
+  ["changing toolbar", "ai-toolbar-entry-anchor"],
+  ["bubbles by area", "ai-chart-bubble-area"],
+  ["reversed coordinate", "ai-map-axis-order"],
+  ["loose components", "ai-museum-object-level"],
+  ["separate incidents", "ai-service-incident-threading"],
+  ["first increment", "ai-project-vertical-slice"],
   ["rate calculation", "ai-sheet-fill-anchors"],
   ["shifted argument", "ai-positional-slot-insertion"],
   ["menu letters", "ai-locale-menu-mnemonics"],
@@ -155,4 +173,14 @@ test("A shorter label completion wins a prefix tie before alphabetical ID order"
   ]);
   assert.deepEqual(ids(find("back").rows), ["z", "a"]);
   assert.deepEqual(ids(find("backp").rows), ["a"]);
+});
+
+test("A type query favors the requested kind without hiding title hits or overriding a filter", () => {
+  const chooser = {id:"virtual-list", title:"Virtual list position", kind:"workflow"};
+  const studio = {id:"rose-studio", title:"Rose studio", kind:"company"};
+  const find = createSearch([chooser, studio]);
+  assert.deepEqual(find("virtual companies").rows, [studio, chooser]);
+  assert.deepEqual(find("companies", workflow).rows, [chooser]);
+  assert.deepEqual(find("virtual-list").rows, [chooser]);
+  assert.deepEqual(find("virtual position").rows, [chooser]);
 });

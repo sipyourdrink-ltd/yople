@@ -1,0 +1,118 @@
+{
+  "id": "829e51ce6f389980",
+  "name": "Yople | Balance book-drop dispositions",
+  "active": false,
+  "nodes": [
+    {
+      "id": "006989cf-c66f-50f4-8711-b65df4e0a355",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "ae356ffc-1174-5a5a-b1e9-7e9299ccab24",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"batch\":\"BR2-118\",\"unit\":\"piece\",\"intake\":37,\"shelf\":23,\"pickup\":5,\"transit\":6,\"desk\":3}},{\"json\":{\"batch\":\"BR2-119\",\"unit\":\"piece\",\"intake\":37,\"shelf\":23,\"pickup\":5,\"transit\":6,\"desk\":0}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "d722d773-4003-54c7-b4aa-3aaca512c707",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "8893a9a8-bc06-579d-aab5-79798a3bc891",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nif (!x || typeof x.batch !== \"string\" || !x.batch.trim() || ![\"piece\", \"bundle\"].includes(x.unit)) throw new Error(\"Invalid tally identity or unit\");\nconst counts = [x.intake, x.shelf, x.pickup, x.transit, x.desk];\nif (!counts.every(value => Number.isSafeInteger(value) && value >= 0)) throw new Error(\"Invalid tally count\");\nconst accounted = x.shelf + x.pickup + x.transit + x.desk;\nif (!Number.isSafeInteger(accounted)) throw new Error(\"Tally exceeds integer range\");\nconst difference = x.intake - accounted;\nreturn {route: difference === 0 ? \"review\" : \"hold\", details: {batch: x.batch, unit: x.unit, accounted, difference}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"returns\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"returns\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "0f23aec3-0b1c-544c-acef-9f85bc89e7b0",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Balance book-drop dispositions\nA branch submits a signed intake tally and its closing disposition counts as one batch object.\n\n**Input.** batch is a nonempty intake reference. unit is piece or bundle and applies to all counts. intake, shelf, pickup, transit and desk are nonnegative safe integer counts. Each disposition count is mutually exclusive and desk includes damaged or unmatched units.\n\n**Output.** Accounted units and signed difference in the declared unit. A nonzero balance is held for the librarian.\n\n**Human decision.** Librarian verifies bins and remote receipt\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "90afa0e0-3f5e-5358-a6e0-9ef8f2949ddb",
+  "tags": []
+}

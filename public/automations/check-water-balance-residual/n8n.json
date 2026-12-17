@@ -1,0 +1,118 @@
+{
+  "id": "25a06c815b30112a",
+  "name": "Yople | Reconcile water volumes after a duplicate correction",
+  "active": false,
+  "nodes": [
+    {
+      "id": "fee98496-0774-54cc-b435-8674737c7a6b",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "7e734ff7-40ed-5509-be0c-faad34fb6848",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"inflow\":{\"boundary\":\"zone-east\",\"start\":29082240,\"end\":29083680,\"unit\":\"L\",\"litres\":100000},\"recordedUse\":{\"boundary\":\"zone-east\",\"start\":29082240,\"end\":29083680,\"unit\":\"L\",\"litres\":94000},\"otherUse\":{\"boundary\":\"zone-east\",\"start\":29082240,\"end\":29083680,\"unit\":\"L\",\"litres\":4000},\"storageChange\":{\"boundary\":\"zone-east\",\"start\":29082240,\"end\":29083680,\"unit\":\"L\",\"litres\":1500},\"duplicate\":{\"boundary\":\"zone-east\",\"start\":29082240,\"end\":29083680,\"unit\":\"L\",\"litres\":400},\"toleranceLitres\":1000}},{\"json\":{\"inflow\":{\"boundary\":\"zone-east\",\"start\":29082240,\"end\":29083680,\"unit\":\"L\",\"litres\":100000},\"recordedUse\":{\"boundary\":\"zone-east\",\"start\":29082240,\"end\":29083680,\"unit\":\"L\",\"litres\":94000},\"otherUse\":{\"boundary\":\"zone-east\",\"start\":29082240,\"end\":29083680,\"unit\":\"L\",\"litres\":4000},\"storageChange\":{\"boundary\":\"zone-east\",\"start\":29082240,\"end\":29083680,\"unit\":\"L\",\"litres\":1500},\"duplicate\":{\"boundary\":\"zone-east\",\"start\":29082240,\"end\":29083680,\"unit\":\"L\",\"litres\":2500},\"toleranceLitres\":1000}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "4e857ceb-fbd4-5c9c-8ed2-ef769e449538",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "7a2d5876-80a4-505f-882c-f4aa82ebc309",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst integer=Number.isSafeInteger;\nconst text=v=>typeof v===\"string\" && v.trim().length>0;\nif (!x || !integer(x.toleranceLitres) || x.toleranceLitres<0) throw Error(\"A nonnegative whole-litre tolerance is required\");\nconst fields=[\"inflow\",\"recordedUse\",\"otherUse\",\"storageChange\",\"duplicate\"];\nfor (const field of fields) {\n  const r=x[field];\n  if (!r || !text(r.boundary) || !text(r.unit) || !integer(r.start) || !integer(r.end) || r.end<=r.start || !integer(r.litres) || (field!==\"storageChange\" && r.litres<0)) throw Error(\"Invalid volume record: \"+field);\n}\nconst {inflow,recordedUse,otherUse,storageChange,duplicate,toleranceLitres}=x;\nconst mismatched=fields.filter(field=>{\n  const r=x[field];\n  return r.boundary!==inflow.boundary || r.start!==inflow.start || r.end!==inflow.end || r.unit!==\"L\";\n});\nif (mismatched.length) return {route:\"hold\",details:{reason:\"measurement basis mismatch\",mismatched}};\nif (duplicate.litres>recordedUse.litres) return {route:\"hold\",details:{reason:\"duplicate exceeds recorded use\",duplicateLitres:duplicate.litres,recordedUseLitres:recordedUse.litres}};\nconst available=inflow.litres-storageChange.litres-otherUse.litres;\nconst correctedUseLitres=recordedUse.litres-duplicate.litres;\nconst beforeResidualLitres=available-recordedUse.litres;\nconst afterResidualLitres=available-correctedUseLitres;\nif (![inflow.litres-storageChange.litres,available,beforeResidualLitres,afterResidualLitres].every(integer)) throw Error(\"Balance exceeds safe whole-litre range\");\nconst changeLitres=afterResidualLitres-beforeResidualLitres;\nconst overTolerance=Math.max(0,Math.abs(afterResidualLitres)-toleranceLitres);\nreturn {route:overTolerance ? \"hold\" : \"review\",details:{correctedUseLitres,beforeResidualLitres,afterResidualLitres,changeLitres,toleranceLitres,overTolerance}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-water-balance-residual\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-water-balance-residual\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "8b59ce55-f994-5574-a629-cd5fdb53595e",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Reconcile water volumes after a duplicate correction\nOne closed water balance interval receives frozen metered totals and a confirmed duplicate volume already included in recorded consumption.\n\n**Input.** inflow, recordedUse, otherUse, storageChange and duplicate are {boundary,start,end,unit,litres}; one shared hydraulic boundary, half-open absolute epoch-minute interval, unit L and safe integer litres are required. storageChange is ending minus starting stored litres and may be negative. otherUse excludes all recordedUse; duplicate is an approved amount already included in recordedUse; toleranceLitres is the nonnegative absolute residual allowance set from measurement evidence.\n\n**Output.** Corrected recorded consumption, signed before and after residuals and their signed change in litres. Hold on a mismatched measurement basis, a duplicate larger than recorded use or a corrected residual outside the supplied tolerance. Positive residual is unexplained volume within the supplied balance.\n\n**Human decision.** The water operations reviewer verifies common metering boundaries, signed storage change, the duplicate's original consumption record and the applicable measurement tolerance before interpreting the balance.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "94339287-769b-5846-afbc-5bf212931c69",
+  "tags": []
+}

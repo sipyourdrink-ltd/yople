@@ -1,0 +1,118 @@
+{
+  "id": "58ab0abd7b62f0eb",
+  "name": "Yople | Reconcile delivery totals and assign discrepancies",
+  "active": false,
+  "nodes": [
+    {
+      "id": "c554fd11-b117-54d6-93a0-7bf643921b45",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "534b829f-810d-517d-858e-1c38bd27c018",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"status\":\"DRAFT_READY_FOR_REVIEW\",\"delivery\":{\"supplier\":\"supplier-test\",\"delivery_ref\":\"delivery-test\",\"slip_ref\":\"slip-test\",\"po_id\":\"po-test\",\"po_revision\":\"r2\",\"ship_to\":\"dock-test\",\"counted_at\":\"2026-01-01T09:00:00+00:00\",\"clerk\":\"clerk-test\",\"buyer\":\"buyer-test\",\"reviewer\":\"reviewer-test\",\"due_date\":\"2026-01-02\"},\"lines\":[{\"line_id\":\"0001\",\"item_id\":\"part-test\",\"unit\":\"ea\",\"open_as_of\":\"2026-01-01T09:05:00+00:00\",\"open_evidence\":\"open-test\",\"slip_qty\":\"6\",\"count_qty\":\"6\",\"accept_qty\":\"6\",\"reject_qty\":\"0\",\"hold_qty\":\"0\",\"open_qty\":\"20\",\"count_minus_slip\":\"0\",\"remaining_if_approved\":\"14\",\"control_delta\":\"0\"}],\"observations\":[{\"count_id\":\"c1\",\"line_id\":\"0001\",\"item_id\":\"part-test\",\"qty\":\"6\",\"unit\":\"ea\",\"location\":\"bench-test\",\"condition\":\"ok\",\"disposition\":\"accept\",\"reason\":\"\",\"evidence\":\"count-test\",\"approval_ref\":\"\",\"lot\":\"\",\"serial\":\"\",\"base_qty\":\"6\",\"conversion_evidence\":\"same unit\",\"effective_disposition\":\"accept\"}],\"slip\":[{\"slip_line_id\":\"0001\",\"line_id\":\"0001\",\"item_id\":\"part-test\",\"qty\":\"1\",\"unit\":\"case\",\"base_qty\":\"6\",\"conversion_evidence\":\"conversion-test\"}],\"exceptions\":[],\"controls\":[{\"unit\":\"ea\",\"slip_qty\":\"6\",\"count_qty\":\"6\",\"accept_qty\":\"6\",\"reject_qty\":\"0\",\"hold_qty\":\"0\",\"open_qty\":\"20\",\"control_delta\":\"0\"}],\"unconverted\":[]}},{\"json\":{\"status\":\"REVIEW_REQUIRED\",\"delivery\":{\"supplier\":\"supplier-test\",\"delivery_ref\":\"delivery-test\",\"slip_ref\":\"slip-test\",\"po_id\":\"po-test\",\"po_revision\":\"r2\",\"ship_to\":\"dock-test\",\"counted_at\":\"2026-01-01T09:00:00+00:00\",\"clerk\":\"clerk-test\",\"buyer\":\"buyer-test\",\"reviewer\":\"reviewer-test\",\"due_date\":\"2026-01-02\"},\"lines\":[{\"line_id\":\"0001\",\"item_id\":\"part-test\",\"unit\":\"ea\",\"open_as_of\":\"2026-01-01T09:05:00+00:00\",\"open_evidence\":\"open-test\",\"slip_qty\":\"6\",\"count_qty\":\"6\",\"accept_qty\":\"0\",\"reject_qty\":\"2\",\"hold_qty\":\"4\",\"open_qty\":\"20\",\"count_minus_slip\":\"0\",\"remaining_if_approved\":\"20\",\"control_delta\":\"0\"}],\"observations\":[{\"count_id\":\"c1\",\"line_id\":\"0001\",\"item_id\":\"part-test\",\"qty\":\"4\",\"unit\":\"ea\",\"location\":\"bench-test\",\"condition\":\"ok\",\"disposition\":\"accept\",\"reason\":\"\",\"evidence\":\"count-test\",\"approval_ref\":\"\",\"lot\":\"\",\"serial\":\"\",\"base_qty\":\"4\",\"conversion_evidence\":\"same unit\",\"effective_disposition\":\"hold\"},{\"count_id\":\"c2\",\"line_id\":\"0001\",\"item_id\":\"part-test\",\"qty\":\"2\",\"unit\":\"ea\",\"location\":\"bench-test\",\"condition\":\"damaged\",\"disposition\":\"reject\",\"reason\":\"broken seal\",\"evidence\":\"count-test\",\"approval_ref\":\"inspection-test\",\"lot\":\"\",\"serial\":\"\",\"base_qty\":\"2\",\"conversion_evidence\":\"same unit\",\"effective_disposition\":\"reject\"}],\"slip\":[{\"slip_line_id\":\"0001\",\"line_id\":\"0001\",\"item_id\":\"part-test\",\"qty\":\"1\",\"unit\":\"case\",\"base_qty\":\"6\",\"conversion_evidence\":\"conversion-test\"}],\"exceptions\":[{\"code\":\"prior_delivery\",\"reference\":\"delivery-test\",\"owner\":\"buyer-test\",\"due_date\":\"2026-01-02\",\"reason\":\"Supplier and delivery reference already appear in receiving history.\",\"evidence\":\"prior-test\"},{\"code\":\"condition\",\"reference\":\"c2\",\"owner\":\"reviewer-test\",\"due_date\":\"2026-01-02\",\"reason\":\"Physical condition is damaged.\",\"evidence\":\"count-test\"},{\"code\":\"disposition\",\"reference\":\"c2\",\"owner\":\"reviewer-test\",\"due_date\":\"2026-01-02\",\"reason\":\"broken seal\",\"evidence\":\"count-test\"}],\"controls\":[{\"unit\":\"ea\",\"slip_qty\":\"6\",\"count_qty\":\"6\",\"accept_qty\":\"0\",\"reject_qty\":\"2\",\"hold_qty\":\"4\",\"open_qty\":\"20\",\"control_delta\":\"0\"}],\"unconverted\":[]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "9e537987-e7e9-5e1e-9950-13be0b96f3e7",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "c9cc43d1-967e-5ec7-99e3-c805f511e75b",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst text=v=>typeof v==='string'&&v.trim().length>0;\nconst d=x.delivery;\nif(!d||![d.delivery_ref,d.po_id,d.po_revision,d.supplier,d.reviewer,d.ship_to].every(text))throw Error('Delivery header or reviewer missing');\nfor(const k of ['lines','exceptions','controls','unconverted','observations','slip'])if(!Array.isArray(x[k]))throw Error('Missing table: '+k);\nif(!x.lines.length||!x.observations.length||!x.controls.length)throw Error('Incomplete report');\nconst issues=new Set(),seen=new Set();\nif(x.status!=='DRAFT_READY_FOR_REVIEW')issues.add('source_requires_review');\nif(x.unconverted.length)issues.add('unconverted_amounts');\nconst keys=['count_qty','slip_qty','accept_qty','reject_qty','hold_qty','open_qty'];\nfunction amount(v){\n if(typeof v!=='string'||!/^\\d{1,16}(\\.\\d{1,10})?$/.test(v))throw Error('Expected unsigned decimal quantity');\n const [a,b='']=v.split('.');return BigInt(a+b.padEnd(10,'0'));\n}\nconst totals=new Map();\nconst lines=x.lines.map(l=>{\n if(![l.line_id,l.item_id,l.unit,l.open_as_of,l.open_evidence].every(text)||seen.has(l.line_id))throw Error('Duplicate or incomplete purchase-order line');\n seen.add(l.line_id);const q=keys.map(k=>amount(l[k]));\n const [count,slip,accepted,rejected,pending,open]=q;\n const t=totals.get(l.unit)||keys.map(()=>0n);totals.set(l.unit,q.map((v,i)=>v+t[i]));\n if(count!==accepted+rejected+pending||amount(l.control_delta)!==0n)issues.add('line_balance');\n if(slip!==count)issues.add('slip_mismatch');\n if(count>open||accepted>open)issues.add('excess');\n if(rejected>0n||pending>0n)issues.add('segregate_and_review');\n if(accepted<=open&&amount(l.remaining_if_approved)!==open-accepted)issues.add('open_balance');\n return {line:l.line_id,item:l.item_id,unit:l.unit,observed:l.count_qty,proposed:l.accept_qty,held:l.hold_qty,rejected:l.reject_qty,remainingIfApproved:l.remaining_if_approved};\n});\nfor(const c of x.controls){\n const sum=totals.get(c.unit);\n if(!sum||keys.some((k,i)=>sum[i]!==amount(c[k]))||amount(c.control_delta)!==0n)issues.add('unit_totals');\n totals.delete(c.unit)\n}\nif(totals.size)issues.add('missing_unit_control');\nconst tasks=x.exceptions.map(i=>{\n if(![i.code,i.reference,i.owner,i.due_date].every(text))throw Error('Incomplete exception');\n issues.add(i.code);return {code:i.code,reference:i.reference,owner:i.owner,due:i.due_date}\n});\nreturn {route:issues.size?'hold':'review',details:{delivery:d.delivery_ref,order:d.po_id,revision:d.po_revision,reviewer:d.reviewer,lines,tasks,issues:[...issues],next:'Review only. Any later posting requires a separate authorized, atomic duplicate and current balance check.'}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"receive\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"receive\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "f9b003c1-d570-58e8-8b85-e97fc1771b4a",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Reconcile delivery totals and assign discrepancies\nA clerk provides one completed JSON report from the included local receipt reconciliation tool.\n\n**Input.** One report object with decimal-string quantities from reconcile.py. Use its JSON stdout for exit code 0 or 1 only. No ERP connection.\n\n**Output.** Recomputed line and unit totals, held and rejected quantities and exception owners. A person must verify stock and decide whether any posting is authorized.\n\n**Human decision.** Clerk counts and reviewer authorizes posting\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "7d9c2592-7d20-5077-bcc7-6913b426af2b",
+  "tags": []
+}

@@ -1,0 +1,118 @@
+{
+  "id": "1643adf491d2527a",
+  "name": "Yople | Reconcile units across substituted pick lines",
+  "active": false,
+  "nodes": [
+    {
+      "id": "1e0e8c7f-3227-50ad-8278-a731414b12e0",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "39260ddf-5d4e-50c5-aa46-0d28e4f97142",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"lines\":[{\"id\":\"L1\",\"item\":\"sleeve\",\"ordered\":12}],\"rules\":[{\"line\":\"L1\",\"item\":\"sleeve-pair\",\"lineUnitsPerUnit\":2}],\"entries\":[{\"id\":\"A\",\"line\":\"L1\",\"kind\":\"picked\",\"item\":\"sleeve-pair\",\"quantity\":5},{\"id\":\"B\",\"line\":\"L1\",\"kind\":\"backorder\",\"item\":\"sleeve\",\"quantity\":2}]}},{\"json\":{\"lines\":[{\"id\":\"L1\",\"item\":\"sleeve\",\"ordered\":12}],\"rules\":[{\"line\":\"L1\",\"item\":\"sleeve-pair\",\"lineUnitsPerUnit\":2}],\"entries\":[{\"id\":\"A\",\"line\":\"L1\",\"kind\":\"picked\",\"item\":\"unverified-sleeve\",\"quantity\":5},{\"id\":\"B\",\"line\":\"L1\",\"kind\":\"backorder\",\"item\":\"sleeve\",\"quantity\":2}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "fc3ac288-8467-52f3-9b06-57425c96af63",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "057e4478-74c1-5234-a302-b8aec4aeda6c",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nif (!x || !Array.isArray(x.lines) || !x.lines.length || !Array.isArray(x.rules) || !Array.isArray(x.entries)) throw Error(\"Lines, rules and allocations required\");\nconst id=v=>typeof v===\"string\" && v.trim().length>0;\nconst qty=v=>Number.isSafeInteger(v) && v>0;\nconst lines=new Map(), rules=new Map(), seen=new Set(), exceptions=[];\nfor (const l of x.lines) {\n  if (!l || !id(l.id) || !id(l.item) || !qty(l.ordered) || lines.has(l.id)) throw Error(\"Invalid order line\");\n  lines.set(l.id,{...l,picked:0,backorder:0,cancelled:0});\n}\nfor (const r of x.rules) {\n  if (!r || !lines.has(r.line) || !id(r.item) || !qty(r.lineUnitsPerUnit) || r.item===lines.get(r.line).item) throw Error(\"Invalid substitute rule\");\n  const key=JSON.stringify([r.line,r.item]);\n  if (rules.has(key)) throw Error(\"Repeated substitute rule\");\n  rules.set(key,r.lineUnitsPerUnit);\n}\nfor (const e of x.entries) {\n  if (!e || !id(e.id) || !id(e.line) || !id(e.item) || !qty(e.quantity) || ![\"picked\",\"backorder\",\"cancelled\"].includes(e.kind)) throw Error(\"Invalid allocation\");\n  const line=lines.get(e.line);\n  const duplicate=seen.has(e.id);\n  seen.add(e.id);\n  if (duplicate || !line) {\n    exceptions.push({id:e.id,reason:duplicate ? \"duplicate allocation\" : \"unknown line\"});\n    continue;\n  }\n  const factor=e.item===line.item ? 1 : e.kind===\"picked\" ? rules.get(JSON.stringify([e.line,e.item])) : undefined;\n  if (factor===undefined) {\n    exceptions.push({id:e.id,reason:\"no approved conversion or wrong disposition unit\"});\n    continue;\n  }\n  line[e.kind]+=e.quantity*factor;\n  if (!Number.isSafeInteger(line[e.kind])) throw Error(\"Allocation quantity overflow\");\n}\nconst totals=[...lines.values()].map(l=>{\n  const total=l.picked+l.backorder+l.cancelled;\n  if (!Number.isSafeInteger(total)) throw Error(\"Line quantity overflow\");\n  return {...l,shortBy:l.ordered-total};\n});\nreturn {route:exceptions.length || totals.some(l=>l.shortBy!==0) ? \"hold\" : \"review\",details:{totals,exceptions}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-reconcile-pick-substitutions-with-order-lines\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-reconcile-pick-substitutions-with-order-lines\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "7337193f-1038-5724-9d1a-0e6380eb8b59",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Reconcile units across substituted pick lines\nPacking receives a frozen order, its currently approved conversion rules and staged pick dispositions.\n\n**Input.** lines is a nonempty array of {id,item,ordered}; rules contains unique {line,item,lineUnitsPerUnit} for approved substitute SKUs and exact positive integer quantities; entries contains globally unique allocation id, line, kind (picked/backorder/cancelled), item and positive quantity. Non-pick dispositions use the original SKU in line units.\n\n**Output.** Totals per line in ordered units and unapproved, duplicate or unbalanced allocations. Hold if any line cannot be reconciled.\n\n**Human decision.** The warehouse lead verifies the substitute approval and conversion for each order line and compares the reported allocation IDs with the current packing sheet.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "bdb05933-a703-5151-8c16-c9bf725305da",
+  "tags": []
+}

@@ -1,0 +1,118 @@
+{
+  "id": "52c549d806a4b796",
+  "name": "Yople | Resolve documentation page rename chains",
+  "active": false,
+  "nodes": [
+    {
+      "id": "e6fc801a-8c0d-5701-a346-95462a5d5e5b",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "c712268a-17fe-502a-b847-8c78ec4fe0d7",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"active\":[\"returns-current\"],\"redirects\":[{\"from\":\"old-refund\",\"to\":\"refund-guide\"},{\"from\":\"refund-guide\",\"to\":\"returns-current\"}]}},{\"json\":{\"active\":[\"returns-current\"],\"redirects\":[{\"from\":\"old-refund\",\"to\":\"refund-guide\"},{\"from\":\"refund-guide\",\"to\":\"old-refund\"}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "fd731477-2dfa-54f3-9ebb-b5c94de27f94",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "bda4d554-5e41-5289-be05-79edb4b2083a",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst id=v=>typeof v===\"string\"&&v.trim();\nif (!x || !Array.isArray(x.active) || !x.active.length || !x.active.every(id) || new Set(x.active).size!==x.active.length ||\n    !Array.isArray(x.redirects) || x.redirects.length>2000) throw Error(\"Invalid page manifest\");\nconst active=new Set(x.active), destinations=new Map(), ambiguous=new Set(), issues=[], resolved=[];\nfor (const r of x.redirects) {\n  if (!r || ![r.from,r.to].every(id)) throw Error(\"Invalid redirect\");\n  if (destinations.has(r.from) && destinations.get(r.from)!==r.to) ambiguous.add(r.from);\n  else destinations.set(r.from,r.to);\n}\nfor (const from of destinations.keys()) {\n  if (active.has(from)) issues.push({alias:from,reason:\"redirect identifier also indexed as active\"});\n  const path=[], seen=new Set();\n  let next=from, reason=null;\n  for (;;) {\n    if (seen.has(next)) {path.push(next);reason=\"redirect cycle\";break;}\n    seen.add(next);path.push(next);\n    if (ambiguous.has(next)) {reason=\"conflicting redirect targets\";break;}\n    if (!destinations.has(next)) {\n      if (!active.has(next)) reason=\"missing active terminal\";\n      break;\n    }\n    next=destinations.get(next);\n  }\n  if (reason===null) resolved.push({alias:from,terminal:next,path});\n  else issues.push({alias:from,path,reason});\n}\nreturn {route:issues.length?\"hold\":\"review\",details:{resolved,issues}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-index-rename-chain\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-index-rename-chain\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "bbad584c-978d-5aca-a9ab-5252aef7a25c",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Resolve documentation page rename chains\nOne documentation index candidate supplies an approved active-page and historical redirect manifest.\n\n**Input.** active is a nonempty array of unique nonempty internal page IDs. redirects is an array of {from,to} strings of the same namespace. Treat each source as one directed redirect on the candidate snapshot.\n\n**Output.** Terminal active IDs and chains for valid historical aliases, with cycles, broken targets, conflicting sources or redirect IDs still publicly listed as active. Hold if any issue remains.\n\n**Human decision.** The documentation librarian checks the terminal page IDs against the approved edition and reviews each alias conflict before applying any index change.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "ce757cf2-d2e1-54f0-af14-2622cf891f6a",
+  "tags": []
+}

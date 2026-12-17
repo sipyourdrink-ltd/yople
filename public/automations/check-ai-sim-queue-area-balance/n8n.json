@@ -1,0 +1,118 @@
+{
+  "id": "24ffb80b698407de",
+  "name": "Yople | Reconcile queue waiting area with occupancy tally",
+  "active": false,
+  "nodes": [
+    {
+      "id": "3293aa68-11be-5574-be50-90a7047f7526",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "cb40234d-16bb-5372-86c5-08529bf889da",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"start\":100,\"end\":110,\"tolerance\":0,\"visits\":[{\"id\":\"v1\",\"arrival\":90,\"left\":105},{\"id\":\"v2\",\"arrival\":103,\"left\":null}],\"occupancy\":[{\"from\":100,\"to\":103,\"count\":1},{\"from\":103,\"to\":105,\"count\":2},{\"from\":105,\"to\":110,\"count\":1}]}},{\"json\":{\"start\":100,\"end\":110,\"tolerance\":0,\"visits\":[{\"id\":\"v1\",\"arrival\":90,\"left\":105},{\"id\":\"v2\",\"arrival\":103,\"left\":null}],\"occupancy\":[{\"from\":100,\"to\":105,\"count\":1},{\"from\":105,\"to\":110,\"count\":1}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "e184362f-71df-5ee4-80ff-efb7655cc396",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "310e33ed-ecbd-5014-8000-67c1cf5f89ce",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst n = v => Number.isSafeInteger(v) && v >= 0;\nif (!x || ![x.start,x.end,x.tolerance].every(n) || x.end <= x.start || x.end-x.start > 44640 ||\n    !Array.isArray(x.visits) || !Array.isArray(x.occupancy) ||\n    Math.max(x.visits.length,x.occupancy.length) > 5000) throw Error(\"Invalid queue packet\");\nconst ids = new Set();\nlet visitArea = 0, measuredArea = 0, cursor = x.start;\nfor (const v of x.visits) {\n  if (!v || typeof v.id !== \"string\" || !v.id.trim() || ids.has(v.id) || !n(v.arrival) ||\n      !(v.left === null && v.arrival <= x.end || n(v.left) && v.left >= v.arrival))\n    throw Error(\"Invalid queue visit\");\n  ids.add(v.id);\n  visitArea += Math.max(0,Math.min(x.end,v.left ?? x.end)-Math.max(x.start,v.arrival));\n}\nconst coverageIssues = [];\nfor (const r of x.occupancy) {\n  if (!r || ![r.from,r.to,r.count].every(n) || r.from < x.start || r.to > x.end ||\n      r.to <= r.from || r.count > 10000) throw Error(\"Invalid occupancy interval\");\n  if (r.from !== cursor) coverageIssues.push({expectedFrom:cursor,observedFrom:r.from});\n  cursor = r.to;\n  measuredArea += (r.to-r.from)*r.count;\n}\nif (cursor !== x.end) coverageIssues.push({expectedEnd:x.end,observedEnd:cursor});\nconst horizon = x.end-x.start;\nconst discrepancy = coverageIssues.length ? null : visitArea-measuredArea;\nreturn {route:discrepancy === null || Math.abs(discrepancy) > x.tolerance ? \"hold\" : \"review\",\n  details:{horizonMinutes:horizon,visitPersonMinutes:visitArea,\n    occupancyPersonMinutes:discrepancy === null ? null : measuredArea,discrepancy,\n    visitMean:visitArea/horizon,occupancyMean:discrepancy === null ? null : measuredArea/horizon,coverageIssues}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-sim-queue-area-balance\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-sim-queue-area-balance\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "ee032139-ae52-585d-8606-88c32e448bdb",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Reconcile queue waiting area with occupancy tally\nAn analyst receives a queue visit ledger and a separately recorded occupancy history for one observation window.\n\n**Input.** start and end are nonnegative safe integer UTC epoch minutes with a positive window of at most 44,640 minutes. visits are unique {id,arrival,left}; left is the known queue exit minute or null for confirmed still waiting at the cutoff. occupancy contains chronological {from,to,count} intervals within the same window, with count a nonnegative waiting-person count up to 10,000. Maximum 5,000 ledger rows per list. tolerance is approved nonnegative person-minutes.\n\n**Output.** Clipped wait minutes and independent occupancy area in person-minutes, mean queue lengths, and occupancy gaps. Holds incomplete coverage or an excess residual.\n\n**Human decision.** The queue analyst verifies that the visit list includes anyone already queued at window start and excludes people receiving service from occupancy.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "04e614b9-0538-511d-bb97-352849fd0723",
+  "tags": []
+}

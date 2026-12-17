@@ -1,0 +1,118 @@
+{
+  "id": "d6a4fa59655301e3",
+  "name": "Yople | Measure head and tail silence excess",
+  "active": false,
+  "nodes": [
+    {
+      "id": "15ff8e76-738a-509d-9507-d56004862754",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "3dc3642d-251b-52c5-9f55-c653608e3e0c",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"durationMs\":10000,\"firstWantedMs\":150,\"lastWantedEndMs\":9820,\"maximumHeadMs\":200,\"maximumTailMs\":200}},{\"json\":{\"durationMs\":10000,\"firstWantedMs\":550,\"lastWantedEndMs\":9400,\"maximumHeadMs\":200,\"maximumTailMs\":200}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "51e48501-ebc7-53dc-844b-c7684a240c2b",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "cc80ed66-f300-5669-a78f-12458efcc249",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst ms = value => Number.isSafeInteger(value) && value >= 0;\nif (!x || ![x.durationMs, x.firstWantedMs, x.lastWantedEndMs, x.maximumHeadMs, x.maximumTailMs].every(ms) ||\n    x.firstWantedMs >= x.lastWantedEndMs || x.lastWantedEndMs > x.durationMs) throw new Error(\"Invalid audio boundaries\");\nconst headMs = x.firstWantedMs;\nconst tailMs = x.durationMs - x.lastWantedEndMs;\nconst excessHeadMs = Math.max(0, headMs - x.maximumHeadMs);\nconst excessTailMs = Math.max(0, tailMs - x.maximumTailMs);\nreturn {route: excessHeadMs || excessTailMs ? \"hold\" : \"review\",\n    details: {headMs, tailMs, excessHeadMs, excessTailMs, retainedStartMs: excessHeadMs, retainedEndMs: x.durationMs - excessTailMs}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-assess-silent-padding-in-a-voice-export\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-assess-silent-padding-in-a-voice-export\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "2f6378d0-62ef-5d6e-bfa8-2108629f08ce",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Measure head and tail silence excess\nAn audio producer supplies a reviewed clip duration and verified start and end boundaries of the wanted material.\n\n**Input.** durationMs is positive, firstWantedMs and lastWantedEndMs are ordered bounds with 0 <= first < last <= duration, and maximumHeadMs and maximumTailMs are nonnegative. All are safe integer milliseconds. The editor has independently verified contiguous silence from clip start to the first boundary and from the last boundary to clip end.\n\n**Output.** Measured head and tail silence, excess separately and the proposed retained half-open interval. Hold means verified edge silence exceeds a delivery allowance and a producer should review the suggested trim.\n\n**Human decision.** The audio producer checks the verified boundaries against breaths and the delivery allowance and approves any edit separately.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "08fcb25d-37f3-5b6c-adbe-f68cfe13b9e3",
+  "tags": []
+}

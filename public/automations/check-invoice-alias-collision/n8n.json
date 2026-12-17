@@ -1,0 +1,118 @@
+{
+  "id": "1b51ac3c80f2f7b9",
+  "name": "Yople | Flag settled invoice repeats across approved aliases",
+  "active": false,
+  "nodes": [
+    {
+      "id": "be3d0b80-ba3a-556b-95ca-1185866138e5",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "b618274e-176a-5d7c-9283-886b04476bd0",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"aliases\":[{\"alias\":\"A-old\",\"canonical\":\"S-01\"},{\"alias\":\"A-new\",\"canonical\":\"S-01\"}],\"vouchers\":[{\"id\":\"V1\",\"alias\":\"A-old\",\"invoice\":\"INV-014\",\"currency\":\"USD\",\"amountMinor\":12000,\"status\":\"settled\",\"kind\":\"payment\",\"reverses\":null},{\"id\":\"V2\",\"alias\":\"A-new\",\"invoice\":\"INV-014\",\"currency\":\"USD\",\"amountMinor\":12000,\"status\":\"settled\",\"kind\":\"payment\",\"reverses\":null},{\"id\":\"R1\",\"alias\":\"A-new\",\"invoice\":\"INV-014\",\"currency\":\"USD\",\"amountMinor\":12000,\"status\":\"settled\",\"kind\":\"reversal\",\"reverses\":\"V2\"}]}},{\"json\":{\"aliases\":[{\"alias\":\"A-old\",\"canonical\":\"S-01\"},{\"alias\":\"A-new\",\"canonical\":\"S-01\"}],\"vouchers\":[{\"id\":\"V1\",\"alias\":\"A-old\",\"invoice\":\"INV-014\",\"currency\":\"USD\",\"amountMinor\":12000,\"status\":\"settled\",\"kind\":\"payment\",\"reverses\":null},{\"id\":\"V2\",\"alias\":\"A-new\",\"invoice\":\"INV-014\",\"currency\":\"USD\",\"amountMinor\":12000,\"status\":\"settled\",\"kind\":\"payment\",\"reverses\":null},{\"id\":\"R1\",\"alias\":\"A-new\",\"invoice\":\"INV-014\",\"currency\":\"USD\",\"amountMinor\":12000,\"status\":\"pending\",\"kind\":\"reversal\",\"reverses\":\"V2\"}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "0d4d4a35-11ba-50b3-a835-c7221271075f",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "b4162dd4-e5c1-520c-9885-fed9e545fc86",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst token = v => typeof v === \"string\" && v.trim();\nconst list = v => Array.isArray(v) && v.length > 0 && v.length <= 10000;\nif (!list(x?.aliases) || !list(x.vouchers)) throw Error(\"Approved aliases and voucher snapshot required\");\nconst aliases = new Map(), records = new Map(), repeated = new Set(), issues = [];\nfor (const row of x.aliases) {\n  if (!row || ![row.alias, row.canonical].every(token) || aliases.has(row.alias)) throw Error(\"Invalid or repeated approved alias\");\n  aliases.set(row.alias, row.canonical);\n}\nfor (const row of x.vouchers) {\n  if (!row || ![row.id, row.alias, row.invoice].every(token) || typeof row.currency !== \"string\" ||\n      !/^[A-Z]{3}$/.test(row.currency) || !Number.isSafeInteger(row.amountMinor) || row.amountMinor < 1 ||\n      ![\"settled\", \"pending\", \"failed\"].includes(row.status) || ![\"payment\", \"reversal\"].includes(row.kind) ||\n      !(row.kind === \"payment\" ? row.reverses === null : token(row.reverses))) throw Error(\"Invalid normalized voucher row\");\n  if (records.has(row.id)) repeated.add(row.id);\n  else {\n    const supplier = aliases.get(row.alias);\n    records.set(row.id, { ...row, key: supplier ? JSON.stringify([supplier, row.invoice, row.currency]) : null });\n  }\n}\nfor (const id of repeated) issues.push({ id, reason: \"Repeated voucher ID\" });\nconst groups = new Map(), reversalLinks = new Map();\nlet nonSettledRows = 0;\nfor (const row of records.values()) {\n  if (repeated.has(row.id)) continue;\n  if (!row.key) { issues.push({ id: row.id, reason: \"Supplier alias absent from approved crosswalk\" }); continue; }\n  if (row.status !== \"settled\") { nonSettledRows++; continue; }\n  if (row.kind === \"payment\") {\n    const group = groups.get(row.key) || [];\n    group.push(row);\n    groups.set(row.key, group);\n    continue;\n  }\n  const original = records.get(row.reverses);\n  if (!original || repeated.has(row.reverses) || original.kind !== \"payment\" ||\n      original.status !== \"settled\" || original.key !== row.key) {\n    issues.push({ id: row.id, original: row.reverses, reason: \"Reversal does not identify a matching settled voucher\" });\n    continue;\n  }\n  const adjustments = reversalLinks.get(original.id) || [];\n  adjustments.push(row);\n  reversalLinks.set(original.id, adjustments);\n}\nconst candidates = [], matchedReversals = [];\nfor (const [key, rows] of groups) {\n  const [supplier, invoice, currency] = JSON.parse(key);\n  const active = [];\n  for (const row of rows) {\n    const adjustments = reversalLinks.get(row.id) || [];\n    const original = BigInt(row.amountMinor);\n    const total = adjustments.reduce((sum, adjustment) => sum + BigInt(adjustment.amountMinor), 0n);\n    const refs = adjustments.map(adjustment => adjustment.id);\n    if (total > original) { issues.push({ id: row.id, refs, reason: \"Reversal amounts exceed original voucher\" }); continue; }\n    if (refs.length) matchedReversals.push({ id: row.id, refs, fullyReversed: total === original });\n    if (total < original) active.push({ id: row.id, amountMinor: row.amountMinor, unreversedMinor: Number(original - total) });\n  }\n  if (active.length > 1) candidates.push({ supplier, invoice, currency, vouchers: active });\n}\nreturn { route: candidates.length || issues.length ? \"hold\" : \"review\", details: { candidates, issues, matchedReversals, nonSettledRows } };\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-invoice-alias-collision\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-invoice-alias-collision\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "29ec566c-c70f-5e2e-a633-a38371130e95",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Flag settled invoice repeats across approved aliases\nA controller supplies an approved supplier crosswalk and a closed de-identified voucher snapshot.\n\n**Input.** aliases is a list of unique {alias,canonical} supplier codes. vouchers is a list of {id,alias,invoice,currency,amountMinor,status,kind,reverses}. invoice is the supplied normalized reference. currency is a three-letter code and amountMinor is a positive safe integer in the currency's designated minor units. status is settled, pending or failed. kind is payment or reversal. reverses is null for a payment and the original voucher ID for a reversal. At most 10000 rows per list.\n\n**Output.** Lists sets of active settled vouchers sharing a canonical supplier, normalized invoice and currency, plus matched reversal references and discrepancies. Holds any repeated active set, ambiguous identity or reversal mismatch. Output is for evidence review only.\n\n**Human decision.** The accounts-payable controller confirms supplier identity, original invoice, legitimate split settlements and reversal evidence before a human decision.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "c931767a-9ed1-5b5d-b85c-e58a9474a9d1",
+  "tags": []
+}

@@ -1,0 +1,118 @@
+{
+  "id": "dcd413780967d94e",
+  "name": "Yople | Total distinct prerequisite effort",
+  "active": false,
+  "nodes": [
+    {
+      "id": "0005fe1a-e2ba-58fe-a79b-3b984d778a22",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "806255fb-286c-5b5a-9c83-a60b989618f4",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"roots\":[\"proof-builder\",\"print-export\"],\"work\":[{\"id\":\"proof-builder\",\"minutes\":30,\"requires\":[\"field-map\"]},{\"id\":\"print-export\",\"minutes\":30,\"requires\":[\"field-map\"]},{\"id\":\"field-map\",\"minutes\":45,\"requires\":[]}]}},{\"json\":{\"roots\":[\"proof-builder\",\"print-export\"],\"work\":[{\"id\":\"proof-builder\",\"minutes\":30,\"requires\":[\"field-map\"]},{\"id\":\"print-export\",\"minutes\":30,\"requires\":[\"field-map\"]},{\"id\":\"field-map\",\"minutes\":null,\"requires\":[]}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "2bda6056-91a9-5095-b4c3-315bff02a69f",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "4feff0a6-8f47-5d2f-8606-188d7922bb1b",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst id=v=>typeof v===\"string\"&&v.trim();\nif (!x || !Array.isArray(x.roots) || !x.roots.length || x.roots.length>100 || !x.roots.every(id) ||\n    new Set(x.roots).size!==x.roots.length || !Array.isArray(x.work) || !x.work.length || x.work.length>2000) throw Error(\"Invalid work graph\");\nconst work=new Map(), frequency=new Map(), missing=new Set();\nfor (const w of x.work) {\n  if (!w || !id(w.id) || work.has(w.id) || !(w.minutes===null || Number.isSafeInteger(w.minutes)&&w.minutes>=0) ||\n      !Array.isArray(w.requires) || !w.requires.every(id) || new Set(w.requires).size!==w.requires.length) throw Error(\"Invalid work item\");\n  work.set(w.id,w);\n}\nfor (const root of x.roots) {\n  const seen=new Set(), pending=[root];\n  while (pending.length) {\n    const k=pending.pop();\n    if (seen.has(k)) continue;\n    seen.add(k);frequency.set(k,(frequency.get(k)||0)+1);\n    if (!work.has(k)) missing.add(k);\n    else for (const dep of work.get(k).requires) pending.push(dep);\n  }\n}\nconst indegree=new Map([...frequency.keys()].filter(k=>work.has(k)).map(k=>[k,0]));\nfor (const k of indegree.keys()) for (const dep of work.get(k).requires) if (indegree.has(dep)) indegree.set(dep,indegree.get(dep)+1);\nconst queue=[...indegree].filter(([,d])=>d===0).map(([k])=>k);\nfor (let i=0;i<queue.length;i++) for (const dep of work.get(queue[i]).requires) {\n  if (indegree.has(dep)) {const d=indegree.get(dep)-1;indegree.set(dep,d);if(!d)queue.push(dep);}\n}\nconst cycleBlocked=[...indegree].filter(([,d])=>d>0).map(([k])=>k), unknown=[];\nlet known=0, prerequisites=0;\nfor (const k of indegree.keys()) {\n  const m=work.get(k).minutes;\n  if (m===null) unknown.push(k);\n  else {known+=m;if(!x.roots.includes(k))prerequisites+=m;}\n}\nif (!Number.isSafeInteger(known)) throw Error(\"Unsafe effort total\");\nreturn {route:missing.size||cycleBlocked.length||unknown.length?\"hold\":\"review\",details:{knownUniqueMinutes:known,\n  knownPrerequisiteMinutes:prerequisites,shared:[...frequency].filter(([k,n])=>n>1&&!x.roots.includes(k)).map(([k])=>k),missing:[...missing],unknown,cycleBlocked}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-project-enabler-closure\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-project-enabler-closure\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "042ac797-9908-5016-86c7-2d93a13f89e6",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Total distinct prerequisite effort\nOne proposed capability bundle supplies an approved work-item dependency graph and estimated work effort.\n\n**Input.** roots is a nonempty array of unique proposed capability IDs. work is a nonempty ordered collection of {id,minutes,requires}, with unique nonempty IDs, whole nonnegative person-minutes or null for unknown effort, and requires an array of distinct prerequisite work IDs. At most 2,000 rows and 100 roots.\n\n**Output.** Known effort once per reachable ID, selected versus prerequisite work, shared prerequisites, missing rows and unresolved cycles. Hold if any reachable effort or dependency is unknown or a cycle blocks ordering.\n\n**Human decision.** The delivery planner verifies that marked prerequisites are mandatory and estimates use a common effort unit before relying on bundle capacity.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "9d0b1957-0a34-5c86-976d-c8e7b635fb32",
+  "tags": []
+}

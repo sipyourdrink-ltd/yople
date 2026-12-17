@@ -1,0 +1,118 @@
+{
+  "id": "02dacf30d1c96aeb",
+  "name": "Yople | Screen forecast band nesting",
+  "active": false,
+  "nodes": [
+    {
+      "id": "f45f2c11-b373-5957-8a90-f6fcaad8a8a3",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bf2b7b8a-94c1-54d2-86d7-430c4cd6a471",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"expectedHorizons\":[1,2],\"levels\":[0.5,0.9],\"rows\":[{\"horizon\":1,\"bands\":[{\"lo\":98,\"hi\":105},{\"lo\":93,\"hi\":110}]},{\"horizon\":2,\"bands\":[{\"lo\":101,\"hi\":109},{\"lo\":90,\"hi\":116}]}]}},{\"json\":{\"expectedHorizons\":[1,2],\"levels\":[0.5,0.9],\"rows\":[{\"horizon\":1,\"bands\":[{\"lo\":98,\"hi\":105},{\"lo\":99,\"hi\":110}]}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "db2b3ed7-8d7f-5279-8e31-895cfa5ed97e",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "460224eb-6582-51f8-b7f6-7f42f6179b5e",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x) {\n  if (!x || !Array.isArray(x.expectedHorizons) || !x.expectedHorizons.length || !Array.isArray(x.levels) || x.levels.length < 2 || !Array.isArray(x.rows)) throw Error(\"Forecast horizons, levels and interval rows required\");\n  const expected = new Set(x.expectedHorizons);\n  if (expected.size !== x.expectedHorizons.length || x.expectedHorizons.some(h => !Number.isSafeInteger(h) || h < 0) || x.levels.some((p,i) => !Number.isFinite(p) || p <= 0 || p >= 1 || (i > 0 && p <= x.levels[i-1]))) throw Error(\"Invalid horizons or probability levels\");\n  const seen = new Set(), exceptions = [];\n  for (const r of x.rows) {\n    if (!r || !Number.isSafeInteger(r.horizon) || r.horizon < 0 || !Array.isArray(r.bands) || r.bands.length !== x.levels.length) throw Error(\"Invalid horizon row\");\n    if (seen.has(r.horizon) || !expected.has(r.horizon)) exceptions.push({horizon:r.horizon,kind:seen.has(r.horizon) ? \"duplicate\" : \"unexpected\"});\n    seen.add(r.horizon);\n    for (let i=0;i<r.bands.length;i++) {\n      const b = r.bands[i];\n      if (!b || !Number.isFinite(b.lo) || !Number.isFinite(b.hi)) throw Error(\"Invalid interval\");\n      if (b.lo > b.hi) exceptions.push({horizon:r.horizon,level:x.levels[i],kind:\"reversed\"});\n      if (i > 0 && (b.lo > r.bands[i-1].lo || b.hi < r.bands[i-1].hi)) exceptions.push({horizon:r.horizon,level:x.levels[i],kind:\"not nested\"});\n    }\n  }\n  const missing = [...expected].filter(h => !seen.has(h));\n  return {route: exceptions.length || missing.length ? \"hold\" : \"review\", details:{missing, exceptions}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"media-forecast\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"media-forecast\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "57227c28-c369-58b2-81f4-6cefdb12656f",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Screen forecast band nesting\nAn analyst supplies all horizon rows from one region, vintage and interval definition.\n\n**Input.** expectedHorizons is a nonempty array of distinct nonnegative whole offsets; levels is a strictly increasing list of probabilities in (0,1); rows contain horizon and bands ordered by levels, each {lo, hi} in the same units.\n\n**Output.** Missing, extra and duplicate horizons with reversed or non-nested bands.\n\n**Human decision.** The forecasting analyst resolves incompatible intervals and the economics editor approves the interpretation and scale.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "faf05c15-cd54-5d08-ab5b-7e0db3d05790",
+  "tags": []
+}

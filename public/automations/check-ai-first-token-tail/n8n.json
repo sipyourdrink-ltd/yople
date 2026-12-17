@@ -1,0 +1,118 @@
+{
+  "id": "4555438fac25cc77",
+  "name": "Yople | Pool compatible first-token latency buckets",
+  "active": false,
+  "nodes": [
+    {
+      "id": "a5ca36a9-2617-5d3a-9ab3-e3783a4b4e62",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "9eca0b73-c821-596e-8eff-dfbedbae607a",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"percentileBp\":9500,\"limit\":200,\"histograms\":[{\"id\":\"zone-a\",\"unit\":\"ms\",\"upper\":[100,200,null],\"counts\":[70,29,1]},{\"id\":\"zone-b\",\"unit\":\"ms\",\"upper\":[100,200,null],\"counts\":[80,17,3]}]}},{\"json\":{\"percentileBp\":9500,\"limit\":150,\"histograms\":[{\"id\":\"zone-a\",\"unit\":\"ms\",\"upper\":[100,200,null],\"counts\":[70,29,1]},{\"id\":\"zone-b\",\"unit\":\"ms\",\"upper\":[100,200,null],\"counts\":[80,17,3]}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "5830f2ea-2f19-54d7-aae2-ca4c0f1b65c8",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "5b678399-00d6-5200-9fb7-b9d1cf87bc9c",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst count = value => Number.isSafeInteger(value) && value >= 0 && value <= 1e9;\nif (!x || !Number.isSafeInteger(x.percentileBp) || x.percentileBp < 1 || x.percentileBp > 10000 ||\n    !Number.isFinite(x.limit) || x.limit < 0 || !Array.isArray(x.histograms) || !x.histograms.length) throw new Error(\"Invalid percentile packet\");\nconst ids = new Set();\nfor (const h of x.histograms) {\n    if (!h || typeof h.id !== \"string\" || !h.id.trim() || ids.has(h.id) || ![\"ms\", \"us\"].includes(h.unit) ||\n        !Array.isArray(h.upper) || !h.upper.length || !Array.isArray(h.counts) ||\n        h.counts.length !== h.upper.length || !h.counts.every(count)) throw new Error(\"Invalid latency histogram\");\n    ids.add(h.id);\n    let previous = 0;\n    h.upper.forEach((bound, i) => {\n        if (bound === null && i === h.upper.length - 1) return;\n        if (!Number.isFinite(bound) || bound <= previous) throw new Error(\"Invalid bucket boundary\");\n        previous = bound;\n    });\n}\nconst first = x.histograms[0];\nconst incompatible = x.histograms.filter(h => h.unit !== first.unit || h.upper.length !== first.upper.length ||\n    h.upper.some((bound, i) => bound !== first.upper[i])).map(h => h.id);\nif (incompatible.length) return {route: \"hold\", details: {incompatible, enclosing: null}};\nconst counts = first.upper.map((_, i) => x.histograms.reduce((n, h) => n + h.counts[i], 0));\nconst total = counts.reduce((n, value) => n + value, 0);\nif (!Number.isSafeInteger(total * x.percentileBp)) throw new Error(\"Histograms exceed exact rank range\");\nif (!total) return {route: \"hold\", details: {counts, total, enclosing: null}};\nconst rank = Math.ceil(total * x.percentileBp / 10000);\nlet through = 0;\nconst bucket = counts.findIndex(n => (through += n) >= rank);\nconst enclosing = {lower: bucket ? first.upper[bucket - 1] : 0, upper: first.upper[bucket], unit: first.unit};\nreturn {route: enclosing.upper === null || enclosing.upper > x.limit ? \"hold\" : \"review\",\n    details: {counts, total, rank, enclosing}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-first-token-tail\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-first-token-tail\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "f2777804-4993-5669-a40d-312df97388b4",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Pool compatible first-token latency buckets\nAn observability analyst supplies histogram counts for the same fleet workload, interval and measurement definition.\n\n**Input.** histograms is a nonempty list of unique {id, unit, upper, counts}. unit is ms or us. upper is a strictly increasing list of positive finite boundaries with optional final null for overflow. Buckets are left-open and right-closed for positive bounds, with zero included in the first. counts contains matching nonnegative safe integer counts. percentileBp is an integer from 1 to 10000 in basis points. limit is finite and nonnegative in the common unit.\n\n**Output.** Pooled counts, percentile rank, its enclosing bucket and limit disposition. Hold means incompatible histograms, unsupported sample, or a bucket whose upper endpoint cannot certify the limit.\n\n**Human decision.** The inference observability analyst verifies that bucket definitions and workload cohorts match before interpreting the enclosing latency range.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "de84e1ec-7e8a-57e9-9779-921e4216f707",
+  "tags": []
+}

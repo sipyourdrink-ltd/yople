@@ -1,0 +1,118 @@
+{
+  "id": "e0a2e57ab325a2eb",
+  "name": "Yople | Calculate the first excessive light-dose day",
+  "active": false,
+  "nodes": [
+    {
+      "id": "3908549b-3b89-593a-be18-9f90649e6b50",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "eacfd2e5-d360-5fb2-aea2-410f8d7e53e3",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"allowanceLuxHours\":12000,\"openingLuxHours\":11000,\"days\":[{\"dayOffset\":0,\"upperLuxHours\":320},{\"dayOffset\":1,\"upperLuxHours\":0},{\"dayOffset\":2,\"upperLuxHours\":610}]}},{\"json\":{\"allowanceLuxHours\":12000,\"openingLuxHours\":11000,\"days\":[{\"dayOffset\":0,\"upperLuxHours\":320},{\"dayOffset\":1,\"upperLuxHours\":0},{\"dayOffset\":2,\"upperLuxHours\":780}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "69506f7d-d4db-5095-9e24-ee4ccbbcf6f6",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "2c244a28-d4a2-545e-8ee9-5842771c354e",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x) {\n  if (!x || !Number.isFinite(x.allowanceLuxHours) || x.allowanceLuxHours < 0 || !Number.isFinite(x.openingLuxHours) || x.openingLuxHours < 0 || !Array.isArray(x.days) || !x.days.length) throw Error(\"Allowance, opening dose and daily calendar required\");\n  for (let i=0;i<x.days.length;i++) {\n    const day = x.days[i];\n    if (!day || day.dayOffset !== i || (day.upperLuxHours !== null && (!Number.isFinite(day.upperLuxHours) || day.upperLuxHours < 0))) throw Error(\"Incomplete calendar or invalid dose\");\n  }\n  const rows = [];\n  let sum = x.openingLuxHours, blocked = null;\n  if (sum > x.allowanceLuxHours) blocked = {dayOffset:null,reason:\"opening dose above allowance\"};\n  if (!blocked) for (const day of x.days) {\n    if (day.upperLuxHours === null) {\n      blocked = {dayOffset:day.dayOffset,reason:\"unsupported exposure\"};\n      break;\n    }\n    sum += day.upperLuxHours;\n    if (!Number.isFinite(sum)) throw Error(\"Dose sum overflow\");\n    if (sum > x.allowanceLuxHours) {\n      blocked = {dayOffset:day.dayOffset,reason:\"allowance exceeded\",projectedLuxHours:sum};\n      break;\n    }\n    rows.push({dayOffset:day.dayOffset,cumulativeLuxHours:sum});\n  }\n  return {route:blocked ? \"hold\" : \"review\",details:{rows,lastFeasibleDay:rows.at(-1)?.dayOffset ?? null,blocked}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"science-display-extension\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"science-display-extension\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "0e0f4ccd-12af-520f-a1bc-be3751eb77b7",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Calculate the first excessive light-dose day\nThe conservator supplies an opening upper-bound dose and a calendar of daily upper-bound light exposures for one object.\n\n**Input.** allowanceLuxHours and openingLuxHours are nonnegative finite; days is a nonempty chronological array with integer consecutive dayOffset and upperLuxHours (nonnegative finite or null for an unsupported gap).\n\n**Output.** Cumulative upper-bound dose by day, last feasible offset, and the first exceedance or unsupported day.\n\n**Human decision.** The conservator confirms object limits and sensor representativeness and decides whether to extend the display.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "a6ee4fb2-ea33-52e1-b434-db61d9915e4c",
+  "tags": []
+}

@@ -1,0 +1,118 @@
+{
+  "id": "e590b13e2344af9d",
+  "name": "Yople | Replay approved scope substitutions",
+  "active": false,
+  "nodes": [
+    {
+      "id": "3e54f5c5-be8f-5a45-9257-87e88a39dc7e",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "7207d6f8-6239-57b2-a355-56239f55a006",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"initial\":[\"A\"],\"changes\":[{\"seq\":2,\"old\":\"B\",\"replacement\":\"C\",\"state\":\"approved\"},{\"seq\":1,\"old\":\"A\",\"replacement\":\"B\",\"state\":\"approved\"},{\"seq\":3,\"old\":\"C\",\"replacement\":\"D\",\"state\":\"discarded\"}]}},{\"json\":{\"initial\":[\"A\"],\"changes\":[{\"seq\":1,\"old\":\"B\",\"replacement\":\"C\",\"state\":\"approved\"}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "409ddd08-0807-5ea3-b08a-272bbfc91daf",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "15f1dadc-a7af-57fd-acc0-06575c1cce23",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst id=v=>typeof v==='string' && v.trim().length>0;\n    if (!Array.isArray(x?.initial) || x.initial.length>5000 || !x.initial.every(id) ||\n        !Array.isArray(x.changes) || x.changes.length>5000) throw Error('Invalid scope ledger');\n    const active=new Set(x.initial);\n    if (active.size!==x.initial.length) throw Error('Duplicate baseline IDs');\n    const seqs=new Set();\n    for (const row of x.changes) {\n      if (!row || !Number.isSafeInteger(row.seq) || row.seq<1 || seqs.has(row.seq) ||\n          !id(row.old) || !id(row.replacement) || !['approved','discarded'].includes(row.state)) throw Error('Invalid scope decision');\n      seqs.add(row.seq);\n    }\n    const applied=[], discarded=[], unresolved=[];\n    const changes=[...x.changes].sort((a,b)=>a.seq-b.seq);\n    for (const row of changes) {\n      if (row.state==='discarded') discarded.push(row.seq);\n      else if (!active.has(row.old) || active.has(row.replacement)) unresolved.push({seq:row.seq,old:row.old,replacement:row.replacement});\n      else {\n        active.delete(row.old);\n        active.add(row.replacement);\n        applied.push(row.seq);\n      }\n    }\n    return {route:unresolved.length?'hold':'review',details:{active:[...active].sort(),applied,discarded,unresolved}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-project-change-substitution\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-project-change-substitution\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "2c7a9e71-2168-5594-945d-db1da562aedf",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Replay approved scope substitutions\nA change coordinator freezes a baseline and the versioned ledger of replacement decisions.\n\n**Input.** initial is an array of unique active work IDs. changes is an array of unique positive effective seq values with nonempty old and replacement work IDs and state approved or discarded. Lists contain at most 5000 entries.\n\n**Output.** Active scope IDs, applied and discarded sequences and unresolved references. Hold if an approved change names an inactive item, collides with active work or replaces itself.\n\n**Human decision.** The change coordinator confirms the effective sequence and approval of each substitution before using the provisional scope.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "17d2ec3d-16e6-5829-abbc-58ffc59d058f",
+  "tags": []
+}

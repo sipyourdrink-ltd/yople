@@ -1,0 +1,118 @@
+{
+  "id": "2b0b7a7c25198461",
+  "name": "Yople | Screen logging gaps in threshold state histories",
+  "active": false,
+  "nodes": [
+    {
+      "id": "15504e44-0ed0-5fbc-b936-92e574147e6e",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "f5e5acda-f575-5bbe-bbbb-27d97e1a4f11",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"enterWatts\":100,\"exitWatts\":80,\"maxGapMinutes\":5,\"initial\":\"off\",\"samples\":[{\"minute\":5,\"watts\":100},{\"minute\":10,\"watts\":90},{\"minute\":15,\"watts\":80}]}},{\"json\":{\"enterWatts\":100,\"exitWatts\":80,\"maxGapMinutes\":5,\"initial\":\"off\",\"samples\":[{\"minute\":5,\"watts\":110},{\"minute\":10,\"watts\":null},{\"minute\":15,\"watts\":90}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "49b7657d-9ce0-5528-aa1c-8ef648138d17",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "0f671109-3418-55ff-9b38-f8c0f73f85cf",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst watts=v=>Number.isFinite(v) && v>=0;\n    const minute=v=>Number.isSafeInteger(v) && v>=0 && v<=1e9;\n    if (!x || !watts(x.enterWatts) || !watts(x.exitWatts) || x.enterWatts<=x.exitWatts ||\n        !minute(x.maxGapMinutes) || !x.maxGapMinutes || !['on','off','unknown'].includes(x.initial) ||\n        !Array.isArray(x.samples) || !x.samples.length || x.samples.length>20000) throw Error('Invalid threshold history');\n    let state=x.initial, last=null;\n    const states=[], transitions=[], uncertainties=[];\n    for (const sample of x.samples) {\n      if (!sample || !minute(sample.minute) || (last!==null && sample.minute<=last) ||\n          (sample.watts!==null && !watts(sample.watts))) throw Error('Invalid sample');\n      if (last!==null && sample.minute-last>x.maxGapMinutes) {\n        uncertainties.push({minute:sample.minute,after:last,reason:'logging gap'});\n        state='unknown';\n      }\n      if (sample.watts===null) {\n        uncertainties.push({minute:sample.minute,reason:'missing observation'});\n        state='unknown';\n      } else {\n        const prior=state;\n        if (sample.watts>=x.enterWatts) state='on';\n        else if (sample.watts<=x.exitWatts) state='off';\n        if (prior!=='unknown' && state!==prior) transitions.push({minute:sample.minute,from:prior,to:state});\n        if (state==='unknown') uncertainties.push({minute:sample.minute,reason:'state unknown inside band'});\n      }\n      states.push({minute:sample.minute,state});\n      last=sample.minute;\n    }\n    return {route:uncertainties.length?'hold':'review',details:{states,transitions,uncertainties}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-series-state-hysteresis\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-series-state-hysteresis\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "48b71a75-a2ef-5b26-b28f-f985f1374b47",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Screen logging gaps in threshold state histories\nAn observation curator supplies a frozen ordered power series and a confirmed entry/exit rule.\n\n**Input.** samples is a nonempty array of up to 20000 {minute,watts}. Minutes are strictly increasing nonnegative integer log minutes at most one billion. Watts is finite nonnegative or null when missing. enterWatts exceeds exitWatts, maxGapMinutes is a positive integer, and initial is on, off or unknown immediately before the first sample.\n\n**Output.** Observed sample states, classified transitions between known states and uncertainty records. Hold when a missing interval or unknown state prevents continuous reconstruction.\n\n**Human decision.** The observation curator verifies logging cadence, threshold direction and whether any gap has independent evidence before drawing event boundaries.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "6421e691-9b39-5adf-8d84-c339051f55e9",
+  "tags": []
+}

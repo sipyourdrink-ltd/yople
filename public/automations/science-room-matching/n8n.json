@@ -1,0 +1,118 @@
+{
+  "id": "3515eefa41171220",
+  "name": "Yople | Find or diagnose a simultaneous room assignment",
+  "active": false,
+  "nodes": [
+    {
+      "id": "3cdb65a2-d1b8-5810-80ef-fc4066537946",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "79d91b01-8ced-5a7c-a52e-bbb6c50e2e00",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"sessions\":[{\"id\":\"Sketch\",\"rooms\":[\"R1\",\"R2\"]},{\"id\":\"Print\",\"rooms\":[\"R1\"]}]}},{\"json\":{\"sessions\":[{\"id\":\"Sketch\",\"rooms\":[\"R1\"]},{\"id\":\"Print\",\"rooms\":[\"R1\"]},{\"id\":\"Talk\",\"rooms\":[\"R2\",\"R3\"]}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "56d9ef89-ba7f-53ab-8a2b-0fef6d653b51",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "68a6617a-23a6-513c-8bd4-76519d9dcc88",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst id = v => typeof v==='string' && v.trim().length>0;\n    if (!Array.isArray(x?.sessions) || !x.sessions.length) throw Error('Sessions required');\n    const edges = new Map();\n    for (const s of x.sessions) {\n      if (!s || !id(s.id) || edges.has(s.id) || !Array.isArray(s.rooms) || !s.rooms.every(id)) throw Error('Invalid session or rooms');\n      edges.set(s.id,[...new Set(s.rooms)]);\n    }\n    const sessionRoom = new Map(), roomSession = new Map();\n    const reach = (roots, stopAtFree) => {\n      const sessions = new Set(roots), parent = new Map(), queue = [...roots];\n      for (let i=0;i<queue.length;i++) {\n        for (const room of edges.get(queue[i])) {\n          if (parent.has(room)) continue;\n          parent.set(room,queue[i]);\n          if (stopAtFree && !roomSession.has(room)) return {sessions,parent,free:room};\n          const occupiedBy = roomSession.get(room);\n          if (occupiedBy!==undefined && !sessions.has(occupiedBy)) {\n            sessions.add(occupiedBy);\n            queue.push(occupiedBy);\n          }\n        }\n      }\n      return {sessions,parent,free:null};\n    };\n    for (const root of edges.keys()) {\n      const {parent,free} = reach([root],true);\n      let room = free;\n      while (room!==null) {\n        const s = parent.get(room);\n        const priorRoom = sessionRoom.get(s) ?? null;\n        sessionRoom.set(s,room);\n        roomSession.set(room,s);\n        room=priorRoom;\n      }\n    }\n    const unassigned = [...edges.keys()].filter(s=>!sessionRoom.has(s));\n    const plan = [...sessionRoom].map(([session,room])=>({session,room}));\n    let scarcity = null;\n    if (unassigned.length) {\n      const {sessions,parent} = reach(unassigned,false);\n      scarcity = {sessions:[...sessions],rooms:[...parent.keys()],shortfall:sessions.size-parent.size};\n    }\n    return {route:unassigned.length ? 'hold' : 'review',details:{plan,unassigned,scarcity}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"science-room-matching\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"science-room-matching\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "dd824320-6e18-5bf2-97da-c6f8b522185a",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Find or diagnose a simultaneous room assignment\nThe coordinator freezes one simultaneous workshop slot and a vetted list of eligible room options.\n\n**Input.** sessions is a nonempty array of {id,rooms}. Session IDs and room IDs are nonempty strings. A room appears in a session list only if capacity, equipment, access and full-slot availability were checked.\n\n**Output.** A maximum matching, its unassigned sessions and, if incomplete, a constrained set with its full room neighborhood.\n\n**Human decision.** The coordinator verifies room facts, confirms proposed availability and authorizes reservations separately.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "00967aa9-97cc-5948-a891-670a26f73e3e",
+  "tags": []
+}

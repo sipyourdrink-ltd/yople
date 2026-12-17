@@ -1,0 +1,118 @@
+{
+  "id": "a6776ca51c8e15ab",
+  "name": "Yople | Rebuild staffed clock expiration",
+  "active": false,
+  "nodes": [
+    {
+      "id": "4b9a93fa-b12d-57b9-838d-f92627648521",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "ae3d9205-392c-5d50-8c62-a6cf7bef727a",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"start\":100,\"through\":3160,\"limit\":80,\"displayedDeadline\":3150,\"stages\":[{\"start\":100,\"end\":130,\"counts\":true},{\"start\":130,\"end\":3100,\"counts\":false},{\"start\":3100,\"end\":3160,\"counts\":true}],\"staffed\":[[90,150],[3080,3180]]}},{\"json\":{\"start\":100,\"through\":3160,\"limit\":80,\"displayedDeadline\":3130,\"stages\":[{\"start\":100,\"end\":130,\"counts\":true},{\"start\":130,\"end\":3100,\"counts\":false},{\"start\":3100,\"end\":3160,\"counts\":true}],\"staffed\":[[90,150],[3080,3180]]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "b3d4a52e-79b9-54d9-a8d8-ea55038a1842",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "25fe1d72-5b12-5b63-a0f0-97dc5940e8aa",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst time = v => Number.isSafeInteger(v) && v>=0;\nif (!x || ![x.start,x.through,x.limit].every(time) || x.through<=x.start || !x.limit ||\n    !(x.displayedDeadline===null || time(x.displayedDeadline)) || !Array.isArray(x.stages) || !x.stages.length ||\n    !Array.isArray(x.staffed) || !x.staffed.length) throw Error(\"Invalid clock packet\");\nlet last=-1;\nfor (const p of x.staffed) {\n  if (!Array.isArray(p) || p.length!==2 || !p.every(time) || p[0]<last || p[1]<=p[0]) throw Error(\"Invalid staffed interval\");\n  last=p[1];\n}\nlet active=0, paused=0, expires=null, cursor=x.start, complete=true;\nfor (const s of x.stages) {\n  if (!s || ![s.start,s.end].every(time) || s.end<=s.start || s.start<x.start || s.end>x.through || typeof s.counts!==\"boolean\") throw Error(\"Invalid stage\");\n  if (s.start!==cursor) complete=false;\n  cursor=s.end;\n  for (const [start,end] of x.staffed) {\n    const a=Math.max(start,s.start), b=Math.min(end,s.end);\n    if (b<=a) continue;\n    const span=b-a;\n    if (!s.counts) paused+=span;\n    else {\n      if (expires===null && active+span>=x.limit) expires=a+x.limit-active;\n      active+=span;\n    }\n  }\n}\ncomplete=complete && cursor===x.through;\nreturn {route:complete && expires===x.displayedDeadline ? \"review\" : \"hold\",\n  details:{activeMinutes:complete ? active : null,pausedStaffedMinutes:complete ? paused : null,reconstructedDeadline:complete ? expires : null,completeHistory:complete}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"office-service-clock\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"office-service-clock\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "b15cb6fe-cadc-5a88-872c-5609ce49987e",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Rebuild staffed clock expiration\nOne challenged resolution clock has an approved frozen stage history, target and historical staffed calendar.\n\n**Input.** start, through, limit and displayedDeadline are nonnegative epoch-minute integers except limit is positive duration and displayedDeadline may be null. stages is a complete ordered array of {start,end,counts} half-open intervals with counts boolean. staffed is an ordered array of nonoverlapping [start,end] absolute-minute pairs.\n\n**Output.** Computes active staffed minutes, paused staffed minutes, reconstructed expiration and whether the displayed flag can be reproduced on the supplied window.\n\n**Human decision.** The support lead confirms the applicable policy and decides any case correction or reply.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "10cda7e5-1f53-50ee-929e-01de500cab87",
+  "tags": []
+}

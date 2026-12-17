@@ -1,0 +1,118 @@
+{
+  "id": "a363d77e033662f4",
+  "name": "Yople | Check parcel intake before onward departure",
+  "active": false,
+  "nodes": [
+    {
+      "id": "5b03ca15-69a8-5746-8725-604b0e5ff318",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "ee95da4a-7832-5409-a2c6-6fa8cfb5751d",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"arrivalMinute\":801,\"unloadMinutes\":6,\"sortMinutes\":8,\"loadMinutes\":5,\"intakeCloseMinute\":820,\"departMinute\":835}},{\"json\":{\"arrivalMinute\":812,\"unloadMinutes\":6,\"sortMinutes\":8,\"loadMinutes\":5,\"intakeCloseMinute\":820,\"departMinute\":835}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "36265461-3a91-5d6b-a723-94c130a54b25",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "b15ca547-6056-5afc-ab1a-394b54b659bb",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nif (!x || ![x.arrivalMinute,x.unloadMinutes,x.sortMinutes,x.loadMinutes,x.intakeCloseMinute,x.departMinute].every(n=>Number.isSafeInteger(n) && n>=0)) throw Error(\"Connection times and operation durations required\");\nconst readyMinute=x.arrivalMinute+x.unloadMinutes+x.sortMinutes;\nconst loadedMinute=readyMinute+x.loadMinutes;\nif (!Number.isSafeInteger(loadedMinute)) throw Error(\"Connection time outside supported range\");\nconst intakeMargin=x.intakeCloseMinute-readyMinute;\nconst departureMargin=x.departMinute-loadedMinute;\nconst inconsistentSchedule=x.intakeCloseMinute>x.departMinute;\nreturn {route:intakeMargin<0 || departureMargin<0 || inconsistentSchedule ? \"hold\" : \"review\",details:{readyMinute,loadedMinute,intakeMargin,departureMargin,inconsistentSchedule}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-relay-connection-margin\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-relay-connection-margin\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "4daa00a7-e90a-5cda-861f-9484ceea2747",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Check parcel intake before onward departure\nDispatch provides the latest approved arrival and the receiving hub's separate intake and departure cutoffs for one connection.\n\n**Input.** arrivalMinute, intakeCloseMinute and departMinute are nonnegative safe integer epoch minutes; unloadMinutes, sortMinutes and loadMinutes are nonnegative safe integer sequential durations. Intake closes when unloading and sorting must be complete; equality meets the cutoff.\n\n**Output.** Parcel-ready time, loaded time and signed intake and departure margins in minutes. Hold when either deadline is missed or published intake is later than departure.\n\n**Human decision.** The transfer dispatcher confirms the applicable hub calendar, the exact meaning of intake closure and the loading duration before promising the route.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "48e656c5-e506-5e3b-bc50-af6e8746f832",
+  "tags": []
+}

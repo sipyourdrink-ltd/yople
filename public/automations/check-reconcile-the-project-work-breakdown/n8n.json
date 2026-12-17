@@ -1,0 +1,118 @@
+{
+  "id": "196f01093cc343a8",
+  "name": "Yople | Reconcile parent and child work estimates",
+  "active": false,
+  "nodes": [
+    {
+      "id": "36d6b5d7-988b-52d9-ac62-71fe4380846b",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "f0ab05f4-1d4f-5778-8e22-05a3a054dec7",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"version\":\"Q3-est-05\",\"parents\":[{\"id\":\"WP-A\",\"estimateMinutes\":290,\"overheadMinutes\":30,\"expected\":[\"T1\",\"T2\"]}],\"children\":[{\"id\":\"T1\",\"parent\":\"WP-A\",\"minutes\":120},{\"id\":\"T2\",\"parent\":\"WP-A\",\"minutes\":140}]}},{\"json\":{\"version\":\"Q3-est-05\",\"parents\":[{\"id\":\"WP-A\",\"estimateMinutes\":300,\"overheadMinutes\":30,\"expected\":[\"T1\",\"T2\"]}],\"children\":[{\"id\":\"T1\",\"parent\":\"WP-A\",\"minutes\":120},{\"id\":\"T2\",\"parent\":\"WP-A\",\"minutes\":140}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "0f4a4254-a2c7-51fe-9dd4-8246d54bc289",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "040436d3-4ecd-5975-b211-d0f9a3dfff02",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst key = value => typeof value === \"string\" && !!value.trim();\nconst count = value => Number.isSafeInteger(value) && value >= 0;\nif (!x || !key(x.version) || !Array.isArray(x.parents) || !x.parents.length || !Array.isArray(x.children)) throw new Error(\"Invalid estimate rollup packet\");\nconst parentIds = new Set();\nconst expectedOwner = new Map();\nfor (const row of x.parents) {\n    if (!row || !key(row.id) || parentIds.has(row.id) || !count(row.estimateMinutes) ||\n        !count(row.overheadMinutes) || !Array.isArray(row.expected) || !row.expected.every(key)) throw new Error(\"Invalid parent estimate\");\n    parentIds.add(row.id);\n    for (const id of row.expected) {\n        if (expectedOwner.has(id)) throw new Error(\"Child has multiple expected entries\");\n        expectedOwner.set(id, row.id);\n    }\n}\nconst observed = new Map();\nconst unexpected = [];\nfor (const child of x.children) {\n    if (!child || ![child.id, child.parent].every(key) || !count(child.minutes)) throw new Error(\"Invalid child estimate\");\n    if (!observed.has(child.id)) observed.set(child.id, []);\n    observed.get(child.id).push(child);\n    if (expectedOwner.get(child.id) !== child.parent) unexpected.push({id: child.id, parent: child.parent});\n}\nconst parents = x.parents.map(row => {\n    const missing = [];\n    const duplicate = [];\n    let childMinutes = 0;\n    for (const id of row.expected) {\n        const copies = observed.get(id) || [];\n        if (copies.length > 1) duplicate.push(id);\n        else if (!copies.length || copies[0].parent !== row.id) missing.push(id);\n        else childMinutes += copies[0].minutes;\n        if (!Number.isSafeInteger(childMinutes + row.overheadMinutes)) throw new Error(\"Estimate total exceeds integer range\");\n    }\n    const incomplete = missing.length || duplicate.length || unexpected.some(child => child.parent === row.id);\n    const combined = incomplete ? null : childMinutes + row.overheadMinutes;\n    return {id: row.id, childMinutes, overheadMinutes: row.overheadMinutes, combined,\n        variance: combined === null ? null : combined - row.estimateMinutes, missing, duplicate};\n});\nreturn {route: unexpected.length || parents.some(row => row.variance !== 0) ? \"hold\" : \"review\",\n    details: {version: x.version, parents, unexpected}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-reconcile-the-project-work-breakdown\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-reconcile-the-project-work-breakdown\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "fa7c7724-5933-537f-b4b0-236fe1acb319",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Reconcile parent and child work estimates\nA delivery lead supplies one frozen estimate version and the list of constituent estimates for each parent.\n\n**Input.** version is a nonempty reference. parents contains unique {id, estimateMinutes, overheadMinutes, expected} where expected is a distinct child ID list, disjoint across parents for this rollup. children contains records {id, parent, minutes}. All minutes are nonnegative safe integers. Duplicate activity IDs in the child export are business exceptions.\n\n**Output.** Per-parent observed unique child minutes, explicit overhead, total and signed variance only where linkage is complete, plus missing, duplicate and unexpected child IDs. Hold means incomplete or unbalanced rollup.\n\n**Human decision.** The delivery lead confirms the version, overhead and expected child ownership before correcting any estimate.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "ee1d0391-9ccf-571c-ad67-40d0c14faad3",
+  "tags": []
+}

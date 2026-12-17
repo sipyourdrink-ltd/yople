@@ -1,0 +1,118 @@
+{
+  "id": "ed67410c546cc295",
+  "name": "Yople | Verify container tare before reporting kitchen waste",
+  "active": false,
+  "nodes": [
+    {
+      "id": "4bac1f2c-a36a-595d-a11e-ff991f3f0fdf",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "55ed0afc-a967-5090-8475-1e6cdf77ebec",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"tickets\":[{\"id\":\"ticket-1\",\"container\":\"blue-pan\",\"grossGrams\":2500},{\"id\":\"ticket-2\",\"container\":\"green-pan\",\"grossGrams\":1250}],\"tares\":[{\"container\":\"blue-pan\",\"tareGrams\":800,\"ref\":\"tare-1\"},{\"container\":\"green-pan\",\"tareGrams\":950,\"ref\":\"tare-2\"}]}},{\"json\":{\"tickets\":[{\"id\":\"ticket-1\",\"container\":\"blue-pan\",\"grossGrams\":500},{\"id\":\"ticket-2\",\"container\":\"green-pan\",\"grossGrams\":1250}],\"tares\":[{\"container\":\"blue-pan\",\"tareGrams\":800,\"ref\":\"tare-1\"}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "d3b271e8-0e7a-5503-b7aa-f9ad61c4cc77",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "7592bde2-4410-5c62-88b5-8d04b4983f02",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst text = v => typeof v === \"string\" && v.trim().length > 0;\nconst grams = v => Number.isSafeInteger(v) && v >= 0 && v <= 1000000;\nif (!x || !Array.isArray(x.tickets) || !x.tickets.length || !Array.isArray(x.tares) ||\n    Math.max(x.tickets.length,x.tares.length) > 2000) throw Error(\"Invalid tare packet\");\nconst tares = new Map(), counts = new Map();\nfor (const t of x.tares) {\n  if (!t || ![t.container,t.ref].every(text) || !grams(t.tareGrams) || tares.has(t.container))\n    throw Error(\"Invalid or duplicate tare\");\n  tares.set(t.container,t);\n}\nfor (const t of x.tickets) {\n  if (!t || ![t.id,t.container].every(text) || !grams(t.grossGrams)) throw Error(\"Invalid weight ticket\");\n  counts.set(t.id,(counts.get(t.id) || 0)+1);\n}\nconst verified = [], exceptions = [];\nlet verifiedNetGrams = 0;\nfor (const t of x.tickets) {\n  const tare = tares.get(t.container);\n  if (counts.get(t.id)>1) exceptions.push({id:t.id,container:t.container,reason:\"duplicate ticket\"});\n  else if (!tare) exceptions.push({id:t.id,container:t.container,reason:\"missing tare\"});\n  else if (t.grossGrams < tare.tareGrams)\n    exceptions.push({id:t.id,container:t.container,reason:\"negative net\",differenceGrams:t.grossGrams-tare.tareGrams});\n  else {\n    const netGrams = t.grossGrams-tare.tareGrams;\n    verified.push({id:t.id,tareRef:tare.ref,grossGrams:t.grossGrams,tareGrams:tare.tareGrams,netGrams});\n    verifiedNetGrams += netGrams;\n  }\n}\nreturn {route:exceptions.length ? \"hold\" : \"review\",details:{verified,verifiedNetGrams,exceptions}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-check-waste-log-container-tare\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-check-waste-log-container-tare\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "45eab8fe-7ca8-5be4-9df3-a7f164d3279b",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Verify container tare before reporting kitchen waste\nThe kitchen closes a batch of gross weight tickets and provides an approved tare lookup for the containers used.\n\n**Input.** tickets are a nonempty list of {id,container,grossGrams} and tares is a list of {container,tareGrams,ref}. All identifier strings are nonempty; masses are whole nonnegative grams up to 1,000,000. Tare rows are unique by container and already verified for this weighing session. Duplicate tickets are retained as exceptions. Maximum 2,000 rows per list.\n\n**Output.** Verified net grams, their subtotal, and duplicate, missing or negative-net tickets. Holds when any ticket cannot contribute.\n\n**Human decision.** The kitchen coordinator verifies the scale units and matches a held weight ticket with the actual empty container.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "774333c3-b927-5414-860f-c2f72b554eed",
+  "tags": []
+}

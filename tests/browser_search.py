@@ -15,22 +15,30 @@ BACKUP = "alternate-source-readiness"
 
 
 def check_more(page, mobile, links, dept):
-    # Publishing spans three batches, so the second activation removes the button.
+    # Use the published scenario memberships to check every result page,
+    # including keyboard focus as the last button disappears.
+    workflows = json.loads((ROOT / "dist/index.json").read_bytes())["workflows"]
+    total = sum(any(s["department"] == "publishing" for s in row["scenarios"])
+                for row in workflows)
+    assert total > 24, "Keep a multi-page keyboard and touch fixture"
     dept.select_option("publishing")
     more = page.locator(".dir-more")
     expect(links).to_have_count(12)
-    if mobile:
-        more.tap()
-        expect(links).to_have_count(24)
-        expect(links.nth(12)).not_to_be_focused()
-    else:
-        more.press("Enter")
-        expect(links.nth(12)).to_be_focused()
-        page.keyboard.press("Tab")
-        expect(links.nth(13)).to_be_focused()
-        more.press("Space")
-        expect(more).to_have_count(0)
-        expect(links.nth(24)).to_be_focused()
+    for offset in range(12, total, 12):
+        expect(more).to_have_count(1)
+        if mobile:
+            more.tap()
+        else:
+            more.press("Enter" if offset == 12 else "Space")
+        expect(links).to_have_count(min(offset + 12, total))
+        if mobile:
+            expect(links.nth(offset)).not_to_be_focused()
+        else:
+            expect(links.nth(offset)).to_be_focused()
+            if offset == 12:
+                page.keyboard.press("Tab")
+                expect(links.nth(13)).to_be_focused()
+    expect(more).to_have_count(0)
     dept.select_option("")
     expect(links).to_have_count(12)
 

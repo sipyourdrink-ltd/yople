@@ -1,0 +1,118 @@
+{
+  "id": "42ce26ee1ecd0e44",
+  "name": "Yople | Find the first strict staff-time saving",
+  "active": false,
+  "nodes": [
+    {
+      "id": "1de8d5a1-1a6d-5b8a-bff4-edff6068da7b",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "2a5f1d47-319b-56cf-b332-6f76463b1a85",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"setupSeconds\":1800,\"manualSecondsPerCase\":420,\"trialSecondsPerCase\":240,\"plannedCases\":25}},{\"json\":{\"setupSeconds\":1800,\"manualSecondsPerCase\":420,\"trialSecondsPerCase\":240,\"plannedCases\":10}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "49e1d349-c3a6-552e-9d30-12b34e8dbd4a",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "9b343b3c-127e-5af6-b4f2-1217fa844572",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst n = v => Number.isSafeInteger(v) && v>=0 && v<=1e9;\n    if (!x || ![x.setupSeconds,x.manualSecondsPerCase,x.trialSecondsPerCase,x.plannedCases].every(n)) throw Error('Invalid staff-time budget');\n    const savingPerCase = x.manualSecondsPerCase-x.trialSecondsPerCase;\n    const firstSaving = savingPerCase>0 ? Math.floor(x.setupSeconds/savingPerCase)+1 : null;\n    const savingAtFirstSeconds = firstSaving===null ? null : firstSaving*savingPerCase-x.setupSeconds;\n    return {route:firstSaving!==null && firstSaving<=x.plannedCases?'review':'hold',\n      details:{savingPerCase,firstSaving,savingAtFirstSeconds,plannedCases:x.plannedCases}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-manual-baseline-breakpoint\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-manual-baseline-breakpoint\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "d35f44a9-c8d2-5497-b5e4-fa1bd3c35802",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Find the first strict staff-time saving\nA process analyst supplies a completed pair of comparable baseline and trial time budgets.\n\n**Input.** setupSeconds, manualSecondsPerCase, trialSecondsPerCase and plannedCases are nonnegative integers no greater than one billion. Both routes cover a resolved case to the same acceptance standard.\n\n**Output.** First whole case count with strictly positive savings, and savings in seconds at that count. Hold when the supplied plan ends before that count or there is no saving at any count.\n\n**Human decision.** The process analyst verifies that the two routes cover equivalent outcomes and all recurring staff effort.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "28b6e7f7-58ed-5fd9-8f5b-03f92f994107",
+  "tags": []
+}

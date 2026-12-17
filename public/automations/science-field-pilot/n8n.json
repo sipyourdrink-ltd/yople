@@ -1,0 +1,118 @@
+{
+  "id": "4b206ae7559da0ab",
+  "name": "Yople | Detect stale disabled follow-ups",
+  "active": false,
+  "nodes": [
+    {
+      "id": "18e41407-a709-57dc-83ac-40efab44bb11",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "7a0202c8-c401-5c26-b2be-27cd014d1079",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"caseId\":\"demo-7\",\"formVersion\":\"v12\",\"exportVersion\":\"v12\",\"expected\":[{\"field\":\"household_size\",\"eligible\":true,\"missing\":[\"omitted\"]},{\"field\":\"followup\",\"eligible\":false,\"missing\":[\"omitted\",\"empty\"]}],\"values\":{\"household_size\":0,\"followup\":\"\"}}},{\"json\":{\"caseId\":\"demo-7\",\"formVersion\":\"v12\",\"exportVersion\":\"v12\",\"expected\":[{\"field\":\"household_size\",\"eligible\":true,\"missing\":[\"omitted\"]},{\"field\":\"followup\",\"eligible\":false,\"missing\":[\"omitted\",\"empty\"]}],\"values\":{\"household_size\":0,\"followup\":\"retained after eligibility was reversed\"}}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "11ac4420-eb26-5664-a664-63c8c5731a3f",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "fb4afc00-64fb-5264-8b9c-b65031b088a1",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst id = v => typeof v==='string' && v.trim().length>0;\n    const missing = ['omitted','null','empty','empty-array'];\n    const atom = v => v===null || typeof v==='string' || typeof v==='boolean' || Number.isFinite(v);\n    if (!x || ![x.caseId,x.formVersion,x.exportVersion].every(id) ||\n        !Array.isArray(x.expected) || !x.expected.length || !x.values ||\n        typeof x.values!=='object' || Array.isArray(x.values) ||\n        !Object.values(x.values).every(v=>atom(v) || Array.isArray(v) && v.every(atom))) throw Error('Invalid case export');\n    const seen = new Set(), exceptions = [];\n    for (const rule of x.expected) {\n      if (!rule || !id(rule.field) || seen.has(rule.field) || typeof rule.eligible!=='boolean' ||\n          !Array.isArray(rule.missing) || !rule.missing.length ||\n          !rule.missing.every(v=>missing.includes(v))) throw Error('Invalid expected route');\n      seen.add(rule.field);\n      const value = Object.hasOwn(x.values,rule.field) ? x.values[rule.field] : undefined;\n      let state = 'filled';\n      if (value===undefined) state='omitted';\n      else if (value===null) state='null';\n      else if (value==='') state='empty';\n      else if (Array.isArray(value) && value.length===0) state='empty-array';\n      const mismatch = rule.eligible ? state!=='filled' : !rule.missing.includes(state);\n      if (mismatch) exceptions.push({field:rule.field,eligible:rule.eligible,state});\n    }\n    const versionMismatch = x.formVersion!==x.exportVersion;\n    return {route:exceptions.length || versionMismatch ? 'hold' : 'review',\n      details:{caseId:x.caseId,versionMismatch,exceptions}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"science-field-pilot\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"science-field-pilot\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "abb38f00-fd48-5d50-9152-ab1bf9ac3fb1",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Detect stale disabled follow-ups\nA versioned rehearsal export is ready beside the approved expected eligible and disabled fields.\n\n**Input.** caseId, formVersion and exportVersion are nonempty strings. expected is a nonempty array of unique {field,eligible,missing} where eligible is a boolean marking a scripted field expected to contain an answer and missing lists accepted absence representations from omitted, null, empty and empty-array. values is one plain JSON object of field exports, using finite scalars or arrays of finite scalars.\n\n**Output.** Fields whose exported presence disagrees with final eligibility, and mismatched form version if present.\n\n**Human decision.** Interviewers perform timed trials. The survey lead decides whether the revised form can enter training.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "f7fad734-0e8c-5da0-bee5-eb9717a5c83c",
+  "tags": []
+}

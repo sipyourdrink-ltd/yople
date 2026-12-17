@@ -1,0 +1,118 @@
+{
+  "id": "01a0583b53af32ba",
+  "name": "Yople | Screen staged tote identity conflicts",
+  "active": false,
+  "nodes": [
+    {
+      "id": "1a2304a6-36f0-559b-8768-d60f7366717a",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "ab7b4390-7e0c-5d86-ba43-363a4fff14a3",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"expected\":[{\"token\":\"A1\",\"order\":\"A\",\"tote\":\"T10\"},{\"token\":\"B1\",\"order\":\"B\",\"tote\":\"T11\"}],\"staged\":[{\"token\":\"A1\",\"order\":\"A\",\"tote\":\"T10\"},{\"token\":\"B1\",\"order\":\"B\",\"tote\":\"T11\"}]}},{\"json\":{\"expected\":[{\"token\":\"A1\",\"order\":\"A\",\"tote\":\"T10\"},{\"token\":\"B1\",\"order\":\"B\",\"tote\":\"T11\"}],\"staged\":[{\"token\":\"A1\",\"order\":\"A\",\"tote\":\"T10\"},{\"token\":\"B1\",\"order\":\"B\",\"tote\":\"T10\"}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "228216c6-31fb-5452-bea3-d50e7dfd0bff",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "4945963f-cff1-5cce-84de-1bb26f56f76c",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nif (!Array.isArray(x?.expected) || !x.expected.length || !Array.isArray(x.staged)) throw Error('Tote lists required');\n    const valid = row => row && ['token', 'order', 'tote'].every(key => typeof row[key] === 'string' && row[key].trim());\n    if (![...x.expected, ...x.staged].every(valid)) throw Error('Invalid tote row');\n    const expected = new Map(x.expected.map(row => [row.token, row]));\n    if (expected.size !== x.expected.length) throw Error('Expected pack tokens must be unique');\n\n    const held = new Set();\n    const scans = new Map();\n    const expectedLabels = new Map();\n    for (const row of x.expected) {\n      if (!expectedLabels.has(row.tote)) expectedLabels.set(row.tote,[]);\n      expectedLabels.get(row.tote).push(row);\n    }\n    const seen = new Set();\n    const mismatches = [];\n    for (const row of x.staged) {\n      const prior = expected.get(row.token);\n      const physical = scans.get(row.tote) || [];\n      physical.push(row);\n      scans.set(row.tote, physical);\n      if (seen.has(row.token) || !prior || prior.order !== row.order || prior.tote !== row.tote) {\n        mismatches.push(row.token);\n        held.add(row.order);\n        if (prior) held.add(prior.order);\n      }\n      seen.add(row.token);\n    }\n    const missing = x.expected.filter(row => !seen.has(row.token));\n    missing.forEach(row => held.add(row.order));\n    const repeatedLabels = new Set();\n    for (const labels of [expectedLabels,scans]) {\n      for (const [tote,rows] of labels) if (rows.length>1) repeatedLabels.add(tote);\n    }\n    for (const tote of repeatedLabels) {\n      for (const row of [...(expectedLabels.get(tote) || []),...(scans.get(tote) || [])]) {\n        held.add(row.order);\n        if (expected.has(row.token)) held.add(expected.get(row.token).order);\n      }\n    }\n    return {route: held.size ? 'hold' : 'review', details: {\n      heldOrders: [...held].sort(), missing: missing.map(row => row.token), repeatedLabels:[...repeatedLabels], mismatches\n    }};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"pick\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"pick\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "a7e10e33-edf9-5a10-ae7c-d8e1e98f9a8b",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Screen staged tote identity conflicts\nA staged pick-wave export supplies one snapshot of expected pack tokens and observed physical tote scans.\n\n**Input.** expected and staged are arrays of {token,order,tote}, all nonempty string IDs. A pack token identifies an order or an approved split child; staged contains one row per physical tote.\n\n**Output.** Missing pack tokens, repeated tote labels, mismatched scans and every order ID that the checker must hold.\n\n**Human decision.** Picker counts goods and dispatcher releases freight\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "5d4cbc90-5b06-563f-8bc6-140a6586700b",
+  "tags": []
+}

@@ -1,0 +1,118 @@
+{
+  "id": "4e932ee7f9a8e2d0",
+  "name": "Yople | Find peak crate demand and first short dispatch",
+  "active": false,
+  "nodes": [
+    {
+      "id": "94d45383-5c60-5483-8dd2-2ebf3ca51d7c",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "32a0951e-d1a0-5302-9693-3c5804d4e9da",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"pool\":10,\"blocks\":[{\"id\":\"Mon\",\"issue\":0,\"release\":60,\"crates\":8},{\"id\":\"Tue\",\"issue\":60,\"release\":120,\"crates\":6}]}},{\"json\":{\"pool\":10,\"blocks\":[{\"id\":\"Mon\",\"issue\":0,\"release\":61,\"crates\":8},{\"id\":\"Tue\",\"issue\":60,\"release\":120,\"crates\":6}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "da4a9701-8cb3-5ccc-86a6-eebe23b5c0ac",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "a945db67-719b-5fc0-9697-f295c2f41800",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst n=v=>Number.isSafeInteger(v) && v>=0 && v<=1e9;\n    if (!n(x?.pool) || !Array.isArray(x.blocks) || x.blocks.length>10000) throw Error('Invalid crate plan');\n    const ids=new Set(), pending=[], events=new Map();\n    const at=t=>{\n      if (!events.has(t)) events.set(t,{released:0,issued:0,dispatches:[]});\n      return events.get(t);\n    };\n    for (const row of x.blocks) {\n      if (!row || typeof row.id!=='string' || !row.id.trim() || ids.has(row.id) ||\n          !n(row.issue) || !n(row.crates) || !row.crates ||\n          (row.release!==null && (!n(row.release) || row.release<=row.issue))) throw Error('Invalid dispatch block');\n      ids.add(row.id);\n      const issued=at(row.issue);\n      issued.issued+=row.crates;\n      issued.dispatches.push(row.id);\n      if (row.release===null) pending.push(row.id);\n      else at(row.release).released+=row.crates;\n    }\n    let requested=0, peak=0, firstShort=null;\n    for (const time of [...events.keys()].sort((a,b)=>a-b)) {\n      const event=events.get(time);\n      requested+=event.issued-event.released;\n      peak=Math.max(peak,requested);\n      if (!firstShort && event.issued && requested>x.pool) {\n        firstShort={minute:time,dispatches:event.dispatches,deficit:requested-x.pool};\n      }\n    }\n    return {route:firstShort?'hold':'review',details:{peak,firstShort,unconfirmedReleases:pending}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-returnable-crate-circuit\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-returnable-crate-circuit\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "f1e83bc4-f91b-5a72-bbc2-3ddd2dfd5a1e",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Find peak crate demand and first short dispatch\nA coordinator freezes planned dispatch blocks and confirmed post-inspection release times.\n\n**Input.** pool is a confirmed nonnegative integer crate count. blocks is an array of up to 10000 unique {id,issue,release,crates} entries. issue and release are nonnegative integer minutes on one timeline, release strictly follows issue or is null when unconfirmed. crates is a positive integer. Numeric quantities are at most one billion.\n\n**Output.** Peak simultaneous requested crates, first overcommitted dispatch minute and deficit, and IDs with unconfirmed release. A short dispatch holds the allocation for the coordinator.\n\n**Human decision.** The distribution coordinator checks that each release is the actual post-inspection availability and decides how to resolve any morning shortfall.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "f0214d7b-038f-56d3-b07b-bf93f1835ea9",
+  "tags": []
+}

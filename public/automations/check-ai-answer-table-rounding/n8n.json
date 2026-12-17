@@ -1,0 +1,118 @@
+{
+  "id": "259c5a696b54eeb5",
+  "name": "Yople | Trace table and prose rounding stages",
+  "active": false,
+  "nodes": [
+    {
+      "id": "f8935fed-9e1c-5fc2-9c2d-36a157d06468",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "ae74a47b-8111-5108-9c3e-e5d5e254b718",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"sourceTicks\":[14,16],\"ticksPerReportUnit\":10,\"reportedUnits\":3,\"mode\":\"halfAway\"}},{\"json\":{\"sourceTicks\":[14,14],\"ticksPerReportUnit\":10,\"reportedUnits\":2,\"mode\":\"halfAway\"}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "3b895d9b-2062-5f9d-909d-255c717982f9",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "45f91f15-9af3-5779-a2e0-db1f734b9661",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nif (!x || !Array.isArray(x.sourceTicks) || !x.sourceTicks.length || x.sourceTicks.length>5000 ||\n        !x.sourceTicks.every(v=>Number.isSafeInteger(v) && Math.abs(v)<=1e9) ||\n        !Number.isSafeInteger(x.ticksPerReportUnit) || x.ticksPerReportUnit<1 || x.ticksPerReportUnit>1e9 ||\n        !Number.isSafeInteger(x.reportedUnits) || Math.abs(x.reportedUnits)>5e12 ||\n        !['halfAway','halfEven','towardZero'].includes(x.mode)) throw Error('Invalid rounding evidence');\n    const round = v => {\n      const magnitude=Math.abs(v);\n      const whole=Math.floor(magnitude/x.ticksPerReportUnit);\n      const remainder=magnitude%x.ticksPerReportUnit;\n      const twice=2*remainder;\n      const up=x.mode!=='towardZero' && (twice>x.ticksPerReportUnit ||\n        (twice===x.ticksPerReportUnit && (x.mode==='halfAway' || whole%2===1)));\n      const rounded=whole+Number(up);\n      return v<0 && rounded ? -rounded : rounded;\n    };\n    const rowSum=x.sourceTicks.reduce((sum,v)=>sum+round(v),0);\n    const aggregate=round(x.sourceTicks.reduce((sum,v)=>sum+v,0));\n    const matches=[];\n    if (rowSum===x.reportedUnits) matches.push('sumRoundedRows');\n    if (aggregate===x.reportedUnits) matches.push('roundAggregate');\n    return {route:rowSum===aggregate && matches.length?'review':'hold',details:{rowSum,aggregate,matches,\n      rowDifference:rowSum-x.reportedUnits,aggregateDifference:aggregate-x.reportedUnits}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-ai-answer-table-rounding\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-ai-answer-table-rounding\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "062a4f31-4c18-5cb6-bcd3-eedb5a5b2933",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Trace table and prose rounding stages\nThe editor supplies exact homogeneous source measurements and the published prose total for the same population.\n\n**Input.** sourceTicks is a nonempty array of up to 5000 signed integers each of magnitude at most one billion. ticksPerReportUnit is a positive integer up to one billion. reportedUnits is a signed integer in reporting units. mode is halfAway, halfEven or towardZero.\n\n**Output.** Rounded-row sum and rounded-aggregate total in reporting units, differences from the cited reported total, and matching calculation stages. Hold if the stages disagree or the reported total matches neither.\n\n**Human decision.** The data editor verifies a common population and unit, the declared rounding convention and which stage the publication intends.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "2f1ad557-adb4-550e-a012-eebb615c3318",
+  "tags": []
+}

@@ -1,0 +1,118 @@
+{
+  "id": "fd75fa42969f6d0a",
+  "name": "Yople | Flag meter intervals crossing tariff boundaries",
+  "active": false,
+  "nodes": [
+    {
+      "id": "90749085-6794-5169-88b1-022dddb73e51",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "87bcd8dd-d31a-551f-b888-0da70a44a80b",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"start\":29923920,\"end\":29923980,\"step\":30,\"readings\":[{\"start\":29923920,\"end\":29923950,\"wh\":320},{\"start\":29923950,\"end\":29923980,\"wh\":460}],\"tariffs\":[{\"start\":29923920,\"end\":29923950,\"bucket\":\"off-peak\"},{\"start\":29923950,\"end\":29923980,\"bucket\":\"peak\"}]}},{\"json\":{\"start\":29923920,\"end\":29923980,\"step\":30,\"readings\":[{\"start\":29923920,\"end\":29923950,\"wh\":320},{\"start\":29923950,\"end\":29923980,\"wh\":460}],\"tariffs\":[{\"start\":29923920,\"end\":29923940,\"bucket\":\"off-peak\"},{\"start\":29923940,\"end\":29923980,\"bucket\":\"peak\"}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "624cbf99-c02b-57a8-bf31-63537dc5c025",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "be7ac40f-7cc2-575f-b52c-d4f75311a8a0",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst time = v => Number.isSafeInteger(v) && Math.abs(v) <= 1e10;\nif (!x || !time(x.start) || !time(x.end) || x.end <= x.start || !Number.isSafeInteger(x.step) || x.step <= 0 ||\n    (x.end - x.start) % x.step || (x.end - x.start) / x.step > 1500 ||\n    !Array.isArray(x.readings) || !Array.isArray(x.tariffs) || !x.tariffs.length) throw new Error(\"Invalid metering window\");\nlet cursor = x.start;\nfor (const tariff of x.tariffs) {\n    if (!tariff || !time(tariff.start) || !time(tariff.end) || tariff.start !== cursor || tariff.end <= tariff.start ||\n        typeof tariff.bucket !== \"string\" || !tariff.bucket.trim()) throw new Error(\"Unverified tariff calendar\");\n    cursor = tariff.end;\n}\nif (cursor !== x.end) throw new Error(\"Tariff calendar does not cover the window\");\nconst readings = new Map();\nconst conflicts = new Set();\nconst offGrid = [];\nlet identicalRepeats = 0;\nfor (const row of x.readings) {\n    if (!row || !time(row.start) || !time(row.end) || row.end <= row.start ||\n        !Number.isSafeInteger(row.wh) || row.wh < 0 || row.wh > 1e9) throw new Error(\"Invalid accepted reading\");\n    if (row.end - row.start !== x.step || row.start < x.start || row.end > x.end || (row.start - x.start) % x.step) {\n        offGrid.push({start: row.start, end: row.end});\n        continue;\n    }\n    if (!readings.has(row.start)) readings.set(row.start, row.wh);\n    else if (readings.get(row.start) === row.wh) identicalRepeats++;\n    else conflicts.add(row.start);\n}\nconst missing = [];\nconst crossings = [];\nconst allocated = new Map();\nlet unallocatedWh = 0;\nfor (let current = x.start; current < x.end; current += x.step) {\n    if (!readings.has(current)) missing.push(current);\n    else if (!conflicts.has(current)) {\n        const wh = readings.get(current);\n        const tariff = x.tariffs.find(item => item.start <= current && item.end > current);\n        if (tariff.end < current + x.step) {\n            crossings.push({start: current, end: current + x.step, wh});\n            unallocatedWh += wh;\n        } else allocated.set(tariff.bucket, (allocated.get(tariff.bucket) || 0) + wh);\n    }\n}\nreturn {route: missing.length || conflicts.size || crossings.length || offGrid.length ? \"hold\" : \"review\",\n    details: {missing, conflicts: [...conflicts], crossings, offGrid, identicalRepeats, unallocatedWh, allocated: [...allocated].map(([bucket, wh]) => ({bucket, wh}))}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"engineering-meter-calendar\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"engineering-meter-calendar\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "7642f30d-3f35-5b03-81cd-0f818d302e90",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Flag meter intervals crossing tariff boundaries\nA metering specialist supplies one reconciled meter-day file with UTC bounds and an approved UTC tariff calendar.\n\n**Input.** start, end and every interval and tariff boundary are UTC epoch minutes bounded by 1e10. step is a positive integer minute interval and bounds divide into at most 1500 slots. readings contain start, end and nonnegative Wh integer at most 1e9, from accepted increments without cumulative register resets. tariffs contain contiguous start/end bounds and a nonempty bucket, covering the full window.\n\n**Output.** Wh by tariff bucket, cross-boundary unsplit Wh, missing, conflicting and off-grid intervals; identical repeats are counted separately. Crossing intervals are held unallocated.\n\n**Human decision.** The metering owner confirms reset history, allocation rules and ambiguous timestamps before accepting any correction.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "5217264d-0b4e-5584-bb3a-6394d70771fb",
+  "tags": []
+}

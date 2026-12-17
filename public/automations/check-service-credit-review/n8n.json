@@ -1,0 +1,118 @@
+{
+  "id": "31d5e027dce7dc36",
+  "name": "Yople | Separate previously covered outage minutes",
+  "active": false,
+  "nodes": [
+    {
+      "id": "6017cd38-228f-5d63-89b1-3d14b53a1457",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "69310f52-98c9-5955-9ad1-e97fce3495bc",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\":{\"start\":0,\"end\":100,\"observationComplete\":true,\"outages\":[{\"start\":20,\"end\":50},{\"start\":40,\"end\":60}],\"covered\":[{\"start\":60,\"end\":90}]}},{\"json\":{\"start\":0,\"end\":100,\"observationComplete\":true,\"outages\":[{\"start\":20,\"end\":50},{\"start\":40,\"end\":60}],\"covered\":[{\"start\":30,\"end\":45},{\"start\":40,\"end\":50}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "98841ba9-ab17-5037-af07-8d9ea549b0f7",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "ee3eeadf-958a-580b-a9c4-47e18887ab29",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x){\nconst minute = v => Number.isSafeInteger(v) && Math.abs(v) <= 1e10;\nif (!x || !minute(x.start) || !minute(x.end) || x.end <= x.start ||\n    typeof x.observationComplete !== \"boolean\") throw new Error(\"Invalid outage window\");\nconst merge = rows => {\n    if (!Array.isArray(rows) || rows.length > 10000) throw new Error(\"Invalid interval list\");\n    const within = [];\n    for (const row of rows) {\n        if (!row || !minute(row.start) || !minute(row.end) || row.start >= row.end) throw new Error(\"Invalid evidence interval\");\n        const start = Math.max(row.start, x.start);\n        const end = Math.min(row.end, x.end);\n        if (start < end) within.push({start, end});\n    }\n    within.sort((a, b) => a.start - b.start);\n    const merged = [];\n    for (const interval of within) {\n        const last = merged[merged.length - 1];\n        if (last && last.end >= interval.start) last.end = Math.max(last.end, interval.end);\n        else merged.push(interval);\n    }\n    return merged;\n};\nconst outages = merge(x.outages);\nconst covered = merge(x.covered);\nconst residual = [];\nlet distinctMinutes = 0;\nlet overlapMinutes = 0;\nlet i = 0;\nfor (const outage of outages) {\n    distinctMinutes += outage.end - outage.start;\n    let cursor = outage.start;\n    while (i < covered.length && covered[i].end <= cursor) i++;\n    for (let j = i; j < covered.length && covered[j].start < outage.end; j++) {\n        const start = Math.max(cursor, covered[j].start);\n        const end = Math.min(outage.end, covered[j].end);\n        if (start >= end) continue;\n        if (cursor < start) residual.push({start: cursor, end: start});\n        overlapMinutes += end - start;\n        cursor = end;\n    }\n    if (cursor < outage.end) residual.push({start: cursor, end: outage.end});\n}\nreturn {route: overlapMinutes || !x.observationComplete ? \"hold\" : \"review\",\n    details: {outages, distinctMinutes, overlapMinutes, residualMinutes: distinctMinutes - overlapMinutes, residual, observationComplete: x.observationComplete}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"check-service-credit-review\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"check-service-credit-review\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "d4f151ea-4798-534f-ad2f-8b1d3995f5fc",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Separate previously covered outage minutes\nThe service owner submits verified interruption intervals and previously confirmed coverage intervals for one fixed reporting window and service population.\n\n**Input.** start and end define a half-open window in safe UTC epoch minutes bounded by 1e10. outages and covered are lists of {start, end} in the same minute scale, each with start < end. Outages are independently verified total interruptions. Covered intervals are already confirmed by the account owner. observationComplete records whether the owner has verified coverage for the whole reporting window.\n\n**Output.** Distinct outage minutes, minutes overlapping previously confirmed coverage and residual outage intervals in UTC minutes. Hold means prior coverage overlaps or source observation is incomplete. This is a duration screen.\n\n**Human decision.** The claim owner verifies the shared service population, reporting cutoff and prior interval evidence, then handles the claim decision separately.\n\nManual run = two artificial checks (review, hold). For real data use the sub-workflow trigger. No writes or automatic approval.",
+        "height": 385,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "8434b813-a2ac-5de8-b740-dd21045833d0",
+  "tags": []
+}
