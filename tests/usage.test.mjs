@@ -206,7 +206,7 @@ test("hosted MCP observes only complete semantic tool results, including empty s
   const calls = capture(t);
   const event = "yople-mcp-get-record";
   const modern = "2026-07-28";
-  const meta = {"io.modelcontextprotocol/protocolVersion":modern};
+  const meta = {"io.modelcontextprotocol/protocolVersion":modern,"io.modelcontextprotocol/clientCapabilities":{}};
   for (const request of [
     rpc("initialize"),rpc("ping"),rpc("tools/list"),rpc("unknown"),
     rpc("server/discover",{_meta:meta},{"MCP-Protocol-Version":modern,"Mcp-Method":"server/discover"}),

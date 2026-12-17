@@ -156,7 +156,7 @@ async function send(server, method, params = {}, options = {}) {
     h["MCP-Protocol-Version"] = current;
     h["Mcp-Method"] = method;
     if (method === "tools/call") h["Mcp-Name"] = params.name;
-    params = { ...params, _meta: { [ns + "protocolVersion"]: current, [ns + "clientInfo"]: { name: "test", version: "1" } } };
+    params = { ...params, _meta: { [ns + "protocolVersion"]: current, [ns + "clientCapabilities"]: {}, [ns + "clientInfo"]: { name: "test", version: "1" } } };
   }
   if (method === "initialize") delete h["MCP-Protocol-Version"];
   const body = options.raw ?? JSON.stringify({ jsonrpc: "2.0", id: options.notify ? undefined : 0, method, params });

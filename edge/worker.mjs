@@ -54,6 +54,18 @@ const validID = id => typeof id === "string" && id.length <= 128 && /^[a-z0-9]+(
 const encode = new TextEncoder();
 const decode = new TextDecoder("utf-8", { fatal: true });
 
+// MCP mirrors names in HTTP headers, using a Base64 sentinel for UTF-8 or
+// otherwise non-header-safe values. Compare the decoded value with the body.
+function headerName(value) {
+  if (typeof value !== "string" || !value || !/^[\x20-\x7e]+$/.test(value) || value !== value.trim()) return null;
+  if (!value.startsWith("=?base64?") || !value.endsWith("?=")) return value;
+  try {
+    return decode.decode(Uint8Array.from(atob(value.slice(9, -2)), c => c.charCodeAt(0)));
+  } catch {
+    return null;
+  }
+}
+
 async function boundedBody(message, max) {
   if (!message.body) return new Uint8Array();
   const chunks = [];
@@ -216,14 +228,24 @@ export default {
         ("params" in rpc && !record(rpc.params))) return error(-32600, "Invalid request");
     id = rpc.id;
     const { method, params = {} } = rpc;
+    if ("_meta" in params && !record(params._meta)) return error(-32602, "Invalid request metadata");
+    const metadata = params._meta || {};
     const header = h.get("MCP-Protocol-Version");
-    const version = params._meta?.[meta + "protocolVersion"];
-    const modern = header === MODERN || version !== undefined || method === "server/discover";
+    const version = metadata[meta + "protocolVersion"];
+    const modern = header === MODERN || method === "server/discover" ||
+      ["protocolVersion", "clientCapabilities", "clientInfo"].some(key => Object.hasOwn(metadata, meta + key));
     if (header && !supported.includes(header))
       return error(-32022, "Unsupported protocol version", 400, { supported, requested: header });
+    if (modern && typeof version === "string" && version !== MODERN)
+      return error(-32022, "Unsupported per-request protocol version", 400, { supported: [MODERN], requested: version });
+    const nameKey = { "tools/call": "name", "resources/read": "uri", "prompts/get": "name" }[method];
     if (modern && (!header || header !== version || h.get("Mcp-Method") !== method ||
-        (method === "tools/call" && h.get("Mcp-Name") !== params.name)))
+        (nameKey && (typeof params[nameKey] !== "string" || headerName(h.get("Mcp-Name")) !== params[nameKey]))))
       return error(-32020, "Header mismatch");
+    if (modern && (!record(metadata[meta + "clientCapabilities"]) ||
+        (Object.hasOwn(metadata, meta + "clientInfo") && (!record(metadata[meta + "clientInfo"]) ||
+          !["name", "version"].every(key => typeof metadata[meta + "clientInfo"][key] === "string")))))
+      return error(-32602, "Missing or invalid client metadata");
     if (id === undefined) return method.startsWith("notifications/") ? reply(202) : error(-32600, "Missing ID");
     const success = result => reply(200, { jsonrpc: "2.0", id, result: modern
       ? { ...result, resultType: "complete", _meta: { [meta + "serverInfo"]: serverInfo } } : result });
@@ -233,8 +255,11 @@ export default {
     }
     const cache = modern ? { cacheScope: "public", ttlMs: 60000 } : {};
     if (method === "server/discover" && modern) return success({ supportedVersions: supported, capabilities, ...cache });
-    if (method === "ping") return success({});
-    if (method === "tools/list") return success({ tools, ...cache });
+    if (method === "ping" && !modern) return success({});
+    if (method === "tools/list") {
+      if ("cursor" in params) return error(-32602, "Invalid cursor", modern ? 400 : 200);
+      return success({ tools, ...cache });
+    }
     if (method !== "tools/call") return error(-32601, "Method not found", modern ? 404 : 200);
     const { name, arguments: args } = params;
     const tool = tools.find(t => t.name === name);
