@@ -14,3 +14,24 @@ Ten fictional exercises for evaluating a proposed language capability locally. I
 | `compute-quota-reservation` | Check an accelerator allocation against an enforceable spending limit |
 | `training-run-prerequisites` | Review whether a small model adaptation experiment is justified |
 | `language-slice-release-check` | Decide a language pilot separately for each verified capability |
+
+## Review the portable records
+
+The [example package](../examples/language-pilot/) contains ten workflows, a company, and
+its dependency graph as Portable Record v1 JSON. Their published snapshot and
+catalog URLs refer to a candidate, so use the public catalog separately for live
+lookups. The examples keep the current public catalog and Worker footprint stable.
+
+Each workflow has two original fictional inputs. Read the workflow and compare its
+case and control in [inputs.json](../examples/language-pilot/inputs.json) before
+consulting [expected.json](../examples/language-pilot/expected.json). For technical
+review, run the local importer from the source checkout.
+
+```sh
+python3 -B import_record.py examples/language-pilot/portable/workflows/ime-composition-no-edit.json --adapter portable-json@1
+```
+
+The [validation receipt](../examples/language-pilot/validation.json) lists hashes
+for the portable files and their [raw records](../examples/language-pilot/raw/).
+Check citations and limitations in the source record before using its review steps.
+The graph separates parallel analysis from the final human review.

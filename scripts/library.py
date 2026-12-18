@@ -35,7 +35,7 @@ def require(ok, message):
 
 def extend(root: Path, rows, *, collection="pilot"):
     """Add one checked batch. Its comparisons may point to earlier collections."""
-    source = {"languagepilot": NOTES + "languagepilot.md", "pilot": PILOT, "practice": PRACTICE, "fieldwork": NOTES + "fieldwork.md",
+    source = {"pilot": PILOT, "practice": PRACTICE, "fieldwork": NOTES + "fieldwork.md",
               "atlas": NOTES + "atlas.md", "teamwork": NOTES + "teamwork.md", "community": NOTES + "community.md",
               "governance": NOTES + "governance.md", "applied": NOTES + "applied.md",
               "fieldguide": NOTES + "fieldguide.md", "studio": NOTES + "studio.md", "workshop": NOTES + "workshop.md", "longform": NOTES + "longform.md"}[collection]

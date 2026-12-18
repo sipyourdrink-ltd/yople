@@ -7,17 +7,15 @@ Use the hosted procedures for a supervised walk-through and the catalog exercise
 
 **Your people. Human or otherwise.**
 
-An open library of **1385 workflows, 51 roles, 17 operating procedures and 1397 scenarios** across **32 departments**. Pick a task, see who owns each step, check what should stop the work and try a fictional case before giving it to a team. Use one file, keep a complete offline copy or connect an AI client.
+An open library of **1375 workflows, 51 roles, 17 operating procedures and 1387 scenarios** across **32 departments**. Pick a task, see who owns each step, check what should stop the work and try a fictional case before giving it to a team. Use one file, keep a complete offline copy or connect an AI client.
 
 [Browse Yople](https://yople.org/) · [Documentation](https://docs.yople.org/) · [Public API](https://api.yople.org/) · [Download ZIP](https://yople.org/yople.zip) · [API & MCP](https://yople.org/agents) · [Source and credits](ATTRIBUTION.md)
 
 ## Start with a team
 
-Choose one of [nine virtual companies](https://yople.org/companies) or [build an enterprise](https://yople.org/enterprises#compose) locally. A company connects workflows to named inputs, owners, SOPs and acceptance checks. Each of the [twelve graphs](https://yople.org/graphs) marks parallel drafts and handoffs that need human review. The three sample enterprises cover food distribution, a simulated astronomy exhibition and accessible teaching material.
+Choose one of [eight virtual companies](https://yople.org/companies) or [build an enterprise](https://yople.org/enterprises#compose) locally. A company connects workflows to named inputs, owners, SOPs and acceptance checks. Each of the [eleven graphs](https://yople.org/graphs) marks parallel drafts and handoffs that need human review. The three sample enterprises cover food distribution, a simulated astronomy exhibition and accessible teaching material.
 
 For an assistant, install the [Yople agent plugin](https://yople.org/yople-agent-plugin.zip) through a supported client's own plugin interface. The package combines a small skill with the existing read-only MCP at `https://yople.org/mcp`: find a workflow, read its sources and graph, then copy or open it. Follow the [installation and removal guide](https://docs.yople.org/agents/) and [client verification matrix](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/agent-plugins.md). It does not execute workflows or require an API key. The [standalone skill](https://yople.org/yople-skill.zip), [public API](https://api.yople.org/) and [offline ZIP](https://yople.org/yople.zip) remain available. Yople is an independent project.
-
-The [Language pilot desk](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/languagepilot.md) links fictional exercises for regional evidence, corpus permissions, multilingual retrieval, input methods, and a cost-bounded training decision.
 
 Try asking your assistant to find the Harvest Network graph, identify the first parallel steps, name the expected evidence and stop before the first review. No installation is needed for clients that can read the [public library](https://yople.org/library.json). The [ten pilot workflows](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/pilot.md) include paired synthetic checks.
 

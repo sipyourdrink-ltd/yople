@@ -21,7 +21,7 @@ const procedure = guide && guideLibrary.find(item => item.id === guide.id);
 const toolLink = automationCatalog.links[id as keyof typeof automationCatalog.links];
 const related = usesWorkflow(id);
 const [primary, ...others] = scenarios;
-const exercise = ['practice', 'fieldwork', 'teamwork', 'atlas', 'community', 'governance', 'languagepilot'].find(group => primary.id === `${group}-${id}`);
+const exercise = ['practice', 'fieldwork', 'teamwork', 'atlas', 'community', 'governance'].find(group => primary.id === `${group}-${id}`);
 const dataPath = `/workflows/${id}.json`;
 const markdown = `/workflows/${id}.md`;
 const kind = brief ? 'Detailed brief' : 'Role graph only';
