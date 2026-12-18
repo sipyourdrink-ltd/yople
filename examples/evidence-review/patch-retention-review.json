@@ -1,0 +1,108 @@
+{
+  "data": {
+    "brief": {
+      "blocked_if": "A head is unexplained, upstream differs, pending work remains, access is uncertain, or the recovery copy fails verification.",
+      "deliverable": "Evidence matrix matching each head to a surviving patch or a preserved exception. List missing metadata and the next owner decision.",
+      "inputs": "Fictional repository IDs, every branch head, merge receipts, upstream content at a fixed revision, open work, dependent builds and an offline restoration manifest."
+    },
+    "case": "Two edits landed in one squashed commit. A later branch added a third change. One comparison shows different hashes and the other finds only the first two edits.",
+    "completion_nodes": [
+      "review"
+    ],
+    "delta": "Accounts separately for surviving edits, unrelated branches and the loss of hosting metadata.",
+    "id": "patch-retention-review",
+    "kind": "brief",
+    "locale": "en",
+    "mode": "reference-only",
+    "nearest_id": "code-review-merge",
+    "plan_hash": "7fd5a45703634ca9e9f7a70861e587cd9c2da40d68111a0ea8e84a20f0b69751",
+    "references": [
+      "https://git-scm.com/docs/git-bundle"
+    ],
+    "scenarios": [
+      {
+        "department": "engineering",
+        "id": "evidence-patch-retention-review",
+        "sop": null,
+        "title": "Check a contribution after a squash merge or branch rename",
+        "workflow": "patch-retention-review"
+      }
+    ],
+    "search_topics": [
+      "squash merge",
+      "branch inventory",
+      "patch equivalence",
+      "recovery copy"
+    ],
+    "source": "https://github.com/sipyourdrink-ltd/yople/blob/main/examples/evidence-review/README.md",
+    "stages": [
+      {
+        "approval_gates": [
+          "production-change",
+          "credentials",
+          "deletion",
+          "external-send"
+        ],
+        "depends_on": [],
+        "id": "scope",
+        "instruction": "Bind the review to the repository ID and all current branch and tag heads. Distinguish an upstream branch from one owned by the contributor. Inventory open work, child forks, consumers and integrations.",
+        "role": "tech-automations",
+        "timeout_seconds": 600
+      },
+      {
+        "approval_gates": [
+          "production-change",
+          "personal-data",
+          "deletion",
+          "external-send"
+        ],
+        "depends_on": [
+          "scope"
+        ],
+        "id": "compare",
+        "instruction": "Compare each surviving edit against the pinned upstream files and tests. A merge label or a matching title is insufficient. Identify patch-equivalent heads separately from distinct work. Include changes made after a merge.",
+        "role": "qa-eval-engineer",
+        "timeout_seconds": 600
+      },
+      {
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "credentials",
+          "external-send"
+        ],
+        "depends_on": [
+          "compare"
+        ],
+        "id": "review",
+        "instruction": "Restore the offline history in isolation, verify its heads, and list host settings it cannot recover. Recheck the original IDs before a decision. Any drift stops review. No repository change follows from this exercise.",
+        "role": "runtime-reliability-engineer",
+        "timeout_seconds": 600
+      }
+    ],
+    "version": 1
+  },
+  "id": "patch-retention-review",
+  "kind": "workflow",
+  "locale": "en",
+  "mode": "reference-only",
+  "provenance": {
+    "hash_basis": "raw-file",
+    "license": "Apache-2.0",
+    "notices": [
+      "https://yople.org/NOTICE",
+      "https://yople.org/ATTRIBUTION.md"
+    ],
+    "record_path": "workflows/patch-retention-review.json",
+    "references": [
+      "https://git-scm.com/docs/git-bundle"
+    ],
+    "source": "https://github.com/sipyourdrink-ltd/yople/blob/main/examples/evidence-review/README.md",
+    "source_revision": null,
+    "source_verified": null
+  },
+  "schema_version": 1,
+  "sha256": "1c26a3cd9d37fc38bce5a0cc54e1d6efce58360e6c8ca364743caa0da019750b",
+  "snapshot": "70093b2c0ad163479ef17f431e1eff7123b39659aef30ae2b1336ee1189b4d64",
+  "url": "https://yople.org/workflows/patch-retention-review"
+}
