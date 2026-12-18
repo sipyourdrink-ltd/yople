@@ -134,8 +134,9 @@ def main():
                 or not case[variable] or not control[variable]
                 or case[variable] == control[variable]):
             raise ValueError(f"Invalid counterexample for {k}")
-        for variant, x in pair.items():
-            if verdict(k, x) != expected[k][variant]["status"]:
+        # The input and answer key can drift together and erase the contrast.
+        for variant, status in (("case", "hold"), ("control", "review")):
+            if verdict(k, pair[variant]) != status or expected[k][variant]["status"] != status:
                 raise ValueError(f"Unexpected result for {k}/{variant}")
         if (
             verdict(k, {"fictional": True}) != "hold"
