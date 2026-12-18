@@ -1,17 +1,13 @@
 # What’s new in Yople
 
-**Since v1.7.0 · 18 December 2026**
+## v1.7.0 · 18 December 2026
 
+- **Follow a job from intake to handoff.** [Browse 393 procedures](https://yople.org/procedures) with an expected result, exceptions and a human decision. Try [receiving a delivery](https://yople.org/procedures#receive) against a purchase order. These are guides for supervised use. Field validation is pending.
+- **Check one part of a task.** [Choose from 168 calculation kits](https://yople.org/automations). Each includes an inactive n8n workflow, Zapier source, a Workato recipe with a local helper and sample inputs. Zapier and Workato workspace imports remain unverified.
+- **Practice with 381 additional fictional exercises**, including 30 longer projects. The catalog now has 1,390 workflow records. Existing IDs and client interfaces are unchanged.
 - **Follow a bilingual edition.** The [multilingual newsroom](https://yople.org/graphs/multilingual-newsroom) links three desks, 14 original workflows, six additional roles and four operating procedures. Practice the handoffs with eight guides and three calculation kits for language coverage, spending reserves and missed slots. The example stops at review and never publishes a story.
 - [Switch languages on a shared page](https://yople.org/procedures#switch-page-language) and check that the reader reaches the same material. [Compare new and returning visitors](https://yople.org/procedures#verify-returning-visitors) when a published update seems to be missing.
-
 - [Investigate a radio audience drop](https://yople.org/workflows/radio-listener-disconnects) with two feeds, a known restart and incomplete logs. Check a double-counted total with the offline examples.
-
-## v1.7.0 · 17 December 2026
-
-- **Follow a job from intake to handoff.** [Browse 382 procedures](https://yople.org/procedures) with an expected result, exceptions and a human decision. Try [receiving a delivery](https://yople.org/procedures#receive) against a purchase order. These are guides for supervised use. Field validation is pending.
-- **Check one part of a task.** [Choose from 165 calculation kits](https://yople.org/automations). Each includes an inactive n8n workflow, Zapier source, a Workato recipe with a local helper and sample inputs. Zapier and Workato workspace imports remain unverified.
-- **Practice with 366 additional fictional exercises**, including 30 longer projects. The catalog now has 1,375 workflow records. Existing IDs and client interfaces are unchanged.
 
 ## v1.6.0 · 16 December 2026
 
