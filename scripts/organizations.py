@@ -31,16 +31,34 @@ def strings(items, label, *, empty=False):
     require(len(set(items)) == len(items), f"Duplicate {label}")
 
 
-def keyed(rows):
+def keyed(rows, *, graph=None):
+    """Index a list, reporting all node ID conflicts within a company graph."""
     require(isinstance(rows, list) and rows, "Expected a nonempty array")
-    result = {}
-    for row in rows:
+    positions = {}
+    for number, row in enumerate(rows, 1):
         fields(row, "id", "title")
         key = row["id"]
         require(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key), f"Invalid ID {key}")
-        require(key not in result, f"Duplicate ID {key}")
-        result[key] = row
-    return result
+        if graph is None:
+            require(key not in positions, f"Duplicate ID {key}")
+        positions.setdefault(key, []).append(str(number))
+
+    if graph is not None:
+        errors = [f"Duplicate ID {key} (rows {', '.join(numbers)})"
+                  for key, numbers in positions.items() if len(numbers) > 1]
+        missing = {}
+        for number, node in enumerate(rows, 1):
+            strings(node["depends_on"], "dependencies", empty=True)
+            for parent in node["depends_on"]:
+                if parent not in positions:
+                    missing.setdefault(parent, []).append(str(number))
+        for parent, numbers in missing.items():
+            where = "row" if len(numbers) == 1 else "rows"
+            errors.append(f"Unknown dependency {parent!r} ({where} {', '.join(numbers)})")
+        if errors:
+            raise ValueError("\n".join([f"Invalid nodes in {graph}", *errors]))
+
+    return {row["id"]: row for row in rows}
 
 
 def order(dependencies):
@@ -58,11 +76,10 @@ def order(dependencies):
 def validate_company(company, root, ids):
     fields(company, "mission", "trigger", "domain", "deliverable")
     strings(company["inputs"], "company inputs")
-    nodes = keyed(company["nodes"])
+    nodes = keyed(company["nodes"], graph=company["id"])
     for node in nodes.values():
         fields(node, "workflow", "sop", "role", "output", "acceptance", "stop_if", "mode")
         strings(node["inputs"], "node inputs")
-        strings(node["depends_on"], "dependencies", empty=True)
         require(node["mode"] in ("local-draft", "human-review"), "Unknown work mode")
         for field in ("workflow", "role", "sop"):
             require(node[field] in ids[field], f"Unknown {field} on {company['id']}/{node['id']}")
