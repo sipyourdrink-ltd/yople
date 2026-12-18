@@ -43,6 +43,19 @@ class GovernanceIntegrityTests(unittest.TestCase):
     def test_valid_pairs_pass(self):
         self.exercise(self.cases)
 
+    def test_matching_answers_cannot_erase_case_control_contrast(self):
+        key = "runtime-pair-check"
+        for variant, measurement, status in (
+            ("control", "M1/P8", "hold"),
+            ("case", "M2/P8", "review"),
+        ):
+            with self.subTest(variant=variant):
+                cases = copy.deepcopy(self.cases)
+                cases[key][variant]["measurement"] = measurement
+                with patch.dict(self.expected[key][variant], status=status):
+                    with self.assertRaisesRegex(ValueError, f"Unexpected result for {key}/{variant}"):
+                        self.exercise(cases)
+
     def test_missing_context_or_empty_pair_fails_before_verdict(self):
         for mode in ("empty_case", "missing_context", "empty_context", "changed_context",
                      "not_fictional", "no_difference", "additional_field", "wrong_shape"):
