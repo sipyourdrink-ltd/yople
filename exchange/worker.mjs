@@ -137,22 +137,26 @@ export class ExchangeQueue extends DurableObject {
     this.sql.exec("INSERT OR IGNORE INTO rotation VALUES (?,?)",epoch,hex(crypto.getRandomValues(new Uint8Array(32))));
     return this.sql.exec("SELECT epoch,salt FROM rotation WHERE epoch=?",epoch).one();
   }
-  admit({receipt,digest,fingerprint,card,pseudonym,epoch}) {
+  async admit({receipt,digest,fingerprint,card,pseudonym,epoch}) {
     const now = Date.now();
     if (this.env.INTAKE !== "on" || Math.floor(now/hour)!==epoch) return 503;
-    return this.store.transactionSync(()=>{
+    const status = this.store.transactionSync(()=>{
       this.cleanup(now);
       const [previous] = this.sql.exec("SELECT digest FROM receipts WHERE receipt=?",receipt).toArray();
       if (previous) return previous.digest === digest ? 202 : 409;
       if (this.sql.exec("SELECT count(*) AS n FROM receipts WHERE source=?",pseudonym).one().n >= 5 ||
           this.sql.exec("SELECT count(*) AS n FROM receipts WHERE created>?",now-day).one().n >= 100 ||
           this.sql.exec("SELECT count(*) AS n FROM receipts").one().n >= 250) return 429;
-      const duplicate = this.sql.exec("SELECT 1 FROM receipts WHERE fingerprint=? LIMIT 1",fingerprint).toArray().length;
+      const duplicate = this.sql.exec("SELECT 1 FROM receipts WHERE fingerprint=? AND (card IS NOT NULL OR state<>'pending') LIMIT 1",fingerprint).toArray().length;
       this.sql.exec(`INSERT INTO receipts(receipt,id,created,digest,fingerprint,source,card)
         VALUES(?,?,?,?,?,?,?)`,receipt,crypto.randomUUID(),now,digest,fingerprint,pseudonym,
         duplicate ? null : JSON.stringify(card));
       return 202;
     });
+    // The alarm seen by hourKey may have fired while the ingress computed
+    // its HMAC. Queue this write in the same turn as the synchronous insert.
+    if (status === 202) await this.store.setAlarm((epoch+1)*hour);
+    return status;
   }
   status(receipt) {
     return this.sql.exec("SELECT state FROM receipts WHERE receipt=? AND created>?",receipt,Date.now()-7*day)

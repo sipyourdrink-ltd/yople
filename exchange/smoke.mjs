@@ -25,16 +25,33 @@ async function start(enabled,authorized,ageDays=0) {
     host:"127.0.0.1",port:0,resourcePersistencePath:persist,
     workers:[{
       name:"adapter",modules:true,script:(ageDays ? "const realNow = Date.now.bind(Date); Date.now = () => realNow() + " + ageDays*86400000 + ";\n" : "") +
-        readFileSync(process.argv[2],"utf8"),
+        readFileSync(process.argv[2],"utf8") + `
+        export class Probe extends ExchangeQueue {
+          async hourKey() {
+            const result = await super.hourKey();
+            if (!this.sql.exec("SELECT 1 FROM receipts LIMIT 1").toArray().length) await this.store.deleteAlarm();
+            return result;
+          }
+          async inspect(expire) {
+            const armed = (await this.store.getAlarm()) !== null;
+            if (expire) await this.alarm();
+            return {armed, rows:this.sql.exec("SELECT count(*) AS n FROM receipts").one().n};
+          }
+        }
+        export class Diagnostics extends WorkerEntrypoint {
+          async fetch(req) {
+            return Response.json(await this.env.QUEUE.getByName("v1").inspect(req.method === "POST"));
+          }
+        }`,
       compatibilityDate:config.compatibility_date,
       bindings:{INTAKE:enabled?"on":"off",CATALOG_IDS:"kit-return",
         OPERATOR_HASHES:authorized?createHash("sha256").update(operator).digest("hex"):""},
-      durableObjects:{QUEUE:{className:config.durable_objects.bindings[0].class_name,useSQLite:true}},
+      durableObjects:{QUEUE:{className:"Probe",useSQLite:true}},
       outboundService:()=>{network++;return new Response(null,{status:502})}
     },{
       name:"operator-client",modules:true,compatibilityDate:config.compatibility_date,
-      serviceBindings:{ADMIN:{name:"adapter",entrypoint:"Moderation"}},
-      script:"export default {fetch(r,env){return env.ADMIN.fetch(r)}}"
+      serviceBindings:{TEST:{name:"adapter",entrypoint:"Diagnostics"},ADMIN:{name:"adapter",entrypoint:"Moderation"}},
+      script:"export default {fetch(r,env){return (new URL(r.url).pathname==='/test' ? env.TEST : env.ADMIN).fetch(r)}}"
     }]
   }));
   publicClient = await runtime.getWorker("adapter");
@@ -76,6 +93,7 @@ try {
   const id = rows[0].id;
   assert.equal((await review({id})).status,422);
   assert.deepEqual(await feed(),[]);
+  assert.deepEqual(await (await admin.fetch("https://example.invalid/test")).json(),{armed:true,rows:2});
   await start(false,false);
   assert.equal((await review({id,...checks})).status,404);
   assert.equal((await pending(operator)).status,404);
@@ -102,11 +120,17 @@ try {
   await start(false,false);
   assert.deepEqual(await feed(),[{type:"matched",id:"kit-return"},{type:"admitted"}]);
   assert.deepEqual(await (await status(receipt)).json(),{state:"admitted"});
+  await start(true,true,6);
+  assert.equal((await post(random())).status,202);
+  assert.deepEqual(await (await pending(operator)).json(),[]);
   await start(true,true,8);
+  const expiry = await admin.fetch("https://example.invalid/test",{method:"POST"});
+  assert.deepEqual(await expiry.json(),{armed:true,rows:1});
   assert.equal((await status(receipt)).status,404);
   assert.deepEqual(await (await pending(operator)).json(),[]);
   assert.equal((await post(random())).status,202);
   assert.deepEqual(await feed(),[{type:"matched",id:"kit-return"},{type:"admitted"}]);
+  assert.equal((await (await pending(operator)).json()).length,1);
   assert.equal(network,0);
 } finally {
   if(runtime) await runtime.dispose();
