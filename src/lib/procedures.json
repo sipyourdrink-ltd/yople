@@ -407,6 +407,42 @@
     "tool": false
   },
   {
+    "id": "maintainer-inbox-triage",
+    "title": "Triage overlapping issue and pull request views into one maintainer queue",
+    "role": "Duty maintainer and repository owner",
+    "trigger": "Start a maintenance pass with the agreed repository scope, saved issue and pull request views, unread and assigned notifications, current review requests, ownership roster and the permissions for each action.",
+    "deliverable": "A dated queue with one row per repository item, all source views, the next actor and action, the reason for waiting and any confirmed action result.",
+    "assistant_scope": "Read live items and prepare the queue, decision requests and reply drafts. Record observed results of separately authorized actions.",
+    "human_gate": "The duty maintainer confirms the next actor and scope. The repository owner or other authorized person decides on each gated action and approves any required reply text before posting.",
+    "steps": [
+      "Record the included repositories, the observation time and which views or pages are available. Carry forward any gaps in coverage.",
+      "Collect candidate items from each view and the notification inbox. Keep the reason each view surfaced an item so overlapping counts can be reconciled.",
+      "Group observations by repository identity and issue or pull request number. Verify transfers or aliases on the item itself and preserve conflicting observations for a live check.",
+      "Open the live item and check its state, assignees, requested reviewers and newest material human communication. Keep bot updates as separate evidence and preserve a direct request that is still outstanding.",
+      "Check the recorded owner and any active handoff before proposing work. Route owned work to its current owner and record outside repositories as referrals.",
+      "Classify each row as needing a maintainer action, waiting on another person, already covered or blocked by missing evidence. Prioritize substantive contributor requests and explicit blockers.",
+      "Choose the smallest useful step for each actionable row. A label can clarify routing, a single reaction can acknowledge an update and a reply can answer an open question. Leave the thread alone when the intended response is already present.",
+      "List proposed labels, exact reaction targets, reply drafts, closures and merge requests as separate decisions. Include the item, intended effect, required approver and a stop condition for each.",
+      "Hand pull requests proposed for merging to the maintainer checking the current revision, independent review and required CI. Route sensitive or out-of-scope material to its authorized owner using the appropriate channel.",
+      "Before applying an authorized action, reread the target and check for a newer reply, changed ownership or an equivalent action. Stop for a fresh decision if new evidence changes the approved action, its target or who can authorize it.",
+      "Read back each authorized action on its target and record whether it took effect, is still pending or needs investigation. Check an uncertain result before considering a retry.",
+      "Hand the queue to the duty maintainer. Reconcile observations to distinct items and leave every outstanding task with a named next actor or a specific question that prevents assignment."
+    ],
+    "acceptance": "Every observed item has one disposition and traceable source views. Each open task names its next actor or hold reason. Posted or applied actions have an exact target, recorded authority and a confirmed result or explicit pending state.",
+    "challenge": "In a fictional queue, Paper Kites #17 appears in Assigned, Inbox and Unlabelled. Its contributor asks who will test a corrected example. A newer bot status follows. The maintainer asked for a sample file on Paper Kites #24 and the contributor has yet to reply. Folded Maps #17 is outside scope. Expect three rows. Prepare one reply draft for Paper Kites #17, leave #24 with the contributor and refer Folded Maps #17 to its owner. Expect zero updates during triage.",
+    "sources": [
+      {
+        "label": "GitHub Docs · Manage notifications from your inbox",
+        "url": "https://github.com/github/docs/blob/c5b9dcb2f554dc5c34011f3f26935f7babeae2a2/content/subscriptions-and-notifications/how-tos/viewing-and-triaging-notifications/managing-notifications-from-your-inbox.md"
+      },
+      {
+        "label": "GitHub Docs · Filter and search issues and pull requests",
+        "url": "https://github.com/github/docs/blob/c5b9dcb2f554dc5c34011f3f26935f7babeae2a2/content/issues/tracking-your-work-with-issues/using-issues/filtering-and-searching-issues-and-pull-requests.md"
+      }
+    ],
+    "tool": false
+  },
+  {
     "id": "restore",
     "title": "Verify service restoration and decide whether a support case can close",
     "role": "Service desk lead and affected user",
@@ -11607,10 +11643,10 @@
     "id": "engineering-review-refresh",
     "title": "Reconcile independent pull request reviews after a late amendment",
     "role": "Maintainer on review duty",
-    "trigger": "A contributor amended a pull request after reviewers approved it. Review the original and current commit IDs, change history, reviewer assignments, protected branch requirements, check results and open discussions.",
-    "deliverable": "Merge-readiness memo for the exact revision listing effective approvals, review gaps, unresolved discussions, applicable check results and a disposition for the maintainer.",
-    "assistant_scope": "Compare saved diffs, recorded approvals and check identities. Draft follow-up questions without posting, approving or merging.",
-    "human_gate": "Independent reviewers own their judgments. Only the authorized maintainer can accept a recorded exception or merge the revision.",
+    "trigger": "A pull request changed after approval or its merge-readiness evidence disagrees. Gather the proposed and reviewed commit IDs, change history, review requests, active target-branch rules, check runs and statuses, open discussions and any queue entry.",
+    "deliverable": "A decision for the exact proposed revision with review and check evidence, open blockers and the next owner. For an authorized merge, record the queue outcome and the integration commit verified on the target branch.",
+    "assistant_scope": "Compare saved diffs, recorded approvals and check identities. Draft follow-up questions and report queue and merge evidence. Posting, retries and merging require their own authority.",
+    "human_gate": "Independent reviewers own their judgments. An authorized maintainer approves a scoped retry or merge and acts within the repository’s active rules.",
     "steps": [
       "Identify the target branch, base commit, previous reviewed tip and current proposal tip.",
       "Compare the approved diff with the current change and isolate additions made after the last review.",
@@ -11618,18 +11654,19 @@
       "Separate the author and last contributor from reviewers eligible to provide independent approval.",
       "Read each outstanding requested change alongside the amendment said to resolve it.",
       "Match discussion threads to current lines and retain issues that remain material despite a moved line.",
-      "Identify whether later changes invalidate earlier approvals under the actual branch rules.",
+      "Identify which previous approvals the current revision invalidates. Obtain fresh independent review when exact-revision approval is required.",
       "Verify that required domain reviewers have recorded conclusions for the relevant revision and flag missing owner records.",
-      "Identify whether the applicable checks run on the proposed tip or a test merge with the target branch.",
-      "Match every required check to its producing workflow, revision and most recent applicable attempt.",
-      "Where a check and a status share a display name, reconcile their identities and outcomes separately.",
-      "Distinguish a deliberately skipped job from a required workflow that never reported a result.",
-      "Trace the revised change through correctness review, independent specialist dispositions and regression results before recording merge eligibility.",
-      "Honor unresolved blockers even when the aggregate review display appears favorable.",
-      "Give the maintainer a revision-specific decision and the exact observation that would clear each hold."
+      "Identify whether each applicable check must report on the proposed tip, a test merge with the target branch or a merge-group revision.",
+      "Match each requirement to the expected app or workflow, event, tested commit and applicable run and attempt. Record links to the individual results.",
+      "When results share a display name, resolve each required identity separately. A passing result leaves another applicable cancelled result unresolved.",
+      "Distinguish allowed skips from missing or unfinished results. For a transient interruption, ask the CI owner to authorize a scoped retry of the applicable trusted run. Record the new attempt and reread its tested commit and required outcomes.",
+      "Combine current correctness reviews, required specialist dispositions and all applicable check results. Record merge eligibility only after every required item clears.",
+      "Give the maintainer the revision-specific decision and what would clear each hold. Reread the PR tip and active rules immediately before any authorized merge action.",
+      "When a queue is required, submit the reviewed revision through that queue and watch its merge-group checks. Report a removed entry, failing group or changed revision as a hold and return it for recheck.",
+      "After an authorized merge, verify the PR’s merged state and check that the reported integration commit is reachable from the current target branch. Record this commit separately from the reviewed tip, which can differ after squash or rebase."
     ],
-    "acceptance": "Each applicable review and check has current evidence or an explicit blocker. An unresolved requested change cannot disappear because a newer unrelated review is positive.",
-    "challenge": "A successful check and an approval belong to the earlier commit. Apply the recorded repository rules and keep the current revision on hold wherever required evidence is missing.",
+    "acceptance": "Every applicable review and check has evidence for its required revision or an explicit blocker. A queued change stays pending until its merge is observed. A completed merge has a verified integration commit on the target branch.",
+    "challenge": "In the fictional Brass Loom repository, revision R2 has independent approval. The required Build status is successful and the equally named required check run is cancelled. Expect a hold. After a separately authorized retry reports a pass for the required check on the same tested revision, expect the maintainer to be able to enqueue R2. When its merge group passes, record a merge only after integration commit S3 is reachable from the target branch.",
     "sources": [
       {
         "label": "GitHub/docs · content/pull-requests/how-tos/review-pull-requests/reviewing-proposed-changes-in-a-pull-request.md",
@@ -11642,6 +11679,10 @@
       {
         "label": "GitHub/docs · content/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks.md",
         "url": "https://github.com/GitHub/docs/blob/c5b9dcb2f554dc5c34011f3f26935f7babeae2a2/content/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks.md"
+      },
+      {
+        "label": "GitHub Docs · Manage a merge queue",
+        "url": "https://github.com/github/docs/blob/c5b9dcb2f554dc5c34011f3f26935f7babeae2a2/content/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue.md"
       }
     ],
     "tool": false
