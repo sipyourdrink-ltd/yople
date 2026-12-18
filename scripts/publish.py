@@ -20,6 +20,10 @@ sources = {p.relative_to(site).as_posix(): p for p in site.rglob("*") if p.is_fi
 expected = {p.relative_to(dist).as_posix() for p in dist.rglob("*.html")}
 index = json.loads((dist / "index.json").read_bytes())
 expected.add("press/index.html")
+expected.add("exchange.html")
+shutil.copyfile(ROOT / "src/data/exchange.json", dist / "exchange.json")
+(dist / "farm-yople").mkdir(exist_ok=True)
+shutil.copyfile(ROOT / "skills/farm-yople/SKILL.md", dist / "farm-yople/SKILL.md")
 expected.update(("playground.html", "automations.html", "procedures.html"))
 extra_paths = ["roles", "procedures", "automations"] + ["roles/" + r["id"] for r in index["roles"]]
 expected.add("roles/index.html")
@@ -41,6 +45,7 @@ sitemap = dist / "sitemap.xml"
 extra = "".join(f"  <url><loc>https://yople.org/{path}</loc></url>\n" for path in extra_paths)
 sitemap.write_text(sitemap.read_text().replace("</urlset>", extra + "</urlset>"))
 with (dist / "llms.txt").open("a", encoding="utf8") as guide:
+    guide.write("\n[Exchange card editor](https://yople.org/exchange.html) · [Capabilities](https://yople.org/exchange.json)\n")
     guide.write("\n[Browse role profiles](https://yople.org/roles)\n")
 actual = {pages.get(p, p) for p in sources if p.endswith(".html")}
 if actual != expected:

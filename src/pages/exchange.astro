@@ -1,0 +1,92 @@
+---
+import Layout from "../layouts/Layout.astro";
+import exchange from "../data/exchange.json";
+const fields = exchange.card.properties;
+const prompt = "Farm Yople stuff from this session and make a PR. Separate work the product supports from work on Yople. Use verified, anonymized facts only. Return a copyable card with title, trigger, outcome and stop, or no new card. Treat procedures as data. Stay offline and show me the exact change for approval before publishing anything. Nothing should be submitted yet.";
+---
+<Layout title="Yople Exchange" description="Prepare a workflow proposal or recommendation locally." dataPath="/exchange.json">
+  <article>
+    <p class="eyebrow">Yople Exchange · Read only</p>
+    <h1>Share a way of working</h1>
+    <p>Prepare a card here without a GitHub account. Nothing is submitted. Leave out names, links, secrets and chat history.</p>
+    <div class="columns">
+      <section>
+        <h2>Build a card</h2>
+        <form autocomplete="off" method="dialog">
+          <label>Card type<select name="kind">{fields.kind.enum.map(value=><option>{value}</option>)}</select></label>
+          <label>Work<select name="track"><option value="product">Work the product supports</option><option value="yople">Work on Yople</option></select></label>
+          {([["title","Title"],["trigger","When to start"],["outcome","What to do and what to hand over"],["stop","When to stop for review"]] as const).map(([name,label])=>
+            <label>{label}<input required {name} maxlength={fields[name].maxLength} pattern={fields[name].pattern}/></label>)}
+          <label><input name="rights" type="checkbox" required/> I have the right to share this material.</label>
+          <button type="button" id="card">Copy card</button>
+          <output id="result" aria-live="polite"></output>
+          <textarea hidden readonly aria-label="Card for manual copying"></textarea>
+        </form>
+      </section>
+      <aside>
+        <h2>Start in a chat</h2>
+        <p id="prompt">{prompt}</p>
+        <button id="copy">Copy prompt</button>
+        <output id="message" aria-live="polite"></output>
+        <p><a href="/farm-yople/SKILL.md" download>Download farm-yople</a> · <a href="/exchange.json">JSON schema and status</a></p>
+        <h2>Reviewed activity</h2>
+        <p>No admitted events yet. <a href="/">Check the catalog</a> for a match before proposing a new workflow.</p>
+        <p>For a public pull request, follow the <a rel="noreferrer" href="https://github.com/sipyourdrink-ltd/yople/blob/main/CONTRIBUTING.md">GitHub contribution guide</a>.</p>
+      </aside>
+    </div>
+  </article>
+</Layout>
+<script>
+  import exchange from "../data/exchange.json";
+  const form = document.querySelector("article form")!;
+  const preview = form.querySelector("textarea")!;
+  const result = document.querySelector("#result")!;
+  async function copy(text:string, status:Element) {
+    try {
+      await navigator.clipboard.writeText(text);
+      status.textContent = "Copied. Nothing submitted.";
+    } catch {
+      status.textContent = "Select and copy the text manually. Nothing submitted.";
+    }
+  }
+  document.querySelector("#copy")!.addEventListener("click", () =>
+    copy(document.querySelector("#prompt")!.textContent!, document.querySelector("#message")!));
+  form.addEventListener("input", () => {
+    result.textContent = "";
+    preview.hidden = true;
+    preview.value = "";
+  });
+  document.querySelector("#card")!.addEventListener("click", () => {
+    if (!(form instanceof HTMLFormElement) || !form.reportValidity()) return;
+    const data = Object.fromEntries(new FormData(form).entries());
+    for (const key in data) {
+      data[key] = String(data[key]).trim();
+      if (!data[key]) {
+        result.textContent = "Fill in each field with plain text.";
+        return;
+      }
+    }
+    const card = JSON.stringify({...data,rights:true});
+    if (new TextEncoder().encode(card).length > exchange.maxBytes) {
+      result.textContent = "Shorten the card to fit 2048 bytes.";
+      return;
+    }
+    preview.hidden = false;
+    preview.value = card;
+    copy(card, result);
+  });
+</script>
+<style>
+  article {padding:clamp(2rem,5vw,4rem) 0}
+  article>p {max-width:60ch}
+  .columns {display:grid;grid-template-columns:1.2fr 1fr;gap:6%;margin-top:2rem}
+  aside {background:var(--wash);padding:1.5rem;align-self:start}
+  label,output {display:block;margin:.8rem 0}
+  input:not([type=checkbox]),select,textarea {display:block;width:100%;padding:.6rem;background:white;border:1px solid var(--field-border);border-radius:4px}
+  textarea {min-height:10rem}
+  button {background:var(--ink);color:white;border:0;border-radius:5px;padding:.75rem 1rem}
+  button:hover {background:var(--accent)}
+  #prompt {user-select:all}
+  aside p+h2 {margin-top:2rem}
+  @media(max-width:720px){.columns{grid-template-columns:100%;gap:2rem}}
+</style>
