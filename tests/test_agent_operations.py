@@ -113,7 +113,7 @@ class AgentOperations(TestCase):
                        "fuzzy-translation-review": "localization", "epub-spine-resolution": "publishing"}
         departments.update({c["id"]: c["department"] for c in json.loads((ROOT / "data/atlas.json").read_bytes())})
         departments.update({c["id"]: c["department"] for c in json.loads((ROOT / "data/community.json").read_bytes())})
-        for group in ("applied", "governance", "fieldguide", "studio", "workshop", "longform"):
+        for group in ("applied", "governance", "fieldguide", "studio", "workshop", "longform", "newsroom"):
             departments.update({c["id"]: c["department"] for c in json.loads((ROOT / f"data/{group}.json").read_bytes())})
         for row in rows:
             if row["kind"] != "workflow":

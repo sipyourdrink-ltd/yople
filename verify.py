@@ -42,7 +42,7 @@ def verify():
             if group == "workflows":
                 ensure(record["id"] == row["id"], "Workflow ID mismatch")
                 cards[row["id"]] = record
-    ensure(len(found) == 2852 and len(cards) == 1375, "Wrong snapshot size")
+    ensure(len(found) == 2890 and len(cards) == 1389, "Wrong snapshot size")
     library = read("library.json")
     records = library["records"]
     encoded = json.dumps(records, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
@@ -88,9 +88,13 @@ async def client_test(cards):
             guide = read("fieldguide/stdio.json")[pilot]
             studio = read("studio/stdio.json")[pilot]
             workshop = read("workshop/stdio.json")[pilot]
-            ranking = read("longform/stdio.json")[pilot]
-            ensure(len(rows) == len(ranking) == len(previous) == len(applied) == len(guide) == len(studio) == len(workshop) == 24, "Incomplete pilot")
-            for x, expected, old, prior, prior_guide, prior_studio, prior_workshop in zip(rows, ranking, previous, applied, guide, studio, workshop):
+            longform = read("longform/stdio.json")[pilot]
+            ranking = read("newsroom/stdio.json")[pilot]
+            ensure(len(rows) == len(ranking) == len(previous) == len(applied) == len(guide) == len(studio)
+                   == len(workshop) == len(longform) == 24, "Incomplete pilot")
+            for x, expected, old, prior, prior_guide, prior_studio, prior_workshop, prior_longform in zip(
+                    rows, ranking, previous, applied, guide, studio, workshop, longform):
+                ensure(x["id"] not in prior_longform or x["id"] in expected, "Lost longform hit")
                 ensure(x["id"] not in prior_workshop or x["id"] in expected, "Lost workshop hit")
                 ensure(x["id"] not in prior_studio or x["id"] in expected, "Lost studio hit")
                 ensure(x["id"] not in prior_guide or x["id"] in expected, "Lost field guide hit")

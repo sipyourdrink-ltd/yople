@@ -1,0 +1,118 @@
+{
+  "id": "79e9cc7856b692d2",
+  "name": "Yople | Find gaps in a bilingual edition schedule",
+  "active": false,
+  "nodes": [
+    {
+      "id": "3f930381-aad1-5f19-a439-235dce5f1370",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "d213e84a-acbe-56d4-89b0-a1c23a24ae5b",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\": {\"asOf\": \"2026-03-12T09:00Z\", \"dueSlots\": [\"2026-03-12T08:15Z\", \"2026-03-12T08:45Z\"], \"deliveries\": [{\"slot\": \"2026-03-12T08:15Z\", \"event\": \"river-01\", \"en\": true, \"ru\": true}]}}, {\"json\": {\"asOf\": \"2026-03-12T09:00Z\", \"dueSlots\": [\"2026-03-12T08:15Z\", \"2026-03-12T08:45Z\"], \"deliveries\": [{\"slot\": \"2026-03-12T08:15Z\", \"event\": \"river-01\", \"en\": true, \"ru\": true}, {\"slot\": \"2026-03-12T08:45Z\", \"event\": \"bridge-02\", \"en\": true, \"ru\": false}]}}, {\"json\": {\"asOf\": \"2026-03-12T09:00Z\", \"dueSlots\": [\"2026-03-12T08:15Z\", \"2026-03-12T08:15Z\"], \"deliveries\": [{\"slot\": \"2026-03-12T08:15Z\", \"event\": \"river-01\", \"en\": true, \"ru\": true}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "cd9e5125-cf71-5bff-93a1-7f9eb6916e63",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "07f19be0-2f29-5970-b167-8dca008f7180",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x) {\nfunction requireField(condition) {\n  if (!condition) throw new Error(\"Invalid field\");\n}\nfunction fields(value, names) {\n  requireField(value && typeof value === \"object\" && !Array.isArray(value) &&\n    Object.keys(value).length === names.length && names.every(name => Object.hasOwn(value, name)));\n}\nfunction identifier(value) {\n  return typeof value === \"string\" && /^[A-Za-z0-9_-]{1,64}$/.test(value);\n}\nfields(x, [\"asOf\", \"dueSlots\", \"deliveries\"]);\nfunction timestamp(value) {\n  requireField(typeof value === \"string\" && /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}Z$/.test(value));\n  const iso = value.slice(0, -1) + \":00.000Z\";\n  requireField(new Date(iso).toISOString() === iso);\n}\ntimestamp(x.asOf);\nrequireField(Array.isArray(x.dueSlots) && x.dueSlots.length > 0 && Array.isArray(x.deliveries));\nconst due = new Set();\nfor (const slot of x.dueSlots) {\n  timestamp(slot);\n  requireField(slot <= x.asOf && !due.has(slot));\n  due.add(slot);\n}\nconst events = new Set(), attempted = new Set(), unresolved = [];\nfor (const row of x.deliveries) {\n  fields(row, [\"slot\", \"event\", \"en\", \"ru\"]);\n  requireField(due.has(row.slot) && !attempted.has(row.slot));\n  requireField(identifier(row.event) && !events.has(row.event));\n  requireField(typeof row.en === \"boolean\" && typeof row.ru === \"boolean\");\n  events.add(row.event);\n  attempted.add(row.slot);\n  if (!row.en || !row.ru) unresolved.push(row.slot);\n}\nconst gaps = [...due].filter(slot => !attempted.has(slot)).sort();\nconst verifiedPairs = attempted.size - unresolved.length;\nreturn {route: unresolved.length ? \"hold\" : \"review\",\n        details: {verifiedPairs, gaps, unresolved: unresolved.sort()}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"newsroom-slot-recovery\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"newsroom-slot-recovery\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "5fde8985-ad14-52d9-aa81-866c0c2351a3",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Find gaps in a bilingual edition schedule\n\nSupply asOf and a nonempty dueSlots array of distinct elapsed times in UTC, formatted YYYY-MM-DDTHH:MMZ. Use deliveries with one row per attempted slot, including uncertain attempts. Each row needs slot, unique event and booleans en and ru. A true flag requires both a page and a feed receipt. Event IDs use 1–64 ASCII letters, digits, underscores or hyphens.\n\nCounts of verified pairs and ordered lists of gaps and unresolved slots. Hold partial, uncertain or repeated deliveries. An apparent gap needs manual confirmation before assignment.\n\nThe edition producer reconciles uncertain deliveries. The newsroom editor approves any new assignment.\n\nManual run uses synthetic review, hold and invalid inputs. Keep the workflow inactive.",
+        "height": 470,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "b33331dd-9ca7-5074-b885-38ca3eb9a232",
+  "tags": []
+}

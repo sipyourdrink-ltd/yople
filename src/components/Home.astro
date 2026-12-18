@@ -4,6 +4,8 @@ import QuickStart from "../components/QuickStart.jsx";
 import Directory from "../components/Directory.jsx";
 import {items,index,snapshot} from "../lib/catalog.js";
 import {companies, enterprises, graphs} from "../lib/organizations.js";
+import procedures from "../lib/procedures.json";
+import automations from "../lib/automations.json";
 import {entryURL} from "../i18n/routes.js";
 import {translationsByLanguage} from "../i18n/text.js";
 const {lang="en"} = Astro.props;
@@ -30,7 +32,7 @@ const totals = [
         alt={home.alt}/>
     </figure>
   </section>
-  {lang === "en" && <p class="automation-entry"><a href="/procedures">382 step-by-step procedures →</a> <a href="/automations">165 calculation kits →</a> <span>n8n · Zapier · Workato</span></p>}
+  {lang === "en" && <p class="automation-entry"><a href="/procedures">{procedures.length} step-by-step procedures →</a> <a href="/automations">{Object.keys(automations.items).length} calculation kits →</a> <span>n8n · Zapier · Workato</span></p>}
   <QuickStart client:load labels={quick} guide={entryURL(lang,true)}/>
   <div class="library-heading">
     <h2>{search.directory}</h2>

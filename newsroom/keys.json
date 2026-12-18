@@ -1,0 +1,58 @@
+{
+  "newsroom-source-admission": {
+    "check": "Keep the first as a lead. Neither the refresh time nor the mirror establishes publication. The signed notice qualifies for a source review dated Sunday.",
+    "gap": "One dated example cannot establish that every later item in the feed is accurate."
+  },
+  "newsroom-event-deduplication": {
+    "check": "Group the first three records under 2.1. Only the distinct 2.1.1 fix remains for a new assignment.",
+    "gap": "Separate URLs do not establish independent corroboration. The follow-up still needs its own source check."
+  },
+  "newsroom-rights-review": {
+    "check": "Only the unchanged credited print use matches the supplied scope. Hold the cropped web version until the desk has evidence covering that use.",
+    "gap": "The exercise cannot establish rights beyond the supplied permission or authorize contacting the creator."
+  },
+  "newsroom-assignment-brief": {
+    "check": "14:00+02:00 equals 12:00 UTC. Hold the earlier plan for both timing and self-review. The 12:05 UTC window can go forward for review with the second editor.",
+    "gap": "Clearing a scheduling conflict does not approve the copy."
+  },
+  "newsroom-claim-ledger": {
+    "check": "Keep the caption in the evidence ledger. Hold the headline because it drops preview status and the local-file restriction and extends the claim to every adapter.",
+    "gap": "The issuer statement provides no evidence of independent testing."
+  },
+  "newsroom-bilingual-review": {
+    "check": "Hold the first version despite complete ID coverage. The second can return to independent review if its three statements still match E7 and the source.",
+    "gap": "An alignment table cannot establish fluency or settle an ambiguous term without a qualified reader."
+  },
+  "newsroom-independent-review": {
+    "check": "Neither the old approval nor the author signature clears A5. The separate editor must check A5 against its evidence and recheck its alignment with B4 before the pair can advance.",
+    "gap": "The fact check is one input to the release decision. It does not grant delivery authority."
+  },
+  "newsroom-spend-reserve": {
+    "check": "Only 230 cents remain. Hold the 240-cent package. The 220-cent option fits with 10 cents left and can go to the owner. Keep the timeout open.",
+    "gap": "An unchanged provider total cannot settle a particular operation. Arithmetic alone cannot approve a purchase."
+  },
+  "newsroom-slot-recovery": {
+    "check": "Only the 07:10 slot can take a new assignment. Count 06:10 once, reconcile the 06:40 delivery by its original ID and leave 07:40 out.",
+    "gap": "The proposal records a historical target. It gives no evidence that the missing article was ever delivered."
+  },
+  "newsroom-edition-approval": {
+    "check": "Hold both versions of the first packet. The second is suitable for publisher review after the target and manifest digest match.",
+    "gap": "A handoff is neither publication nor confirmation. An interrupted send needs a readback against its original identity."
+  },
+  "newsroom-feed-readback": {
+    "check": "Keep the first observation open despite two successful page responses. Close only after the later feed and both pages match the same edition and item identities.",
+    "gap": "The supplied captures describe one point in time. A stale feed alone gives no authority to send the edition again."
+  },
+  "newsroom-correction-triage": {
+    "check": "Keep the correction open. Assign both stale fields for review and track the partner acknowledgement separately. Retain the original publication date and proposed correction time.",
+    "gap": "The desk can verify its own pages from captures. It cannot infer the state of a partner copy."
+  },
+  "newsroom-rollback-review": {
+    "check": "Reject the full rollback because it restores the withdrawn image. Review the limited repair against the current manifest, both languages and the withdrawal list.",
+    "gap": "A technically healthy prior version can be editorially unsafe. No change follows from this comparison."
+  },
+  "newsroom-incident-handoff": {
+    "check": "The second identifies the unresolved action, owner and next check. The first merely acknowledges a message. Keep D9 on hold until evidence settles it.",
+    "gap": "Shift acceptance does not resolve delivery, lift a pause or authorize another send."
+  }
+}

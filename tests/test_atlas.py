@@ -106,7 +106,7 @@ from collections import Counter
 m.RELATED = {}
 m.NOISE = set()
 for row in json.load(open('index.json'))['workflows']:
-    if row['scenarios'][0]['id'].startswith(('atlas-', 'community-', 'governance-', 'applied-', 'fieldguide-', 'studio-', 'workshop-', 'longform-')):
+    if row['scenarios'][0]['id'].startswith(('atlas-', 'community-', 'governance-', 'applied-', 'fieldguide-', 'studio-', 'workshop-', 'longform-', 'newsroom-')):
         del m.ENTRIES[row['id']]
         del m.TERMS[row['id']]
 if len(m.ENTRIES) != 228:

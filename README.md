@@ -7,13 +7,15 @@ Use the hosted procedures for a supervised walk-through and the catalog exercise
 
 **Your people. Human or otherwise.**
 
-An open library of **1375 workflows, 51 roles, 17 operating procedures and 1387 scenarios** across **32 departments**. Pick a task, see who owns each step, check what should stop the work and try a fictional case before giving it to a team. Use one file, keep a complete offline copy or connect an AI client.
+An open library of **1389 workflows, 57 roles, 21 operating procedures and 1401 scenarios** across **32 departments**. Pick a task, see who owns each step, check what should stop the work and try a fictional case before giving it to a team. Use one file, keep a complete offline copy or connect an AI client.
 
 [Browse Yople](https://yople.org/) · [Documentation](https://docs.yople.org/) · [Public API](https://api.yople.org/) · [Download ZIP](https://yople.org/yople.zip) · [API & MCP](https://yople.org/agents) · [Source and credits](ATTRIBUTION.md)
 
 ## Start with a team
 
-Choose one of [eight virtual companies](https://yople.org/companies) or [build an enterprise](https://yople.org/enterprises#compose) locally. A company connects workflows to named inputs, owners, SOPs and acceptance checks. Each of the [eleven graphs](https://yople.org/graphs) marks parallel drafts and handoffs that need human review. The three sample enterprises cover food distribution, a simulated astronomy exhibition and accessible teaching material.
+Choose one of [eleven virtual companies](https://yople.org/companies) or [build an enterprise](https://yople.org/enterprises#compose) locally. A company connects workflows to named inputs, owners, SOPs and acceptance checks. Each of the [fifteen graphs](https://yople.org/graphs) marks parallel drafts and handoffs that need human review. The four sample enterprises cover food distribution, a simulated astronomy exhibition, accessible teaching material and a multilingual newsroom.
+
+Try the [multilingual newsroom](https://yople.org/graphs/multilingual-newsroom). A release report appears in three outlets and two languages. How many new stories should the desk commission? [Follow the source](https://yople.org/workflows/newsroom-event-deduplication), check the claims in both versions and [verify the pages and feeds](https://yople.org/workflows/newsroom-feed-readback). The [newsroom guide](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/newsroom.md) includes a local composition exercise and three calculation kits.
 
 For an assistant, install the [Yople agent plugin](https://yople.org/yople-agent-plugin.zip) through a supported client's own plugin interface. The package combines a small skill with the existing read-only MCP at `https://yople.org/mcp`: find a workflow, read its sources and graph, then copy or open it. Follow the [installation and removal guide](https://docs.yople.org/agents/) and [client verification matrix](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/agent-plugins.md). It does not execute workflows or require an API key. The [standalone skill](https://yople.org/yople-skill.zip), [public API](https://api.yople.org/) and [offline ZIP](https://yople.org/yople.zip) remain available. Yople is an independent project.
 
@@ -87,7 +89,7 @@ Use `search_library` for the same search rules and catalog snapshot across local
 
 ## Hosted site
 
-[Browse the 51 roles](https://yople.org/roles) or [open a workflow](https://yople.org/workflows/seed-to-news-draft). Each page is rendered by Astro at build time. React adds local search, the MCP connection dialog and a practice answer requested on demand. To fetch a task in Markdown use the same address with the request header `Accept: text/markdown` or add `.md`. JSON and Markdown have separate URLs. Old HTML links redirect in one hop.
+[Browse the 57 roles](https://yople.org/roles) or [open a workflow](https://yople.org/workflows/seed-to-news-draft). Each page is rendered by Astro at build time. React adds local search, the MCP connection dialog and a practice answer requested on demand. To fetch a task in Markdown use the same address with the request header `Accept: text/markdown` or add `.md`. JSON and Markdown have separate URLs. Old HTML links redirect in one hop.
 
 Use Node 24.24 and Python 3.12 to build the complete site.
 

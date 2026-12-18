@@ -1,5 +1,9 @@
 # What’s new in Yople
 
+## Unreleased
+
+- **Follow a bilingual edition.** The [multilingual newsroom](https://yople.org/graphs/multilingual-newsroom) links three desks, 14 original workflows, six additional roles and four operating procedures. Practice the handoffs with eight guides and three calculation kits for language coverage, spending reserves and missed slots. The example stops at review and never publishes a story.
+
 ## v1.7.0 · 17 December 2026
 
 - **Follow a job from intake to handoff.** [Browse 382 procedures](https://yople.org/procedures) with an expected result, exceptions and a human decision. Try [receiving a delivery](https://yople.org/procedures#receive) against a purchase order. These are guides for supervised use. Field validation is pending.
