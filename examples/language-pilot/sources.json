@@ -1,0 +1,92 @@
+[
+  {
+    "workflows": [
+      "regional-evidence-denominators"
+    ],
+    "decision": "original-ideas",
+    "origin": "Original fictional comparison. The reference provides background only. No outside examples or datasets included.",
+    "reference": "https://gs.statcounter.com/faq#methodology",
+    "review": "pending"
+  },
+  {
+    "workflows": [
+      "regional-forecast-backtest"
+    ],
+    "decision": "original-ideas",
+    "origin": "Original fictional comparison. The reference provides background only. No outside examples or datasets included.",
+    "reference": "https://otexts.com/fpp3/tscv.html",
+    "review": "pending"
+  },
+  {
+    "workflows": [
+      "language-corpus-permission-matrix"
+    ],
+    "decision": "original-ideas",
+    "origin": "Original fictional comparison. The reference provides background only. No outside examples or datasets included.",
+    "reference": "https://www.w3.org/TR/vocab-dcat-3/",
+    "review": "pending"
+  },
+  {
+    "workflows": [
+      "multiscript-family-holdout"
+    ],
+    "decision": "original-ideas",
+    "origin": "Original fictional comparison. The reference provides background only. No outside examples or datasets included.",
+    "reference": "https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data",
+    "review": "pending"
+  },
+  {
+    "workflows": [
+      "multiscript-search-spans"
+    ],
+    "decision": "original-ideas",
+    "origin": "Original fictional comparison. The reference provides background only. No outside examples or datasets included.",
+    "reference": "https://www.unicode.org/reports/tr29/",
+    "review": "pending"
+  },
+  {
+    "workflows": [
+      "ime-composition-no-edit"
+    ],
+    "decision": "original-ideas",
+    "origin": "Original fictional comparison. The reference provides background only. No outside examples or datasets included.",
+    "reference": "https://developer.apple.com/documentation/appkit/nstextinputclient/hasmarkedtext%28%29",
+    "review": "pending"
+  },
+  {
+    "workflows": [
+      "offline-ocr-page-pair"
+    ],
+    "decision": "original-ideas",
+    "origin": "Original fictional comparison. The reference provides background only. No outside examples or datasets included.",
+    "reference": "https://github.com/opendatalab/OmniDocBench",
+    "review": "pending"
+  },
+  {
+    "workflows": [
+      "compute-quota-reservation"
+    ],
+    "decision": "original-ideas",
+    "origin": "Original fictional comparison. The reference provides background only. No outside examples or datasets included.",
+    "reference": "https://huggingface.co/docs/hub/en/jobs-pricing",
+    "review": "pending"
+  },
+  {
+    "workflows": [
+      "training-run-prerequisites"
+    ],
+    "decision": "original-ideas",
+    "origin": "Original fictional comparison. The reference provides background only. No outside examples or datasets included.",
+    "reference": "https://www.nist.gov/itl/ai-risk-management-framework",
+    "review": "pending"
+  },
+  {
+    "workflows": [
+      "language-slice-release-check"
+    ],
+    "decision": "original-ideas",
+    "origin": "Original fictional comparison. The reference provides background only. No outside examples or datasets included.",
+    "reference": "https://www.nist.gov/itl/ai-risk-management-framework",
+    "review": "pending"
+  }
+]

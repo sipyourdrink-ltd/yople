@@ -1,0 +1,112 @@
+{
+  "base_commit": "056cc242bc28f0d0f16717ef6c369515cbd56059",
+  "public_snapshot": "6a072e6834ab24993a9730fd5f154c248a7507ae4162e1afa950624b1b6503c8",
+  "draft_snapshot": "508148d7813b238299cc03ed2896a481feef9f413913691dcc60f27be66507df",
+  "base_unchanged": 1465,
+  "counts": {
+    "graph": 12,
+    "company": 9,
+    "enterprise": 3,
+    "sop": 17,
+    "role": 51,
+    "workflow": 1385
+  },
+  "outcomes": 20,
+  "records": [
+    {
+      "kind": "graph",
+      "id": "multiscript-pilot-desk",
+      "source_sha256": "e86aaee9e7e7497ae74d8a365b78a49f55b3d3d21a5a58f414625fe7a4090bd8",
+      "envelope_sha256": "25a8032f8d2d2f76ffe0f2974c4465d13417def169c5f1b3c4ebe2f745ffcaca"
+    },
+    {
+      "kind": "company",
+      "id": "multiscript-pilot-desk",
+      "source_sha256": "936e1cd889910eabaac4643edd19440e6c3cf9d7bfcb39d393cdcef5403cc3fa",
+      "envelope_sha256": "92e7ce63c1cd35dd0b39bd7add5ee06b5f981b4b06c189845bb13be0084c8d9b"
+    },
+    {
+      "kind": "workflow",
+      "id": "compute-quota-reservation",
+      "source_sha256": "61f8dea418c29e0e194d53a2e3de800dca1ac9e699d38c25b74bd22d0b602076",
+      "envelope_sha256": "2510edf0380d634514fa99c70aa0b5da6f625f273cb3183ef0f4482e8b1977ba"
+    },
+    {
+      "kind": "workflow",
+      "id": "ime-composition-no-edit",
+      "source_sha256": "7feaeec656b0fd1b95d5133e09007ea6998f66c19813300c90665461e105c434",
+      "envelope_sha256": "6190c8d7a1c76f75fc0f2edc26f709ba562a7f401f661dbfb8e61640d4082449"
+    },
+    {
+      "kind": "workflow",
+      "id": "language-corpus-permission-matrix",
+      "source_sha256": "e42dbe801e37fc14f6798fd84e1ceb33de71d72887ebbcf90e43734ae90f70b1",
+      "envelope_sha256": "547b020e7d1ac0fd5f8aa912fb5051bac56e7cafb32aaf6c3c1ef579a083e479"
+    },
+    {
+      "kind": "workflow",
+      "id": "language-slice-release-check",
+      "source_sha256": "2513a173b8a76d254d748c14e31aebd06738e0c0e3c117a9ae07f580acb21ee1",
+      "envelope_sha256": "f0446132b0f672691f0dc34af4e309dfe6d590742c0293d33649ed0f25126e6b"
+    },
+    {
+      "kind": "workflow",
+      "id": "multiscript-family-holdout",
+      "source_sha256": "8de7579239948a4920fe729b65480b4e081a411dd1059eb510bb3ea3208c3ad4",
+      "envelope_sha256": "e49cb65e9e047557cd5879154ba871f36ca590baca46dd06f49dc830a930dd60"
+    },
+    {
+      "kind": "workflow",
+      "id": "multiscript-search-spans",
+      "source_sha256": "efcbad247f133badccb63bd90233a7b09aff5bd407ce4ae69bbf53021edd87c0",
+      "envelope_sha256": "e1e011594a70f50de0d75b45841009897a1699117f5fb82c99afe6c13c619129"
+    },
+    {
+      "kind": "workflow",
+      "id": "offline-ocr-page-pair",
+      "source_sha256": "51895bf2bf4f6a64ad72054de647e44209cf89a32d7cc1385338efe7f257717e",
+      "envelope_sha256": "382b849c6d33e709c9a99c099469a0584621d1cfdee3fc5890af06e56f22d8b7"
+    },
+    {
+      "kind": "workflow",
+      "id": "regional-evidence-denominators",
+      "source_sha256": "2635e972d1b395c52867c0524ce9e75657e5053054622c74961feb8480868e09",
+      "envelope_sha256": "789a1d99663330e01248773331e1f4ba9fbdc3ba8a4b965ec771dc68f93f22ad"
+    },
+    {
+      "kind": "workflow",
+      "id": "regional-forecast-backtest",
+      "source_sha256": "b8c8e5b563dafdc5fa1c8684592117ecdf98603df979e9bbe9f8d00e96adefb9",
+      "envelope_sha256": "360c767ea72efefc54c4c96991f6e10f9f8402eb9bb56717163508816bef279d"
+    },
+    {
+      "kind": "workflow",
+      "id": "training-run-prerequisites",
+      "source_sha256": "5601f04526d93ae1df0c292d380977656802b24b8a5a986d1ba7a3cf40154427",
+      "envelope_sha256": "e860428c6af3131b69fbec2fc899f5f3b676b1cf1959770bb6c960b5fa862179"
+    }
+  ],
+  "waves": [
+    [
+      "scope",
+      "rights",
+      "composition",
+      "quota"
+    ],
+    [
+      "project",
+      "split"
+    ],
+    [
+      "spans",
+      "scans"
+    ],
+    [
+      "experiment"
+    ]
+  ],
+  "human_review": [
+    "review"
+  ],
+  "public": false
+}
