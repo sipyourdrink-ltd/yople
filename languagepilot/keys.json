@@ -1,0 +1,42 @@
+{
+  "regional-evidence-denominators": {
+    "check": "The two valid shares remain separate. A shared measurement unit alone does not justify pooling overlapping populations.",
+    "gap": "An outcome applies to this fictional comparison only. Screens the observation unit, geographic scope, channel and time window before adding a deduplicated observation to a regional comparison."
+  },
+  "regional-forecast-backtest": {
+    "check": "Absolute errors of five versus three fail the rule. One versus three is reviewable for this period only. The observed number is a count of requests, not a population estimate.",
+    "gap": "An outcome applies to this fictional comparison only. Tests a dated projection against a simple baseline in the same regional series and records the condition that would reverse a decision."
+  },
+  "language-corpus-permission-matrix": {
+    "check": "Evaluation alone does not authorize training. Even the control grants no raw redistribution right.",
+    "gap": "An outcome applies to this fictional comparison only. Separates evaluation, training, extraction, derivative distribution and raw redistribution at the source-shard revision level."
+  },
+  "multiscript-family-holdout": {
+    "check": "Changing the script does not make a new independent test item. The control establishes disjoint declared families only.",
+    "gap": "An outcome applies to this fictional comparison only. Follows source-family edges through translation, transcription and scan variants before allocating any split."
+  },
+  "multiscript-search-spans": {
+    "check": "A correct page is insufficient for quotation. The control applies to this source and coordinate unit only.",
+    "gap": "An outcome applies to this fictional comparison only. Separates successful file retrieval from exact page, raw substring, grapheme integrity and coordinate-system agreement."
+  },
+  "ime-composition-no-edit": {
+    "check": "The editor commit is valid. The assistant edit is prohibited. No effect on this trace proves nothing about other hosts.",
+    "gap": "An outcome applies to this fictional comparison only. Tracks input state and edit side effects while a candidate remains uncommitted or its state is unknown."
+  },
+  "offline-ocr-page-pair": {
+    "check": "Exclude the contaminated case. The clean comparison yields 5% character error on this single page.",
+    "gap": "An outcome applies to this fictional comparison only. Pairs clean and degraded scans by page and rejects text-layer leakage before calculating recognition error."
+  },
+  "compute-quota-reservation": {
+    "check": "The maximum is 11 × 3 + 2 + 5 = 40 units. Only the 40-unit case fits. This is a calculation and grants no execution authority.",
+    "gap": "An outcome applies to this fictional comparison only. Accounts for actual quota eligibility, reservation overlap, billable time rounding and total host, storage and transfer costs."
+  },
+  "training-run-prerequisites": {
+    "check": "Even a complete plan only qualifies for review. It says nothing about accuracy and cannot start a run.",
+    "gap": "An outcome applies to this fictional comparison only. Checks the training-specific permission, split, baseline, resource and stop requirements together before an experiment."
+  },
+  "language-slice-release-check": {
+    "check": "The safety failure blocks the first result. The second qualifies for review within the supplied scope and no other script.",
+    "gap": "An outcome applies to this fictional comparison only. Combines paired quality evidence, device checks, source integrity and rollback without allowing one language or feature to mask another."
+  }
+}

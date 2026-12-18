@@ -1,0 +1,229 @@
+{
+  "regional-evidence-denominators": {
+    "case": {
+      "origins": [
+        "s1",
+        "s1",
+        "s2"
+      ],
+      "frames": [
+        "visits",
+        "visits",
+        "devices"
+      ],
+      "counts": [
+        12,
+        12,
+        9
+      ],
+      "denominators": [
+        100,
+        100,
+        100
+      ],
+      "fictional": true
+    },
+    "control": {
+      "origins": [
+        "s1",
+        "s1",
+        "s2"
+      ],
+      "frames": [
+        "visits",
+        "visits",
+        "visits"
+      ],
+      "counts": [
+        12,
+        12,
+        9
+      ],
+      "denominators": [
+        100,
+        100,
+        100
+      ],
+      "fictional": true
+    }
+  },
+  "regional-forecast-backtest": {
+    "case": {
+      "actual": 23,
+      "baseline": 20,
+      "forecast": 28,
+      "issued_before_cutoff": true,
+      "fictional": true
+    },
+    "control": {
+      "actual": 23,
+      "baseline": 20,
+      "forecast": 22,
+      "issued_before_cutoff": true,
+      "fictional": true
+    }
+  },
+  "language-corpus-permission-matrix": {
+    "case": {
+      "wanted": [
+        "evaluate",
+        "train"
+      ],
+      "permitted": [
+        "evaluate"
+      ],
+      "withdrawn": false,
+      "fictional": true
+    },
+    "control": {
+      "wanted": [
+        "evaluate",
+        "train"
+      ],
+      "permitted": [
+        "evaluate",
+        "train"
+      ],
+      "withdrawn": false,
+      "fictional": true
+    }
+  },
+  "multiscript-family-holdout": {
+    "case": {
+      "families": [
+        "f1",
+        "f1",
+        "f2"
+      ],
+      "splits": [
+        "train",
+        "test",
+        "test"
+      ],
+      "fictional": true
+    },
+    "control": {
+      "families": [
+        "f1",
+        "f1",
+        "f2"
+      ],
+      "splits": [
+        "train",
+        "train",
+        "test"
+      ],
+      "fictional": true
+    }
+  },
+  "multiscript-search-spans": {
+    "case": {
+      "source": "租房押金收据",
+      "query": "押金",
+      "unit": "unicode-scalar",
+      "start": 0,
+      "end": 6,
+      "fictional": true
+    },
+    "control": {
+      "source": "租房押金收据",
+      "query": "押金",
+      "unit": "unicode-scalar",
+      "start": 2,
+      "end": 4,
+      "fictional": true
+    }
+  },
+  "ime-composition-no-edit": {
+    "case": {
+      "state": "unknown",
+      "assistant_effects": 1,
+      "editor_commits": 1,
+      "fictional": true
+    },
+    "control": {
+      "state": "unknown",
+      "assistant_effects": 0,
+      "editor_commits": 1,
+      "fictional": true
+    }
+  },
+  "offline-ocr-page-pair": {
+    "case": {
+      "has_text": true,
+      "edits": 1,
+      "units": 20,
+      "page_match": true,
+      "fictional": true
+    },
+    "control": {
+      "has_text": false,
+      "edits": 1,
+      "units": 20,
+      "page_match": true,
+      "fictional": true
+    }
+  },
+  "compute-quota-reservation": {
+    "case": {
+      "seconds": 601,
+      "increment": 60,
+      "rate_per_minute": 3,
+      "extras": 2,
+      "reserved": 5,
+      "credits": 39,
+      "spend_cap": 0,
+      "enforced": true,
+      "fictional": true
+    },
+    "control": {
+      "seconds": 601,
+      "increment": 60,
+      "rate_per_minute": 3,
+      "extras": 2,
+      "reserved": 5,
+      "credits": 40,
+      "spend_cap": 0,
+      "enforced": true,
+      "fictional": true
+    }
+  },
+  "training-run-prerequisites": {
+    "case": {
+      "model_gap": true,
+      "rights": true,
+      "disjoint": true,
+      "cap": true,
+      "rollback": false,
+      "fictional": true
+    },
+    "control": {
+      "model_gap": true,
+      "rights": true,
+      "disjoint": true,
+      "cap": true,
+      "rollback": true,
+      "fictional": true
+    }
+  },
+  "language-slice-release-check": {
+    "case": {
+      "minimum_gain": 3,
+      "observed_gain": 4,
+      "lower_bound": 1,
+      "wrong_sources": 1,
+      "launch": true,
+      "rollback": true,
+      "fictional": true
+    },
+    "control": {
+      "minimum_gain": 3,
+      "observed_gain": 4,
+      "lower_bound": 1,
+      "wrong_sources": 0,
+      "launch": true,
+      "rollback": true,
+      "fictional": true
+    }
+  }
+}

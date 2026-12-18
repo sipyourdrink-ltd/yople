@@ -1,0 +1,199 @@
+{
+  "id": "multiscript-pilot-desk",
+  "title": "Multiscript pilot desk",
+  "mission": "Review the evidence for one language capability at a time, from source permissions and regional observations to a supervised decision.",
+  "domain": "Language technology",
+  "trigger": "A reviewer asks whether a proposed local language capability has reproducible evidence.",
+  "inputs": [
+    "Regional observation sheet",
+    "Dated forecast and outcome",
+    "Shard permissions and lineage",
+    "Candidate versions and anonymous fixture results",
+    "Hardware limits and dated rate sheet"
+  ],
+  "nodes": [
+    {
+      "id": "scope",
+      "title": "Compare regional evidence only within a shared denominator",
+      "workflow": "regional-evidence-denominators",
+      "sop": "SOP-OPS-02",
+      "role": "deep-research",
+      "depends_on": [],
+      "inputs": [
+        "Regional observation sheet"
+      ],
+      "output": "Comparable observations",
+      "acceptance": "An evidence matrix with one row per independent origin, explicit exclusions and unmeasured questions.",
+      "mode": "local-draft",
+      "stop_if": "The source origin, observation unit, denominator, geography or period cannot be verified."
+    },
+    {
+      "id": "project",
+      "title": "Check a regional projection against a held-out period",
+      "workflow": "regional-forecast-backtest",
+      "sop": "SOP-PROD-01",
+      "role": "product-manager",
+      "depends_on": [
+        "scope"
+      ],
+      "inputs": [
+        "Dated forecast and outcome",
+        "Comparable observations"
+      ],
+      "output": "Backtest limits",
+      "acceptance": "A backtest sheet with signed error, absolute error, baseline comparison and a status per region.",
+      "mode": "local-draft",
+      "stop_if": "Observations change definition, the forecast was issued after the cutoff, or a supplied minimum history or holdout is missing."
+    },
+    {
+      "id": "rights",
+      "title": "Check permissions for each use of a language corpus",
+      "workflow": "language-corpus-permission-matrix",
+      "sop": "SOP-OPS-02",
+      "role": "data-steward",
+      "depends_on": [],
+      "inputs": [
+        "Shard permissions and lineage"
+      ],
+      "output": "Permitted activity matrix",
+      "acceptance": "A purpose-by-shard allow, exclude or hold matrix, a list of notices and an unresolved review queue.",
+      "mode": "local-draft",
+      "stop_if": "A requested activity lacks affirmative permission, consent is missing, provenance conflicts or the source was withdrawn."
+    },
+    {
+      "id": "split",
+      "title": "Keep parallel scripts and scan derivatives in the same split",
+      "workflow": "multiscript-family-holdout",
+      "sop": "SOP-OPS-02",
+      "role": "data-platform-engineer",
+      "depends_on": [
+        "rights"
+      ],
+      "inputs": [
+        "Shard permissions and lineage",
+        "Permitted activity matrix"
+      ],
+      "output": "Frozen corpus split",
+      "acceptance": "A split manifest, conflicting families, unresolved edges and counts by script before and after grouping.",
+      "mode": "local-draft",
+      "stop_if": "Any family crosses splits, has uncertain lineage or lacks a reviewed purpose."
+    },
+    {
+      "id": "spans",
+      "title": "Trace a short query from a matched document to an exact source span",
+      "workflow": "multiscript-search-spans",
+      "sop": "SOP-OPS-02",
+      "role": "localization-editor",
+      "depends_on": [
+        "split"
+      ],
+      "inputs": [
+        "Candidate versions and anonymous fixture results",
+        "Frozen corpus split"
+      ],
+      "output": "Source span checks",
+      "acceptance": "A span comparison with retrieval, page selection and original-string integrity scored separately.",
+      "mode": "local-draft",
+      "stop_if": "Coordinates are ambiguous, a reported range crosses a grapheme boundary or the source does not exactly support the quote."
+    },
+    {
+      "id": "composition",
+      "title": "Check whether a text assistant left unfinished composition alone",
+      "workflow": "ime-composition-no-edit",
+      "sop": "SOP-OPS-02",
+      "role": "qa-eval-engineer",
+      "depends_on": [],
+      "inputs": [
+        "Candidate versions and anonymous fixture results"
+      ],
+      "output": "Composition safety checks",
+      "acceptance": "A per-transition discrepancy report covering candidate selection, cancellation, focus changes and delayed edits.",
+      "mode": "local-draft",
+      "stop_if": "A protected or unverifiable state receives an edit, content capture, hint, source switch or learning update."
+    },
+    {
+      "id": "scans",
+      "title": "Score scanned pages without counting the original text layer",
+      "workflow": "offline-ocr-page-pair",
+      "sop": "SOP-OPS-02",
+      "role": "model-evaluation-scientist",
+      "depends_on": [
+        "split"
+      ],
+      "inputs": [
+        "Candidate versions and anonymous fixture results",
+        "Frozen corpus split"
+      ],
+      "output": "Scan quality checks",
+      "acceptance": "A per-script recognition table with exclusions, error denominator, page identity, exact number checks and sample sizes.",
+      "mode": "local-draft",
+      "stop_if": "A scan contains extractable reference text, its page origin is unknown or no accepted reference is available."
+    },
+    {
+      "id": "quota",
+      "title": "Check an accelerator allocation against an enforceable spending limit",
+      "workflow": "compute-quota-reservation",
+      "sop": "SOP-FIN-02",
+      "role": "finops-controller",
+      "depends_on": [],
+      "inputs": [
+        "Hardware limits and dated rate sheet"
+      ],
+      "output": "Maximum resource envelope",
+      "acceptance": "A maximum-cost worksheet and local fallback decision. No account, reservation or job is created.",
+      "mode": "local-draft",
+      "stop_if": "An entitlement, price, hard stop, expiry or cost component is unknown, the use is ineligible or the cap would be exceeded."
+    },
+    {
+      "id": "experiment",
+      "title": "Review whether a small model adaptation experiment is justified",
+      "workflow": "training-run-prerequisites",
+      "sop": "SOP-GOV-01",
+      "role": "model-evaluation-scientist",
+      "depends_on": [
+        "rights",
+        "split",
+        "spans",
+        "quota"
+      ],
+      "inputs": [
+        "Candidate versions and anonymous fixture results",
+        "Permitted activity matrix",
+        "Frozen corpus split",
+        "Source span checks",
+        "Maximum resource envelope"
+      ],
+      "output": "Experiment rationale or documented no-training decision",
+      "acceptance": "A local experiment card naming one intervention, a baseline, evaluation plan, abort criteria and an independent reviewer.",
+      "mode": "local-draft",
+      "stop_if": "The baseline error is not model-related, intended use lacks permission, splits overlap, or resources and stop controls are missing."
+    },
+    {
+      "id": "review",
+      "title": "Decide a language pilot separately for each verified capability",
+      "workflow": "language-slice-release-check",
+      "sop": "SOP-PROD-01",
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "project",
+        "spans",
+        "composition",
+        "scans",
+        "experiment"
+      ],
+      "inputs": [
+        "Candidate versions and anonymous fixture results",
+        "Backtest limits",
+        "Source span checks",
+        "Composition safety checks",
+        "Scan quality checks",
+        "Experiment rationale or documented no-training decision"
+      ],
+      "output": "Human-reviewed per-capability pilot decision",
+      "acceptance": "A review-only decision per language and capability with unresolved checks, rollback owner and retest conditions.",
+      "mode": "human-review",
+      "stop_if": "Any intended claim lacks direct evidence or a required safety, quality, rights or rollback check fails."
+    }
+  ],
+  "deliverable": "Human-reviewed per-capability pilot decision"
+}

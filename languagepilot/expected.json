@@ -1,0 +1,112 @@
+{
+  "regional-evidence-denominators": {
+    "case": {
+      "status": "hold",
+      "origins": 2
+    },
+    "control": {
+      "status": "review",
+      "origins": 2
+    }
+  },
+  "regional-forecast-backtest": {
+    "case": {
+      "status": "hold",
+      "error": 5,
+      "reference": 3
+    },
+    "control": {
+      "status": "review",
+      "error": 1,
+      "reference": 3
+    }
+  },
+  "language-corpus-permission-matrix": {
+    "case": {
+      "status": "hold",
+      "missing": [
+        "train"
+      ]
+    },
+    "control": {
+      "status": "review",
+      "missing": []
+    }
+  },
+  "multiscript-family-holdout": {
+    "case": {
+      "status": "hold",
+      "conflicts": [
+        "f1"
+      ]
+    },
+    "control": {
+      "status": "review",
+      "conflicts": []
+    }
+  },
+  "multiscript-search-spans": {
+    "case": {
+      "status": "hold",
+      "extracted": "租房押金收据"
+    },
+    "control": {
+      "status": "review",
+      "extracted": "押金"
+    }
+  },
+  "ime-composition-no-edit": {
+    "case": {
+      "status": "hold",
+      "violations": 1
+    },
+    "control": {
+      "status": "review",
+      "violations": 0
+    }
+  },
+  "offline-ocr-page-pair": {
+    "case": {
+      "status": "hold",
+      "error_percent": null
+    },
+    "control": {
+      "status": "review",
+      "error_percent": 5
+    }
+  },
+  "compute-quota-reservation": {
+    "case": {
+      "status": "hold",
+      "maximum": 40,
+      "uncovered": 1
+    },
+    "control": {
+      "status": "review",
+      "maximum": 40,
+      "uncovered": 0
+    }
+  },
+  "training-run-prerequisites": {
+    "case": {
+      "status": "hold",
+      "missing": [
+        "rollback"
+      ]
+    },
+    "control": {
+      "status": "review",
+      "missing": []
+    }
+  },
+  "language-slice-release-check": {
+    "case": {
+      "status": "hold",
+      "unsafe": 1
+    },
+    "control": {
+      "status": "review",
+      "unsafe": 0
+    }
+  }
+}
