@@ -4186,5 +4186,13 @@
   "castle-concept-brief": {
     "id": "science-storybook-exhibit",
     "step": 6
+  },
+  "spec-to-release": {
+    "id": "switch-page-language",
+    "step": 5
+  },
+  "release-pipeline": {
+    "id": "verify-returning-visitors",
+    "step": 5
   }
 }
