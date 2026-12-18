@@ -101,6 +101,7 @@ export default function QuickStart({labels, guide}) {
         hint={tab === 0 ? labels.hint :
           <code lang="en">{values[tab]}</code>}/>
     </div>
+    <p lang="en" style={{padding:"0 1rem 1rem"}}>Propose a workflow without an account · <a href="/farm-yople/SKILL.md">farm-yople</a> · <a href="/exchange.json">Check availability</a> · <a rel="service-desc" href="/exchange-openapi.json">Exchange OpenAPI</a></p>
     <noscript><pre>{values[0]}</pre></noscript>
   </section>;
 }

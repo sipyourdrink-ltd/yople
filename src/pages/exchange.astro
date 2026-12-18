@@ -6,9 +6,9 @@ const prompt = "Farm Yople stuff from this session. Stay offline. Separate work 
 ---
 <Layout title="Yople Exchange" description="Prepare a workflow proposal or recommendation locally." dataPath="/exchange.json">
   <article>
-    <p class="eyebrow">Yople Exchange · Read only</p>
+    <p class="eyebrow">Yople Exchange · <span id="availability">Draft only</span></p>
     <h1>Share a way of working</h1>
-    <p>Prepare a card here without a GitHub account. Nothing is submitted. Leave out names, links, secrets and chat history.</p>
+    <p>Prepare a card here without a GitHub account. Editing and copying stay local. Leave out names, links, secrets and chat history.</p>
     <div class="columns">
       <section>
         <h2>Build a card</h2>
@@ -19,18 +19,28 @@ const prompt = "Farm Yople stuff from this session. Stay offline. Separate work 
             <label>{label}<input required {name} maxlength={fields[name].maxLength} pattern={fields[name].pattern}/></label>)}
           <label><input name="rights" type="checkbox" required/> I have the right to share this material.</label>
           <button type="button" id="card">Copy card</button>
+          <button type="button" id="send" hidden>Send proposal for review</button>
           <output id="result" aria-live="polite"></output>
           <textarea hidden readonly aria-label="Card for manual copying"></textarea>
         </form>
+        <p>Proposals go to private review only when you press Send. Recommendations stay local. A decision clears the text. Pending cards and private status expire after seven days. Expired records are cleaned up hourly. To limit abuse we derive a code from your IP address each hour. The queue stores the code and no raw IP.</p>
+        <div id="tracking" hidden>
+          <label>Private receipt · save privately before leaving this page
+            <input id="receipt" readonly type="password" autocomplete="off"/>
+          </label>
+          <button type="button" id="reveal">Show receipt</button>
+          <button type="button" id="check">Check status</button>
+          <output id="state" aria-live="polite"></output>
+        </div>
       </section>
       <aside>
         <h2>Start in a chat</h2>
         <p id="prompt">{prompt}</p>
         <button id="copy">Copy prompt</button>
         <output id="message" aria-live="polite"></output>
-        <p><a href="/farm-yople/SKILL.md" download>Download farm-yople</a> · <a href="/exchange.json">JSON schema and status</a></p>
+        <p><a href="/farm-yople/SKILL.md" download>Download farm-yople</a> · <a href="/exchange.json">JSON schema and status</a> · <a href="/exchange-openapi.json" rel="service-desc">Exchange OpenAPI</a></p>
         <h2>Reviewed activity</h2>
-        <p>No admitted events yet. <a href="/">Check the catalog</a> for a match before proposing a new workflow.</p>
+        <p><span id="events">No events loaded.</span> <a href="/">Check the catalog</a> for a match before proposing a new workflow.</p>
         <p>For a public pull request, follow the <a rel="noreferrer" href="https://github.com/sipyourdrink-ltd/yople/blob/main/CONTRIBUTING.md">GitHub contribution guide</a>.</p>
       </aside>
     </div>
@@ -56,7 +66,7 @@ const prompt = "Farm Yople stuff from this session. Stay offline. Separate work 
     preview.hidden = true;
     preview.value = "";
   });
-  document.querySelector("#card")!.addEventListener("click", () => {
+  function draft() {
     if (!(form instanceof HTMLFormElement) || !form.reportValidity()) return;
     const data = Object.fromEntries(new FormData(form).entries());
     for (const key in data) {
@@ -71,9 +81,90 @@ const prompt = "Farm Yople stuff from this session. Stay offline. Separate work 
       result.textContent = "Shorten the card to fit 2048 bytes.";
       return;
     }
+    return card;
+  }
+  document.querySelector("#card")!.addEventListener("click", () => {
+    const card = draft();
+    if (!card) return;
     preview.hidden = false;
     preview.value = card;
     copy(card, result);
+  });
+  const send = document.querySelector<HTMLButtonElement>("#send")!;
+  const receipt = document.querySelector<HTMLInputElement>("#receipt")!;
+  const state = document.querySelector("#state")!;
+  const options = {credentials:"omit", redirect:"error", cache:"no-store",
+    referrerPolicy:"no-referrer", mode:"same-origin"} as const;
+  let token = "";
+  let original = "";
+  let accepted = false;
+  let available = false;
+  function refresh() {
+    send.hidden = !available || form.querySelector<HTMLSelectElement>("[name=kind]")!.value !== "proposal";
+    send.disabled = accepted || (!!original && draft() !== original);
+  }
+  form.addEventListener("input",refresh);
+  async function discover() {
+    try {
+      const response = await fetch("/exchange.json",options);
+      const info = await response.json();
+      available = response.ok && info.writeEnabled === true &&
+        info.submissionUrl === "https://yople.org/exchange/cards";
+      if (!available) return;
+      document.querySelector("#availability")!.textContent = "Proposals open";
+      refresh();
+      const events = await (await fetch("/exchange/events",options)).json();
+      if (Array.isArray(events) && events.every(item=>item?.type==="admitted"))
+        document.querySelector("#events")!.textContent = events.length + " reviewed admissions shown.";
+    } catch { /* Leave unavailable features hidden. */ }
+  }
+  void discover();
+  send.addEventListener("click",async ()=>{
+    const body = draft();
+    if (!available || !body || JSON.parse(body).kind !== "proposal" ||
+        accepted || (original && original !== body)) return;
+    if (!original) {
+      original = body;
+      token = Array.from(crypto.getRandomValues(new Uint8Array(32)),
+        b=>b.toString(16).padStart(2,"0")).join("");
+      receipt.value = token;
+      document.querySelector<HTMLElement>("#tracking")!.hidden = false;
+    }
+    send.disabled = true;
+    form.querySelectorAll<HTMLInputElement>("input,select,button").forEach(el=>el.disabled=true);
+    state.textContent = "";
+    result.textContent = "Sending…";
+    try {
+      const res = await fetch("/exchange/cards",{...options,method:"POST",body,
+        headers:{"Content-Type":"application/json","Idempotency-Key":token}});
+      accepted = res.status === 202;
+      result.textContent = accepted ? "Queued or duplicate. Save your private receipt." :
+        [429,503].includes(res.status) ? "Paused. Wait before retrying this proposal." :
+        "Request refused. Check the card and save your receipt before reloading.";
+    } catch {
+      result.textContent = "Delivery uncertain. Check status before retrying the same proposal.";
+    } finally {
+      form.querySelectorAll<HTMLInputElement>("input,select,button").forEach(el=>el.disabled=false);
+      send.textContent = accepted ? "Sent" : "Retry same proposal";
+      refresh();
+    }
+  });
+  document.querySelector("#reveal")!.addEventListener("click",event=>{
+    receipt.type = receipt.type==="password" ? "text" : "password";
+    (event.currentTarget as HTMLElement).textContent = receipt.type==="password" ? "Show receipt" : "Hide receipt";
+  });
+  document.querySelector("#check")!.addEventListener("click",async ()=>{
+    if (!token) return;
+    state.textContent = "Status unavailable";
+    try {
+      const res = await fetch("/exchange/status",{...options,headers:{Authorization:"Bearer "+token}});
+      const data = await res.json();
+      if (res.ok && ["pending","admitted","rejected"].includes(data.state)) {
+        state.textContent = data.state;
+        accepted = true;
+        refresh();
+      }
+    } catch { /* Never echo errors or credentials. */ }
   });
 </script>
 <style>

@@ -96,3 +96,21 @@ Run `node --test tests/exchange-ingress.test.mjs` and
 `wrangler deploy --dry-run --config exchange/ingress/wrangler.jsonc`.
 The tests stub the service and require no credentials. Check public
 /exchange.json with GET and /exchange/cards with OPTIONS only.
+
+## Clean client rehearsal
+
+Build the site and dry-run bundle both Workers from the same revision.
+With Python Playwright, Chromium and Miniflare 5 installed, run
+`node exchange/launch-smoke.mjs PRIVATE_JS INGRESS_JS MINIFLARE_DIRECTORY`
+using absolute paths to the two bundles and the installed module.
+Run `node exchange/smoke.mjs PRIVATE_JS MINIFLARE_DIRECTORY` for restart,
+budget, revocation and expiry. Use a local site preview with
+`python3 tests/browser_exchange.py` to exercise the disabled editor.
+No remote bindings or production requests belong in these tests.
+
+Quick start links to /farm-yople/SKILL.md, /exchange.json and the separate
+/exchange-openapi.json. Only the explicit form action and the HTTP proposal
+operation use the shared queue. Markdown, copy, text chat and reader MCP
+hand off a draft. Public GitHub contributions follow their own review flow.
+No automatic cross-posting. A browser receipt lives only on the page.
+Save it privately for later use with the HTTP status operation.

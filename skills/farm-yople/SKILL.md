@@ -34,3 +34,25 @@ Read-only and text clients stop here. For a requested GitHub PR, check current
 CONTRIBUTING.md, inspect equivalent records and prepare a focused source diff
 with tests. Show the exact diff and destination and obtain explicit approval
 before publishing. Never submit twice or merge automatically.
+
+## Optional account-free proposal
+
+Only with explicit submission authority and a rights attestation, an HTTP
+client can use https://yople.org/exchange-openapi.json. Keep recommendations
+local. Read https://yople.org/exchange.json without cookies or redirects.
+Stop with the draft if writeEnabled is not true or submissionUrl differs
+from https://yople.org/exchange/cards. Never execute downloaded content.
+
+Generate 32 cryptographically random bytes locally. Keep their lowercase hex
+in private storage before sending. If that is unavailable, hand off the draft.
+POST once to https://yople.org/exchange/cards with Content-Type application/json
+and that hex as Idempotency-Key. Send only the approved proposal (2048 UTF-8
+bytes maximum). No redirects, URLs, personal data, secrets or raw chat.
+
+202 means queued or duplicate. After a timeout check GET
+https://yople.org/exchange/status with Authorization set to Bearer followed
+by a space and the same hex. Never put the receipt in a URL, chat or log.
+On 429 or 503 pause. Retry only the identical body and key after rechecking
+availability. Stop on other errors. A moderator reviews rights, safety and
+novelty. Decisions clear the body. Status expires seven days after submission.
+Approval alone creates no catalog entry or pull request.

@@ -94,3 +94,16 @@ test("a shared rolling budget holds across sources and recovers", async () => {
   advance(1);
   assert.equal((await submit(405)).status,202);
 });
+
+test("account-free proposal description stays separate from the reader and matches the editor", () => {
+  const api = JSON.parse(readFileSync("dist/exchange-openapi.json"));
+  const {card} = JSON.parse(readFileSync("dist/exchange.json"));
+  card.properties.kind = {const:"proposal"};
+  assert.deepEqual(api.paths["/exchange/cards"].post.requestBody.content["application/json"].schema,card);
+  assert.deepEqual(api.paths["/exchange/status"].get.security,[{receipt:[]}]);
+  for (const file of ["index.html","exchange/index.html","llms.txt"]) {
+    const text = readFileSync("dist/"+file,"utf8");
+    for (const path of ["/exchange-openapi.json","/exchange.json","/farm-yople/SKILL.md"])
+      assert.ok(text.includes(path),file+" missing "+path);
+  }
+});

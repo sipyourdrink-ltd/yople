@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 from build import ROOT, manifest
+from exchange_api import description
 
 dist = ROOT / "dist"
 site = ROOT / "site"
@@ -23,6 +24,7 @@ expected.add("press/index.html")
 pages["exchange.html"] = "exchange/index.html"
 expected.add("exchange/index.html")
 shutil.copyfile(ROOT / "src/data/exchange.json", dist / "exchange.json")
+(dist / "exchange-openapi.json").write_text(json.dumps(description(json.loads((dist / "exchange.json").read_bytes()))))
 (dist / "farm-yople").mkdir(exist_ok=True)
 shutil.copyfile(ROOT / "skills/farm-yople/SKILL.md", dist / "farm-yople/SKILL.md")
 expected.update(("playground.html", "automations.html", "procedures.html"))
@@ -47,6 +49,7 @@ extra = "".join(f"  <url><loc>https://yople.org/{path}</loc></url>\n" for path i
 sitemap.write_text(sitemap.read_text().replace("</urlset>", extra + "</urlset>"))
 with (dist / "llms.txt").open("a", encoding="utf8") as guide:
     guide.write("\n[Exchange card editor](https://yople.org/exchange/) · [Capabilities](https://yople.org/exchange.json)\n")
+    guide.write("[farm-yople](https://yople.org/farm-yople/SKILL.md) · [Exchange OpenAPI](https://yople.org/exchange-openapi.json)\n")
     guide.write("\n[Browse role profiles](https://yople.org/roles)\n")
 actual = {pages.get(p, p) for p in sources if p.endswith(".html")}
 if actual != expected:
