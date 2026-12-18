@@ -46,6 +46,20 @@ with sync_playwright() as runtime:
         assert page.locator(f'.quick a[href="{link}"]').count()
     page.click('a[href="/exchange/"]')
     page.wait_for_selector("#send")
+    for width in (320, 375, 1280):
+        page.set_viewport_size({"width": width, "height": 850})
+        page.locator('form a[href="/privacy#exchange"]').focus()
+        for selector in ("#card", "#send"):
+            page.keyboard.press("Tab")
+            assert page.locator(selector + ":focus-visible").count() == 1
+        copy = page.locator("#card").bounding_box()
+        send = page.locator("#send").bounding_box()
+        if width <= 375:
+            gap = send["y"] - copy["y"] - copy["height"]
+        else:
+            gap = send["x"] - copy["x"] - copy["width"]
+        assert 8 <= gap <= 12
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.select_option("[name=kind]", "recommendation")
     assert page.is_hidden("#send")
     page.select_option("[name=kind]", "proposal")

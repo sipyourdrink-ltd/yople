@@ -19,8 +19,10 @@ const prompt = "Farm Yople stuff from this session. Stay offline. Separate work 
             <label>{label}<input required {name} maxlength={fields[name].maxLength} pattern={fields[name].pattern}/></label>)}
           <label><input name="rights" type="checkbox" required/> I have the right to share this material.</label>
           <p>Recommendations stay local. Sending a proposal shares it with a moderator. The text is available for review until a decision or for up to seven days. Cloudflare security events can include your full IP address for up to 31 days. <a href="/privacy#exchange" target="_blank" rel="noreferrer">Exchange privacy details (opens in a new tab)</a></p>
-          <button type="button" id="card">Copy card</button>
-          <button type="button" id="send" hidden>Send proposal for review</button>
+          <div class="card-actions">
+            <button type="button" id="card">Copy card</button>
+            <button type="button" id="send" hidden>Send proposal for review</button>
+          </div>
           <output id="result" aria-live="polite"></output>
           <textarea hidden readonly aria-label="Card for manual copying"></textarea>
         </form>
@@ -175,6 +177,8 @@ const prompt = "Farm Yople stuff from this session. Stay offline. Separate work 
   label,output {display:block;margin:.8rem 0}
   input:not([type=checkbox]),select,textarea:not([hidden]) {display:block;width:100%;padding:.6rem;background:white;border:1px solid var(--field-border);border-radius:4px}
   textarea {min-height:10rem}
+  .card-actions {display:flex;flex-wrap:wrap;gap:12px}
+  @media(max-width:400px){.card-actions{flex-direction:column}}
   button {background:var(--ink);color:white;border:0;border-radius:5px;padding:.75rem 1rem}
   button:hover {background:var(--accent)}
   #prompt {user-select:all}
