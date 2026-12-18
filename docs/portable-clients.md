@@ -6,7 +6,9 @@ returns the complete record to calling code and prints only its kind, ID,
 content locale, snapshot and original file SHA-256 on the command line.
 A failed check exits with status 2 and no record on standard output.
 
-For a standalone import exercise with no catalog, try the [evidence review examples](../examples/evidence-review/README.md).
+To practice without a catalog, download the four
+[evidence review examples from GitHub](https://github.com/sipyourdrink-ltd/yople/tree/main/examples/evidence-review)
+before going offline.
 
 ## Try it offline
 
