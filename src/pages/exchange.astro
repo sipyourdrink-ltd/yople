@@ -18,7 +18,7 @@ const prompt = "Farm Yople stuff from this session. Stay offline. Separate work 
           {([["title","Title"],["trigger","When to start"],["outcome","What to do and what to hand over"],["stop","When to stop for review"]] as const).map(([name,label])=>
             <label>{label}<input required {name} maxlength={fields[name].maxLength} pattern={fields[name].pattern}/></label>)}
           <label><input name="rights" type="checkbox" required/> I have the right to share this material.</label>
-          <p>Recommendations stay local. Sending a proposal shares it with a moderator. The text is available for review until a decision or for up to seven days. Cloudflare security events can include your full IP address for 31 days. <a href="/privacy#exchange" target="_blank" rel="noreferrer">Exchange privacy details (opens in a new tab)</a></p>
+          <p>Recommendations stay local. Sending a proposal shares it with a moderator. The text is available for review until a decision or for up to seven days. Cloudflare security events can include your full IP address for up to 31 days. <a href="/privacy#exchange" target="_blank" rel="noreferrer">Exchange privacy details (opens in a new tab)</a></p>
           <button type="button" id="card">Copy card</button>
           <button type="button" id="send" hidden>Send proposal for review</button>
           <output id="result" aria-live="polite"></output>
