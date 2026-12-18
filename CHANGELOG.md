@@ -1,6 +1,6 @@
 # What’s new in Yople
 
-**18 December 2026 · Procedure updates**
+**Since v1.7.0 · 18 December 2026**
 
 - [Switch languages on a shared page](https://yople.org/procedures#switch-page-language) and check that the reader reaches the same material. [Compare new and returning visitors](https://yople.org/procedures#verify-returning-visitors) when a published update seems to be missing.
 
