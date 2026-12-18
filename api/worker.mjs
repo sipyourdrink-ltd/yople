@@ -41,7 +41,8 @@ function send(req, data, status=200, mime=json, extra={}, raw=false) {
     ...extra
   });
   if(status === 200 && !headers.has("ETag") && !req.search && req.path !== "/v1/health") {
-    const tag = 'W/"' + snapshot + '-' + req.path + '-' + mime + (req.path === "/openapi.json" ? '-v2"' : '-v1"');
+    const version = req.path === "/openapi.json" || mime === markdown ? "v2" : "v1";
+    const tag = `W/"${snapshot}-${req.path}-${mime}-${version}"`;
     headers.set("ETag",tag);
     headers.set("Cache-Control","public, max-age=120, no-transform");
   }
@@ -106,7 +107,8 @@ function asMarkdown(row) {
   const lines = ["# "+title,"[Source]("+url+")","Snapshot: `"+snapshot+"`"];
   if (data.body) lines.push(data.body);
   if(data.brief) lines.push("## Inputs",data.brief.inputs,"## Deliverable",data.brief.deliverable,
-    "## Stop if",data.brief.blocked_if,"## Fictional case",data.case);
+    "## Stop if",data.brief.blocked_if);
+  if(data.case) lines.push("## Fictional case",data.case);
   if(data.mission) lines.push(data.mission,data.trigger,...(data.inputs ?? []),data.deliverable);
   for(const step of data.stages ?? data.nodes ?? []) {
     lines.push("## "+step.id+" · "+step.role,step.title,step.mode,step.instruction,

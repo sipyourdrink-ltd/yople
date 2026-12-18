@@ -41,7 +41,9 @@ test("all six collections, details, bundles, and Markdown mirror only the public
     assert.deepEqual(detail,{kind,id,url,sha256,snapshot,data:JSON.parse(readFileSync("dist/"+item.path))});
     const md = await get(path,{Accept:"text/markdown"});
     assert.match(md.headers.get("Content-Type"),/^text\/markdown/);
-    assert((await md.text()).includes(item.url));
+    const text = await md.text();
+    assert(text.includes(item.url));
+    if (detail.data.case) assert(text.includes("## Fictional case\n\n"+detail.data.case), path);
     const {related,...base} = await json(path+"/bundle");
     assert.deepEqual(base,detail);
     const refs = new Set();
@@ -54,6 +56,17 @@ test("all six collections, details, bundles, and Markdown mirror only the public
   }
   assert.equal((await get("/v1/answers")).status,404);
   assert.equal((await get("/v1/workflows/missing")).status,404);
+});
+
+test("workflow Markdown invalidates cached responses that omitted the case",async()=>{
+  const path = "/v1/workflows/disaster-recovery-drill";
+  const oldTag = `W/"${snapshot}-${path}-text/markdown-v1"`;
+  const headers = {Accept:"text/markdown","If-None-Match":oldTag};
+  const md = await get(path,headers);
+  assert.equal(md.status,200);
+  const tag = md.headers.get("ETag");
+  assert(tag && tag !== oldTag);
+  assert.equal((await get(path,{...headers,"If-None-Match":tag})).status,304);
 });
 
 test("plan and bundle respect review boundaries and unique direct references",async()=>{
