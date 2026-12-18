@@ -3445,6 +3445,87 @@
       ],
       "acceptance": "For [A,B,C] changing to [A,D,E], verify net size change is zero but four memberships changed.",
       "occupation": "product"
+    },
+    "newsroom-bilingual-review": {
+      "id": "newsroom-bilingual-review",
+      "job": "Compare the English and Russian editions against one claim set",
+      "step": 6,
+      "name": "Check claim coverage and review revisions",
+      "when": "Compare two language drafts after a revision or before a bilingual handoff.",
+      "input": "Supply expected as a nonempty array of distinct reference claim IDs. Each of en and ru has claims, a distinct list of IDs, revision and checkedRevision. Use opaque IDs of 1–64 ASCII letters, digits, underscores or hyphens. Use separate revision IDs for the two drafts.",
+      "output": "Missing and unexpected claims per language and any stale review. Hold on any difference. Matching IDs still need a bilingual reading.",
+      "gate": "A bilingual editor signs off on meaning and an independent reviewer checks both exact revisions.",
+      "instruction": "Compare both sets with the reference list and both review identifiers with the current revisions.",
+      "steps": [
+        "Freeze the event key, source revision and approved claim list before comparing translations.",
+        "Record a distinct draft revision identifier for each language, including its headline and summary.",
+        "Map each English sentence to the claims it expresses. Include captions and qualifying notes.",
+        "Repeat the mapping for Russian, allowing different sentence boundaries and word order.",
+        "Collect the unique claim IDs for each language and the exact draft identifiers attached to their reviews.",
+        "Compare both sets with the reference list and both review identifiers with the current revisions.",
+        "Resolve missing or extra IDs against the source. A stale review requires a new decision for the changed text.",
+        "Compare numbers, units, named components, tense and conditions in context across both drafts.",
+        "Read the two headlines in isolation. Hold either one if it broadens the scope or changes the certainty.",
+        "Ask a qualified bilingual reviewer to flag awkward technical terms, omitted negatives and unintended promises.",
+        "Collect independent verdicts for the current pair. Keep the whole pair on hold while either version has an unresolved issue.",
+        "Send both revisions, aligned evidence and signed decisions together to the edition editor."
+      ],
+      "acceptance": "Both drafts carry the intended claims, their independent reviews name the current revisions and the bilingual reviewer confirms equivalent meaning.",
+      "occupation": "Localization editor"
+    },
+    "newsroom-spend-reserve": {
+      "id": "newsroom-spend-reserve",
+      "job": "Reconcile editorial costs before requesting another assignment",
+      "step": 8,
+      "name": "Subtract unsettled work before comparing a cost ceiling",
+      "when": "A new assignment has a known maximum cost and the existing ledger is ready for reconciliation.",
+      "input": "Supply currency USD, positive limitMicro and nextMaxMicro, and a ledger array. Each entry needs a unique id, status settled or pending and amountMicro. Use nonnegative safe integers in millionths of a US dollar. Enter the full maximum for a pending operation. IDs use 1–64 ASCII letters, digits, underscores or hyphens.",
+      "output": "Settled and reserved totals, free amount, margin after the proposed maximum and pending count. A negative margin or any unresolved charge requires a hold.",
+      "gate": "The FinOps controller verifies the ledger. Only the budget owner can authorize additional spending.",
+      "instruction": "Subtract confirmed costs and open reservations from the ceiling. Compare the remaining amount with the proposed maximum.",
+      "steps": [
+        "Record the budget owner, currency, expiry, approved period and ceiling. Stop if the authorization has expired.",
+        "Identify each billable operation by its original request ID, including translation and independent review.",
+        "Reconcile the provider receipts against the local ledger. Investigate unmatched entries and repeated identifiers.",
+        "Represent each completed operation once at its confirmed cost. Replace its reservation only with verified settlement evidence.",
+        "Keep the maximum reservation for every unresolved operation. Include older open liabilities carried into this budget.",
+        "Obtain the maximum total for the proposed work, including all required checks. Stop if any component is unbounded.",
+        "Convert all amounts to integer millionths of one US dollar using the same precision. Round uncertain maximum costs upward.",
+        "Subtract confirmed costs and open reservations from the ceiling. Compare the remaining amount with the proposed maximum.",
+        "Hold on a duplicate ID, unresolved receipt, missing approval or negative margin. Record which evidence is needed next.",
+        "Compare the worksheet with the latest account balance and other outstanding commitments before handoff.",
+        "Ask the controller to check the calculations independently and record the ledger revision used.",
+        "Send the reconciliation to the budget owner. Keep new requests and any resubmission outside this calculation."
+      ],
+      "acceptance": "The worksheet accounts for every operation once and reproduces the free amount and proposed margin from the same budget window.",
+      "occupation": "FinOps controller"
+    },
+    "newsroom-slot-recovery": {
+      "id": "newsroom-slot-recovery",
+      "job": "Reconcile missed publication slots against delivery receipts",
+      "step": 7,
+      "name": "Find gaps in a bilingual edition schedule",
+      "when": "A producer has a schedule cutoff and verified delivery observations for each attempted slot.",
+      "input": "Supply asOf and a nonempty dueSlots array of distinct elapsed times in UTC, formatted YYYY-MM-DDTHH:MMZ. Use deliveries with one row per attempted slot, including uncertain attempts. Each row needs slot, unique event and booleans en and ru. A true flag requires both a page and a feed receipt. Event IDs use 1–64 ASCII letters, digits, underscores or hyphens.",
+      "output": "Counts of verified pairs and ordered lists of gaps and unresolved slots. Hold partial, uncertain or repeated deliveries. An apparent gap needs manual confirmation before assignment.",
+      "gate": "The edition producer reconciles uncertain deliveries. The newsroom editor approves any new assignment.",
+      "instruction": "Compare elapsed slots with the verified pairs. Separate empty slots from partial or uncertain attempts.",
+      "steps": [
+        "Freeze the original schedule, time zone, reporting cutoff and publication rules for the affected edition.",
+        "Convert due slots to distinct UTC instants. Preserve each original local label and offset alongside the worksheet.",
+        "Exclude future slots and identify any deliberate cancellations before measuring gaps.",
+        "Collect each delivery attempt with its event ID, original slot, actual delivery time and separate language receipts.",
+        "Verify both public pages and both feed entries. Mark a language complete only when its page and feed agree.",
+        "Reconcile repeated responses against the original delivery ID. Hold conflicting IDs or a repeated event in different slots.",
+        "Compare elapsed slots with the verified pairs. Separate empty slots from partial or uncertain attempts.",
+        "Investigate missing receipts against the publisher’s records. An empty slot needs evidence that no delivery is still in flight.",
+        "For confirmed gaps, propose a fresh topic that has passed source, rights and duplicate checks.",
+        "Rank proposals by reader relevance and remaining capacity. Keep normal releases and the recovery list separate.",
+        "Ask the newsroom editor to review each proposed replacement and the current budget before assignment.",
+        "Record any later publication at its actual time and retain its original slot reference for the next reconciliation."
+      ],
+      "acceptance": "Each elapsed slot has one disposition and no event counts twice. Empty slots remain proposals until a person confirms the gap.",
+      "occupation": "Edition producer"
     }
   },
   "links": {
@@ -4422,6 +4503,21 @@
       "id": "check-ai-transitive-reduction-audit",
       "scope": "DIRECT",
       "reason": "Counts lost ancestor pairs and lists up to 100 witnesses, missing proposed links and removed annotated edges. Holds any loss or uncertainty."
+    },
+    "newsroom-bilingual-review": {
+      "id": "newsroom-bilingual-review",
+      "scope": "DIRECT",
+      "reason": "Check that both language reviews cover the same claims and current draft revisions."
+    },
+    "newsroom-spend-reserve": {
+      "id": "newsroom-spend-reserve",
+      "scope": "DIRECT",
+      "reason": "Reconcile charges and full pending reservations before reviewing the proposed maximum."
+    },
+    "newsroom-slot-recovery": {
+      "id": "newsroom-slot-recovery",
+      "scope": "DIRECT",
+      "reason": "Distinguish slots with no recorded attempt from partial deliveries and confirmed pairs."
     }
   }
 }

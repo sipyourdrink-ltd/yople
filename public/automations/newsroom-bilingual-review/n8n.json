@@ -1,0 +1,118 @@
+{
+  "id": "9eb5181bf6f099b5",
+  "name": "Yople | Check claim coverage and review revisions",
+  "active": false,
+  "nodes": [
+    {
+      "id": "667e8759-bbd2-59e2-a2a1-4900b76afaae",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "aa0b6add-0256-567d-aaa9-aa32687900a5",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\": {\"expected\": [\"C1\", \"C2\"], \"en\": {\"revision\": \"en-3\", \"checkedRevision\": \"en-3\", \"claims\": [\"C1\", \"C2\"]}, \"ru\": {\"revision\": \"ru-4\", \"checkedRevision\": \"ru-4\", \"claims\": [\"C2\", \"C1\"]}}}, {\"json\": {\"expected\": [\"C1\", \"C2\"], \"en\": {\"revision\": \"en-3\", \"checkedRevision\": \"en-3\", \"claims\": [\"C1\", \"C2\"]}, \"ru\": {\"revision\": \"ru-4\", \"checkedRevision\": \"ru-4\", \"claims\": [\"C1\", \"C3\"]}}}, {\"json\": {\"expected\": [\"C1\", \"C1\"], \"en\": {\"revision\": \"en-3\", \"checkedRevision\": \"en-3\", \"claims\": [\"C1\", \"C2\"]}, \"ru\": {\"revision\": \"ru-4\", \"checkedRevision\": \"ru-4\", \"claims\": [\"C2\", \"C1\"]}}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "333199be-2b00-5307-9d55-bece99ec0ef9",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "81e04acd-424c-520c-88c3-fd3d3830dc6d",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x) {\nfunction requireField(condition) {\n  if (!condition) throw new Error(\"Invalid field\");\n}\nfunction fields(value, names) {\n  requireField(value && typeof value === \"object\" && !Array.isArray(value) &&\n    Object.keys(value).length === names.length && names.every(name => Object.hasOwn(value, name)));\n}\nfunction identifier(value) {\n  return typeof value === \"string\" && /^[A-Za-z0-9_-]{1,64}$/.test(value);\n}\nfields(x, [\"expected\", \"en\", \"ru\"]);\nfunction claimSet(values) {\n  requireField(Array.isArray(values) && values.every(identifier));\n  const ids = new Set(values);\n  requireField(ids.size === values.length);\n  return ids;\n}\nconst reference = claimSet(x.expected);\nrequireField(reference.size > 0);\nfunction compare(draft) {\n  fields(draft, [\"revision\", \"checkedRevision\", \"claims\"]);\n  requireField(identifier(draft.revision) && identifier(draft.checkedRevision));\n  const ids = claimSet(draft.claims);\n  return {\n    missing: [...reference].filter(id => !ids.has(id)),\n    unexpected: [...ids].filter(id => !reference.has(id)),\n    stale: draft.revision !== draft.checkedRevision\n  };\n}\nconst en = compare(x.en), ru = compare(x.ru);\nrequireField(x.en.revision !== x.ru.revision);\nconst issue = [en, ru].some(d => d.stale || d.missing.length || d.unexpected.length);\nreturn {route: issue ? \"hold\" : \"review\", details: {en, ru}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"newsroom-bilingual-review\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"newsroom-bilingual-review\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "a3336ec9-d89a-51ce-bec4-2d5432a8cc44",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Check claim coverage and review revisions\n\nSupply expected as a nonempty array of distinct reference claim IDs. Each of en and ru has claims, a distinct list of IDs, revision and checkedRevision. Use opaque IDs of 1–64 ASCII letters, digits, underscores or hyphens. Use separate revision IDs for the two drafts.\n\nMissing and unexpected claims per language and any stale review. Hold on any difference. Matching IDs still need a bilingual reading.\n\nA bilingual editor signs off on meaning and an independent reviewer checks both exact revisions.\n\nManual run uses synthetic review, hold and invalid inputs. Keep the workflow inactive.",
+        "height": 470,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "d7231eda-9643-55e7-ad7c-c65fe8d01e47",
+  "tags": []
+}

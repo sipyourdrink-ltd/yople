@@ -16015,5 +16015,293 @@
       }
     ],
     "tool": false
+  },
+  {
+    "id": "newsroom-source-admission",
+    "title": "Decide whether two announcements describe one event",
+    "role": "Source researcher and assignment editor",
+    "trigger": "Two feeds mention the same tool on the same morning. The desk needs a source record and a decision on whether a second assignment is justified.",
+    "deliverable": "A source register entry, event key and duplicate decision with retained citations.",
+    "assistant_scope": "Group candidate URLs and flag disagreements in dates, versions and scope.",
+    "human_gate": "An assignment editor admits the origin and decides which records belong to the same event.",
+    "steps": [
+      "Collect the candidate title, URL, publisher, stated date and time of observation. Keep the original strings.",
+      "Identify the organization responsible for the change. Find its release notes, specification or signed announcement.",
+      "Check the publisher and final URL against the desk’s approved origins. Hold redirects to a different origin for review.",
+      "Separate the stated publication time, effective date and last edit time. Record the offset on each timestamp.",
+      "Capture a permitted excerpt and revision marker that another person can reopen. Record omissions when the source changes.",
+      "Extract the project, component, version, release channel and action. Keep a proposed change separate from a shipped change.",
+      "Compare each candidate with the desk’s published, assigned and held records by event key and original link.",
+      "Trace citations back to their origin. Label a syndication copy as dependent on that source.",
+      "Compare the actual scope of each change. Merge repeated reports only when project, release and action agree.",
+      "Attach all alternate URLs to the retained event. Explain any split between identical headlines.",
+      "If two sources disagree, preserve both readings and ask the assignment editor to resolve the conflict.",
+      "Hand the editor the proposed key, evidence, duplicate decision and date discrepancy list before assigning a writer."
+    ],
+    "acceptance": "A second editor can reconstruct each merge or split and identify a primary record with a stable date.",
+    "challenge": "Two posts repeat the same version announcement. Keep one assignment. A separately dated withdrawal of that version needs a linked event of its own.",
+    "sources": [
+      {
+        "label": "Yople · Newsroom field guide",
+        "url": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/newsroom.md"
+      },
+      {
+        "label": "Yople · Editorial workflow definitions",
+        "url": "https://github.com/sipyourdrink-ltd/yople/blob/main/data/newsroom.json"
+      }
+    ],
+    "tool": false
+  },
+  {
+    "id": "newsroom-rights-review",
+    "title": "Clear a source excerpt and its accompanying image separately",
+    "role": "Rights editor",
+    "trigger": "A writer wants to quote a release note and reuse a screenshot embedded in it.",
+    "deliverable": "A rights checklist for each proposed use in every language and channel, with unresolved items withheld.",
+    "assistant_scope": "Inventory assets, preserve references and draft attribution lines for review.",
+    "human_gate": "A rights editor checks permission evidence and decides which uses need specialist review.",
+    "steps": [
+      "List every passage, photograph, screenshot, diagram and translated excerpt proposed for the piece.",
+      "Give each asset a stable identifier and link it to its exact revision and origin.",
+      "Record the named creator and stated rights holder separately. Flag any missing credit or conflicting attribution.",
+      "Open the permission or terms associated with that specific asset and preserve a dated reference to the wording.",
+      "Separate permission to quote text from permission to copy an accompanying image.",
+      "Record each planned use, language, channel, territory, duration and adaptation. Mark unsupported combinations as unresolved.",
+      "Check the supplied terms for credit, change notices, expiry and withdrawal conditions. Escalate ambiguous language.",
+      "Inspect visual material for personal information, confidential records or unrelated third-party artwork.",
+      "Draft the exact credit and placement for each proposed asset. Include a reference to any alteration.",
+      "Remove unresolved assets from the candidate package. If meaning depends on them, hold the affected story too.",
+      "Ask the rights editor to compare the proposed uses with the evidence and record a decision for each row.",
+      "Bind the checklist to the final revisions. Reopen the affected rows if an asset, translation or distribution channel changes."
+    ],
+    "acceptance": "Every included asset has a named reviewer, dated evidence and a decision matching its final form and proposed use.",
+    "challenge": "A press note permits a text extract and names a separate photographer. Keep the image out until its use is supported.",
+    "sources": [
+      {
+        "label": "Yople · Newsroom field guide",
+        "url": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/newsroom.md"
+      },
+      {
+        "label": "Yople · Editorial workflow definitions",
+        "url": "https://github.com/sipyourdrink-ltd/yople/blob/main/data/newsroom.json"
+      }
+    ],
+    "tool": false
+  },
+  {
+    "id": "newsroom-assignment-brief",
+    "title": "Turn an assignment into a claim-by-claim evidence review",
+    "role": "Assignment editor and independent fact-checker",
+    "trigger": "A verified change has a potential audience, but the initial tip makes a broader claim than the source.",
+    "deliverable": "A scoped assignment, revision-bound evidence table and independent verdict for every factual line.",
+    "assistant_scope": "Segment the copy into claims and prepare exact source passages for comparison.",
+    "human_gate": "A fact-checker independent of the writer records the claim decisions. The assignment editor resolves holds.",
+    "steps": [
+      "State the reader’s question, affected component, relevant version and change in behavior in the assignment.",
+      "Identify the writer, a different checker, the deadline and the unresolved questions that justify a hold.",
+      "Record which source supports each part of the brief and which observations are only leads.",
+      "Write a candidate headline, summary and body. Preserve conditions, exclusions and release status.",
+      "Give each factual assertion a claim ID. Split sentences that combine claims from different passages.",
+      "Attach an exact contiguous excerpt, source revision, locator and observation time to each ID.",
+      "Check every number, product name, negation and comparison against its own passage. Include a preceding sentence when a pronoun depends on it.",
+      "Open each cited source again and record whether its scope or wording changed. Hold affected lines on a mismatch.",
+      "Ask the independent checker to compare the headline and summary with the same evidence as the body.",
+      "Record a reason and a pass or hold for each claim, including unsupported implications and omitted limitations.",
+      "Send disputed claims back to the writer. Bind any correction to a new revision and request a fresh verdict.",
+      "Hand off the exact text, evidence table and reviewer decisions only when all retained claims pass."
+    ],
+    "acceptance": "The checker can trace every retained assertion to a reopened source and identify the exact text reviewed.",
+    "challenge": "A source describes one connector. Hold a headline that attributes the change to every connector and review the narrower rewrite.",
+    "sources": [
+      {
+        "label": "Yople · Newsroom field guide",
+        "url": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/newsroom.md"
+      },
+      {
+        "label": "Yople · Editorial workflow definitions",
+        "url": "https://github.com/sipyourdrink-ltd/yople/blob/main/data/newsroom.json"
+      }
+    ],
+    "tool": false
+  },
+  {
+    "id": "newsroom-bilingual-review",
+    "title": "Compare the English and Russian editions against one claim set",
+    "role": "Localization editor",
+    "trigger": "Two language drafts are ready for a final comparison against the same source revision.",
+    "deliverable": "A pair of versioned drafts, a claim alignment table and separate language decisions.",
+    "assistant_scope": "Map claim IDs and flag missing, unexpected, repeated or stale entries.",
+    "human_gate": "A bilingual editor signs off on meaning and an independent reviewer checks both exact revisions.",
+    "steps": [
+      "Freeze the event key, source revision and approved claim list before comparing translations.",
+      "Record a distinct draft revision identifier for each language, including its headline and summary.",
+      "Map each English sentence to the claims it expresses. Include captions and qualifying notes.",
+      "Repeat the mapping for Russian, allowing different sentence boundaries and word order.",
+      "Collect the unique claim IDs for each language and the exact draft identifiers attached to their reviews.",
+      "Compare both sets with the reference list and both review identifiers with the current revisions.",
+      "Resolve missing or extra IDs against the source. A stale review requires a new decision for the changed text.",
+      "Compare numbers, units, named components, tense and conditions in context across both drafts.",
+      "Read the two headlines in isolation. Hold either one if it broadens the scope or changes the certainty.",
+      "Ask a qualified bilingual reviewer to flag awkward technical terms, omitted negatives and unintended promises.",
+      "Collect independent verdicts for the current pair. Keep the whole pair on hold while either version has an unresolved issue.",
+      "Send both revisions, aligned evidence and signed decisions together to the edition editor."
+    ],
+    "acceptance": "Both drafts carry the intended claims, their independent reviews name the current revisions and the bilingual reviewer confirms equivalent meaning.",
+    "challenge": "Both lists have three IDs but one translation substitutes a new claim. Hold it even though the counts match.",
+    "sources": [
+      {
+        "label": "Yople · Newsroom field guide",
+        "url": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/newsroom.md"
+      },
+      {
+        "label": "Yople · Editorial workflow definitions",
+        "url": "https://github.com/sipyourdrink-ltd/yople/blob/main/data/newsroom.json"
+      }
+    ],
+    "tool": true
+  },
+  {
+    "id": "newsroom-spend-reserve",
+    "title": "Reconcile editorial costs before requesting another assignment",
+    "role": "FinOps controller",
+    "trigger": "The desk has settled invoices, an unanswered request and a proposed new assignment under one spending ceiling.",
+    "deliverable": "A reconciled ledger snapshot with settled cost, retained reservations, free amount and a recorded escalation decision.",
+    "assistant_scope": "Check identifiers and units, add settled and reserved amounts and flag shortfalls.",
+    "human_gate": "The FinOps controller verifies the ledger. Only the budget owner can authorize additional spending.",
+    "steps": [
+      "Record the budget owner, currency, expiry, approved period and ceiling. Stop if the authorization has expired.",
+      "Identify each billable operation by its original request ID, including translation and independent review.",
+      "Reconcile the provider receipts against the local ledger. Investigate unmatched entries and repeated identifiers.",
+      "Represent each completed operation once at its confirmed cost. Replace its reservation only with verified settlement evidence.",
+      "Keep the maximum reservation for every unresolved operation. Include older open liabilities carried into this budget.",
+      "Obtain the maximum total for the proposed work, including all required checks. Stop if any component is unbounded.",
+      "Convert all amounts to integer millionths of one US dollar using the same precision. Round uncertain maximum costs upward.",
+      "Subtract confirmed costs and open reservations from the ceiling. Compare the remaining amount with the proposed maximum.",
+      "Hold on a duplicate ID, unresolved receipt, missing approval or negative margin. Record which evidence is needed next.",
+      "Compare the worksheet with the latest account balance and other outstanding commitments before handoff.",
+      "Ask the controller to check the calculations independently and record the ledger revision used.",
+      "Send the reconciliation to the budget owner. Keep new requests and any resubmission outside this calculation."
+    ],
+    "acceptance": "The worksheet accounts for every operation once and reproduces the free amount and proposed margin from the same budget window.",
+    "challenge": "A timed-out request has no receipt. Keep the entire maximum reserved even if the displayed account balance has yet to change.",
+    "sources": [
+      {
+        "label": "Yople · Newsroom field guide",
+        "url": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/newsroom.md"
+      },
+      {
+        "label": "Yople · Editorial workflow definitions",
+        "url": "https://github.com/sipyourdrink-ltd/yople/blob/main/data/newsroom.json"
+      }
+    ],
+    "tool": true
+  },
+  {
+    "id": "newsroom-slot-recovery",
+    "title": "Reconcile missed publication slots against delivery receipts",
+    "role": "Edition producer",
+    "trigger": "The desk discovers gaps after a publishing interruption and wants to distinguish unfilled slots from unconfirmed deliveries.",
+    "deliverable": "A dated slot register with complete pairs, partial deliveries, gaps and an ordered recovery proposal.",
+    "assistant_scope": "Compare elapsed slots with verified delivery evidence and list unresolved records.",
+    "human_gate": "The edition producer reconciles uncertain deliveries. The newsroom editor approves any new assignment.",
+    "steps": [
+      "Freeze the original schedule, time zone, reporting cutoff and publication rules for the affected edition.",
+      "Convert due slots to distinct UTC instants. Preserve each original local label and offset alongside the worksheet.",
+      "Exclude future slots and identify any deliberate cancellations before measuring gaps.",
+      "Collect each delivery attempt with its event ID, original slot, actual delivery time and separate language receipts.",
+      "Verify both public pages and both feed entries. Mark a language complete only when its page and feed agree.",
+      "Reconcile repeated responses against the original delivery ID. Hold conflicting IDs or a repeated event in different slots.",
+      "Compare elapsed slots with the verified pairs. Separate empty slots from partial or uncertain attempts.",
+      "Investigate missing receipts against the publisher’s records. An empty slot needs evidence that no delivery is still in flight.",
+      "For confirmed gaps, propose a fresh topic that has passed source, rights and duplicate checks.",
+      "Rank proposals by reader relevance and remaining capacity. Keep normal releases and the recovery list separate.",
+      "Ask the newsroom editor to review each proposed replacement and the current budget before assignment.",
+      "Record any later publication at its actual time and retain its original slot reference for the next reconciliation."
+    ],
+    "acceptance": "Each elapsed slot has one disposition and no event counts twice. Empty slots remain proposals until a person confirms the gap.",
+    "challenge": "A feed returns the English page twice while the Russian page is missing. Mark the slot partial and investigate the existing delivery.",
+    "sources": [
+      {
+        "label": "Yople · Newsroom field guide",
+        "url": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/newsroom.md"
+      },
+      {
+        "label": "Yople · Editorial workflow definitions",
+        "url": "https://github.com/sipyourdrink-ltd/yople/blob/main/data/newsroom.json"
+      }
+    ],
+    "tool": true
+  },
+  {
+    "id": "newsroom-edition-approval",
+    "title": "Review an edition and verify its public pages and feeds",
+    "role": "Edition producer and release manager",
+    "trigger": "Two reviewed versions are ready for an edition decision, or a delivery response needs reconciliation.",
+    "deliverable": "A signed edition manifest and a separate readback report for the two public pages and feeds.",
+    "assistant_scope": "Compare revision identifiers, expected public links and observed publication receipts.",
+    "human_gate": "The release manager approves the exact edition separately. A second person confirms public delivery.",
+    "steps": [
+      "Record the current public edition and the proposed pair’s event key, language codes and exact revision IDs.",
+      "Match both revisions to their claim reviews, translation decision, asset permissions and correction contact.",
+      "Check for duplicate event keys, pending releases and incompatible concurrent changes to the current edition.",
+      "Prepare the manifest with both canonical URLs, alternate-language links, feed identifiers and previous edition reference.",
+      "Inspect a local rendering for broken references, headings, visible bylines, dates and accessible source links.",
+      "Ask the release manager for a recorded decision on this exact manifest. Stop on a mismatch or missing decision.",
+      "If a separately authorized delivery occurs, record the publisher’s immutable operation ID and actual time.",
+      "If the response is uncertain, reconcile that ID with the publisher before considering any new action.",
+      "Read both public pages independently and compare their canonical URLs, language links and visible text with the manifest.",
+      "Check each feed for a single matching identifier, correct public URL, language and publication time.",
+      "Record partial delivery, stale feed entries and mismatched revisions separately. Escalate without issuing another send.",
+      "Attach the observations to the manifest and ask a second reviewer to verify the final disposition."
+    ],
+    "acceptance": "The edition decision and delivery confirmation are distinct, and both pages and both feeds match the approved pair.",
+    "challenge": "Both pages load but one feed points to an old URL. Keep delivery unconfirmed and record which feed diverged.",
+    "sources": [
+      {
+        "label": "Yople · Newsroom field guide",
+        "url": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/newsroom.md"
+      },
+      {
+        "label": "Yople · Editorial workflow definitions",
+        "url": "https://github.com/sipyourdrink-ltd/yople/blob/main/data/newsroom.json"
+      }
+    ],
+    "tool": false
+  },
+  {
+    "id": "newsroom-correction-triage",
+    "title": "Triage a correction and prepare a verified recovery handoff",
+    "role": "Corrections editor and release manager",
+    "trigger": "A reader reports an error, a source changes or an edition reaches only one language.",
+    "deliverable": "A correction record with affected versions, proposed response, recovery evidence and next-shift owner.",
+    "assistant_scope": "Map reports to revisions, prepare a comparison and identify unresolved publication state.",
+    "human_gate": "The corrections editor decides the editorial remedy. The release manager authorizes any rollback separately.",
+    "steps": [
+      "Assign an incident ID and record the report time, public URL, disputed passage and requested remedy. Keep personal details out of the shared record.",
+      "Identify the exact public revision, its translation, affected feed entries and any later editions that depend on it.",
+      "Preserve a permitted copy of the published wording and compare it with the original and current primary source.",
+      "Distinguish an error at publication from a later change in the source. Record the timeline and remaining uncertainty.",
+      "Ask the corrections editor to classify severity and decide whether dependent drafts should wait.",
+      "Prepare an attributed correction, update or withdrawal proposal for each affected language and request independent review.",
+      "If delivery integrity is uncertain, locate the last verified edition and compare every intervening change.",
+      "Check whether rollback would erase unrelated fixes or restore withdrawn material. Escalate a conflict before proposing a target.",
+      "Submit the exact remedy, scope and evidence to the responsible decision owners. Keep execution separate.",
+      "After an authorized change, verify public pages, notices and both feeds against the recorded decision.",
+      "Record unresolved effects, missing receipts, next action, deadline and named owner for the incoming shift.",
+      "Ask the next owner to acknowledge the incident state and keep it open until all required readbacks agree."
+    ],
+    "acceptance": "The record explains what changed, why the chosen remedy is safe and who owns each remaining check.",
+    "challenge": "Rolling back one article would restore a different withdrawn story. Hold the rollback and request a narrower correction.",
+    "sources": [
+      {
+        "label": "Yople · Newsroom field guide",
+        "url": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/newsroom.md"
+      },
+      {
+        "label": "Yople · Editorial workflow definitions",
+        "url": "https://github.com/sipyourdrink-ltd/yople/blob/main/data/newsroom.json"
+      }
+    ],
+    "tool": false
   }
 ]

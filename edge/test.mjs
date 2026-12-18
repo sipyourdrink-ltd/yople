@@ -30,7 +30,8 @@ async function unpack(encoded) {
 // public inputs as the origin worker, retaining the published order and digests.
 function restoreSnapshot({ entries, records, ...rest }) {
   const cards = Object.create(null);
-  const workflows = entries.map(([kind, sha256, raw]) => {
+  entries.sort((a,b) => a[0] - b[0]);
+  const workflows = entries.map(([, kind, sha256, raw]) => {
     const card = JSON.parse(raw);
     const { id, scenarios } = card;
     cards[id] = raw;
@@ -79,6 +80,7 @@ async function bundle(read) {
   const index = JSON.parse(read("index.json"));
   assert.equal(index.version, 1);
   const cards = Object.create(null);
+  const groups = new Map();
   const workflows = index.workflows.map(({ id, kind, sha256, path, scenarios }) => {
     assert.match(id, /^[a-z0-9]+(-[a-z0-9]+)*$/);
     assert(!Object.hasOwn(cards, id));
@@ -92,6 +94,7 @@ async function bundle(read) {
     assert.equal(card.id, id);
     assert.deepEqual(card.scenarios, scenarios);
     cards[id] = raw;
+    groups.set(id, JSON.stringify([card.source, scenarios[0]?.department]));
     return { id, kind, sha256, path, scenarios, keywords:keywords(card) };
   });
   assert(workflows.length);
@@ -107,7 +110,13 @@ async function bundle(read) {
   if (context) assert.equal(context.snapshot, snapshot);
   const json = JSON.stringify({ workflows, cards, records, snapshot, assets, context });
   assert(!json.includes("NEVER_EXPOSE"));
-  const entries = workflows.map(row => [row.kind, row.sha256, cards[row.id]]);
+  // Keep related cards within the gzip window. Retain the original index so
+  // decoding restores search order and record references byte for byte.
+  const entries = workflows.map((row, i) => [i, row.kind, row.sha256, cards[row.id]]);
+  entries.sort(([a], [b]) => {
+    const left = groups.get(workflows[a].id), right = groups.get(workflows[b].id);
+    return left < right ? -1 : left > right ? 1 : a - b;
+  });
   const positions = new Map(workflows.map(({id}, i) => [id, i]));
   const refs = records.map(r => r.kind === "workflow" ? positions.get(r.id) : r);
   const encoded = pack(JSON.stringify({ entries, records:refs, snapshot, assets, context }));

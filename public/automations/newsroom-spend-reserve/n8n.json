@@ -1,0 +1,118 @@
+{
+  "id": "2886934bb7be6c7c",
+  "name": "Yople | Subtract unsettled work before comparing a cost ceiling",
+  "active": false,
+  "nodes": [
+    {
+      "id": "3e60b7de-447b-5ac6-9d58-0020106207cd",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "ebef3073-9621-5af4-80c5-b66124b6e45a",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\": {\"currency\": \"USD\", \"limitMicro\": 1000000, \"nextMaxMicro\": 400000, \"ledger\": [{\"id\": \"copy-17\", \"status\": \"settled\", \"amountMicro\": 425000}]}}, {\"json\": {\"currency\": \"USD\", \"limitMicro\": 1000000, \"nextMaxMicro\": 400000, \"ledger\": [{\"id\": \"copy-17\", \"status\": \"settled\", \"amountMicro\": 425000}, {\"id\": \"check-18\", \"status\": \"pending\", \"amountMicro\": 225000}]}}, {\"json\": {\"currency\": \"USD\", \"limitMicro\": 1000000, \"nextMaxMicro\": 400000, \"ledger\": [{\"id\": \"copy-17\", \"status\": \"settled\", \"amountMicro\": 425000}, {\"id\": \"copy-17\", \"status\": \"settled\", \"amountMicro\": 425000}]}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "6ee9b832-2826-577c-99bc-b8277ba272c4",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "c239c6bf-5bed-5f1f-9951-ac2a9e550c6c",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x) {\nfunction requireField(condition) {\n  if (!condition) throw new Error(\"Invalid field\");\n}\nfunction fields(value, names) {\n  requireField(value && typeof value === \"object\" && !Array.isArray(value) &&\n    Object.keys(value).length === names.length && names.every(name => Object.hasOwn(value, name)));\n}\nfunction identifier(value) {\n  return typeof value === \"string\" && /^[A-Za-z0-9_-]{1,64}$/.test(value);\n}\nfields(x, [\"currency\", \"limitMicro\", \"nextMaxMicro\", \"ledger\"]);\nfunction amount(value) {\n  requireField(Number.isSafeInteger(value) && value >= 0);\n  return value;\n}\nrequireField(x.currency === \"USD\" && Array.isArray(x.ledger));\nrequireField(amount(x.limitMicro) > 0 && amount(x.nextMaxMicro) > 0);\nlet settledMicro = 0, reservedMicro = 0, pendingCount = 0;\nconst seen = new Set();\nfor (const entry of x.ledger) {\n  fields(entry, [\"id\", \"status\", \"amountMicro\"]);\n  requireField(identifier(entry.id) && !seen.has(entry.id));\n  seen.add(entry.id);\n  const cost = amount(entry.amountMicro);\n  if (entry.status === \"settled\") {\n    settledMicro = amount(settledMicro + cost);\n  } else {\n    requireField(entry.status === \"pending\" && cost > 0);\n    reservedMicro = amount(reservedMicro + cost);\n    pendingCount += 1;\n  }\n}\nconst committed = amount(settledMicro + reservedMicro);\nconst freeMicro = x.limitMicro - committed;\nconst marginMicro = x.limitMicro - amount(committed + x.nextMaxMicro);\nconst route = marginMicro < 0 || pendingCount > 0 ? \"hold\" : \"review\";\nreturn {route, details: {currency: x.currency, settledMicro, reservedMicro, pendingCount, freeMicro, marginMicro}};\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"newsroom-spend-reserve\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"newsroom-spend-reserve\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "76007997-b9ea-520b-9012-29fd08ae7cdd",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Subtract unsettled work before comparing a cost ceiling\n\nSupply currency USD, positive limitMicro and nextMaxMicro, and a ledger array. Each entry needs a unique id, status settled or pending and amountMicro. Use nonnegative safe integers in millionths of a US dollar. Enter the full maximum for a pending operation. IDs use 1–64 ASCII letters, digits, underscores or hyphens.\n\nSettled and reserved totals, free amount, margin after the proposed maximum and pending count. A negative margin or any unresolved charge requires a hold.\n\nThe FinOps controller verifies the ledger. Only the budget owner can authorize additional spending.\n\nManual run uses synthetic review, hold and invalid inputs. Keep the workflow inactive.",
+        "height": 470,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "9508a1a6-d4ed-5599-8954-28bea08ce2d2",
+  "tags": []
+}

@@ -4194,5 +4194,61 @@
   "release-pipeline": {
     "id": "verify-returning-visitors",
     "step": 5
+  },
+  "newsroom-source-admission": {
+    "id": "newsroom-source-admission",
+    "step": 3
+  },
+  "newsroom-event-deduplication": {
+    "id": "newsroom-source-admission",
+    "step": 9
+  },
+  "newsroom-rights-review": {
+    "id": "newsroom-rights-review",
+    "step": 6
+  },
+  "newsroom-assignment-brief": {
+    "id": "newsroom-assignment-brief",
+    "step": 1
+  },
+  "newsroom-claim-ledger": {
+    "id": "newsroom-assignment-brief",
+    "step": 6
+  },
+  "newsroom-independent-review": {
+    "id": "newsroom-assignment-brief",
+    "step": 9
+  },
+  "newsroom-bilingual-review": {
+    "id": "newsroom-bilingual-review",
+    "step": 6
+  },
+  "newsroom-spend-reserve": {
+    "id": "newsroom-spend-reserve",
+    "step": 8
+  },
+  "newsroom-slot-recovery": {
+    "id": "newsroom-slot-recovery",
+    "step": 7
+  },
+  "newsroom-edition-approval": {
+    "id": "newsroom-edition-approval",
+    "step": 6
+  },
+  "newsroom-feed-readback": {
+    "id": "newsroom-edition-approval",
+    "step": 10
+  },
+  "newsroom-correction-triage": {
+    "id": "newsroom-correction-triage",
+    "step": 4
+  },
+  "newsroom-rollback-review": {
+    "id": "newsroom-correction-triage",
+    "step": 8
+  },
+  "newsroom-incident-handoff": {
+    "id": "newsroom-correction-triage",
+    "step": 11
   }
 }

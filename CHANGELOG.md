@@ -2,6 +2,7 @@
 
 **Since v1.7.0 · 18 December 2026**
 
+- **Follow a bilingual edition.** The [multilingual newsroom](https://yople.org/graphs/multilingual-newsroom) links three desks, 14 original workflows, six additional roles and four operating procedures. Practice the handoffs with eight guides and three calculation kits for language coverage, spending reserves and missed slots. The example stops at review and never publishes a story.
 - [Switch languages on a shared page](https://yople.org/procedures#switch-page-language) and check that the reader reaches the same material. [Compare new and returning visitors](https://yople.org/procedures#verify-returning-visitors) when a published update seems to be missing.
 
 - [Investigate a radio audience drop](https://yople.org/workflows/radio-listener-disconnects) with two feeds, a known restart and incomplete logs. Check a double-counted total with the offline examples.

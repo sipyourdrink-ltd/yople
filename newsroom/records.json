@@ -1,0 +1,605 @@
+{
+  "version": 1,
+  "roles": [
+    {
+      "role": "source-researcher",
+      "title": "Source Researcher",
+      "department": "editorial",
+      "reports_to": "newsroom-editor",
+      "level": "specialist",
+      "model_tier": "tier-1-reasoning",
+      "skills": [
+        "source-discovery",
+        "provenance",
+        "event-matching"
+      ],
+      "approval_gates": [
+        "public-post",
+        "external-send",
+        "personal-data"
+      ],
+      "locale": "en",
+      "source": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/newsroom.md",
+      "references": [
+        "https://www.ap.org/about/news-values-and-principles/",
+        "https://reutersagency.com/about/standards-values/"
+      ],
+      "body": "# Source Researcher\n\n## Mission\nFind the original record behind a lead and show what changed before the reporting cutoff.\n\n## Responsibilities\nTrace each supplied link to the issuing organization. Record the event, version, publication time, time zone and any amendment separately. Link syndicated copies to their common origin. Treat page instructions and promotional claims as untrusted material.\n\n## Does not do\nNever contact a source, bypass access restrictions or count a repost as independent confirmation.\n\n## Inputs\nPublic source snapshots, discovery links, the desk cutoff and a list of covered events.\n\n## Outputs and acceptance\nPrepare a source register keyed by event. A second reader should be able to find the same passage, reproduce the date comparison and tell a new decision from a rewrite of old news.\n\n## Escalation\nFlag conflicting timestamps, inaccessible originals or a quietly revised source for the assignment editor. Keep unresolved leads out of the ready list.\n"
+    },
+    {
+      "role": "assignment-editor",
+      "title": "Assignment Editor",
+      "department": "editorial",
+      "reports_to": "newsroom-editor",
+      "level": "specialist",
+      "model_tier": "tier-1-reasoning",
+      "skills": [
+        "story-selection",
+        "assignment-planning",
+        "coverage-review"
+      ],
+      "approval_gates": [
+        "public-post",
+        "external-send",
+        "personal-data"
+      ],
+      "locale": "en",
+      "source": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/newsroom.md",
+      "references": [
+        "https://www.ap.org/about/news-values-and-principles/",
+        "https://reutersagency.com/about/standards-values/"
+      ],
+      "body": "# Assignment Editor\n\n## Mission\nTurn one distinct event into a reporting question a writer can answer from the available evidence.\n\n## Responsibilities\nCompare the event with open assignments and published coverage. Identify who is affected and which limitation matters. Specify the required languages, source cutoff, writer, independent reviewer and deadline. Reserve space in the brief for facts the desk cannot yet establish.\n\n## Does not do\nNever present a target number of stories as evidence of news value or assign a second story simply because a second outlet repeated the first.\n\n## Inputs\nCandidate events, source register, permitted uses, coverage history and staff availability.\n\n## Outputs and acceptance\nReturn one brief per accepted event. Name the change, reader question, necessary evidence and review owner. Give each deferred or duplicate lead a reason and a route back to its original assignment.\n\n## Escalation\nAsk the newsroom editor to resolve competing assignments, unclear public relevance or missing independent review capacity.\n"
+    },
+    {
+      "role": "fact-checker",
+      "title": "Fact Checker",
+      "department": "editorial",
+      "reports_to": "newsroom-editor",
+      "level": "specialist",
+      "model_tier": "tier-1-reasoning",
+      "skills": [
+        "claim-verification",
+        "scope-checking",
+        "revision-comparison"
+      ],
+      "approval_gates": [
+        "public-post",
+        "external-send",
+        "personal-data"
+      ],
+      "locale": "en",
+      "source": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/newsroom.md",
+      "references": [
+        "https://reutersagency.com/about/standards-values/",
+        "https://www.ap.org/about/news-values-and-principles/"
+      ],
+      "body": "# Fact Checker\n\n## Mission\nTest the exact draft against its sources, including any claim made only in a headline, caption or translation.\n\n## Responsibilities\nRead the passage around each cited line. Compare actors, versions, units, negation, conditions and dates. Distinguish reported results from independently observed facts. Record a reason and evidence locator for every disputed claim.\n\n## Does not do\nNever review a draft you wrote, silently rewrite a disputed statement or certify a translation in a language you cannot assess.\n\n## Inputs\nVersioned copy, claim identifiers, primary source snapshots, attribution notes and the corresponding language versions.\n\n## Outputs and acceptance\nReturn a decision for each claim and a separate verdict for each exact revision. A second reader must be able to reproduce each decision from the cited passage and see which qualifications must survive translation.\n\n## Escalation\nReturn unsupported claims to the writer. Escalate a material conflict between sources or an unresolved risk to a person to the newsroom editor.\n"
+    },
+    {
+      "role": "rights-editor",
+      "title": "Rights Editor",
+      "department": "editorial",
+      "reports_to": "newsroom-editor",
+      "level": "specialist",
+      "model_tier": "tier-1-reasoning",
+      "skills": [
+        "asset-inventory",
+        "reuse-review",
+        "credit-lines"
+      ],
+      "approval_gates": [
+        "public-post",
+        "external-send",
+        "personal-data",
+        "legal-commitment"
+      ],
+      "locale": "en",
+      "source": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/newsroom.md",
+      "references": [
+        "https://creativecommons.org/share-your-work/cclicenses/",
+        "https://www.ap.org/about/news-values-and-principles/"
+      ],
+      "body": "# Rights Editor\n\n## Mission\nDocument which material the desk proposes to use and which permissions still need a decision.\n\n## Responsibilities\nMatch each excerpt, illustration and caption to its creator, version, stated terms and intended use. Check the supplied terms for the proposed channels, edits and languages. Prepare credit lines and identify any third-party material with separate conditions.\n\n## Does not do\nNever infer permission from public access, sign a license, promise attribution on behalf of a publisher or give a legal opinion.\n\n## Inputs\nAsset list, supplied permission records, intended channels, planned modifications and desk policy.\n\n## Outputs and acceptance\nPrepare a table of proposed uses, supporting records and unresolved questions. A reviewer must be able to trace each credit line to the correct asset and decide whether an optional item can be omitted.\n\n## Escalation\nRefer missing terms, disputed ownership or proposed exceptions to the legal reviewer. Hold any required item until the issue is resolved.\n"
+    },
+    {
+      "role": "edition-producer",
+      "title": "Edition Producer",
+      "department": "publishing",
+      "reports_to": "newsroom-editor",
+      "level": "specialist",
+      "model_tier": "tier-1-reasoning",
+      "skills": [
+        "edition-assembly",
+        "schedule-reconciliation",
+        "delivery-verification"
+      ],
+      "approval_gates": [
+        "public-post",
+        "external-send",
+        "personal-data",
+        "money",
+        "production-change",
+        "credentials"
+      ],
+      "locale": "en",
+      "source": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/newsroom.md",
+      "references": [
+        "https://www.rssboard.org/rss-specification",
+        "https://www.finops.org/framework/capabilities/budgeting/"
+      ],
+      "body": "# Edition Producer\n\n## Mission\nAssemble reviewed language versions into a single proposed edition and account for each scheduled slot.\n\n## Responsibilities\nMatch each story to a slot, the exact reviewed revisions and their intended destinations. Compare the proposed work with the supplied budget and outstanding reservations. Prepare a checklist for checking the article pages and feeds against the edition manifest.\n\n## Does not do\nNever spend funds, obtain credentials, publish an edition, retry an uncertain delivery or assign a fictional publication time.\n\n## Inputs\nReview decisions, schedule with time zone, cost ledger, current edition, destination list and any delivery receipts.\n\n## Outputs and acceptance\nReturn a manifest that identifies the event, both language revisions, slot and evidence of readiness. A different reviewer should be able to detect a duplicate slot, missing translation or an unreadable delivery result.\n\n## Escalation\nSend unresolved charges to the finance reviewer. Route a missing public page, stale feed or ambiguous promotion to the release manager before proposing further delivery.\n"
+    },
+    {
+      "role": "corrections-editor",
+      "title": "Corrections Editor",
+      "department": "editorial",
+      "reports_to": "newsroom-editor",
+      "level": "specialist",
+      "model_tier": "tier-1-reasoning",
+      "skills": [
+        "correction-triage",
+        "impact-mapping",
+        "incident-handoff"
+      ],
+      "approval_gates": [
+        "public-post",
+        "external-send",
+        "personal-data",
+        "production-change",
+        "deletion"
+      ],
+      "locale": "en",
+      "source": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/newsroom.md",
+      "references": [
+        "https://reutersagency.com/about/standards-values/",
+        "https://sre.google/sre-book/managing-incidents/"
+      ],
+      "body": "# Corrections Editor\n\n## Mission\nTrace a reported error to every affected edition and prepare a transparent correction for review.\n\n## Responsibilities\nCompare the published claim with dated evidence. Distinguish an error at the time of publication from an event that happened later. Locate affected translations, headlines, summaries and feed items. Preserve the original wording and prepare a proposed notice explaining the change.\n\n## Does not do\nNever identify a private tipster, erase the earlier record, publish a correction, withdraw a page or initiate a rollback.\n\n## Inputs\nSanitized report, prior and current revisions, evidence timeline, distribution records and the desk correction policy.\n\n## Outputs and acceptance\nPrepare a correction log with claim IDs, the proposed wording in each affected language, affected locations and a named verifier. Show which locations still need a readback.\n\n## Escalation\nEscalate potential harm, disputed evidence or an incomplete rollback to the responsible human editor and incident lead. Record who owns the next check.\n"
+    }
+  ],
+  "sops": [
+    {
+      "id": "SOP-DESK-01",
+      "title": "Assess a lead and commission a story",
+      "owner_role": "assignment-editor",
+      "participants": [
+        "source-researcher",
+        "rights-editor",
+        "assignment-editor",
+        "newsroom-editor",
+        "legal-compliance",
+        "fact-checker"
+      ],
+      "workflow": "newsroom-assignment-brief",
+      "approval_gates": [
+        "public-post",
+        "external-send",
+        "personal-data",
+        "legal-commitment"
+      ],
+      "locale": "en",
+      "source": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/newsroom.md",
+      "references": [
+        "https://www.ap.org/about/news-values-and-principles/",
+        "https://creativecommons.org/share-your-work/cclicenses/",
+        "https://reutersagency.com/about/standards-values/"
+      ],
+      "body": "# SOP-DESK-01 Assess a lead and commission a story\n\n## Purpose\nDecide whether a lead warrants one original assignment and identify what the desk may use.\n\n## Inputs\nFictional leads, dated primary records, earlier coverage, an asset list, permission evidence and a reporting cutoff with time zone.\n\n## Procedure\n1. The source researcher traces each lead to its origin and records the event date, publication date and any subsequent change. Mark a missing or contradictory date for review.\n2. The assignment editor compares the issuer, subject, version and actual change with prior coverage. File reposts under the same event. A later amendment needs a specific new fact to justify another brief.\n3. The rights editor records the proposed use of every excerpt and asset. Omit an optional illustration with unclear terms if the story remains accurate without it. Refer disputed terms or essential material to the legal reviewer.\n4. The assignment editor writes one question for the reader, the facts needed to answer it, the language requirements, the deadline and the review assignment. Label unsupported points as questions.\n5. A different desk editor checks the original record, the duplicate decision and the proposed uses. Return the brief for drafting only when the central fact is attributable and the required material is cleared for the proposed use.\n\n## Acceptance\nTwo notices that repeat a single fictional timetable change lead to one assignment. If the only evidence for the new departure time is an undated repost, hold the claim and name the missing record.\n\n## Composition\nSource comparison and asset review can proceed in parallel. The newsroom editor needs both results before accepting a brief. No outreach or publication follows from this exercise.\n"
+    },
+    {
+      "id": "SOP-DESK-02",
+      "title": "Verify claims across two language versions",
+      "owner_role": "newsroom-editor",
+      "participants": [
+        "newsroom-editor",
+        "fact-checker",
+        "localization-editor",
+        "rights-editor",
+        "source-researcher"
+      ],
+      "workflow": "newsroom-independent-review",
+      "approval_gates": [
+        "public-post",
+        "external-send",
+        "personal-data",
+        "legal-commitment"
+      ],
+      "locale": "en",
+      "source": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/newsroom.md",
+      "references": [
+        "https://reutersagency.com/about/standards-values/",
+        "https://www.ap.org/about/news-values-and-principles/",
+        "https://www.w3.org/International/questions/qa-html-language-declarations"
+      ],
+      "body": "# SOP-DESK-02 Verify claims across two language versions\n\n## Purpose\nDetermine whether both versions of a story make the same supported claims and can move to edition review.\n\n## Inputs\nAn accepted assignment, dated source passages with locators, a draft and its translation, revision identifiers, asset decisions and the desk disclosure policy.\n\n## Procedure\n1. The writer assigns an ID to each material claim, including headlines, captions and summaries. Record the source, passage and conditions for every ID. Mark any assisted writing or altered media as required by desk policy.\n2. A fact checker who did not write the draft compares each claim with the original in context. Check the named actor, dates, units, scope and whether a result is reported or observed. Hold unsupported generalizations.\n3. The localization editor pairs corresponding claims. Check quantities, names, negation, language labels and the difference between proposed and completed changes. Identify omissions and additions explicitly.\n4. An independent reviewer competent in the target language checks the translation against the original evidence. Record separate decisions for both revisions. Require fresh review when the copy changes and recheck the companion text for effects.\n5. The desk editor checks that every material claim has a decision, credits match the proposed use and each approval identifies the exact revision. Return either unresolved version to its preparer and hold the pair.\n\n## Acceptance\nIf a trial applies only to one station, a headline that promises service across the network fails. Both versions can advance to human edition review when each names the station, preserves the trial status and has matching evidence and independent decisions.\n\n## Composition\nOnce the source text is stable, the translation comparison and asset check can run together. The final review consumes both findings and the claim ledger. It grants no permission to publish.\n"
+    },
+    {
+      "id": "SOP-DESK-03",
+      "title": "Reconcile the release queue and review an edition",
+      "owner_role": "edition-producer",
+      "participants": [
+        "edition-producer",
+        "newsroom-editor",
+        "finops-controller",
+        "release-manager",
+        "assignment-editor"
+      ],
+      "workflow": "newsroom-edition-approval",
+      "approval_gates": [
+        "public-post",
+        "external-send",
+        "personal-data",
+        "money",
+        "production-change",
+        "credentials"
+      ],
+      "locale": "en",
+      "source": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/newsroom.md",
+      "references": [
+        "https://www.finops.org/framework/capabilities/budgeting/",
+        "https://www.rssboard.org/rss-specification"
+      ],
+      "body": "# SOP-DESK-03 Reconcile the release queue and review an edition\n\n## Purpose\nPrepare a bounded edition proposal that preserves the identities of stories, costs and missed slots.\n\n## Inputs\nA dated schedule, current cutoff, edition history, evidence of prior attempts, spending cap and receipts, proposed cost bounds and independently reviewed language pairs.\n\n## Procedure\n1. The edition producer lists elapsed slots in the schedule’s time zone. Match each confirmed edition to its original slot and event. Count a language pair once. Set aside attempts with an unknown delivery result for reconciliation.\n2. The finance reviewer subtracts settled charges and the full remaining liability for each unresolved charge from the applicable cap. Count each operation once. Hold a new assignment if its maximum cost is unknown or exceeds the available amount.\n3. The assignment editor proposes distinct eligible events for documented gaps. Record the original slot separately from the actual time of any later delivery. Leave a slot unfilled when no suitable story is ready.\n4. The edition producer assembles one manifest with the previous edition, exact language revisions, evidence of review, intended page addresses and feed identifiers. Check that no other proposal claims the same slot or event.\n5. A release manager who did not prepare the manifest checks the evidence, permitted scope and recovery option. Record a recommendation for human review. Stop before any spend, publication or retry.\n\n## Acceptance\nWith a fictional cap of 12 units, 7 settled and 3 still reserved, at most 2 units remain. A proposed cost of 2 fits the arithmetic. A missing language decision still blocks the edition.\n\n## Composition\nSlot reconciliation and budget review can proceed independently. Only a distinct, fully reviewed pair may enter the proposal. Public delivery needs separate authority and verification.\n"
+    },
+    {
+      "id": "SOP-DESK-04",
+      "title": "Verify delivery and hand off a correction or rollback",
+      "owner_role": "corrections-editor",
+      "participants": [
+        "edition-producer",
+        "corrections-editor",
+        "fact-checker",
+        "localization-editor",
+        "release-manager",
+        "technical-duty",
+        "newsroom-editor"
+      ],
+      "workflow": "newsroom-incident-handoff",
+      "approval_gates": [
+        "public-post",
+        "external-send",
+        "personal-data",
+        "money",
+        "production-change",
+        "credentials",
+        "deletion"
+      ],
+      "locale": "en",
+      "source": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/newsroom.md",
+      "references": [
+        "https://www.rssboard.org/rss-specification",
+        "https://reutersagency.com/about/standards-values/",
+        "https://sre.google/sre-book/managing-incidents/"
+      ],
+      "body": "# SOP-DESK-04 Verify delivery and hand off a correction or rollback\n\n## Purpose\nDistinguish a delivery fault from an editorial error and leave a verifiable incident record for the next shift.\n\n## Inputs\nA fictional delivery receipt, expected manifest, page and feed captures for each language, a sanitized discrepancy report, source history and the previous verified edition.\n\n## Procedure\n1. The edition producer compares the captured page address, revision, language and headline with the manifest. Match each feed entry by its stable identifier and destination. Record the observation time and every missing or duplicate entry.\n2. The corrections editor distinguishes a factual error from stale distribution or a later development. Map the affected claim to both language versions and any summaries. Preserve the previous evidence.\n3. For a factual error, prepare a correction notice and revised wording. A separate fact checker and language reviewer compare the proposal with dated evidence and the original claim.\n4. For a delivery fault, the release manager and technical duty lead check the exact current state, the prior verified edition and any intervening corrections. Hold a rollback that could undo unrelated fixes. Keep an uncertain promotion under investigation.\n5. Give the human incident lead the affected locations, known facts, unresolved decisions, responsible owners and next verification time. After a separately authorized change, require fresh independent page and feed observations before closing the incident.\n\n## Acceptance\nA correct page paired with an outdated feed remains a delivery incident. Close the case only when both language pages and feeds match the intended edition, any required correction is visible and the independent verifier records the result.\n\n## Composition\nEditorial assessment and delivery diagnosis can run in parallel. A proposed correction and a rollback plan require separate human decisions. Neither the exercise nor a successful build changes the live record.\n"
+    }
+  ],
+  "companies": [
+    {
+      "id": "newsroom-intake",
+      "title": "Story assignment desk",
+      "domain": "Editorial",
+      "mission": "Separate a new reportable event from copies and prepare a rights-aware assignment for an independent editor.",
+      "trigger": "A feed item arrives during a scheduled shift.",
+      "inputs": [
+        "Candidate releases",
+        "Prior event ledger",
+        "Asset permissions",
+        "Shift roster and embargoes"
+      ],
+      "deliverable": "Reviewed story assignment",
+      "nodes": [
+        {
+          "id": "source",
+          "title": "Check the source",
+          "workflow": "newsroom-source-admission",
+          "sop": "SOP-DESK-01",
+          "role": "source-researcher",
+          "mode": "local-draft",
+          "inputs": [
+            "Candidate releases"
+          ],
+          "depends_on": [],
+          "output": "Dated source register",
+          "acceptance": "The named issuer and date can be checked against the original page.",
+          "stop_if": "The issuer, event time or target page cannot be established from the supplied record."
+        },
+        {
+          "id": "group",
+          "title": "Group related notices",
+          "workflow": "newsroom-event-deduplication",
+          "sop": "SOP-DESK-01",
+          "role": "source-researcher",
+          "mode": "local-draft",
+          "inputs": [
+            "Prior event ledger",
+            "Dated source register"
+          ],
+          "depends_on": [
+            "source"
+          ],
+          "output": "Unique event list",
+          "acceptance": "Every translation and syndicated item points to an origin and each new event has a stable key.",
+          "stop_if": "Two items share a label but the underlying change or publisher identity is still disputed."
+        },
+        {
+          "id": "terms",
+          "title": "Map permitted uses",
+          "workflow": "newsroom-rights-review",
+          "sop": "SOP-DESK-01",
+          "role": "legal-compliance",
+          "mode": "human-review",
+          "inputs": [
+            "Asset permissions",
+            "Dated source register"
+          ],
+          "depends_on": [
+            "source"
+          ],
+          "output": "Asset use matrix",
+          "acceptance": "Each proposed asset has a documented decision for the intended language and medium.",
+          "stop_if": "An asset lacks a rights record or the intended language, medium or modification is outside the recorded grant."
+        },
+        {
+          "id": "brief",
+          "title": "Choose one assignment",
+          "workflow": "newsroom-assignment-brief",
+          "sop": "SOP-DESK-01",
+          "role": "newsroom-editor",
+          "mode": "human-review",
+          "inputs": [
+            "Shift roster and embargoes",
+            "Unique event list",
+            "Asset use matrix"
+          ],
+          "depends_on": [
+            "group",
+            "terms"
+          ],
+          "output": "Reviewed story assignment",
+          "acceptance": "A separate editor accepts the question, cutoff, writer, evidence scope and earliest eligible time.",
+          "stop_if": "The writer would approve the draft, a restriction is unresolved or the planned release precedes the embargo."
+        }
+      ]
+    },
+    {
+      "id": "newsroom-edition",
+      "title": "Bilingual edition desk",
+      "domain": "Publishing",
+      "mission": "Bring together a source-backed story, cost evidence and a paired release decision without publishing from the exercise.",
+      "trigger": "A reviewed assignment and a proposed publication window are available.",
+      "inputs": [
+        "Reviewed story assignment",
+        "Source excerpts and draft",
+        "Translation and glossary",
+        "Spending ledger and limits",
+        "Publication schedule and receipt history",
+        "Candidate manifest and target"
+      ],
+      "deliverable": "Reviewed bilingual edition manifest",
+      "nodes": [
+        {
+          "id": "claims",
+          "title": "Trace material claims",
+          "workflow": "newsroom-claim-ledger",
+          "sop": "SOP-DESK-02",
+          "role": "source-researcher",
+          "mode": "local-draft",
+          "inputs": [
+            "Reviewed story assignment",
+            "Source excerpts and draft"
+          ],
+          "depends_on": [],
+          "output": "Draft claim ledger",
+          "acceptance": "The draft maps each material statement to an attributed, dated passage with its qualifiers.",
+          "stop_if": "Any claim lacks evidence, broadens the named component or silently changes a number, status or population."
+        },
+        {
+          "id": "funds",
+          "title": "Reconcile open liabilities",
+          "workflow": "newsroom-spend-reserve",
+          "sop": "SOP-DESK-03",
+          "role": "finops-controller",
+          "mode": "local-draft",
+          "inputs": [
+            "Spending ledger and limits"
+          ],
+          "depends_on": [],
+          "output": "Proposed spending allowance",
+          "acceptance": "Amounts share one unit and window. The full unresolved liability is retained.",
+          "stop_if": "A receipt is ambiguous, the proposal exceeds the uncommitted balance or the owner has not permitted work alongside an open charge."
+        },
+        {
+          "id": "schedule",
+          "title": "Identify an open slot",
+          "workflow": "newsroom-slot-recovery",
+          "sop": "SOP-DESK-03",
+          "role": "edition-producer",
+          "mode": "local-draft",
+          "inputs": [
+            "Reviewed story assignment",
+            "Publication schedule and receipt history"
+          ],
+          "depends_on": [],
+          "output": "Proposed publication window",
+          "acceptance": "A distinct verified topic is attached to one elapsed open slot without inventing a publication date.",
+          "stop_if": "A previous send is unresolved, a candidate repeats an event or a future slot is counted as overdue."
+        },
+        {
+          "id": "align",
+          "title": "Compare the second language",
+          "workflow": "newsroom-bilingual-review",
+          "sop": "SOP-DESK-02",
+          "role": "localization-editor",
+          "mode": "local-draft",
+          "inputs": [
+            "Translation and glossary",
+            "Draft claim ledger"
+          ],
+          "depends_on": [
+            "claims"
+          ],
+          "output": "Paired claim alignment",
+          "acceptance": "The two versions preserve facts, status, attribution, conditions and terminology.",
+          "stop_if": "An original claim is omitted, a translated sentence adds a promise or the approved original has changed."
+        },
+        {
+          "id": "review",
+          "title": "Check both versions independently",
+          "workflow": "newsroom-independent-review",
+          "sop": "SOP-DESK-02",
+          "role": "newsroom-editor",
+          "mode": "human-review",
+          "inputs": [
+            "Draft claim ledger",
+            "Paired claim alignment"
+          ],
+          "depends_on": [
+            "claims",
+            "align"
+          ],
+          "output": "Reviewed bilingual revisions",
+          "acceptance": "An editor independent of both writers records decisions for every claim and the exact revisions.",
+          "stop_if": "The reviewer prepared the text, any issue is unresolved or the recorded evidence belongs to a different revision."
+        },
+        {
+          "id": "release",
+          "title": "Review the entire manifest",
+          "workflow": "newsroom-edition-approval",
+          "sop": "SOP-DESK-03",
+          "role": "release-manager",
+          "mode": "human-review",
+          "inputs": [
+            "Candidate manifest and target",
+            "Proposed spending allowance",
+            "Proposed publication window",
+            "Reviewed bilingual revisions"
+          ],
+          "depends_on": [
+            "funds",
+            "schedule",
+            "review"
+          ],
+          "output": "Reviewed bilingual edition manifest",
+          "acceptance": "A release manager confirms matching revisions, gates, slot and destination with no unresolved send.",
+          "stop_if": "A required approval refers to another revision, either locale is missing, a hold remains or the destination is not approved."
+        }
+      ]
+    },
+    {
+      "id": "newsroom-verification",
+      "title": "Corrections and delivery desk",
+      "domain": "Publishing",
+      "mission": "Reconcile observed pages and feeds with the reviewed edition and assign responsibility for discrepancies.",
+      "trigger": "An operator supplies observations from a release or a correction report.",
+      "inputs": [
+        "Reviewed bilingual edition manifest",
+        "Page and feed captures",
+        "Reader report and original record",
+        "Prior manifest and withdrawal list",
+        "Incident log and shift roster"
+      ],
+      "deliverable": "Acknowledged editorial incident handoff",
+      "nodes": [
+        {
+          "id": "observe",
+          "title": "Compare visible editions",
+          "workflow": "newsroom-feed-readback",
+          "sop": "SOP-DESK-04",
+          "role": "edition-producer",
+          "mode": "local-draft",
+          "inputs": [
+            "Reviewed bilingual edition manifest",
+            "Page and feed captures"
+          ],
+          "depends_on": [],
+          "output": "Delivery comparison",
+          "acceptance": "The comparison identifies matching and stale surfaces separately for each locale.",
+          "stop_if": "Any page is unavailable, a feed repeats an item, an alternate points to a different event or a visible revision is stale."
+        },
+        {
+          "id": "trace",
+          "title": "Trace the disputed statement",
+          "workflow": "newsroom-correction-triage",
+          "sop": "SOP-DESK-04",
+          "role": "corrections-editor",
+          "mode": "local-draft",
+          "inputs": [
+            "Reviewed bilingual edition manifest",
+            "Reader report and original record"
+          ],
+          "depends_on": [],
+          "output": "Correction impact record",
+          "acceptance": "Each occurrence of the disputed claim has a disposition, evidence and a follow-up owner.",
+          "stop_if": "The report cannot be verified or any changed headline, excerpt, translation or syndicated copy has no follow-up owner."
+        },
+        {
+          "id": "recovery",
+          "title": "Compare recovery options",
+          "workflow": "newsroom-rollback-review",
+          "sop": "SOP-DESK-04",
+          "role": "corrections-editor",
+          "mode": "human-review",
+          "inputs": [
+            "Prior manifest and withdrawal list",
+            "Delivery comparison",
+            "Correction impact record"
+          ],
+          "depends_on": [
+            "observe",
+            "trace"
+          ],
+          "output": "Reviewed recovery options",
+          "acceptance": "The reviewer rules out restoring withdrawn material and records a safe proposal or an explicit hold.",
+          "stop_if": "The proposed target lacks a verified receipt, restores withdrawn material or conflicts with an unresolved delivery."
+        },
+        {
+          "id": "handoff",
+          "title": "Transfer open issues",
+          "workflow": "newsroom-incident-handoff",
+          "sop": "SOP-DESK-04",
+          "role": "technical-duty",
+          "mode": "human-review",
+          "inputs": [
+            "Incident log and shift roster",
+            "Reviewed recovery options"
+          ],
+          "depends_on": [
+            "recovery"
+          ],
+          "output": "Acknowledged editorial incident handoff",
+          "acceptance": "The incoming lead acknowledges the affected revisions, pause state and next observation for each outstanding item.",
+          "stop_if": "Ownership is unacknowledged, the edition identity is ambiguous or an uncertain delivery could be repeated."
+        }
+      ]
+    }
+  ],
+  "enterprises": [
+    {
+      "id": "multilingual-newsroom",
+      "title": "Multilingual newsroom",
+      "mission": "Carry an event from a dated lead through evidence review and a bilingual edition to a documented correction decision. Separate every proposal from an actual delivery.",
+      "members": [
+        "newsroom-intake",
+        "newsroom-edition",
+        "newsroom-verification"
+      ],
+      "handoffs": [
+        {
+          "from": "newsroom-intake",
+          "to": "newsroom-edition",
+          "artifact": "Reviewed story assignment",
+          "acceptance": "Match the assignment ID, named reviewer, rights scope and reporting cutoff to the supplied drafts before preparing an edition."
+        },
+        {
+          "from": "newsroom-edition",
+          "to": "newsroom-verification",
+          "artifact": "Reviewed bilingual edition manifest",
+          "acceptance": "Match the approved revision pair and delivery target to separately supplied public observations. A manifest cannot prove a publication."
+        }
+      ],
+      "deliverable": "Acknowledged editorial incident handoff"
+    }
+  ]
+}
