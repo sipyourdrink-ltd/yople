@@ -59,6 +59,44 @@ class OrganizationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "cycle"):
             validate(self.catalog, DATA)
 
+    def test_reports_conflicting_nodes_and_missing_parents_together(self):
+        company = self.catalog["organizations"][0]
+        company["nodes"] = [
+            {**self.nodes[0], "id": "pack", "depends_on": ["label", "weigh"]},
+            {**self.nodes[1], "id": "weigh", "depends_on": ["inspect"]},
+            {**self.nodes[1], "id": "weigh", "depends_on": ["label"]},
+            {**self.nodes[0], "id": "pack", "depends_on": ["inspect"]},
+            {**self.nodes[0], "id": "pack", "depends_on": []},
+        ]
+        with self.assertRaises(ValueError) as caught:
+            validate(self.catalog, DATA)
+        self.assertEqual(str(caught.exception).splitlines(), [
+            f"Invalid nodes in {company['id']}",
+            "Duplicate ID pack (rows 1, 4, 5)",
+            "Duplicate ID weigh (rows 2, 3)",
+            "Unknown dependency 'label' (rows 1, 3)",
+            "Unknown dependency 'inspect' (rows 2, 4)",
+        ])
+
+    def test_reference_checks_keep_dependency_list_rules(self):
+        for invalid, message in [("a", "Invalid dependencies"), (["a", "a"], "Duplicate dependencies")]:
+            with self.subTest(invalid=invalid):
+                self.nodes[0]["depends_on"] = invalid
+                with self.assertRaisesRegex(ValueError, message):
+                    validate(self.catalog, DATA)
+
+    def test_missing_parent_names_the_referring_row(self):
+        self.nodes[1]["depends_on"] = ["inspect"]
+        with self.assertRaisesRegex(ValueError, r"Unknown dependency 'inspect' \(row 2\)"):
+            validate(self.catalog, DATA)
+
+    def test_company_id_conflicts_keep_the_catalog_error(self):
+        company = self.catalog["organizations"][0]
+        self.catalog["organizations"].append(company)
+        with self.assertRaises(ValueError) as caught:
+            validate(self.catalog, DATA)
+        self.assertEqual(str(caught.exception), f"Duplicate ID {company['id']}")
+
     def test_enterprise_cycle(self):
         artifact = self.enterprise["deliverable"]
         self.catalog["organizations"][0]["inputs"].append(artifact)

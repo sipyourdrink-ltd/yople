@@ -7,7 +7,7 @@ Use the hosted procedures for a supervised walk-through and the catalog exercise
 
 **Your people. Human or otherwise.**
 
-An open library of **1389 workflows, 57 roles, 21 operating procedures and 1401 scenarios** across **32 departments**. Pick a task, see who owns each step, check what should stop the work and try a fictional case before giving it to a team. Use one file, keep a complete offline copy or connect an AI client.
+An open library of **1390 workflows, 57 roles, 21 operating procedures and 1402 scenarios** across **32 departments**. Pick a task, see who owns each step, check what should stop the work and try a fictional case before giving it to a team. Use one file, keep a complete offline copy or connect an AI client.
 
 [Browse Yople](https://yople.org/) · [Documentation](https://docs.yople.org/) · [Public API](https://api.yople.org/) · [Download ZIP](https://yople.org/yople.zip) · [API & MCP](https://yople.org/agents) · [Source and credits](ATTRIBUTION.md)
 
@@ -19,7 +19,7 @@ Try the [multilingual newsroom](https://yople.org/graphs/multilingual-newsroom).
 
 For an assistant, install the [Yople agent plugin](https://yople.org/yople-agent-plugin.zip) through a supported client's own plugin interface. The package combines a small skill with the existing read-only MCP at `https://yople.org/mcp`: find a workflow, read its sources and graph, then copy or open it. Follow the [installation and removal guide](https://docs.yople.org/agents/) and [client verification matrix](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/agent-plugins.md). It does not execute workflows or require an API key. The [standalone skill](https://yople.org/yople-skill.zip), [public API](https://api.yople.org/) and [offline ZIP](https://yople.org/yople.zip) remain available. Yople is an independent project.
 
-Try asking your assistant to find the Harvest Network graph, identify the first parallel steps, name the expected evidence and stop before the first review. No installation is needed for clients that can read the [public library](https://yople.org/library.json). The [ten pilot workflows](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/pilot.md) include paired synthetic checks.
+Try asking your assistant to find the Harvest Network graph, identify the first parallel steps, name the expected evidence and stop before the first review. No installation is needed for clients that can read the [public library](https://yople.org/library.json). The [eleven pilot workflows](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/pilot.md) include paired synthetic checks.
 
 The [second practice collection](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/practice.md) adds ten exercises with 22 reproducible outcomes. Try [identifier loss](https://yople.org/workflows/identifier-roundtrip-loss). Compare the [fictional records](https://yople.org/practice/identifier-roundtrip-loss.json) before and after a spreadsheet import. Can you find the two distinct identifiers that now look identical?
 

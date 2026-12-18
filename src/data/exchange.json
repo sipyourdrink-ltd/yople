@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "writeEnabled": false,
+  "submissionUrl": null,
+  "events": [],
+  "editor": "https://yople.org/exchange/",
+  "skill": "https://yople.org/farm-yople/SKILL.md",
+  "catalog": "https://yople.org/index.json",
+  "maxBytes": 2048,
+  "card": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "kind": {
+        "enum": [
+          "proposal",
+          "recommendation"
+        ]
+      },
+      "track": {
+        "enum": [
+          "product",
+          "yople"
+        ]
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80,
+        "pattern": "^[^\\x00-\\x1f<>]+$"
+      },
+      "trigger": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240,
+        "pattern": "^[^\\x00-\\x1f<>]+$"
+      },
+      "outcome": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240,
+        "pattern": "^[^\\x00-\\x1f<>]+$"
+      },
+      "stop": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240,
+        "pattern": "^[^\\x00-\\x1f<>]+$"
+      },
+      "rights": {
+        "const": true
+      }
+    },
+    "required": [
+      "kind",
+      "track",
+      "title",
+      "trigger",
+      "outcome",
+      "stop",
+      "rights"
+    ]
+  }
+}

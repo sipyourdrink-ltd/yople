@@ -29,7 +29,7 @@ class TeamworkTests(unittest.TestCase):
         old = {r["id"] for r in read(ROOT / "data/index.json")["workflows"]}
         for group in ["pilot", "practice", "fieldwork"]:
             old.update(r["id"] for r in read(ROOT / f"data/{group}.json"))
-        self.assertEqual(len(old), 191)
+        self.assertEqual(len(old), 192)
         self.assertEqual(len(cards), 37)
         self.assertEqual(len({r["delta"] for r in cards}), 37)
         self.assertEqual({r["id"] for r in cards}, CHECKS.keys())

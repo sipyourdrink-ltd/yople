@@ -9,7 +9,7 @@ python -B verify.py
 python -B check_examples.py answers/controls.json
 ```
 
-The first command checks the indexed files. The second compares ten synthetic discrepancies with their corrected examples. Neither check evaluates real work.
+The first command checks the indexed files. The second compares eleven synthetic discrepancies with their corrected examples. Neither check evaluates real work.
 
 ## Choose your files
 

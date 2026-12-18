@@ -15,7 +15,7 @@ const {nav,quick,connect,search} = translationsByLanguage[lang];
 const homeURL = entryURL(lang);
 const agentsURL = entryURL(lang,true);
 const path = Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "").replace(/\/$/, "") || "/";
-const url = new URL(path === "/press" ? "/press/" : path, root).href;
+const url = new URL(["/exchange", "/press"].includes(path) ? path + "/" : path, root).href;
 const full = path === "/" ? title : title + " · Yople";
 const isHome = path === "/" || path + "/" === homeURL;
 const canonical = isHome ? new URL(homeURL,root).href : url;

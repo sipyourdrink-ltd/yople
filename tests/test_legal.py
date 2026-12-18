@@ -148,6 +148,12 @@ class LegalPages(unittest.TestCase):
                 for phrase in phrases:
                     self.assertIn(phrase, matches[0])
 
+    def test_exchange_privacy(self):
+        notice = (LEGAL / "privacy/index.html").read_text(encoding="utf-8")
+        for phrase in ('id="exchange"', "private review queue", "full IP address",
+                       "31-day", "seven days", "database recovery history", "receipt"):
+            self.assertIn(phrase, notice)
+
     def test_playground_data_flow(self):
         privacy = (LEGAL / "privacy/index.html").read_text(encoding="utf-8")
         for phrase in ("API Playground", "local storage", "in memory", "Basic Auth username",

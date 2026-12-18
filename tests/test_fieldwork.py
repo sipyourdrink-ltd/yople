@@ -32,7 +32,7 @@ class FieldworkTests(unittest.TestCase):
         earlier = {e["id"] for e in read(ROOT / "data/index.json")["workflows"]}
         for group in ("pilot", "practice"):
             earlier.update(e["id"] for e in read(ROOT / f"data/{group}.json"))
-        self.assertEqual(len(earlier), 181)
+        self.assertEqual(len(earlier), 182)
         self.assertFalse(self.ids & earlier)
         self.assertEqual(len(self.ids), 10)
         self.assertEqual(self.ids, evidence.keys())

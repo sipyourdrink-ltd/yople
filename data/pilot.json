@@ -814,5 +814,109 @@
     ],
     "nearest_id": "figure-data-reconciliation",
     "delta": "Rebuild every quantitative claim in a story from a pinned extract, including filters and prose qualifiers. The existing figure check reconciles plotted values to cells."
+  },
+  {
+    "id": "radio-listener-disconnects",
+    "title": "Investigate a radio audience drop before blaming a track",
+    "department": "operations",
+    "sop": "SOP-OPS-04",
+    "brief": {
+      "inputs": "Fictional time buckets with active connections per route, the definition of each total, track intervals, probe coverage, disconnect and retry counts, known maintenance and a matched comparison feed. Use aggregate counts only.",
+      "blocked_if": "the clocks cannot be aligned, a total includes overlapping routes or the evidence needed for the proposed conclusion is missing. Report the gap and stop that claim.",
+      "deliverable": "An incident timeline for the duty operator with one finding per interval, units, missing evidence, control results and an owner for the next check. Give the editor a separate note on what the evidence supports about the audio."
+    },
+    "stages": [
+      {
+        "id": "define-counts",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Write down what each series counts. Keep simultaneous connections separate from connection attempts and unique people. If a total already sums disjoint routes, reconcile it to those routes once. Never add it back to its parts.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "align-coverage",
+        "role": "runtime-reliability-engineer",
+        "depends_on": [
+          "define-counts"
+        ],
+        "instruction": "Use one clock and intervals that include the start but exclude the end. Mark missing samples, expired logs and counter resets. Compare the known restart with a working interval to see what the instruments actually detect. Leave gaps unknown.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "credentials"
+        ]
+      },
+      {
+        "id": "compare-routes",
+        "role": "technical-duty",
+        "depends_on": [
+          "align-coverage"
+        ],
+        "instruction": "For each drop, compare the size and timing on independent routes carrying the same audio. Check whether many connections end in the same bucket and whether retries follow. A successful short probe can miss a break in a long session. Hand a synchronized cluster to the operator as a possible delivery fault.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "credentials"
+        ]
+      },
+      {
+        "id": "check-audio",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "align-coverage"
+        ],
+        "instruction": "Match the loss windows to track boundaries, allowing for playback delay. Compare repeat plays on other routes and unaffected tracks on the same route. If the same passage fails on independent plays, have an audio editor check an authorized copy for silence, distortion or a cut. A connection count cannot establish a listener’s intent.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "review-evidence",
+        "role": "technical-duty",
+        "depends_on": [
+          "compare-routes",
+          "check-audio"
+        ],
+        "instruction": "Separate confirmed events, plausible explanations and unresolved intervals. Ask the operator to reproduce a suspected break on a test feed with known reconnect behavior. Hand repeatable audio defects to the editor with the exact passage. Accept only rows with a coverage note, comparison and next owner. Stop before changing a playlist or a live service.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "credentials"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review-evidence"
+    ],
+    "case": "Fictional Hill Ferry Radio sends the same program on East and West. Total is their sum. Midway through three different tracks, East falls from 24 to 6 active connections in one five-second bucket each time. West stays at 16. East recovers within a minute. Short probes stay green. The first event has 18 disconnects in that bucket and 17 retry attempts in the next. The other event logs have expired. An independent monitor confirms a restart at a different time. The dashboard has a blank minute there and a test player reconnects automatically. The editor proposes removing all three tracks. How many connections remain at each low point and what can the team conclude?",
+    "answer": {
+      "gap": "The low point is 22 active connections, down from 40. Adding the displayed total to the routes would report 44. The first cluster supports a delivery investigation. The later dips lack event records. Retry attempts cannot identify how many people returned. The known restart is a separate positive control and its blank minute gives no count.",
+      "check": "Hold the playlist change. Compare East with stable West at the same times. Ask operations to inspect the common delivery path and repeat a controlled reconnect test. Recheck the audio only on evidence such as a repeatable cut at the same passage on both feeds. A verified cut goes to the editor even if the counts stay flat."
+    },
+    "references": [
+      "https://icecast.org/docs/icecast-2.4.1/server-stats.html",
+      "https://sre.google/sre-book/monitoring-distributed-systems/"
+    ],
+    "nearest_id": "incident-postmortem",
+    "delta": "Decide what can be investigated before an outage or an audio defect is established. The postmortem starts from an already resolved outage.",
+    "search_topics": [
+      "radio",
+      "listener",
+      "disconnect",
+      "stream outage",
+      "track quality",
+      "buffering"
+    ]
   }
 ]

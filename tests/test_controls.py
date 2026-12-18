@@ -27,7 +27,7 @@ class ControlTests(unittest.TestCase):
     def test_documented_pairs(self):
         result = self.run_checker()
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn("10 discrepancies and 10 corrected fixtures", result.stdout)
+        self.assertIn("11 discrepancies and 11 corrected fixtures", result.stdout)
 
     def test_missing_and_duplicate(self):
         self.rows[-1] = self.rows[0]

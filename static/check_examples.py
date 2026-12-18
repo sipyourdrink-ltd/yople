@@ -14,7 +14,15 @@ def energy(d):
     )
 
 
+def radio_connections(d):
+    east, west, total, reported = (d[key] for key in ("east", "west", "total", "reported"))
+    return all(type(n) is int and n >= 0 for n in (east, west, total, reported)) and (
+        east + west == total == reported
+    )
+
+
 CHECKS = {
+    "radio-listener-disconnects": radio_connections,
     "ai-use-case-risk-intake": lambda d: sorted(d["paths"]) == sorted(d["review_owners"]),
     "ai-tender-requirement-matrix": lambda d: d["required"] == d["demonstrated"],
     "wcag-release-gate": lambda d: d["candidate"] == d["success"] == d["error_recovery"],

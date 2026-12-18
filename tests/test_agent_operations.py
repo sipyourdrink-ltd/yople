@@ -110,6 +110,7 @@ class AgentOperations(TestCase):
         rows = json.loads((dist / "library.json").read_bytes())["records"]
         tagged = set()
         departments = {EXPORT: "agent-operations", INVENTORY: "agent-operations",
+                       "radio-listener-disconnects": "operations",
                        "fuzzy-translation-review": "localization", "epub-spine-resolution": "publishing"}
         departments.update({c["id"]: c["department"] for c in json.loads((ROOT / "data/atlas.json").read_bytes())})
         departments.update({c["id"]: c["department"] for c in json.loads((ROOT / "data/community.json").read_bytes())})

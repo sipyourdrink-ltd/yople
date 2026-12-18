@@ -30,7 +30,7 @@ class ExtensionTests(unittest.TestCase):
             additions.extend(dict(r, answer=group_keys[r["id"]]) for r in read(ROOT / f"data/{group}.json"))
         for kind in ("workflows", "answers"):
             current = {r["id"]: r for r in index[kind]}
-            self.assertEqual(len(current), 1389)
+            self.assertEqual(len(current), 1390)
             for row in old[kind]:
                 self.assertEqual(row, current.pop(row["id"]))
             self.assertEqual(set(current), {p["id"] for p in pilots + practice + fieldwork + teamwork + atlas + community + additions})
@@ -63,7 +63,7 @@ class ExtensionTests(unittest.TestCase):
 
     def test_machine_catalog(self):
         rows = read(DIST / "library.json")["records"]
-        self.assertEqual(len(rows), 1497)
+        self.assertEqual(len(rows), 1498)
         self.assertEqual(len({r["url"] for r in rows}), len(rows))
         self.assertEqual(len({r["path"] for r in rows}), len(rows))
         for row in rows:

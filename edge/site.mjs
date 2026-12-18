@@ -26,6 +26,8 @@ const pages = new Map([
 ]);
 
 function pageFor(path) {
+  if (["/exchange", "/exchange/", "/exchange.html", "/exchange/index.html"].includes(path))
+    return ["/exchange/", "exchange/index.html"];
   if (["/press", "/press/", "/press.html", "/press/index.html"].includes(path))
     return ["/press/", "press/index.html"];
   // Only normalize known page names. Dotted assets and JSON APIs stay literal.

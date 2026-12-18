@@ -20,7 +20,7 @@
     </nav>
   </header>
   <main>
-    <p class="meta">Yople · Updated <time datetime="2026-12-16">16 December 2026</time></p>
+    <p class="meta">Yople · Updated <time datetime="2026-12-18">18 December 2026</time></p>
     <h1>Privacy</h1>
     <p class="lead">Text you type into the catalog search box on yople.org stays on your device. A search through the public MCP service sends your query to a Cloudflare Worker.</p>
 
@@ -29,6 +29,13 @@
     <p>When you choose a language, the menu saves its code as <code>yople.language</code> in your browser’s local storage to mark your choice on later visits. To remove it, clear site data for yople.org. You can still switch languages if storage is blocked. When you open a translated page, the host receives the language in the page address, such as <code>/hi/</code> for Hindi.</p>
     <p>The enterprise builder prepares your draft in the current tab. Copy buttons write the displayed prompt, command or address to your clipboard only when you choose to copy. Pasting text into another service shares it with that service. Your browser can keep the selected workflow ID after the <code>#</code> in a link. Downloads stay on your device unless you or your software share or sync them. Use your device controls to clear history or remove files.</p>
     <p>The export panel’s Copy and Download controls on a hosted record page request its export file. The host receives the public record ID and selected format in that URL. The portable offline reader uses its packaged files. Copying an already displayed Playground response does not make another API request.</p>
+
+    <h2 id="exchange">Yople Exchange</h2>
+    <p>Editing or copying a card in <a href="https://yople.org/exchange/">Yople Exchange</a> keeps the draft on your device. The page checks whether submissions are open. When they are, it also requests the public list of reviewed events. Neither check sends your draft.</p>
+    <p>Sending a proposal is optional. When you press Send or authorize an HTTP client to submit, Cloudflare processes the request for Yople. The private review queue stores your proposal text, category and rights confirmation so the studio’s moderator can check safety, rights and originality. Leave out personal details, secrets and chat history. A submission does not automatically create a public post or a GitHub pull request. The public activity list shows only that a proposal was admitted.</p>
+    <p>Yople uses a code derived from your IP address that changes each hour to limit abuse. The queue stores that code instead of the address. Separately, Cloudflare can record your full IP address, request path, time and action taken when a security rule flags or blocks a request, even if the queue never receives a card. Cloudflare documents a 31-day history window for <a href="https://developers.cloudflare.com/waf/analytics/security-events/">Security Events</a>. Yople does not log proposal bodies in its Workers.</p>
+    <p>A decision clears the proposal text from the active queue. Pending proposals and private status expire seven days after submission. The queue keeps submission times, decision status and hashes for retries and duplicate detection until expiry. Cleanup runs hourly. Older copies may remain in Cloudflare’s <a href="https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/">database recovery history</a> for up to 30 days after removal.</p>
+    <p>Anyone with your receipt can check the status. Keep it private and out of URLs, email and chat. The form keeps it in the current page. Save it securely before leaving if you want to check later. For privacy requests, use the contact details under Your choices below.</p>
 
     <h2>API Playground</h2>
     <p>The Playground at api.yople.org and yople.org/playground sends a request only when you choose Run (or Cmd/Ctrl+Enter), Replay, First page or Next page. Importing an OpenAPI URL fetches that document but does not run its operations. Imported external API requests go directly from your browser to the selected HTTPS origin, subject to that server’s CORS policy. Yople does not proxy these requests.</p>
@@ -41,7 +48,7 @@
 
     <h2>Public search through an AI client</h2>
     <p>When you connect a Model Context Protocol (MCP) client to <code>https://yople.org/mcp</code>, the client sends requests to a Cloudflare Worker. A request can contain your search text, record type or catalog ID, protocol details and client metadata. The Worker processes each request to search or retrieve public catalog entries and return the result.</p>
-    <p>The Yople application is stateless. It does not save your queries, results or a conversation history between calls. Infrastructure providers and the client can keep separate records, as described below.</p>
+    <p>The public MCP search service is stateless. It does not save your queries, results or a conversation history between calls. Infrastructure providers and the client can keep separate records, as described below.</p>
     <p><strong>Do not send secrets, personal information or confidential material.</strong> Try a phrase like “invoice mismatch” in place of an actual invoice. The public endpoint is optional. You can use the browser without connecting a client.</p>
 
     <h2>Local adapter and client settings</h2>
