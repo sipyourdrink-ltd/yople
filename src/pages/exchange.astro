@@ -82,7 +82,7 @@ const prompt = "Farm Yople stuff from this session and make a PR. Separate work 
   .columns {display:grid;grid-template-columns:1.2fr 1fr;gap:6%;margin-top:2rem}
   aside {background:var(--wash);padding:1.5rem;align-self:start}
   label,output {display:block;margin:.8rem 0}
-  input:not([type=checkbox]),select,textarea {display:block;width:100%;padding:.6rem;background:white;border:1px solid var(--field-border);border-radius:4px}
+  input:not([type=checkbox]),select,textarea:not([hidden]) {display:block;width:100%;padding:.6rem;background:white;border:1px solid var(--field-border);border-radius:4px}
   textarea {min-height:10rem}
   button {background:var(--ink);color:white;border:0;border-radius:5px;padding:.75rem 1rem}
   button:hover {background:var(--accent)}
