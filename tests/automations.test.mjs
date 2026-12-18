@@ -52,9 +52,9 @@ test('Procedure links resolve to an explicit step and every procedure calculatio
   const assignments = read(new URL('../src/lib/procedure-links.json',import.meta.url));
   const ids = new Set(read(new URL('../dist/index.json',import.meta.url)).workflows.map(row => row.id));
   const catalog = new Map(guides.map(g => [g.id,g]));
-  assert.equal(guides.length,391);
+  assert.equal(guides.length,393);
   assert.equal(catalog.size,guides.length);
-  assert.equal(Object.keys(assignments).length,1061);
+  assert.equal(Object.keys(assignments).length,1063);
   assert.equal(Object.keys(items).length,168);
   for (const g of guides) {
     assert.match(g.id,/^[a-z0-9-]+$/);

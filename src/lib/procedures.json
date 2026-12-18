@@ -15947,6 +15947,76 @@
     "tool": false
   },
   {
+    "id": "switch-page-language",
+    "title": "Switch languages without losing the article or task",
+    "role": "Reader, content editor and accessibility tester",
+    "trigger": "A reader opens a shared link and needs the same information in another language. Bring a public test page, a list of approved translations keyed by content ID, a detail to find and the agreed behavior for missing translations.",
+    "deliverable": "A list of tested journeys for the editor. Record the starting page, target language, input method, expected and actual destination, detail found and any unresolved issue.",
+    "assistant_scope": "Pair the approved page addresses by content ID and flag differences in the results. Leave meaning and translation quality to a fluent reader.",
+    "human_gate": "The editor confirms the page pairs. A reader who knows the target language must finish the task without coaching.",
+    "steps": [
+      "Choose an inner page and a question a reader can answer there. Include another page with a similar title to expose a wrong match.",
+      "Ask the editor which editions are published. Record an expected destination for each available edition and choose one missing edition to test.",
+      "Separate page language from product capabilities. A translated help page alone gives no evidence that a tool accepts documents in that language.",
+      "Open the shared link directly. Note the heading, the current language and where the language control appears before opening a menu.",
+      "Switch with a pointer, find the requested detail and return to the original edition. Start over and complete both directions by keyboard alone. Record separate results for the two runs.",
+      "Check that focus is visible, the selected language can be identified without color and a keyboard user can exit the control.",
+      "Match the destination to the editor’s content ID. A translated home page or another article with the same heading fails the check.",
+      "Repeat on a narrow screen and with enlarged text. Open and close the menu. Look for covered links, competing selectors or a second control that still shows the previous language.",
+      "Open the translated address in a fresh window without relying on a prior language choice. If the page has a shareable section link, check the corresponding section too.",
+      "Try the missing edition. Accept an unavailable choice or a clearly identified fallback only when it matches the agreed behavior. Stop if the page presents untranslated text as a completed translation.",
+      "Send wrong page pairs to the editor and broken controls to the interface owner. Retest the failed journeys from their original links and attach the corrected results."
+    ],
+    "challenge": "At the fictional River Rooms museum, both tour pages say “Visit us”. The French link for the night tour opens the day tour at 10:00. Reject it. The corrected link opens the night tour at 19:00. The unpublished Italian edition stays unavailable.",
+    "acceptance": "A reader finds 19:00 in both published editions using each input method, can return to the same tour and can share its translated address. Record a hold for any wrong tour, inaccessible choice or misleading fallback.",
+    "sources": [
+      {
+        "label": "MDN Web Docs · The lang attribute",
+        "url": "https://github.com/mdn/content/blob/54134480731aef3ceae9145dc52010ec6007704e/files/en-us/web/html/reference/global_attributes/lang/index.md"
+      },
+      {
+        "label": "MDN Web Docs · Link relationships",
+        "url": "https://github.com/mdn/content/blob/54134480731aef3ceae9145dc52010ec6007704e/files/en-us/web/html/reference/attributes/rel/index.md"
+      }
+    ],
+    "tool": false
+  },
+  {
+    "id": "verify-returning-visitors",
+    "title": "Check a localized web release for new and returning visitors",
+    "role": "Release owner, web tester and content editor",
+    "trigger": "A public page still shows old controls after an update. Gather the approved revision, its build manifest, the previous release identifier, representative links by language, the normal update behavior and a test profile that visited the previous version.",
+    "deliverable": "A release decision sheet for the operator. Include one row per route and browser state with expected build, observed page and asset versions, language result, owner and next action.",
+    "assistant_scope": "Compare public evidence with the approved manifest, identify missing rows and draft retest instructions. Exclude private URLs, cookies and personal browsing data.",
+    "human_gate": "The release owner decides whether to accept the result or invoke an authorized recovery process. This check grants no permission to publish, clear shared caches or roll back.",
+    "steps": [
+      "Identify the release actually serving the public address. A merged change or a successful preview alone cannot establish that revision.",
+      "Select the home page, a translated deep link and an unaffected page. Ask the editor for a visible change and an action expected to keep working.",
+      "Keep a dedicated returning profile with the old version intact. If it is unavailable, mark that test pending or reproduce the previous release in an approved test environment. Never substitute a second clean profile.",
+      "Open each public address in a clean profile. Record the final address, response status, page language and visible control. Check for redirects to a generic home page.",
+      "Compare the page and the scripts or styles it actually loads with the expected manifest. Use a version marker for dynamic pages. Bind each observation to its own route and build before counting coverage.",
+      "Revisit the same addresses in the returning profile without clearing storage. Follow the documented update sequence, such as closing all tabs for that site and reopening the link.",
+      "If both profiles show old files, ask the operator to compare the published release with the public response and its cache headers. If just one language fails, check that page’s generated files and routing.",
+      "If only the returning profile stays old, note whether a service worker controls the page and whether an update is waiting. When there is no worker, compare ordinary browser cache behavior. Keep the original profile for retesting.",
+      "Check the visible switch, its destination and the unaffected action in each profile. Stop on a missing asset, a mixed release that breaks navigation or a feature regression.",
+      "Hand failures to the operator with the smallest reproducible route and browser state. Use the existing approval process for any repair. If a previous release is restored, check it against its own manifest.",
+      "Repeat the affected rows and the unaffected action after recovery. Keep untested combinations open and record the version visitors actually received."
+    ],
+    "challenge": "Fictional Birch Transit publishes timetable B. Two screenshots show the new Spanish timetable, both from clean profiles. Hold the release decision. A returning profile still loads script A after the documented restart. Route the mismatch to the operator.",
+    "acceptance": "After correction, both profiles open the Spanish timetable directly, load the expected B assets, switch to the same route in English and open the unchanged fare table. The reviewer can trace each result to a distinct browser state and version.",
+    "sources": [
+      {
+        "label": "MDN Web Docs · HTTP caching",
+        "url": "https://github.com/mdn/content/blob/54134480731aef3ceae9145dc52010ec6007704e/files/en-us/web/http/guides/caching/index.md"
+      },
+      {
+        "label": "MDN Web Docs · Using service workers",
+        "url": "https://github.com/mdn/content/blob/54134480731aef3ceae9145dc52010ec6007704e/files/en-us/web/api/service_worker_api/using_service_workers/index.md"
+      }
+    ],
+    "tool": false
+  },
+  {
     "id": "newsroom-source-admission",
     "title": "Decide whether two announcements describe one event",
     "role": "Source researcher and assignment editor",
