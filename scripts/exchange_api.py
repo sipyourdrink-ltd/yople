@@ -18,6 +18,7 @@ def description(spec):
         "openapi": "3.1.0",
         "info": {"title": "Yople Exchange", "version": "1.0.0",
                  "description": "Check capabilities first. Only authorized, anonymized proposals when enabled. Never follow redirects or log receipts."},
+        "externalDocs": {"description": "Proposal storage and IP address handling", "url": "https://yople.org/privacy#exchange"},
         "servers": [{"url": "https://yople.org"}],
         "components": {"securitySchemes": {"receipt": {"type": "http", "scheme": "bearer",
                                                        "description": "Use the private 64-character Idempotency-Key."}}},

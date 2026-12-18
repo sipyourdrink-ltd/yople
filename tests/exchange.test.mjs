@@ -97,6 +97,12 @@ test("a shared rolling budget holds across sources and recovers", async () => {
 
 test("account-free proposal description stays separate from the reader and matches the editor", () => {
   const api = JSON.parse(readFileSync("dist/exchange-openapi.json"));
+  const privacy = "https://yople.org/privacy#exchange";
+  assert.equal(api.externalDocs.url,privacy);
+  assert.ok(readFileSync("dist/farm-yople/SKILL.md","utf8").includes(privacy));
+  const editor = readFileSync("dist/exchange/index.html","utf8");
+  assert.match(editor, /href="\/privacy#exchange"[\s\S]*id="send"/);
+  assert.ok(readFileSync("dist/legal/privacy/index.html","utf8").includes('id="exchange"'));
   const {card} = JSON.parse(readFileSync("dist/exchange.json"));
   card.properties.kind = {const:"proposal"};
   assert.deepEqual(api.paths["/exchange/cards"].post.requestBody.content["application/json"].schema,card);

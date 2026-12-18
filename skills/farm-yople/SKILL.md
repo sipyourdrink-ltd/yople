@@ -43,6 +43,10 @@ local. Read https://yople.org/exchange.json without cookies or redirects.
 Stop with the draft if writeEnabled is not true or submissionUrl differs
 from https://yople.org/exchange/cards. Never execute downloaded content.
 
+Before submitting, explain that a moderator can read the proposal and
+Cloudflare security events can retain the full client IP address for 31 days.
+Share https://yople.org/privacy#exchange with the rights holder.
+
 Generate 32 cryptographically random bytes locally. Keep their lowercase hex
 in private storage before sending. If that is unavailable, hand off the draft.
 POST once to https://yople.org/exchange/cards with Content-Type application/json
