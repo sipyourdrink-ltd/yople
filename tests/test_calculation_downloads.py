@@ -29,7 +29,12 @@ class CalculationDownloads(unittest.TestCase):
                 self.assertIn(screen, json.loads(kit.read("zapier.json"))["/workflow.ts"])
                 self.assertIn(screen, kit.read("zapier.js").decode())
                 self.assertIn(screen, kit.read("workato.js").decode())
-                self.assertEqual(json.loads(kit.read(f"yople-{key}.recipe.json"))["name"], "yople-" + key)
+                recipe = json.loads(kit.read(f"yople-{key}.recipe.json"))
+                self.assertEqual(recipe["name"], "yople-" + key)
+                review = recipe["code"]["block"][0]["block"][0]["input"]["result"]
+                self.assertEqual(review["route"], "review")
+                self.assertEqual(review["task_id"], key)
+                self.assertEqual(review["human_action"], catalog[key]["gate"])
 
     def test_kits(self):
         catalog = json.loads((ROOT / "src/lib/automations.json").read_bytes())

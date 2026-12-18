@@ -10,7 +10,7 @@ Start with the [assignment desk](https://yople.org/companies/newsroom-intake). U
 
 | Desk | Work the team can prepare | Decision reserved for a person |
 | --- | --- | --- |
-| [News assignment](https://yople.org/graphs/newsroom-intake) | Inspect the primary record. Group syndicated copies and check the scope of reuse in parallel. | A rights reviewer resolves uncertain uses. A different editor accepts the question, evidence cutoff and reviewer assignment. |
+| [Story assignment](https://yople.org/graphs/newsroom-intake) | Inspect the primary record. Group syndicated copies and check the scope of reuse in parallel. | A rights reviewer resolves uncertain uses. A different editor accepts the question, evidence cutoff and reviewer assignment. |
 | [Bilingual edition](https://yople.org/graphs/newsroom-edition) | Prepare the claims, spending allowance and schedule. Match each translation to the reported facts. | An independent reader checks both revisions. The release manager compares the manifest with the decisions. |
 | [Corrections and delivery](https://yople.org/graphs/newsroom-verification) | Compare the supplied public captures with the manifest and trace a reported error across versions. | Review the recovery options. The incoming lead states what remains open and accepts the handoff. |
 

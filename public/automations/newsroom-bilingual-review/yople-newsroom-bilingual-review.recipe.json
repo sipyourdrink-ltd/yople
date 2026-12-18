@@ -108,7 +108,7 @@
               "result": {
                 "task_id": "newsroom-bilingual-review",
                 "route": "review",
-                "human_action": "Librarian verifies bins and remote receipt",
+                "human_action": "A bilingual editor signs off on meaning and an independent reviewer checks both exact revisions.",
                 "input_sha256": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"input_sha256\"]}')}",
                 "details_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"details_json\"]}')}"
               }

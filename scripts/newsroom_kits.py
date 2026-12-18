@@ -178,6 +178,10 @@ def adapters(key, task, kernel, cases):
                durable[durable.index("function hold("):].replace("yople-returns", "yople-" + key))
     recipe = json.loads((template / "yople-returns.recipe.json").read_text().replace('"returns"', json.dumps(key)))
     recipe.update(name="yople-" + key, description=f"{task['name']}. Step {task['step']}. Draft for human review.")
+    review = recipe["code"]["block"][0]["block"][0]["input"]["result"]
+    if review["task_id"] != key or review["route"] != "review":
+        raise ValueError("Unexpected Workato review step")
+    review["human_action"] = task["gate"]
     with ZipFile(ASSETS / "returns.zip") as base:
         classic = base.read("zapier.js").decode()
         helper = base.read("workato.js").decode()

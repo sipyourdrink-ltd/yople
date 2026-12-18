@@ -1,7 +1,7 @@
 [
   {
     "id": "newsroom-source-admission",
-    "title": "Decide whether a release feed can supply a news story",
+    "title": "Decide whether a release feed can support a story",
     "locale": "en",
     "department": "editorial",
     "sop": "SOP-DESK-01",
@@ -718,7 +718,7 @@
   },
   {
     "id": "newsroom-feed-readback",
-    "title": "Verify live article pages and both language feeds",
+    "title": "Verify live story pages and both language feeds",
     "locale": "en",
     "department": "publishing",
     "sop": "SOP-DESK-04",

@@ -278,7 +278,7 @@
   "companies": [
     {
       "id": "newsroom-intake",
-      "title": "News assignment desk",
+      "title": "Story assignment desk",
       "domain": "Editorial",
       "mission": "Separate a new reportable event from copies and prepare a rights-aware assignment for an independent editor.",
       "trigger": "A feed item arrives during a scheduled shift.",
