@@ -1,6 +1,6 @@
 # What’s new in Yople
 
-## Unreleased
+**Since v1.7.0 · 18 December 2026**
 
 - **Follow a bilingual edition.** The [multilingual newsroom](https://yople.org/graphs/multilingual-newsroom) links three desks, 14 original workflows, six additional roles and four operating procedures. Practice the handoffs with eight guides and three calculation kits for language coverage, spending reserves and missed slots. The example stops at review and never publishes a story.
 
