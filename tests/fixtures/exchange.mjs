@@ -80,13 +80,14 @@ export function model({now = Date.now, operators, catalog}) {
       const token = hash(key);
       const fingerprint = hash(JSON.stringify(["title","trigger","outcome","stop"].map(
         field => card[field].normalize("NFKC").trim().toLowerCase().replace(/\s+/gu," "))));
+      const digest = hash(JSON.stringify(spec.card.required.map(field => card[field])));
       const original = receipts.get(token);
-      if (original) return reply(original.digest === hash(JSON.stringify(card)) ? 202 : 409);
+      if (original) return reply(original.digest === digest ? 202 : 409);
       const rows = [...receipts.values()];
       if (rows.length >= 250 || rows.filter(r => t-r.at < day).length >= 100 ||
           rows.filter(r => r.source === source).length >= 5) return reply(429);
       const duplicate = rows.some(row => row.fingerprint === fingerprint && row.card);
-      receipts.set(token, {at:t, source, fingerprint, digest:hash(JSON.stringify(card)),
+      receipts.set(token, {at:t, source, fingerprint, digest,
         state:"pending", card:duplicate ? undefined : card});
       return reply(202);
     }

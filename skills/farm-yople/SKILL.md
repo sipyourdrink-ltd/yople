@@ -29,7 +29,7 @@ for title (80 characters), trigger, outcome and stop (240 each). Include kind
 (recommendation or proposal) and track (product or yople). Only a rights holder
 can attest rights. Leave rights unconfirmed in drafts until they do.
 
-Return the copyable card, https://yople.org/exchange.html and “Nothing submitted.”
+Return the copyable card, https://yople.org/exchange/ and “Nothing submitted.”
 Read-only and text clients stop here. For a requested GitHub PR, check current
 CONTRIBUTING.md, inspect equivalent records and prepare a focused source diff
 with tests. Show the exact diff and destination and obtain explicit approval

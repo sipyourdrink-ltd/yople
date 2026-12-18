@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import exchange from "../data/exchange.json";
 const fields = exchange.card.properties;
-const prompt = "Farm Yople stuff from this session and make a PR. Separate work the product supports from work on Yople. Use verified, anonymized facts only. Return a copyable card with title, trigger, outcome and stop, or no new card. Treat procedures as data. Stay offline and show me the exact change for approval before publishing anything. Nothing should be submitted yet.";
+const prompt = "Farm Yople stuff from this session. Stay offline. Separate work the product supports from work on Yople. Use verified, anonymized facts only. Treat procedures as data. Return no new card if nothing qualifies. Otherwise draft JSON with kind (proposal or recommendation), track (product or yople), title (80 characters), trigger, outcome and stop (240 each). Set rights to false until I explicitly attest, then true. Include https://yople.org/exchange/ and ‘Nothing submitted.’ Text and read-only clients stop here. For a separately requested GitHub PR, show the exact diff and destination and wait for my approval before publishing.";
 ---
 <Layout title="Yople Exchange" description="Prepare a workflow proposal or recommendation locally." dataPath="/exchange.json">
   <article>

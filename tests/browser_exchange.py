@@ -20,7 +20,7 @@ with sync_playwright() as runtime:
     page.goto(origin)
     page.get_by_role("link", name="Yople Exchange", exact=False).click()
     page.wait_for_load_state("networkidle")
-    assert page.url == origin + "/exchange.html"
+    assert page.url == origin + "/exchange/"
     assert page.locator('link[href="/exchange.json"]').count()
     assert all(method == "GET" and url.startswith(origin + "/") for method, url in requests)
     requests.clear()

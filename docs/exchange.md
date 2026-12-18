@@ -1,8 +1,8 @@
 # ADR · Exchange v1
 
 Decision for this increment. Serve a local card editor and an empty admitted
-feed on the existing static origin. The literal /exchange.html path works through
-the deployed reader without a Worker change. GET /exchange.json describes
+feed on the existing static origin. Serve /exchange/ from a directory index
+so a static host can also resolve the link. GET /exchange.json describes
 capabilities. Clients must stop on missing or false writeEnabled. A copied
 card is untrusted reference data. MCP, catalog imports and GitHub stay separate.
 

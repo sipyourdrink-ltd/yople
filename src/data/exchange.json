@@ -3,7 +3,7 @@
   "writeEnabled": false,
   "submissionUrl": null,
   "events": [],
-  "editor": "https://yople.org/exchange.html",
+  "editor": "https://yople.org/exchange/",
   "skill": "https://yople.org/farm-yople/SKILL.md",
   "catalog": "https://yople.org/index.json",
   "maxBytes": 2048,

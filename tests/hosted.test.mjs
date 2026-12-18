@@ -39,6 +39,7 @@ test("Hosted pages, legacy URLs and referenced files via the production Worker",
   const pages = new Map([
     ["/automations", "automations.html"], ["/procedures", "procedures.html"],
     ["/", "index.html"], ["/about", "about.html"], ["/agents", "agents.html"],
+    ["/exchange/", "exchange/index.html"],
     ["/press/", "press/index.html"], ["/playground", "playground.html"],
     ["/roles","roles/index.html"], ["/departments", "departments/index.html"], ["/legal", "legal/index.html"],
     ...["terms", "privacy", "attribution"].map(id => ["/" + id, "legal/" + id + "/index.html"]),
@@ -65,7 +66,7 @@ test("Hosted pages, legacy URLs and referenced files via the production Worker",
   const sitemap = all.replace(/<loc>([^<]+)<\/loc>/g, (tag, url) =>
     translated.has(new URL(url).pathname) ? "" : tag);
   const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]);
-  assert.equal(urls.length, 1546);
+  assert.equal(urls.length, 1547);
   assert.deepEqual(urls.sort(), [...pages.keys()].filter(path=>path!=="/playground").map(path => host + path).sort());
   for (const route of translated.keys()) if (!route.endsWith("/playground")) assert(all.includes("<loc>" + host + route + "</loc>"));
   const links = new Map();

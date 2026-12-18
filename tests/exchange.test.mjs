@@ -24,8 +24,8 @@ const checks = {rights:true,safe:true,unique:true};
 test("reader advertises no intake and refuses writes before any upstream fetch", async () => {
   const spec = JSON.parse(readFileSync("dist/exchange.json"));
   assert.deepEqual([spec.writeEnabled,spec.submissionUrl,spec.events],[false,null,[]]);
-  assert.match(readFileSync("dist/index.html","utf8"),/href="\/exchange.html"/);
-  assert.match(readFileSync("dist/exchange.html","utf8"),/href="\/exchange.json"/);
+  assert.match(readFileSync("dist/index.html","utf8"),/href="\/exchange\/"/);
+  assert.match(readFileSync("dist/exchange/index.html","utf8"),/href="\/exchange.json"/);
   assert.match(readFileSync("dist/farm-yople/SKILL.md","utf8"),/Nothing submitted/);
   assert.equal((await site.fetch(new Request(base+"cards",{method:"POST"}))).status,405);
 });
@@ -38,6 +38,10 @@ test("private retries, duplicate suppression, review gates, revocation and expir
     assert.equal(response.status,202);
     assert.deepEqual(await response.json(),{});
   }
+  const reordered = Object.fromEntries(Object.entries(card).reverse());
+  const retry = new Request(base+"cards",{method:"POST",body:JSON.stringify(reordered),
+    headers:{"content-type":"application/json","idempotency-key":key(1)}});
+  assert.equal((await queue.handle(retry,key(0))).status,202);
   assert.equal((await submit(1,{title:"Changed"})).status,409);
   assert.equal((await status(3)).status,404);
   assert.equal((await status(1)).headers.get("cache-control"),"no-store");
