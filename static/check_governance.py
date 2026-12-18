@@ -100,12 +100,21 @@ def verdict(k, x):
     return "review" if ok else "hold"
 
 
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"Duplicate JSON key {key}")
+        result[key] = value
+    return result
+
+
 def main():
     source = here if (here / "governance").is_dir() else here.parent
     folder = source / "governance"
 
     def read(path):
-        return json.loads(path.read_bytes())
+        return json.loads(path.read_bytes(), object_pairs_hook=unique_object)
 
     cases = read(folder / "inputs.json")
     expected = read(
