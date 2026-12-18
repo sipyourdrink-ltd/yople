@@ -46,7 +46,18 @@ const tools = [
     inputSchema: { type: "object", required: ["kind", "id", "format"], additionalProperties: false, properties: {
       kind: kindSchema, id: { type: "string", pattern: "^[a-zA-Z0-9]+(-[a-zA-Z0-9]+)*$", maxLength: 128 },
       format: { type: "string", enum: ["json", "yaml", "md"] }
-    }}
+    }},
+    outputSchema: { type: "object", additionalProperties: true,
+      required: ["schema_version", "kind", "id", "format", "media_type", "snapshot", "sha256", "url", "content"],
+      properties: {
+        schema_version: { type: "integer", const: 1 }, kind: kindSchema,
+        id: { type: "string" }, format: { type: "string", enum: ["json", "yaml", "md"] },
+        media_type: { type: "string", enum: Object.values(portableMime) },
+        snapshot: { type: "string", pattern: "^[a-f0-9]{64}$" },
+        sha256: { type: "string", pattern: "^[a-f0-9]{64}$" },
+        url: { type: "string", format: "uri" }, content: { type: "string" }
+      }
+    }
   }
 ];
 const record = x => x !== null && typeof x === "object" && !Array.isArray(x);
