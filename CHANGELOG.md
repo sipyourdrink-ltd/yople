@@ -4,6 +4,8 @@
 
 - [Switch languages on a shared page](https://yople.org/procedures#switch-page-language) and check that the reader reaches the same material. [Compare new and returning visitors](https://yople.org/procedures#verify-returning-visitors) when a published update seems to be missing.
 
+- [Investigate a radio audience drop](https://yople.org/workflows/radio-listener-disconnects) with two feeds, a known restart and incomplete logs. Check a double-counted total with the offline examples.
+
 ## v1.7.0 · 17 December 2026
 
 - **Follow a job from intake to handoff.** [Browse 382 procedures](https://yople.org/procedures) with an expected result, exceptions and a human decision. Try [receiving a delivery](https://yople.org/procedures#receive) against a purchase order. These are guides for supervised use. Field validation is pending.

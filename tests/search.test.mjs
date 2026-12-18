@@ -14,6 +14,8 @@ const keys = rows => rows.map(row => row.kind + "/" + row.id);
 const seed = "seed-to-news-draft";
 const backup = "alternate-source-readiness";
 const examples = [
+  ["radio listener disconnect", "radio-listener-disconnects"],
+  ["track quality", "radio-listener-disconnects"],
   ["invented causes", "ai-lesson-evidence-studio"],
   ["paper festival", "ai-paper-festival-circuit"],
   ["AI editorial mandate", "ai-delegated-edition-partition"],
