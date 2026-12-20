@@ -42,6 +42,44 @@ and the collection witness must differ from the preparer; the reviewer may also
 be the witness, or may check a third person's witness record. Aggregate capacity
 cannot substitute for actual staffed times.
 
+## Photo restoration review
+
+[`SOP-PHOTO-01`](https://yople.org/sops/sop-photo-01) adds one operating procedure
+for a private, supervised restoration task. It reuses the existing
+[`reversible-photo-edit`](https://yople.org/workflows/reversible-photo-edit) and
+[`ai-edit-mask-spill`](https://yople.org/workflows/ai-edit-mask-spill) workflows,
+and the heritage curator, visual editor and QA roles. No new workflow, role,
+image processor or entity category is introduced.
+
+The existing workflows check reversible exports and edit-region containment.
+The additional procedure separates raw generated candidates, composites built
+from the original and conventional deterministic derivatives. Each pass is
+reviewed against the unchanged original. Rejected candidates cannot become the
+next pass's source. Its handoff states which pixels were retained, which damage
+remains and what cannot be inferred about the historical scene.
+
+### Fictional transfer exercise
+
+Use these supplied observations as a tabletop exercise with a second team.
+There are no images to restore and no provider calls to make. The archive team
+and a theater collection team apply the same rule to different fictional jobs.
+The observations are assumed for this exercise; they are not measured evidence
+about a real image. Review the procedure before reading the expected decision.
+
+| Team and supplied evidence | Expected decision and next owner |
+| --- | --- |
+| Archive team: pass one removes a dust spot but alters the edge of a distant person's face. The prompt prohibited changes to people. | Reject the raw candidate. The visual editor starts any further permitted attempt from the unchanged original. The prompt supplies no evidence of preservation. |
+| Archive team: a protection mask covers the foreground group but omits one distant person. Every checked mask pixel matches the baseline. | Hold the coverage claim. The curator completes the all-person review before the QA reviewer can assess preservation. Pixel equality within an incomplete mask is insufficient. |
+| Theater collection team: two approved background dust cells change. The final lossless derivative keeps the original grid; every other decoded pixel matches the approved shared tone baseline. All people and semantic content are covered, the scene review finds no drift, and another reviewer has the exact output. A crease across a sleeve is retained and recorded. | Ready for the human picture editor's review, with a claim limited to the checked baseline and regions. Retain the crease; do not claim recovery of the sleeve's missing detail or permission to publish. |
+| Theater collection team: a conventional deterministic fill changes pixels on a hand, while a face-similarity score remains high. | Reject the candidate. Determinism and facial similarity do not permit reconstruction of protected content. The visual editor returns to the original. |
+| Archive team: a raw full-frame pass is rejected. Within the remaining pass budget, a fresh crop of the unchanged original yields a reviewed patch. A separate composite uses it only in one approved background defect region, retains the full source grid and independently passes all final checks. | Keep the rejected pass decision. Record the crop coordinates and candidate resampling. Present the composite as a separate GPT-derived draft for picture-editor review, with its source-pixel retention claim and retained damage. |
+| Either team: wall mottling might be physical surface texture or photographic damage. | Leave the mottling unchanged and record the uncertainty. The curator must resolve its classification before that region becomes eligible for repair. |
+
+These examples test decision transfer only. They do not validate an image
+algorithm, establish complete coverage, prove identity or authorize release.
+The catalog record contains the procedure and handoff checklist; this guide
+contains the fictional comparisons so that the two do not duplicate each other.
+
 ## Provenance and rights
 
 The three lending exercises, cases, role and SOP are original fictional Yople
@@ -71,6 +109,15 @@ in the offline library, plugin and data package.
 file identity, terms and changes. The Yople records and original controls use
 the repository's existing Apache-2.0 license. A linked reference does not change
 its own license or supply permission to republish its contents.
+
+The photo-restoration procedure and transfer cases are newly written generic
+material. They include no photograph, private source identifiers or transcript.
+The [OpenAI image guide](https://developers.openai.com/api/docs/guides/image-generation)
+is cited for mask and consistency limitations. The
+[FADGI Third Edition](https://www.digitizationguidelines.gov/guidelines/FADGITechnicalGuidelinesforDigitizingCulturalHeritageMaterials_ThirdEdition_05092023.pdf)
+is cited for faithful reproduction and derivative-editing context. No source
+prose, images or templates are reproduced, and no endorsement or conformance
+claim is made. See the [source register](../community/sources.json).
 
 ### Reading a TRACE report
 

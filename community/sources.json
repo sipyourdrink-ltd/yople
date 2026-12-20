@@ -281,5 +281,33 @@
       "license_url": "https://github.com/agentrust-io/trace-spec/blob/9cf7c2e1463f7f436a975684bcb81691544078f2/LICENSE"
     },
     "changes": "Original editing task with two separate policy IDs, an unavailable evidence item and competing draft claims. It checks the scope of a fictional report without performing an appraisal or issuing a conformity decision."
+  },
+  {
+    "workflows": [],
+    "sops": [
+      "SOP-PHOTO-01"
+    ],
+    "decision": "original-ideas",
+    "record_license": "Apache-2.0",
+    "origin": "Original generic procedure and fictional transfer cases. No private photograph, transcript, personal identifier, image path, image digest or source prose is reproduced.",
+    "raw_publication": "disabled",
+    "references": [
+      {
+        "publisher": "OpenAI",
+        "url": "https://developers.openai.com/api/docs/guides/image-generation",
+        "use": "citation-only",
+        "supports": "Masks guide image edits without guaranteeing exact boundaries; generated elements can vary across attempts."
+      },
+      {
+        "publisher": "Federal Agencies Digital Guidelines Initiative",
+        "title": "Technical Guidelines for Digitizing Cultural Heritage Materials, Third Edition",
+        "version": "May 2023",
+        "url": "https://www.digitizationguidelines.gov/guidelines/FADGITechnicalGuidelinesforDigitizingCulturalHeritageMaterials_ThirdEdition_05092023.pdf",
+        "content_license": "CC0-1.0",
+        "use": "citation-only",
+        "supports": "Faithful reproduction, limits of sharpening and noise reduction, and keeping artifact removal in derivatives."
+      }
+    ],
+    "changes": "Adds restoration-specific pass review, source-baseline protection, separate generative and conventional branches, retained-damage reporting and limited evidence claims. Reuses the existing reversible-photo-edit and ai-edit-mask-spill workflows and existing roles."
   }
 ]

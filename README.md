@@ -7,7 +7,7 @@ Use the hosted procedures for a supervised walk-through and the catalog exercise
 
 **Your people. Human or otherwise.**
 
-An open library of **1390 workflows, 57 roles, 21 operating procedures and 1402 scenarios** across **32 departments**. Pick a task, see who owns each step, check what should stop the work and try a fictional case before giving it to a team. Use one file, keep a complete offline copy or connect an AI client.
+An open library of **1390 workflows, 57 roles, 22 operating procedures and 1402 scenarios** across **32 departments**. Pick a task, see who owns each step, check what should stop the work and try a fictional case before giving it to a team. Use one file, keep a complete offline copy or connect an AI client.
 
 [Browse Yople](https://yople.org/) · [Documentation](https://docs.yople.org/) · [Public API](https://api.yople.org/) · [Download ZIP](https://yople.org/yople.zip) · [API & MCP](https://yople.org/agents) · [Source and credits](ATTRIBUTION.md)
 
