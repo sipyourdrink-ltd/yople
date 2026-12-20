@@ -34,6 +34,17 @@ class LibraryTests(unittest.TestCase):
             page=(DIST/'workflows'/(entry['id']+'.html')).read_text()
             self.assertIn(entry['id'], page)
 
+    def test_every_sop_has_a_nonempty_hosted_page_description(self):
+        # The hosted SOP page uses the Purpose section as its description.
+        index = json.loads((DIST / 'index.json').read_text())
+        for entry in index['sops']:
+            with self.subTest(sop=entry['id']):
+                sop = json.loads((DIST / entry['path']).read_text())
+                purposes = re.findall(r'^## Purpose\n([\s\S]*?)(?=^## |\Z)',
+                                      sop['body'], flags=re.MULTILINE)
+                self.assertEqual(len(purposes), 1, 'SOP needs one exact ## Purpose section')
+                self.assertTrue(purposes[0].strip(), 'SOP Purpose must supply a description')
+
     def test_offline_and_discovery(self):
         with zipfile.ZipFile(DIST/'yople.zip') as z:
             self.assertIsNone(z.testzip())

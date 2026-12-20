@@ -66,7 +66,7 @@ test("Hosted pages, legacy URLs and referenced files via the production Worker",
   const sitemap = all.replace(/<loc>([^<]+)<\/loc>/g, (tag, url) =>
     translated.has(new URL(url).pathname) ? "" : tag);
   const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]);
-  assert.equal(urls.length, 1547);
+  assert.equal(urls.length, 1548);
   assert.deepEqual(urls.sort(), [...pages.keys()].filter(path=>path!=="/playground").map(path => host + path).sort());
   for (const route of translated.keys()) if (!route.endsWith("/playground")) assert(all.includes("<loc>" + host + route + "</loc>"));
   const links = new Map();
