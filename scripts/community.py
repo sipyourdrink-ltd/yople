@@ -9,7 +9,7 @@ def stage(root, source):
     library.require(set(package) == {"version", "roles", "sops", "companies"} and package["version"] == 1,
                     "Invalid community record package")
     library.require([r["role"] for r in package["roles"]] == ["circulation-coordinator"]
-                    and [r["id"] for r in package["sops"]] == ["SOP-LENDING-01"]
+                    and [r["id"] for r in package["sops"]] == ["SOP-LENDING-01", "SOP-PHOTO-01"]
                     and [r["id"] for r in package["companies"]] == ["story-kit-library"], "Unexpected community identities")
     stage_package(root, package, "community")
 

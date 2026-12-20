@@ -24,7 +24,7 @@ class LibraryTests(unittest.TestCase):
         data=json.loads((DIST/'index.json').read_text())
         self.assertEqual(len(data['workflows']),1390)
         self.assertEqual(len(data['roles']),57)
-        self.assertEqual(len(data['sops']),21)
+        self.assertEqual(len(data['sops']),22)
         self.assertEqual(len(data['departments']),32)
         self.assertEqual(sum(len(w['scenarios']) for w in data['workflows']),1402)
         for entry in data['workflows']:

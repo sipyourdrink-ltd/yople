@@ -22,6 +22,14 @@ documentation is contextual reading under CC BY-SA 3.0; its prose, data, images
 and translations are not redistributed. Neither source endorses Yople.
 The offline library also includes this register at `community/sources.json`.
 
+The community photo-restoration SOP and its fictional transfer cases are original
+generic material. They cite the [OpenAI image guide](https://developers.openai.com/api/docs/guides/image-generation)
+for editing limitations and the [FADGI Third Edition](https://www.digitizationguidelines.gov/guidelines/FADGITechnicalGuidelinesforDigitizingCulturalHeritageMaterials_ThirdEdition_05092023.pdf)
+for preservation context. FADGI marks that edition CC0 1.0. Both are contextual
+references only; their prose, figures, media and templates are not redistributed.
+No private photograph, source identifier or transcript is included. Neither
+reference endorses the procedure or establishes conformance.
+
 Keep the following files with distributions.
 
 - [LICENSE](LICENSE) contains the full Apache License, Version 2.0.
