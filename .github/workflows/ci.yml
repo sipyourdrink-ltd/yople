@@ -20,13 +20,13 @@ concurrency:
 
 jobs:
   static:
-    uses: sipyourdrink-ltd/ci/.github/workflows/static-site-ci.yml@330af8c6fe8ae94a3ec896dbb76908c3d3f10098 # v1.4
+    uses: sipyourdrink-ltd/ci/.github/workflows/static-site-ci.yml@0ff5e11e53453dcd92afc8a127ae2fb8a19efcc7 # v1.8
     with:
       site-dir: dist
       check-scripts: scripts/build.py
 
   links:
-    uses: sipyourdrink-ltd/ci/.github/workflows/links.yml@330af8c6fe8ae94a3ec896dbb76908c3d3f10098 # v1.4
+    uses: sipyourdrink-ltd/ci/.github/workflows/links.yml@0ff5e11e53453dcd92afc8a127ae2fb8a19efcc7 # v1.8
     with:
       paths: README.md
       offline: true
