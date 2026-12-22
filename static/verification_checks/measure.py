@@ -2,7 +2,7 @@
 from functools import wraps
 from fractions import Fraction
 from statistics import median
-from decimal import Decimal, ROUND_HALF_EVEN
+from decimal import Decimal
 from collections import Counter
 from math import isfinite
 
@@ -32,13 +32,21 @@ def _count(value, minimum=0):
 
 
 def _json_number(value):
-    return int(value) if value.denominator == 1 else float(value)
+    # Arithmetic stays rational until the number crosses the JSON boundary.
+    if value.denominator == 1:
+        return int(value)
+    number = float(value)
+    if not isfinite(number) or number == 0:
+        raise ValueError
+    return number
 
 
 def _result(reported, actual, **diagnostics):
-    correct = _number(reported) == actual
+    computed = _json_number(actual)
+    # Compare to the value the reader can actually reproduce from the answer.
+    correct = _number(reported) == _number(computed)
     return {"status": "match" if correct else "review",
-            **diagnostics, "computed": _json_number(actual)}
+            **diagnostics, "computed": computed}
 
 
 def _list(value, size=None):
@@ -51,8 +59,6 @@ def _labels(values):
     if any(type(value) is not str or not value for value in _list(values)):
         raise ValueError
     return values
-
-
 
 
 def _stratum_rate(row):
@@ -168,11 +174,18 @@ def conversion_precision(data):
     if factor <= 0 or increment <= 0 or not isinstance(reported, str):
         raise ValueError
     exact = value * factor
-    q = Decimal(data["target_increment_str"])
-    if q <= 0 or q.as_tuple().digits != (1,) or Fraction(q) != increment:
+    text = data["target_increment_str"]
+    if type(text) is not str or not text or len(text) > 64:
         raise ValueError
-    converted = Decimal(exact.numerator) / Decimal(exact.denominator)
-    display = str(converted.quantize(q, rounding=ROUND_HALF_EVEN))
+    q = Decimal(text)
+    if (not q.is_finite() or q <= 0 or q.as_tuple().digits != (1,)
+            or abs(q.as_tuple().exponent) > 324 or Fraction(q) != increment):
+        raise ValueError
+    # Round once to the nearest whole increment, ties to even. Decimal tuple
+    # construction preserves the requested zeros independently of context.
+    count = round(exact / increment)
+    display = format(Decimal((int(count < 0), Decimal(abs(count)).as_tuple().digits,
+                              q.as_tuple().exponent)), "f")
     return {"status": "match" if reported == display else "review", "display": display}
 
 
@@ -197,7 +210,8 @@ def withheld_cells(data):
     if not isinstance(proposed, dict) or type(proposed.get("complete")) is not bool:
         raise ValueError
     complete = counts["numeric"] == len(cells)
-    correct = proposed["complete"] == complete and _number(proposed["numeric_subtotal"]) == total
+    correct = (proposed["complete"] == complete and
+               _number(proposed["numeric_subtotal"]) == _number(_json_number(total)))
     return {"status": "match" if correct else "review", "complete": complete,
             "numeric_subtotal": _json_number(total), **dict(counts)}
 

@@ -6,6 +6,7 @@ from datetime import date
 from decimal import Decimal, InvalidOperation
 from io import StringIO
 import re
+from .core import json_equal
 
 
 class Incomplete(ValueError):
@@ -42,7 +43,7 @@ def integer(value):
 
 
 def compared(actual, claim, **evidence):
-    return {"status": "match" if actual == claim else "review", **evidence}
+    return {"status": "match" if json_equal(actual, claim) else "review", **evidence}
 
 
 def integer_cell(value):
@@ -274,7 +275,8 @@ def number_dialect(data):
     actual = [Decimal(v) for v in decoded]
     claim = [Decimal(text(v)) for v in data["reported_decimal_strings"]]
     require(all(v.is_finite() for v in claim))
-    return compared(actual, claim, decimal_strings=decoded)
+    # These values are validated Decimals parsed from strings, rather than JSON numbers.
+    return {"status": "match" if actual == claim else "review", "decimal_strings": decoded}
 
 
 @guarded

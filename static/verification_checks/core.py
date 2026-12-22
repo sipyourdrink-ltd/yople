@@ -1,5 +1,34 @@
 """Deterministic checks over fictional records from the verification collection."""
 from collections import Counter
+from math import isfinite
+
+
+def is_json_value(value):
+    """Validate the JSON data model, including finite numbers and string keys."""
+    if value is None or type(value) in (bool, str, int):
+        return True
+    if type(value) is float:
+        return isfinite(value)
+    if type(value) is list:
+        return all(is_json_value(item) for item in value)
+    if type(value) is dict:
+        return all(type(key) is str and is_json_value(item) for key, item in value.items())
+    return False
+
+
+def json_equal(left, right):
+    """Compare JSON values without Python's boolean-to-number coercion."""
+    if type(left) in (int, float) and type(right) in (int, float):
+        return is_json_value(left) and is_json_value(right) and left == right
+    if type(left) is not type(right):
+        return False
+    if type(left) is list:
+        return len(left) == len(right) and all(json_equal(a, b) for a, b in zip(left, right))
+    if type(left) is dict:
+        return (left.keys() == right.keys()
+                and all(type(key) is str and json_equal(value, right[key])
+                        for key, value in left.items()))
+    return (left is None or type(left) in (bool, str)) and left == right
 
 
 def require(condition):

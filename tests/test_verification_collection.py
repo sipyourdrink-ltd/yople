@@ -1,12 +1,17 @@
 """Collection-level admission, fixture and portable-link checks."""
 import json
+import io
 import subprocess
 import sys
+import tempfile
 import unittest
+from contextlib import redirect_stderr
 from pathlib import Path
+from unittest.mock import patch
 from zipfile import ZipFile
 
-from static.check_verification import CHECKS, evaluate, replay, read
+from static import check_verification
+from static.check_verification import CHECKS, evaluate, replay, read, json_equal
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
@@ -49,7 +54,7 @@ class VerificationCollection(unittest.TestCase):
 
     def test_executable_variants_and_closed_inputs(self):
         result = replay(self.inputs)
-        self.assertEqual(result, {key: self.expected[key] for key in CHECKS})
+        self.assertTrue(json_equal(result, {key: self.expected[key] for key in CHECKS}))
         with self.assertRaises(ValueError):
             replay(dict(self.inputs, unexpected={}))
         self.assertEqual(evaluate("export-row-multiplicity", {}), {"status": "hold"})
@@ -72,6 +77,67 @@ class VerificationCollection(unittest.TestCase):
         dependencies["font.woff"] = ["index.html"]
         self.assertEqual(evaluate("snapshot-resource-closure", {**linked, "dependencies": dependencies}),
                          {"status": "match", "missing": []})
+
+    def test_semantic_comparisons_distinguish_boolean_and_numeric_values(self):
+        row = self.inputs["table-boolean-format"]["control"]
+        self.assertEqual(evaluate("table-boolean-format", {**row, "reported_values": [1, 0, "pending"]}),
+                         {"status": "review", "values": [True, False, "pending"], "error_rows": [3]})
+        row = self.inputs["table-default-null-order"]["control"]
+        self.assertEqual(evaluate("table-default-null-order", {**row, "reported": [8, None, False, 8]}),
+                         {"status": "review", "values": [8, None, 0, 8]})
+        row = self.inputs["table-list-empty-null"]["control"]
+        self.assertEqual(evaluate("table-list-empty-null",
+                                  {**row, "raw_cells": ["", "NONE", "7| 0"], "reported": [[], None, [7, False]]}),
+                         {"status": "review", "values": [[], None, [7, 0]]})
+        self.assertTrue(json_equal({"values": [1, [0.0, False]]}, {"values": [1.0, [0, False]]}))
+        self.assertFalse(json_equal({"values": [1, [0, False]]}, {"values": [1, [False, 0]]}))
+
+    def test_finite_json_inputs_and_outputs(self):
+        workflow = "export-row-multiplicity"
+        case = self.inputs[workflow]["control"]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "input.json"
+            for invalid in ("NaN", "Infinity", "-Infinity", "1e309", "-1e309"):
+                with self.subTest(number=invalid):
+                    path.write_text('{"value": [' + invalid + ']}', encoding="utf-8")
+                    with self.assertRaises(ValueError):
+                        read(path)
+        for number in (float("inf"), float("-inf"), float("nan")):
+            with self.subTest(number=number):
+                self.assertEqual(evaluate(workflow, {**case, "ignored": [number]}), {"status": "hold"})
+                with patch.dict(CHECKS, {workflow: lambda value: {"status": "match", "nested": [number]}}):
+                    self.assertEqual(evaluate(workflow, case), {"status": "hold"})
+        with patch.dict(CHECKS, {workflow: lambda value: {"status": "match", "value": (1, 2)}}):
+            self.assertEqual(evaluate(workflow, case), {"status": "hold"})
+        with patch.dict(CHECKS, {workflow: lambda value: {"status": "match", "value": 10 ** 5000}}):
+            # Python's JSON encoder can reject very large integer output at runtime.
+            if sys.get_int_max_str_digits() and sys.get_int_max_str_digits() < 5001:
+                self.assertEqual(evaluate(workflow, case), {"status": "hold"})
+
+    def test_expected_file_comparison_is_type_strict(self):
+        workflow = "table-boolean-format"
+        checks = {workflow: CHECKS[workflow]}
+        fixtures = {workflow: self.inputs[workflow]}
+        expected = {workflow: self.expected[workflow]}
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for group in ("verification", "answers"):
+                (root / group).mkdir()
+            (root / "verification" / "inputs.json").write_text(json.dumps(fixtures), encoding="utf-8")
+            expected_path = root / "answers" / "verification.json"
+            expected_path.write_text(json.dumps(expected), encoding="utf-8")
+            with (patch.dict(CHECKS, checks, clear=True),
+                  patch.object(check_verification, "__file__", str(root / "check_verification.py")),
+                  patch.object(sys, "argv", ["check_verification.py"])):
+                check_verification.main()
+                malformed = json.loads(expected_path.read_text(encoding="utf-8"))
+                malformed[workflow]["control"]["values"] = [1, 0, "pending"]
+                expected_path.write_text(json.dumps(malformed), encoding="utf-8")
+                errors = io.StringIO()
+                with redirect_stderr(errors), self.assertRaises(SystemExit) as raised:
+                    check_verification.main()
+                self.assertEqual(raised.exception.code, 1)
+                self.assertIn(f"Mismatch for {workflow}/control", errors.getvalue())
 
     def test_archive_and_civil_time_decision_edges(self):
         replica = self.inputs["archive-replica-fixity"]["control"]
@@ -120,7 +186,7 @@ class VerificationCollection(unittest.TestCase):
             self.assertNotIn("Yople/verification.json", names)
         shown = subprocess.run([sys.executable, "-B", str(DIST / "check_verification.py"), "--show"],
                                check=True, capture_output=True, text=True)
-        self.assertEqual(json.loads(shown.stdout), {key: self.expected[key] for key in CHECKS})
+        self.assertTrue(json_equal(json.loads(shown.stdout), {key: self.expected[key] for key in CHECKS}))
         subprocess.run([sys.executable, "-B", str(DIST / "check_verification.py")], check=True)
 
 

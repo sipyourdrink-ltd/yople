@@ -74,6 +74,25 @@ class VerificationBrowser(unittest.TestCase):
         self.assertTrue(all(not item.input_value() for item in self.picks.all()))
         self.assertTrue(page.evaluate("!localStorage.length && !sessionStorage.length"))
 
+    def test_reset_invalidates_a_pending_grade(self):
+        page = self.open_case(760)
+        delayed = []
+        page.route("**/answers/verification.json", lambda route: delayed.append(route), times=1)
+        self.choose()
+        grade = self.panel.locator(".grade")
+        with page.expect_request("**/answers/verification.json"):
+            grade.click()
+        expect(grade).to_be_disabled()
+        self.panel.locator(".clear").click()
+        self.choose()
+        grade.click()
+        message = self.panel.get_by_role("status")
+        expect(message).to_contain_text("3 of 3")
+        with page.expect_response("**/answers/verification.json"):
+            delayed[0].fulfill(status=500, body="unavailable")
+        page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+        expect(message).to_contain_text("3 of 3")
+
     def test_unavailable_key_allows_recovery(self):
         page = self.open_case(1100)
         page.route("**/answers/verification.json", lambda route: route.fulfill(json={}), times=1)

@@ -1,6 +1,9 @@
 """Offline fixture checks for fictional environmental map representations."""
 
 import math
+from fractions import Fraction
+
+from .core import is_json_value, json_equal
 
 
 class Underspecified(ValueError):
@@ -10,7 +13,10 @@ class Underspecified(ValueError):
 def guarded(function):
     def check(inputs):
         try:
-            return function(inputs)
+            require(type(inputs) is dict and is_json_value(inputs))
+            result = function(inputs)
+            require(is_json_value(result))
+            return result
         except (Underspecified, ArithmeticError, TypeError, KeyError, ValueError, IndexError):
             return {"status": "hold"}
 
@@ -38,8 +44,12 @@ def vector(values, length=None):
     return [numeric(value) for value in values]
 
 
+def nullable_number(value):
+    return None if value is None else numeric(value)
+
+
 def compared(actual, claimed, **evidence):
-    return {"status": "match" if actual == claimed else "review", **evidence}
+    return {"status": "match" if json_equal(actual, claimed) else "review", **evidence}
 
 
 @guarded
@@ -64,7 +74,7 @@ def winding(inputs):
     for ring in rings:
         points = [vector(p, 2) for p in ring]
         require(len(points) >= 4 and points[0] == points[-1])
-        signed_double_area = sum(a[0]*b[1]-b[0]*a[1] for a, b in zip(points, points[1:]))
+        signed_double_area = numeric(sum(a[0]*b[1]-b[0]*a[1] for a, b in zip(points, points[1:])))
         require(signed_double_area != 0)
         directions.append("ccw" if signed_double_area > 0 else "cw")
     wrong = [i for i, direction in enumerate(directions)
@@ -99,7 +109,7 @@ def point_area_domain(inputs):
 def affine_cell_area(inputs):
     require(inputs["crs_unit"] == "metre" and inputs["raster_type"] == "PixelIsArea")
     a, b, c, d = vector(inputs["matrix"], 4)
-    area = abs(a*d - b*c)
+    area = numeric(abs(a*d - b*c))
     require(area > 0)
     require(numeric(inputs["reported_area_m2"]) >= 0)
     return compared(area, inputs["reported_area_m2"], cell_area_m2=area)
@@ -135,11 +145,12 @@ def holdout_residual(inputs):
     for first, second in zip(predicted, certified):
         px, py = vector(first, 2)
         cx, cy = vector(second, 2)
-        squares.append((px-cx)**2+(py-cy)**2)
+        squares.append(numeric((px-cx)**2+(py-cy)**2))
     threshold = numeric(inputs["rms_limit"])
     require(threshold >= 0)
-    rms_squared = sum(squares)/len(squares)
-    return {"status": "match" if rms_squared <= threshold**2 else "review",
+    rms_squared = numeric(sum(squares)/len(squares))
+    threshold_squared = numeric(threshold**2)
+    return {"status": "match" if rms_squared <= threshold_squared else "review",
             "rms_squared_m2": rms_squared, "count": len(squares)}
 
 
@@ -153,8 +164,8 @@ def packed_validity(inputs):
     require(lo <= hi and not lo <= fill <= hi)
     claimed = inputs["reported_values"]
     require(isinstance(claimed, list) and len(claimed) == len(raw))
-    require(all(value is None or type(value) in (int, float) for value in claimed))
-    values = [None if value == fill or not lo <= value <= hi else value*scale + offset
+    claimed = [nullable_number(value) for value in claimed]
+    values = [None if value == fill or not lo <= value <= hi else numeric(value*scale + offset)
               for value in raw]
     return compared(values, claimed, unpacked_values=values)
 
@@ -200,8 +211,8 @@ def cell_method_order(inputs):
     if method == "area-max-then-time-mean":
         actual = sum(max(row) for row in rows)/len(rows)
     else:
-        actual = max(sum(column)/len(column) for column in zip(*rows))
-    return compared(actual, numeric(inputs["reported_value"]), value=actual)
+        actual = max(numeric(sum(column)/len(column)) for column in zip(*rows))
+    return compared(numeric(actual), numeric(inputs["reported_value"]), value=actual)
 
 
 @guarded
@@ -220,6 +231,7 @@ def gathered_grid(inputs):
     claimed = inputs["reported_grid"]
     require(isinstance(claimed, list) and len(claimed) == rows
             and all(isinstance(row, list) and len(row) == columns for row in claimed))
+    claimed = [[nullable_number(value) for value in row] for row in claimed]
     return compared(grid, claimed, grid=grid)
 
 
@@ -229,8 +241,13 @@ def temperature_difference(inputs):
     require(mode in ("temperature: difference", "temperature: on_scale"))
     require(inputs["from_unit"] == "degC" and inputs["to_unit"] == "K")
     source = numeric(inputs["value"])
-    actual = source if mode == "temperature: difference" else source + 273.15
-    actual = round(actual, 2)
+    # Differences preserve the supplied value. On-scale conversion adds the exact
+    # decimal constant and converts to a finite JSON number once, without rounding
+    # to a fixed number of decimal places.
+    if mode == "temperature: difference":
+        actual = source
+    else:
+        actual = numeric(float(Fraction(str(source)) + Fraction("273.15")))
     return compared(actual, numeric(inputs["reported_K"]), kelvin=actual)
 
 
@@ -275,13 +292,20 @@ def tile_limits(inputs):
     first_row, last_row, first_col, last_col = [integer(v) for v in inputs["limits"]]
     require(0 <= first_row <= last_row < rows and 0 <= first_col <= last_col < columns)
     require(inputs["form"] == "regular-tile-matrix")
+    def index_pair(pair):
+        require(isinstance(pair, list) and len(pair) == 2)
+        return [integer(value) for value in pair]
+
     allowed = []
-    for query in inputs["requested_indices"]:
-        row, col = [integer(v) for v in query]
+    requested = inputs["requested_indices"]
+    require(isinstance(requested, list))
+    for query in requested:
+        row, col = index_pair(query)
         if first_row <= row <= last_row and first_col <= col <= last_col:
             allowed.append(query)
     claimed = inputs["reported_available"]
     require(isinstance(claimed, list))
+    claimed = [index_pair(pair) for pair in claimed]
     return compared(allowed, claimed, available=allowed)
 
 
@@ -291,11 +315,11 @@ def tile_resolution(inputs):
     denom = numeric(inputs["scale_denominator"])
     mpu = numeric(inputs["metres_per_unit"])
     require(denom > 0 and mpu > 0)
-    actual = round(denom * (inputs["reference_pixel_mm"]/1000)/mpu, 8)
+    # Compute the decimal ratio exactly, then convert once to a finite JSON
+    # number. A positive resolution that underflows to zero is unrepresentable.
+    actual = numeric(float(Fraction(str(denom)) * Fraction("0.00028") / Fraction(str(mpu))))
+    require(actual > 0)
     return compared(actual, numeric(inputs["reported_units_per_cell"]), units_per_cell=actual)
-
-
-
 
 @guarded
 def bounds_dimensions(inputs):
@@ -327,7 +351,7 @@ def interpolation_boundary(inputs):
                 break
         else:
             raise Underspecified
-    return compared(value, numeric(inputs["reported_value"]), value=value)
+    return compared(numeric(value), numeric(inputs["reported_value"]), value=value)
 
 
 CHECKS = {

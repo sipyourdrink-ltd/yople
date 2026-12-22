@@ -32,3 +32,20 @@ The 73 workflows each have an executable fictional case, control and hold. The 1
 | Archive integrity | [Archive replica fixity](https://yople.org/workflows/archive-replica-fixity) | Compare version-specific fixity against independent replica receipts. |
 | Time normalization | [Normalized instant order](https://yople.org/workflows/normalized-instant-order) | Interpret documented offsets to reconstruct an order and retain ties. |
 | Tabular metadata | [Typed composite primary key](https://yople.org/workflows/table-typed-composite-primary-key) | Decode semantic cell values under the declared schema before checking constraints. |
+
+## Reporting aggregate values
+
+Aggregate exercises use exact fractions of the supplied decimal values until
+the final output. Report whole numbers as integers. For a non-integral result,
+compare the finite binary64 number shown in the answer, with no additional
+rounding or tolerance. For example, an annual change of 25/3 percent appears
+as 8.333333333333334. A nonzero fraction too small to display as a nonzero
+number requires a hold. The display-precision exercise uses its stated
+decimal increment and rounds once, with ties to even.
+
+For the temperature and tile examples, keep temperature differences at the
+supplied precision. Add 273.15 for an on-scale Celsius reading only. Compute
+the nominal tile resolution from the declared ratio. Both conversions use
+the supplied decimal values and one conversion to a finite JSON number.
+Do not round to a fixed number of places. Stop if a positive resolution
+cannot be represented as a positive number.
