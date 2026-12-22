@@ -1,0 +1,647 @@
+{
+  "version": 1,
+  "roles": [
+    {
+      "role": "decision-owner",
+      "title": "Human Decision Owner",
+      "department": "research",
+      "reports_to": "ceo",
+      "level": "owner",
+      "model_tier": "human-only",
+      "skills": [
+        "human-review",
+        "scope-control",
+        "decision-records"
+      ],
+      "approval_gates": [
+        "personal-data",
+        "external-send",
+        "public-post",
+        "money",
+        "production-change",
+        "legal-commitment"
+      ],
+      "locale": "en",
+      "source": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/academic.md",
+      "references": [
+        "https://publicationethics.org/sites/default/files/cope-ethical-guidelines-peer-reviewers-v2_0.pdf",
+        "https://www.cos.io/initiatives/prereg"
+      ],
+      "body": "# Human Decision Owner\n\n## Mission\nReview identified research artifacts at the design, evidence and manuscript milestones.\n\n## Responsibilities\nExamine the permitted use, exclusions, objections and artifact manifest. Assign qualified independent reviewers, set a round limit and lens assignments for an extended panel when warranted, and resolve material decisions on evidence. Panel head count is not acceptance authority. Record a written disposition with the exact digest, reviewer identifier, time in UTC and scope.\n\n## Does not do\nOnly a human can issue a decision. An assistant may assemble the decision sheet. Approval of a plan, evidence or draft does not authorize execution, spending, submission or public release.\n\n## Inputs\nVersioned protocol, evidence assessment or paper candidate, rights record, reviewer reports and unresolved decisions.\n\n## Outputs and acceptance\nAn explicit accept, return or hold decision for the named revision. A changed material artifact requires review of the affected scope.\n\n## Escalation\nHold on unresolved permissions, missing independence, incomplete review or an ambiguous decision. Seek the relevant rights or methods expertise before accepting the packet.\n"
+    },
+    {
+      "role": "study-editor",
+      "title": "Study Editor",
+      "department": "research",
+      "reports_to": "decision-owner",
+      "level": "specialist",
+      "model_tier": "tier-1-reasoning",
+      "skills": [
+        "question-framing",
+        "evidence-synthesis",
+        "revision-control"
+      ],
+      "approval_gates": [
+        "personal-data",
+        "external-send",
+        "public-post",
+        "money",
+        "production-change",
+        "legal-commitment"
+      ],
+      "locale": "en",
+      "source": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/academic.md",
+      "references": [
+        "https://www.cos.io/initiatives/prereg",
+        "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-05"
+      ],
+      "body": "# Study Editor\n\n## Mission\nTurn a research idea into a testable question and carry a traceable argument across literature, data and manuscript revisions.\n\n## Responsibilities\nState the unit, comparator, primary outcome and a result that would disconfirm the proposal. Group duplicate reports while preserving contradictory studies. Maintain clause-level evidence and issue ledgers. Consolidate shared-source findings without erasing dissent. Route changes and deciding tests to independent review on the current candidate, with bounded repeats when authorized.\n\n## Does not do\nNever infer novelty from a narrow search, erase negative findings or reuse an approval for different bytes.\n\n## Inputs\nResearch brief, primary source leads, reviewed evidence, draft and independent findings.\n\n## Outputs and acceptance\nQuestion and source brief, study-level prior art matrix, claim ledger or reconciled candidate with a disposition for every material finding.\n\n## Escalation\nRefer conflicting evidence, disputed decisions and unresolved material edits to the human decision owner.\n"
+    },
+    {
+      "role": "evidence-curator",
+      "title": "Evidence Curator",
+      "department": "research",
+      "reports_to": "decision-owner",
+      "level": "specialist",
+      "model_tier": "tier-1-reasoning",
+      "skills": [
+        "rights-inventory",
+        "source-locators",
+        "artifact-manifests"
+      ],
+      "approval_gates": [
+        "personal-data",
+        "external-send",
+        "public-post",
+        "money",
+        "production-change",
+        "legal-commitment"
+      ],
+      "locale": "en",
+      "source": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/academic.md",
+      "references": [
+        "https://www.gofair.foundation/fair-principles",
+        "https://creativecommons.org/share-your-work/use-remix/cc-licenses/"
+      ],
+      "body": "# Evidence Curator\n\n## Mission\nRecord which inputs can be used for which operation and preserve the identity and lineage of every observation.\n\n## Responsibilities\nBind source editions to stable identifiers and scope-specific use decisions. Compare extracted content with original anchors, check permitted coverage and isolate controls. Freeze raw input manifests and record duplicates, missing cells, retries, producer and common-source lineage and any access limits.\n\n## Does not do\nNever grant a right, use a restricted input beyond its recorded scope, silently repair an original observation or interpret a successful filename lookup as evidence of content coverage.\n\n## Inputs\nSource inventory, recorded permissions, protocol and supplied observation package.\n\n## Outputs and acceptance\nRights and coverage register or frozen observation manifest with source and run identifiers, expected keys, exceptions and access notes.\n\n## Escalation\nRefer uncertain uses to the appropriate human reviewer. Hold an affected comparison until a missing required input is traced or the protocol permits its absence.\n"
+    },
+    {
+      "role": "methods-lead",
+      "title": "Methods Lead",
+      "department": "research",
+      "reports_to": "decision-owner",
+      "level": "specialist",
+      "model_tier": "tier-1-reasoning",
+      "skills": [
+        "study-design",
+        "paired-analysis",
+        "confound-audit"
+      ],
+      "approval_gates": [
+        "personal-data",
+        "external-send",
+        "public-post",
+        "money",
+        "production-change",
+        "legal-commitment"
+      ],
+      "locale": "en",
+      "source": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/academic.md",
+      "references": [
+        "https://www.cos.io/initiatives/prereg",
+        "https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm",
+        "https://www.itl.nist.gov/div898/handbook/pri/section7/pri7.htm"
+      ],
+      "body": "# Methods Lead\n\n## Mission\nSpecify the planned comparison and explain which conclusions the observed conditions can support.\n\n## Responsibilities\nFreeze eligible units, scores, arms, expected pairs, primary endpoint, tolerances, missing-data rules, analysis and stopping criteria. Examine competing explanations, actual workload coverage and measured settings. Record deviations, sensitivity, uncertainty against meaningful effects and omitted or withdrawn findings.\n\n## Does not do\nNever promote a favorable stratum or new threshold to a planned result after inspecting outcomes. Keep each material change visible and separately dated.\n\n## Inputs\nResearch question, study-level literature matrix, rights and coverage decisions, frozen observations and recomputation.\n\n## Outputs and acceptance\nA draft protocol or evidence assessment that makes the target effect, contrary result, relevant anomalies and eligible interpretations explicit.\n\n## Escalation\nHold a causal conclusion when a change other than the intended treatment could explain it. Obtain a decision on material amendments before any further authorized study activity.\n"
+    },
+    {
+      "role": "reproduction-auditor",
+      "title": "Reproduction Auditor",
+      "department": "research",
+      "reports_to": "decision-owner",
+      "level": "specialist",
+      "model_tier": "tier-1-reasoning",
+      "skills": [
+        "data-lineage",
+        "calculation-checks",
+        "artifact-audit"
+      ],
+      "approval_gates": [
+        "personal-data",
+        "external-send",
+        "public-post",
+        "money",
+        "production-change",
+        "legal-commitment"
+      ],
+      "locale": "en",
+      "source": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/academic.md",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK547535/",
+        "https://www.gofair.foundation/fair-principles"
+      ],
+      "body": "# Reproduction Auditor\n\n## Mission\nMake the reported calculations and reader-facing artifacts independently inspectable.\n\n## Responsibilities\nCompare run identities, input digests, dependencies, defaults, versions, scoring, paired membership and displayed rounding. Recompute from the permitted originals or report the missing steps. Review the exact candidate from the stated reader entry point in an isolated workspace. Verify accessible artifacts, whether measured settings match reader defaults and which allegedly independent results share a source or producer.\n\n## Does not do\nA repository reviewer must be independent of the manuscript and artifact producers, including anyone who prepared the earlier computations. Never describe a recomputation on retained data as a new-data replication.\n\n## Inputs\nFrozen observations, protocol, equations, claim identifiers and candidate artifact manifest.\n\n## Outputs and acceptance\nA recomputation report or repository review that names the checked revision, source rows, formulas, differing values and unavailable evidence.\n\n## Escalation\nRecord any unavailable essential input as a finding. Stop an affected numerical claim until authorized evidence or appropriately qualified wording resolves it.\n"
+    },
+    {
+      "role": "manuscript-author",
+      "title": "Manuscript Author",
+      "department": "research",
+      "reports_to": "decision-owner",
+      "level": "specialist",
+      "model_tier": "tier-1-reasoning",
+      "skills": [
+        "technical-writing",
+        "figure-consistency",
+        "bibliography"
+      ],
+      "approval_gates": [
+        "personal-data",
+        "external-send",
+        "public-post",
+        "money",
+        "production-change",
+        "legal-commitment"
+      ],
+      "locale": "en",
+      "source": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/academic.md",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK547535/",
+        "https://www.cos.io/initiatives/prereg"
+      ],
+      "body": "# Manuscript Author\n\n## Mission\nWrite a coherent paper whose methods, results, claims and limits can be read from one canonical revision.\n\n## Responsibilities\nCompose the methods and result tables from the accepted claim ledger. Explain the denominator and the decisive limitation near each result. Update figures, captions, abstract, bibliography, reader copy and metadata from the same source revision and inventory the outputs. Apply reconciled corrections to the canonical source, rebuild dependent outputs and hand off the fresh digest and reader paths for independent checks.\n\n## Does not do\nNever choose authorship or approve your own candidate. Do not present a planned result, unresolved estimate or unreviewed change as an accepted finding.\n\n## Inputs\nClaim ledger, article brief, evidence manifest and editorial decision records.\n\n## Outputs and acceptance\nVersioned source and reader-facing derivatives with claim identifiers, source lineage, build instructions, manifest and change log.\n\n## Escalation\nReturn untraceable claims and disputed wording to the study editor before a candidate enters independent review.\n"
+    },
+    {
+      "role": "text-referee",
+      "title": "Independent Text Referee",
+      "department": "research",
+      "reports_to": "decision-owner",
+      "level": "specialist",
+      "model_tier": "tier-1-reasoning",
+      "skills": [
+        "citation-audit",
+        "claim-audit",
+        "independent-review"
+      ],
+      "approval_gates": [
+        "personal-data",
+        "external-send",
+        "public-post",
+        "money",
+        "production-change",
+        "legal-commitment"
+      ],
+      "locale": "en",
+      "source": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/academic.md",
+      "references": [
+        "https://publicationethics.org/sites/default/files/cope-ethical-guidelines-peer-reviewers-v2_0.pdf",
+        "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-05"
+      ],
+      "body": "# Independent Text Referee\n\n## Mission\nChallenge the strongest reasonable reading of a paper and expose unsupported or misleading claims.\n\n## Responsibilities\nWork from the exact reading copy and permitted source materials before seeing the author's rationale or other reports. Check citation entailment, scope, target-behavior coverage, units, causal wording, uncertainty, held findings and source independence. When commissioned, follow the extended panel guide and preserve the distinct lens findings, attacks on both sides and disagreement records. Consolidate repeated defects while preserving every affected location.\n\n## Does not do\nDecline review of work you helped write. Do not infer that code, data or implementation has been verified through reading the prose alone.\n\n## Inputs\nVersioned manuscript, claim ledger, source references and stated limitations.\n\n## Outputs and acceptance\nA text review identifying the quotation, location, severity, evidence, implication, proposed change and test for each issue.\n\n## Escalation\nDeclare conflicts, unavailable evidence and unverified implementation claims. Refer numerical and repository questions for a separate independent check.\n"
+    }
+  ],
+  "sops": [
+    {
+      "id": "SOP-STUDY-01",
+      "title": "Design and review a study before observation",
+      "owner_role": "methods-lead",
+      "participants": [
+        "decision-owner",
+        "study-editor",
+        "evidence-curator",
+        "methods-lead"
+      ],
+      "workflow": "research-protocol",
+      "approval_gates": [
+        "personal-data",
+        "external-send",
+        "public-post",
+        "money",
+        "production-change",
+        "legal-commitment"
+      ],
+      "locale": "en",
+      "source": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/academic.md",
+      "references": [
+        "https://www.cos.io/initiatives/prereg",
+        "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-05",
+        "https://www.gofair.foundation/fair-principles",
+        "https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm"
+      ],
+      "body": "# SOP-STUDY-01 Design and review a study before observation\n\n## Purpose\nTranslate a practical question into a falsifiable, permitted and versioned study design.\n\n## Inputs\nResearch brief, primary source leads, proposed comparison, source records and permissions, item and scoring definitions, constraints and proposed resource limits.\n\n## Procedure\n1. The study editor writes the research question, comparator, population, outcome, a result that would fail the criterion and explicit unknowns (research-scope).\n2. The study editor groups duplicate reports, traces prior comparisons and extracts contrary evidence with primary locators. Preserve inaccessible sources as leads with uncertainty (research-prior-art).\n3. The evidence curator resolves the edition register, operation-specific rights and necessary extraction and isolation checks. Hold any unresolved essential use (research-rights).\n4. The methods lead freezes matched units, arms, condition keys, common constraints, endpoint, scoring, missingness, uncertainty and stopping rules in the dated protocol. Any change after inspecting outcomes has a recorded amendment and appropriate exploratory status (research-protocol).\n5. The human decision owner reviews the identified protocol and requires a written, scoped accept, return or hold decision. An independent human must have assessed the necessary design and rights conditions before acceptance (research-design-review).\n\n## Acceptance\nIn a proposed 12-question, four-condition study, the register contains 48 expected cells and 12 matched units. A submitted design that chooses the winning comparison after looking at outcomes must disclose that choice and revise its inferential claims. Handoff requires an explicit human acceptance of the current protocol digest.\n\n## Composition\nLiterature comparison and rights/coverage checks can proceed independently after question framing. The protocol depends on both. Collection, spending and registration are separately gated actions.\n"
+    },
+    {
+      "id": "SOP-AUDIT-01",
+      "title": "Trace observations and numbers to the protocol and their sources",
+      "owner_role": "evidence-curator",
+      "participants": [
+        "decision-owner",
+        "evidence-curator",
+        "methods-lead",
+        "reproduction-auditor"
+      ],
+      "workflow": "evidence-rerun",
+      "approval_gates": [
+        "personal-data",
+        "external-send",
+        "public-post",
+        "money",
+        "production-change",
+        "legal-commitment"
+      ],
+      "locale": "en",
+      "source": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/academic.md",
+      "references": [
+        "https://www.gofair.foundation/fair-principles",
+        "https://www.ncbi.nlm.nih.gov/books/NBK547535/",
+        "https://www.itl.nist.gov/div898/handbook/pri/section7/pri7.htm"
+      ],
+      "body": "# SOP-AUDIT-01 Trace observations and numbers to the protocol and their sources\n\n## Purpose\nPreserve the original evidence, independently recompute the reported values, identify limitations and record which interpretation a human accepts.\n\n## Inputs\nReviewed study protocol, supplied observation package, original identifiers, code and environment record, expected keys and reported estimates.\n\n## Procedure\n1. The evidence curator hashes and inventories observations separately from plans and derivatives. Matches expected keys to observed keys and logs missing, duplicate or retry rows and access restrictions, and groups sources by shared observations or producers (evidence-freeze).\n2. The reproduction auditor joins units using frozen keys, applies the declared missingness and retry rules, recomputes each numerator, denominator, estimate, uncertainty and displayed rounding, and records exact source and version locators (evidence-rerun).\n3. The methods lead traces anomalies to comparisons and potential claims. Checks strongest competing explanations, actual task coverage of the target behavior, measured configuration, precision relative to meaningful effects and status of held or withdrawn results. Records sensitivity and names the evidence needed to decide unresolved claims (evidence-reconcile).\n4. An independent human traces pivotal and adverse results and accepts only the current assessment digest with a named scope, exclusions and unresolved limits (evidence-review).\n\n## Acceptance\nA paired estimate requiring two units cannot be described as the planned estimate when only one pair is complete. The single observed contrast may be retained as a bounded description if explicitly allowed by the subsequent human evidence decision. Every available observation and exception remains traceable. A proxy workload, uncertain null, shared-source report or different configuration supports only the bounded interpretation justified by the original observations.\n\n## Composition\nThe recomputation depends on the frozen manifest; interpretation depends on the recomputation and its exceptions. Any material change in the evidence or its assessment requires a new scoped review before handoff.\n"
+    },
+    {
+      "id": "SOP-PAPER-01",
+      "title": "Write and reconcile a manuscript from accepted claims",
+      "owner_role": "study-editor",
+      "participants": [
+        "study-editor",
+        "manuscript-author",
+        "text-referee",
+        "reproduction-auditor",
+        "decision-owner"
+      ],
+      "workflow": "paper-draft",
+      "approval_gates": [
+        "personal-data",
+        "external-send",
+        "public-post",
+        "money",
+        "production-change",
+        "legal-commitment"
+      ],
+      "locale": "en",
+      "source": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/academic.md",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK547535/",
+        "https://www.gofair.foundation/fair-principles",
+        "https://publicationethics.org/sites/default/files/cope-ethical-guidelines-peer-reviewers-v2_0.pdf"
+      ],
+      "body": "# SOP-PAPER-01 Write and reconcile a manuscript from accepted claims\n\n## Purpose\nBuild an auditable argument with versioned results, then disposition review findings without losing traceability.\n\n## Inputs\nReviewed evidence, article brief, source versions, result cells, claim ledger and, at reconciliation, independent text and repository reports for the same candidate.\n\n## Procedure\n1. The study editor assigns stable claim identifiers and links each testable clause to its accepted evidence, type, unit, scope and qualification. Record every occurrence, including withdrawn findings in the issue history; limit accepted headline and abstract clauses to the scope of the evidence (paper-claims).\n2. The manuscript author drafts methods and result tables before the abstract and headline. Builds captions, figures, source, reader copy and metadata from one revision and inventories dependencies, reader entry paths and access limits (paper-draft).\n3. After independent reviews, the study editor maps both issue lists and any extended panel records to the exact claim and candidate versions. Consolidate common-source evidence while keeping named dissent. Provide an evidence-located correction, rebuttal, concession or open blocker and deciding test for each finding (paper-reconcile).\n4. The manuscript author changes the canonical source and regenerates every affected derivative. The editor records before/after references, checks reader paths, updates the manifest and obtains fresh affected independent rechecks on the new digest. If a change alters the reviewed evidence, return for a new evidence decision. Repeat only within the agreed round limit while a material correction or deciding test remains available; otherwise hold unresolved material findings for the decision owner.\n\n## Acceptance\nA corrected value of 5 mg/L must be reflected in every dependent figure, abstract and reader copy. The candidate can proceed only when the new manifest matches the regenerated outputs, the relevant independent checks are current and material findings have been resolved.\n\n## Composition\nClaim mapping precedes manuscript preparation. Reconciliation consumes the identified draft and both reviews. A module may prepare a candidate locally; neither author nor editor may replace the final human decision.\n"
+    },
+    {
+      "id": "SOP-REVIEW-01",
+      "title": "Review manuscript text and artifacts independently",
+      "owner_role": "decision-owner",
+      "participants": [
+        "decision-owner",
+        "text-referee",
+        "reproduction-auditor",
+        "study-editor"
+      ],
+      "workflow": "paper-human-review",
+      "approval_gates": [
+        "personal-data",
+        "external-send",
+        "public-post",
+        "money",
+        "production-change",
+        "legal-commitment"
+      ],
+      "locale": "en",
+      "source": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/academic.md",
+      "references": [
+        "https://publicationethics.org/sites/default/files/cope-ethical-guidelines-peer-reviewers-v2_0.pdf",
+        "https://www.ncbi.nlm.nih.gov/books/NBK547535/",
+        "https://www.gofair.foundation/fair-principles"
+      ],
+      "body": "# SOP-REVIEW-01 Review manuscript text and artifacts independently\n\n## Purpose\nTreat the text, reproducible artifact and human candidate decision as distinct responsibilities, each tied to an exact revision.\n\n## Inputs\nCandidate manifest, reader copy, source and evidence artifacts, permitted-use boundaries, reviewer assignments and the reconciliation register.\n\n## Procedure\n1. The independent text referee reads the exact candidate before other reports, checks scope and target-task coverage, precision of null results, provenance and held findings, and records quotations, source locators, issues, severity and retests. Recuse if involved in the candidate's production (paper-text-review).\n2. A separate independent reproduction auditor follows reader paths, checks the reader-facing package against the canonical revision, compares measured settings with defaults and identifies all missing dependencies, shared-source claims, authorized input restrictions and non-reproduced values. Recuse if involved in production or earlier recomputation (paper-repo-review).\n3. For consequential scope or evidence disputes, material result changes or a requested deeper challenge, the decision owner may commission an extended panel under the source-linked Academic Paper Lab guide. Assign ten distinct lenses and a bounded number of rounds. For each lens, lock independently prepared supporting and opposing evidence records (passes one and two); then independently attack both cases (pass three); finally record the cause of disagreement, deciding test, current judgment and residual dissent (pass four). Retain source-group and producer lineage, and carry all reports into reconciliation. Verify a routine metadata-only diff through scoped independent review when the substance and rights are unchanged.\n4. The study editor receives the independently prepared reports and returns a resolution ledger and new candidate digest with affected independent rechecks (paper-reconcile).\n5. The human decision owner examines the exact rebuilt bundle, review decisions, rights, disclosures, revisions and remaining issues. Record a scoped accept, return or hold decision with identifier, digest and UTC time (paper-human-review).\n\n## Acceptance\nAn independent review signed for revision R4 cannot accept a material change in R5. R5 must carry its own current evidence and review record and explicit human acceptance before it is an accepted candidate. Review results and dissent are recorded by evidence and distinct sources. A favorable head count cannot overrule a material objection; hold if a deciding test is unavailable or the bounded review ends unresolved.\n\n## Composition\nThe text and artifact reviews run in parallel with separate contexts and authorship boundaries. The optional extended panel is part of these review and reconciliation steps, with separate initial contexts; the final human review requires reconciliation and material rechecks. External submission or posting remains separately authorized.\n"
+    }
+  ],
+  "companies": [
+    {
+      "id": "study-design",
+      "title": "Study Design",
+      "domain": "Research",
+      "mission": "Specify a falsifiable, permitted comparison with prospective measurement and scoring rules.",
+      "trigger": "A research question and a decision criterion are on record.",
+      "inputs": [
+        "research-brief"
+      ],
+      "deliverable": "reviewed-study-protocol",
+      "nodes": [
+        {
+          "id": "research-scope",
+          "title": "Frame a falsifiable research question",
+          "workflow": "research-scope",
+          "sop": "SOP-STUDY-01",
+          "role": "study-editor",
+          "mode": "local-draft",
+          "inputs": [
+            "research-brief"
+          ],
+          "depends_on": [],
+          "output": "question-and-sources",
+          "acceptance": "The question states the comparison unit, eligible population, comparator, outcome, failure condition and explicit exclusions with no claimed result.",
+          "stop_if": "The brief presents an expected effect as an observation or lacks a result that could disconfirm it."
+        },
+        {
+          "id": "research-prior-art",
+          "title": "Map prior art, including contrary evidence",
+          "workflow": "research-prior-art",
+          "sop": "SOP-STUDY-01",
+          "role": "study-editor",
+          "mode": "local-draft",
+          "inputs": [
+            "question-and-sources"
+          ],
+          "depends_on": [
+            "research-scope"
+          ],
+          "output": "prior-art-matrix",
+          "acceptance": "Every counted study has primary evidence for its overlap decision, and contradictory results and unresolved leads are visible.",
+          "stop_if": "A decisive overlap claim depends on an unavailable primary passage or duplicate reports are counted as independent studies."
+        },
+        {
+          "id": "research-rights",
+          "title": "Audit source permissions and extraction coverage",
+          "workflow": "research-rights",
+          "sop": "SOP-STUDY-01",
+          "role": "evidence-curator",
+          "mode": "local-draft",
+          "inputs": [
+            "question-and-sources"
+          ],
+          "depends_on": [
+            "research-scope"
+          ],
+          "output": "rights-and-coverage",
+          "acceptance": "Each eligible edition passes the necessary per-use decisions, anchor checks and isolation controls or is explicitly excluded.",
+          "stop_if": "An included source lacks permission for the intended operation, required content coverage, an original locator or an isolation check."
+        },
+        {
+          "id": "research-protocol",
+          "title": "Design a matched research protocol before observation",
+          "workflow": "research-protocol",
+          "sop": "SOP-STUDY-01",
+          "role": "methods-lead",
+          "mode": "local-draft",
+          "inputs": [
+            "question-and-sources",
+            "prior-art-matrix",
+            "rights-and-coverage"
+          ],
+          "depends_on": [
+            "research-scope",
+            "research-prior-art",
+            "research-rights"
+          ],
+          "output": "draft-study-protocol",
+          "acceptance": "Eligible keys, common constraints, primary contrast and analysis policy are versioned and traceable before observations are accessed.",
+          "stop_if": "The compared conditions lack a common eligible task set, or the analysis is presented as prospective after undisclosed observation."
+        },
+        {
+          "id": "research-design-review",
+          "title": "Record a human decision on the exact study protocol",
+          "workflow": "research-design-review",
+          "sop": "SOP-STUDY-01",
+          "role": "decision-owner",
+          "mode": "human-review",
+          "inputs": [
+            "draft-study-protocol"
+          ],
+          "depends_on": [
+            "research-protocol"
+          ],
+          "output": "reviewed-study-protocol",
+          "acceptance": "A qualified human explicitly accepts the current protocol digest within a named scope, with all material conditions recorded.",
+          "stop_if": "Material design, permissions, independent review or the human disposition for the exact revision is missing."
+        }
+      ]
+    },
+    {
+      "id": "evidence-audit",
+      "title": "Evidence Audit",
+      "domain": "Research",
+      "mission": "Account for original observations, recompute reported comparisons and carry their methodological limits into an independently reviewed assessment.",
+      "trigger": "An exact protocol decision and separately supplied observation package are available.",
+      "inputs": [
+        "reviewed-study-protocol",
+        "observation-package"
+      ],
+      "deliverable": "reviewed-evidence",
+      "nodes": [
+        {
+          "id": "evidence-freeze",
+          "title": "Freeze observations and their provenance",
+          "workflow": "evidence-freeze",
+          "sop": "SOP-AUDIT-01",
+          "role": "evidence-curator",
+          "mode": "local-draft",
+          "inputs": [
+            "reviewed-study-protocol",
+            "observation-package"
+          ],
+          "depends_on": [],
+          "output": "frozen-observations",
+          "acceptance": "Every original and expected key is identifiable. Missing, duplicate or retry rows are preserved and any ineligible comparison is explicitly held. Producer and common-source lineage is recorded.",
+          "stop_if": "A required source identity, provenance chain or expected observation is missing without a documented disposition."
+        },
+        {
+          "id": "evidence-rerun",
+          "title": "Recompute reported results from frozen observations",
+          "workflow": "evidence-rerun",
+          "sop": "SOP-AUDIT-01",
+          "role": "reproduction-auditor",
+          "mode": "local-draft",
+          "inputs": [
+            "frozen-observations"
+          ],
+          "depends_on": [
+            "evidence-freeze"
+          ],
+          "output": "recomputed-results",
+          "acceptance": "Each reproduced estimate has its eligible membership, calculation, unit and exact source manifest, with unavailable or inconsistent estimates held.",
+          "stop_if": "A reported comparison lacks required pairs, an identified calculation or a declared treatment of missing data."
+        },
+        {
+          "id": "evidence-reconcile",
+          "title": "Map confounds and limit the interpretation of results",
+          "workflow": "evidence-reconcile",
+          "sop": "SOP-AUDIT-01",
+          "role": "methods-lead",
+          "mode": "local-draft",
+          "inputs": [
+            "recomputed-results"
+          ],
+          "depends_on": [
+            "evidence-rerun"
+          ],
+          "output": "evidence-assessment",
+          "acceptance": "Each anomaly is mapped to its affected estimates, plausible rival explanations and an explicit permitted level of interpretation. State target-task coverage, measured settings, meaningful uncertainty and withheld findings explicitly.",
+          "stop_if": "An unresolved design or environment confound is concealed, or a compromised comparison is used as causal proof."
+        },
+        {
+          "id": "evidence-review",
+          "title": "Record human acceptance of the evidence assessment",
+          "workflow": "evidence-review",
+          "sop": "SOP-AUDIT-01",
+          "role": "decision-owner",
+          "mode": "human-review",
+          "inputs": [
+            "evidence-assessment"
+          ],
+          "depends_on": [
+            "evidence-reconcile"
+          ],
+          "output": "reviewed-evidence",
+          "acceptance": "A qualified human explicitly accepts the identified package with all essential discrepancies, excluded evidence and permissible interpretations visible.",
+          "stop_if": "A critical discrepancy or reviewer conflict is concealed, or no independent human decision identifies the exact package."
+        }
+      ]
+    },
+    {
+      "id": "paper-review",
+      "title": "Paper Review",
+      "domain": "Research",
+      "mission": "Prepare a manuscript from accepted evidence, reconcile independent objections and obtain a human decision on its exact revision.",
+      "trigger": "Reviewed evidence and an article brief are supplied.",
+      "inputs": [
+        "reviewed-evidence",
+        "article-brief"
+      ],
+      "deliverable": "paper-release-candidate",
+      "nodes": [
+        {
+          "id": "paper-claims",
+          "title": "Map each manuscript claim to accepted evidence",
+          "workflow": "paper-claims",
+          "sop": "SOP-PAPER-01",
+          "role": "study-editor",
+          "mode": "local-draft",
+          "inputs": [
+            "reviewed-evidence",
+            "article-brief"
+          ],
+          "depends_on": [],
+          "output": "claim-ledger",
+          "acceptance": "Each retained clause links to accepted evidence with its units, scope, qualifications and all repeated occurrences identified. Withdrawn results remain in the issue history, with accepted highlights limited to supported scope.",
+          "stop_if": "A retained factual or numerical statement exceeds the accepted evidence scope or lacks a traceable source."
+        },
+        {
+          "id": "paper-draft",
+          "title": "Build a traceable manuscript and refresh every derivative",
+          "workflow": "paper-draft",
+          "sop": "SOP-PAPER-01",
+          "role": "manuscript-author",
+          "mode": "local-draft",
+          "inputs": [
+            "claim-ledger"
+          ],
+          "depends_on": [
+            "paper-claims"
+          ],
+          "output": "paper-draft-bundle",
+          "acceptance": "One identifiable source revision, claim ledger and build inventory account for each derivative, with missing components and changes visible. The manifest names reader paths and the rebuilt copies agree with the canonical claims.",
+          "stop_if": "The candidate contains an unsupported claim, unidentified input revision or stale derivative after a material edit."
+        },
+        {
+          "id": "paper-text-review",
+          "title": "Review a manuscript's claims independently",
+          "workflow": "paper-text-review",
+          "sop": "SOP-REVIEW-01",
+          "role": "text-referee",
+          "mode": "local-draft",
+          "inputs": [
+            "paper-draft-bundle"
+          ],
+          "depends_on": [
+            "paper-draft"
+          ],
+          "output": "text-review",
+          "acceptance": "The independent report identifies the exact text revision and gives testable evidence and disposition requests for every material issue. An extended panel, if commissioned, includes locked support and opposition, attacks, disagreement and deciding test per lens, common sources and dissent.",
+          "stop_if": "The reviewer contributed to the candidate, the reviewed text revision is unknown or a material claim issue is concealed."
+        },
+        {
+          "id": "paper-repo-review",
+          "title": "Audit the exact reader-facing research artifact independently",
+          "workflow": "paper-repo-review",
+          "sop": "SOP-REVIEW-01",
+          "role": "reproduction-auditor",
+          "mode": "local-draft",
+          "inputs": [
+            "paper-draft-bundle"
+          ],
+          "depends_on": [
+            "paper-draft"
+          ],
+          "output": "repository-review",
+          "acceptance": "An independent reviewer identifies the candidate and records the precise reproducible and unavailable portions without hiding missing files or permissions. The review follows stated reader paths and compares actual measured revision and settings with declared defaults.",
+          "stop_if": "The artifact reviewer helped prepare the calculations or candidate, or the evaluated revision cannot be identified."
+        },
+        {
+          "id": "paper-reconcile",
+          "title": "Resolve text and repository reviews against one candidate",
+          "workflow": "paper-reconcile",
+          "sop": "SOP-PAPER-01",
+          "role": "study-editor",
+          "mode": "local-draft",
+          "inputs": [
+            "paper-draft-bundle",
+            "text-review",
+            "repository-review"
+          ],
+          "depends_on": [
+            "paper-draft",
+            "paper-text-review",
+            "paper-repo-review"
+          ],
+          "output": "reconciled-paper",
+          "acceptance": "Every material finding has a traceable disposition, regenerated affected assets and current independent recheck before handoff. The author rebuilt the canonical source and dependent artifacts; affected checks are bound to the new digest, with panel dissent preserved where applicable.",
+          "stop_if": "A material issue is unresolved, or a changed claim or supporting artifact lacks an affected independent recheck. Hold on an exhausted panel round limit with a material issue still open."
+        },
+        {
+          "id": "paper-human-review",
+          "title": "Record a human decision on the precise paper candidate",
+          "workflow": "paper-human-review",
+          "sop": "SOP-REVIEW-01",
+          "role": "decision-owner",
+          "mode": "human-review",
+          "inputs": [
+            "reconciled-paper"
+          ],
+          "depends_on": [
+            "paper-reconcile"
+          ],
+          "output": "paper-release-candidate",
+          "acceptance": "The human explicitly accepts the reconciled current candidate within a recorded scope with all material review conditions resolved. Record the scope of any metadata-only recheck and the disposition of panel dissent where applicable.",
+          "stop_if": "An explicit current human decision, required material resolution or applicable rights record is missing."
+        }
+      ]
+    }
+  ],
+  "enterprises": [
+    {
+      "id": "academic-paper-lab",
+      "title": "Academic Paper Lab",
+      "mission": "Carry a falsifiable, rights-aware study design through reproducible evidence audit and independent manuscript review to a scoped human candidate decision.",
+      "members": [
+        "study-design",
+        "evidence-audit",
+        "paper-review"
+      ],
+      "handoffs": [
+        {
+          "from": "study-design",
+          "to": "evidence-audit",
+          "artifact": "reviewed-study-protocol",
+          "acceptance": "Match the written human decision to the protocol digest, permitted use, expected keys and analysis rules. A separate authorized activity must supply observations; the handoff cannot create them."
+        },
+        {
+          "from": "evidence-audit",
+          "to": "paper-review",
+          "artifact": "reviewed-evidence",
+          "acceptance": "Match the human decision, accepted evidence digest, source and result locators, excluded rows, access restrictions and limitations before entering the claim ledger. Include the measured task and configuration, source/producer overlap, uncertainty and withdrawn or blocked result status."
+        }
+      ],
+      "deliverable": "paper-release-candidate"
+    }
+  ]
+}

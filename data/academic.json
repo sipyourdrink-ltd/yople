@@ -1,0 +1,1241 @@
+[
+  {
+    "id": "research-scope",
+    "title": "Frame a falsifiable research question",
+    "locale": "en",
+    "department": "research",
+    "sop": "SOP-STUDY-01",
+    "brief": {
+      "inputs": "Research brief, proposed population, baseline, draft decision criterion, source leads and known access constraints.",
+      "deliverable": "Question and source brief naming the unit, comparator, planned primary outcome, decision rule, contrary result and excluded scope.",
+      "blocked_if": "The brief presents an expected effect as an observation or lacks a result that could disconfirm it."
+    },
+    "stages": [
+      {
+        "id": "frame",
+        "role": "study-editor",
+        "depends_on": [],
+        "instruction": "State the decision the proposed study could inform. Define the eligible population and unit of comparison, and label what is observed, proposed or unknown.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      },
+      {
+        "id": "test",
+        "role": "study-editor",
+        "depends_on": [
+          "frame"
+        ],
+        "instruction": "Define the comparator, measurable outcome and an evidence-based decision threshold before observations. Record a rival explanation and a counter-result that would fail the criterion.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      },
+      {
+        "id": "bound",
+        "role": "study-editor",
+        "depends_on": [
+          "test"
+        ],
+        "instruction": "List the closest literature leads, source access limits and excluded scope. Assign unresolved rights or coverage to review. Keep the brief local for the next design step.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "bound"
+    ],
+    "case": "A fictional library wants to adopt assisted search if correct-answer rate rises by at least 5 percentage points on its catalogue questions within the same time limit. A small earlier trial covered a different catalogue, and permission to index the new collection remains unclear. No trial has run. What belongs in the initial research brief?",
+    "nearest_id": "newsroom-assignment-brief",
+    "delta": "An assignment brief chooses a reportable question and reviewer. A research brief must additionally identify the unit, comparator, measurable effect, contrary result and unknowns before observation.",
+    "search_topics": [
+      "research question",
+      "hypothesis",
+      "falsifiability",
+      "baseline",
+      "study scope"
+    ],
+    "references": [
+      "https://www.cos.io/initiatives/prereg"
+    ]
+  },
+  {
+    "id": "research-prior-art",
+    "title": "Map prior art, including contrary evidence",
+    "locale": "en",
+    "department": "research",
+    "sop": "SOP-STUDY-01",
+    "brief": {
+      "inputs": "Question and source brief, search boundary, dated source records, full texts or accessible primary passages.",
+      "deliverable": "Study-level matrix with aliases, comparison, sample, outcome, source locator, limits and overlap decision.",
+      "blocked_if": "A decisive overlap claim depends on an unavailable primary passage or duplicate reports are counted as independent studies."
+    },
+    "stages": [
+      {
+        "id": "search",
+        "role": "study-editor",
+        "depends_on": [],
+        "instruction": "Record the search cutoff, relevant terms, closest comparator and at least one query for counterexamples, failures or earlier equivalent methods.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      },
+      {
+        "id": "group",
+        "role": "study-editor",
+        "depends_on": [
+          "search"
+        ],
+        "instruction": "Compare identifiers, dates, samples and outcomes across versions. Link preprints, publication versions and amendments to their underlying study while retaining changed passages and unresolved identity.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      },
+      {
+        "id": "extract",
+        "role": "study-editor",
+        "depends_on": [
+          "group"
+        ],
+        "instruction": "Extract each study's key comparison, sample, outcome, primary locator, limitation and any contradictory result. State the remaining testable distinction and document missing full text.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "extract"
+    ],
+    "case": "A fictional preprint and conference paper analyze the same 24 test identities and identical observations. A separate replication on 24 new tasks reports no improvement. A fourth abstract advertises a large gain but its methods are unavailable. How many studies can support a comparison of results, and how should the editor describe novelty?",
+    "nearest_id": "review-screening-pilot",
+    "delta": "Screening calibration checks consistent inclusion of literature records. This workflow synthesizes overlapping full-text studies and contrary results into a narrower research question.",
+    "search_topics": [
+      "literature search",
+      "prior art",
+      "duplicate reports",
+      "null result",
+      "study overlap"
+    ],
+    "references": [
+      "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-05",
+      "https://www.cos.io/initiatives/prereg"
+    ]
+  },
+  {
+    "id": "research-rights",
+    "title": "Audit source permissions and extraction coverage",
+    "locale": "en",
+    "department": "research",
+    "sop": "SOP-STUDY-01",
+    "brief": {
+      "inputs": "Question and source brief, candidate editions, supplied per-use terms, extraction samples and safe isolation controls.",
+      "deliverable": "Rights and coverage register by edition and proposed operation, with eligible sources, verified anchors, controls, exclusions and unresolved decisions.",
+      "blocked_if": "An included source lacks permission for the intended operation, required content coverage, an original locator or an isolation check."
+    },
+    "stages": [
+      {
+        "id": "inventory",
+        "role": "evidence-curator",
+        "depends_on": [],
+        "instruction": "Identify each source edition and digest. Record the supplied permissions separately for reading, extraction, local indexing, quotation, sharing and redistribution. Mark unresolved uses for human review.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      },
+      {
+        "id": "coverage",
+        "role": "evidence-curator",
+        "depends_on": [
+          "inventory"
+        ],
+        "instruction": "On permitted copies only, compare extracted material and locators with anchors from the start, middle and end and the sections required by the question. Record missing and incorrect spans.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      },
+      {
+        "id": "isolate",
+        "role": "evidence-curator",
+        "depends_on": [
+          "coverage"
+        ],
+        "instruction": "Use synthetic control phrases to verify that excluded materials remain outside the eligible source set. Stop on cross-collection matches. Return the eligible edition and operation matrix with omissions.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "isolate"
+    ],
+    "case": "A fictional handbook has a term sheet allowing local indexing and forbidding extract redistribution. Its title page and chapter 2 can be retrieved with correct anchors, but required chapter 12 has no indexed text. A control query also returns a phrase from an excluded volume. Can the handbook be used in the planned search comparison?",
+    "nearest_id": "ai-retrieval-rights-split",
+    "delta": "The existing exercise checks indexing and quotation permissions separately. This workflow adds edition-specific extraction coverage, original-source anchors and controls for cross-collection contamination.",
+    "search_topics": [
+      "source permission",
+      "coverage",
+      "edition identity",
+      "source anchors",
+      "isolation"
+    ],
+    "references": [
+      "https://creativecommons.org/share-your-work/use-remix/cc-licenses/",
+      "https://www.gofair.foundation/fair-principles"
+    ]
+  },
+  {
+    "id": "research-protocol",
+    "title": "Design a matched research protocol before observation",
+    "locale": "en",
+    "department": "research",
+    "sop": "SOP-STUDY-01",
+    "brief": {
+      "inputs": "Question and source brief, prior art matrix, rights and coverage register, proposed conditions and eligible tasks or units.",
+      "deliverable": "Draft study protocol with frozen item keys and scoring, arm definitions, expected cells, primary comparison, missingness, uncertainty and stopping rules.",
+      "blocked_if": "The compared conditions lack a common eligible task set, or the analysis is presented as prospective after undisclosed observation."
+    },
+    "stages": [
+      {
+        "id": "units",
+        "role": "methods-lead",
+        "depends_on": [],
+        "instruction": "Freeze task identities, eligibility, strata, scoring rubric, accepted answers, negative controls and the unit of inference. Record the expected condition-by-unit keys.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      },
+      {
+        "id": "conditions",
+        "role": "methods-lead",
+        "depends_on": [
+          "units"
+        ],
+        "instruction": "Define all arms, shared constraints, versions, order assignment, state isolation and blind scoring. Describe intentional differences and how disputes will be handled.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      },
+      {
+        "id": "analysis",
+        "role": "methods-lead",
+        "depends_on": [
+          "conditions"
+        ],
+        "instruction": "Prespecify the primary contrast, measurement units, estimand, missing-pair and retry policy, uncertainty calculation, decision threshold and stopping rule. Preserve secondary and exploratory outcomes separately.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      },
+      {
+        "id": "version",
+        "role": "methods-lead",
+        "depends_on": [
+          "analysis"
+        ],
+        "instruction": "Timestamp the analysis plan and identify its digest before observation. Record the proposed registration and outstanding decisions. Date subsequent amendments and label analyses affected by outcome-dependent changes.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "version"
+    ],
+    "case": "A fictional library proposes the same 12 question IDs under four search conditions. Before any trials, the team chooses one primary paired accuracy contrast. A colleague suggests waiting for results to select the best two conditions and count each condition response as an independent question. What should be frozen now?",
+    "nearest_id": "preregistration-deviation-map",
+    "delta": "The existing workflow detects differences between reported results and a registered plan. This workflow creates the common units, condition controls and analysis decisions prospectively so later deviations can be evaluated.",
+    "search_topics": [
+      "preregistration",
+      "paired comparison",
+      "study design",
+      "analysis plan",
+      "stopping rule"
+    ],
+    "references": [
+      "https://www.cos.io/initiatives/prereg",
+      "https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm"
+    ]
+  },
+  {
+    "id": "research-design-review",
+    "title": "Record a human decision on the exact study protocol",
+    "locale": "en",
+    "department": "research",
+    "sop": "SOP-STUDY-01",
+    "brief": {
+      "inputs": "Draft protocol and manifest, prior art and rights decisions, proposed registry record, reviewer assignment and resource assumptions.",
+      "deliverable": "Reviewed study protocol with explicit scoped disposition, reviewer identity, UTC time, digest and revision requests.",
+      "blocked_if": "Material design, permissions, independent review or the human disposition for the exact revision is missing."
+    },
+    "stages": [
+      {
+        "id": "assemble",
+        "role": "decision-owner",
+        "depends_on": [],
+        "instruction": "Prepare the versioned protocol, rights matrix, falsifier, expected keys, planned resource limits and reviewer questions in a single decision packet.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "decision-owner",
+        "depends_on": [
+          "assemble"
+        ],
+        "instruction": "Have a qualified independent human confirm the measurement and scoring rules, isolation, failure condition and permitted scope. Record contrary views and missing evidence without assuming agreement.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      },
+      {
+        "id": "record",
+        "role": "decision-owner",
+        "depends_on": [
+          "review"
+        ],
+        "instruction": "Require the human to record accept, return or hold with digest, UTC time, scope and conditions. Only an explicit acceptance of the named revision can be handed forward. Collection and external registration require their own authorization.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "record"
+    ],
+    "case": "A fictional museum has reviewed protocol M1 for measuring replica-object retrieval. Rights and a failure criterion are documented. M2 changes the primary scoring rule after M1 is accepted but before trials. The methods reviewer sends a note saying only that M2 arrived. Can M2 be handed to the evidence desk?",
+    "nearest_id": "newsroom-edition-approval",
+    "delta": "An editorial approval checks a prepared edition's exact revisions. This review binds a prospective measurement design, rights boundary and permitted decision scope to the study's digest before collection.",
+    "search_topics": [
+      "protocol review",
+      "human decision",
+      "revision digest",
+      "methods review",
+      "preregistration"
+    ],
+    "references": [
+      "https://www.cos.io/initiatives/prereg",
+      "https://publicationethics.org/sites/default/files/cope-ethical-guidelines-peer-reviewers-v2_0.pdf"
+    ]
+  },
+  {
+    "id": "evidence-freeze",
+    "title": "Freeze observations and their provenance",
+    "locale": "en",
+    "department": "research",
+    "sop": "SOP-AUDIT-01",
+    "brief": {
+      "inputs": "Reviewed protocol, supplied observation package, expected unit-condition keys, source versions, run manifest and access constraints.",
+      "deliverable": "Frozen observation manifest with original digests, run and unit identifiers, eligible rows, expected keys, exceptions and permitted-access notes. Identify collections that share a producer, original measurements, or processing lineage.",
+      "blocked_if": "A required source identity, provenance chain or expected observation is missing without a documented disposition."
+    },
+    "stages": [
+      {
+        "id": "inventory",
+        "role": "evidence-curator",
+        "depends_on": [],
+        "instruction": "Inventory the supplied originals and digest them without editing them. Identify source revision, configuration, environment, timestamps, repetition and run key. Inventory plans, code and derived summaries separately.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      },
+      {
+        "id": "compare",
+        "role": "evidence-curator",
+        "depends_on": [
+          "inventory"
+        ],
+        "instruction": "Compare expected and observed unit-condition keys. Preserve missing cells, duplicate keys, errors and retries with original locators. Apply only the protocol's declared eligibility rules.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      },
+      {
+        "id": "bind",
+        "role": "evidence-curator",
+        "depends_on": [
+          "compare"
+        ],
+        "instruction": "Bind each eligible row to its original artifact and run identity. Record reviewer access and unavailable originals. Freeze the manifest and exception table for recomputation. Record who produced each original and which later reports or runs reuse it; keep a shared-source group even when reviewers or filenames differ.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "bind"
+    ],
+    "case": "A fictional health-data training exercise supplies four synthetic measurements for pairs P1 and P2, with conditions A and B. The package also includes a spreadsheet containing pair averages and one additional retry for P2-B. All four planned measurements have a run manifest. What must the curator preserve before analysis?",
+    "nearest_id": "ai-paired-example-completeness",
+    "delta": "Pair checking identifies missing or malformed grouped examples. This workflow freezes immutable observations, adds provenance and run conditions, and accounts for retries before numerical recomputation.",
+    "search_topics": [
+      "observation manifest",
+      "data provenance",
+      "paired data",
+      "hashes",
+      "retry policy"
+    ],
+    "references": [
+      "https://www.gofair.foundation/fair-principles",
+      "https://www.ncbi.nlm.nih.gov/books/NBK547535/"
+    ]
+  },
+  {
+    "id": "evidence-rerun",
+    "title": "Recompute reported results from frozen observations",
+    "locale": "en",
+    "department": "research",
+    "sop": "SOP-AUDIT-01",
+    "brief": {
+      "inputs": "Frozen observation manifest, paired keys, protocol and equations, pinned analysis environment and reported result cells.",
+      "deliverable": "Recomputation report with matched membership, source rows, equations, units, raw counts, displayed values, uncertainty and exceptions.",
+      "blocked_if": "A reported comparison lacks required pairs, an identified calculation or a declared treatment of missing data."
+    },
+    "stages": [
+      {
+        "id": "join",
+        "role": "reproduction-auditor",
+        "depends_on": [],
+        "instruction": "Use frozen unit, condition and run keys for the join. Reconcile eligible populations and declared retries. Preserve unmatched rows and compare conditions before computing statistics.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "reproduction-auditor",
+        "depends_on": [
+          "join"
+        ],
+        "instruction": "Recompute denominators, numerators, paired changes, uncertainty and rounding from the pinned permitted inputs. Use the protocol's rules for missing pairs and avoid changing the target comparison silently.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      },
+      {
+        "id": "compare",
+        "role": "reproduction-auditor",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Compare the result with every cited value and record formulas, source locators, versions, units and tolerances. Mark absent estimates and divergent outputs as findings.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "compare"
+    ],
+    "case": "A fictional literacy exercise plans two matched tasks. Task L1 scores 2 in A and 4 in B. Task L2 scores 4 in A and has no B score. The planned primary result requires both pairs. A report gives B's average improvement as two points. Which calculation, if any, can the auditor reproduce?",
+    "nearest_id": "ai-model-seed-pairing",
+    "delta": "Seed matching checks a particular gain over shared seeds. This workflow binds all reported estimates to the protocol and original input digests, recalculates denominators and uncertainty, and records any missing result instead of silently redefining the comparison.",
+    "search_topics": [
+      "recomputation",
+      "matched pairs",
+      "missing data",
+      "denominator",
+      "reproducibility"
+    ],
+    "references": [
+      "https://www.ncbi.nlm.nih.gov/books/NBK547535/",
+      "https://www.gofair.foundation/fair-principles"
+    ]
+  },
+  {
+    "id": "evidence-reconcile",
+    "title": "Map confounds and limit the interpretation of results",
+    "locale": "en",
+    "department": "research",
+    "sop": "SOP-AUDIT-01",
+    "brief": {
+      "inputs": "Recomputation report, protocol, exception table, run conditions and affected claim candidates.",
+      "deliverable": "Evidence assessment with anomaly-to-result links, competing explanations, sensitivity, permitted wording and necessary follow-up evidence. Include a target-to-task coverage check, actual measured configuration, limits of null findings, and held or withdrawn result status.",
+      "blocked_if": "An unresolved design or environment confound is concealed, or a compromised comparison is used as causal proof."
+    },
+    "stages": [
+      {
+        "id": "trace",
+        "role": "methods-lead",
+        "depends_on": [],
+        "instruction": "Map each anomaly to the unit IDs, conditions, affected estimates and candidate conclusions. Inspect shared state, order effects, timing, leakage, exclusions and configuration changes. Compare the intended target behavior with what the observed workload actually exercises, and bind the comparison to the measured revision and configuration rather than an assumed default.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      },
+      {
+        "id": "challenge",
+        "role": "methods-lead",
+        "depends_on": [
+          "trace"
+        ],
+        "instruction": "Test rival explanations with recorded permitted comparisons or explicit sensitivity calculations. Separate incompatible observations. Identify where the data cannot distinguish the intended treatment from a nuisance condition. Trace corroboration to underlying sources and producers before counting independent support. For an apparent null, inspect the sample size and uncertainty against the smallest meaningful effect; a wide interval can leave both benefit and harm plausible.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      },
+      {
+        "id": "bound",
+        "role": "methods-lead",
+        "depends_on": [
+          "challenge"
+        ],
+        "instruction": "List the retained descriptions, unsupported interpretations, remaining uncertainties and an observation that could distinguish the competing explanations. Hold causal or confirmatory wording when essential conditions fail. Distinguish a bounded finding from a result withdrawn or held pending evidence. Preserve blocked results in the exception record and exclude them from the accepted findings.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "bound"
+    ],
+    "case": "A fictional crop-image processing study compares two pipelines on the same images. Pipeline A always resizes images first from a cold cache and pipeline B resizes them second using the shared warmed cache. B's mean processing time is lower. No independent cold-cache B run is retained, and the workload contains no disease-detection task. A draft claims the new pipeline improves disease detection. Which conclusion can be made?",
+    "nearest_id": "ai-fair-test-table",
+    "delta": "The classroom exercise repairs a design with two changing factors. This workflow traces an observed confound through actual result rows and dependent claims, records sensitivity and specifies what evidence could resolve the competing explanation.",
+    "search_topics": [
+      "confounding",
+      "cache isolation",
+      "sensitivity analysis",
+      "rival explanation",
+      "causal wording",
+      "workload validity",
+      "null result precision"
+    ],
+    "references": [
+      "https://www.itl.nist.gov/div898/handbook/pri/section7/pri7.htm",
+      "https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm"
+    ]
+  },
+  {
+    "id": "evidence-review",
+    "title": "Record human acceptance of the evidence assessment",
+    "locale": "en",
+    "department": "research",
+    "sop": "SOP-AUDIT-01",
+    "brief": {
+      "inputs": "Evidence assessment, protocol, observation manifest, recomputation report, remaining exceptions, claim implications and reviewer independence record.",
+      "deliverable": "Reviewed evidence package with scoped decision, digest, accepted comparisons and descriptions, exclusions and rejected interpretations.",
+      "blocked_if": "A critical discrepancy or reviewer conflict is concealed, or no independent human decision identifies the exact package."
+    },
+    "stages": [
+      {
+        "id": "assemble",
+        "role": "decision-owner",
+        "depends_on": [],
+        "instruction": "Prepare the evidence assessment and its referenced input and output manifests, protocol, recomputation, exception list and candidate interpretations for a qualified human.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      },
+      {
+        "id": "verify",
+        "role": "decision-owner",
+        "depends_on": [
+          "assemble"
+        ],
+        "instruction": "Have the independent reviewer trace pivotal and adverse findings to the original evidence. Check each material methodological limit and identify which statements remain supported.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      },
+      {
+        "id": "record",
+        "role": "decision-owner",
+        "depends_on": [
+          "verify"
+        ],
+        "instruction": "Require an explicit acceptance of the package digest with permitted wording, excluded evidence, remaining limitations and reviewer record. Quarantine rejected conclusions and hold unresolved material interpretations.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "record"
+    ],
+    "case": "A fictional education exercise compares worksheet A and worksheet B with four matched items. All score arithmetic checks out. A was run in a timed room and B with extra time. The reviewer can verify the observed score difference but the timing is unresolved. What scope could a human accept?",
+    "nearest_id": "ai-corroboration-panel",
+    "delta": "The evidence panel normalizes counts and tests whether independent sources support a report. This review makes a human decide which scientific comparisons a complete versioned assessment permits, including a narrower descriptive acceptance when a causal contrast fails.",
+    "search_topics": [
+      "evidence review",
+      "independent reviewer",
+      "limitations",
+      "digest-bound decision",
+      "scope"
+    ],
+    "references": [
+      "https://publicationethics.org/sites/default/files/cope-ethical-guidelines-peer-reviewers-v2_0.pdf",
+      "https://www.ncbi.nlm.nih.gov/books/NBK547535/"
+    ]
+  },
+  {
+    "id": "paper-claims",
+    "title": "Map each manuscript claim to accepted evidence",
+    "locale": "en",
+    "department": "research",
+    "sop": "SOP-PAPER-01",
+    "brief": {
+      "inputs": "Reviewed evidence and article brief, proposed claims, source versions, result cells and explicit limitations.",
+      "deliverable": "Claim ledger with stable clause IDs, claim type, locators, computation, supported wording, required qualifications and occurrences.",
+      "blocked_if": "A retained factual or numerical statement exceeds the accepted evidence scope or lacks a traceable source."
+    },
+    "stages": [
+      {
+        "id": "split",
+        "role": "study-editor",
+        "depends_on": [],
+        "instruction": "Split candidate statements into independently testable clauses and assign claim IDs. Link evidence version, row or passage, comparator, formula and material qualification. Record which population, task, condition and comparison version each source actually covers.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      },
+      {
+        "id": "classify",
+        "role": "study-editor",
+        "depends_on": [
+          "split"
+        ],
+        "instruction": "Label plans, observations, estimates, interpretations and conjectures. Record every occurrence, including title, abstract, tables, captions and metadata. Mark any withdrawn or held result separately with its exclusion reason so it cannot enter the accepted findings or reappear as a highlight.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      },
+      {
+        "id": "test",
+        "role": "study-editor",
+        "depends_on": [
+          "classify"
+        ],
+        "instruction": "Read each underlying source and test whether it supports the clause at the proposed strength and scope. Narrow unsupported causal or novelty wording, and remove claims without adequate evidence. Test blanket wording against the least-supported subcase; restrict it to measured eligible cases. An imprecise estimate near zero supports uncertainty, rather than equivalence without the required precision and decision rule.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "test"
+    ],
+    "case": "A fictional transport paper reports mean delay of 10 minutes in recorded baseline journeys and 8 minutes in later pilot journeys. The accepted assessment flags different time-of-day distributions and permits the descriptive comparison only. The draft says the pilot reduced delay by 20% for all travellers. What may remain? The summary also highlights a withdrawn weekend estimate that has no verified source rows. May it remain as a result?",
+    "nearest_id": "newsroom-claim-ledger",
+    "delta": "The editorial ledger checks headline and copy claims against source passages. This workflow maps scientific claims to accepted estimate cells, methods, uncertainty and scope, and distinguishes inferred, proposed and observed statements.",
+    "search_topics": [
+      "claim ledger",
+      "citation entailment",
+      "relative change",
+      "causal wording",
+      "manuscript"
+    ],
+    "references": [
+      "https://www.ncbi.nlm.nih.gov/books/NBK547535/",
+      "https://www.cos.io/initiatives/prereg"
+    ]
+  },
+  {
+    "id": "paper-draft",
+    "title": "Build a traceable manuscript and refresh every derivative",
+    "locale": "en",
+    "department": "research",
+    "sop": "SOP-PAPER-01",
+    "brief": {
+      "inputs": "Accepted claim ledger, article requirements, available result tables, approved source and citation material, and build notes.",
+      "deliverable": "Versioned paper draft bundle with canonical source, methods, tables and figures, reader copy, metadata, manifest and claim-to-output mapping.",
+      "blocked_if": "The candidate contains an unsupported claim, unidentified input revision or stale derivative after a material edit."
+    },
+    "stages": [
+      {
+        "id": "outline",
+        "role": "manuscript-author",
+        "depends_on": [],
+        "instruction": "Structure the argument around the closest alternative and key limitation. Draft methods and result tables using only the accepted ledger and identified data.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      },
+      {
+        "id": "write",
+        "role": "manuscript-author",
+        "depends_on": [
+          "outline"
+        ],
+        "instruction": "Explain eligible counts, units, uncertainty and the strongest counterexample near the result. Keep exploratory and confirmatory conclusions distinct.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      },
+      {
+        "id": "rebuild",
+        "role": "manuscript-author",
+        "depends_on": [
+          "write"
+        ],
+        "instruction": "Update title and abstract after the results. Regenerate affected figures, captions, bibliographic references, text mirror, compiled reading copy and metadata from the canonical source. Check all ledger occurrences. After rebuilding, read the exported headline, abstract, figures and other dependent outputs and check both the claim strengths and the values against the accepted ledger; remove withdrawn results from highlights.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      },
+      {
+        "id": "freeze",
+        "role": "manuscript-author",
+        "depends_on": [
+          "rebuild"
+        ],
+        "instruction": "Freeze the manuscript and artifact manifest with source, supporting data access, dependency versions, build notes and cited materials. Record unavailable components and the candidate digest. Include the reader entry point and each referenced file or stable access route; mark access conditions and intentionally unavailable materials so an unfamiliar reviewer can follow the intended path.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "freeze"
+    ],
+    "case": "A fictional water-quality manuscript uses a table entry of 7 mg/L in draft R1. Its accepted corrected ledger now specifies 5 mg/L for that same sample, and the dependent chart, abstract and reader copy still show 7. The author updates only the table and uploads a revised source file. Is the candidate ready for review?",
+    "nearest_id": "figure-data-reconciliation",
+    "delta": "The existing figure check compares exported plots with aggregate tables. This workflow prepares a single canonical manuscript and regenerates every dependent reader-facing artifact and claim after an evidence change.",
+    "search_topics": [
+      "manuscript draft",
+      "figures",
+      "artifact manifest",
+      "canonical source",
+      "revision consistency"
+    ],
+    "references": [
+      "https://www.ncbi.nlm.nih.gov/books/NBK547535/",
+      "https://www.gofair.foundation/fair-principles"
+    ]
+  },
+  {
+    "id": "paper-text-review",
+    "title": "Review a manuscript's claims independently",
+    "locale": "en",
+    "department": "research",
+    "sop": "SOP-REVIEW-01",
+    "brief": {
+      "inputs": "Versioned paper draft bundle, permitted source references, claim ledger, review assignment and conflict declaration. For an extended panel, also obtain a bounded round plan and distinct lens assignments from the editor and decision owner.",
+      "deliverable": "Independent text review with exact quotation and locations, issue severity, source evidence, implications, correction and retest. When the extended panel is used, include the four-pass evidence and disagreement records with reviewer and source lineage.",
+      "blocked_if": "The reviewer contributed to the candidate, the reviewed text revision is unknown or a material claim issue is concealed."
+    },
+    "stages": [
+      {
+        "id": "read",
+        "role": "text-referee",
+        "depends_on": [],
+        "instruction": "Read the exact candidate independently before reviewing author explanations or other referee reports. Identify plausible strong reader interpretations, including in the title and abstract. Ask the decision owner to commission the optional extended panel for consequential scope or evidence disputes, a material change in findings, or an expressly requested deeper challenge. Set its round limit and distinct lens assignments before review, following the Academic Paper Lab guide linked as the workflow source. A routine metadata-only edit with a verified narrow diff can use scoped independent review instead.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      },
+      {
+        "id": "check",
+        "role": "text-referee",
+        "depends_on": [
+          "read"
+        ],
+        "instruction": "Test each interpretation against the cited source, context, qualifications, population and units. Consolidate repeated defects into one issue with every affected location. Check whether claimed benefits cover only controlled subcases, the workload actually exercises the target behavior, sources share a producer, null estimates have sufficient precision, withdrawn results remain visible as findings, and measured settings match stated defaults. In the optional panel, first collect supporting and opposing evidence independently for each of the ten lenses, keeping both reports blind to each other until locked. In pass three attack the strongest argument on each side; in pass four record the likely cause of disagreement, evidence needed to decide, and a current qualified judgment for each lens.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      },
+      {
+        "id": "report",
+        "role": "text-referee",
+        "depends_on": [
+          "check"
+        ],
+        "instruction": "Record reviewer independence, candidate digest, quotation, source locator, severity, evidence consequence, smallest adequate change and retest. Route unverified implementation or numerical statements to independent artifact review. Keep unresolved dissent, common-source groups and missing lens evidence explicit; the number of matching verdicts supplies no independent evidence or authority to accept the candidate.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "report"
+    ],
+    "case": "A fictional classroom study uses equal-time copying drills only. Its headline says the new lesson improves all writing skills. Two favorable reports reuse the same teacher's observations. A separate three-student composition exercise shows a small uncertain difference, with an interval wide enough to include important gain and loss; the abstract says the lesson has no effect on composition. The editor requests extended review. What should the referee raise, and what must the panel preserve?",
+    "nearest_id": "newsroom-independent-review",
+    "delta": "The newsroom reviewer checks exact factual copy and translation alignment. This referee tests scientific inference, qualification, citation support and implications independently of the manuscript producer and artifact review.",
+    "search_topics": [
+      "text referee",
+      "peer review",
+      "citation audit",
+      "scope",
+      "review findings",
+      "extended review panel",
+      "contrary evidence"
+    ],
+    "references": [
+      "https://publicationethics.org/sites/default/files/cope-ethical-guidelines-peer-reviewers-v2_0.pdf",
+      "https://www.ncbi.nlm.nih.gov/books/NBK547535/"
+    ]
+  },
+  {
+    "id": "paper-repo-review",
+    "title": "Audit the exact reader-facing research artifact independently",
+    "locale": "en",
+    "department": "research",
+    "sop": "SOP-REVIEW-01",
+    "brief": {
+      "inputs": "Versioned paper draft bundle, artifact manifest, source/data access terms, dependencies, run identifiers and reported result cells.",
+      "deliverable": "Independent repository review listing checked artifacts, pinned reproduction steps, results, missing inputs, discrepancies and access boundaries.",
+      "blocked_if": "The artifact reviewer helped prepare the calculations or candidate, or the evaluated revision cannot be identified."
+    },
+    "stages": [
+      {
+        "id": "bind",
+        "role": "reproduction-auditor",
+        "depends_on": [],
+        "instruction": "Start with the precise reader-facing candidate and manifest in an isolated context without author caches. Confirm paper, code and data revisions, reviewer independence and permitted access. Start at the entry point stated for a reader. Compare the actual rendered text, abstract and figures with the identified canonical source and manifest.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      },
+      {
+        "id": "inspect",
+        "role": "reproduction-auditor",
+        "depends_on": [
+          "bind"
+        ],
+        "instruction": "Resolve required artifact references, dependency pins, declared defaults and calculation steps. With supplied safe inputs and existing execution permission, recompute the reported comparison. Record commands, source keys and tolerances. Follow each required reader path from the candidate rather than a producer's workspace. Distinguish documented or public defaults from the measured revision, settings and workload; verify the actual run record before attributing a result to a default. Group shared upstream observations and producers before asserting independent replication.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      },
+      {
+        "id": "report",
+        "role": "reproduction-auditor",
+        "depends_on": [
+          "inspect"
+        ],
+        "instruction": "Report each reproducible result, divergence, missing artifact, restricted input and environment problem separately. Distinguish a recomputation on existing observations from a fresh study on new data. Do not silently substitute a different version.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "report"
+    ],
+    "case": "A fictional auditor checks a release bundle claiming 18 correct results out of 20. The manuscript and analysis script are present, but the manifest's cited task-results table is absent. The repository contains an illustrative 5-row table. Can the auditor verify the reported count? The executable reader entry point also names a default scoring rule that differs from the rule in the measured run record, and the cited table link fails. Can the auditor attribute the reported count to the default?",
+    "nearest_id": "data-story-reproducibility-pack",
+    "delta": "A data story pack checks whether a draft number can be recomputed from a frozen input. This workflow independently starts from the exact published-candidate repository, verifies availability and environment, and treats missing artifacts as review findings.",
+    "search_topics": [
+      "artifact review",
+      "repository audit",
+      "reproducibility",
+      "data availability",
+      "dependency pins",
+      "reader paths",
+      "measured configuration"
+    ],
+    "references": [
+      "https://www.ncbi.nlm.nih.gov/books/NBK547535/",
+      "https://www.gofair.foundation/fair-principles"
+    ]
+  },
+  {
+    "id": "paper-reconcile",
+    "title": "Resolve text and repository reviews against one candidate",
+    "locale": "en",
+    "department": "research",
+    "sop": "SOP-PAPER-01",
+    "brief": {
+      "inputs": "Paper draft bundle, independent text and repository reviews, accepted evidence and issue register. If the extended panel ran, include its locked lens records, source groups, dissent and round limit.",
+      "deliverable": "Reconciled paper candidate with issue ledger, before/after evidence links, regenerated derivatives, current manifest and recheck outcomes.",
+      "blocked_if": "A material issue is unresolved, or a changed claim or supporting artifact lacks an affected independent recheck."
+    },
+    "stages": [
+      {
+        "id": "map",
+        "role": "study-editor",
+        "depends_on": [],
+        "instruction": "Join the review reports to the exact candidate by stable issue and claim IDs, preserving reviewer and round identity. Verify every material quotation and artifact observation against its source. When a panel ran, preserve every individual lens record while consolidating repeated evidence from the same producer; match criticisms and deciding tests to the affected claims.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      },
+      {
+        "id": "dispose",
+        "role": "study-editor",
+        "depends_on": [
+          "map"
+        ],
+        "instruction": "For each issue, record a correction, evidence-based rebuttal, explicit limitation or open blocker. Record affected claims, calculations, derivatives and review scopes. Keep disagreements visible. Treat a testable contradiction or missing material evidence as a blocker regardless of head count. Record who will carry out the deciding test, the required evidence, and which conclusion it could change.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      },
+      {
+        "id": "recheck",
+        "role": "study-editor",
+        "depends_on": [
+          "dispose"
+        ],
+        "instruction": "Regenerate affected outputs from the revised canonical source, record the diff and new manifest, and obtain affected independent rechecks. Hold unresolved material findings for human disposition. Have the manuscript author make the canonical changes and rebuild affected outputs; the editor verifies every affected occurrence, reader path and changed hash. Obtain fresh independent checks against the new digest, including affected panel lenses when used. Repeat only within the agreed round limit while a deciding test or concrete correction can materially change the result. If a required deciding test is unavailable or material findings remain unresolved at the agreed round limit, hold the candidate and hand the dissent and next deciding test to the human decision owner.",
+        "timeout_seconds": 900,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "recheck"
+    ],
+    "case": "A fictional text reviewer objects to a manuscript's 25% improvement wording as causal. The repository reviewer independently finds that a missing numerator revision changes the relative difference to 20% when the approved input is restored. The author edits the abstract to 20% but the table and conclusion still reflect the old value. What must the editor reconcile? Three further reports endorse the original value using the same obsolete source. Can their agreement close the issue?",
+    "nearest_id": "newsroom-correction-triage",
+    "delta": "A newsroom correction locates stale public copy and tracks the resolution. This workflow reconciles independent scientific text and repository findings on a pre-release candidate, maps changes to the evidence decisions and renews affected peer reviews.",
+    "search_topics": [
+      "review reconciliation",
+      "issue ledger",
+      "revision diff",
+      "independent recheck",
+      "claim changes"
+    ],
+    "references": [
+      "https://publicationethics.org/sites/default/files/cope-ethical-guidelines-peer-reviewers-v2_0.pdf",
+      "https://www.ncbi.nlm.nih.gov/books/NBK547535/"
+    ]
+  },
+  {
+    "id": "paper-human-review",
+    "title": "Record a human decision on the precise paper candidate",
+    "locale": "en",
+    "department": "research",
+    "sop": "SOP-REVIEW-01",
+    "brief": {
+      "inputs": "Reconciled paper, canonical source and reader copy, artifact hashes, review and resolution records, licenses, credit and disclosures.",
+      "deliverable": "Paper release candidate with human decision, exact digest, scope, reviewer and UTC time, plus any pending separate permissions.",
+      "blocked_if": "An explicit current human decision, required material resolution or applicable rights record is missing."
+    },
+    "stages": [
+      {
+        "id": "assemble",
+        "role": "decision-owner",
+        "depends_on": [],
+        "instruction": "Show the identified reader copy, canonical source, figures, references, metadata, disclosures, permitted-use statements and evidence and review manifests together. Highlight changes since the past review. Include the disposition and remaining dissent for all applicable panel lenses; when the extended panel was unnecessary, record why the verified scope permits ordinary review.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      },
+      {
+        "id": "decide",
+        "role": "decision-owner",
+        "depends_on": [
+          "assemble"
+        ],
+        "instruction": "Require the responsible human to examine dispositions and accept, return or hold the exact candidate digest. Record UTC time, scope, dissent, conditions and required outstanding decisions. For a metadata-only change, have an independent reader verify the narrow diff, reader access and absence of changes to claims, evidence, rights or other material content, then record a scoped decision on the new digest. Material objections remain blockers irrespective of panel head count.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "decision-owner",
+        "depends_on": [
+          "decide"
+        ],
+        "instruction": "Hand forward only the candidate explicitly accepted for the stated purpose. Any submission, send or publication is a separate gated action. A material change requires a new candidate digest and renewed affected decisions.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "public-post",
+          "money",
+          "production-change",
+          "legal-commitment"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "handoff"
+    ],
+    "case": "A fictional classroom-trial manuscript R4 had a signed human candidate decision. R5 is rebuilt with a corrected figure and fresh independent reviews; the owner has acknowledged receiving the bundle but has not accepted its new digest. Can R5 be labelled an accepted release candidate? In another paper, accepted candidate S1 is updated to S2 to correct the format of a catalogue display date while preserving the actual date; an independent diff and reader check confirms that claims, evidence, access, credits and rights are unchanged. Must a ten-lens panel run again before the owner decides?",
+    "nearest_id": "newsroom-edition-approval",
+    "delta": "Both decisions bind an exact revision to a handoff. Academic candidate review additionally requires the evidence and independent text/artifact findings to be resolved and a human decision scoped separately from any publication action.",
+    "search_topics": [
+      "human review",
+      "paper candidate",
+      "revision digest",
+      "review resolution",
+      "publication decision"
+    ],
+    "references": [
+      "https://publicationethics.org/sites/default/files/cope-ethical-guidelines-peer-reviewers-v2_0.pdf",
+      "https://www.ncbi.nlm.nih.gov/books/NBK547535/"
+    ]
+  }
+]

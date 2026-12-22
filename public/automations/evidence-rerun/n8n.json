@@ -1,0 +1,118 @@
+{
+  "id": "09d8a2ece0d33625",
+  "name": "Yople | Check paired success counts",
+  "active": false,
+  "nodes": [
+    {
+      "id": "f19be5cc-c3d6-5cce-be69-443adfa570b8",
+      "name": "Run local checks",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "5dac8cc8-2784-5a1f-8f62-1c7322eb7673",
+      "name": "Example cases only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"json\": {\"expected\": 20, \"both\": 10, \"neither\": 4, \"wins\": 4, \"losses\": 2}}, {\"json\": {\"expected\": 21, \"both\": 10, \"neither\": 4, \"wins\": 4, \"losses\": 2}}, {\"json\": {\"expected\": 19, \"both\": 10, \"neither\": 4, \"wins\": 4, \"losses\": 2}}];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "8297bda0-36e8-5580-9c74-7d15fddc2409",
+      "name": "Receive a record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "id": "c7a34857-b943-507e-a8a0-a4037f368c32",
+      "name": "Prepare decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function screen(x) {\n  const names = [\"expected\", \"both\", \"neither\", \"wins\", \"losses\"];\n  if (!x || typeof x !== \"object\" || Array.isArray(x) ||\n      Object.keys(x).length !== names.length ||\n      !names.every(name => Object.hasOwn(x, name) && Number.isSafeInteger(x[name]) &&\n        x[name] >= 0 && x[name] <= 1000000)) {\n    throw new Error(\"Invalid field\");\n  }\n  const observed = x.both + x.neither + x.wins + x.losses;\n  if (x.expected === 0 || observed > x.expected) throw new Error(\"Invalid field\");\n  const missing = x.expected - observed;\n  return {\n    route: missing ? \"hold\" : \"review\",\n    details: {\n      observed,\n      missing,\n      baseline: x.both + x.losses,\n      candidate: x.both + x.wins,\n      deltaPP: missing ? null : 100 * (x.wins - x.losses) / x.expected\n    }\n  };\n}\nreturn $input.all().map((item,i)=>{\n try {\n const r=screen(item.json);\n if(!r||!['review','hold'].includes(r.route)||!r.details||typeof r.details!=='object')throw Error('Invalid output');\n return {json:{task:\"evidence-rerun\",route:r.route,details:r.details,approved:false},pairedItem:{item:i}};\n }catch(e){return {json:{task:\"evidence-rerun\",route:'hold',error:'Input rejected. Check the field contract before retrying.',approved:false},pairedItem:{item:i}};}\n});"
+      },
+      "position": [
+        520,
+        110
+      ]
+    },
+    {
+      "id": "eab0ee5d-5620-5304-8fcb-3f4fccdf6bed",
+      "name": "Review guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Check paired success counts\n\nSupply expected, both, neither, wins and losses as integer counts from 0 to 1,000,000. Expected is the positive number of planned pairs. Both counts pairs successful in both conditions, neither counts pairs successful in neither, wins counts candidate-only successes, and losses counts baseline-only successes. The four categories are disjoint.\n\nObserved and missing pairs, baseline and candidate successes among observed pairs, and net percentage-point change for a complete panel. A panel with missing pairs holds with a null change. A complete panel still needs independent review.\n\nAn independent reviewer verifies unit identities, scoring, scope and exclusions manually. Use fictional counts only in adapters. Any release requires separate human authorization.\n\nManual run uses synthetic review, hold and invalid inputs. Keep the workflow inactive.",
+        "height": 470,
+        "width": 720
+      },
+      "position": [
+        -20,
+        -440
+      ]
+    }
+  ],
+  "connections": {
+    "Run local checks": {
+      "main": [
+        [
+          {
+            "node": "Example cases only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example cases only": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive a record": {
+      "main": [
+        [
+          {
+            "node": "Prepare decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "c792492f-7e31-59ea-b3aa-155a9670e3bd",
+  "tags": []
+}

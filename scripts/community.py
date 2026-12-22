@@ -23,6 +23,15 @@ def stage_newsroom(root, source):
     stage_package(root, package, "newsroom")
 
 
+def stage_academic(root, source):
+    package = library.read(source / "records.json")
+    library.require(set(package) == {"version", "roles", "sops", "companies", "enterprises"}
+                    and package["version"] == 1, "Invalid academic package")
+    for group, count in (("roles", 7), ("sops", 4), ("companies", 3), ("enterprises", 1)):
+        library.require(len(package[group]) == count, f"Incomplete academic {group}")
+    stage_package(root, package, "academic")
+
+
 def stage_package(root, package, collection):
     index = library.read(root / "index.json")
     roles = {r["id"] for r in index["roles"]}

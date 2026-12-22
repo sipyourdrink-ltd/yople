@@ -3526,6 +3526,32 @@
       ],
       "acceptance": "Each elapsed slot has one disposition and no event counts twice. Empty slots remain proposals until a person confirms the gap.",
       "occupation": "Edition producer"
+    },
+    "evidence-rerun": {
+      "id": "evidence-rerun",
+      "job": "Recompute reported numbers",
+      "step": 6,
+      "name": "Check paired success counts",
+      "when": "After pairing frozen units for one planned contrast.",
+      "input": "Supply expected, both, neither, wins and losses as integer counts from 0 to 1,000,000. Expected is the positive number of planned pairs. Both counts pairs successful in both conditions, neither counts pairs successful in neither, wins counts candidate-only successes, and losses counts baseline-only successes. The four categories are disjoint.",
+      "output": "Observed and missing pairs, baseline and candidate successes among observed pairs, and net percentage-point change for a complete panel. A panel with missing pairs holds with a null change. A complete panel still needs independent review.",
+      "gate": "An independent reviewer verifies unit identities, scoring, scope and exclusions manually. Use fictional counts only in adapters. Any release requires separate human authorization.",
+      "instruction": "Recompute the paired success counts, missing pairs and net percentage-point change for a complete planned comparison.",
+      "steps": [
+        "Identify the frozen input manifest and the exact comparison and analysis plan to reproduce.",
+        "Confirm that every expected unit has one stable item identifier and a stated eligibility decision.",
+        "Join observations across conditions using frozen item identifiers. Report duplicate and unmatched keys as exceptions.",
+        "Check identical eligible populations, shared conditions, scoring rules and retry policy against the plan.",
+        "Construct the paired success table with expected, both, neither, candidate-only wins and baseline-only losses as separate counts.",
+        "Recompute the paired success counts, missing pairs and net percentage-point change for a complete planned comparison.",
+        "Recompute other raw numerators and denominators and the prespecified uncertainty measures from the pinned inputs.",
+        "Check measurement units, difference direction, denominators and displayed rounding against the stated analysis plan.",
+        "Compare each recomputed value with the exact reported table cell or sentence. Record unsupported or absent estimates.",
+        "Attach the exact formula, implementation revision, input locators and exception list to the results.",
+        "Have an independent reviewer trace results to the complete paired observations and verify the stated environment before use."
+      ],
+      "acceptance": "The four disjoint paired outcome counts reconcile to the frozen unit registry. Verify the comparison, denominators and result before any claim uses it.",
+      "occupation": "Reproduction auditor"
     }
   },
   "links": {
@@ -4518,6 +4544,11 @@
       "id": "newsroom-slot-recovery",
       "scope": "DIRECT",
       "reason": "Distinguish slots with no recorded attempt from partial deliveries and confirmed pairs."
+    },
+    "evidence-rerun": {
+      "id": "evidence-rerun",
+      "scope": "DIRECT",
+      "reason": "Reconcile the paired table and its denominator before reporting an effect."
     }
   }
 }

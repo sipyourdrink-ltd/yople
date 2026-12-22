@@ -4250,5 +4250,65 @@
   "newsroom-incident-handoff": {
     "id": "newsroom-correction-triage",
     "step": 11
+  },
+  "research-scope": {
+    "id": "research-scope",
+    "step": 6
+  },
+  "research-prior-art": {
+    "id": "research-prior-art",
+    "step": 6
+  },
+  "research-rights": {
+    "id": "research-rights",
+    "step": 5
+  },
+  "research-protocol": {
+    "id": "research-protocol",
+    "step": 8
+  },
+  "research-design-review": {
+    "id": "research-design-review",
+    "step": 7
+  },
+  "evidence-freeze": {
+    "id": "evidence-freeze",
+    "step": 5
+  },
+  "evidence-rerun": {
+    "id": "evidence-rerun",
+    "step": 6
+  },
+  "evidence-reconcile": {
+    "id": "evidence-reconcile",
+    "step": 5
+  },
+  "evidence-review": {
+    "id": "evidence-review",
+    "step": 7
+  },
+  "paper-claims": {
+    "id": "paper-claims",
+    "step": 5
+  },
+  "paper-draft": {
+    "id": "paper-draft",
+    "step": 7
+  },
+  "paper-text-review": {
+    "id": "paper-text-review",
+    "step": 6
+  },
+  "paper-repo-review": {
+    "id": "paper-repo-review",
+    "step": 6
+  },
+  "paper-reconcile": {
+    "id": "paper-reconcile",
+    "step": 6
+  },
+  "paper-human-review": {
+    "id": "paper-human-review",
+    "step": 7
   }
 }
