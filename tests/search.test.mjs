@@ -137,7 +137,7 @@ for (const mode of ["--origin", "frozen"]) {
     const bytes = execFileSync(process.execPath, ["edge/bundle.mjs", ...(mode === "frozen" ? [] : [mode])],
       {maxBuffer:2 ** 21, stdio:["ignore","pipe","pipe"]});
     assert(bytes.length < 2 ** 21);
-    assert(gzipSync(bytes).length < 1200000);
+    assert(gzipSync(bytes).length < 1800000);
     const server = (await import("data:text/javascript;base64," + bytes.toString("base64"))).default;
     const requests = [];
     const origin = "https://sipyourdrink-ltd.github.io/yople/";

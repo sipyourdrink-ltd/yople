@@ -21,7 +21,13 @@ test("The English catalog keeps instructions, questions, answers and titles in E
     // Search vocabulary can include multilingual aliases. Check the prose seen by readers.
     const prose = [card.scenarios.map(x => x.title), card.brief, card.stages.map(x => x.instruction),
       card.case, card.delta, answer.check, answer.gap];
-    assert.doesNotMatch(JSON.stringify(prose), /[\p{Script=Cyrillic}\p{Script=Han}]{2,}/u, card.id);
+    // These are sample input and expected output for the numbering and ruby exercises.
+    const literals = {
+      "cldr-numbering-system-model-transfer": ["十二", "一二"],
+      "ruby-group-annotation-transfer": ["明日"],
+    };
+    const english = (literals[card.id] ?? []).reduce((text, token) => text.replaceAll(token, ""), JSON.stringify(prose));
+    assert.doesNotMatch(english, /[\p{Script=Cyrillic}\p{Script=Han}]{2,}/u, card.id);
   }
 });
 

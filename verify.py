@@ -42,7 +42,7 @@ def verify():
             if group == "workflows":
                 ensure(record["id"] == row["id"], "Workflow ID mismatch")
                 cards[row["id"]] = record
-    ensure(len(found) == 3713 and len(cards) == 1795, "Wrong snapshot size")
+    ensure(len(found) == 5155 and len(cards) == 2516, "Wrong snapshot size")
     library = read("library.json")
     records = library["records"]
     encoded = json.dumps(records, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
@@ -92,7 +92,11 @@ async def client_test(cards):
             newsroom = read("newsroom/stdio.json")[pilot]
             academic = read("academic/stdio.json")[pilot]
             prior_verification = read("verification/stdio.json")[pilot]
-            ranking = read("inspection/stdio.json")[pilot]
+            prior_inspection = read("inspection/stdio.json")[pilot]
+            ranking = read("methods/stdio.json")[pilot]
+            ensure(len(prior_inspection) == len(ranking) and all(
+                x["id"] not in old or x["id"] in new
+                for x, old, new in zip(rows, prior_inspection, ranking)), "Lost inspection hit")
             ensure(len(prior_verification) == len(ranking) and all(
                 x["id"] not in old or x["id"] in new
                 for x, old, new in zip(rows, prior_verification, ranking)), "Lost verification hit")

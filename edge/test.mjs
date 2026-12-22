@@ -165,7 +165,7 @@ async function bundle(read) {
   const encoded = pack(JSON.stringify({ entries, digests, records:refs, snapshot, assets, context }));
   const source = mirror(encoded);
   assert(Buffer.byteLength(source) < 2 ** 21, "Review mirror source size");
-  assert(gzipSync(source).length < 1200000, "Review compressed mirror size");
+  assert(gzipSync(source).length < 1800000, "Review compressed mirror size");
   const restored = restoreSnapshot(JSON.parse(await unpack(encoded)));
   assert.equal(JSON.stringify(restored), json, "Frozen snapshot must round-trip byte for byte");
   return { source, workflows, records };
