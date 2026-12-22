@@ -196,12 +196,15 @@ def adapters(key, task, kernel, cases):
     }
 
 def bundle(short, guide, task):
-    key = guide["id"]
     kernel = "function screen(x) {\n" + COMMON.strip() + "\n" + CHECKS[short].strip() + "\n}"
-    cases = examples()[short]
+    return bundle_with_inputs(guide, task, kernel, examples()[short], expected()[short])
+
+
+def bundle_with_inputs(guide, task, kernel, cases, expected_details):
+    key = guide["id"]
     files = adapters(key, task, kernel, cases)
     results = [dict(task=key, route=route, details=detail, approved=False)
-               for route, detail in zip(("review", "hold"), expected()[short], strict=True)]
+               for route, detail in zip(("review", "hold"), expected_details, strict=True)]
     results.append(dict(task=key, route="hold", approved=False,
                         error="Input rejected. Check the field contract before retrying."))
     brief = [f"# {guide['title']}", guide["trigger"], guide["deliverable"],
@@ -240,22 +243,26 @@ def bundle(short, guide, task):
     return files
 
 
+def write_bundle(destination, key, files, date):
+    folder = destination / key
+    folder.mkdir(parents=True, exist_ok=True)
+    for name in ("n8n.json", "zapier.json", f"yople-{key}.recipe.json"):
+        (folder / name).write_bytes(files[name])
+    with ZipFile(destination / (key + ".zip"), "w") as archive:
+        for name, body in sorted(files.items()):
+            info = ZipInfo(name, (*date, 0, 0, 0))
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            archive.writestr(info, body, compress_type=ZIP_DEFLATED, compresslevel=9)
+
+
 def build(destination):
     tasks = json.loads((ROOT / "src/lib/automations.json").read_bytes())["items"]
     guides = {row["id"]: row for row in json.loads((ROOT / "src/lib/procedures.json").read_bytes())}
     for short in CHECKS:
         key = "newsroom-" + short
         files = bundle(short, guides[key], tasks[key])
-        folder = destination / key
-        folder.mkdir(parents=True, exist_ok=True)
-        for name in ("n8n.json", "zapier.json", f"yople-{key}.recipe.json"):
-            (folder / name).write_bytes(files[name])
-        with ZipFile(destination / (key + ".zip"), "w") as archive:
-            for name, body in sorted(files.items()):
-                info = ZipInfo(name, (2026, 12, 18, 0, 0, 0))
-                info.create_system = 3
-                info.external_attr = 0o100644 << 16
-                archive.writestr(info, body, compress_type=ZIP_DEFLATED, compresslevel=9)
+        write_bundle(destination, key, files, (2026, 12, 18))
 
 
 if __name__ == "__main__":

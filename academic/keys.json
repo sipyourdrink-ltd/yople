@@ -1,0 +1,62 @@
+{
+  "research-scope": {
+    "check": "Use one question as the comparison unit and compare assisted search with ordinary search on the same eligible catalogue questions and time limit. A gain below 5 percentage points fails the stated adoption criterion. Record the earlier trial as a lead, possible scoring or catalogue differences as rival explanations, and unresolved indexing rights as a hold on study use.",
+    "gap": "A decision threshold and a literature lead establish neither an observed improvement nor authority to use the collection. Define the uncertainty and scoring rule in the protocol."
+  },
+  "research-prior-art": {
+    "check": "Treat the first two reports as one study and the independent replication as a second. Preserve the null result and identify the tested overlap. Keep the fourth as an unresolved lead rather than evidence of a comparable gain. Qualify novelty to the actual remaining testable distinction.",
+    "gap": "The supplied search may miss other studies, and a null finding alone neither disproves every possible benefit nor determines whether two differently reported outcomes are comparable."
+  },
+  "research-rights": {
+    "check": "Hold the affected comparison. Record local indexing as permitted by the supplied terms, extract redistribution as excluded, chapter 12 as a coverage gap and the excluded-volume result as an isolation failure. Require a corrected, permitted extraction and clean controls before admitting the version.",
+    "gap": "Spot checks do not establish exhaustive coverage. An extraction fix cannot extend the supplied terms or itself authorize redistribution."
+  },
+  "research-protocol": {
+    "check": "Register 12 question IDs and 48 expected condition-by-question cells while keeping the inference unit at the matched question level. Choose the primary contrast before trial outcomes, and freeze rubrics, shared caps, randomization or ordering, isolation, missing-pair rules and stopping criteria. Treat a later best-arm comparison as exploratory.",
+    "gap": "A complete 48-cell plan does not establish 48 independent units, sufficient statistical power, actual coverage or authorization to collect data."
+  },
+  "research-design-review": {
+    "check": "Hold M2. Ask the independent human reviewer to assess the changed scoring rule and record an explicit disposition for M2's digest. A receipt and approval of M1 provide no accepted decision on M2. A protocol acceptance is limited to the review scope.",
+    "gap": "Even a fully accepted protocol and documented rights provide no authorization to collect observations, spend resources or submit a registry record."
+  },
+  "evidence-freeze": {
+    "check": "Hash each supplied original and identify the four expected keys P1-A, P1-B, P2-A and P2-B. Preserve the extra retry as an additional located row and apply only the predeclared retry rule to eligibility; hold P2-B if that rule is unavailable. Keep the averages and analysis code in a separate derived or supporting inventory and retain the environment record.",
+    "gap": "Matching digests prove the identity of archived material. The curator must separately check whether the recorded measurements are valid and whether a reviewer is permitted to obtain them."
+  },
+  "evidence-rerun": {
+    "check": "For L1 the observed paired difference B minus A is 2 points. L2 contributes no paired difference. Hold the planned two-pair estimate and show the single observed pair and missing L2-B key in the exception table. Do not calculate a two-pair mean or treat the missing score as zero.",
+    "gap": "A one-pair example cannot establish the planned population contrast or its uncertainty. Missingness may be related to the condition."
+  },
+  "evidence-reconcile": {
+    "check": "Report the observed processing-time difference with order and cache state if the records support it. A pipeline effect cannot be separated from the warmed-cache effect. Mark both the intended contrast and affected rows; propose matched isolated cache conditions with randomized or counterbalanced order for a future authorized run.",
+    "gap": "The existing measurements cannot estimate how much of the difference is explained by the cache, and the proposed follow-up has not been executed."
+  },
+  "evidence-review": {
+    "check": "An independent human may accept the bounded observed score description with the group, matched count and timing difference prominent, if the assessment and source records support it. Hold the causal claim that the worksheet caused the gain. Bind any accepted description to the exact assessment and evidence digest.",
+    "gap": "A scoped evidence decision does not settle the timing confound, establish a causal effect, approve a manuscript or authorize publication."
+  },
+  "paper-claims": {
+    "check": "The relative decrease in the observed mean is (10 - 8) / 10 = 20%, or 2 minutes. Use wording limited to the recorded baseline and pilot journeys, with counts and conditions from the accepted assessment and the time-of-day difference. Remove the causal and all-traveller claims.",
+    "gap": "The observed means do not identify the pilot's causal effect or demonstrate the same percentage for other journeys."
+  },
+  "paper-draft": {
+    "check": "Return the bundle for regeneration of the figure, caption, abstract, text mirror, compiled reading copy and affected metadata or claims from the corrected source. Recheck each dependent calculation and qualification against the new ledger and produce a manifest for the exact rebuilt candidate.",
+    "gap": "Matching the corrected numeric value across derivatives establishes consistency. It does not verify the original measurement or substitute for independent review."
+  },
+  "paper-text-review": {
+    "check": "Record the unsupported causal inference as one material issue with both locations, exact quotations and the unequal-time limitation as evidence. Request bounded descriptive wording in every affected occurrence and a new reading of the changed candidate.",
+    "gap": "A manuscript passage cannot confirm teaching-time records or the code's calculation. Those factual checks remain separate from the text verdict."
+  },
+  "paper-repo-review": {
+    "check": "Record the absent task-results table by its manifest identifier and mark 18/20 unreproduced from the release. The illustrative 5-row table has a different identity and cannot support the result. Request a permitted equivalent input or narrower manuscript and artifact status wording, then recheck.",
+    "gap": "A missing artifact establishes an audit gap. It does not determine whether 18/20 was measured accurately or whether the underlying scientific result replicates on new data."
+  },
+  "paper-reconcile": {
+    "check": "Retain both issue IDs. Correct dependent tables, captions and text to the supported 20% descriptive contrast with its baseline and limitation if accepted evidence permits that use. If the restored input changes the evidence decision, renew it first. Record before/after locators and have the affected numerical and text checks repeated on the resulting digest before human review.",
+    "gap": "Agreement between the two initial verdicts would not resolve the underlying source and wording issues. Any still unsupported numerical or causal claim remains blocked."
+  },
+  "paper-human-review": {
+    "check": "Keep R5 awaiting a human decision. The owner must explicitly accept the R5 manifest digest for its stated purpose after checking the figure revision and resolution records. Preserve R4's decision in the revision history. Candidate acceptance and any actual external submission are distinct.",
+    "gap": "Neither receipt of R5 nor acceptance of R4 authorizes R5's external release. Even a new candidate decision would not itself authorize submission or publication."
+  }
+}

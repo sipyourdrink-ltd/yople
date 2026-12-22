@@ -52,10 +52,10 @@ test('Procedure links resolve to an explicit step and every procedure calculatio
   const assignments = read(new URL('../src/lib/procedure-links.json',import.meta.url));
   const ids = new Set(read(new URL('../dist/index.json',import.meta.url)).workflows.map(row => row.id));
   const catalog = new Map(guides.map(g => [g.id,g]));
-  assert.equal(guides.length,393);
+  assert.equal(guides.length,408);
   assert.equal(catalog.size,guides.length);
-  assert.equal(Object.keys(assignments).length,1063);
-  assert.equal(Object.keys(items).length,168);
+  assert.equal(Object.keys(assignments).length,1078);
+  assert.equal(Object.keys(items).length,169);
   for (const g of guides) {
     assert.match(g.id,/^[a-z0-9-]+$/);
     assert.ok(g.role && g.deliverable && g.human_gate && g.acceptance && g.challenge);
@@ -92,8 +92,7 @@ test('Every newsroom assignment leads to its guide and the calculators point at 
   assert.equal(seen.size, 8);
 });
 
-function newsroomCheck(key) {
-  const id = 'newsroom-' + key;
+function calculationCheck(id) {
   const flow = read(new URL(id + '/n8n.json', root));
   const code = name => flow.nodes.find(node => node.name === name).parameters.jsCode;
   const evaluate = (source, values = {}) => runInNewContext('(function(){' + source + '})()', values,
@@ -110,7 +109,7 @@ function newsroomCheck(key) {
 }
 
 test('The newsroom budget keeps open reservations, checks the boundary and rejects unsafe totals', () => {
-  const {run, sample} = newsroomCheck('spend-reserve');
+  const {run, sample} = calculationCheck('newsroom-spend-reserve');
   const pending = {id:'review-3', amountMicro:25000, status:'pending'};
   const open = run({...sample,ledger:[...sample.ledger,pending]});
   assert.equal(open.route, 'hold');
@@ -123,7 +122,7 @@ test('The newsroom budget keeps open reservations, checks the boundary and rejec
 });
 
 test('A stale review holds the pair even if the claim sets match', () => {
-  const {run, sample} = newsroomCheck('bilingual-review');
+  const {run, sample} = calculationCheck('newsroom-bilingual-review');
   const stale = run({...sample,ru:{...sample.ru,checkedRevision:'ru-3'}});
   assert.equal(stale.route,'hold');
   assert.equal(stale.details.ru.stale,true);
@@ -131,7 +130,7 @@ test('A stale review holds the pair even if the claim sets match', () => {
 });
 
 test('A partial delivery is never an empty slot, and a repeated event cannot fill two slots', () => {
-  const {run, sample} = newsroomCheck('slot-recovery');
+  const {run, sample} = calculationCheck('newsroom-slot-recovery');
   const [first] = sample.deliveries;
   const slot = sample.dueSlots[1];
   assert.deepEqual(run(sample).details.gaps,[slot]);
@@ -142,5 +141,52 @@ test('A partial delivery is never an empty slot, and a repeated event cannot fil
   assert.deepEqual(issue.details.unresolved,[slot]);
   for (const asOf of ['2026-02-31T09:00Z','2026-03-12T08:44Z']) {
     assert.equal(run({...sample,asOf}).route,'hold');
+  }
+});
+
+const academicIds = [
+  'research-scope', 'research-prior-art', 'research-rights', 'research-protocol',
+  'research-design-review', 'evidence-freeze', 'evidence-rerun', 'evidence-reconcile',
+  'evidence-review', 'paper-claims', 'paper-draft', 'paper-text-review',
+  'paper-repo-review', 'paper-reconcile', 'paper-human-review'
+];
+
+test('The academic guides link to their own supervised procedure and the public field guide', () => {
+  const assignments = read(new URL('../src/lib/procedure-links.json',import.meta.url));
+  const guides = read(new URL('../src/lib/procedures.json',import.meta.url));
+  const source = 'https://github.com/sipyourdrink-ltd/yople/blob/main/docs/academic.md';
+  for (const id of academicIds) {
+    const guide = guides.find(g => g.id === id);
+    const link = assignments[id];
+    assert.equal(link.id,id);
+    assert.ok(guide.steps[link.step-1]);
+    assert.ok(guide.human_gate);
+    assert.ok(guide.sources.length && guide.sources.every(s => s.url === source));
+    assert.equal(guide.tool,id === 'evidence-rerun');
+    assert.equal(Object.hasOwn(links,id),id === 'evidence-rerun');
+  }
+  assert.equal(links['evidence-rerun'].scope,'DIRECT');
+  assert.equal(assignments['evidence-rerun'].step,items['evidence-rerun'].step);
+});
+
+test('The paired calculation holds missing units, rejects impossible counts, and preserves direction', () => {
+  const {run, sample} = calculationCheck('evidence-rerun');
+  assert.deepEqual(run(sample).details,{observed:20,missing:0,baseline:12,candidate:14,deltaPP:10});
+  const missing = run({...sample,expected:21});
+  assert.equal(missing.route,'hold');
+  assert.deepEqual(missing.details,{observed:20,missing:1,baseline:12,candidate:14,deltaPP:null});
+  assert.equal(run({...sample,wins:2,losses:4}).details.deltaPP,-10);
+  const zero = {expected:20,both:0,neither:0,wins:0,losses:0};
+  assert.deepEqual(run(zero).details,{observed:0,missing:20,baseline:0,candidate:0,deltaPP:null});
+  assert.equal(run({...zero,expected:1000000,wins:1000000}).details.deltaPP,100);
+  assert.equal(run({...zero,expected:1,losses:1}).details.deltaPP,-100);
+  assert.equal(run({...zero,neither:20}).details.deltaPP,0);
+  for (const invalid of [null,[],{...sample,expected:19},{...zero,expected:0},
+    {...sample,wins:'4'},{...sample,wins:4.5},{...sample,wins:-1},
+    {...sample,expected:1000001},{...sample,extra:0},{expected:20}]) {
+    const result = run(invalid);
+    assert.equal(result.route,'hold');
+    assert.ok(result.error);
+    assert.equal(result.details,undefined);
   }
 });

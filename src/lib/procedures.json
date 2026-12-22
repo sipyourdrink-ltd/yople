@@ -16303,5 +16303,472 @@
       }
     ],
     "tool": false
+  },
+  {
+    "id": "research-scope",
+    "title": "Frame a falsifiable research question",
+    "role": "Study editor",
+    "trigger": "Available inputs — research-brief",
+    "deliverable": "question-and-sources",
+    "assistant_scope": "Prepare a local draft and record exceptions.",
+    "human_gate": "A qualified reviewer accepts the evidence before it is used at a decision gate.",
+    "steps": [
+      "Extract the practical decision that the study could inform and identify its intended decision owner.",
+      "Describe the eligible population, setting and unit of comparison in a short scope note.",
+      "Identify which inputs are observed, planned or still unknown. Attach a source locator to observations.",
+      "Name the current baseline and describe one credible rival explanation for the proposed benefit.",
+      "Select one measurable outcome and state which direction of change would matter.",
+      "Write one falsifiable question that identifies the population, comparator, outcome and conditions.",
+      "Specify an observable result that would overturn the anticipated benefit.",
+      "List the closest source leads for the literature reviewer. Flag inaccessible or uncertain references.",
+      "Record the access boundary and list activities or populations outside the proposed scope.",
+      "Collect unresolved feasibility, access and measurement questions for the appropriate reviewers.",
+      "Hand the literature and rights reviewers a one-page brief. Record the accepted revision and requested changes."
+    ],
+    "acceptance": "The brief states the unit, comparator, proposed primary outcome, failure condition, source leads and explicit exclusions.",
+    "challenge": "Fictional exercise. A library team asks whether assisted search improves answers and finds one earlier trial and an unclear corpus license.",
+    "sources": [
+      {
+        "label": "Yople · Academic Paper Lab field guide",
+        "url": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/academic.md"
+      }
+    ],
+    "tool": false
+  },
+  {
+    "id": "research-prior-art",
+    "title": "Find the nearest contrary evidence",
+    "role": "Study editor",
+    "trigger": "Available inputs — question-and-sources",
+    "deliverable": "prior-art-matrix",
+    "assistant_scope": "Prepare a local draft and record exceptions.",
+    "human_gate": "A qualified reviewer accepts the evidence before it is used at a decision gate.",
+    "steps": [
+      "Copy the frozen question, primary outcome and proposed comparator into the literature search note.",
+      "List the closest known baseline and terms for searching by task, method and measured outcome.",
+      "Write queries that could disprove the claimed novelty or reveal contrary findings.",
+      "Record search locations, queries, language coverage, cutoff and any unavailable index.",
+      "Check candidate titles, authors, dates, identifiers and primary text against their source records.",
+      "Group preprints, published papers, supplementary records and errata by underlying study or dataset.",
+      "Preserve material changes in methods, data or results between versions of the same study.",
+      "Extract each distinct comparison, sample, unit, outcome and result with a precise locator.",
+      "Record adverse results, failed replications and limitations alongside supportive evidence.",
+      "Mark unresolved access and any claim that depends on inaccessible text. Record the remaining search boundary.",
+      "Explain how the proposed study overlaps with each closest comparison and what it could still test.",
+      "Ask a reviewer to check the primary locators and decisions before accepting the matrix."
+    ],
+    "acceptance": "Each distinct study has a primary locator, tested comparison, limits and a decision on overlap.",
+    "challenge": "Fictional exercise. A preprint and a conference paper have the same test IDs. A later replication reports no improvement.",
+    "sources": [
+      {
+        "label": "Yople · Academic Paper Lab field guide",
+        "url": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/academic.md"
+      }
+    ],
+    "tool": false
+  },
+  {
+    "id": "research-rights",
+    "title": "Separate source access from permitted use",
+    "role": "Evidence curator",
+    "trigger": "Available inputs — question-and-sources",
+    "deliverable": "rights-and-coverage",
+    "assistant_scope": "Prepare a local draft and record exceptions.",
+    "human_gate": "A qualified reviewer accepts the evidence before it is used at a decision gate.",
+    "steps": [
+      "List candidate inputs and approved purposes from the research scope note.",
+      "Identify the exact edition, stable identifier, provenance and digest for each input where available.",
+      "Locate the permission, agreement or policy relevant to each particular input and preserve its revision.",
+      "List proposed reading, extraction, indexing, disclosure, quotation and redistribution uses separately.",
+      "Record the evidence and allowed, unresolved or excluded decision for each input and proposed use.",
+      "Hold any operation for which permission is unresolved. Escalate ambiguities to a qualified rights reviewer.",
+      "On authorized fixtures, select anchors near the beginning, middle and end of the relevant source material.",
+      "Compare extracted text spans and displayed locators with the original anchors. Record missing or mismatched text.",
+      "Use safe control fixtures to test out-of-scope lookup behavior and access boundaries.",
+      "Stop the check on contamination or an unexpected sensitive match. Retain the issue for the reviewer.",
+      "Assemble the eligible list, exclusions, coverage checks and references to the decisions. Request acceptance of the exact revision."
+    ],
+    "acceptance": "Each candidate input has a per-use decision and a coverage check or is explicitly excluded.",
+    "challenge": "Fictional exercise. A licensed handbook has a searchable title page but the relevant last chapter has no indexed text.",
+    "sources": [
+      {
+        "label": "Yople · Academic Paper Lab field guide",
+        "url": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/academic.md"
+      }
+    ],
+    "tool": false
+  },
+  {
+    "id": "research-protocol",
+    "title": "Design the matched protocol",
+    "role": "Methods lead",
+    "trigger": "Available inputs — question-and-sources, prior-art-matrix, rights-and-coverage",
+    "deliverable": "draft-study-protocol",
+    "assistant_scope": "Prepare a local draft and record exceptions.",
+    "human_gate": "A qualified reviewer accepts the evidence before it is used at a decision gate.",
+    "steps": [
+      "Carry forward the reviewed question, prior-art matrix and per-use rights and coverage decisions.",
+      "Define the unit of inference, target population, eligibility rules and unique item identifiers.",
+      "Freeze the item set, sampling strata, scoring rubrics, answer keys and negative controls.",
+      "Define each comparison arm, shared resource cap, environment and component versions.",
+      "Describe intentional differences between arms and list the conditions expected to stay shared.",
+      "Specify run order randomization, isolation, repetitions and retry handling before trial activity.",
+      "Plan blind scoring, conflicts of interest and adjudication. Record who may see which observations.",
+      "Name one primary contrast, its analysis method, uncertainty reporting and treatment of missing or failed pairs.",
+      "Prespecify decision thresholds and stopping rules. Agree which additional analyses are exploratory.",
+      "Record proposed resources, access constraints and pending decisions in the draft.",
+      "Version the analysis plan and protocol and compute their digests before collecting observations.",
+      "Refer subsequent changes to the reviewer as dated amendments. Mark affected analyses as exploratory where required."
+    ],
+    "acceptance": "Conditions share a task set and a frozen analysis plan.",
+    "challenge": "Fictional exercise. A library team proposes twelve identical questions across four search conditions before running any trials.",
+    "sources": [
+      {
+        "label": "Yople · Academic Paper Lab field guide",
+        "url": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/academic.md"
+      }
+    ],
+    "tool": false
+  },
+  {
+    "id": "research-design-review",
+    "title": "Review the study protocol",
+    "role": "Human decision owner",
+    "trigger": "Available inputs — draft-study-protocol",
+    "deliverable": "reviewed-study-protocol",
+    "assistant_scope": "Prepare the decision packet only.",
+    "human_gate": "A human must decide and identify the exact revision.",
+    "steps": [
+      "Identify the exact revision and digests of the protocol and analysis plan being considered.",
+      "Assemble the research question, proposed primary outcome and criterion that would falsify the benefit.",
+      "Attach the prior-art findings and the documented source access and coverage decisions.",
+      "Compare comparison-arm definitions, item registry, scoring rules, resource proposal and isolation plan for consistency.",
+      "List open feasibility, access, scoring, safety and conflict questions for the human reviewer.",
+      "Present the intended decision and the evidence references in a review packet.",
+      "Have the human reviewer resolve ambiguous uses or scoring decisions and record their objections and dispositions.",
+      "Record the decision, reviewer identity, UTC instant, accepted scope and exact approved revision digest.",
+      "If changes are required, hold the draft and identify the affected protocol sections.",
+      "Hand forward the exact digest only after explicit human acceptance and check every dependent approval for validity.",
+      "Keep any authorization to conduct the actual study as a separate decision."
+    ],
+    "acceptance": "Human decision and any required revisions are recorded. Only an explicit acceptance of the exact digest can be handed forward.",
+    "challenge": "Fictional exercise. A museum methods reviewer receives a protocol with a prespecified failure criterion and confirmed rights.",
+    "sources": [
+      {
+        "label": "Yople · Academic Paper Lab field guide",
+        "url": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/academic.md"
+      }
+    ],
+    "tool": false
+  },
+  {
+    "id": "evidence-freeze",
+    "title": "Freeze the observations",
+    "role": "Evidence curator",
+    "trigger": "Available inputs — reviewed-study-protocol, observation-package",
+    "deliverable": "frozen-observations",
+    "assistant_scope": "Prepare a local draft and record exceptions.",
+    "human_gate": "A qualified reviewer accepts the evidence before it is used at a decision gate.",
+    "steps": [
+      "Identify the reviewed protocol, expected item registry and comparison-arm definitions.",
+      "Inventory original observations, plans, configuration, executable code and derived outputs as distinct record types.",
+      "Preserve each observation in its original representation with an immutable digest and source locator.",
+      "Record each run environment, component version, UTC interval and seed or repetition where relevant.",
+      "Compare expected item and condition keys with the observed keys from each run.",
+      "Record missing keys, duplicate rows, errors, retries and exclusions in an exception table.",
+      "Link each eligible observation to its run and original locator. Preserve conflicting rows for review.",
+      "Reconcile any recorded configuration or environment changes with the relevant run identifiers.",
+      "Document whether another authorized reader can access each input and whether it is restricted.",
+      "Bind the manifest to the original digests and exception table. Check that later derivatives identify their inputs.",
+      "Have a reviewer verify the manifest against representative original observations and accept the frozen revision."
+    ],
+    "acceptance": "A manifest identifies every original and its provenance.",
+    "challenge": "Fictional exercise. A health research group receives two paired observations and code with an environment manifest.",
+    "sources": [
+      {
+        "label": "Yople · Academic Paper Lab field guide",
+        "url": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/academic.md"
+      }
+    ],
+    "tool": false
+  },
+  {
+    "id": "evidence-rerun",
+    "title": "Recompute reported numbers",
+    "role": "Reproduction auditor",
+    "trigger": "Available inputs — frozen-observations",
+    "deliverable": "recomputed-results",
+    "assistant_scope": "Prepare a local draft and record exceptions.",
+    "human_gate": "A qualified reviewer accepts the evidence before it is used at a decision gate.",
+    "steps": [
+      "Identify the frozen input manifest and the exact comparison and analysis plan to reproduce.",
+      "Confirm that every expected unit has one stable item identifier and a stated eligibility decision.",
+      "Join observations across conditions using frozen item identifiers. Report duplicate and unmatched keys as exceptions.",
+      "Check identical eligible populations, shared conditions, scoring rules and retry policy against the plan.",
+      "Construct the paired success table with expected, both, neither, candidate-only wins and baseline-only losses as separate counts.",
+      "Recompute the paired success counts, missing pairs and net percentage-point change for a complete planned comparison.",
+      "Recompute other raw numerators and denominators and the prespecified uncertainty measures from the pinned inputs.",
+      "Check measurement units, difference direction, denominators and displayed rounding against the stated analysis plan.",
+      "Compare each recomputed value with the exact reported table cell or sentence. Record unsupported or absent estimates.",
+      "Attach the exact formula, implementation revision, input locators and exception list to the results.",
+      "Have an independent reviewer trace results to the complete paired observations and verify the stated environment before use."
+    ],
+    "acceptance": "Each result can be traced to a complete pair and stated environment.",
+    "challenge": "Fictional exercise. A literacy team has two matched tasks, but one condition lacks a result on the second task.",
+    "sources": [
+      {
+        "label": "Yople · Academic Paper Lab field guide",
+        "url": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/academic.md"
+      }
+    ],
+    "tool": true
+  },
+  {
+    "id": "evidence-reconcile",
+    "title": "Reconcile confounds",
+    "role": "Methods lead",
+    "trigger": "Available inputs — recomputed-results",
+    "deliverable": "evidence-assessment",
+    "assistant_scope": "Prepare a local draft and record exceptions.",
+    "human_gate": "A qualified reviewer accepts the evidence before it is used at a decision gate.",
+    "steps": [
+      "Collect the recomputed result, exception list and the reviewed protocol for the affected comparison.",
+      "Map each anomaly to the exact observation rows and dependent metrics, tables and claims.",
+      "Check for differences in scoring, configuration, retry policy, eligibility and sample composition.",
+      "Inspect timestamps and archived conditions for shared state, overlap, leakage and unlogged changes.",
+      "Test the strongest rival explanation against the retained conditions and observations.",
+      "Separate analyses using incompatible samples or comparison conditions.",
+      "Where the retained observations permit it, show the sensitivity to each justified exclusion.",
+      "Label any unresolved anomaly with its effect on interpretation and the missing evidence needed to resolve it.",
+      "Prepare a claim table with supported wording, qualifications and unsupported interpretations.",
+      "Name one concrete observation or rerun that would discriminate each unresolved rival explanation.",
+      "Record the revised assessment and exception references for independent human review."
+    ],
+    "acceptance": "Discrepancies and limitations are explicit and supported.",
+    "challenge": "Fictional exercise. A crop study finds that both treatments reused the same warmed cache during measurements.",
+    "sources": [
+      {
+        "label": "Yople · Academic Paper Lab field guide",
+        "url": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/academic.md"
+      }
+    ],
+    "tool": false
+  },
+  {
+    "id": "evidence-review",
+    "title": "Review the evidence",
+    "role": "Human decision owner",
+    "trigger": "Available inputs — evidence-assessment",
+    "deliverable": "reviewed-evidence",
+    "assistant_scope": "Prepare the decision packet only.",
+    "human_gate": "A human must decide and identify the exact revision.",
+    "steps": [
+      "Identify the frozen data manifest, protocol and exact evidence-assessment revision under review.",
+      "Assemble the recomputation methods, results, source locators and unresolved exception inventory.",
+      "Show each proposed headline claim with its supporting comparison, denominator and limitation.",
+      "Give the review packet to an independent human reviewer with access to the authorized evidence.",
+      "Have the reviewer trace a pivotal result through the formula and paired observations to their originals.",
+      "Have the reviewer trace an adverse result or exception through its source and assessed consequence.",
+      "Ask the reviewer to examine every headline limitation, exclusion, assumption and permitted comparison.",
+      "Record the allowed comparisons and wording, rejected conclusions and outstanding issues.",
+      "Hold rejected conclusions and any dependent claims that still need changes or additional evidence.",
+      "Record reviewer identity, UTC instant, explicit disposition and exact accepted evidence digest.",
+      "Hand forward only the accepted evidence revision and its full limitations."
+    ],
+    "acceptance": "The reviewer accepts an evidence package with clear limitations. Only an explicit acceptance of the exact digest can be handed forward.",
+    "challenge": "Fictional exercise. An education reviewer receives a recomputation and a documented unresolved environment difference.",
+    "sources": [
+      {
+        "label": "Yople · Academic Paper Lab field guide",
+        "url": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/academic.md"
+      }
+    ],
+    "tool": false
+  },
+  {
+    "id": "paper-claims",
+    "title": "Build the claim ledger",
+    "role": "Study editor",
+    "trigger": "Available inputs — reviewed-evidence, article-brief",
+    "deliverable": "claim-ledger",
+    "assistant_scope": "Prepare a local draft and record exceptions.",
+    "human_gate": "A qualified reviewer accepts the evidence before it is used at a decision gate.",
+    "steps": [
+      "Collect the reviewed evidence, approved limitations and proposed article scope.",
+      "Extract the intended claims from the outline, tables, proposed abstract and figures.",
+      "Split compound sentences into individually testable clauses and assign stable claim identifiers.",
+      "Tag each clause as plan, observation, estimate, interpretation or conjecture.",
+      "Link each empirical claim to an evidence row, source version, precise locator, formula and qualification.",
+      "Read the cited source passage in its original context and check whether the clause is supported.",
+      "Check numerical scope, unit of inference and denominator against the accepted evidence and analysis plan.",
+      "Review novelty and causal wording against the design and contrary findings. Narrow unsupported language.",
+      "Find every repeated use of the claim in titles, summaries, text, tables, captions and metadata.",
+      "Record missing or unsupported claims and their replacement wording or omission.",
+      "Give the reviewer the ledger with source locators and request acceptance of the claim set before drafting."
+    ],
+    "acceptance": "Each claim has a traceable source or is removed.",
+    "challenge": "Fictional exercise. A transport paper claims a 20 percent reduction while its reviewed data supports only a descriptive difference.",
+    "sources": [
+      {
+        "label": "Yople · Academic Paper Lab field guide",
+        "url": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/academic.md"
+      }
+    ],
+    "tool": false
+  },
+  {
+    "id": "paper-draft",
+    "title": "Draft and rebuild the paper",
+    "role": "Manuscript author",
+    "trigger": "Available inputs — claim-ledger",
+    "deliverable": "paper-draft-bundle",
+    "assistant_scope": "Prepare a local draft and record exceptions.",
+    "human_gate": "A qualified reviewer accepts the evidence before it is used at a decision gate.",
+    "steps": [
+      "Identify the accepted claim ledger and its precise evidence and reference revisions.",
+      "Outline the central contribution, nearest alternative and material limitation.",
+      "Build the primary results table from accepted evidence. Include the population, denominator and uncertainty where supported.",
+      "Draft methods using the approved protocol and documented deviations from the executed study.",
+      "Write the argument around the results table and make the comparison and inference boundary explicit.",
+      "Present the strongest counterexample and limitations where the corresponding claim first appears.",
+      "Check every statement against its claim ID and locator. Hold unsupported wording for revision.",
+      "Write the abstract and title from the completed argument and accepted results.",
+      "Rebuild all reader derivatives from one canonical manuscript source and check every repeated claim.",
+      "Freeze a candidate manifest containing source, data, dependency versions, build notes, reader copy, references and metadata.",
+      "Mark unavailable materials and restrictions in the candidate. Request the independent reviews of the exact revision."
+    ],
+    "acceptance": "Draft and derived files match the ledger and pinned inputs.",
+    "challenge": "Fictional exercise. A water quality author revises a table after receiving a corrected claim ledger.",
+    "sources": [
+      {
+        "label": "Yople · Academic Paper Lab field guide",
+        "url": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/academic.md"
+      }
+    ],
+    "tool": false
+  },
+  {
+    "id": "paper-text-review",
+    "title": "Review text independently",
+    "role": "Independent text referee",
+    "trigger": "Available inputs — paper-draft-bundle",
+    "deliverable": "text-review",
+    "assistant_scope": "Prepare a local draft and record exceptions.",
+    "human_gate": "A qualified reviewer accepts the evidence before it is used at a decision gate.",
+    "steps": [
+      "Identify the reader copy and candidate digest intended for independent review.",
+      "Read the text without consulting the author’s rationale or other referee reports.",
+      "Identify the strongest reading of each central claim that a skeptical reader could reasonably infer.",
+      "Check whether the abstract, title and captions give claims the same scope as the body.",
+      "Select the exact sentence, figure, caption or passage and record its stable location.",
+      "Check the cited passage and surrounding concession for entailment, scope, unit and meaning.",
+      "Inspect whether limitations, adverse results and missing information receive appropriate treatment.",
+      "Group repeated appearances of the same flaw under a single issue with all affected locations.",
+      "Assign severity based on the consequence to a reader and the smallest change that resolves it.",
+      "Label implementation or data-verification statements that need a separate repository audit.",
+      "Return an independent issue log containing location, evidence, consequence, change and retest for each finding."
+    ],
+    "acceptance": "Text findings identify exact locations and evidence.",
+    "challenge": "Fictional exercise. An independent reviewer finds an abstract repeats an unsupported causal claim.",
+    "sources": [
+      {
+        "label": "Yople · Academic Paper Lab field guide",
+        "url": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/academic.md"
+      }
+    ],
+    "tool": false
+  },
+  {
+    "id": "paper-repo-review",
+    "title": "Review repository independently",
+    "role": "Reproduction auditor",
+    "trigger": "Available inputs — paper-draft-bundle",
+    "deliverable": "repository-review",
+    "assistant_scope": "Prepare a local draft and record exceptions.",
+    "human_gate": "A qualified reviewer accepts the evidence before it is used at a decision gate.",
+    "steps": [
+      "Obtain the exact artifact bundle that a reader would receive and record its digest.",
+      "Start a clean authorized review environment without the author’s local build cache.",
+      "Match the bundle’s digest, source revision and evaluated implementation with the manuscript references.",
+      "Resolve declared artifact locations, dependency pins, commands and defaults. Record any mismatch.",
+      "Check that the relevant frozen inputs, scoring and analysis versions are accessible under the reviewer’s authorization.",
+      "Attempt to rebuild the reported comparison from the retained observations with the declared environment and method.",
+      "Record the execution environment and the observed output of each authorized reproduction step.",
+      "Compare each reproduced number with its published locator, formula, unit and rounding policy.",
+      "Document unavailable rights, missing material, changed environments and output disagreements as distinct findings.",
+      "Identify which checks reuse observations and which have independent observations or independently written implementations.",
+      "Return a repository issue log linked to the reviewed candidate digest and the evidence for each finding."
+    ],
+    "acceptance": "Repository findings identify checks and missing artifacts.",
+    "challenge": "Fictional exercise. An independent auditor cannot find a cited dataset in a paper package.",
+    "sources": [
+      {
+        "label": "Yople · Academic Paper Lab field guide",
+        "url": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/academic.md"
+      }
+    ],
+    "tool": false
+  },
+  {
+    "id": "paper-reconcile",
+    "title": "Reconcile reviews and prepare candidate",
+    "role": "Study editor",
+    "trigger": "Available inputs — paper-draft-bundle, text-review, repository-review",
+    "deliverable": "reconciled-paper",
+    "assistant_scope": "Prepare a local draft and record exceptions.",
+    "human_gate": "A qualified reviewer accepts the evidence before it is used at a decision gate.",
+    "steps": [
+      "Identify the exact manuscript candidate and both independent review reports under reconciliation.",
+      "Check that each report refers to the expected candidate digest. Hold mismatched review revisions.",
+      "Create an issue ledger with review round, reviewer label, issue identifier and affected claims.",
+      "Group reports referring to the same issue while preserving their individual supporting evidence.",
+      "Check each finding’s quotation, location and source against the candidate under review.",
+      "Record whether each issue is corrected, rebutted with an exact locator, conceded as a limitation or open.",
+      "Apply accepted corrections in the canonical source and update the affected claim ledger entries.",
+      "Regenerate affected outputs and compare repeated claims with the updated ledger.",
+      "Request independent retests for changed claims and resolve remaining findings against the new revision.",
+      "Prepare a before-and-after diff, issue dispositions, new manifests and artifact hashes.",
+      "Hold unresolved blockers and hand the accepted resolution ledger and exact candidate to the human decision owner."
+    ],
+    "acceptance": "Resolution ledger and candidate are ready for human decision.",
+    "challenge": "Fictional exercise. An editor receives a text review and a repository review with different unresolved findings.",
+    "sources": [
+      {
+        "label": "Yople · Academic Paper Lab field guide",
+        "url": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/academic.md"
+      }
+    ],
+    "tool": false
+  },
+  {
+    "id": "paper-human-review",
+    "title": "Review the release candidate",
+    "role": "Human decision owner",
+    "trigger": "Available inputs — reconciled-paper",
+    "deliverable": "paper-release-candidate",
+    "assistant_scope": "Prepare the decision packet only.",
+    "human_gate": "A human must decide and identify the exact revision.",
+    "steps": [
+      "Identify the precise reconciled candidate, source revision and reader copy for the requested decision.",
+      "Assemble the manuscript, metadata, reference list, licensing and credit declarations, and disclosure statement.",
+      "Collect the independent text and repository reviews and all dispositions from the resolution ledger.",
+      "Check artifact hashes against the new candidate manifest and list any revision changes since the previous review.",
+      "List remaining blockers, dissent, pending sign-offs and restrictions on use or distribution.",
+      "Present the exact files, accepted limitations and requested scope of the human decision together.",
+      "Require the responsible human to record an explicit decision on the exact candidate digest and approved scope.",
+      "Record the reviewer, UTC instant, decision, dissent and remaining restrictions in the decision record.",
+      "Holding or rejecting the candidate requires its outstanding issues to be addressed before another request.",
+      "If the files change, create a new candidate digest and renew the affected human and independent approvals.",
+      "Obtain a separate explicit authorization for each intended send, submission or publication."
+    ],
+    "acceptance": "A human records the decision on the release candidate. Only an explicit acceptance of the exact digest can be handed forward.",
+    "challenge": "Fictional exercise. A human editor receives a rebuilt candidate and a resolution ledger for a simulated classroom trial.",
+    "sources": [
+      {
+        "label": "Yople · Academic Paper Lab field guide",
+        "url": "https://github.com/sipyourdrink-ltd/yople/blob/main/docs/academic.md"
+      }
+    ],
+    "tool": false
   }
 ]

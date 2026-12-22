@@ -2,7 +2,7 @@
 const { task, link, gallery = false } = Astro.props;
 const root = '/automations/' + task.id;
 const standalone = task.id.startsWith('check-');
-const newsroom = task.id.startsWith('newsroom-');
+const localCalculation = task.id.startsWith('newsroom-') || task.id === 'evidence-rerun';
 const related = link?.scope === 'RELATED';
 ---
 <section class="tool" id={task.id} data-tool={task.id} data-kind={standalone ? 'check' : 'job'}>
@@ -32,9 +32,9 @@ const related = link?.scope === 'RELATED';
       </details>}
       <div class="platforms">
         <div><a href={root + '/n8n.json'} download={task.id + '.n8n.json'}>n8n workflow ↓</a>
-          <span>{newsroom ? 'JSON · Calculation tested locally' : 'JSON · Tested locally in n8n'}</span></div>
+          <span>{localCalculation ? 'JSON · Calculation tested locally' : 'JSON · Tested locally in n8n'}</span></div>
         <div><a href={root + '/zapier.json'} download={task.id + '.zapier.json'}>Zapier source ↓</a>
-          <span>{newsroom ? 'Next Gen · Source only' : 'Next Gen · Local SDK test only'}</span></div>
+          <span>{localCalculation ? 'Next Gen · Source only' : 'Next Gen · Local SDK test only'}</span></div>
         <div><a href={root + '/yople-' + task.id + '.recipe.json'} download>Workato recipe ↓</a>
           <span>Draft · Requires local helper in kit</span></div>
       </div>

@@ -39,12 +39,13 @@ def extend(root: Path, rows, *, collection="pilot"):
               "atlas": NOTES + "atlas.md", "teamwork": NOTES + "teamwork.md", "community": NOTES + "community.md",
               "governance": NOTES + "governance.md", "applied": NOTES + "applied.md",
               "fieldguide": NOTES + "fieldguide.md", "studio": NOTES + "studio.md", "workshop": NOTES + "workshop.md",
-              "longform": NOTES + "longform.md", "newsroom": NOTES + "newsroom.md"}[collection]
+              "longform": NOTES + "longform.md", "newsroom": NOTES + "newsroom.md",
+              "academic": NOTES + "academic.md"}[collection]
     index = read(root / "index.json")
     ids = {k: {row["id"] for row in index[k]} for k in ("workflows", "departments", "sops", "roles")}
     require(len(rows) == {"pilot": 11, "teamwork": 37, "atlas": 150, "community": 15, "governance": 24, "applied": 400,
                           "fieldguide": 192, "studio": 192, "workshop": 144, "longform": 30,
-                          "newsroom": 14}.get(collection, 10), f"Incomplete {collection} collection")
+                          "newsroom": 14, "academic": 15}.get(collection, 10), f"Incomplete {collection} collection")
     seen = set(ids["workflows"])
     for row in rows:
         wid = row["id"]
