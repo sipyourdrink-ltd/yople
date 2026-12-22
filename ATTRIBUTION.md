@@ -22,6 +22,8 @@ documentation is contextual reading under CC BY-SA 3.0; its prose, data, images
 and translations are not redistributed. Neither source endorses Yople.
 The offline library also includes this register at `community/sources.json`.
 
+The [verification collection](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/verification.md) contains original Yople exercises and fictional checks under Apache-2.0. Its [reference register](https://github.com/sipyourdrink-ltd/yople/blob/main/verification/references.json) identifies primary methods, publishers and scope. References are citation-only. External documents and assets are excluded.
+
 Keep the following files with distributions.
 
 - [LICENSE](LICENSE) contains the full Apache License, Version 2.0.

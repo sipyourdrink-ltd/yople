@@ -1,0 +1,1407 @@
+{
+  "export-row-multiplicity": {
+    "case": {
+      "status": "review",
+      "missing": [
+        [
+          "A",
+          4,
+          1
+        ]
+      ],
+      "extra": []
+    },
+    "control": {
+      "status": "match",
+      "missing": [],
+      "extra": []
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "export-selection-boundary": {
+    "case": {
+      "status": "review",
+      "differences": [
+        "start",
+        "end"
+      ]
+    },
+    "control": {
+      "status": "match",
+      "differences": []
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "distribution-test-binding": {
+    "case": {
+      "status": "review",
+      "unsupported": [
+        "alpha.tar"
+      ]
+    },
+    "control": {
+      "status": "match",
+      "unsupported": []
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "package-install-origin-isolation": {
+    "case": {
+      "status": "review",
+      "unsupported": [
+        "binary"
+      ]
+    },
+    "control": {
+      "status": "match",
+      "unsupported": []
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "offline-run-input-closure": {
+    "case": {
+      "status": "review",
+      "missing": [],
+      "undeclared": [
+        "C"
+      ],
+      "changed": []
+    },
+    "control": {
+      "status": "match",
+      "missing": [],
+      "undeclared": [],
+      "changed": []
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "analysis-member-tolerance": {
+    "case": {
+      "status": "review",
+      "missing": [
+        "B"
+      ],
+      "extra": [],
+      "deviations": []
+    },
+    "control": {
+      "status": "match",
+      "missing": [],
+      "extra": [],
+      "deviations": []
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "image-acquisition-precision": {
+    "case": {
+      "status": "review",
+      "supported": [
+        168,
+        192
+      ]
+    },
+    "control": {
+      "status": "match",
+      "supported": [
+        168,
+        192
+      ]
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "mosaic-acquisition-window": {
+    "case": {
+      "status": "review",
+      "usable": [
+        "A",
+        "B"
+      ],
+      "excluded": [
+        "C",
+        "D"
+      ]
+    },
+    "control": {
+      "status": "match",
+      "usable": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "excluded": []
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "qualified-zero-observation": {
+    "case": {
+      "status": "review",
+      "zeros": [
+        "A"
+      ],
+      "positives": [
+        "C"
+      ],
+      "unsupported": [
+        "B"
+      ]
+    },
+    "control": {
+      "status": "match",
+      "zeros": [
+        "A",
+        "B"
+      ],
+      "positives": [
+        "C"
+      ],
+      "unsupported": []
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "snapshot-resource-closure": {
+    "case": {
+      "status": "review",
+      "missing": [
+        "font.woff"
+      ]
+    },
+    "control": {
+      "status": "match",
+      "missing": []
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "source-correction-descendants": {
+    "case": {
+      "status": "review",
+      "affected": [
+        "A",
+        "B"
+      ]
+    },
+    "control": {
+      "status": "match",
+      "affected": []
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "geometry-geojson-envelope-completeness": {
+    "case": {
+      "status": "review",
+      "tight_bbox": [
+        1,
+        1,
+        4,
+        5
+      ]
+    },
+    "control": {
+      "status": "match",
+      "tight_bbox": [
+        1,
+        1,
+        4,
+        5
+      ]
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "geometry-geojson-ring-winding": {
+    "case": {
+      "status": "review",
+      "reversed_ring_indices": [
+        1
+      ]
+    },
+    "control": {
+      "status": "match",
+      "reversed_ring_indices": []
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "geometry-coordinate-uncertainty-declaration": {
+    "case": {
+      "status": "review",
+      "minimum_bound_units": 0.04
+    },
+    "control": {
+      "status": "match",
+      "minimum_bound_units": 0.04
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "geometry-geotiff-point-area-domain": {
+    "case": {
+      "status": "review",
+      "raster_domain": [
+        0,
+        0,
+        4,
+        2
+      ]
+    },
+    "control": {
+      "status": "match",
+      "raster_domain": [
+        0,
+        0,
+        4,
+        2
+      ]
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "geometry-raster-affine-cell-area": {
+    "case": {
+      "status": "review",
+      "cell_area_m2": 10
+    },
+    "control": {
+      "status": "match",
+      "cell_area_m2": 10
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "geometry-geotiff-affine-tag-conflict": {
+    "case": {
+      "status": "review",
+      "conflict": "matrix_and_scale"
+    },
+    "control": {
+      "status": "match",
+      "conflict": null
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "geometry-affine-heldout-residual": {
+    "case": {
+      "status": "review",
+      "rms_squared_m2": 12.5,
+      "count": 2
+    },
+    "control": {
+      "status": "match",
+      "rms_squared_m2": 0,
+      "count": 2
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "geometry-cf-packed-validity": {
+    "case": {
+      "status": "review",
+      "unpacked_values": [
+        4,
+        null,
+        8,
+        null
+      ]
+    },
+    "control": {
+      "status": "match",
+      "unpacked_values": [
+        4,
+        null,
+        8,
+        null
+      ]
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "geometry-cf-actual-range": {
+    "case": {
+      "status": "review",
+      "actual_range": [
+        3,
+        12
+      ]
+    },
+    "control": {
+      "status": "match",
+      "actual_range": [
+        3,
+        12
+      ]
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "geometry-cf-flag-mask-meaning": {
+    "case": {
+      "status": "review",
+      "meanings": [
+        "saturated",
+        "corrected"
+      ]
+    },
+    "control": {
+      "status": "match",
+      "meanings": [
+        "saturated",
+        "corrected"
+      ]
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "geometry-cf-cell-method-order": {
+    "case": {
+      "status": "review",
+      "value": 7
+    },
+    "control": {
+      "status": "match",
+      "value": 7
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "geometry-cf-gathered-grid-index": {
+    "case": {
+      "status": "review",
+      "grid": [
+        [
+          5,
+          null,
+          8
+        ],
+        [
+          null,
+          3,
+          null
+        ]
+      ]
+    },
+    "control": {
+      "status": "match",
+      "grid": [
+        [
+          5,
+          null,
+          8
+        ],
+        [
+          null,
+          3,
+          null
+        ]
+      ]
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "geometry-cf-temperature-difference": {
+    "case": {
+      "status": "review",
+      "kelvin": 2.5
+    },
+    "control": {
+      "status": "match",
+      "kelvin": 2.5
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "geometry-ugrid-connectivity-index": {
+    "case": {
+      "status": "review",
+      "zero_based_nodes": [
+        1,
+        3,
+        4
+      ]
+    },
+    "control": {
+      "status": "match",
+      "zero_based_nodes": [
+        1,
+        3,
+        4
+      ]
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "geometry-ugrid-value-domain": {
+    "case": {
+      "status": "review",
+      "spatial_dimension": "F"
+    },
+    "control": {
+      "status": "match",
+      "spatial_dimension": "F"
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "geometry-tile-matrix-limit-membership": {
+    "case": {
+      "status": "review",
+      "available": [
+        [
+          2,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ]
+    },
+    "control": {
+      "status": "match",
+      "available": [
+        [
+          2,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ]
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "geometry-tile-nominal-resolution": {
+    "case": {
+      "status": "review",
+      "units_per_cell": 7
+    },
+    "control": {
+      "status": "match",
+      "units_per_cell": 7
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "geometry-cf-bounds-dimension-order": {
+    "case": {
+      "status": "review",
+      "required_dims": [
+        "r",
+        "c",
+        "v"
+      ]
+    },
+    "control": {
+      "status": "match",
+      "required_dims": [
+        "r",
+        "c",
+        "v"
+      ]
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "geometry-cf-interpolation-discontinuity": {
+    "case": {
+      "status": "review",
+      "value": 12
+    },
+    "control": {
+      "status": "match",
+      "value": 12
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "aggregate-reference-mix": {
+    "case": {
+      "status": "review",
+      "computed": 10,
+      "old_percent": 60,
+      "new_percent": 70
+    },
+    "control": {
+      "status": "match",
+      "computed": 10,
+      "old_percent": 60,
+      "new_percent": 70
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "aggregate-batch-mean": {
+    "case": {
+      "status": "review",
+      "computed": 10,
+      "count": 8
+    },
+    "control": {
+      "status": "match",
+      "computed": 10,
+      "count": 8
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "aggregate-overall-variance": {
+    "case": {
+      "status": "review",
+      "computed": 8,
+      "count": 6,
+      "within_ss": 16,
+      "between_ss": 24
+    },
+    "control": {
+      "status": "match",
+      "computed": 8,
+      "count": 6,
+      "within_ss": 16,
+      "between_ss": 24
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "aggregate-exposure-rate": {
+    "case": {
+      "status": "review",
+      "computed": 2,
+      "events": 4,
+      "hours": 200
+    },
+    "control": {
+      "status": "match",
+      "computed": 2,
+      "events": 4,
+      "hours": 200
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "aggregate-chained-percent": {
+    "case": {
+      "status": "review",
+      "computed": 0,
+      "ending": 100
+    },
+    "control": {
+      "status": "match",
+      "computed": 0,
+      "ending": 100
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "aggregate-annual-window": {
+    "case": {
+      "status": "review",
+      "computed": 10,
+      "december_change": 120
+    },
+    "control": {
+      "status": "match",
+      "computed": 10,
+      "december_change": 120
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "aggregate-score-direction": {
+    "case": {
+      "status": "review",
+      "computed": 20,
+      "component_percent": [
+        20,
+        20
+      ]
+    },
+    "control": {
+      "status": "match",
+      "computed": 20,
+      "component_percent": [
+        20,
+        20
+      ]
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "aggregate-converted-precision": {
+    "case": {
+      "status": "review",
+      "display": "0.850"
+    },
+    "control": {
+      "status": "match",
+      "display": "0.850"
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "aggregate-withheld-cells": {
+    "case": {
+      "status": "review",
+      "complete": false,
+      "numeric_subtotal": 7,
+      "numeric": 3,
+      "withheld": 1,
+      "rounded-zero": 1,
+      "unavailable": 1
+    },
+    "control": {
+      "status": "match",
+      "complete": false,
+      "numeric_subtotal": 7,
+      "numeric": 3,
+      "withheld": 1,
+      "rounded-zero": 1,
+      "unavailable": 1
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "aggregate-frame-gaps": {
+    "case": {
+      "status": "review",
+      "computed": 3,
+      "missing": [
+        "C"
+      ],
+      "extra": [
+        "E"
+      ],
+      "duplicate_rows": 1
+    },
+    "control": {
+      "status": "match",
+      "computed": 3,
+      "missing": [
+        "C"
+      ],
+      "extra": [
+        "E"
+      ],
+      "duplicate_rows": 1
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "aggregate-collection-response": {
+    "case": {
+      "status": "review",
+      "computed": 80,
+      "numerator": 8,
+      "denominator": 10,
+      "excluded": 3
+    },
+    "control": {
+      "status": "match",
+      "computed": 80,
+      "numerator": 8,
+      "denominator": 10,
+      "excluded": 3
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "aggregate-finite-population": {
+    "case": {
+      "status": "review",
+      "computed": 2,
+      "sampling_fraction": 0.5
+    },
+    "control": {
+      "status": "match",
+      "computed": 2,
+      "sampling_fraction": 0.5
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "aggregate-combined-median": {
+    "case": {
+      "status": "review",
+      "computed": 8.5,
+      "count": 8
+    },
+    "control": {
+      "status": "match",
+      "computed": 8.5,
+      "count": 8
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "aggregate-scaled-variance": {
+    "case": {
+      "status": "review",
+      "computed": 36
+    },
+    "control": {
+      "status": "match",
+      "computed": 36
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "aggregate-design-total": {
+    "case": {
+      "status": "review",
+      "computed": 20,
+      "sample_count": 2
+    },
+    "control": {
+      "status": "match",
+      "computed": 20,
+      "sample_count": 2
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "archive-replica-fixity": {
+    "case": {
+      "status": "review",
+      "matching": [
+        "R3"
+      ],
+      "discrepant": [
+        "R1",
+        "R2"
+      ]
+    },
+    "control": {
+      "status": "match",
+      "matching": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "discrepant": []
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "archive-container-payload-parity": {
+    "case": {
+      "status": "review",
+      "missing": [],
+      "extra": [],
+      "changed": [],
+      "container_equal": false
+    },
+    "control": {
+      "status": "match",
+      "missing": [],
+      "extra": [],
+      "changed": [],
+      "container_equal": false
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "archive-composite-capture-spread": {
+    "case": {
+      "status": "review",
+      "spread": 38
+    },
+    "control": {
+      "status": "match",
+      "spread": 8
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "normalized-instant-order": {
+    "case": {
+      "status": "review",
+      "instants": {
+        "A": 1385,
+        "B": 1430
+      },
+      "order": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ]
+    },
+    "control": {
+      "status": "match",
+      "instants": {
+        "A": 1385,
+        "B": 1430
+      },
+      "order": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ]
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "civil-time-fold-disambiguation": {
+    "case": {
+      "status": "review",
+      "possible": [
+        -30,
+        30
+      ],
+      "normalized": 30
+    },
+    "control": {
+      "status": "match",
+      "possible": [
+        -30,
+        30
+      ],
+      "normalized": 30
+    },
+    "hold": {
+      "status": "hold",
+      "possible": [
+        -30,
+        30
+      ]
+    }
+  },
+  "timestamp-zone-offset-agreement": {
+    "case": {
+      "status": "review",
+      "actual_consistent": false,
+      "allowed": [
+        60,
+        120
+      ]
+    },
+    "control": {
+      "status": "match",
+      "actual_consistent": true,
+      "allowed": [
+        60,
+        120
+      ]
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "civil-date-bucket-ownership": {
+    "case": {
+      "status": "review",
+      "days": {
+        "P": 0,
+        "Q": 1
+      },
+      "misassigned": [
+        "Q"
+      ]
+    },
+    "control": {
+      "status": "match",
+      "days": {
+        "P": 0,
+        "Q": 1
+      },
+      "misassigned": []
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "table-dialect-per-resource": {
+    "case": {
+      "status": "review",
+      "records": [
+        [
+          "pine",
+          "18,4"
+        ],
+        [
+          "sand",
+          "3"
+        ]
+      ]
+    },
+    "control": {
+      "status": "match",
+      "records": [
+        [
+          "pine",
+          "18,4"
+        ],
+        [
+          "sand",
+          "3"
+        ]
+      ]
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "table-quoted-multiline-value": {
+    "case": {
+      "status": "review",
+      "records": [
+        [
+          "K",
+          "dry\r\nreads \"zero\""
+        ]
+      ]
+    },
+    "control": {
+      "status": "match",
+      "records": [
+        [
+          "K",
+          "dry\r\nreads \"zero\""
+        ]
+      ]
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "table-source-row-mapping": {
+    "case": {
+      "status": "review",
+      "source_numbers": [
+        3,
+        5
+      ]
+    },
+    "control": {
+      "status": "match",
+      "source_numbers": [
+        3,
+        5
+      ]
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "table-header-flag-precedence": {
+    "case": {
+      "status": "review",
+      "data_records": [
+        [
+          "S4",
+          "Clay"
+        ]
+      ],
+      "header_rows": 2
+    },
+    "control": {
+      "status": "match",
+      "data_records": [
+        [
+          "S4",
+          "Clay"
+        ]
+      ],
+      "header_rows": 2
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "table-trim-precedence": {
+    "case": {
+      "status": "review",
+      "cells": [
+        "  A",
+        "B"
+      ]
+    },
+    "control": {
+      "status": "match",
+      "cells": [
+        "  A",
+        "B"
+      ]
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "table-default-null-order": {
+    "case": {
+      "status": "review",
+      "values": [
+        8,
+        null,
+        0,
+        8
+      ]
+    },
+    "control": {
+      "status": "match",
+      "values": [
+        8,
+        null,
+        0,
+        8
+      ]
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "table-required-null": {
+    "case": {
+      "status": "review",
+      "required_errors": [
+        2
+      ]
+    },
+    "control": {
+      "status": "match",
+      "required_errors": []
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "table-list-empty-null": {
+    "case": {
+      "status": "review",
+      "values": [
+        [],
+        null,
+        [
+          7,
+          9
+        ]
+      ]
+    },
+    "control": {
+      "status": "match",
+      "values": [
+        [],
+        null,
+        [
+          7,
+          9
+        ]
+      ]
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "table-inherited-null-policy": {
+    "case": {
+      "status": "review",
+      "null_tokens": [
+        "S"
+      ]
+    },
+    "control": {
+      "status": "match",
+      "null_tokens": [
+        "S"
+      ]
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "table-virtual-column-position": {
+    "case": {
+      "status": "review",
+      "physical_after_virtual": [
+        "mass"
+      ]
+    },
+    "control": {
+      "status": "match",
+      "physical_after_virtual": []
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "table-typed-composite-primary-key": {
+    "case": {
+      "status": "review",
+      "duplicate_key_rows": [
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    "control": {
+      "status": "match",
+      "duplicate_key_rows": []
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "table-composite-foreign-key": {
+    "case": {
+      "status": "review",
+      "matches_per_row": [
+        1,
+        0,
+        2
+      ],
+      "failing_rows": [
+        2,
+        3
+      ]
+    },
+    "control": {
+      "status": "match",
+      "matches_per_row": [
+        1,
+        1,
+        1
+      ],
+      "failing_rows": []
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "table-boolean-format": {
+    "case": {
+      "status": "review",
+      "values": [
+        true,
+        false,
+        "pending"
+      ],
+      "error_rows": [
+        3
+      ]
+    },
+    "control": {
+      "status": "match",
+      "values": [
+        true,
+        false,
+        "pending"
+      ],
+      "error_rows": [
+        3
+      ]
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "table-numeric-dialect": {
+    "case": {
+      "status": "review",
+      "decimal_strings": [
+        "2350.75",
+        "-0.50"
+      ]
+    },
+    "control": {
+      "status": "match",
+      "decimal_strings": [
+        "2350.75",
+        "-0.50"
+      ]
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "table-decimal-value-facets": {
+    "case": {
+      "status": "review",
+      "failed_rows": [
+        3
+      ]
+    },
+    "control": {
+      "status": "match",
+      "failed_rows": []
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "table-date-format": {
+    "case": {
+      "status": "review",
+      "iso_dates": [
+        "2032-07-04"
+      ]
+    },
+    "control": {
+      "status": "match",
+      "iso_dates": [
+        "2032-07-04"
+      ]
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "table-date-facet-lexical": {
+    "case": {
+      "status": "review",
+      "below_minimum": [
+        1
+      ]
+    },
+    "control": {
+      "status": "match",
+      "below_minimum": [
+        1
+      ]
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "table-schema-positional-compatibility": {
+    "case": {
+      "status": "review",
+      "mismatched_positions": [
+        2,
+        3
+      ]
+    },
+    "control": {
+      "status": "match",
+      "mismatched_positions": []
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "table-column-canonical-reference": {
+    "case": {
+      "status": "review",
+      "column_position": 1
+    },
+    "control": {
+      "status": "match",
+      "column_position": 1
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "table-unicode-codepoint-length": {
+    "case": {
+      "status": "review",
+      "lengths": [
+        2,
+        3
+      ],
+      "failed_rows": [
+        2
+      ]
+    },
+    "control": {
+      "status": "match",
+      "lengths": [
+        2,
+        2
+      ],
+      "failed_rows": []
+    },
+    "hold": {
+      "status": "hold"
+    }
+  },
+  "table-list-member-length": {
+    "case": {
+      "status": "review",
+      "failing_members": [
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    "control": {
+      "status": "match",
+      "failing_members": [
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    "hold": {
+      "status": "hold"
+    }
+  }
+}

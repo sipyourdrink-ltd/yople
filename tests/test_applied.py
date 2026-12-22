@@ -24,7 +24,7 @@ class AppliedTests(unittest.TestCase):
     def test_distinct_workflows_and_separate_keys(self):
         ids = set()
         original_ids = {r["id"] for r in read(DIST / "index.json")["workflows"]
-                        if not r["scenarios"][0]["id"].startswith(("governance-", "applied-", "fieldguide-", "studio-", "workshop-", "longform-", "newsroom-", "academic-"))}
+                        if not r["scenarios"][0]["id"].startswith(("governance-", "applied-", "fieldguide-", "studio-", "workshop-", "longform-", "newsroom-", "academic-", "verification-"))}
         titles = set()
         cases = set()
         plans = set()

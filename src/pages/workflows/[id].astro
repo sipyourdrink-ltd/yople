@@ -6,6 +6,7 @@ import Automation from "../../components/Automation.astro";
 import automationCatalog from "../../lib/automations.json";
 import RecordExports from "../../components/RecordExports.jsx";
 import Layout from '../../layouts/Layout.astro';
+import VerificationPractice from '../../components/VerificationPractice.astro';
 import Practice from '../../components/Practice.jsx';
 import { usesWorkflow } from '../../lib/organizations.js';
 import { cards, label } from '../../lib/catalog.js';
@@ -21,7 +22,7 @@ const procedure = guide && guideLibrary.find(item => item.id === guide.id);
 const toolLink = automationCatalog.links[id as keyof typeof automationCatalog.links];
 const related = usesWorkflow(id);
 const [primary, ...others] = scenarios;
-const exercise = ['practice', 'fieldwork', 'teamwork', 'atlas', 'community', 'governance'].find(group => primary.id === `${group}-${id}`);
+const exercise = ['practice', 'fieldwork', 'teamwork', 'atlas', 'community', 'governance', 'verification'].find(group => primary.id === `${group}-${id}`);
 const dataPath = `/workflows/${id}.json`;
 const markdown = `/workflows/${id}.md`;
 const kind = brief ? 'Detailed brief' : 'Role graph only';
@@ -51,6 +52,7 @@ const procedures = [...new Set(scenarios.map(s => s.sop).filter(Boolean))];
       <a href={dataPath}>Original JSON</a>
       <a href={markdown}>Markdown</a>
       <a href={`#practice-${id}`}>Try the case</a>
+      {exercise === "verification" && <a href="#compare">Compare records</a>}
     </div>
 
     {procedure && <aside class="procedure-link">
@@ -117,6 +119,7 @@ const procedures = [...new Set(scenarios.map(s => s.sop).filter(Boolean))];
 
     <div class="exercise">
       <Practice client:visible id={card.id} example={card.case} {locale} />
+      {exercise === "verification" && <VerificationPractice {id} />}
       {exercise && (
         <section class="replay" aria-labelledby="replay">
           <h3 id="replay">Replay the case</h3>

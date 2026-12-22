@@ -80,6 +80,7 @@ jobs:
           python -B tests/browser_ecosystem.py
           python -B tests/browser_playground.py
           python -B tests/browser_exports.py
+          python -B tests/browser_verification.py
           BROWSERS=chromium python -B tests/browser_search.py --preview
       - name: Check the exported data over MCP stdio
         run: |

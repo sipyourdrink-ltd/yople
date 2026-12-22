@@ -42,7 +42,7 @@ def verify():
             if group == "workflows":
                 ensure(record["id"] == row["id"], "Workflow ID mismatch")
                 cards[row["id"]] = record
-    ensure(len(found) == 2933 and len(cards) == 1405, "Wrong snapshot size")
+    ensure(len(found) == 3079 and len(cards) == 1478, "Wrong snapshot size")
     library = read("library.json")
     records = library["records"]
     encoded = json.dumps(records, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
@@ -90,11 +90,13 @@ async def client_test(cards):
             workshop = read("workshop/stdio.json")[pilot]
             longform = read("longform/stdio.json")[pilot]
             newsroom = read("newsroom/stdio.json")[pilot]
-            ranking = read("academic/stdio.json")[pilot]
+            academic = read("academic/stdio.json")[pilot]
+            ranking = read("verification/stdio.json")[pilot]
             ensure(len(rows) == len(ranking) == len(previous) == len(applied) == len(guide) == len(studio)
-                   == len(workshop) == len(longform) == len(newsroom) == 24, "Incomplete pilot")
-            for x, expected, old, prior, prior_guide, prior_studio, prior_workshop, prior_longform, prior_desk in zip(
-                    rows, ranking, previous, applied, guide, studio, workshop, longform, newsroom):
+                   == len(workshop) == len(longform) == len(newsroom) == len(academic) == 24, "Incomplete pilot")
+            for x, expected, old, prior, prior_guide, prior_studio, prior_workshop, prior_longform, prior_desk, prior_academic in zip(
+                    rows, ranking, previous, applied, guide, studio, workshop, longform, newsroom, academic):
+                ensure(x["id"] not in prior_academic or x["id"] in expected, "Lost academic hit")
                 ensure(x["id"] not in prior_desk or x["id"] in expected, "Lost newsroom hit")
                 ensure(x["id"] not in prior_longform or x["id"] in expected, "Lost longform hit")
                 ensure(x["id"] not in prior_workshop or x["id"] in expected, "Lost workshop hit")

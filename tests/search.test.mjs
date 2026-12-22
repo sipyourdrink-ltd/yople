@@ -8,6 +8,21 @@ import { createSearch } from "../shared/search.mjs";
 import { items, snapshot } from "../src/lib/catalog.js";
 
 const library = JSON.parse(readFileSync("dist/library.json"));
+test("the compact search projection preserves every title, department and lookup digest", () => {
+  const full = JSON.parse(readFileSync("dist/index.json"));
+  const search = JSON.parse(readFileSync("dist/summaries/catalog.search.json"));
+  assert.deepEqual(search.records, library.records);
+  assert.equal(search.snapshot, library.snapshot);
+  assert.equal(search.workflows.length, full.workflows.length);
+  for (const [i, row] of full.workflows.entries()) {
+    const {keywords, scenarios, ...fields} = search.workflows[i];
+    const {scenarios:original, ...indexFields} = row;
+    assert.deepEqual(fields, indexFields);
+    assert.equal(keywords, items[i].keywords);
+    assert.deepEqual(scenarios, original.map(({title, department}) => ({title, department})));
+  }
+});
+
 const workflow = row => row.kind === "workflow";
 const ids = rows => rows.map(row => row.id);
 const keys = rows => rows.map(row => row.kind + "/" + row.id);

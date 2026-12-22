@@ -107,7 +107,7 @@ m.RELATED = {}
 m.NOISE = set()
 for row in json.load(open('index.json'))['workflows']:
     # This pilot joined the collection after the 228-record ranking baseline.
-    if row['id'] == 'radio-listener-disconnects' or row['scenarios'][0]['id'].startswith(('atlas-', 'community-', 'governance-', 'applied-', 'fieldguide-', 'studio-', 'workshop-', 'longform-', 'newsroom-', 'academic-')):
+    if row['id'] == 'radio-listener-disconnects' or row['scenarios'][0]['id'].startswith(('atlas-', 'community-', 'governance-', 'applied-', 'fieldguide-', 'studio-', 'workshop-', 'longform-', 'newsroom-', 'academic-', 'verification-')):
         del m.ENTRIES[row['id']]
         del m.TERMS[row['id']]
 if len(m.ENTRIES) != 228:

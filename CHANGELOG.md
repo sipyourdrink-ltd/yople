@@ -1,5 +1,13 @@
 # What’s new in Yople
 
+## v1.8.0 · 22 December 2026
+
+- **Compare three records in each of 73 new workflows.** [Check two unordered exports](https://yople.org/workflows/export-row-multiplicity#compare). Pick a decision for each variant, see what changed and compare your choices with the key. Your choices stay on the page.
+- **Replay 219 fictional outcomes.** [Review a map envelope](https://yople.org/workflows/geometry-geojson-envelope-completeness) or [recalculate an aggregate](https://yople.org/workflows/aggregate-batch-mean). Each exercise has a discrepancy, a corrected example and a reason to stop. Replay the checks in the downloaded library with `python3 check_verification.py`.
+- **Review a research claim.** The [Academic Paper Lab](https://yople.org/graphs/academic-paper-lab) brings 15 workflows and a calculation kit for incomplete pairs. The library now contains 1,478 workflows in total.
+- **Draft a contribution in your browser.** [Yople Exchange](https://yople.org/exchange/) lets you prepare a card locally. Submission is optional and depends on intake availability. Markdown exports now include fictional cases for workflows without a brief.
+- **Use a smaller search index and offline mirror.** Search summaries keep scenario titles and departments. Use `index.json` or the individual workflow files for complete scenario details. Workflow identifiers and the library record format are unchanged.
+
 ## v1.7.0 · 18 December 2026
 
 - **Follow a job from intake to handoff.** [Browse 393 procedures](https://yople.org/procedures) with an expected result, exceptions and a human decision. Try [receiving a delivery](https://yople.org/procedures#receive) against a purchase order. These are guides for supervised use. Field validation is pending.
