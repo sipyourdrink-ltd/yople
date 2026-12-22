@@ -28,10 +28,11 @@ async function unpack(encoded) {
 
 // Store the original card bytes once. Rebuild the search fields from the same
 // public inputs as the origin worker, retaining the published order and digests.
-function restoreSnapshot({ entries, records, ...rest }) {
+function restoreSnapshot({ entries, digests, records, ...rest }) {
   const cards = Object.create(null);
   entries.sort((a,b) => a[0] - b[0]);
-  const workflows = entries.map(([, kind, sha256, raw]) => {
+  const workflows = entries.map(([index, kind, raw]) => {
+    const sha256 = digests[index];
     const card = JSON.parse(raw);
     const { id, scenarios } = card;
     cards[id] = raw;
@@ -112,14 +113,17 @@ async function bundle(read) {
   assert(!json.includes("NEVER_EXPOSE"));
   // Keep related cards within the gzip window. Retain the original index so
   // decoding restores search order and record references byte for byte.
-  const entries = workflows.map((row, i) => [i, row.kind, row.sha256, cards[row.id]]);
+  // Keep high-entropy digests together, outside the compression window of
+  // related card text. The original position still binds each card to its hash.
+  const digests = workflows.map(row => row.sha256);
+  const entries = workflows.map((row, i) => [i, row.kind, cards[row.id]]);
   entries.sort(([a], [b]) => {
     const left = groups.get(workflows[a].id), right = groups.get(workflows[b].id);
     return left < right ? -1 : left > right ? 1 : a - b;
   });
   const positions = new Map(workflows.map(({id}, i) => [id, i]));
   const refs = records.map(r => r.kind === "workflow" ? positions.get(r.id) : r);
-  const encoded = pack(JSON.stringify({ entries, records:refs, snapshot, assets, context }));
+  const encoded = pack(JSON.stringify({ entries, digests, records:refs, snapshot, assets, context }));
   const source = mirror(encoded);
   assert(Buffer.byteLength(source) < 1200000, "Review bundle size");
   const restored = restoreSnapshot(JSON.parse(await unpack(encoded)));
