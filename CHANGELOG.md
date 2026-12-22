@@ -1,5 +1,9 @@
 # What’s new in Yople
 
+**Since v1.7.0**
+
+- [Check whether a scheduled job recovered](https://yople.org/workflows/scheduled-run-recovery) after a manual rerun restored a ferry departures board. Trace the next board to its own launch with the offline checker.
+
 ## v1.7.0 · 18 December 2026
 
 - **Follow a job from intake to handoff.** [Browse 393 procedures](https://yople.org/procedures) with an expected result, exceptions and a human decision. Try [receiving a delivery](https://yople.org/procedures#receive) against a purchase order. These are guides for supervised use. Field validation is pending.

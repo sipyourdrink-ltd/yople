@@ -918,5 +918,97 @@
       "track quality",
       "buffering"
     ]
+  },
+  {
+    "id": "scheduled-run-recovery",
+    "title": "Verify scheduled job recovery after a manual rerun",
+    "department": "operations",
+    "sop": "SOP-OPS-04",
+    "brief": {
+      "inputs": "One recurring job, its timetable and time zone, failed run, review cutoff and next due slot. Supply fictional or redacted launch records, run IDs, completion results and an independent check of the expected output for each slot.",
+      "blocked_if": "a launch cannot be tied to the due slot, a run has no reliable result or the output cannot be traced to that run. Keep the affected claim open and request the missing record.",
+      "deliverable": "A timeline for the duty operator with separate findings for the available output and scheduled execution, the supporting run IDs and the next check owner."
+    },
+    "stages": [
+      {
+        "id": "mark-slots",
+        "role": "technical-duty",
+        "depends_on": [],
+        "instruction": "Use one clock to mark the failed slot, the cutoff and the next expected automatic launch. Record what a correct result contains for each slot. Keep the original failure in the timeline even if someone later fills the gap.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "credentials",
+          "external-send"
+        ]
+      },
+      {
+        "id": "trace-launch",
+        "role": "runtime-reliability-engineer",
+        "depends_on": [
+          "mark-slots"
+        ],
+        "instruction": "Read the scheduler history for the named job. Match each due slot to its launch ID and that ID to a completion result. Label manual starts separately. If the next slot is still ahead, mark it pending. If it has passed without a trace, ask the scheduler owner for history before diagnosing a missed run.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "credentials",
+          "external-send"
+        ]
+      },
+      {
+        "id": "check-output",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "trace-launch"
+        ],
+        "instruction": "Read back the result at its destination. Check its contents and reporting period against the agreed expectation. Record the producing run ID. A manual run can supply valid output. A recent update time alone cannot establish its origin.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data",
+          "external-send",
+          "deletion"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "technical-supervisor",
+        "depends_on": [
+          "check-output"
+        ],
+        "instruction": "Have a second reader match the slot, automatic launch, successful completion and checked output to the same run. Accept recovery for that slot only when all four agree. Otherwise give the duty operator the open question and the next observation time. Stop before starting a job, changing the schedule or closing the incident.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "credentials",
+          "external-send"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A fictional ferry office prepares a departures board every hour. At 06:00 UTC, scheduled run F1 failed. A dispatcher started F2 at 06:12. It succeeded and the terminal displayed all five expected departures for the 06:00 board. At 06:30 the scheduler still lists F1 as its last launch. The next board is due at 07:00. What can the operator confirm now?",
+    "answer": {
+      "gap": "The 06:00 board was restored by F2. F1 remains a failed automatic run. At 06:30 the 07:00 slot is pending, so there is no evidence yet of a second failure or automatic recovery.",
+      "check": "Ask the duty operator to check after the 07:00 run finishes. If the scheduler launched F3 for 07:00, F3 succeeded and the terminal shows the expected 07:00 board from F3, record success for that slot. Keep the question open if the terminal still shows F2, even if F3 exited successfully."
+    },
+    "references": [
+      "https://sre.google/sre-book/distributed-periodic-scheduling/",
+      "https://sre.google/sre-book/data-processing-pipelines/"
+    ],
+    "nearest_id": "data-freshness-triage",
+    "delta": "A current display can come from a manual repair. Trace the next expected launch through to its own output to decide whether unattended operation resumed.",
+    "search_topics": [
+      "scheduled job",
+      "manual rerun",
+      "scheduler recovery",
+      "automatic launch",
+      "missed run"
+    ]
   }
 ]

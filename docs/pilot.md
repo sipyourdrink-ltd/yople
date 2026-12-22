@@ -1,4 +1,4 @@
-# Eleven workflow pilots
+# Twelve workflow pilots
 
 These are original Yople practice cases. They supplement the 161 workflows in the imported snapshot. The references describe related professional work. They do not validate the exercises, endorse Yople, establish market demand or supply permissions. Existing SOPs govern the review boundary. Any invented threshold, template or local rule in a case applies only to that exercise.
 
@@ -19,8 +19,19 @@ The comparison uses the nearest existing task in the imported catalog at [1372f0
 | [Agent Tool Permission Review](https://yople.org/workflows/agent-tool-permission-review) | [agent-delegation-boundaries](../data/workflows/agent-delegation-boundaries.json) | Compare a single task with declared tool operations and approval requirements, even when there are no child agents. Delegation review checks scope along a parent chain. | [Claude Code, permissions](https://code.claude.com/docs/en/permissions) |
 | [Data Story Reproducibility Pack](https://yople.org/workflows/data-story-reproducibility-pack) | [figure-data-reconciliation](../data/workflows/figure-data-reconciliation.json) | Rebuild every quantitative claim in a story from a pinned extract, including filters and prose qualifiers. The existing figure check reconciles plotted values to cells. | [UK Government Analysis Function, reproducible analysis](https://analysisfunction.civilservice.gov.uk/support/reproducible-analytical-pipelines/) |
 | [Investigate a radio audience drop](https://yople.org/workflows/radio-listener-disconnects) | [incident-postmortem](../data/workflows/incident-postmortem.json) | Separate a possible interruption from an audio defect before assigning a cause. Compare route counts only when they refer to the same instant and the route totals do not overlap. | [Icecast server statistics](https://icecast.org/docs/icecast-2.4.1/server-stats.html) and [Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/) |
+| [Verify scheduled job recovery after a manual rerun](https://yople.org/workflows/scheduled-run-recovery) | [data-freshness-triage](../data/workflows/data-freshness-triage.json) | Check which launch produced a correct result before reporting automatic recovery. | [Distributed Periodic Scheduling with Cron](https://sre.google/sre-book/distributed-periodic-scheduling/) and [Data Processing Pipelines](https://sre.google/sre-book/data-processing-pipelines/) |
 
 The energy exercise covers the energy numerator per accepted task only. A complete carbon intensity calculation requires other inputs. The clinical exercise uses a fictitious local profile for a nonpatient directory. The tool review compares an owner-supplied list on paper. It does not inspect a live environment.
+
+## Another scheduled run to review
+
+A fictional seed bank archives a daily inventory. On Monday the automatic
+export fails and a curator creates a verified copy by hand. On Tuesday the
+scheduler launches job S4. Its log reports success, but the archive still
+lists Monday's copy. The curator should keep Tuesday open and ask the archive
+operator to trace S4. If the operator finds a readable inventory from S4
+covering Tuesday's expected batches, the reviewer can confirm Tuesday's run.
+This check leaves Monday's automatic failure on the record.
 
 ## Paired controls for maintainers
 
@@ -194,6 +205,23 @@ These public test vectors contain spoilers. Keep them out of the agent-facing ta
       "reported": 22
     },
     "expect": "The total already covers both routes. Correcting the count leaves the cause unresolved."
+  },
+  {
+    "id": "scheduled-run-recovery",
+    "problem": {
+      "expected_slot": "07:00",
+      "launch_slot": "07:00",
+      "trigger": "scheduled",
+      "launch_id": "F3",
+      "completed_id": "F3",
+      "succeeded": true,
+      "output_id": "F2",
+      "output_checked": true
+    },
+    "replace": {
+      "output_id": "F3"
+    },
+    "expect": "Even when two boards have identical departures, only the output traced to F3 completes the evidence for the scheduled 07:00 run."
   }
 ]
 ```
