@@ -17,11 +17,48 @@ const ns = "io.modelcontextprotocol/";
 const headers = { "Content-Type": "application/json", Accept: "application/json, text/event-stream" };
 
 // Node compresses the validated JSON at build time. The mirror needs only Web APIs.
-const pack = text => gzipSync(text, { level: 9 }).toString("base64");
+// Z85 (https://rfc.zeromq.org/spec/32/) packs four compressed bytes into
+// five string-safe ASCII characters. A separate digit records zero padding.
+const alphabet = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ.-:+=^!/*?&<>()[]{}@%$#";
+function encodeBlocks(bytes) {
+  assert.equal(bytes.length % 4, 0);
+  const output = Buffer.alloc(bytes.length / 4 * 5);
+  for (let i = 0, at = 0; i < bytes.length; i += 4, at += 5) {
+    let word = bytes.readUInt32BE(i);
+    for (let j = 4; j >= 0; --j) {
+      output[at + j] = alphabet.charCodeAt(word % 85);
+      word = Math.floor(word / 85);
+    }
+  }
+  return output.toString("ascii");
+}
+
+function decodeBlocks(text) {
+  if (text.length % 5) throw Error("Truncated snapshot");
+  const digits = new Map(Array.from(alphabet, (letter, i) => [letter, i]));
+  const view = new DataView(new ArrayBuffer(text.length / 5 * 4));
+  for (let i = 0, at = 0; i < text.length; i += 5, at += 4) {
+    let word = 0;
+    for (let j = 0; j < 5; j++) word = word * 85 + digits.get(text[i + j]);
+    if (!Number.isInteger(word) || word > 0xffffffff) throw Error("Invalid snapshot block");
+    view.setUint32(at, word);
+  }
+  return new Uint8Array(view.buffer);
+}
+
+function pack(text) {
+  const raw = gzipSync(text, {level:9});
+  const pad = (4 - raw.length % 4) % 4;
+  return String(pad) + encodeBlocks(Buffer.concat([raw, Buffer.alloc(pad)]));
+}
+
 async function unpack(encoded) {
-  const raw = atob(encoded);
-  const bytes = new Uint8Array(raw.length);
-  for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+  if (!/^[0-3]/.test(encoded)) throw Error("Invalid snapshot header");
+  const pad = Number(encoded[0]);
+  const padded = decodeBlocks(encoded.slice(1));
+  const end = padded.length - pad;
+  if (end <= 0 || padded.subarray(end).some(Boolean)) throw Error("Invalid snapshot padding");
+  const bytes = padded.subarray(0, end);
   const stream = new Response(bytes).body.pipeThrough(new DecompressionStream("gzip"));
   return new Response(stream).text();
 }
@@ -57,7 +94,9 @@ function mirror(encoded) {
   assert.equal(moduleText.split(entry).length, 2);
   assert.equal(moduleText.split(marker).length, 2);
   const body = moduleText.replace(marker, "snapshot").replace(entry, "return {");
-  return `${unpack}
+  return `const alphabet = ${JSON.stringify(alphabet)};
+${decodeBlocks}
+${unpack}
 ${keywords}
 ${restoreSnapshot}
 function createMirror(snapshot) {
@@ -130,6 +169,21 @@ async function bundle(read) {
   assert.equal(JSON.stringify(restored), json, "Frozen snapshot must round-trip byte for byte");
   return { source, workflows, records };
 }
+
+const vector = Buffer.from("864fd26fb559f75b", "hex");
+assert.equal(encodeBlocks(vector), "HelloWorld");
+assert.deepEqual(decodeBlocks("HelloWorld"), new Uint8Array(vector));
+for (const bad of ["HelloWorl", "ab cd", "#####"]) assert.throws(() => decodeBlocks(bad));
+const padding = new Set();
+for (let i = 0; i < 16; i++) {
+  const value = "short sample".slice(0, i);
+  const encoded = pack(value);
+  padding.add(encoded[0]);
+  assert.equal(await unpack(encoded), value);
+}
+assert.equal(padding.size, 4);
+await assert.rejects(unpack("4HelloWorld"));
+await assert.rejects(unpack("1HelloWorld"));
 
 const sample = { label: 'שלום, мир 🌱 ~0;~~ ~1;0 \\ "quoted" \n $& export default {', raw: '{"id":"same","ref":"same"}\n' };
 const packed = pack(JSON.stringify(sample));

@@ -1,0 +1,586 @@
+{
+  "export-row-multiplicity": {
+    "context_a": "A plant lab compares two read-only exports of repeated calibration readings. Three rows versus two expose a missing repeat and the analyst checks both multiplicities.",
+    "context_b": "An archive volunteer compares two room-inventory tallies that deliberately permit identical entries. Two blue boxes and one red box survive reordering. Absence of a type map holds the comparison.",
+    "prerequisites": "Two synthetic exports of the same selected record population, a typed column contract and an explicit statement that row order is immaterial.",
+    "failure": "the row population, types, null notation or ordering contract is unknown.",
+    "acceptance": "Typed row differences with multiplicity, including the extra and missing counts.",
+    "handoff": "Read both signed-off export contracts and independently recompute a count for every distinct tuple. Supply the difference ledger and retain unmatched records for repair of the export. Equal bags support equivalent fixture content only."
+  },
+  "export-selection-boundary": {
+    "context_a": "A spreadsheet analyst compares two weather exports frozen at R5 using different daily boundaries. Request a matching window before looking for format changes.",
+    "context_b": "A museum systems librarian compares a text export and a database dump filtered to verified catalog lots. Versions agree and boundaries disagree. Select the same frozen interval and hold when the filter definition is missing.",
+    "prerequisites": "Export manifests for two supplied files giving exact source revision, predicate and start/end of the selected window in the same units.",
+    "failure": "selection metadata is absent or its meaning is ambiguous.",
+    "acceptance": "An eligibility ledger listing incompatible selection fields, independently of row counts.",
+    "handoff": "Confirm each manifest is tied to its corresponding export and identify what metadata was and was not verified. A shared selection is necessary. Compare the actual rows separately."
+  },
+  "distribution-test-binding": {
+    "context_a": "A package release coordinator maps source and binary packages to their respective tests. A stale tar receipt is flagged before sign-off.",
+    "context_b": "An exhibition publisher verifies printable PDF and digital EPUB built from one edition. The newer EPUB has a different checksum and requires its own review. If the edition is absent, stop.",
+    "prerequisites": "A frozen manifest of candidate artifact names, SHA-256 digests and source revision. Producer receipts. And passed test receipts keyed to names and digests.",
+    "failure": "the candidate roster, digests or receipt identities are incomplete.",
+    "acceptance": "A per-artifact evidence matrix that identifies unsupported filenames and receipt mismatches.",
+    "handoff": "Verify evidence identity and ensure every candidate format is represented. Return a local matrix for the release reviewer, with any untested bytes unapproved. A match supports this candidate only and does not authorize publication."
+  },
+  "package-install-origin-isolation": {
+    "context_a": "A scientific tool maintainer tests both source and binary deliveries. One imports the original module from a local working tree, so they repeat that install in a clean environment.",
+    "context_b": "A course team ships an offline browser exercise both as a precompiled bundle and as a buildable project. Testing the bundle must load its files from the installed specimen. A dev-server source fallback is rejected.",
+    "prerequisites": "A synthetic install receipt for every required delivery format, declared isolated environment and source-tree location, resolved loaded module paths categorized by the runner and test status.",
+    "failure": "required format receipts or origin evidence are absent or unverifiable.",
+    "acceptance": "An origin matrix showing formats with an independent install, only installed-package imports, and passing tests.",
+    "handoff": "Read the runner's loaded module location and confirm the candidate identity and environment are distinct for each format. Return each format's eligibility and observed exception. Passing checks do not establish every platform is supported."
+  },
+  "offline-run-input-closure": {
+    "context_a": "A climate researcher reruns a chart offline while a local lookup cache is accidentally accessed. The cache must be approved and frozen or excluded before a new candidate run.",
+    "context_b": "A museum archive reproduces an audio transcript display that loads an undeclared local glossary. The reader team freezes and records a permitted glossary or removes the dependency. Unknown trace coverage pauses the claim.",
+    "prerequisites": "Manifest of required runtime inputs, hashes, approved alternatives and a complete sandbox read receipt for the supplied replay.",
+    "failure": "manifest completeness, read tracing coverage or network isolation is unknown.",
+    "acceptance": "A dependency closure table with missing, undeclared or changed input names and a claim limited to the witnessed run.",
+    "handoff": "Recompute the set differences from independent input and read receipts. Require newly observed inputs to be reviewed and frozen before rerunning. Equal output with hidden reads does not establish offline reproducibility."
+  },
+  "analysis-member-tolerance": {
+    "context_a": "An orchard research team audits a moisture simulation against a fixed plot-label roster. Omitted B requires investigation even though two shared readings match.",
+    "context_b": "A cultural venue compares quarterly energy simulations for three halls from two implementations. A missing hall prevents equivalence even when every reported hall is within tolerance.",
+    "prerequisites": "Two fictional analysis results keyed by member and unit, the expected member roster, and an approved absolute tolerance in base units.",
+    "failure": "the expected roster, units or comparison tolerance is missing or incompatible.",
+    "acceptance": "A comparison listing absent and extra members, unit issues and absolute differences above tolerance.",
+    "handoff": "Independently compare the expected roster and the maximum allowed difference. A result match is limited to these members and units. Record missing members even if remaining values and an aggregate agree."
+  },
+  "image-acquisition-precision": {
+    "context_a": "A heritage curator prepares a label for a historic landscape photo whose capture day is documented but scan time is newer. Use day-level precision.",
+    "context_b": "A botanical monitoring technician compares daily time-lapse stills of seed trays to an hour-specific report. The recorded capture window spans six hours, so the technician labels the full window instead of inferring an exact time.",
+    "prerequisites": "A supplied image of a fictional landscape or object, authenticated capture interval and timezone, proposed claim interval, and any later processing dates explicitly labeled.",
+    "failure": "the acquisition evidence or common time basis is missing.",
+    "acceptance": "A supported acquisition interval and a verdict on the proposed narrower claim.",
+    "handoff": "Check interval containment independently and attach the supported interval and evidence type to the draft. A capture interval is metadata evidence, with no inference about any person or event."
+  },
+  "mosaic-acquisition-window": {
+    "context_a": "An environmental map editor checks a lake surface mosaic where old imagery and cloud obstruction fill two cells. They report supported coverage and leave excluded cells marked.",
+    "context_b": "An observatory curator publishes a dated composite of abstract celestial grid cells. Two panels derive from a different night. The date-qualified display must exclude or replace them, and uncertain tile metadata pauses sign-off.",
+    "prerequisites": "A requested cell roster, target half-open date window, and one selected source tile acquisition day and quality state per cell.",
+    "failure": "the requested roster, dates, quality labels or selected cell provenance is ambiguous.",
+    "acceptance": "A grid ledger listing usable and excluded cell IDs and supported cell count.",
+    "handoff": "Independently recompute roster membership and excluded IDs. Record the qualified fraction and date window. No claim about an excluded cell follows from the mosaic display."
+  },
+  "qualified-zero-observation": {
+    "context_a": "A greenhouse researcher logs falling petals. A blocked camera's zero record is ineligible while qualified zero counts remain in the table.",
+    "context_b": "A workshop quality technician counts bubbles in test coupons for fixed inspection windows. One incomplete viewing window cannot support a zero-bubble observation despite recording zero.",
+    "prerequisites": "Required fictional sampling windows. Measured count, instrument readiness and valid sampling duration per window. And a predeclared minimum valid duration.",
+    "failure": "the threshold, count units or acknowledgment of instrument status is missing.",
+    "acceptance": "A ledger of qualified zero counts, qualified positive counts and unsupported windows.",
+    "handoff": "Check the eligibility ledger independently and describe the fraction of expected windows that qualify. Limit a zero result to the observed conditions and stated protocol. Do not infer continued absence during gaps."
+  },
+  "snapshot-resource-closure": {
+    "context_a": "A museum archivist prepares a self-contained kiosk exhibit, discovering an offline font dependency omitted from the file manifest.",
+    "context_b": "A university library preserves an interactive lab handout whose local chart script requires a versioned color table. The librarian documents missing resources and tests the saved pages with no network.",
+    "prerequisites": "A fictional archive entry page, directed local resource references, reviewed manifest of captured files and declaration of which links are required for the intended offline reader.",
+    "failure": "the entry page, required dependency map or manifest scope is incomplete.",
+    "acceptance": "A reachable-resource ledger, with missing dependencies and unsupported offline functionality.",
+    "handoff": "Independently walk the reachability map and compare actual reader output offline with the stated intended capabilities. Return exact missing dependencies and limits. No live resource fetch is required in the exercise."
+  },
+  "source-correction-descendants": {
+    "context_a": "A garden newsletter traces a revised pollen measurement through its spreadsheet and chart. Only dependent pollen publications become candidates for a correction review.",
+    "context_b": "A museum exhibit editor corrects a catalog object's fabricated measurement in an internal teaching example. A wall panel and the derived handout need rechecking. Unrelated captions remain outside the field-specific lineage.",
+    "prerequisites": "An original fictional source revision, named corrected field, directed versioned dependencies describing field use, and a complete set of reader-facing artifacts under review.",
+    "failure": "field-level dependencies, version identity or reader-facing roster is incomplete.",
+    "acceptance": "A revision-specific list of derivative artifacts whose dependency on the corrected field requires review.",
+    "handoff": "Independently trace the first and downstream links from the exact old revision and confirm the final reader-facing roster. Record the review candidates without assuming any changes have been made or publishing revised claims."
+  },
+  "geometry-geojson-envelope-completeness": {
+    "context_a": "A fictional habitat legend with points (1,2), (4,1), (3,5) exports the corrected extent [1,1,4,5].",
+    "context_b": "An illustrated geology exercise has points (-4,3), (-2,8), (-5,7), hence the narrow nonwrapping envelope [-5,3,-2,8].",
+    "prerequisites": "Fictional two-dimensional points, declared tight bbox, complete set and nonwrapping assumptions.",
+    "failure": "the point set is incomplete or a wraparound domain is possible.",
+    "acceptance": "Corrected bounds and omitted-point witness.",
+    "handoff": "Recalculate from the original vertex list, record the excluded extremes, propose corrected metadata and hand it off for review."
+  },
+  "geometry-geojson-ring-winding": {
+    "context_a": "A fictional habitat polygon uses a 4 by 4 square with a 2 by 2 hole. The hole must run clockwise.",
+    "context_b": "A mock landscape triangle with vertices (0,0),(0,6),(2,0),(0,0) has negative signed area and requires shell reversal.",
+    "prerequisites": "Two-dimensional nonwrapping simple closed rings and their shell/hole roles.",
+    "failure": "closure, simplicity, or shell/hole assignment is unverified.",
+    "acceptance": "List of rings requiring reversal for canonical export.",
+    "handoff": "Independently check the direction with a boundary sketch, propose reversal of offending rings while preserving all vertices, and hand off the export note."
+  },
+  "geometry-coordinate-uncertainty-declaration": {
+    "context_a": "A fictional survey sketch prints six places with a 0.04-unit independently supported bound and must remove the 0.000001-unit claim.",
+    "context_b": "A synthetic botanical plot stores four decimal places with uncertainty 0.2 toy units. A reported 0.01-unit bound also lacks support.",
+    "prerequisites": "Declared independent error bound, same-unit claimed bound, coordinate formatting precision and its provenance.",
+    "failure": "the independent uncertainty basis or comparable units is unavailable.",
+    "acceptance": "Review note preserving the justified uncertainty bound.",
+    "handoff": "Check the certificate independently, recommend the supported bound or softer wording for the fictional figure, and send the note for review."
+  },
+  "geometry-geotiff-point-area-domain": {
+    "context_a": "A synthetic 5 by 3 temperature sample grid has maximum point indexes (4,2).",
+    "context_b": "A fictional 2 by 7 sediment area raster has outer native domain [0,0,2,7], while its point version ends at (1,6).",
+    "prerequisites": "Image dimensions, explicit raster type and reported native domain.",
+    "failure": "the raster type or dimensions are unknown.",
+    "acceptance": "Correct index-space domain and explanation of point versus area interpretation.",
+    "handoff": "Reconstruct a small index diagram independently, correct any domain label and report exactly which raster interpretation it establishes."
+  },
+  "geometry-raster-affine-cell-area": {
+    "context_a": "An imaginary soil map uses edge vectors (4,1),(2,3) and area 10 m².",
+    "context_b": "A simulated dye grid uses vectors (5,2),(1,4). Its planar cell area is 18 m² rather than 20.",
+    "prerequisites": "Area-valued raster, planar metric coordinate units, invertible 2 by 2 linear component and candidate area.",
+    "failure": "linear component is singular or the metric plane and area semantics are unverified.",
+    "acceptance": "Per-cell planar area in square metres with determinant evidence.",
+    "handoff": "Rebuild the edge parallelogram independently, correct the area label, and record that this is planar area only."
+  },
+  "geometry-geotiff-affine-tag-conflict": {
+    "context_a": "A mock terrain grid uses shear and requires the matrix without the scale tag.",
+    "context_b": "A second fictional axis-parallel bathymetric grid may encode scale plus tiepoint without a matrix. A duplicated matrix alongside that scale must be reviewed.",
+    "prerequisites": "Complete TIFF directory tag inventory and required affine geometry type.",
+    "failure": "tag inventory or geometry requirement is incomplete.",
+    "acceptance": "Tag conflict and proposed encoding correction for format review.",
+    "handoff": "Inspect the declared affine matrix separately and propose removing the competing scale tag. Report tag consistency only, with no claim about coefficients."
+  },
+  "geometry-affine-heldout-residual": {
+    "context_a": "An imaginary calibrated map table with squared residuals 0 and 25 fails its 3 m held-out RMS threshold.",
+    "context_b": "A fictional fluid-grid model has independent residual vectors (1,0) and (0,2). Squared RMS 2.5 clears its locally declared 2 m threshold.",
+    "prerequisites": "Fictional predicted and certified coordinate pairs independent of the fit, metric units and RMS residual limit.",
+    "failure": "the certified positions are fit controls, independence is unknown, or units differ.",
+    "acceptance": "Held-out squared RMS ledger and pass or review decision.",
+    "handoff": "Have a separate reviewer recompute residuals from the paired coordinates, request model revision or a narrowed claim for a discrepancy, and preserve the holdout evidence."
+  },
+  "geometry-cf-packed-validity": {
+    "context_a": "An imaginary soil layer decodes raw 2 and 10 to 4 and 8, leaving out-of-range and fill slots missing.",
+    "context_b": "A synthetic reflectance layer uses raw [0,5,-99], range [0,10], fill -99, scale 0.1, offset 2, and must yield [2,2.5,null].",
+    "prerequisites": "Raw values, raw fill sentinel, raw valid interval, scale, offset and decoded candidate.",
+    "failure": "raw validity contract or conversion attributes are unavailable.",
+    "acceptance": "Decoded values preserving invalid entries as missing.",
+    "handoff": "Have an independent checker decode from the raw values, correct the derived layer without filling missing cells, and hand off the decoded array with provenance."
+  },
+  "geometry-cf-actual-range": {
+    "context_a": "A fictional elevation grid with decoded [9,null,3,12] supports only [3,12] as actual_range.",
+    "context_b": "An invented salinity grid [0,8,8,null] has actual range [0,8]. A fully missing array must omit the attribute.",
+    "prerequisites": "Fully decoded values including missing entries, reported actual_range attribute.",
+    "failure": "decoded array coverage or validity semantics are incomplete.",
+    "acceptance": "Exact extrema or evidence that an actual range is unavailable.",
+    "handoff": "Recompute from the file's validated values independently. Propose a corrected or removed attribute and hand off the range reconciliation."
+  },
+  "geometry-cf-flag-mask-meaning": {
+    "context_a": "A simulated reflectance quality flag 9 identifies saturation and correction together.",
+    "context_b": "A toy ice model uses flag 6 with the same schema: 6&6=6, so it matches neither exclusive mode value 2 nor 4. A different schema would be required to name that combination.",
+    "prerequisites": "Raw flag integer, named mask/value definitions and candidate meanings.",
+    "failure": "a mask, corresponding value, or definition list is unavailable.",
+    "acceptance": "Matching condition list tied to the supplied flag definitions.",
+    "handoff": "Recompute the bit truth table independently. Correct the candidate flags and record that the interpretation depends on this explicit schema."
+  },
+  "geometry-cf-cell-method-order": {
+    "context_a": "A fictional moisture map with rows [8,0],[0,6] has mean of spatial maxima 7.",
+    "context_b": "A model wind magnitude grid [12,2],[0,8] has mean of spatial maxima 10 and maximum of temporal means 6.",
+    "prerequisites": "Complete equal-weight time-by-area values, declared cell method sequence, candidate aggregate.",
+    "failure": "axis order, operation sequence or interval weights are missing.",
+    "acceptance": "Reconstructed sequence of intermediate totals and corrected result.",
+    "handoff": "Recompute using a cross-axis table, correct the aggregate and its method description if inconsistent, and hand off both for review."
+  },
+  "geometry-cf-gathered-grid-index": {
+    "context_a": "An imaginary ocean mask compressed to [5,8,3] restores values into indexes 0,2,4 of a 2-by-3 grid.",
+    "context_b": "A toy glacier grid 3-by-2 with indexes [1,5] and values [7,4] restores [[null,7],[null,null],[null,4]].",
+    "prerequisites": "Original dimensions in declared compression order, gathered linear indexes, corresponding values and candidate grid.",
+    "failure": "dimension order, index uniqueness or index bounds cannot be established.",
+    "acceptance": "Reconstructed grid with absent slots and explicit index interpretation.",
+    "handoff": "Independently draw the index grid, repair misplaced cells without interpolating absent positions, and hand over the decoded fixture."
+  },
+  "geometry-cf-temperature-difference": {
+    "context_a": "A simulated model anomaly of 2.5 degC converts numerically to a difference of 2.5 K.",
+    "context_b": "A fictional soil temperature of 15 degC tagged on-scale converts to 288.15 K. A deviation of 15 degC uses 15 K.",
+    "prerequisites": "Source and destination temperature units, on-scale versus difference metadata, candidate value.",
+    "failure": "the temperature kind or conversion units are unknown.",
+    "acceptance": "Converted value and preserved temperature-kind declaration.",
+    "handoff": "Independently check the metadata and formula. Correct the number and preserve its kind before handing off the note."
+  },
+  "geometry-ugrid-connectivity-index": {
+    "context_a": "A fictional triangular face encoded as 2,4,5,99 normalizes to 1,3,4.",
+    "context_b": "A toy four-node basin mesh with start_index 0 and row [0,2,3,-1] padded by -1 keeps node indices 0,2,3.",
+    "prerequisites": "Fictional face row, number of nodes, start_index and fill value.",
+    "failure": "the source index base or sentinel is unverified in an incomplete metadata manifest.",
+    "acceptance": "Normalized zero-based face node indexes and removed padding.",
+    "handoff": "Verify against an independently numbered mesh node table, propose corrected indices and provide the result for structural review."
+  },
+  "geometry-ugrid-value-domain": {
+    "context_a": "A toy basin model's face scalar has four values and must use F despite a coincident node count.",
+    "context_b": "A simulated pipe-mesh edge scalar with dimensions {'node':'p','edge':'l','face':'q'} belongs to l even where l and q have equal length.",
+    "prerequisites": "Fictional mesh dimension names and explicit data variable location attribute.",
+    "failure": "the value-location attribute or mesh dimension mapping is unavailable.",
+    "acceptance": "Required spatial dimension name and mismatch note.",
+    "handoff": "Recheck the association from the independent topology manifest, request rebinding or regeneration from supported data and provide a review-only finding."
+  },
+  "geometry-tile-matrix-limit-membership": {
+    "context_a": "A fictional forest schematic has matrix 8-by-8 but only rows 2..5 and cols 1..3 described as available.",
+    "context_b": "An imagined heat-risk chart has a 10-by-10 matrix limited to rows 0..2 and cols 5..6; [2,6] qualifies while [2,4] does not.",
+    "prerequisites": "Regular matrix shape, inclusive row/column limits, candidate tile indexes and reported availability.",
+    "failure": "the matrix-specific limits or indexing type are unknown.",
+    "acceptance": "Availability list constrained to the declared tile limits.",
+    "handoff": "Check boundary pairs independently and propose a corrected availability claim. Record that index membership establishes declared availability, not actual retrieval."
+  },
+  "geometry-tile-nominal-resolution": {
+    "context_a": "A toy forest-density tile matrix uses denominator 25000 and a nominal 7 metre cell.",
+    "context_b": "A mock contour tile matrix uses denominator 50000 and a fictional unit equal to 2 m. Nominal size is again 7 units.",
+    "prerequisites": "Declared scale denominator, OGC reference pixel size, meters per planar CRS unit and reported cell size.",
+    "failure": "reference convention, unit conversion or denominator is unknown.",
+    "acceptance": "Reconstructed nominal model units per rendering cell.",
+    "handoff": "Have the reviewer recalculate from metadata and correct only the nominal resolution field. Unrelated measurement accuracy is not established."
+  },
+  "geometry-cf-bounds-dimension-order": {
+    "context_a": "An imaginary model grid uses [r,c] coordinates and a four-vertex bounds dimension. Expected layout [r,c,v].",
+    "context_b": "A synthetic interval coordinate of dimension t has two endpoint vertices. The expected bounds layout is [t,b], not [b,t].",
+    "prerequisites": "Coordinate dimension order, available bounds dimension order, named vertex dimension.",
+    "failure": "coordinate dimensions or the vertex dimension are unknown.",
+    "acceptance": "Required bounds dimension order and structural correction note.",
+    "handoff": "Cross-check dimension lengths and the fixture's declared array order independently. Propose the required metadata-plus-storage repair and do not pretend a label change transposes data."
+  },
+  "geometry-cf-interpolation-discontinuity": {
+    "context_a": "A fictional optical grid jumps from 3 to 12 between neighboring indexes. Index 4 must equal 12.",
+    "context_b": "A simulated scan uses tie indexes [0,2,3,6] and values [0,2,8,14]. Index 4 within the second continuous segment interpolates to 10.",
+    "prerequisites": "Fictional ordered tie-point indexes, corresponding coordinate values, declared continuity mapping and target index.",
+    "failure": "the tie-point mapping or subarea boundaries are unknown.",
+    "acceptance": "Reconstructed coordinate using only its own continuous subarea.",
+    "handoff": "Verify from the two original continuous subareas separately, repair the sample value and send an auditable boundary note to the metadata reviewer."
+  },
+  "aggregate-reference-mix": {
+    "context_a": "Fixture test desk: reference-weighted improvement is 10 points.",
+    "context_b": "Printing check: two equal reference stocks move from 70% and 50% to 80% and 60%. The standardized share rises 10 points from 60% to 70%.",
+    "prerequisites": "Per-period pass and total counts for each component type, shared strata, and reference mix weights.",
+    "failure": "Component definitions changed, reference weights absent, or any required stratum denominator is zero.",
+    "acceptance": "Reference-weighted rates for both periods, difference in percentage points, and interpretation.",
+    "handoff": "Independently check all four ratios, the common weights, and the sign of the result."
+  },
+  "aggregate-batch-mean": {
+    "context_a": "Calibration workshop: eight pieces have mean 10.",
+    "context_b": "Craft class prepares three tiles averaging 2 and nine averaging 6. The twelve-tile mean is 5, rather than the group average of 4.",
+    "prerequisites": "Exact group means and positive counts of disjoint units on a common scale.",
+    "failure": "Group count, disjointness, measurement definition, or precision of summaries is unknown.",
+    "acceptance": "Combined mean and reproducible group contributions.",
+    "handoff": "Check totals using an independent multiplication and division before returning the mean for review."
+  },
+  "aggregate-overall-variance": {
+    "context_a": "Two three-part batches have overall sample variance 8.",
+    "context_b": "Two sets of three tiles with means 1 and 5 and sample variances 4 produce the same within 16 and between 24, also yielding 8.",
+    "prerequisites": "Disjoint groups with n, mean and sample variance for each. Same units and variance convention.",
+    "failure": "Any group sample variance convention, grouping disjointness or units are uncertain.",
+    "acceptance": "Within and between squared-deviation ledger, total count and overall sample variance.",
+    "handoff": "Independently reconstruct any supplied raw toy values and verify the combined squared deviations before handoff."
+  },
+  "aggregate-exposure-rate": {
+    "context_a": "A test engineer reports two interruptions per 100 running hours.",
+    "context_b": "Two simulated conveyors report 2 stoppages in 80 hours and 5 in 120 hours, totaling 3.5 per 100 operating hours.",
+    "prerequisites": "Disjoint qualified operating-hour records and corresponding fictional failure counts.",
+    "failure": "Exposure interval alignment or operating-hour qualification is unknown.",
+    "acceptance": "Aggregate count and per-100 operating-hour event rate.",
+    "handoff": "Independently total events and exposure and check the scale before sending the worksheet."
+  },
+  "aggregate-chained-percent": {
+    "context_a": "A synthetic production index returns to 100.",
+    "context_b": "A learning simulation starts at 200, falls 50%, then rises 20%. It ends at 120, a net change of -40%.",
+    "prerequisites": "One positive starting index, chronological percentage movements, and confirmation of consistent definition.",
+    "failure": "The sequence is incomplete, an index basis changed, or the original relative-change denominator is invalid.",
+    "acceptance": "Ending index and compounded percentage movement from the original value.",
+    "handoff": "Reconstruct all intermediate values independently and verify the final denominator."
+  },
+  "aggregate-annual-window": {
+    "context_a": "Research review: annual average growth is 10%, endpoint growth 120%.",
+    "context_b": "A reading program index is 60 throughout year A. Year B is 60 except December at 120. Annual average goes 60 to 65, or 8.333...%, while December change is 100%.",
+    "prerequisites": "Two complete monthly index vectors on the same basis, a requested annual-mean comparison and a reported percentage.",
+    "failure": "A month is missing or the index definitions or bases differ.",
+    "acceptance": "Both annual means, annual-average change, same-month endpoint comparison, and a scoped draft correction.",
+    "handoff": "Independently calculate both sums and endpoint ratio, and verify which time summary the claim asks for."
+  },
+  "aggregate-score-direction": {
+    "context_a": "Packing trial: both changes give 20% improvement under the specified weighting.",
+    "context_b": "Model railway bench increases correct switches from 80 to 100 and reduces reset time from 20 to 18. Directional changes +25 and +10 average +17.5%.",
+    "prerequisites": "Positive metric baselines, comparable current values, preferred directions, and a declared equal-weight scoring rule.",
+    "failure": "A metric direction, positive baseline, or declared score rule is missing.",
+    "acceptance": "Direction-normalized component changes and score. Explicit arithmetic repair.",
+    "handoff": "Have a second reviewer check signs, baselines and the component arithmetic before acceptance."
+  },
+  "aggregate-converted-precision": {
+    "context_a": "Rail workshop: 850 mm becomes 0.850 m at the declared resolution.",
+    "context_b": "Ceramic sample recorded as 32 mm is displayed as 3.2 cm when the required display increment is 0.1 cm.",
+    "prerequisites": "Recorded value, exact conversion multiplier, documented destination display increment and rounding tie convention.",
+    "failure": "The source precision, exact multiplier or allowed destination increment cannot be established.",
+    "acceptance": "Converted display string preserving the target increment and source measurement provenance.",
+    "handoff": "Independently convert the increment and test the display against the declared rounding rule."
+  },
+  "aggregate-withheld-cells": {
+    "context_a": "Material review has subtotal 7 and three unresolved status rows.",
+    "context_b": "Sample aggregate [2, X, 0, R] with X suppressed and R rounded-zero has a visible numeric subtotal of 2, two marker cells and no exact complete total.",
+    "prerequisites": "Fictional aggregate cells and their complete table-specific legend.",
+    "failure": "Any marker is unrecognized or the legend is absent.",
+    "acceptance": "Subtotal of numeric cells, separate status counts and a completeness flag.",
+    "handoff": "Independently check the visible numeric sum and marker counts, and verify the revised note avoids a complete-total claim."
+  },
+  "aggregate-frame-gaps": {
+    "context_a": "Block inspection: three of four target blocks appear.",
+    "context_b": "A training library targets sample objects P,Q,R. A frame P,Q,Q,S gives two eligible units, one duplicate, missing R and extra S.",
+    "prerequisites": "Certified fictional target units, canonicalized frame entries, confirmation that alias mappings are complete.",
+    "failure": "Target list or canonical key mapping is uncertain.",
+    "acceptance": "Coverage ledger with distinct eligible count, omitted target keys, excess keys and surplus repeated rows.",
+    "handoff": "Independently reconstruct both sets and row multiplicities before sending the frame worksheet."
+  },
+  "aggregate-collection-response": {
+    "context_a": "Test lab collects qualifying outputs from 8 of 10 provisional denominator units.",
+    "context_b": "Archive worksheet has 4 full, 2 qualifying partial, 2 in-scope missing, 3 confirmed out of scope and 2 pending. 6/10=60%.",
+    "prerequisites": "Counts of complete submissions, qualifying partials, in-scope failures, confirmed out-of-scope units and pending units.",
+    "failure": "Status classes, qualification of partial returns or the pending-unit denominator convention are undocumented.",
+    "acceptance": "One provisional response rate with numerator, denominator and excluded count.",
+    "handoff": "Independently tally the numerator and denominator and confirm excluded units are genuinely out of scope."
+  },
+  "aggregate-finite-population": {
+    "context_a": "A block lot with half the units measured uses an estimated mean variance of 2.",
+    "context_b": "A fictional shelf population of 20 units has 5 sampled, sample variance 20 and complete simple random selection without replacement. Estimated mean variance is 0.75*20/5=3.",
+    "prerequisites": "Finite population size N, sample count n, sample variance with divisor n-1 and confirmed complete simple random design without replacement.",
+    "failure": "Sampling design, complete response, sample variance convention or finite population size is uncertain.",
+    "acceptance": "Estimation worksheet with sampling fraction and corrected estimated variance of the sample mean.",
+    "handoff": "Independently calculate the factor, variance and sample fraction. Confirm no uncertainty claim beyond this estimator."
+  },
+  "aggregate-combined-median": {
+    "context_a": "Materials review: pooled middle values are 8 and 9.",
+    "context_b": "Library exercise: groups [1,2,4] and [10,11,12] yield combined median 7 from middle values 4 and 10.",
+    "prerequisites": "Complete disjoint member values from each group on the same measurement scale.",
+    "failure": "Member values, group disjointness or common measurement scale are unavailable.",
+    "acceptance": "Sorted pooled list, contributing count and combined median.",
+    "handoff": "Independently locate the middle ranks and report the total number of pooled observations."
+  },
+  "aggregate-scaled-variance": {
+    "context_a": "Bench worksheet: conversion doubles deviations and quadruples variance.",
+    "context_b": "A toy instrument transforms x to 3*x-2. Original variance 4 becomes 36 in squared target units.",
+    "prerequisites": "Original variance, exact conversion scale a and offset b in y=a*x+b.",
+    "failure": "A conversion coefficient, original unit definition or variance convention is unknown.",
+    "acceptance": "Variance in squared destination units and the conversion rule.",
+    "handoff": "Independently check using centered toy values and verify the squared destination unit."
+  },
+  "aggregate-design-total": {
+    "context_a": "Component sampling gives a target-total estimate of 20.",
+    "context_b": "Fictional card collection samples values 6 with inclusion probability 0.5 and 2 with inclusion probability 0.25. The estimated total is 12+8=20.",
+    "prerequisites": "Complete fictional sampled observations paired with their design inclusion probabilities and confirmation the target design is valid.",
+    "failure": "Known positive inclusion probabilities, complete measured outcomes or the target design are not confirmed.",
+    "acceptance": "Weighted contribution per observation and Horvitz-Thompson total estimate.",
+    "handoff": "Independently compute each inverse weight and total. Label the numerical result as an estimate rather than an exact census."
+  },
+  "archive-replica-fixity": {
+    "context_a": "A library storage curator compares three replica digest receipts for a fixed exhibit XML file and finds only R3 matches the cataloged digest. They document a repair candidate without changing replicas.",
+    "context_b": "An art school checks two stored copies of a masters sheet against the accepted edition digest. An unreadable copy or unknown edition record prevents an automatic selection.",
+    "prerequisites": "Expected digest of a named immutable version, declared algorithm, and fresh independent digest readings from the required replica roster.",
+    "failure": "the exact object's approved digest, algorithm or replica readings are missing.",
+    "acceptance": "A local repair-source proposal and replica discrepancy table bound to the named object version.",
+    "handoff": "Independently recheck the expected record's version, algorithm and candidate replica receipt. Document the matching source, rejected replicas and read-only repair proposal. The exercise authorizes no overwrite, deletion or restoration."
+  },
+  "archive-container-payload-parity": {
+    "context_a": "An education archive converts a preserved two-file package into a new wrapper. It can preserve both payload members while reporting the changed container digest.",
+    "context_b": "A botanical data team recompresses a small distribution. It compares full member contents for migration review and documents the newly produced package's separate digest.",
+    "prerequisites": "Two complete inventories of already-read archive members with normalized member names and verified SHA-256 digests, plus the two container digest readings.",
+    "failure": "either member inventory, digest algorithm, name mapping or container digest is incomplete.",
+    "acceptance": "A payload comparison with missing, added and changed named members, and a separate flag for equal container digests.",
+    "handoff": "Have a second reviewer compare both complete manifests and the two container checksum receipts. Limit any payload equality statement to listed members and digests. Separately record whether the container byte evidence matches."
+  },
+  "archive-composite-capture-spread": {
+    "context_a": "A museum archivist reconstructs an exhibit page with images captured much later than the text and records a composite timeline instead of a single synchronous snapshot.",
+    "context_b": "A public science library combines a saved index and two chart resources under a 5-minute spread rule. It must retain constituent dates even when the compound copy opens offline.",
+    "prerequisites": "Required component roster, documented capture minute for each component in the same time basis, and a maximum tolerated capture spread fixed before review.",
+    "failure": "component capture times, intended resource roster or spread rule are unknown.",
+    "acceptance": "A capture timeline and spread verdict for the compound representation.",
+    "handoff": "Independently check the extreme captures and the exact asset roster. A span within the selected limit supports only that temporal criterion. Verify content consistency separately."
+  },
+  "normalized-instant-order": {
+    "context_a": "Two science loggers report nearby times with documented local offsets. The analyst normalizes their calendar minute indexes and records simultaneity when normalized instants agree.",
+    "context_b": "An image archivist combines two fictional observation ledgers. Offset-bearing entries that straddle midnight can sort in the opposite order from the source's local date labels.",
+    "prerequisites": "Two or more fictional observation labels, local minute indexes on a common day-number basis, signed offset minutes east of UTC, and the proposed chronological order.",
+    "failure": "a source offset, calendar minute basis or ordering rule is missing.",
+    "acceptance": "A normalized minute ledger, sorted order of distinguishable instants and tied-time groups.",
+    "handoff": "Independently recompute the signed offset arithmetic across day boundaries. Return normalized order groups with the original observations. This establishes only recorded timestamp order under the supplied offsets."
+  },
+  "civil-time-fold-disambiguation": {
+    "context_a": "A display-case temperature controller records a local reading during a repeated hour. A separate offset field resolves the occurrence. Ambiguous records stay on hold.",
+    "context_b": "A simulated print-production scheduler logs machine status during a clock rollback. Both candidate instants must be retained until a confirmed offset identifies the occurrence.",
+    "prerequisites": "One local reading in a documented repeated interval, its two admissible offsets, and evidence selecting an offset if available.",
+    "failure": "the applicable offset candidates are unavailable or neither occurrence is supported by evidence.",
+    "acceptance": "The two possible UTC minute indexes and the normalized result supported by a selected offset.",
+    "handoff": "Independently check that the selected offset is admissible and matches the evidence. Return a corrected normalized instant only when the occurrence is resolved. Otherwise record the hold."
+  },
+  "timestamp-zone-offset-agreement": {
+    "context_a": "A regional engineering log is exported with a stale explicit offset and current zone annotation. The auditor sets the disputed entry aside until metadata is resolved.",
+    "context_b": "A digital heritage catalog receives a timestamp labeled with a known exhibit clock-rule identifier. A mismatching numeric offset must be reviewed rather than silently normalized.",
+    "prerequisites": "A fictional timestamp's numeric offset, timezone field, reviewed offset possibilities from the pinned rule version for that local time, and the recorded consistency decision.",
+    "failure": "the zone rule version, numeric offset or applicable offset candidates are missing.",
+    "acceptance": "A consistency finding and explicit allowed offsets for the zone field, with a hold on incomplete rule evidence.",
+    "handoff": "A second reviewer verifies the rule version and relation between stated zone and numeric offset. Report consistency only, leaving instant selection to a reviewed repair when the fields conflict."
+  },
+  "civil-date-bucket-ownership": {
+    "context_a": "A garden lab produces local-date observation counts from a UTC data feed. The point exactly at local midnight belongs to the next date.",
+    "context_b": "A collections environment summary groups room-condition samples by the conservator's declared reporting clock. Offset changes must be resolved point-wise rather than assuming a fixed UTC boundary.",
+    "prerequisites": "Fictional UTC minute indexes, offset-at-instant per record from the reviewed reporting clock, day origin, minutes per calendar-day index and proposed bucket membership.",
+    "failure": "reporting clock rule, offset evidence or day-origin definition is unavailable.",
+    "acceptance": "An observation-to-local-day ledger with individual misassigned records.",
+    "handoff": "Independently recompute points just before and at local midnight. Flag disagreements in the grouped reports. A bucket match describes the supplied timestamp membership and does not imply uniform exposure duration across civil dates."
+  },
+  "table-dialect-per-resource": {
+    "context_a": "A fictional sample exchange uses semicolon for a decimal-comma value and pipe for another record.",
+    "context_b": "An imaginary parts catalog stages \"bolt,7\" under comma and \"washer;8\" under semicolon. Both must yield two fields.",
+    "prerequisites": "Two staged fictional data records and each resource's complete delimiter and quote declaration.",
+    "failure": "one resource's dialect or staged record is missing.",
+    "acceptance": "Parsed field sequences with their dialects and any discrepancy.",
+    "handoff": "Re-read both raw records with a second parser or hand trace, propose correcting the resource-specific parser configuration, and share the corrected sequence for review."
+  },
+  "table-quoted-multiline-value": {
+    "context_a": "A fictional lab note retains its line break and the quotation marks around zero.",
+    "context_b": "A mock exhibit label \"first,second\" in a quoted field retains the comma rather than adding a column.",
+    "prerequisites": "Complete RFC4180-style fictional text and draft decoded rows.",
+    "failure": "the complete quoted stream or dialect is unverified.",
+    "acceptance": "Exact logical rows and escaped field content.",
+    "handoff": "Independently inspect the opening/closing quotes and both escaped characters. Correct the field and hand off the decoded record."
+  },
+  "table-source-row-mapping": {
+    "context_a": "A fictional seed table has data in source positions 3 and 5 after two initial records and one blank.",
+    "context_b": "A toy panel table with header,data,blank,data records and no preamble links its two data rows to 2 and 4.",
+    "prerequisites": "Complete source logical-record labels, skipRows, header count, skipBlankRows and reported original numbers.",
+    "failure": "skip declarations or complete logical-record sequence are unavailable.",
+    "acceptance": "Map of modeled data rows to one-based source records.",
+    "handoff": "Independently inspect the retained positions, correct the provenance numbers while preserving logical row order, and return the mapping."
+  },
+  "table-header-flag-precedence": {
+    "context_a": "A sample manifest with two labeled header records retains only [S4,Clay] as data.",
+    "context_b": "A toy parts file has explicit headerRowCount=0 and header=true. Its sole [C7,4] record is data.",
+    "prerequisites": "Complete dialect metadata, ordered record cells and explicit headerRowCount.",
+    "failure": "the header metadata is incomplete.",
+    "acceptance": "Data records following the authoritative header count, with the effective count.",
+    "handoff": "Reconstruct the data-body boundary independently, correct records consumed as headers, and hand off the parse note."
+  },
+  "table-trim-precedence": {
+    "context_a": "A synthetic fixture tag \"  A \" with trim=end must keep the two leading spaces.",
+    "context_b": "A toy label \" Z \" with trim=start and skipInitialSpace=false must retain its trailing space as \"Z \".",
+    "prerequisites": "Decoded lexical string cells, explicit trim mode and skipInitialSpace flag.",
+    "failure": "the complete dialect or trim direction is unverified.",
+    "acceptance": "Exact trimmed strings with preserved intentional whitespace.",
+    "handoff": "Compare cells character by character, correct the parser setting and present the repaired strings with their spaces visibly represented."
+  },
+  "table-default-null-order": {
+    "context_a": "A mock instrument table uses default 8 for blank cells while NA is null and 0 is measured.",
+    "context_b": "A fictional parts quantity table uses default 2 and marker '?'. Inputs ['?','','4'] produce [null,2,4].",
+    "prerequisites": "Integer datatype, explicit default and null tokens, raw lexical cells and reported semantic values.",
+    "failure": "the column default, missing-token list or datatype is unverified.",
+    "acceptance": "Decoded integer-or-null sequence with preserved source forms.",
+    "handoff": "Independently trace each cell through substitution and typing, correct the derived sequence without supplying values for explicit missing tokens, and provide the review note."
+  },
+  "table-required-null": {
+    "context_a": "A simulated grade inventory must flag UNK in a required field.",
+    "context_b": "A mock archive condition table with marker '?', required string column, and values ['X','?',''] flags rows 2 and 3 if both ? and empty are declared null.",
+    "prerequisites": "Required string column declaration, default, null markers and lexical cells.",
+    "failure": "requiredness, null-marker configuration or default is unverified.",
+    "acceptance": "Row indexes with missing required semantic values.",
+    "handoff": "Cross-check exceptions from the original rows and request authoritative source correction or an amended schema rationale. Send the finding for review without inventing values."
+  },
+  "table-list-empty-null": {
+    "context_a": "A mock batch table encodes no selected measurements as empty, unknown as NONE, and two values as 7|9.",
+    "context_b": "A fictional recipe-test table declares ';' and marker NA; ['NA','','1;2'] becomes [null,[],[1,2]].",
+    "prerequisites": "Integer-list datatype, explicit separator, empty default, missing markers and source strings.",
+    "failure": "the separator, datatype or null-marker list is unavailable.",
+    "acceptance": "List, empty list and null values in source order.",
+    "handoff": "Independently trace the three semantic forms. Correct the result while preserving empty versus missing states, and provide the parser review."
+  },
+  "table-inherited-null-policy": {
+    "context_a": "An imaginary table's schema null marker S overrides enclosing table T and group G.",
+    "context_b": "A mock materials table defines group ['?'], table ['NA'], no schema marker, and column ['VOID']. The effective value is ['VOID'].",
+    "prerequisites": "Complete group, table, schema and column metadata for an explicitly defined null property.",
+    "failure": "the inheritance chain is incomplete.",
+    "acceptance": "Effective null markers and their source level.",
+    "handoff": "Verify the chain independently, correct the resolved annotation without combining overridden lists, and return the source-level rationale."
+  },
+  "table-virtual-column-position": {
+    "context_a": "A fictional sample schema puts derived label after source identifier and mass.",
+    "context_b": "A toy color inventory has source code, source wavelength and virtual unit. Any virtual unit before wavelength violates the order.",
+    "prerequisites": "Complete ordered column descriptions with explicit virtual flags.",
+    "failure": "the schema column order or virtual flags are incomplete.",
+    "acceptance": "List of physical columns occurring after the first virtual column.",
+    "handoff": "Independently review the source and schema mapping. Propose moving virtual columns after physical definitions without changing source field association, then hand off."
+  },
+  "table-typed-composite-primary-key": {
+    "context_a": "A simulated material-test table's keys ('A',01) and ('A',1) conflict under string/integer typing.",
+    "context_b": "A fictional test batch uses rows [Z,'3','short'] and [Z,'003','long']. Integer parsing makes the key equal while leaving payload distinct.",
+    "prerequisites": "Complete fixture rows, declared composite string/integer primary-key types and nonkey payload.",
+    "failure": "key types, complete row set or key definition are unverified.",
+    "acceptance": "Pair of conflicting row indexes, with normalized key evidence.",
+    "handoff": "Independently recompute the composite keys. Request source-provided correction or an amended uniqueness specification. Preserve conflicting rows for review."
+  },
+  "table-composite-foreign-key": {
+    "context_a": "A fictional component catalog requires a unique (family,revision) tuple and detects both missing and ambiguous references.",
+    "context_b": "A mock specimen type registry target has (m,2),(n,3). A reference (m,3) fails even though both elements occur separately.",
+    "prerequisites": "Complete referencing and target tuple sets, matching string datatypes and ordered key fields.",
+    "failure": "reference data completeness or composite key types are unavailable.",
+    "acceptance": "Count of matched target rows per referring row and failing row positions.",
+    "handoff": "Recompute the tuple lookup independently. Request missing target support or disambiguation of duplicate target keys, then preserve the findings for review."
+  },
+  "table-boolean-format": {
+    "context_a": "A fictional readiness column declares set|clear and preserves pending as a string error.",
+    "context_b": "A toy chamber-state table declares open|closed. Values [closed,open,ajar] yield [false,true,'ajar'] with row 3 flagged.",
+    "prerequisites": "Declared two-part boolean format, raw strings and candidate parsed values.",
+    "failure": "the true/false lexical format is unverified.",
+    "acceptance": "Semantic booleans plus invalid-value row indexes.",
+    "handoff": "Independently check the three raw cells and issue a corrected parse-and-error report. Any upstream change to an invalid lexical value requires source support."
+  },
+  "table-numeric-dialect": {
+    "context_a": "A model instrument dataset with decimal commas decodes 2.350,75 to 2350.75.",
+    "context_b": "A toy calibration table with decimal point and group comma decodes 4,018.25 to 4018.25 and -1.5 to -1.5.",
+    "prerequisites": "Decimal datatype, decimal and grouping characters, staged lexical values and candidate exact decimal values.",
+    "failure": "numeric formatting metadata is unavailable or conflicts.",
+    "acceptance": "Exact decoded decimal values with conversion rationale.",
+    "handoff": "Independently recalculate from digits and declared punctuation, correct the decoded list, and return the numerical evidence."
+  },
+  "table-decimal-value-facets": {
+    "context_a": "A toy material density range [0.10,0.80) excludes 0.80 exactly.",
+    "context_b": "An imaginary solution concentration has minInclusive 1.2 and maxExclusive 2.1. 1.20 is valid, 2.100 is outside.",
+    "prerequisites": "Canonical decimals, inclusive lower bound and exclusive upper bound.",
+    "failure": "the endpoints or endpoint conventions are unresolved.",
+    "acceptance": "Rows failing the numeric range constraint.",
+    "handoff": "Recalculate boundary values independently and propose correcting the invalid source value or the metadata specification with authoritative support."
+  },
+  "table-date-format": {
+    "context_a": "A mock object record with day-first 04/07/2032 yields 4 July.",
+    "context_b": "A synthetic horticultural record with month-first 09/12/2035 yields 12 September.",
+    "prerequisites": "Staged calendar date strings and explicit supported format.",
+    "failure": "the date-format metadata is unavailable.",
+    "acceptance": "ISO calendar dates with source lexical strings retained.",
+    "handoff": "Independently reconstruct ISO dates from the components, correct the proposed dates, and provide the parse evidence."
+  },
+  "table-date-facet-lexical": {
+    "context_a": "A fictional date fixture with 9 and 11 August and a 10 August canonical minimum flags row 1.",
+    "context_b": "A simulated collections table uses minimum 2030-03-01 and cells 28/02/2030 and 01/03/2030. Only the former is below minimum.",
+    "prerequisites": "Custom day-first source date format, canonical ISO minimum and reported below-minimum rows.",
+    "failure": "the schema minimum or custom cell date format is missing.",
+    "acceptance": "Validated below-minimum row list.",
+    "handoff": "Verify the comparison with a separate calendar ordering and correct the reported filter. Preserve the distinction between the two lexical conventions."
+  },
+  "table-schema-positional-compatibility": {
+    "context_a": "A fictional sample table's second and third names disagree with its claimed compatible schema.",
+    "context_b": "A toy media catalog has names [code,width,height] and [width,code,height]. Positions 1 and 2 need review.",
+    "prerequisites": "Two complete schemas reduced to their ordered nonvirtual explicit names.",
+    "failure": "schema order or the relevant nonvirtual definitions are incomplete.",
+    "acceptance": "Positions where the names fail to match.",
+    "handoff": "Independently confirm schema order and request either properly reordered data with matching metadata or a new compatible schema. Send the positional witness for review."
+  },
+  "table-column-canonical-reference": {
+    "context_a": "A toy panel table has two columns titled Mass, yet net_mass uniquely chooses the first.",
+    "context_b": "A mock table has title Temperature for columns temp_baseline and temp_test. An exact reference temp_test resolves to position 2.",
+    "prerequisites": "Complete name/title descriptions, exact columnReference and candidate position.",
+    "failure": "canonical names or the reference declaration are incomplete.",
+    "acceptance": "Correct one-based schema position and identity witness.",
+    "handoff": "Independently verify the schema mapping and correct the reference binding for the review engine. Avoid guessing based on display titles."
+  },
+  "table-unicode-codepoint-length": {
+    "context_a": "A toy specimen label fixture distinguishes precomposed éA from e plus combining acute plus A.",
+    "context_b": "An imaginary media label column requires length 1. Precomposed Å meets it whereas A plus combining ring has two code points.",
+    "prerequisites": "Fully decoded string values and exact length constraint.",
+    "failure": "the datatype, length definition or decoded string is uncertain.",
+    "acceptance": "Measured lengths and failing row positions.",
+    "handoff": "Independently enumerate the code points, record the length mismatch, and return a review proposal. Any source-text normalization requires a separate declared rule."
+  },
+  "table-list-member-length": {
+    "context_a": "A fictional taxonomy code list AX|B passes. CAT|LONG has a single invalid member LONG.",
+    "context_b": "A mock color tag column has maxLength 2; 'X|BB' qualifies and 'CCC|G' fails only on its first member.",
+    "prerequisites": "List separator, string datatype, maxLength and lexical cells.",
+    "failure": "separator, datatype or per-member length bound is unverified.",
+    "acceptance": "Exact row/member positions of length violations.",
+    "handoff": "Recreate both token lists independently and correct the validation report. Any source corrections need review."
+  }
+}

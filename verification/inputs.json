@@ -1,0 +1,3853 @@
+{
+  "export-row-multiplicity": {
+    "case": {
+      "types": [
+        "text",
+        "integer"
+      ],
+      "left": [
+        [
+          "A",
+          4
+        ],
+        [
+          "A",
+          4
+        ],
+        [
+          "B",
+          7
+        ]
+      ],
+      "right": [
+        [
+          "B",
+          7
+        ],
+        [
+          "A",
+          4
+        ]
+      ]
+    },
+    "control": {
+      "types": [
+        "text",
+        "integer"
+      ],
+      "left": [
+        [
+          "A",
+          4
+        ],
+        [
+          "A",
+          4
+        ],
+        [
+          "B",
+          7
+        ]
+      ],
+      "right": [
+        [
+          "B",
+          7
+        ],
+        [
+          "A",
+          4
+        ],
+        [
+          "A",
+          4
+        ]
+      ]
+    },
+    "hold": {
+      "types": null,
+      "left": [
+        [
+          "A",
+          4
+        ]
+      ],
+      "right": [
+        [
+          "A",
+          4
+        ]
+      ]
+    }
+  },
+  "export-selection-boundary": {
+    "case": {
+      "left": [
+        "R5",
+        "quality=pass",
+        0,
+        10
+      ],
+      "right": [
+        "R5",
+        "quality=pass",
+        1,
+        11
+      ],
+      "unit": "hour"
+    },
+    "control": {
+      "left": [
+        "R5",
+        "quality=pass",
+        0,
+        10
+      ],
+      "right": [
+        "R5",
+        "quality=pass",
+        0,
+        10
+      ],
+      "unit": "hour"
+    },
+    "hold": {
+      "left": [
+        "R5",
+        "quality=pass",
+        0,
+        10
+      ],
+      "right": [
+        "R5",
+        "quality=pass",
+        1,
+        null
+      ],
+      "unit": "hour"
+    }
+  },
+  "distribution-test-binding": {
+    "case": {
+      "revision": "C7",
+      "artifacts": {
+        "alpha.zip": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "alpha.tar": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "built": {
+        "alpha.zip": [
+          "C7",
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
+        "alpha.tar": [
+          "C7",
+          "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        ]
+      },
+      "tested": {
+        "alpha.zip": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          true
+        ],
+        "alpha.tar": [
+          "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          true
+        ]
+      }
+    },
+    "control": {
+      "revision": "C7",
+      "artifacts": {
+        "alpha.zip": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "alpha.tar": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "built": {
+        "alpha.zip": [
+          "C7",
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
+        "alpha.tar": [
+          "C7",
+          "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        ]
+      },
+      "tested": {
+        "alpha.zip": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          true
+        ],
+        "alpha.tar": [
+          "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          true
+        ]
+      }
+    },
+    "hold": {
+      "revision": "C7",
+      "artifacts": {
+        "alpha.tar": null
+      },
+      "built": {},
+      "tested": {}
+    }
+  },
+  "package-install-origin-isolation": {
+    "case": {
+      "required": [
+        "binary",
+        "source"
+      ],
+      "runs": {
+        "binary": [
+          "E1",
+          "checkout",
+          true
+        ],
+        "source": [
+          "E2",
+          "installed",
+          true
+        ]
+      }
+    },
+    "control": {
+      "required": [
+        "binary",
+        "source"
+      ],
+      "runs": {
+        "binary": [
+          "E1",
+          "installed",
+          true
+        ],
+        "source": [
+          "E2",
+          "installed",
+          true
+        ]
+      }
+    },
+    "hold": {
+      "required": [
+        "binary",
+        "source"
+      ],
+      "runs": {
+        "binary": [
+          "E1",
+          null,
+          true
+        ],
+        "source": [
+          "E2",
+          "installed",
+          true
+        ]
+      }
+    }
+  },
+  "offline-run-input-closure": {
+    "case": {
+      "manifest": {
+        "A": "a",
+        "B": "b"
+      },
+      "read": {
+        "A": "a",
+        "B": "b",
+        "C": "c"
+      },
+      "complete": true,
+      "offline": true
+    },
+    "control": {
+      "manifest": {
+        "A": "a",
+        "B": "b"
+      },
+      "read": {
+        "B": "b",
+        "A": "a"
+      },
+      "complete": true,
+      "offline": true
+    },
+    "hold": {
+      "manifest": {
+        "A": "a",
+        "B": "b"
+      },
+      "read": {
+        "A": "a",
+        "B": "b"
+      },
+      "complete": false,
+      "offline": true
+    }
+  },
+  "analysis-member-tolerance": {
+    "case": {
+      "expected": [
+        "A",
+        "B",
+        "C"
+      ],
+      "reference": {
+        "A": 10,
+        "B": 20,
+        "C": 30
+      },
+      "candidate": {
+        "A": 11,
+        "C": 30
+      },
+      "unit": "milliunit",
+      "tolerance": 1
+    },
+    "control": {
+      "expected": [
+        "A",
+        "B",
+        "C"
+      ],
+      "reference": {
+        "A": 10,
+        "B": 20,
+        "C": 30
+      },
+      "candidate": {
+        "A": 11,
+        "B": 21,
+        "C": 30
+      },
+      "unit": "milliunit",
+      "tolerance": 1
+    },
+    "hold": {
+      "expected": [
+        "A",
+        "B",
+        "C"
+      ],
+      "reference": {
+        "A": 10,
+        "B": 20,
+        "C": 30
+      },
+      "candidate": {
+        "A": 11,
+        "C": 30
+      },
+      "unit": "milliunit",
+      "tolerance": null
+    }
+  },
+  "image-acquisition-precision": {
+    "case": {
+      "capture": [
+        168,
+        192
+      ],
+      "claim": [
+        180,
+        181
+      ],
+      "digitized": 193,
+      "unit": "hour"
+    },
+    "control": {
+      "capture": [
+        168,
+        192
+      ],
+      "claim": [
+        168,
+        192
+      ],
+      "digitized": 193,
+      "unit": "hour"
+    },
+    "hold": {
+      "capture": null,
+      "claim": [
+        168,
+        192
+      ],
+      "digitized": 193,
+      "unit": "hour"
+    }
+  },
+  "mosaic-acquisition-window": {
+    "case": {
+      "cells": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "window": [
+        10,
+        13
+      ],
+      "chosen": {
+        "A": [
+          11,
+          true
+        ],
+        "B": [
+          12,
+          true
+        ],
+        "C": [
+          9,
+          true
+        ],
+        "D": [
+          12,
+          false
+        ]
+      }
+    },
+    "control": {
+      "cells": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "window": [
+        10,
+        13
+      ],
+      "chosen": {
+        "A": [
+          11,
+          true
+        ],
+        "B": [
+          12,
+          true
+        ],
+        "C": [
+          10,
+          true
+        ],
+        "D": [
+          12,
+          true
+        ]
+      }
+    },
+    "hold": {
+      "cells": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "window": [
+        10,
+        13
+      ],
+      "chosen": {
+        "A": [
+          11,
+          true
+        ],
+        "B": [
+          12,
+          true
+        ],
+        "C": [
+          9,
+          true
+        ],
+        "D": [
+          12,
+          null
+        ]
+      }
+    }
+  },
+  "qualified-zero-observation": {
+    "case": {
+      "windows": [
+        "A",
+        "B",
+        "C"
+      ],
+      "minimum_minutes": 10,
+      "observed": {
+        "A": [
+          0,
+          true,
+          10
+        ],
+        "B": [
+          0,
+          false,
+          10
+        ],
+        "C": [
+          2,
+          true,
+          10
+        ]
+      }
+    },
+    "control": {
+      "windows": [
+        "A",
+        "B",
+        "C"
+      ],
+      "minimum_minutes": 10,
+      "observed": {
+        "A": [
+          0,
+          true,
+          10
+        ],
+        "B": [
+          0,
+          true,
+          10
+        ],
+        "C": [
+          2,
+          true,
+          10
+        ]
+      }
+    },
+    "hold": {
+      "windows": [
+        "A",
+        "B",
+        "C"
+      ],
+      "minimum_minutes": 10,
+      "observed": {
+        "A": [
+          0,
+          true,
+          10
+        ],
+        "B": [
+          0,
+          null,
+          10
+        ],
+        "C": [
+          2,
+          true,
+          10
+        ]
+      }
+    }
+  },
+  "snapshot-resource-closure": {
+    "case": {
+      "entry": "index.html",
+      "dependencies": {
+        "index.html": [
+          "style.css",
+          "diagram.svg"
+        ],
+        "style.css": [
+          "font.woff"
+        ],
+        "diagram.svg": [],
+        "font.woff": []
+      },
+      "manifest": [
+        "index.html",
+        "style.css",
+        "diagram.svg"
+      ],
+      "complete": true
+    },
+    "control": {
+      "entry": "index.html",
+      "dependencies": {
+        "index.html": [
+          "style.css",
+          "diagram.svg"
+        ],
+        "style.css": [
+          "font.woff"
+        ],
+        "diagram.svg": [],
+        "font.woff": []
+      },
+      "manifest": [
+        "index.html",
+        "style.css",
+        "diagram.svg",
+        "font.woff"
+      ],
+      "complete": true
+    },
+    "hold": {
+      "entry": "index.html",
+      "dependencies": {
+        "index.html": [
+          "style.css"
+        ],
+        "style.css": [
+          "font.woff"
+        ]
+      },
+      "manifest": [
+        "index.html",
+        "style.css"
+      ],
+      "complete": false
+    }
+  },
+  "source-correction-descendants": {
+    "case": {
+      "old": "O1",
+      "field": "pollen",
+      "links": [
+        [
+          "O1",
+          "A",
+          "pollen"
+        ],
+        [
+          "A",
+          "B",
+          "pollen"
+        ],
+        [
+          "O1",
+          "C",
+          "temperature"
+        ],
+        [
+          "Q1",
+          "D",
+          "pollen"
+        ]
+      ],
+      "outputs": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "complete": true
+    },
+    "control": {
+      "old": "O1",
+      "field": "pollen",
+      "links": [
+        [
+          "O2",
+          "A",
+          "pollen"
+        ],
+        [
+          "A",
+          "B",
+          "pollen"
+        ],
+        [
+          "O1",
+          "C",
+          "temperature"
+        ],
+        [
+          "Q1",
+          "D",
+          "pollen"
+        ]
+      ],
+      "outputs": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "complete": true
+    },
+    "hold": {
+      "old": "O1",
+      "field": "pollen",
+      "links": [
+        [
+          "O1",
+          "A",
+          "pollen"
+        ]
+      ],
+      "outputs": [
+        "A",
+        "B"
+      ],
+      "complete": false
+    }
+  },
+  "geometry-geojson-envelope-completeness": {
+    "case": {
+      "scope": "fictional-nonwrapping-2d",
+      "points": [
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "reported_bbox": [
+        1,
+        1,
+        3,
+        5
+      ]
+    },
+    "control": {
+      "scope": "fictional-nonwrapping-2d",
+      "points": [
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "reported_bbox": [
+        1,
+        1,
+        4,
+        5
+      ]
+    },
+    "hold": {
+      "scope": null,
+      "points": [
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "reported_bbox": [
+        1,
+        1,
+        3,
+        5
+      ]
+    }
+  },
+  "geometry-geojson-ring-winding": {
+    "case": {
+      "simple_closed_verified": true,
+      "rings": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ]
+    },
+    "control": {
+      "simple_closed_verified": true,
+      "rings": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ]
+    },
+    "hold": {
+      "simple_closed_verified": null,
+      "rings": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ]
+    }
+  },
+  "geometry-coordinate-uncertainty-declaration": {
+    "case": {
+      "source": "independent-fractional-error-bound",
+      "decimal_places": 6,
+      "bound_units": 0.04,
+      "claimed_bound_units": 1e-06
+    },
+    "control": {
+      "source": "independent-fractional-error-bound",
+      "decimal_places": 6,
+      "bound_units": 0.04,
+      "claimed_bound_units": 0.04
+    },
+    "hold": {
+      "source": null,
+      "decimal_places": 6,
+      "bound_units": 0.04,
+      "claimed_bound_units": 1e-06
+    }
+  },
+  "geometry-geotiff-point-area-domain": {
+    "case": {
+      "dimensions": [
+        5,
+        3
+      ],
+      "raster_type": "PixelIsPoint",
+      "reported_domain": [
+        0,
+        0,
+        5,
+        3
+      ]
+    },
+    "control": {
+      "dimensions": [
+        5,
+        3
+      ],
+      "raster_type": "PixelIsPoint",
+      "reported_domain": [
+        0,
+        0,
+        4,
+        2
+      ]
+    },
+    "hold": {
+      "dimensions": [
+        5,
+        3
+      ],
+      "raster_type": null,
+      "reported_domain": [
+        0,
+        0,
+        5,
+        3
+      ]
+    }
+  },
+  "geometry-raster-affine-cell-area": {
+    "case": {
+      "crs_unit": "metre",
+      "raster_type": "PixelIsArea",
+      "matrix": [
+        4,
+        2,
+        1,
+        3
+      ],
+      "reported_area_m2": 12
+    },
+    "control": {
+      "crs_unit": "metre",
+      "raster_type": "PixelIsArea",
+      "matrix": [
+        4,
+        2,
+        1,
+        3
+      ],
+      "reported_area_m2": 10
+    },
+    "hold": {
+      "crs_unit": null,
+      "raster_type": "PixelIsArea",
+      "matrix": [
+        4,
+        2,
+        1,
+        3
+      ],
+      "reported_area_m2": 12
+    }
+  },
+  "geometry-geotiff-affine-tag-conflict": {
+    "case": {
+      "geometry": "sheared",
+      "present_tags": [
+        "ModelTransformationTag",
+        "ModelPixelScaleTag"
+      ]
+    },
+    "control": {
+      "geometry": "sheared",
+      "present_tags": [
+        "ModelTransformationTag"
+      ]
+    },
+    "hold": {
+      "geometry": "sheared",
+      "present_tags": null
+    }
+  },
+  "geometry-affine-heldout-residual": {
+    "case": {
+      "controls": "independent",
+      "unit": "metre",
+      "predicted": [
+        [
+          1,
+          1
+        ],
+        [
+          8,
+          5
+        ]
+      ],
+      "certified": [
+        [
+          1,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "rms_limit": 3
+    },
+    "control": {
+      "controls": "independent",
+      "unit": "metre",
+      "predicted": [
+        [
+          1,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "certified": [
+        [
+          1,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "rms_limit": 3
+    },
+    "hold": {
+      "controls": null,
+      "unit": "metre",
+      "predicted": [
+        [
+          1,
+          1
+        ],
+        [
+          8,
+          5
+        ]
+      ],
+      "certified": [
+        [
+          1,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "rms_limit": 3
+    }
+  },
+  "geometry-cf-packed-validity": {
+    "case": {
+      "raw": [
+        2,
+        999,
+        10,
+        40
+      ],
+      "fill": 999,
+      "valid_range": [
+        0,
+        20
+      ],
+      "scale": 0.5,
+      "offset": 3,
+      "reported_values": [
+        4,
+        502.5,
+        8,
+        23
+      ]
+    },
+    "control": {
+      "raw": [
+        2,
+        999,
+        10,
+        40
+      ],
+      "fill": 999,
+      "valid_range": [
+        0,
+        20
+      ],
+      "scale": 0.5,
+      "offset": 3,
+      "reported_values": [
+        4,
+        null,
+        8,
+        null
+      ]
+    },
+    "hold": {
+      "raw": [
+        2,
+        999,
+        10,
+        40
+      ],
+      "fill": 999,
+      "valid_range": null,
+      "scale": 0.5,
+      "offset": 3,
+      "reported_values": [
+        4,
+        502.5,
+        8,
+        23
+      ]
+    }
+  },
+  "geometry-cf-actual-range": {
+    "case": {
+      "state": "fully_decoded",
+      "decoded": [
+        9,
+        null,
+        3,
+        12
+      ],
+      "reported_actual_range": [
+        0,
+        15
+      ]
+    },
+    "control": {
+      "state": "fully_decoded",
+      "decoded": [
+        9,
+        null,
+        3,
+        12
+      ],
+      "reported_actual_range": [
+        3,
+        12
+      ]
+    },
+    "hold": {
+      "state": "partial",
+      "decoded": [
+        9,
+        null,
+        3,
+        12
+      ],
+      "reported_actual_range": [
+        0,
+        15
+      ]
+    }
+  },
+  "geometry-cf-flag-mask-meaning": {
+    "case": {
+      "raw_flag": 9,
+      "definitions": [
+        {
+          "mask": 1,
+          "value": 1,
+          "meaning": "saturated"
+        },
+        {
+          "mask": 6,
+          "value": 2,
+          "meaning": "mode_A"
+        },
+        {
+          "mask": 6,
+          "value": 4,
+          "meaning": "mode_B"
+        },
+        {
+          "mask": 8,
+          "value": 8,
+          "meaning": "corrected"
+        }
+      ],
+      "reported_meanings": [
+        "saturated"
+      ]
+    },
+    "control": {
+      "raw_flag": 9,
+      "definitions": [
+        {
+          "mask": 1,
+          "value": 1,
+          "meaning": "saturated"
+        },
+        {
+          "mask": 6,
+          "value": 2,
+          "meaning": "mode_A"
+        },
+        {
+          "mask": 6,
+          "value": 4,
+          "meaning": "mode_B"
+        },
+        {
+          "mask": 8,
+          "value": 8,
+          "meaning": "corrected"
+        }
+      ],
+      "reported_meanings": [
+        "saturated",
+        "corrected"
+      ]
+    },
+    "hold": {
+      "raw_flag": 9,
+      "definitions": null,
+      "reported_meanings": [
+        "saturated"
+      ]
+    }
+  },
+  "geometry-cf-cell-method-order": {
+    "case": {
+      "layout": "time-rows-area-columns-equal-weights",
+      "values": [
+        [
+          8,
+          0
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      "cell_methods": "area-max-then-time-mean",
+      "reported_value": 4
+    },
+    "control": {
+      "layout": "time-rows-area-columns-equal-weights",
+      "values": [
+        [
+          8,
+          0
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      "cell_methods": "area-max-then-time-mean",
+      "reported_value": 7
+    },
+    "hold": {
+      "layout": "time-rows-area-columns-equal-weights",
+      "values": [
+        [
+          8,
+          0
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      "cell_methods": null,
+      "reported_value": 4
+    }
+  },
+  "geometry-cf-gathered-grid-index": {
+    "case": {
+      "shape": [
+        2,
+        3
+      ],
+      "dimension_order": "row-column",
+      "gathered": [
+        0,
+        2,
+        4
+      ],
+      "values": [
+        5,
+        8,
+        3
+      ],
+      "reported_grid": [
+        [
+          5,
+          null,
+          8
+        ],
+        [
+          3,
+          null,
+          null
+        ]
+      ]
+    },
+    "control": {
+      "shape": [
+        2,
+        3
+      ],
+      "dimension_order": "row-column",
+      "gathered": [
+        0,
+        2,
+        4
+      ],
+      "values": [
+        5,
+        8,
+        3
+      ],
+      "reported_grid": [
+        [
+          5,
+          null,
+          8
+        ],
+        [
+          null,
+          3,
+          null
+        ]
+      ]
+    },
+    "hold": {
+      "shape": [
+        2,
+        3
+      ],
+      "dimension_order": null,
+      "gathered": [
+        0,
+        2,
+        4
+      ],
+      "values": [
+        5,
+        8,
+        3
+      ],
+      "reported_grid": [
+        [
+          5,
+          null,
+          8
+        ],
+        [
+          3,
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "geometry-cf-temperature-difference": {
+    "case": {
+      "units_metadata": "temperature: difference",
+      "from_unit": "degC",
+      "to_unit": "K",
+      "value": 2.5,
+      "reported_K": 275.65
+    },
+    "control": {
+      "units_metadata": "temperature: difference",
+      "from_unit": "degC",
+      "to_unit": "K",
+      "value": 2.5,
+      "reported_K": 2.5
+    },
+    "hold": {
+      "units_metadata": "temperature: unknown",
+      "from_unit": "degC",
+      "to_unit": "K",
+      "value": 2.5,
+      "reported_K": 275.65
+    }
+  },
+  "geometry-ugrid-connectivity-index": {
+    "case": {
+      "start_index": 1,
+      "fill": 99,
+      "node_count": 5,
+      "face": [
+        2,
+        4,
+        5,
+        99
+      ],
+      "reported_zero_based_nodes": [
+        2,
+        4,
+        5
+      ]
+    },
+    "control": {
+      "start_index": 1,
+      "fill": 99,
+      "node_count": 5,
+      "face": [
+        2,
+        4,
+        5,
+        99
+      ],
+      "reported_zero_based_nodes": [
+        1,
+        3,
+        4
+      ]
+    },
+    "hold": {
+      "start_index": null,
+      "fill": 99,
+      "node_count": 5,
+      "face": [
+        2,
+        4,
+        5,
+        99
+      ],
+      "reported_zero_based_nodes": [
+        2,
+        4,
+        5
+      ]
+    }
+  },
+  "geometry-ugrid-value-domain": {
+    "case": {
+      "value_location": "face",
+      "dimension_names": {
+        "node": "N",
+        "edge": "E",
+        "face": "F"
+      },
+      "reported_spatial_dimension": "N"
+    },
+    "control": {
+      "value_location": "face",
+      "dimension_names": {
+        "node": "N",
+        "edge": "E",
+        "face": "F"
+      },
+      "reported_spatial_dimension": "F"
+    },
+    "hold": {
+      "value_location": null,
+      "dimension_names": {
+        "node": "N",
+        "edge": "E",
+        "face": "F"
+      },
+      "reported_spatial_dimension": "N"
+    }
+  },
+  "geometry-tile-matrix-limit-membership": {
+    "case": {
+      "form": "regular-tile-matrix",
+      "matrix_shape": [
+        8,
+        8
+      ],
+      "limits": [
+        2,
+        5,
+        1,
+        3
+      ],
+      "requested_indices": [
+        [
+          2,
+          1
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "reported_available": [
+        [
+          2,
+          1
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    },
+    "control": {
+      "form": "regular-tile-matrix",
+      "matrix_shape": [
+        8,
+        8
+      ],
+      "limits": [
+        2,
+        5,
+        1,
+        3
+      ],
+      "requested_indices": [
+        [
+          2,
+          1
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "reported_available": [
+        [
+          2,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ]
+    },
+    "hold": {
+      "form": "regular-tile-matrix",
+      "matrix_shape": [
+        8,
+        8
+      ],
+      "limits": null,
+      "requested_indices": [
+        [
+          2,
+          1
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "reported_available": [
+        [
+          2,
+          1
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    }
+  },
+  "geometry-tile-nominal-resolution": {
+    "case": {
+      "reference_pixel_mm": 0.28,
+      "scale_denominator": 25000,
+      "metres_per_unit": 1,
+      "reported_units_per_cell": 6.6
+    },
+    "control": {
+      "reference_pixel_mm": 0.28,
+      "scale_denominator": 25000,
+      "metres_per_unit": 1,
+      "reported_units_per_cell": 7
+    },
+    "hold": {
+      "reference_pixel_mm": 0.28,
+      "scale_denominator": 25000,
+      "metres_per_unit": null,
+      "reported_units_per_cell": 6.6
+    }
+  },
+  "geometry-cf-bounds-dimension-order": {
+    "case": {
+      "coordinate_dims": [
+        "r",
+        "c"
+      ],
+      "vertices_dim": "v",
+      "bounds_dims": [
+        "v",
+        "r",
+        "c"
+      ]
+    },
+    "control": {
+      "coordinate_dims": [
+        "r",
+        "c"
+      ],
+      "vertices_dim": "v",
+      "bounds_dims": [
+        "r",
+        "c",
+        "v"
+      ]
+    },
+    "hold": {
+      "coordinate_dims": [
+        "r",
+        "c"
+      ],
+      "vertices_dim": null,
+      "bounds_dims": [
+        "v",
+        "r",
+        "c"
+      ]
+    }
+  },
+  "geometry-cf-interpolation-discontinuity": {
+    "case": {
+      "mapping": "cf-linear-with-declared-adjacent-break",
+      "tie_indexes": [
+        0,
+        3,
+        4,
+        7
+      ],
+      "tie_values": [
+        0,
+        3,
+        12,
+        15
+      ],
+      "target_index": 4,
+      "reported_value": 4
+    },
+    "control": {
+      "mapping": "cf-linear-with-declared-adjacent-break",
+      "tie_indexes": [
+        0,
+        3,
+        4,
+        7
+      ],
+      "tie_values": [
+        0,
+        3,
+        12,
+        15
+      ],
+      "target_index": 4,
+      "reported_value": 12
+    },
+    "hold": {
+      "mapping": null,
+      "tie_indexes": [
+        0,
+        3,
+        4,
+        7
+      ],
+      "tie_values": [
+        0,
+        3,
+        12,
+        15
+      ],
+      "target_index": 4,
+      "reported_value": 4
+    }
+  },
+  "aggregate-reference-mix": {
+    "case": {
+      "old": [
+        [
+          81,
+          90
+        ],
+        [
+          3,
+          10
+        ]
+      ],
+      "new": [
+        [
+          10,
+          10
+        ],
+        [
+          36,
+          90
+        ]
+      ],
+      "reference": [
+        1,
+        1
+      ],
+      "strata_agree": true,
+      "reported": -38
+    },
+    "control": {
+      "old": [
+        [
+          81,
+          90
+        ],
+        [
+          3,
+          10
+        ]
+      ],
+      "new": [
+        [
+          10,
+          10
+        ],
+        [
+          36,
+          90
+        ]
+      ],
+      "reference": [
+        1,
+        1
+      ],
+      "strata_agree": true,
+      "reported": 10
+    },
+    "hold": {
+      "old": [
+        [
+          81,
+          90
+        ],
+        [
+          3,
+          10
+        ]
+      ],
+      "new": [
+        [
+          10,
+          10
+        ],
+        [
+          36,
+          90
+        ]
+      ],
+      "reference": null,
+      "strata_agree": true,
+      "reported": -38
+    }
+  },
+  "aggregate-batch-mean": {
+    "case": {
+      "batches": [
+        [
+          2,
+          4
+        ],
+        [
+          6,
+          12
+        ]
+      ],
+      "scope_agrees": true,
+      "reported": 8
+    },
+    "control": {
+      "batches": [
+        [
+          2,
+          4
+        ],
+        [
+          6,
+          12
+        ]
+      ],
+      "scope_agrees": true,
+      "reported": 10
+    },
+    "hold": {
+      "batches": [
+        [
+          2,
+          4
+        ],
+        [
+          6,
+          12
+        ]
+      ],
+      "scope_agrees": null,
+      "reported": 8
+    }
+  },
+  "aggregate-overall-variance": {
+    "case": {
+      "groups": [
+        [
+          3,
+          2,
+          4
+        ],
+        [
+          3,
+          6,
+          4
+        ]
+      ],
+      "variance_convention": "sample",
+      "scope_agrees": true,
+      "reported": 4
+    },
+    "control": {
+      "groups": [
+        [
+          3,
+          2,
+          4
+        ],
+        [
+          3,
+          6,
+          4
+        ]
+      ],
+      "variance_convention": "sample",
+      "scope_agrees": true,
+      "reported": 8
+    },
+    "hold": {
+      "groups": [
+        [
+          3,
+          2,
+          4
+        ],
+        [
+          3,
+          6,
+          4
+        ]
+      ],
+      "variance_convention": null,
+      "scope_agrees": true,
+      "reported": 4
+    }
+  },
+  "aggregate-exposure-rate": {
+    "case": {
+      "intervals": [
+        [
+          3,
+          50
+        ],
+        [
+          1,
+          150
+        ]
+      ],
+      "hours_qualified": true,
+      "reported": 4
+    },
+    "control": {
+      "intervals": [
+        [
+          3,
+          50
+        ],
+        [
+          1,
+          150
+        ]
+      ],
+      "hours_qualified": true,
+      "reported": 2
+    },
+    "hold": {
+      "intervals": [
+        [
+          3,
+          50
+        ],
+        [
+          1,
+          150
+        ]
+      ],
+      "hours_qualified": null,
+      "reported": 4
+    }
+  },
+  "aggregate-chained-percent": {
+    "case": {
+      "start": 100,
+      "percent_changes": [
+        25,
+        -20
+      ],
+      "same_series": true,
+      "reported": 5
+    },
+    "control": {
+      "start": 100,
+      "percent_changes": [
+        25,
+        -20
+      ],
+      "same_series": true,
+      "reported": 0
+    },
+    "hold": {
+      "start": 100,
+      "percent_changes": [
+        25,
+        -20
+      ],
+      "same_series": null,
+      "reported": 5
+    }
+  },
+  "aggregate-annual-window": {
+    "case": {
+      "year_a": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "year_b": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        220
+      ],
+      "same_basis": true,
+      "reported": 120
+    },
+    "control": {
+      "year_a": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "year_b": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        220
+      ],
+      "same_basis": true,
+      "reported": 10
+    },
+    "hold": {
+      "year_a": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "year_b": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        220
+      ],
+      "same_basis": null,
+      "reported": 120
+    }
+  },
+  "aggregate-score-direction": {
+    "case": {
+      "metrics": [
+        [
+          100,
+          120,
+          "up"
+        ],
+        [
+          50,
+          40,
+          "down"
+        ]
+      ],
+      "rule_declared": true,
+      "reported": 0
+    },
+    "control": {
+      "metrics": [
+        [
+          100,
+          120,
+          "up"
+        ],
+        [
+          50,
+          40,
+          "down"
+        ]
+      ],
+      "rule_declared": true,
+      "reported": 20
+    },
+    "hold": {
+      "metrics": [
+        [
+          100,
+          120,
+          "up"
+        ],
+        [
+          50,
+          40,
+          "down"
+        ]
+      ],
+      "rule_declared": null,
+      "reported": 0
+    }
+  },
+  "aggregate-converted-precision": {
+    "case": {
+      "value": 850,
+      "factor": 0.001,
+      "target_increment": 0.001,
+      "target_increment_str": "0.001",
+      "reported": "0.8500"
+    },
+    "control": {
+      "value": 850,
+      "factor": 0.001,
+      "target_increment": 0.001,
+      "target_increment_str": "0.001",
+      "reported": "0.850"
+    },
+    "hold": {
+      "value": 850,
+      "factor": 0.001,
+      "target_increment": null,
+      "target_increment_str": "0.001",
+      "reported": "0.8500"
+    }
+  },
+  "aggregate-withheld-cells": {
+    "case": {
+      "cells": [
+        4,
+        0,
+        "W",
+        "R",
+        "U",
+        3
+      ],
+      "legend": {
+        "W": "withheld",
+        "R": "rounded-zero",
+        "U": "unavailable"
+      },
+      "reported": {
+        "complete": true,
+        "numeric_subtotal": 7
+      }
+    },
+    "control": {
+      "cells": [
+        4,
+        0,
+        "W",
+        "R",
+        "U",
+        3
+      ],
+      "legend": {
+        "W": "withheld",
+        "R": "rounded-zero",
+        "U": "unavailable"
+      },
+      "reported": {
+        "complete": false,
+        "numeric_subtotal": 7
+      }
+    },
+    "hold": {
+      "cells": [
+        4,
+        0,
+        "W",
+        "R",
+        "U",
+        3
+      ],
+      "legend": null,
+      "reported": {
+        "complete": true,
+        "numeric_subtotal": 7
+      }
+    }
+  },
+  "aggregate-frame-gaps": {
+    "case": {
+      "target": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "canonical_entries": [
+        "A",
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      "target_certified": true,
+      "alias_map_complete": true,
+      "reported": 5
+    },
+    "control": {
+      "target": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "canonical_entries": [
+        "A",
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      "target_certified": true,
+      "alias_map_complete": true,
+      "reported": 3
+    },
+    "hold": {
+      "target": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "canonical_entries": [
+        "A",
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      "target_certified": true,
+      "alias_map_complete": null,
+      "reported": 5
+    }
+  },
+  "aggregate-collection-response": {
+    "case": {
+      "full": 6,
+      "partial": 2,
+      "failed": 1,
+      "outside": 3,
+      "pending": 1,
+      "convention": "pending-in-denominator",
+      "partials_qualify": true,
+      "reported": 100
+    },
+    "control": {
+      "full": 6,
+      "partial": 2,
+      "failed": 1,
+      "outside": 3,
+      "pending": 1,
+      "convention": "pending-in-denominator",
+      "partials_qualify": true,
+      "reported": 80
+    },
+    "hold": {
+      "full": 6,
+      "partial": 2,
+      "failed": 1,
+      "outside": 3,
+      "pending": 1,
+      "convention": null,
+      "partials_qualify": true,
+      "reported": 100
+    }
+  },
+  "aggregate-finite-population": {
+    "case": {
+      "sample": 4,
+      "population": 8,
+      "sample_variance": 16,
+      "design": "simple-random-without-replacement-complete",
+      "reported": 4
+    },
+    "control": {
+      "sample": 4,
+      "population": 8,
+      "sample_variance": 16,
+      "design": "simple-random-without-replacement-complete",
+      "reported": 2
+    },
+    "hold": {
+      "sample": 4,
+      "population": 8,
+      "sample_variance": 16,
+      "design": null,
+      "reported": 4
+    }
+  },
+  "aggregate-combined-median": {
+    "case": {
+      "groups": [
+        [
+          1,
+          3,
+          4
+        ],
+        [
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      ],
+      "scope_agrees": true,
+      "reported": 6.5
+    },
+    "control": {
+      "groups": [
+        [
+          1,
+          3,
+          4
+        ],
+        [
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      ],
+      "scope_agrees": true,
+      "reported": 8.5
+    },
+    "hold": {
+      "groups": null,
+      "scope_agrees": true,
+      "reported": 6.5
+    }
+  },
+  "aggregate-scaled-variance": {
+    "case": {
+      "variance": 9,
+      "factor": 2,
+      "offset": 10,
+      "conversion_exact": true,
+      "reported": 18
+    },
+    "control": {
+      "variance": 9,
+      "factor": 2,
+      "offset": 10,
+      "conversion_exact": true,
+      "reported": 36
+    },
+    "hold": {
+      "variance": 9,
+      "factor": null,
+      "offset": 10,
+      "conversion_exact": true,
+      "reported": 18
+    }
+  },
+  "aggregate-design-total": {
+    "case": {
+      "sample": [
+        [
+          3,
+          0.25
+        ],
+        [
+          4,
+          0.5
+        ]
+      ],
+      "design_qualified": true,
+      "reported": 7
+    },
+    "control": {
+      "sample": [
+        [
+          3,
+          0.25
+        ],
+        [
+          4,
+          0.5
+        ]
+      ],
+      "design_qualified": true,
+      "reported": 20
+    },
+    "hold": {
+      "sample": [
+        [
+          3,
+          0.25
+        ],
+        [
+          4,
+          0.5
+        ]
+      ],
+      "design_qualified": null,
+      "reported": 7
+    }
+  },
+  "archive-replica-fixity": {
+    "case": {
+      "algorithm": "sha256",
+      "expected": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "replicas": {
+        "R1": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "R2": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "R3": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "control": {
+      "algorithm": "sha256",
+      "expected": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "replicas": {
+        "R1": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "R2": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "R3": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "hold": {
+      "algorithm": "sha256",
+      "expected": null,
+      "replicas": {
+        "R1": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "R2": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    }
+  },
+  "archive-container-payload-parity": {
+    "case": {
+      "algorithm": "sha256",
+      "outer": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      "left": {
+        "poem": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "image": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      },
+      "right": {
+        "poem": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "image": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      },
+      "require_outer_equal": true
+    },
+    "control": {
+      "algorithm": "sha256",
+      "outer": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      "left": {
+        "poem": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "image": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      },
+      "right": {
+        "poem": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "image": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      },
+      "require_outer_equal": false
+    },
+    "hold": {
+      "algorithm": "sha256",
+      "outer": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      "left": {
+        "poem": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "image": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      },
+      "right": null,
+      "require_outer_equal": false
+    }
+  },
+  "archive-composite-capture-spread": {
+    "case": {
+      "required": [
+        "page",
+        "style",
+        "chart"
+      ],
+      "capture": {
+        "page": 12,
+        "style": 14,
+        "chart": 50
+      },
+      "limit": 10
+    },
+    "control": {
+      "required": [
+        "page",
+        "style",
+        "chart"
+      ],
+      "capture": {
+        "page": 12,
+        "style": 14,
+        "chart": 20
+      },
+      "limit": 10
+    },
+    "hold": {
+      "required": [
+        "page",
+        "style",
+        "chart"
+      ],
+      "capture": {
+        "page": 12,
+        "style": 14,
+        "chart": null
+      },
+      "limit": 10
+    }
+  },
+  "normalized-instant-order": {
+    "case": {
+      "records": {
+        "A": [
+          1445,
+          60
+        ],
+        "B": [
+          1430,
+          0
+        ]
+      },
+      "proposed": [
+        [
+          "B"
+        ],
+        [
+          "A"
+        ]
+      ]
+    },
+    "control": {
+      "records": {
+        "A": [
+          1445,
+          60
+        ],
+        "B": [
+          1430,
+          0
+        ]
+      },
+      "proposed": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ]
+    },
+    "hold": {
+      "records": {
+        "A": [
+          1445,
+          null
+        ],
+        "B": [
+          1430,
+          0
+        ]
+      },
+      "proposed": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ]
+    }
+  },
+  "civil-time-fold-disambiguation": {
+    "case": {
+      "local_minute": 90,
+      "offset_candidates": [
+        120,
+        60
+      ],
+      "selected": 60,
+      "reported": -30
+    },
+    "control": {
+      "local_minute": 90,
+      "offset_candidates": [
+        120,
+        60
+      ],
+      "selected": 60,
+      "reported": 30
+    },
+    "hold": {
+      "local_minute": 90,
+      "offset_candidates": [
+        120,
+        60
+      ],
+      "selected": null,
+      "reported": -30
+    }
+  },
+  "timestamp-zone-offset-agreement": {
+    "case": {
+      "rule_version": "toy-v1",
+      "allowed": [
+        60,
+        120
+      ],
+      "offset": 180,
+      "consistent": true
+    },
+    "control": {
+      "rule_version": "toy-v1",
+      "allowed": [
+        60,
+        120
+      ],
+      "offset": 120,
+      "consistent": true
+    },
+    "hold": {
+      "rule_version": null,
+      "allowed": [
+        60,
+        120
+      ],
+      "offset": 60,
+      "consistent": true
+    }
+  },
+  "civil-date-bucket-ownership": {
+    "case": {
+      "origin": 0,
+      "day_minutes": 1440,
+      "records": {
+        "P": [
+          1379,
+          60
+        ],
+        "Q": [
+          1380,
+          60
+        ]
+      },
+      "reported": {
+        "P": 0,
+        "Q": 0
+      }
+    },
+    "control": {
+      "origin": 0,
+      "day_minutes": 1440,
+      "records": {
+        "P": [
+          1379,
+          60
+        ],
+        "Q": [
+          1380,
+          60
+        ]
+      },
+      "reported": {
+        "P": 0,
+        "Q": 1
+      }
+    },
+    "hold": {
+      "origin": 0,
+      "day_minutes": 1440,
+      "records": {
+        "P": [
+          1379,
+          null
+        ],
+        "Q": [
+          1380,
+          60
+        ]
+      },
+      "reported": {
+        "P": 0,
+        "Q": 0
+      }
+    }
+  },
+  "table-dialect-per-resource": {
+    "case": {
+      "tables": [
+        {
+          "record": "pine;18,4",
+          "delimiter": ";",
+          "quote": "\""
+        },
+        {
+          "record": "sand|3",
+          "delimiter": "|",
+          "quote": "\""
+        }
+      ],
+      "reported": [
+        [
+          "pine;18,4"
+        ],
+        [
+          "sand|3"
+        ]
+      ]
+    },
+    "control": {
+      "tables": [
+        {
+          "record": "pine;18,4",
+          "delimiter": ";",
+          "quote": "\""
+        },
+        {
+          "record": "sand|3",
+          "delimiter": "|",
+          "quote": "\""
+        }
+      ],
+      "reported": [
+        [
+          "pine",
+          "18,4"
+        ],
+        [
+          "sand",
+          "3"
+        ]
+      ]
+    },
+    "hold": {
+      "tables": [
+        {
+          "record": "pine;18,4",
+          "delimiter": null,
+          "quote": "\""
+        },
+        {
+          "record": "sand|3",
+          "delimiter": "|",
+          "quote": "\""
+        }
+      ],
+      "reported": [
+        [
+          "pine;18,4"
+        ],
+        [
+          "sand|3"
+        ]
+      ]
+    }
+  },
+  "table-quoted-multiline-value": {
+    "case": {
+      "dialect": "rfc4180",
+      "source": "K,\"dry\r\nreads \"\"zero\"\"\"\r\n",
+      "reported": [
+        [
+          "K",
+          "dry reads zero"
+        ]
+      ]
+    },
+    "control": {
+      "dialect": "rfc4180",
+      "source": "K,\"dry\r\nreads \"\"zero\"\"\"\r\n",
+      "reported": [
+        [
+          "K",
+          "dry\r\nreads \"zero\""
+        ]
+      ]
+    },
+    "hold": {
+      "dialect": null,
+      "source": "K,\"dry\r\nreads \"\"zero\"\"\"\r\n",
+      "reported": [
+        [
+          "K",
+          "dry reads zero"
+        ]
+      ]
+    }
+  },
+  "table-source-row-mapping": {
+    "case": {
+      "record_kinds": [
+        "preamble",
+        "header",
+        "data",
+        "blank",
+        "data"
+      ],
+      "records_complete": true,
+      "skip_rows": 1,
+      "header_rows": 1,
+      "skip_blank": true,
+      "reported_source_numbers": [
+        1,
+        2
+      ]
+    },
+    "control": {
+      "record_kinds": [
+        "preamble",
+        "header",
+        "data",
+        "blank",
+        "data"
+      ],
+      "records_complete": true,
+      "skip_rows": 1,
+      "header_rows": 1,
+      "skip_blank": true,
+      "reported_source_numbers": [
+        3,
+        5
+      ]
+    },
+    "hold": {
+      "record_kinds": [
+        "preamble",
+        "header",
+        "data",
+        "blank",
+        "data"
+      ],
+      "records_complete": null,
+      "skip_rows": 1,
+      "header_rows": 1,
+      "skip_blank": true,
+      "reported_source_numbers": [
+        1,
+        2
+      ]
+    }
+  },
+  "table-header-flag-precedence": {
+    "case": {
+      "header": false,
+      "headerRowCount": 2,
+      "metadata_complete": true,
+      "records": [
+        [
+          "Sample",
+          "Class"
+        ],
+        [
+          "Identifier",
+          "Kind"
+        ],
+        [
+          "S4",
+          "Clay"
+        ]
+      ],
+      "reported_data_records": [
+        [
+          "Sample",
+          "Class"
+        ],
+        [
+          "Identifier",
+          "Kind"
+        ],
+        [
+          "S4",
+          "Clay"
+        ]
+      ]
+    },
+    "control": {
+      "header": false,
+      "headerRowCount": 2,
+      "metadata_complete": true,
+      "records": [
+        [
+          "Sample",
+          "Class"
+        ],
+        [
+          "Identifier",
+          "Kind"
+        ],
+        [
+          "S4",
+          "Clay"
+        ]
+      ],
+      "reported_data_records": [
+        [
+          "S4",
+          "Clay"
+        ]
+      ]
+    },
+    "hold": {
+      "header": false,
+      "headerRowCount": 2,
+      "metadata_complete": null,
+      "records": [
+        [
+          "Sample",
+          "Class"
+        ],
+        [
+          "Identifier",
+          "Kind"
+        ],
+        [
+          "S4",
+          "Clay"
+        ]
+      ],
+      "reported_data_records": [
+        [
+          "Sample",
+          "Class"
+        ],
+        [
+          "Identifier",
+          "Kind"
+        ],
+        [
+          "S4",
+          "Clay"
+        ]
+      ]
+    }
+  },
+  "table-trim-precedence": {
+    "case": {
+      "dialect_complete": true,
+      "trim": "end",
+      "skipInitialSpace": true,
+      "decoded_cells": [
+        "  A ",
+        "B  "
+      ],
+      "reported": [
+        "A",
+        "B"
+      ]
+    },
+    "control": {
+      "dialect_complete": true,
+      "trim": "end",
+      "skipInitialSpace": true,
+      "decoded_cells": [
+        "  A ",
+        "B  "
+      ],
+      "reported": [
+        "  A",
+        "B"
+      ]
+    },
+    "hold": {
+      "dialect_complete": true,
+      "trim": null,
+      "skipInitialSpace": true,
+      "decoded_cells": [
+        "  A ",
+        "B  "
+      ],
+      "reported": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  "table-default-null-order": {
+    "case": {
+      "datatype": "integer",
+      "raw_cells": [
+        "",
+        "NA",
+        "0",
+        "  "
+      ],
+      "default": "8",
+      "null_tokens": [
+        "NA"
+      ],
+      "reported": [
+        8,
+        8,
+        0,
+        8
+      ]
+    },
+    "control": {
+      "datatype": "integer",
+      "raw_cells": [
+        "",
+        "NA",
+        "0",
+        "  "
+      ],
+      "default": "8",
+      "null_tokens": [
+        "NA"
+      ],
+      "reported": [
+        8,
+        null,
+        0,
+        8
+      ]
+    },
+    "hold": {
+      "datatype": "integer",
+      "raw_cells": [
+        "",
+        "NA",
+        "0",
+        "  "
+      ],
+      "default": "8",
+      "null_tokens": null,
+      "reported": [
+        8,
+        8,
+        0,
+        8
+      ]
+    }
+  },
+  "table-required-null": {
+    "case": {
+      "datatype": "string",
+      "required": true,
+      "default": "",
+      "null_tokens": [
+        "UNK",
+        ""
+      ],
+      "raw_cells": [
+        "A",
+        "UNK",
+        "B"
+      ]
+    },
+    "control": {
+      "datatype": "string",
+      "required": true,
+      "default": "",
+      "null_tokens": [
+        "UNK",
+        ""
+      ],
+      "raw_cells": [
+        "A",
+        "C",
+        "B"
+      ]
+    },
+    "hold": {
+      "datatype": "string",
+      "required": null,
+      "default": "",
+      "null_tokens": [
+        "UNK",
+        ""
+      ],
+      "raw_cells": [
+        "A",
+        "UNK",
+        "B"
+      ]
+    }
+  },
+  "table-list-empty-null": {
+    "case": {
+      "datatype": "integer",
+      "default": "",
+      "separator": "|",
+      "raw_cells": [
+        "",
+        "NONE",
+        "7| 9"
+      ],
+      "null_tokens": [
+        "NONE"
+      ],
+      "reported": [
+        null,
+        [],
+        [
+          7,
+          9
+        ]
+      ]
+    },
+    "control": {
+      "datatype": "integer",
+      "default": "",
+      "separator": "|",
+      "raw_cells": [
+        "",
+        "NONE",
+        "7| 9"
+      ],
+      "null_tokens": [
+        "NONE"
+      ],
+      "reported": [
+        [],
+        null,
+        [
+          7,
+          9
+        ]
+      ]
+    },
+    "hold": {
+      "datatype": "integer",
+      "default": "",
+      "separator": null,
+      "raw_cells": [
+        "",
+        "NONE",
+        "7| 9"
+      ],
+      "null_tokens": [
+        "NONE"
+      ],
+      "reported": [
+        null,
+        [],
+        [
+          7,
+          9
+        ]
+      ]
+    }
+  },
+  "table-inherited-null-policy": {
+    "case": {
+      "chain_complete": true,
+      "group": {
+        "null": [
+          "G"
+        ]
+      },
+      "table": {
+        "null": [
+          "T"
+        ]
+      },
+      "schema": {
+        "null": [
+          "S"
+        ]
+      },
+      "column": {},
+      "reported_null_tokens": [
+        "G",
+        "T",
+        "S"
+      ]
+    },
+    "control": {
+      "chain_complete": true,
+      "group": {
+        "null": [
+          "G"
+        ]
+      },
+      "table": {
+        "null": [
+          "T"
+        ]
+      },
+      "schema": {
+        "null": [
+          "S"
+        ]
+      },
+      "column": {},
+      "reported_null_tokens": [
+        "S"
+      ]
+    },
+    "hold": {
+      "chain_complete": null,
+      "group": {
+        "null": [
+          "G"
+        ]
+      },
+      "table": {
+        "null": [
+          "T"
+        ]
+      },
+      "schema": {
+        "null": [
+          "S"
+        ]
+      },
+      "column": {},
+      "reported_null_tokens": [
+        "G",
+        "T",
+        "S"
+      ]
+    }
+  },
+  "table-virtual-column-position": {
+    "case": {
+      "manifest_complete": true,
+      "columns": [
+        {
+          "name": "identifier",
+          "virtual": false
+        },
+        {
+          "name": "label",
+          "virtual": true
+        },
+        {
+          "name": "mass",
+          "virtual": false
+        }
+      ]
+    },
+    "control": {
+      "manifest_complete": true,
+      "columns": [
+        {
+          "name": "identifier",
+          "virtual": false
+        },
+        {
+          "name": "mass",
+          "virtual": false
+        },
+        {
+          "name": "label",
+          "virtual": true
+        }
+      ]
+    },
+    "hold": {
+      "manifest_complete": null,
+      "columns": [
+        {
+          "name": "identifier",
+          "virtual": false
+        },
+        {
+          "name": "label",
+          "virtual": true
+        },
+        {
+          "name": "mass",
+          "virtual": false
+        }
+      ]
+    }
+  },
+  "table-typed-composite-primary-key": {
+    "case": {
+      "complete": true,
+      "key_types": [
+        "string",
+        "integer"
+      ],
+      "rows": [
+        [
+          "A",
+          "01",
+          "red"
+        ],
+        [
+          "A",
+          "1",
+          "blue"
+        ],
+        [
+          "B",
+          "1",
+          "red"
+        ]
+      ]
+    },
+    "control": {
+      "complete": true,
+      "key_types": [
+        "string",
+        "integer"
+      ],
+      "rows": [
+        [
+          "A",
+          "01",
+          "red"
+        ],
+        [
+          "A",
+          "2",
+          "blue"
+        ],
+        [
+          "B",
+          "1",
+          "red"
+        ]
+      ]
+    },
+    "hold": {
+      "complete": true,
+      "key_types": null,
+      "rows": [
+        [
+          "A",
+          "01",
+          "red"
+        ],
+        [
+          "A",
+          "1",
+          "blue"
+        ],
+        [
+          "B",
+          "1",
+          "red"
+        ]
+      ]
+    }
+  },
+  "table-composite-foreign-key": {
+    "case": {
+      "reference_complete": true,
+      "key_types": [
+        "string",
+        "string"
+      ],
+      "reference_keys": [
+        [
+          "A",
+          "x"
+        ],
+        [
+          "B",
+          "y"
+        ],
+        [
+          "C",
+          "z"
+        ],
+        [
+          "C",
+          "z"
+        ]
+      ],
+      "referencing_keys": [
+        [
+          "A",
+          "x"
+        ],
+        [
+          "A",
+          "y"
+        ],
+        [
+          "C",
+          "z"
+        ]
+      ]
+    },
+    "control": {
+      "reference_complete": true,
+      "key_types": [
+        "string",
+        "string"
+      ],
+      "reference_keys": [
+        [
+          "A",
+          "x"
+        ],
+        [
+          "B",
+          "y"
+        ],
+        [
+          "A",
+          "y"
+        ],
+        [
+          "C",
+          "z"
+        ]
+      ],
+      "referencing_keys": [
+        [
+          "A",
+          "x"
+        ],
+        [
+          "A",
+          "y"
+        ],
+        [
+          "C",
+          "z"
+        ]
+      ]
+    },
+    "hold": {
+      "reference_complete": null,
+      "key_types": [
+        "string",
+        "string"
+      ],
+      "reference_keys": [
+        [
+          "A",
+          "x"
+        ],
+        [
+          "B",
+          "y"
+        ],
+        [
+          "C",
+          "z"
+        ],
+        [
+          "C",
+          "z"
+        ]
+      ],
+      "referencing_keys": [
+        [
+          "A",
+          "x"
+        ],
+        [
+          "A",
+          "y"
+        ],
+        [
+          "C",
+          "z"
+        ]
+      ]
+    }
+  },
+  "table-boolean-format": {
+    "case": {
+      "format": "set|clear",
+      "raw_cells": [
+        "set",
+        "clear",
+        "pending"
+      ],
+      "reported_values": [
+        true,
+        true,
+        true
+      ]
+    },
+    "control": {
+      "format": "set|clear",
+      "raw_cells": [
+        "set",
+        "clear",
+        "pending"
+      ],
+      "reported_values": [
+        true,
+        false,
+        "pending"
+      ]
+    },
+    "hold": {
+      "format": null,
+      "raw_cells": [
+        "set",
+        "clear",
+        "pending"
+      ],
+      "reported_values": [
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "table-numeric-dialect": {
+    "case": {
+      "base": "decimal",
+      "decimalChar": ",",
+      "groupChar": ".",
+      "raw_cells": [
+        "2.350,75",
+        "-0,50"
+      ],
+      "reported_decimal_strings": [
+        "2.35075",
+        "-50"
+      ]
+    },
+    "control": {
+      "base": "decimal",
+      "decimalChar": ",",
+      "groupChar": ".",
+      "raw_cells": [
+        "2.350,75",
+        "-0,50"
+      ],
+      "reported_decimal_strings": [
+        "2350.75",
+        "-0.50"
+      ]
+    },
+    "hold": {
+      "base": "decimal",
+      "decimalChar": null,
+      "groupChar": ".",
+      "raw_cells": [
+        "2.350,75",
+        "-0,50"
+      ],
+      "reported_decimal_strings": [
+        "2.35075",
+        "-50"
+      ]
+    }
+  },
+  "table-decimal-value-facets": {
+    "case": {
+      "minInclusive": "0.10",
+      "maxExclusive": "0.80",
+      "canonical_decimals": [
+        "0.10",
+        "0.79",
+        "0.80"
+      ]
+    },
+    "control": {
+      "minInclusive": "0.10",
+      "maxExclusive": "0.80",
+      "canonical_decimals": [
+        "0.10",
+        "0.79",
+        "0.799"
+      ]
+    },
+    "hold": {
+      "minInclusive": "0.10",
+      "maxExclusive": null,
+      "canonical_decimals": [
+        "0.10",
+        "0.79",
+        "0.80"
+      ]
+    }
+  },
+  "table-date-format": {
+    "case": {
+      "format": "dd/MM/yyyy",
+      "raw_dates": [
+        "04/07/2032"
+      ],
+      "reported_dates": [
+        "2032-04-07"
+      ]
+    },
+    "control": {
+      "format": "dd/MM/yyyy",
+      "raw_dates": [
+        "04/07/2032"
+      ],
+      "reported_dates": [
+        "2032-07-04"
+      ]
+    },
+    "hold": {
+      "format": null,
+      "raw_dates": [
+        "04/07/2032"
+      ],
+      "reported_dates": [
+        "2032-04-07"
+      ]
+    }
+  },
+  "table-date-facet-lexical": {
+    "case": {
+      "format": "dd/MM/yyyy",
+      "minimum": "2031-08-10",
+      "raw_dates": [
+        "09/08/2031",
+        "11/08/2031"
+      ],
+      "reported_below_minimum": []
+    },
+    "control": {
+      "format": "dd/MM/yyyy",
+      "minimum": "2031-08-10",
+      "raw_dates": [
+        "09/08/2031",
+        "11/08/2031"
+      ],
+      "reported_below_minimum": [
+        1
+      ]
+    },
+    "hold": {
+      "format": "dd/MM/yyyy",
+      "minimum": null,
+      "raw_dates": [
+        "09/08/2031",
+        "11/08/2031"
+      ],
+      "reported_below_minimum": []
+    }
+  },
+  "table-schema-positional-compatibility": {
+    "case": {
+      "manifest_complete": true,
+      "expected_names": [
+        "sample",
+        "volume",
+        "color"
+      ],
+      "observed_names": [
+        "sample",
+        "color",
+        "volume"
+      ]
+    },
+    "control": {
+      "manifest_complete": true,
+      "expected_names": [
+        "sample",
+        "volume",
+        "color"
+      ],
+      "observed_names": [
+        "sample",
+        "volume",
+        "color"
+      ]
+    },
+    "hold": {
+      "manifest_complete": null,
+      "expected_names": [
+        "sample",
+        "volume",
+        "color"
+      ],
+      "observed_names": [
+        "sample",
+        "color",
+        "volume"
+      ]
+    }
+  },
+  "table-column-canonical-reference": {
+    "case": {
+      "manifest_complete": true,
+      "columns": [
+        {
+          "name": "net_mass",
+          "titles": "Mass"
+        },
+        {
+          "name": "gross_mass",
+          "titles": "Mass"
+        }
+      ],
+      "column_reference": "net_mass",
+      "reported_column_position": 2
+    },
+    "control": {
+      "manifest_complete": true,
+      "columns": [
+        {
+          "name": "net_mass",
+          "titles": "Mass"
+        },
+        {
+          "name": "gross_mass",
+          "titles": "Mass"
+        }
+      ],
+      "column_reference": "net_mass",
+      "reported_column_position": 1
+    },
+    "hold": {
+      "manifest_complete": null,
+      "columns": [
+        {
+          "name": "net_mass",
+          "titles": "Mass"
+        },
+        {
+          "name": "gross_mass",
+          "titles": "Mass"
+        }
+      ],
+      "column_reference": "net_mass",
+      "reported_column_position": 2
+    }
+  },
+  "table-unicode-codepoint-length": {
+    "case": {
+      "datatype": "string",
+      "length": 2,
+      "decoded_values": [
+        "éA",
+        "éA"
+      ]
+    },
+    "control": {
+      "datatype": "string",
+      "length": 2,
+      "decoded_values": [
+        "éA",
+        "éA"
+      ]
+    },
+    "hold": {
+      "datatype": "string",
+      "length": null,
+      "decoded_values": [
+        "éA",
+        "éA"
+      ]
+    }
+  },
+  "table-list-member-length": {
+    "case": {
+      "datatype": "string",
+      "separator": "|",
+      "maxLength": 3,
+      "raw_cells": [
+        "AX|B",
+        "CAT|LONG"
+      ],
+      "reported_bad_members": [
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "control": {
+      "datatype": "string",
+      "separator": "|",
+      "maxLength": 3,
+      "raw_cells": [
+        "AX|B",
+        "CAT|LONG"
+      ],
+      "reported_bad_members": [
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    "hold": {
+      "datatype": "string",
+      "separator": "|",
+      "maxLength": null,
+      "raw_cells": [
+        "AX|B",
+        "CAT|LONG"
+      ],
+      "reported_bad_members": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  }
+}

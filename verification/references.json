@@ -1,0 +1,973 @@
+{
+  "export-row-multiplicity": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc4180",
+        "publisher": "RFC Editor",
+        "supports": "CSV syntax defines a header, field boundaries and quoted field escaping."
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc8259",
+        "publisher": "RFC Editor",
+        "supports": "JSON distinguishes value types, and portable parsing requires care with duplicate names."
+      }
+    ]
+  },
+  "export-selection-boundary": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.w3.org/TR/2013/REC-prov-dm-20130430/",
+        "publisher": "W3C",
+        "supports": "The data model distinguishes entities, activities, derivation and revision relationships."
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc4180",
+        "publisher": "RFC Editor",
+        "supports": "CSV syntax defines a header, field boundaries and quoted field escaping."
+      }
+    ]
+  },
+  "distribution-test-binding": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://slsa.dev/spec/v1.2/build-provenance",
+        "publisher": "SLSA",
+        "supports": "Build provenance identifies subject artifacts and records build inputs."
+      },
+      {
+        "url": "https://packaging.python.org/en/latest/discussions/package-formats/",
+        "publisher": "Python Packaging Authority",
+        "supports": "Source distributions and wheels have different build and installation roles."
+      }
+    ]
+  },
+  "package-install-origin-isolation": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://packaging.python.org/en/latest/discussions/package-formats/",
+        "publisher": "Python Packaging Authority",
+        "supports": "Source distributions and wheels have different build and installation roles."
+      },
+      {
+        "url": "https://slsa.dev/spec/v1.2/build-provenance",
+        "publisher": "SLSA",
+        "supports": "Build provenance identifies subject artifacts and records build inputs."
+      }
+    ]
+  },
+  "offline-run-input-closure": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc8493",
+        "publisher": "RFC Editor",
+        "supports": "A payload manifest lists payload files and their checksums."
+      },
+      {
+        "url": "https://www.w3.org/TR/2013/REC-prov-dm-20130430/",
+        "publisher": "W3C",
+        "supports": "The data model distinguishes entities, activities, derivation and revision relationships."
+      },
+      {
+        "url": "https://slsa.dev/spec/v1.2/build-provenance",
+        "publisher": "SLSA",
+        "supports": "Build provenance identifies subject artifacts and records build inputs."
+      }
+    ]
+  },
+  "analysis-member-tolerance": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.w3.org/TR/2013/REC-prov-dm-20130430/",
+        "publisher": "W3C",
+        "supports": "The data model distinguishes entities, activities, derivation and revision relationships."
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc8259",
+        "publisher": "RFC Editor",
+        "supports": "JSON distinguishes value types, and portable parsing requires care with duplicate names."
+      }
+    ]
+  },
+  "image-acquisition-precision": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.loc.gov/standards/datetime/",
+        "publisher": "Library of Congress",
+        "supports": "Extended date/time notation distinguishes levels of precision and interval descriptions."
+      },
+      {
+        "url": "https://github.com/radiantearth/stac-spec/blob/v1.0.0/item-spec/item-spec.md",
+        "publisher": "STAC community",
+        "supports": "An item describes spatial extent and a time or temporal range."
+      }
+    ]
+  },
+  "mosaic-acquisition-window": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://github.com/radiantearth/stac-spec/blob/v1.0.0/item-spec/item-spec.md",
+        "publisher": "STAC community",
+        "supports": "An item describes spatial extent and a time or temporal range."
+      },
+      {
+        "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands",
+        "publisher": "U.S. Geological Survey",
+        "supports": "Quality flags describe pixel conditions such as cloud and fill."
+      }
+    ]
+  },
+  "qualified-zero-observation": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands",
+        "publisher": "U.S. Geological Survey",
+        "supports": "Quality flags describe pixel conditions such as cloud and fill."
+      },
+      {
+        "url": "https://www.w3.org/TR/2013/REC-prov-dm-20130430/",
+        "publisher": "W3C",
+        "supports": "The data model distinguishes entities, activities, derivation and revision relationships."
+      }
+    ]
+  },
+  "snapshot-resource-closure": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc8493",
+        "publisher": "RFC Editor",
+        "supports": "A payload manifest lists payload files and their checksums."
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc7089",
+        "publisher": "RFC Editor",
+        "supports": "An archived resource state is associated with a datetime distinct from the original resource."
+      }
+    ]
+  },
+  "source-correction-descendants": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.w3.org/TR/2013/REC-prov-dm-20130430/",
+        "publisher": "W3C",
+        "supports": "The data model distinguishes entities, activities, derivation and revision relationships."
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc7089",
+        "publisher": "RFC Editor",
+        "supports": "An archived resource state is associated with a datetime distinct from the original resource."
+      }
+    ]
+  },
+  "geometry-geojson-envelope-completeness": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc7946.html#section-5",
+        "publisher": "IETF",
+        "supports": "Section 5 specifies bbox dimensionality, ordering and the coordinate-range interpretation."
+      }
+    ]
+  },
+  "geometry-geojson-ring-winding": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc7946.html#section-3.1.6",
+        "publisher": "IETF",
+        "supports": "Section 3.1.6 specifies exterior/interior winding and backward-compatible reader behavior."
+      }
+    ]
+  },
+  "geometry-coordinate-uncertainty-declaration": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc7946.html#section-3.1.10",
+        "publisher": "IETF",
+        "supports": "The standard prohibits interpreting coordinate digit counts as uncertainty."
+      }
+    ]
+  },
+  "geometry-geotiff-point-area-domain": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://docs.ogc.org/is/19-008r4/19-008r4.html#_raster_space",
+        "publisher": "Open Geospatial Consortium",
+        "supports": "Annex B raster-space definitions distinguish point sample limits from area cell bounds."
+      }
+    ]
+  },
+  "geometry-raster-affine-cell-area": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://gdal.org/en/stable/tutorials/geotransforms_tut.html",
+        "publisher": "GDAL project",
+        "supports": "The documented affine coordinate transform contains the four coefficients from which the planar determinant follows."
+      }
+    ]
+  },
+  "geometry-geotiff-affine-tag-conflict": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://docs.ogc.org/is/19-008r4/19-008r4.html#_raster_to_model_coordinate_transformation_requirements",
+        "publisher": "Open Geospatial Consortium",
+        "supports": "Section 7.3 and Annex B.6 specify alternative affine tags and prohibit simultaneous scale and matrix tags."
+      }
+    ]
+  },
+  "geometry-affine-heldout-residual": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://gdal.org/en/stable/tutorials/geotransforms_tut.html",
+        "publisher": "GDAL project",
+        "supports": "The affine transform equations define the modeled coordinates. The exercise's separate residual limit is a local predefined validation rule."
+      }
+    ]
+  },
+  "geometry-cf-packed-validity": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#missing-data",
+        "publisher": "CF Conventions",
+        "supports": "Section 2.5.1 specifies the order of packed validity and transformation."
+      }
+    ]
+  },
+  "geometry-cf-actual-range": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#missing-data",
+        "publisher": "CF Conventions",
+        "supports": "Section 2.5.1 defines exact decoded actual_range extrema and excludes entirely missing data."
+      }
+    ]
+  },
+  "geometry-cf-flag-mask-meaning": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#flags",
+        "publisher": "CF Conventions",
+        "supports": "Section 3.5 defines conditional matching when flag_masks and flag_values are both supplied."
+      }
+    ]
+  },
+  "geometry-cf-cell-method-order": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#statistics-more-than-one-axis",
+        "publisher": "CF Conventions",
+        "supports": "Section 7.3.1 defines the order of noncommuting cell methods."
+      }
+    ]
+  },
+  "geometry-cf-gathered-grid-index": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#compression-by-gathering",
+        "publisher": "CF Conventions",
+        "supports": "Section 8.2 defines gathering on a linearized mask and the compression-order declaration."
+      }
+    ]
+  },
+  "geometry-cf-temperature-difference": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#temperature-units",
+        "publisher": "CF Conventions",
+        "supports": "Section 3.1.2 distinguishes metadata and conversion semantics for on-scale temperature and difference."
+      }
+    ]
+  },
+  "geometry-ugrid-connectivity-index": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://ugrid-conventions.github.io/ugrid-conventions/",
+        "publisher": "UGRID Conventions",
+        "supports": "The mixed-triangle/quadrilateral mesh encoding specifies start_index and trailing fill on shorter face rows."
+      }
+    ]
+  },
+  "geometry-ugrid-value-domain": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://ugrid-conventions.github.io/ugrid-conventions/",
+        "publisher": "UGRID Conventions",
+        "supports": "Mesh data variables have a location attribute identifying whether they are attached to node, edge, or face elements."
+      }
+    ]
+  },
+  "geometry-tile-matrix-limit-membership": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://docs.ogc.org/is/17-083r4/17-083r4.html",
+        "publisher": "Open Geospatial Consortium",
+        "supports": "Section 8.2.1 and its TileMatrixLimit table distinguish tileset index limits from the matrix dimensions."
+      }
+    ]
+  },
+  "geometry-tile-nominal-resolution": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://docs.ogc.org/is/17-083r4/17-083r4.html",
+        "publisher": "Open Geospatial Consortium",
+        "supports": "Section 6.1.1 specifies the conventional pixel size and a formula relating it to cell size and CRS units."
+      }
+    ]
+  },
+  "geometry-cf-bounds-dimension-order": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#cell-boundaries",
+        "publisher": "CF Conventions",
+        "supports": "Section 7.1 says the extra bounds dimension should be the most rapidly varying one."
+      }
+    ]
+  },
+  "geometry-cf-interpolation-discontinuity": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#compression-by-coordinate-subsampling-tie-point-index-mapping",
+        "publisher": "CF Conventions",
+        "supports": "Sections 8.3.1 and 8.3.7 define continuous areas, valid interpolation subareas and the adjacent-index boundary rule."
+      }
+    ]
+  },
+  "aggregate-reference-mix": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.cdc.gov/nchs/hus/sources-definitions/age-adjustment.htm",
+        "publisher": "U.S. National Center for Health Statistics",
+        "supports": "Direct standardization averages stratum-specific rates using a common reference composition."
+      }
+    ]
+  },
+  "aggregate-batch-mean": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.itl.nist.gov/div898/software/dataplot/refman2/ch2/weigmean.pdf",
+        "publisher": "National Institute of Standards and Technology",
+        "supports": "The frequency-weighted mean formula weights each value by its represented count."
+      }
+    ]
+  },
+  "aggregate-overall-variance": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://itl.nist.gov/div898/handbook/prc/section4/prc431.htm",
+        "publisher": "National Institute of Standards and Technology",
+        "supports": "The total squared deviations split into within-group and between-group terms, with sample variance using n minus one."
+      }
+    ]
+  },
+  "aggregate-exposure-rate": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://itl.nist.gov/div898/handbook/apr/section4/apr451.htm",
+        "publisher": "National Institute of Standards and Technology",
+        "supports": "The constant-rate reliability model uses total events divided by cumulative operating exposure."
+      }
+    ]
+  },
+  "aggregate-chained-percent": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.bls.gov/cpi/factsheets/calculating-percent-changes.htm",
+        "publisher": "U.S. Bureau of Labor Statistics",
+        "supports": "Relative index change uses the earlier value as denominator. Period changes differ from their arithmetic sum."
+      }
+    ]
+  },
+  "aggregate-annual-window": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.bls.gov/cpi/factsheets/calculating-percent-changes.htm",
+        "publisher": "U.S. Bureau of Labor Statistics",
+        "supports": "Annual average change and corresponding month change measure different time summaries."
+      }
+    ]
+  },
+  "aggregate-score-direction": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2008/08/handbook-on-constructing-composite-indicators-methodology-and-user-guide_g1gh9301/9789264043466-en.pdf",
+        "publisher": "OECD and European Commission Joint Research Centre",
+        "supports": "Indicator normalization and aggregation must reflect a defined framework and its scale and weighting choices."
+      }
+    ]
+  },
+  "aggregate-converted-precision": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors",
+        "publisher": "National Institute of Standards and Technology",
+        "supports": "Sections B.7.1 and B.7.2 explain rounding and carrying conversion precision consistent with the original measurement."
+      }
+    ]
+  },
+  "aggregate-withheld-cells": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.statcan.gc.ca/en/concepts/definitions/guide-symbol",
+        "publisher": "Statistics Canada",
+        "supports": "Suppressed, unavailable and rounded-to-zero cells have different published meanings."
+      }
+    ]
+  },
+  "aggregate-frame-gaps": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www150.statcan.gc.ca/n1/en/pub/12-587-x/12-587-x2003001-eng.pdf#page=39",
+        "publisher": "Statistics Canada",
+        "supports": "Frame deficiencies include missing in-scope units, excess out-of-scope units and repeated listings."
+      }
+    ]
+  },
+  "aggregate-collection-response": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www150.statcan.gc.ca/n1/en/pub/12-587-x/12-587-x2003001-eng.pdf#page=207",
+        "publisher": "Statistics Canada",
+        "supports": "The provisional collection response rate can count qualified partial responses and include unresolved units in its denominator."
+      }
+    ]
+  },
+  "aggregate-finite-population": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www150.statcan.gc.ca/n1/en/pub/12-587-x/12-587-x2003001-eng.pdf#page=149",
+        "publisher": "Statistics Canada",
+        "supports": "The sampling variance under complete simple random sampling without replacement uses the finite-population correction."
+      }
+    ]
+  },
+  "aggregate-combined-median": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm",
+        "publisher": "National Institute of Standards and Technology",
+        "supports": "The median uses the middle order statistic or the mean of the two middle ranks."
+      }
+    ]
+  },
+  "aggregate-scaled-variance": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://emtoolbox.nist.gov/Publications/NBSIR74-587.pdf#page=22",
+        "publisher": "National Institute of Standards and Technology",
+        "supports": "Variance under multiplication by a constant is multiplied by its square."
+      }
+    ]
+  },
+  "aggregate-design-total": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www150.statcan.gc.ca/n1/pub/12-539-x/steps-etapes/4147790-eng.htm",
+        "publisher": "Statistics Canada",
+        "supports": "Inverse inclusion probabilities are the weights in the Horvitz-Thompson estimator."
+      }
+    ]
+  },
+  "archive-replica-fixity": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.loc.gov/standards/premis/v3/premis-3-0-final.pdf",
+        "publisher": "PREMIS Editorial Committee",
+        "supports": "The fixity metadata elements distinguish a message digest algorithm and its computed digest for a preserved object."
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc8493",
+        "publisher": "RFC Editor",
+        "supports": "A payload manifest lists payload files and their checksums."
+      }
+    ]
+  },
+  "archive-container-payload-parity": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.loc.gov/standards/premis/v3/premis-3-0-final.pdf",
+        "publisher": "PREMIS Editorial Committee",
+        "supports": "The fixity metadata elements distinguish a message digest algorithm and its computed digest for a preserved object."
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc8493",
+        "publisher": "RFC Editor",
+        "supports": "A payload manifest lists payload files and their checksums."
+      }
+    ]
+  },
+  "archive-composite-capture-spread": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc7089",
+        "publisher": "RFC Editor",
+        "supports": "An archived resource state is associated with a datetime distinct from the original resource."
+      },
+      {
+        "url": "https://www.w3.org/TR/2013/REC-prov-dm-20130430/",
+        "publisher": "W3C",
+        "supports": "The data model distinguishes entities, activities, derivation and revision relationships."
+      }
+    ]
+  },
+  "normalized-instant-order": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc3339",
+        "publisher": "RFC Editor",
+        "supports": "Offset-bearing Internet timestamps identify instants relative to UTC. Textual order has conditions."
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc9557",
+        "publisher": "RFC Editor",
+        "supports": "Additional timezone information can be inconsistent with the numeric offset. Local date/time operations can require that zone."
+      }
+    ]
+  },
+  "civil-time-fold-disambiguation": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc9557",
+        "publisher": "RFC Editor",
+        "supports": "Additional timezone information can be inconsistent with the numeric offset. Local date/time operations can require that zone."
+      },
+      {
+        "url": "https://peps.python.org/pep-0495/",
+        "publisher": "Python Enhancement Proposals",
+        "supports": "A repeated local time may denote two instants. Local ambiguity requires disambiguation."
+      }
+    ]
+  },
+  "timestamp-zone-offset-agreement": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc9557",
+        "publisher": "RFC Editor",
+        "supports": "Additional timezone information can be inconsistent with the numeric offset. Local date/time operations can require that zone."
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc3339",
+        "publisher": "RFC Editor",
+        "supports": "Offset-bearing Internet timestamps identify instants relative to UTC. Textual order has conditions."
+      }
+    ]
+  },
+  "civil-date-bucket-ownership": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc3339",
+        "publisher": "RFC Editor",
+        "supports": "Offset-bearing Internet timestamps identify instants relative to UTC. Textual order has conditions."
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc9557",
+        "publisher": "RFC Editor",
+        "supports": "Additional timezone information can be inconsistent with the numeric offset. Local date/time operations can require that zone."
+      }
+    ]
+  },
+  "table-dialect-per-resource": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.w3.org/TR/tabular-metadata/#dialect-descriptions",
+        "publisher": "World Wide Web Consortium",
+        "supports": "Section 5.9 defines independent dialect properties such as delimiter and quotation."
+      }
+    ]
+  },
+  "table-quoted-multiline-value": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc4180.html#section-2",
+        "publisher": "IETF",
+        "supports": "Section 2 describes quoted fields, embedded line endings and doubled quotation-mark escaping."
+      }
+    ]
+  },
+  "table-source-row-mapping": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.w3.org/TR/tabular-data-model/#parsing",
+        "publisher": "World Wide Web Consortium",
+        "supports": "Section 8 assigns source row numbers independently of model row numbers when rows are skipped."
+      }
+    ]
+  },
+  "table-header-flag-precedence": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.w3.org/TR/tabular-metadata/#dialect-header",
+        "publisher": "World Wide Web Consortium",
+        "supports": "Section 5.9 explicitly defines headerRowCount precedence over header."
+      }
+    ]
+  },
+  "table-trim-precedence": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.w3.org/TR/tabular-metadata/#dialect-trim",
+        "publisher": "World Wide Web Consortium",
+        "supports": "Section 5.9 defines trim direction and skipInitialSpace precedence when trim is explicit."
+      }
+    ]
+  },
+  "table-default-null-order": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.w3.org/TR/tabular-data-model/#parsing-cells",
+        "publisher": "World Wide Web Consortium",
+        "supports": "Section 6.4 specifies normalization, default application, null-token interpretation and typing."
+      }
+    ]
+  },
+  "table-required-null": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.w3.org/TR/tabular-data-model/#parsing-cells",
+        "publisher": "World Wide Web Consortium",
+        "supports": "Section 6.4 defines a validation error for null scalar values when required is true."
+      }
+    ]
+  },
+  "table-list-empty-null": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.w3.org/TR/tabular-data-model/#parsing-cells",
+        "publisher": "World Wide Web Consortium",
+        "supports": "Section 6.4 distinguishes empty sequences from null markers and defines separator-based value parsing."
+      }
+    ]
+  },
+  "table-inherited-null-policy": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.w3.org/TR/tabular-metadata/#inherited-properties",
+        "publisher": "World Wide Web Consortium",
+        "supports": "Section 5.7 defines nearest-containing-object precedence for inherited properties."
+      }
+    ]
+  },
+  "table-virtual-column-position": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.w3.org/TR/tabular-metadata/#columns",
+        "publisher": "World Wide Web Consortium",
+        "supports": "Section 5.6 requires virtual column descriptions to follow all nonvirtual column definitions."
+      }
+    ]
+  },
+  "table-typed-composite-primary-key": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.w3.org/TR/tabular-data-model/#validating-tables",
+        "publisher": "World Wide Web Consortium",
+        "supports": "Section 6.6 checks uniqueness by key cell values, rather than whole-row lexical equality."
+      }
+    ]
+  },
+  "table-composite-foreign-key": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.w3.org/TR/tabular-metadata/#schemas",
+        "publisher": "World Wide Web Consortium",
+        "supports": "Section 5.5 specifies a unique referenced row for the full defined combination of key values."
+      }
+    ]
+  },
+  "table-boolean-format": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.w3.org/TR/tabular-data-model/#formats-for-booleans",
+        "publisher": "World Wide Web Consortium",
+        "supports": "Section 6.4.3 defines ordered true and false lexemes. Section 6.4 retains invalid cell text with validation errors."
+      }
+    ]
+  },
+  "table-numeric-dialect": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.w3.org/TR/tabular-data-model/#formats-for-numeric-types",
+        "publisher": "World Wide Web Consortium",
+        "supports": "Section 6.4.2 describes decimal and grouping notation and the numeric lexical grammar."
+      }
+    ]
+  },
+  "table-decimal-value-facets": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.w3.org/TR/tabular-data-model/#value-constraints",
+        "publisher": "World Wide Web Consortium",
+        "supports": "Section 4.6.2 distinguishes inclusive from exclusive value limits."
+      }
+    ]
+  },
+  "table-date-format": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.w3.org/TR/tabular-data-model/#formats-for-dates-and-times",
+        "publisher": "World Wide Web Consortium",
+        "supports": "Section 6.4.4 lists distinct supported month-first and day-first date formats."
+      }
+    ]
+  },
+  "table-date-facet-lexical": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.w3.org/TR/tabular-metadata/#derived-datatypes",
+        "publisher": "World Wide Web Consortium",
+        "supports": "Section 5.11.2 states that the custom format is not used to interpret datatype facet values."
+      }
+    ]
+  },
+  "table-schema-positional-compatibility": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.w3.org/TR/tabular-metadata/#schema-compatibility",
+        "publisher": "World Wide Web Consortium",
+        "supports": "Section 5.5.1 checks nonvirtual column descriptions at corresponding positions."
+      }
+    ]
+  },
+  "table-column-canonical-reference": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.w3.org/TR/tabular-metadata/#column-reference-properties",
+        "publisher": "World Wide Web Consortium",
+        "supports": "Section 5.1.4 defines column reference properties and section 5.5 requires unique canonical names."
+      }
+    ]
+  },
+  "table-unicode-codepoint-length": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.w3.org/TR/tabular-data-model/#length-constraints",
+        "publisher": "World Wide Web Consortium",
+        "supports": "Section 4.6.1 defines string length by Unicode code points."
+      }
+    ]
+  },
+  "table-list-member-length": {
+    "license": "Apache-2.0",
+    "use": "citation-only",
+    "version": 1,
+    "references": [
+      {
+        "url": "https://www.w3.org/TR/tabular-data-model/#length-constraints",
+        "publisher": "World Wide Web Consortium",
+        "supports": "Section 4.6.1 applies length constraints individually to values in a list."
+      }
+    ]
+  }
+}

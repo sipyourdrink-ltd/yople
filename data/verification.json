@@ -1,0 +1,4790 @@
+[
+  {
+    "id": "export-row-multiplicity",
+    "title": "Check unordered exports for equal typed row multiplicities",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Two synthetic exports of the same selected record population, a typed column contract and an explicit statement that row order is immaterial.",
+      "deliverable": "Typed row differences with multiplicity, including the extra and missing counts.",
+      "blocked_if": "the row population, types, null notation or ordering contract is unknown."
+    },
+    "stages": [
+      {
+        "id": "prepare",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Establish the stated comparison contract and check the required evidence. Two synthetic exports of the same selected record population, a typed column contract and an explicit statement that row order is immaterial. Stop if the row population, types, null notation or ordering contract is unknown.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "evaluate",
+        "role": "data-platform-engineer",
+        "depends_on": [
+          "prepare"
+        ],
+        "instruction": "Parse each representation under the stated schema. Expand every row to the same ordered column tuple, retaining explicit types. Count occurrences of each tuple and subtract counts in both directions. A set or checksum of the raw files cannot establish this equality.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "personal-data",
+          "credentials"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "evaluate"
+        ],
+        "instruction": "Read both signed-off export contracts and independently recompute a count for every distinct tuple. Supply the difference ledger and retain unmatched records for repair of the export. Equal bags support equivalent fixture content only.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A fictional feeder emits rows A=4, A=4 and B=7. Export Two contains B=7 and A=4 once. Preserve the second legitimate A=4 rather than deleting it as a duplicate.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4180",
+      "https://www.rfc-editor.org/rfc/rfc8259"
+    ],
+    "nearest_id": "duplicate-event-reconciliation",
+    "delta": "The earlier workflow resolves repeat delivery against business identity. This compares two full export bags and retains every legitimate duplicate row while rejecting type coercion."
+  },
+  {
+    "id": "export-selection-boundary",
+    "title": "Check whether equal-looking exports cover the same selection",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Export manifests for two supplied files giving exact source revision, predicate and start/end of the selected window in the same units.",
+      "deliverable": "An eligibility ledger listing incompatible selection fields, independently of row counts.",
+      "blocked_if": "selection metadata is absent or its meaning is ambiguous."
+    },
+    "stages": [
+      {
+        "id": "prepare",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Establish the stated comparison contract and check the required evidence. Export manifests for two supplied files giving exact source revision, predicate and start/end of the selected window in the same units. Stop if selection metadata is absent or its meaning is ambiguous.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "evaluate",
+        "role": "data-platform-engineer",
+        "depends_on": [
+          "prepare"
+        ],
+        "instruction": "Compare revision tokens and predicates as specified by the producer. Check both half-open endpoints. Equal durations are insufficient. If any differ, request a new export of the frozen selection. Preserve both originals and withhold content parity judgment.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "personal-data",
+          "credentials"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "evaluate"
+        ],
+        "instruction": "Confirm each manifest is tied to its corresponding export and identify what metadata was and was not verified. A shared selection is necessary. Compare the actual rows separately.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "Two 40-row fictional rainfall exports use revision R5 and predicate quality=pass. One selects [0,10) and the other [1,11). Decide whether to compare row differences as evidence of a format defect.",
+    "references": [
+      "https://www.w3.org/TR/2013/REC-prov-dm-20130430/",
+      "https://www.rfc-editor.org/rfc/rfc4180"
+    ],
+    "nearest_id": "ai-sheet-pivot-snapshot",
+    "delta": "A pivot can be stale. This checks the comparison prerequisites for two ostensibly equal representations: revision, filter and half-open cutoff must agree before any row parity claim."
+  },
+  {
+    "id": "distribution-test-binding",
+    "title": "Bind every submitted distribution to the revision and exact tested bytes",
+    "department": "engineering",
+    "sop": "SOP-ENG-01",
+    "brief": {
+      "inputs": "A frozen manifest of candidate artifact names, SHA-256 digests and source revision. Producer receipts. And passed test receipts keyed to names and digests.",
+      "deliverable": "A per-artifact evidence matrix that identifies unsupported filenames and receipt mismatches.",
+      "blocked_if": "the candidate roster, digests or receipt identities are incomplete."
+    },
+    "stages": [
+      {
+        "id": "prepare",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Establish the stated comparison contract and check the required evidence. A frozen manifest of candidate artifact names, SHA-256 digests and source revision. Producer receipts. And passed test receipts keyed to names and digests. Stop if the candidate roster, digests or receipt identities are incomplete.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "evaluate",
+        "role": "release-manager",
+        "depends_on": [
+          "prepare"
+        ],
+        "instruction": "Independently compare candidate names and digest strings with each producer report and passing artifact-specific test report. Require the source revision in the producer report to match the frozen revision. Record each mismatch, including same-name replacement bytes. Request a new exact-artifact test and retain rejected receipts.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "public-post",
+          "credentials"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "evaluate"
+        ],
+        "instruction": "Verify evidence identity and ensure every candidate format is represented. Return a local matrix for the release reviewer, with any untested bytes unapproved. A match supports this candidate only and does not authorize publication.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "The fictional alpha zip and tar were built from revision C7. Their candidate digests are a…a and b…b. Zip was tested at a…a but tar was tested at c…c. Which claims may be made?",
+    "references": [
+      "https://slsa.dev/spec/v1.2/build-provenance",
+      "https://packaging.python.org/en/latest/discussions/package-formats/"
+    ],
+    "nearest_id": "release-build-reproducibility",
+    "delta": "The existing workflow compares two builds of one revision. Here the decision is whether current candidate bytes for each format have both provenance and a passing test receipt for that exact artifact."
+  },
+  {
+    "id": "package-install-origin-isolation",
+    "title": "Prove distribution tests load the packaged install",
+    "department": "engineering",
+    "sop": "SOP-ENG-01",
+    "brief": {
+      "inputs": "A synthetic install receipt for every required delivery format, declared isolated environment and source-tree location, resolved loaded module paths categorized by the runner and test status.",
+      "deliverable": "An origin matrix showing formats with an independent install, only installed-package imports, and passing tests.",
+      "blocked_if": "required format receipts or origin evidence are absent or unverifiable."
+    },
+    "stages": [
+      {
+        "id": "prepare",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Establish the stated comparison contract and check the required evidence. A synthetic install receipt for every required delivery format, declared isolated environment and source-tree location, resolved loaded module paths categorized by the runner and test status. Stop if required format receipts or origin evidence are absent or unverifiable.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "evaluate",
+        "role": "runtime-reliability-engineer",
+        "depends_on": [
+          "prepare"
+        ],
+        "instruction": "Use an empty working folder and fresh environment per candidate. Install only the supplied artifact with declared dependencies. Check resolution of the package under test against the recorded installation root. Reject a checkout or unknown origin even if tests exit successfully. Repeat after packaging repairs.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "credentials"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "evaluate"
+        ],
+        "instruction": "Read the runner's loaded module location and confirm the candidate identity and environment are distinct for each format. Return each format's eligibility and observed exception. Passing checks do not establish every platform is supported.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A fictional toolkit requires a binary archive and a source archive. Their tests exit successfully. The source archive test loads the installed module. The binary test accidentally loads from the source checkout.",
+    "references": [
+      "https://packaging.python.org/en/latest/discussions/package-formats/",
+      "https://slsa.dev/spec/v1.2/build-provenance"
+    ],
+    "nearest_id": "ai-incremental-build-input",
+    "delta": "The nearest exercise diagnoses an omitted rebuild dependency. This checks package inspection isolation: a passing run can import source files from the checkout while the actual installed artifact is unusable."
+  },
+  {
+    "id": "offline-run-input-closure",
+    "title": "Check the actual read set of a supposedly offline replay",
+    "department": "research",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Manifest of required runtime inputs, hashes, approved alternatives and a complete sandbox read receipt for the supplied replay.",
+      "deliverable": "A dependency closure table with missing, undeclared or changed input names and a claim limited to the witnessed run.",
+      "blocked_if": "manifest completeness, read tracing coverage or network isolation is unknown."
+    },
+    "stages": [
+      {
+        "id": "prepare",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Establish the stated comparison contract and check the required evidence. Manifest of required runtime inputs, hashes, approved alternatives and a complete sandbox read receipt for the supplied replay. Stop if manifest completeness, read tracing coverage or network isolation is unknown.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "evaluate",
+        "role": "runtime-reliability-engineer",
+        "depends_on": [
+          "prepare"
+        ],
+        "instruction": "Compare observed data reads to the frozen allowed inputs and digest strings. Mark every undeclared read and every required input absent from the trace. Include the trace's scope and confirm network exclusion separately. Repair by freezing a legitimate required input and replaying under the amended plan.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "credentials"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "evaluate"
+        ],
+        "instruction": "Recompute the set differences from independent input and read receipts. Require newly observed inputs to be reviewed and frozen before rerunning. Equal output with hidden reads does not establish offline reproducibility.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "An offline fictional chart run declares two data files A and B. The execution reads those and local cache C. The final chart matches the expected plot.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc8493",
+      "https://www.w3.org/TR/2013/REC-prov-dm-20130430/",
+      "https://slsa.dev/spec/v1.2/build-provenance"
+    ],
+    "nearest_id": "evidence-rerun",
+    "delta": "Recomputation checks planned measures and numeric output. This checks replay hermeticity from declared input digests and an independently observed read set. An undeclared local cache may reproduce the right number accidentally."
+  },
+  {
+    "id": "analysis-member-tolerance",
+    "title": "Apply output tolerances only after matching result members",
+    "department": "research",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Two fictional analysis results keyed by member and unit, the expected member roster, and an approved absolute tolerance in base units.",
+      "deliverable": "A comparison listing absent and extra members, unit issues and absolute differences above tolerance.",
+      "blocked_if": "the expected roster, units or comparison tolerance is missing or incompatible."
+    },
+    "stages": [
+      {
+        "id": "prepare",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Establish the stated comparison contract and check the required evidence. Two fictional analysis results keyed by member and unit, the expected member roster, and an approved absolute tolerance in base units. Stop if the expected roster, units or comparison tolerance is missing or incompatible.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "evaluate",
+        "role": "bi-automations",
+        "depends_on": [
+          "prepare"
+        ],
+        "instruction": "First reconcile each result's keys to the approved roster. Ensure both values are in the stated common unit. Only on matching keys compute absolute value differences. Report ties at the inclusive predeclared tolerance as acceptable. Keep missing and extra members visible. Repair affected output and recompute.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "deletion"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "evaluate"
+        ],
+        "instruction": "Independently compare the expected roster and the maximum allowed difference. A result match is limited to these members and units. Record missing members even if remaining values and an aggregate agree.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "An orchard simulation expects moisture scores A, B and C in integer milliunits. A=10, B=20, C=30 are expected. Replay reports A=11 and C=30. Tolerance is 1.",
+    "references": [
+      "https://www.w3.org/TR/2013/REC-prov-dm-20130430/",
+      "https://www.rfc-editor.org/rfc/rfc8259"
+    ],
+    "nearest_id": "ai-snapshot-normalization-scope",
+    "delta": "The earlier filter example protects stable fields. Here a single aggregate or generous numeric tolerance can conceal missing named result members. Equality requires a matching support roster plus a separate per-member error check."
+  },
+  {
+    "id": "image-acquisition-precision",
+    "title": "Limit an image date claim to the supported acquisition interval",
+    "department": "heritage",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "A supplied image of a fictional landscape or object, authenticated capture interval and timezone, proposed claim interval, and any later processing dates explicitly labeled.",
+      "deliverable": "A supported acquisition interval and a verdict on the proposed narrower claim.",
+      "blocked_if": "the acquisition evidence or common time basis is missing."
+    },
+    "stages": [
+      {
+        "id": "prepare",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Establish the stated comparison contract and check the required evidence. A supplied image of a fictional landscape or object, authenticated capture interval and timezone, proposed claim interval, and any later processing dates explicitly labeled. Stop if the acquisition evidence or common time basis is missing.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "evaluate",
+        "role": "heritage-curator",
+        "depends_on": [
+          "prepare"
+        ],
+        "instruction": "Identify the field describing acquisition, separate from scan, publication and upload times. Convert the documented possible capture interval to the common time basis without inventing a point time. Accept a proposed claim only if the whole possible capture interval falls inside it. Otherwise widen the claim to the supported interval.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "legal-commitment",
+          "public-post",
+          "deletion"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "evaluate"
+        ],
+        "instruction": "Check interval containment independently and attach the supported interval and evidence type to the draft. A capture interval is metadata evidence, with no inference about any person or event.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "The fictional landscape plate was captured during day 7, represented by [168,192) hours. It was digitized at hour 193. A label claims capture during [180,181).",
+    "references": [
+      "https://www.loc.gov/standards/datetime/",
+      "https://github.com/radiantearth/stac-spec/blob/v1.0.0/item-spec/item-spec.md"
+    ],
+    "nearest_id": "ai-museum-date-bracket",
+    "delta": "That exercise combines object dating clues. This distinguishes acquisition from later file events and checks whether the entirety of an acquisition interval fits a proposed claim's precision."
+  },
+  {
+    "id": "mosaic-acquisition-window",
+    "title": "Find mosaic cells outside an acquisition and quality window",
+    "department": "research",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "A requested cell roster, target half-open date window, and one selected source tile acquisition day and quality state per cell.",
+      "deliverable": "A grid ledger listing usable and excluded cell IDs and supported cell count.",
+      "blocked_if": "the requested roster, dates, quality labels or selected cell provenance is ambiguous."
+    },
+    "stages": [
+      {
+        "id": "prepare",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Establish the stated comparison contract and check the required evidence. A requested cell roster, target half-open date window, and one selected source tile acquisition day and quality state per cell. Stop if the requested roster, dates, quality labels or selected cell provenance is ambiguous.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "evaluate",
+        "role": "astronomy-data-curator",
+        "depends_on": [
+          "prepare"
+        ],
+        "instruction": "Review every requested cell against the actual selected tile in the exported mosaic. Include a cell only when its acquisition day is inside the window and its documented quality flag is usable. Missing cells remain uncovered. Rebuild using permitted qualifying coverage, or label dated and quality exclusions separately.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "public-post",
+          "external-send"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "evaluate"
+        ],
+        "instruction": "Independently recompute roster membership and excluded IDs. Record the qualified fraction and date window. No claim about an excluded cell follows from the mosaic display.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A fictional wetland mosaic displays four cells for days [10,13). Source days A=11, B=12, C=9, D=12. Only D has a cloud obstruction. Which cells support the date-specific view?",
+    "references": [
+      "https://github.com/radiantearth/stac-spec/blob/v1.0.0/item-spec/item-spec.md",
+      "https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands"
+    ],
+    "nearest_id": "ai-map-partition-compensation",
+    "delta": "The earlier partition case tests spatial ownership and geometry alone. This checks actual per-cell acquisition and quality provenance of the chosen imagery after mosaicking. Full spatial coverage can still miss the target date."
+  },
+  {
+    "id": "qualified-zero-observation",
+    "title": "Distinguish an observed zero from unqualified inspection windows",
+    "department": "research",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Required fictional sampling windows. Measured count, instrument readiness and valid sampling duration per window. And a predeclared minimum valid duration.",
+      "deliverable": "A ledger of qualified zero counts, qualified positive counts and unsupported windows.",
+      "blocked_if": "the threshold, count units or acknowledgment of instrument status is missing."
+    },
+    "stages": [
+      {
+        "id": "prepare",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Establish the stated comparison contract and check the required evidence. Required fictional sampling windows. Measured count, instrument readiness and valid sampling duration per window. And a predeclared minimum valid duration. Stop if the threshold, count units or acknowledgment of instrument status is missing.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "evaluate",
+        "role": "deep-research",
+        "depends_on": [
+          "prepare"
+        ],
+        "instruction": "Check each expected window for a completed, ready observation of at least the protocol's minimum valid duration and a recorded integer count. A zero in an unqualified window remains unsupported. Distinguish omitted rows from eligible zero counts and mark gaps for repeat observation.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "evaluate"
+        ],
+        "instruction": "Check the eligibility ledger independently and describe the fraction of expected windows that qualify. Limit a zero result to the observed conditions and stated protocol. Do not infer continued absence during gaps.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A fictional greenhouse camera counts falling petals for three 10-minute windows. A has zero and 10 valid minutes, B has zero but the camera was obstructed, and C has two after 10 valid minutes.",
+    "references": [
+      "https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands",
+      "https://www.w3.org/TR/2013/REC-prov-dm-20130430/"
+    ],
+    "nearest_id": "ai-sheet-chart-missing-month",
+    "delta": "A chart preserves blanks and zeros. This applies a protocol's eligibility threshold to observations whose instruments may have been unable to detect the selected phenomenon, even when explicit zero counts appear."
+  },
+  {
+    "id": "snapshot-resource-closure",
+    "title": "Check an offline archive for linked resources needed by the reader",
+    "department": "heritage",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "A fictional archive entry page, directed local resource references, reviewed manifest of captured files and declaration of which links are required for the intended offline reader.",
+      "deliverable": "A reachable-resource ledger, with missing dependencies and unsupported offline functionality.",
+      "blocked_if": "the entry page, required dependency map or manifest scope is incomplete."
+    },
+    "stages": [
+      {
+        "id": "prepare",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Establish the stated comparison contract and check the required evidence. A fictional archive entry page, directed local resource references, reviewed manifest of captured files and declaration of which links are required for the intended offline reader. Stop if the entry page, required dependency map or manifest scope is incomplete.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "evaluate",
+        "role": "heritage-curator",
+        "depends_on": [
+          "prepare"
+        ],
+        "instruction": "Traverse required dependency links from the named entry, visiting each reachable resource once. Compare all reachable paths with the supplied manifest. Treat a missing transitive asset as a gap, even if the inventory hashes of present files match. Request permission to preserve the omitted dependency or document lost functionality.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "legal-commitment",
+          "public-post",
+          "deletion"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "evaluate"
+        ],
+        "instruction": "Independently walk the reachability map and compare actual reader output offline with the stated intended capabilities. Return exact missing dependencies and limits. No live resource fetch is required in the exercise.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A fictional plant exhibit entry references style.css and diagram.svg. style.css references font.woff. The manifest contains the first three files but no font.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc8493",
+      "https://www.rfc-editor.org/rfc/rfc7089"
+    ],
+    "nearest_id": "preservation-transfer-check",
+    "delta": "The preservation transfer checks inventory against a manifest. Here a self-contained offline reader needs reachable dependencies from its entry pages. A verified manifest can omit a linked, required resource altogether."
+  },
+  {
+    "id": "source-correction-descendants",
+    "title": "Identify derived summaries that need review after a source correction",
+    "department": "editorial",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "An original fictional source revision, named corrected field, directed versioned dependencies describing field use, and a complete set of reader-facing artifacts under review.",
+      "deliverable": "A revision-specific list of derivative artifacts whose dependency on the corrected field requires review.",
+      "blocked_if": "field-level dependencies, version identity or reader-facing roster is incomplete."
+    },
+    "stages": [
+      {
+        "id": "prepare",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Establish the stated comparison contract and check the required evidence. An original fictional source revision, named corrected field, directed versioned dependencies describing field use, and a complete set of reader-facing artifacts under review. Stop if field-level dependencies, version identity or reader-facing roster is incomplete.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "evaluate",
+        "role": "newsroom-editor",
+        "depends_on": [
+          "prepare"
+        ],
+        "instruction": "Starting at the old source revision and corrected field, walk only recorded edges for that field into downstream artifacts. Propagate through affected summaries. A different source or unchanged field is outside this correction path. Preserve old and revised snapshots while each affected summary is reviewed.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "public-post",
+          "external-send",
+          "personal-data"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "evaluate"
+        ],
+        "instruction": "Independently trace the first and downstream links from the exact old revision and confirm the final reader-facing roster. Record the review candidates without assuming any changes have been made or publishing revised claims.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A fictional botanical bulletin corrects its old pollen value. Sheet A derives pollen from that revision. Chart B derives pollen from A. Sheet C derives temperature from the same bulletin and Chart D derives pollen from an unrelated bulletin.",
+    "references": [
+      "https://www.w3.org/TR/2013/REC-prov-dm-20130430/",
+      "https://www.rfc-editor.org/rfc/rfc7089"
+    ],
+    "nearest_id": "syndicated-source-count",
+    "delta": "Counting independent origins does not establish which derivative versions depend on a corrected record. This traces specific changed claims through explicit provenance edges and revision IDs without examining authors or people."
+  },
+  {
+    "id": "geometry-geojson-envelope-completeness",
+    "title": "Check a nonwrapping GeoJSON envelope against every fictional point",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Fictional two-dimensional points, declared tight bbox, complete set and nonwrapping assumptions.",
+      "deliverable": "Corrected bounds and omitted-point witness.",
+      "blocked_if": "the point set is incomplete or a wraparound domain is possible."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Verify the complete fixture uses a single nonwrapping longitude/latitude ordering and a tight envelope contract.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "deep-research",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Take minima and maxima per axis and compare the four numbers in west, south, east, north order.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Recalculate from the original vertex list, record the excluded extremes, propose corrected metadata and hand it off for review.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "An invented feature consists of points (1,2), (4,1), and (3,5). Its metadata claims [1,1,3,5]. Does this tight bounding box fit?",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc7946.html#section-5"
+    ],
+    "nearest_id": "ai-map-seam-extent",
+    "delta": "The existing exercise chooses an arc at a cyclic seam. This one tests a declared tight bounding box in a nonwrapping, two-dimensional format against all represented positions."
+  },
+  {
+    "id": "geometry-geojson-ring-winding",
+    "title": "Review polygon ring orientation before canonical GeoJSON export",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Two-dimensional nonwrapping simple closed rings and their shell/hole roles.",
+      "deliverable": "List of rings requiring reversal for canonical export.",
+      "blocked_if": "closure, simplicity, or shell/hole assignment is unverified."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Confirm the outer and inside rings are already simple, nested without intersection, closed and ordered shell then hole.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "deep-research",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "For each ring compute twice its signed area as the sum of x_i*y_(i+1) minus x_(i+1)*y_i. Positive is counterclockwise. Compare with shell CCW and hole CW.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Independently check the direction with a boundary sketch, propose reversal of offending rings while preserving all vertices, and hand off the export note.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A fictional square shell runs (0,0),(4,0),(4,4),(0,4),(0,0). Its hole runs (1,1),(3,1),(3,3),(1,3),(1,1). Both are certified simple. Which winding needs repair?",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc7946.html#section-3.1.6"
+    ],
+    "nearest_id": "ai-map-ring-crossing",
+    "delta": "The existing decision detects crossings. Here topology is already certified simple, and export conformance depends on winding direction for shell and hole."
+  },
+  {
+    "id": "geometry-coordinate-uncertainty-declaration",
+    "title": "Check the uncertainty claim accompanying precise fictional vector coordinates",
+    "department": "research",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Declared independent error bound, same-unit claimed bound, coordinate formatting precision and its provenance.",
+      "deliverable": "Review note preserving the justified uncertainty bound.",
+      "blocked_if": "the independent uncertainty basis or comparable units is unavailable."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Separate stored decimal precision from the supplied uncertainty certificate and confirm the bounds describe the same quantity in the same units.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "deep-research",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Compare the displayed bound to the independently supported upper error bound. A smaller claimed bound lacks this support.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Check the certificate independently, recommend the supported bound or softer wording for the fictional figure, and send the note for review.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A toy vector dataset prints 6 decimals. Independent validation supports an error bound of 0.04 units, yet the figure claims error at most 0.000001 units. Is the figure supported?",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc7946.html#section-3.1.10"
+    ],
+    "nearest_id": "ai-handoff-uncertainty",
+    "delta": "The existing exercise adds duration bounds. This examines whether a map's numerical formatting is being misused as a bound on independently estimated coordinate error."
+  },
+  {
+    "id": "geometry-geotiff-point-area-domain",
+    "title": "Distinguish the coordinate domain of point-sampled and area-valued GeoTIFF data",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Image dimensions, explicit raster type and reported native domain.",
+      "deliverable": "Correct index-space domain and explanation of point versus area interpretation.",
+      "blocked_if": "the raster type or dimensions are unknown."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Inspect the fictional GeoTIFF metadata for PixelIsPoint or PixelIsArea and record dimensions without inferring physical coverage.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "deep-research",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "For width W and height H, compare area domain [0,0,W,H] against point domain [0,0,W-1,H-1].",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Reconstruct a small index diagram independently, correct any domain label and report exactly which raster interpretation it establishes.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A 5 by 3 point-sampled imaginary temperature grid is described as occupying index domain [0,0,5,3]. Is that the mathematical domain of its sample points?",
+    "references": [
+      "https://docs.ogc.org/is/19-008r4/19-008r4.html#_raster_space"
+    ],
+    "nearest_id": "ai-map-raster-cell-center",
+    "delta": "The existing task finds one area cell center. This tests the native raster coordinate extent of an entire grid, whose endpoints depend on pixel type."
+  },
+  {
+    "id": "geometry-raster-affine-cell-area",
+    "title": "Use the affine determinant to report area of an oblique raster cell",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Area-valued raster, planar metric coordinate units, invertible 2 by 2 linear component and candidate area.",
+      "deliverable": "Per-cell planar area in square metres with determinant evidence.",
+      "blocked_if": "linear component is singular or the metric plane and area semantics are unverified."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Read the four affine linear coefficients and verify a fictional metric-plane CRS and area-valued cells.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "deep-research",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Calculate absolute value of a*d-b*c for matrix [[a,b],[c,d]]. Compare the candidate area. Translation does not affect area.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Rebuild the edge parallelogram independently, correct the area label, and record that this is planar area only.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A model soil raster has linear component [[4,2],[1,3]] in metres. A report multiplies the diagonal and claims 12 square metres per cell.",
+    "references": [
+      "https://gdal.org/en/stable/tutorials/geotransforms_tut.html"
+    ],
+    "nearest_id": "ai-map-projection-area",
+    "delta": "The existing exercise reverses axis-aligned stretch in separate neighborhoods. This one computes per-cell area with a full affine matrix whose cross terms make multiplying diagonal entries insufficient."
+  },
+  {
+    "id": "geometry-geotiff-affine-tag-conflict",
+    "title": "Find incompatible GeoTIFF affine encoding tags",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Complete TIFF directory tag inventory and required affine geometry type.",
+      "deliverable": "Tag conflict and proposed encoding correction for format review.",
+      "blocked_if": "tag inventory or geometry requirement is incomplete."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Verify inventory comes from the same fictional image directory and the exercise calls for an affine representation.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "deep-research",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Check whether the general matrix tag and scale tag coexist. If the geometry shears, require the general matrix encoding instead of a simple scale and tiepoint pair.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Inspect the declared affine matrix separately and propose removing the competing scale tag. Report tag consistency only, with no claim about coefficients.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "An oblique fictional terrain grid lists ModelTransformationTag and ModelPixelScaleTag in the same directory. Both describe the same raster. Can this inventory conform?",
+    "references": [
+      "https://docs.ogc.org/is/19-008r4/19-008r4.html#_raster_to_model_coordinate_transformation_requirements"
+    ],
+    "nearest_id": "ai-map-grid-origin-phase",
+    "delta": "The existing task tests alignment between two decoded grids. This one checks whether a single decoded-format metadata manifest contains incompatible competing transform encodings."
+  },
+  {
+    "id": "geometry-affine-heldout-residual",
+    "title": "Check a planar raster model against independent synthetic holdout points",
+    "department": "research",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Fictional predicted and certified coordinate pairs independent of the fit, metric units and RMS residual limit.",
+      "deliverable": "Held-out squared RMS ledger and pass or review decision.",
+      "blocked_if": "the certified positions are fit controls, independence is unknown, or units differ."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Confirm the synthetic certified pairs are holdouts excluded from fitting and use the same toy metric plane as model predictions.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "deep-research",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Square each Euclidean residual dx²+dy², average across the pairs, compare with the square of the predeclared acceptable RMS.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Have a separate reviewer recompute residuals from the paired coordinates, request model revision or a narrowed claim for a discrepancy, and preserve the holdout evidence.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "An affine demonstration predicted (1,1) and (8,5). Independent fixture truth is (1,1) and (5,1). The acceptance threshold is RMS 3 m.",
+    "references": [
+      "https://gdal.org/en/stable/tutorials/geotransforms_tut.html"
+    ],
+    "nearest_id": "ai-map-control-collinearity",
+    "delta": "The existing exercise checks a registration fit's solvability using its controls. This one evaluates already-predicted independent holdout locations against a predeclared residual threshold."
+  },
+  {
+    "id": "geometry-cf-packed-validity",
+    "title": "Apply raw-data validity before decoding a packed environmental layer",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Raw values, raw fill sentinel, raw valid interval, scale, offset and decoded candidate.",
+      "deliverable": "Decoded values preserving invalid entries as missing.",
+      "blocked_if": "raw validity contract or conversion attributes are unavailable."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Confirm the fill and valid range apply to the stored values and preserve the explicit missing representation.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "deep-research",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Reject raw fill and values outside the inclusive raw interval. For remaining values compute raw*scale+offset.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Have an independent checker decode from the raw values, correct the derived layer without filling missing cells, and hand off the decoded array with provenance.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A mock soil layer stores [2,999,10,40], fill=999, raw valid range [0,20], scale=0.5 and offset=3. It is decoded as [4,502.5,8,23].",
+    "references": [
+      "https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#missing-data"
+    ],
+    "nearest_id": "landsat-reflectance-decoding",
+    "delta": "The Landsat exercise decodes one mission's documented fill value and scaling constants. Here the format contract separately specifies an inclusive raw valid range. A non-fill code outside that range must be removed before conversion."
+  },
+  {
+    "id": "geometry-cf-actual-range",
+    "title": "Reconcile actual-range metadata with all decoded samples",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Fully decoded values including missing entries, reported actual_range attribute.",
+      "deliverable": "Exact extrema or evidence that an actual range is unavailable.",
+      "blocked_if": "decoded array coverage or validity semantics are incomplete."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Confirm the staged array is fully decoded with invalid entries already represented as missing. This exercise tests metadata after decoding.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "deep-research",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Find minimum and maximum over every valid value. With no valid values, require absent actual_range. Compare exact extrema with the advertised pair.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Recompute from the file's validated values independently. Propose a corrected or removed attribute and hand off the range reconciliation.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A fictional elevation test array is [9,null,3,12] after decoding. The metadata retains an obsolete [0,15] actual_range.",
+    "references": [
+      "https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#missing-data"
+    ],
+    "nearest_id": "figure-data-reconciliation",
+    "delta": "The existing decision verifies a displayed figure against source cells and rounding. This verifies exact stored extrema metadata from the complete valid decoded array, including the possibility of absent extrema."
+  },
+  {
+    "id": "geometry-cf-flag-mask-meaning",
+    "title": "Decode independent and enumerated conditions in a packed quality flag",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Raw flag integer, named mask/value definitions and candidate meanings.",
+      "deliverable": "Matching condition list tied to the supplied flag definitions.",
+      "blocked_if": "a mask, corresponding value, or definition list is unavailable."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Verify the fictional dataset's explicit mask/value definitions and their meanings before decoding the integer.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "deep-research",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "For each definition test (raw & mask)==value. Preserve every matching definition, including an independent flag alongside an enumerated field.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Recompute the bit truth table independently. Correct the candidate flags and record that the interpretation depends on this explicit schema.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A mock raster flag is 9. The schema defines mask/value pairs 1/1 for saturated, 6/2 for mode A, 6/4 for mode B, and 8/8 for corrected. A summary says saturated only.",
+    "references": [
+      "https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#flags"
+    ],
+    "nearest_id": "ai-map-categorical-resample",
+    "delta": "The existing card treats numerical class codes as indivisible labels. This decision decodes a single bit field containing several simultaneous conditions with masks and values instead of picking a single class."
+  },
+  {
+    "id": "geometry-cf-cell-method-order",
+    "title": "Check the order of spatial and temporal aggregation in an environmental variable",
+    "department": "research",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Complete equal-weight time-by-area values, declared cell method sequence, candidate aggregate.",
+      "deliverable": "Reconstructed sequence of intermediate totals and corrected result.",
+      "blocked_if": "axis order, operation sequence or interval weights are missing."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Read the ordered cell_methods and check every toy spatial cell and time slice has equal weight.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "deep-research",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "For area max followed by time mean, take each time row maximum, then average. For the opposite sequence, average each column over time then take the maximum.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Recompute using a cross-axis table, correct the aggregate and its method description if inconsistent, and hand off both for review.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "Two time slices of a model field are [8,0] and [0,6]. A value of 4 is reported even though the method is area maximum followed by time mean.",
+    "references": [
+      "https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#statistics-more-than-one-axis"
+    ],
+    "nearest_id": "ai-map-zonal-partial-cells",
+    "delta": "The existing decision weights measured parts of an area. This exercise compares two noncommuting aggregations of a complete equal-weight spatial-by-time fixture and checks the declared method order."
+  },
+  {
+    "id": "geometry-cf-gathered-grid-index",
+    "title": "Restore a sparse grid from its lossless gathering indexes",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Original dimensions in declared compression order, gathered linear indexes, corresponding values and candidate grid.",
+      "deliverable": "Reconstructed grid with absent slots and explicit index interpretation.",
+      "blocked_if": "dimension order, index uniqueness or index bounds cannot be established."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Confirm the declared original row and column dimensions and paired gather indexes and values.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "deep-research",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "For each index i on a grid with C columns compute row=i//C, column=i%C. Write the matching value to that slot. Leave other positions missing.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Independently draw the index grid, repair misplaced cells without interpolating absent positions, and hand over the decoded fixture.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A 2 by 3 fictional grid has gather indexes [0,2,4] and values [5,8,3]. A reconstruction places 3 at the bottom-left and has no value in the bottom-middle.",
+    "references": [
+      "https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#compression-by-gathering"
+    ],
+    "nearest_id": "ai-map-grid-origin-phase",
+    "delta": "The existing card aligns two grid origins. This one reconstructs occupied and unoccupied original grid slots from format-defined linear index ordering rather than inferring alignment spatially."
+  },
+  {
+    "id": "geometry-cf-temperature-difference",
+    "title": "Convert a temperature anomaly using its temperature semantics",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Source and destination temperature units, on-scale versus difference metadata, candidate value.",
+      "deliverable": "Converted value and preserved temperature-kind declaration.",
+      "blocked_if": "the temperature kind or conversion units are unknown."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Confirm the fictional field describes either on-scale temperature or a difference from a same-origin baseline, in degrees Celsius.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "deep-research",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "For an on-scale Celsius value add 273.15 to obtain kelvins. A Celsius difference has the same numerical difference in kelvins. Compare to the reported conversion.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Independently check the metadata and formula. Correct the number and preserve its kind before handing off the note.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A fictional model anomaly of 2.5 degC is labeled temperature difference, but a report says 275.65 K.",
+    "references": [
+      "https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#temperature-units"
+    ],
+    "nearest_id": "ai-mixed-unit-call",
+    "delta": "The existing unit-mismatch exercise resolves unit choices before handoff. This one examines the metadata distinction between absolute and difference quantities when the columns carry the same temperature units."
+  },
+  {
+    "id": "geometry-ugrid-connectivity-index",
+    "title": "Normalize mesh connectivity indexes without converting padding into a node",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Fictional face row, number of nodes, start_index and fill value.",
+      "deliverable": "Normalized zero-based face node indexes and removed padding.",
+      "blocked_if": "the source index base or sentinel is unverified in an incomplete metadata manifest."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Check the declared 1- or 0-based index convention and explicit fill value in the fictional face row.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "deep-research",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Remove trailing fill entries and then subtract start_index from each remaining index. Check that resulting unique indexes lie from 0 to node_count-1.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Verify against an independently numbered mesh node table, propose corrected indices and provide the result for structural review.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A four-slot face row stores [2,4,5,99], with start_index=1, five nodes and fill=99. A converter reports [2,4,5].",
+    "references": [
+      "https://ugrid-conventions.github.io/ugrid-conventions/"
+    ],
+    "nearest_id": "ai-map-junction-noding",
+    "delta": "The existing exercise looks for missing planar boundary vertices. This task decodes a face-node table with an explicit base index and padding sentinel, before geometry interpretation."
+  },
+  {
+    "id": "geometry-ugrid-value-domain",
+    "title": "Bind a mesh variable to its declared node, edge, or face domain",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Fictional mesh dimension names and explicit data variable location attribute.",
+      "deliverable": "Required spatial dimension name and mismatch note.",
+      "blocked_if": "the value-location attribute or mesh dimension mapping is unavailable."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Identify the named mesh and its distinct node, edge and face dimensions. Verify the data location is explicitly associated with one of them.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "deep-research",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Resolve the data location through the dimension mapping and compare its dimension name with the data variable's actual declared spatial dimension. Equal counts are insufficient.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Recheck the association from the independent topology manifest, request rebinding or regeneration from supported data and provide a review-only finding.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A synthetic mesh has separately named dimensions N, E and F, each of length four. A variable declared face-located is exported with dimension N.",
+    "references": [
+      "https://ugrid-conventions.github.io/ugrid-conventions/"
+    ],
+    "nearest_id": "ai-map-neighbor-contact",
+    "delta": "The existing decision derives adjacency from boundaries. This task verifies the dimension associated with values on an already-defined mesh, where equal dimension lengths can falsely suggest interchangeable locations."
+  },
+  {
+    "id": "geometry-tile-matrix-limit-membership",
+    "title": "Apply declared tileset index limits within a regular fictional tile matrix",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Regular matrix shape, inclusive row/column limits, candidate tile indexes and reported availability.",
+      "deliverable": "Availability list constrained to the declared tile limits.",
+      "blocked_if": "the matrix-specific limits or indexing type are unknown."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Verify the fictional tile matrix is regular and record inclusive minimum and maximum row and column indexes from its metadata.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "deep-research",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Accept a requested pair only when min_row <= row <= max_row and min_col <= col <= max_col. Compare with the draft list.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Check boundary pairs independently and propose a corrected availability claim. Record that index membership establishes declared availability, not actual retrieval.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "An 8-by-8 toy tile matrix states rows 2..5 and columns 1..3. Requested pairs [2,1], [5,3], [1,1], [4,4] are all declared available in a report.",
+    "references": [
+      "https://docs.ogc.org/is/17-083r4/17-083r4.html"
+    ],
+    "nearest_id": "ai-map-tile-ancestor",
+    "delta": "The existing decision computes a parent tile. This verifies which tiles are described as available inside a single matrix, where matrix dimensions alone overstate the declared tileset scope."
+  },
+  {
+    "id": "geometry-tile-nominal-resolution",
+    "title": "Check a tile definition against the standardized rendering pixel scale",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Declared scale denominator, OGC reference pixel size, meters per planar CRS unit and reported cell size.",
+      "deliverable": "Reconstructed nominal model units per rendering cell.",
+      "blocked_if": "reference convention, unit conversion or denominator is unknown."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Confirm the fictional projected linear unit conversion and the standardized 0.28 mm rendering pixel convention, rather than measuring a display.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "deep-research",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Compute denominator*(0.28/1000)/metres_per_unit. Compare the stated nominal cell size in CRS units.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Have the reviewer recalculate from metadata and correct only the nominal resolution field. Unrelated measurement accuracy is not established.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A fictional metric tile matrix uses 1:25000, 1 meter per unit, and 0.28 mm nominal pixels. Its declared cell size is 6.6 m.",
+    "references": [
+      "https://docs.ogc.org/is/17-083r4/17-083r4.html"
+    ],
+    "nearest_id": "ai-map-scale-resize",
+    "delta": "The existing task updates a printed map scale after resizing. Here a tile definition uses a standardized pixel reference independent of the actual display device and includes a CRS-unit conversion."
+  },
+  {
+    "id": "geometry-cf-bounds-dimension-order",
+    "title": "Check that a grid coordinate's bounds array adds its vertex dimension",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Coordinate dimension order, available bounds dimension order, named vertex dimension.",
+      "deliverable": "Required bounds dimension order and structural correction note.",
+      "blocked_if": "coordinate dimensions or the vertex dimension are unknown."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Confirm the bounds array corresponds to the selected fictional coordinate variable and list its dimension order.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "deep-research",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Append the vertex dimension after all coordinate dimensions. Compare the expected sequence to the actual bounds dimensions.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Cross-check dimension lengths and the fixture's declared array order independently. Propose the required metadata-plus-storage repair and do not pretend a label change transposes data.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A synthetic two-dimensional cell coordinate uses dims [r,c]. Its bounds array declares [v,r,c] with v holding four vertices.",
+    "references": [
+      "https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#cell-boundaries"
+    ],
+    "nearest_id": "ai-map-zonal-partial-cells",
+    "delta": "The existing exercise weights already-known covered cell areas. Here the grid metadata's bounds dimension layout must be sound before the cell vertices can even be decoded."
+  },
+  {
+    "id": "geometry-cf-interpolation-discontinuity",
+    "title": "Respect a declared discontinuity when reconstructing subsampled grid coordinates",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Fictional ordered tie-point indexes, corresponding coordinate values, declared continuity mapping and target index.",
+      "deliverable": "Reconstructed coordinate using only its own continuous subarea.",
+      "blocked_if": "the tie-point mapping or subarea boundaries are unknown."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Check that the format metadata explicitly defines continuity breaks through adjacent tie-point indexes and a linear interpolation method for this fixture.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "deep-research",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "If target index is a tie point, return its value exactly. Otherwise bracket within its own subarea and compute L+(R-L)*(i-left)/(right-left), never extending across adjacent-index breaks.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Verify from the two original continuous subareas separately, repair the sample value and send an auditable boundary note to the metadata reviewer.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A toy grid has tie points at indexes [0,3,4,7] with values [0,3,12,15]. Indexes 3 and 4 mark a declared break. A globally smoothed output reports value 4 at index 4.",
+    "references": [
+      "https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#compression-by-coordinate-subsampling-tie-point-index-mapping"
+    ],
+    "nearest_id": "ai-map-bilinear-sample",
+    "delta": "The existing decision interpolates a regular continuous raster from neighbors. This verifies format-defined discontinuity boundaries in compressed coordinate metadata and forbids blending separate continuous subareas."
+  },
+  {
+    "id": "aggregate-reference-mix",
+    "title": "Compare defect-free shares with a fixed component mix",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Per-period pass and total counts for each component type, shared strata, and reference mix weights.",
+      "deliverable": "Reference-weighted rates for both periods, difference in percentage points, and interpretation.",
+      "blocked_if": "Component definitions changed, reference weights absent, or any required stratum denominator is zero."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Check two component classes are comparable and use one fixed reference distribution for both periods.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "compute",
+        "role": "deep-research",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Compute each pass share as pass count divided by tested count. Multiply stratum shares by their reference weights, sum and divide by the sum of weights, then express both rates as percentages and subtract.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "repair",
+        "role": "bi-automations",
+        "depends_on": [
+          "compute"
+        ],
+        "instruction": "Revise the change statement using the fixed reference. Retain crude composition separately if reported.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "deletion"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "repair"
+        ],
+        "instruction": "Independently check all four ratios, the common weights, and the sign of the result.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "In period A, 81 of 90 easy fixtures and 3 of 10 hard fixtures pass. Period B has 10 of 10 easy and 36 of 90 hard passing. The question prescribes equal class weights. A report says quality fell by 38 points. What is the standardized change?",
+    "references": [
+      "https://www.cdc.gov/nchs/hus/sources-definitions/age-adjustment.htm"
+    ],
+    "nearest_id": "ai-survey-mixture-reversal",
+    "delta": "The existing reversal exercise contrasts pooled and separate stratum rates. This one estimates standardized change by applying the same explicitly prescribed reference weights to both periods."
+  },
+  {
+    "id": "aggregate-batch-mean",
+    "title": "Reconstruct the unit mean from unequal batch summaries",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Exact group means and positive counts of disjoint units on a common scale.",
+      "deliverable": "Combined mean and reproducible group contributions.",
+      "blocked_if": "Group count, disjointness, measurement definition, or precision of summaries is unknown."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Confirm each unit contributes to exactly one group and group means are exact for the same variable.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "compute",
+        "role": "deep-research",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Calculate total contribution as the sum of each batch mean times its count. Divide by the summed count.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "repair",
+        "role": "bi-automations",
+        "depends_on": [
+          "compute"
+        ],
+        "instruction": "Replace the equal-weight group average with the unit-weighted result and retain the group-level summary if useful.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "deletion"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "repair"
+        ],
+        "instruction": "Check totals using an independent multiplication and division before returning the mean for review.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A fictional bench tests two pieces at an exact mean of 4 units and another six at a mean of 12 units. A worksheet gives overall mean 8. Find the unit mean.",
+    "references": [
+      "https://www.itl.nist.gov/div898/software/dataplot/refman2/ch2/weigmean.pdf"
+    ],
+    "nearest_id": "ai-observation-step-mean",
+    "delta": "The nearest card weights a piecewise-constant signal by elapsed time. This decision combines exact arithmetic means from disjoint groups using their unit counts."
+  },
+  {
+    "id": "aggregate-overall-variance",
+    "title": "Recover total sample variance from group summaries",
+    "department": "research",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Disjoint groups with n, mean and sample variance for each. Same units and variance convention.",
+      "deliverable": "Within and between squared-deviation ledger, total count and overall sample variance.",
+      "blocked_if": "Any group sample variance convention, grouping disjointness or units are uncertain."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Confirm group summaries use sample variance with divisor n-1 and refer to the same measurement.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "compute",
+        "role": "deep-research",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Find grand mean using n-weighting. Sum (n-1)*group variance for the within term and n*(group mean-grand mean)^2 for the between term. Divide their sum by N-1.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "repair",
+        "role": "bi-automations",
+        "depends_on": [
+          "compute"
+        ],
+        "instruction": "Replace the average of within-group variances with the combined descriptive sample variance.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "deletion"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "repair"
+        ],
+        "instruction": "Independently reconstruct any supplied raw toy values and verify the combined squared deviations before handoff.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "Batch A has three parts with mean 2 and sample variance 4. Batch B has three parts with mean 6 and sample variance 4. A draft reports sample variance 4 for all six. What is the combined variance?",
+    "references": [
+      "https://itl.nist.gov/div898/handbook/prc/section4/prc431.htm"
+    ],
+    "nearest_id": "ai-observation-step-mean",
+    "delta": "The nearest exercise computes a weighted first moment. This decision combines within-group spread and separation of group centers, recovering total sample variance from exact sufficient statistics."
+  },
+  {
+    "id": "aggregate-exposure-rate",
+    "title": "Check a rate against accumulated operating hours",
+    "department": "engineering",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Disjoint qualified operating-hour records and corresponding fictional failure counts.",
+      "deliverable": "Aggregate count and per-100 operating-hour event rate.",
+      "blocked_if": "Exposure interval alignment or operating-hour qualification is unknown."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Confirm all events occurred during their associated qualified intervals and sum exposure only across disjoint contributions.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "compute",
+        "role": "deep-research",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Sum all events and all operating hours, then calculate 100 times total events divided by total hours.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "repair",
+        "role": "bi-automations",
+        "depends_on": [
+          "compute"
+        ],
+        "instruction": "Replace an aggregate count mislabeled as a 100-hour rate with a correctly labeled density.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "deletion"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "repair"
+        ],
+        "instruction": "Independently total events and exposure and check the scale before sending the worksheet.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "Two fictional bench runs have 3 interruptions in 50 running hours and 1 in 150 running hours. A review states 4 interruptions per 100 operating hours. Is this rate correct?",
+    "references": [
+      "https://itl.nist.gov/div898/handbook/apr/section4/apr451.htm"
+    ],
+    "nearest_id": "ai-inference-retry-denominator",
+    "delta": "The nearest card distinguishes attempts from completed requests. This decision calculates recurrent-event density using qualified operating exposure, where units may run for different durations."
+  },
+  {
+    "id": "aggregate-chained-percent",
+    "title": "Compound changes across successive reference values",
+    "department": "research",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "One positive starting index, chronological percentage movements, and confirmation of consistent definition.",
+      "deliverable": "Ending index and compounded percentage movement from the original value.",
+      "blocked_if": "The sequence is incomplete, an index basis changed, or the original relative-change denominator is invalid."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Check that each signed movement refers to the immediately preceding value of the same series.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "compute",
+        "role": "deep-research",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Multiply the start by (1+r/100) for each consecutive movement. Compute 100 times ending divided by starting value minus 100.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "repair",
+        "role": "bi-automations",
+        "depends_on": [
+          "compute"
+        ],
+        "instruction": "Replace arithmetic addition of period percent changes with the compounded change.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "deletion"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "repair"
+        ],
+        "instruction": "Reconstruct all intermediate values independently and verify the final denominator.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A fictional output index of 100 rises 25% in one interval and then falls 20%. A note adds these changes and claims a net 5% gain. What is the change?",
+    "references": [
+      "https://www.bls.gov/cpi/factsheets/calculating-percent-changes.htm"
+    ],
+    "nearest_id": "ai-series-annual-rebase",
+    "delta": "The nearest exercise converts two independent index series to a common start. This decision composes consecutive relative movements of one compatible series, including gains and losses with different denominators."
+  },
+  {
+    "id": "aggregate-annual-window",
+    "title": "Distinguish annual average change from December change",
+    "department": "research",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Two complete monthly index vectors on the same basis, a requested annual-mean comparison and a reported percentage.",
+      "deliverable": "Both annual means, annual-average change, same-month endpoint comparison, and a scoped draft correction.",
+      "blocked_if": "A month is missing or the index definitions or bases differ."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Verify twelve observations in each calendar year and their common basis. Confirm that the requested statistic is mean-to-mean change.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "compute",
+        "role": "deep-research",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Compute each annual mean by dividing its monthly sum by 12. Compute 100 times the later mean divided by the earlier mean minus 100. Separately compare the December endpoints.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "repair",
+        "role": "bi-automations",
+        "depends_on": [
+          "compute"
+        ],
+        "instruction": "Attach the appropriate annual-average figure to the requested claim and label the December comparison separately.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "deletion"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "repair"
+        ],
+        "instruction": "Independently calculate both sums and endpoint ratio, and verify which time summary the claim asks for.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A fictional performance index is 100 in all twelve months of year A. In year B it remains 100 for January to November, and reaches 220 in December. A draft says the annual average grew 120%. What should it say?",
+    "references": [
+      "https://www.bls.gov/cpi/factsheets/calculating-percent-changes.htm"
+    ],
+    "nearest_id": "ai-series-annual-rebase",
+    "delta": "The nearest exercise aligns reference bases. This decision keeps bases fixed and chooses the correct time summary when a late step produces a large endpoint movement and a smaller annual-average change."
+  },
+  {
+    "id": "aggregate-score-direction",
+    "title": "Orient opposing performance metrics before averaging",
+    "department": "engineering",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Positive metric baselines, comparable current values, preferred directions, and a declared equal-weight scoring rule.",
+      "deliverable": "Direction-normalized component changes and score. Explicit arithmetic repair.",
+      "blocked_if": "A metric direction, positive baseline, or declared score rule is missing."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Confirm the baseline and preferred direction of each metric. Check that the synthetic composite uses equal component weights.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "compute",
+        "role": "deep-research",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Compute 100*(current-baseline)/baseline. Multiply by +1 for a preferred increase and -1 for a preferred decrease. Average the signed components.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "repair",
+        "role": "bi-automations",
+        "depends_on": [
+          "compute"
+        ],
+        "instruction": "Repair the composite score while retaining raw metric changes and the chosen directional convention.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "deletion"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "repair"
+        ],
+        "instruction": "Have a second reviewer check signs, baselines and the component arithmetic before acceptance.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A toy packing benchmark wants more accepted units and less waste. Accepted units rise from 100 to 120 and waste falls from 50 to 40. Under equal weighting of preferred-direction percentages, a draft scores zero. What is the score?",
+    "references": [
+      "https://www.oecd.org/content/dam/oecd/en/publications/reports/2008/08/handbook-on-constructing-composite-indicators-methodology-and-user-guide_g1gh9301/9789264043466-en.pdf"
+    ],
+    "nearest_id": "audit-monthly-anomaly-sign",
+    "delta": "The nearest exercise checks the subtraction sign of a single anomaly. This decision uses the stated preferred direction of each relative change to audit a multicomponent score."
+  },
+  {
+    "id": "aggregate-converted-precision",
+    "title": "Carry a declared recording increment through unit conversion",
+    "department": "research",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Recorded value, exact conversion multiplier, documented destination display increment and rounding tie convention.",
+      "deliverable": "Converted display string preserving the target increment and source measurement provenance.",
+      "blocked_if": "The source precision, exact multiplier or allowed destination increment cannot be established."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Confirm that the source was rounded to a stated increment and that the required destination increment was selected consistently with it.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "compute",
+        "role": "deep-research",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Multiply the numeric value by the exact unit multiplier. Round once to the declared power-of-ten increment using half-even ties.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "repair",
+        "role": "bi-automations",
+        "depends_on": [
+          "compute"
+        ],
+        "instruction": "Replace spurious trailing digits or removed significant zeros in the display. Preserve the original recorded value and resolution.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "deletion"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "repair"
+        ],
+        "instruction": "Independently convert the increment and test the display against the declared rounding rule.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A fictional rail length was recorded to the nearest millimeter as 850 mm. The meter display rule uses 0.001 m increments. An assistant writes 0.8500 m. What representation meets the rule?",
+    "references": [
+      "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors"
+    ],
+    "nearest_id": "ai-care-change-resolution",
+    "delta": "The nearest card uses error bounds to decide whether a physical change is established. This decision preserves declared display resolution under an exact unit conversion, including significant trailing zeros."
+  },
+  {
+    "id": "aggregate-withheld-cells",
+    "title": "Preserve publication status while calculating an available-cell subtotal",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Fictional aggregate cells and their complete table-specific legend.",
+      "deliverable": "Subtotal of numeric cells, separate status counts and a completeness flag.",
+      "blocked_if": "Any marker is unrecognized or the legend is absent."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Read the table legend and classify each cell as numeric, withheld, rounded-to-zero or unavailable.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "compute",
+        "role": "deep-research",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Sum only numeric cells and count each status class independently. Mark the complete exact total as unavailable while any nonnumeric code remains.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "repair",
+        "role": "bi-automations",
+        "depends_on": [
+          "compute"
+        ],
+        "instruction": "Correct the subtotal label and retain the original status flags. Do not estimate or reconstruct withheld cells.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "deletion"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "repair"
+        ],
+        "instruction": "Independently check the visible numeric sum and marker counts, and verify the revised note avoids a complete-total claim.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A fictional material worksheet contains 4, exact 0, W (withheld), R (rounded to zero), U (unavailable) and 3. A draft shows a complete total of 7. What is defensible?",
+    "references": [
+      "https://www.statcan.gc.ca/en/concepts/definitions/guide-symbol"
+    ],
+    "nearest_id": "ai-sheet-chart-missing-month",
+    "delta": "The nearest card draws an honest chart gap for a missing reading. This decision tests an aggregate ledger with three distinct nonnumeric publication markers and an explicit completeness flag, without inferring withheld values."
+  },
+  {
+    "id": "aggregate-frame-gaps",
+    "title": "Audit both missing and extra units in a sample frame",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Certified fictional target units, canonicalized frame entries, confirmation that alias mappings are complete.",
+      "deliverable": "Coverage ledger with distinct eligible count, omitted target keys, excess keys and surplus repeated rows.",
+      "blocked_if": "Target list or canonical key mapping is uncertain."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Fix the target set and verify all frame listings are mapped to the authorized fictional unit key.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "compute",
+        "role": "deep-research",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Compute target intersection for covered units, target minus frame for omitted units, frame minus target for excess units and repeated occurrences beyond the first as surplus rows.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "repair",
+        "role": "bi-automations",
+        "depends_on": [
+          "compute"
+        ],
+        "instruction": "Correct the nominal number of frame entries to the distinct eligible count and supply all error lists.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "deletion"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "repair"
+        ],
+        "instruction": "Independently reconstruct both sets and row multiplicities before sending the frame worksheet.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A fictional inspection frame targets four blocks A,B,C,D. Its canonical listings are A,A,B,D,E. A draft claims five eligible units. What are the coverage errors?",
+    "references": [
+      "https://www150.statcan.gc.ca/n1/en/pub/12-587-x/12-587-x2003001-eng.pdf#page=39"
+    ],
+    "nearest_id": "ai-archive-duplicate-enclosures",
+    "delta": "The nearest card counts physical enclosures after a cross-reference. This decision compares a proposed sample frame with an independently certified target list and reports undercoverage, overcoverage and duplication jointly."
+  },
+  {
+    "id": "aggregate-collection-response",
+    "title": "Keep unresolved units in a declared collection response denominator",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Counts of complete submissions, qualifying partials, in-scope failures, confirmed out-of-scope units and pending units.",
+      "deliverable": "One provisional response rate with numerator, denominator and excluded count.",
+      "blocked_if": "Status classes, qualification of partial returns or the pending-unit denominator convention are undocumented."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Read the declared provisional response rule and verify that the five count classes partition the selected toy units.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "compute",
+        "role": "deep-research",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Calculate numerator as complete plus qualifying partial submissions. For the denominator add in-scope failures and pending units to that numerator. Divide and multiply by 100.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "repair",
+        "role": "bi-automations",
+        "depends_on": [
+          "compute"
+        ],
+        "instruction": "Correct a percentage that silently drops unresolved units and label the result as provisional collection response.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "deletion"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "repair"
+        ],
+        "instruction": "Independently tally the numerator and denominator and confirm excluded units are genuinely out of scope.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A sample collection of fictional test outputs has 6 complete submissions, 2 qualifying partials, 1 in-scope failure, 3 out of scope and 1 pending. Under the specified rule a note says response is 100%. What is the provisional rate?",
+    "references": [
+      "https://www150.statcan.gc.ca/n1/en/pub/12-587-x/12-587-x2003001-eng.pdf#page=207"
+    ],
+    "nearest_id": "ai-answer-number-denominator",
+    "delta": "The nearest exercise distinguishes inspected and all-listed acceptance rates. This decision audits a provisional response metric whose documented denominator keeps pending units and removes confirmed out-of-scope units."
+  },
+  {
+    "id": "aggregate-finite-population",
+    "title": "Account for a large sampling fraction in variance estimation",
+    "department": "research",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Finite population size N, sample count n, sample variance with divisor n-1 and confirmed complete simple random design without replacement.",
+      "deliverable": "Estimation worksheet with sampling fraction and corrected estimated variance of the sample mean.",
+      "blocked_if": "Sampling design, complete response, sample variance convention or finite population size is uncertain."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Verify the design is simple random sampling without replacement from a finite target population and all selected measurements are present.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "compute",
+        "role": "deep-research",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Calculate sampling fraction n/N. Estimate variance of the sample mean as (1-n/N)*s^2/n for sample variance s^2.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "repair",
+        "role": "bi-automations",
+        "depends_on": [
+          "compute"
+        ],
+        "instruction": "Correct an estimate using s^2/n alone when the specified design calls for the finite-population factor.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "deletion"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "repair"
+        ],
+        "instruction": "Independently calculate the factor, variance and sample fraction. Confirm no uncertainty claim beyond this estimator.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A fictional lot has eight blocks. A complete simple random sample without replacement measures four blocks. Their sample variance is 16. A worksheet gives estimated mean variance 4. Is the finite-population correction accounted for?",
+    "references": [
+      "https://www150.statcan.gc.ca/n1/en/pub/12-587-x/12-587-x2003001-eng.pdf#page=149"
+    ],
+    "nearest_id": "ai-study-null-reassignment",
+    "delta": "The nearest exercise enumerates assignments under a randomization null. This decision audits the variance estimator for a mean from a complete simple random sample without replacement from a known finite set."
+  },
+  {
+    "id": "aggregate-combined-median",
+    "title": "Recompute a joint median from the ordered member values",
+    "department": "mathematics",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Complete disjoint member values from each group on the same measurement scale.",
+      "deliverable": "Sorted pooled list, contributing count and combined median.",
+      "blocked_if": "Member values, group disjointness or common measurement scale are unavailable."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Confirm which values form the joint set and verify each is represented once.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "compute",
+        "role": "deep-research",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Pool and sort the values. Pick the middle value for an odd count or average the two middle values for an even count.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "repair",
+        "role": "bi-automations",
+        "depends_on": [
+          "compute"
+        ],
+        "instruction": "Replace an average of separate medians with the combined median determined from pooled ranks.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "deletion"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "repair"
+        ],
+        "instruction": "Independently locate the middle ranks and report the total number of pooled observations.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A fictional quality worksheet lists group A [1,3,4] and B [8,9,10,11,12]. A draft averages group medians 3 and 10 to report 6.5 for all pieces. What is the combined median?",
+    "references": [
+      "https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm"
+    ],
+    "nearest_id": "ai-averages-outlier-contrast",
+    "delta": "The nearest card shows how changing an outlier affects the mean and median. This decision tests whether group medians can be averaged to get the pooled median and uses the pooled ranks as evidence."
+  },
+  {
+    "id": "aggregate-scaled-variance",
+    "title": "Transform variance correctly under an affine unit change",
+    "department": "mathematics",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Original variance, exact conversion scale a and offset b in y=a*x+b.",
+      "deliverable": "Variance in squared destination units and the conversion rule.",
+      "blocked_if": "A conversion coefficient, original unit definition or variance convention is unknown."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Verify all values are transformed by the same exact affine conversion and the reported moment is variance.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "compute",
+        "role": "deep-research",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Calculate converted variance as a squared times the original variance. The constant offset cancels because each value and its mean shift together.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "repair",
+        "role": "bi-automations",
+        "depends_on": [
+          "compute"
+        ],
+        "instruction": "Repair an output that scales variance linearly or adds the conversion offset.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "deletion"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "repair"
+        ],
+        "instruction": "Independently check using centered toy values and verify the squared destination unit.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A fictional scale transforms each reading x to y=2*x+10. Original sample variance is 9. A note reports 18. What is the variance of the transformed readings?",
+    "references": [
+      "https://emtoolbox.nist.gov/Publications/NBSIR74-587.pdf#page=22"
+    ],
+    "nearest_id": "ai-model-unit-covariance",
+    "delta": "The nearest exercise verifies a predictor after changing input units. This decision preserves the descriptive variance under a known affine transform, including the cancellation of a constant offset."
+  },
+  {
+    "id": "aggregate-design-total",
+    "title": "Estimate a population total using known inclusion probabilities",
+    "department": "research",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Complete fictional sampled observations paired with their design inclusion probabilities and confirmation the target design is valid.",
+      "deliverable": "Weighted contribution per observation and Horvitz-Thompson total estimate.",
+      "blocked_if": "Known positive inclusion probabilities, complete measured outcomes or the target design are not confirmed."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Confirm the stated design provides known and positive inclusion probabilities for target units and every sampled value is recorded.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "compute",
+        "role": "deep-research",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Divide each observed value by its unit inclusion probability and sum the resulting contributions.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "external-send",
+          "personal-data",
+          "money"
+        ]
+      },
+      {
+        "id": "repair",
+        "role": "bi-automations",
+        "depends_on": [
+          "compute"
+        ],
+        "instruction": "Replace the unweighted sample sum labeled as a population total with the design-weighted estimate.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "external-send",
+          "deletion"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "repair"
+        ],
+        "instruction": "Independently compute each inverse weight and total. Label the numerical result as an estimate rather than an exact census.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A fictional sampling exercise records two sample values: 3 with inclusion probability 0.25 and 4 with probability 0.5. The design is confirmed. A draft estimates the target total as 7. What is the design-weighted total estimate?",
+    "references": [
+      "https://www150.statcan.gc.ca/n1/pub/12-539-x/steps-etapes/4147790-eng.htm"
+    ],
+    "nearest_id": "ai-sampling-weight-repair",
+    "delta": "The nearest card restores balance in a training collection. This decision estimates a finite target population total using design weights attached to measured units with known, positive inclusion probabilities."
+  },
+  {
+    "id": "archive-replica-fixity",
+    "title": "Select a matching archive replica using recorded fixity evidence",
+    "department": "heritage",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Expected digest of a named immutable version, declared algorithm, and fresh independent digest readings from the required replica roster.",
+      "deliverable": "A local repair-source proposal and replica discrepancy table bound to the named object version.",
+      "blocked_if": "the exact object's approved digest, algorithm or replica readings are missing."
+    },
+    "stages": [
+      {
+        "id": "prepare",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Establish the stated comparison contract and check the required evidence. Expected digest of a named immutable version, declared algorithm, and fresh independent digest readings from the required replica roster. Stop if the exact object's approved digest, algorithm or replica readings are missing.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "evaluate",
+        "role": "heritage-curator",
+        "depends_on": [
+          "prepare"
+        ],
+        "instruction": "Compare every replica's current digest against the previously trusted version-specific digest under the same algorithm. Repeated matching values from replicas do not override the reference. Keep discrepant copies and name only matching copies as candidate repair sources. Hold and escalate if no replica matches.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "legal-commitment",
+          "public-post",
+          "deletion"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "evaluate"
+        ],
+        "instruction": "Independently recheck the expected record's version, algorithm and candidate replica receipt. Document the matching source, rejected replicas and read-only repair proposal. The exercise authorizes no overwrite, deletion or restoration.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A fictional exhibit file has expected digest A. Replicas R1 and R2 both report B, while R3 reports A. Which is supported as a repair candidate?",
+    "references": [
+      "https://www.loc.gov/standards/premis/v3/premis-3-0-final.pdf",
+      "https://www.rfc-editor.org/rfc/rfc8493"
+    ],
+    "nearest_id": "preservation-transfer-check",
+    "delta": "The custody exercise checks an incoming inventory. Here multiple replicas of one object disagree, and a previously approved version-specific fixity record is the independent evidence for choosing a candidate repair source."
+  },
+  {
+    "id": "archive-container-payload-parity",
+    "title": "Separate archive member equivalence from identical container bytes",
+    "department": "heritage",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Two complete inventories of already-read archive members with normalized member names and verified SHA-256 digests, plus the two container digest readings.",
+      "deliverable": "A payload comparison with missing, added and changed named members, and a separate flag for equal container digests.",
+      "blocked_if": "either member inventory, digest algorithm, name mapping or container digest is incomplete."
+    },
+    "stages": [
+      {
+        "id": "prepare",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Establish the stated comparison contract and check the required evidence. Two complete inventories of already-read archive members with normalized member names and verified SHA-256 digests, plus the two container digest readings. Stop if either member inventory, digest algorithm, name mapping or container digest is incomplete.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "evaluate",
+        "role": "heritage-curator",
+        "depends_on": [
+          "prepare"
+        ],
+        "instruction": "Check distinct member names under the approved mapping. Compare member rosters, then digests for corresponding members. Independently report container digest equality. Wrapper and payload identity remain separate predicates. Repair the candidate if its payload or the required equality claim fails.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "legal-commitment",
+          "public-post",
+          "deletion"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "evaluate"
+        ],
+        "instruction": "Have a second reviewer compare both complete manifests and the two container checksum receipts. Limit any payload equality statement to listed members and digests. Separately record whether the container byte evidence matches.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A fictional school repacks its poem and illustration. Both member digests agree across the two containers, but the outer archive digests differ. A draft claims both payload and wrapper are identical.",
+    "references": [
+      "https://www.loc.gov/standards/premis/v3/premis-3-0-final.pdf",
+      "https://www.rfc-editor.org/rfc/rfc8493"
+    ],
+    "nearest_id": "release-build-reproducibility",
+    "delta": "The build workflow requires stable package bytes for reproducibility. This migration review intentionally allows the wrapping format to change but preserves member identities and digests. It issues two separate conclusions."
+  },
+  {
+    "id": "archive-composite-capture-spread",
+    "title": "Check the temporal spread of a composed archival snapshot",
+    "department": "heritage",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Required component roster, documented capture minute for each component in the same time basis, and a maximum tolerated capture spread fixed before review.",
+      "deliverable": "A capture timeline and spread verdict for the compound representation.",
+      "blocked_if": "component capture times, intended resource roster or spread rule are unknown."
+    },
+    "stages": [
+      {
+        "id": "prepare",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Establish the stated comparison contract and check the required evidence. Required component roster, documented capture minute for each component in the same time basis, and a maximum tolerated capture spread fixed before review. Stop if component capture times, intended resource roster or spread rule are unknown.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "evaluate",
+        "role": "heritage-curator",
+        "depends_on": [
+          "prepare"
+        ],
+        "instruction": "Check each component's documented capture time rather than the download or local copy time. Compute latest minus earliest among the required component captures. If the span exceeds the declared limit, keep the compound representation on review and label each component time explicitly. Do not reconstruct an unsupported single state.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "legal-commitment",
+          "public-post",
+          "deletion"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "evaluate"
+        ],
+        "instruction": "Independently check the extreme captures and the exact asset roster. A span within the selected limit supports only that temporal criterion. Verify content consistency separately.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A fictional exhibit page, stylesheet and chart are captured at minutes 12, 14 and 50. The curator allows at most 10 minutes of capture spread.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc7089",
+      "https://www.w3.org/TR/2013/REC-prov-dm-20130430/"
+    ],
+    "nearest_id": "trace-historical-window",
+    "delta": "TRACE compares an issue timestamp with archive sightings of a single record. Here a compound archived resource has several independently captured components and a predeclared maximum spread across all their captures."
+  },
+  {
+    "id": "normalized-instant-order",
+    "title": "Order offset-bearing observations by normalized instant",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Two or more fictional observation labels, local minute indexes on a common day-number basis, signed offset minutes east of UTC, and the proposed chronological order.",
+      "deliverable": "A normalized minute ledger, sorted order of distinguishable instants and tied-time groups.",
+      "blocked_if": "a source offset, calendar minute basis or ordering rule is missing."
+    },
+    "stages": [
+      {
+        "id": "prepare",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Establish the stated comparison contract and check the required evidence. Two or more fictional observation labels, local minute indexes on a common day-number basis, signed offset minutes east of UTC, and the proposed chronological order. Stop if a source offset, calendar minute basis or ordering rule is missing.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "evaluate",
+        "role": "data-platform-engineer",
+        "depends_on": [
+          "prepare"
+        ],
+        "instruction": "Preserve the supplied time text and offset in the evidence record. For each known offset subtract minutes east of UTC from the local calendar minute index. Sort by the normalized instant, explicitly retaining simultaneous observations as ties. Correct any local textual order that disagrees.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "personal-data",
+          "credentials"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "evaluate"
+        ],
+        "instruction": "Independently recompute the signed offset arithmetic across day boundaries. Return normalized order groups with the original observations. This establishes only recorded timestamp order under the supplied offsets.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A fictional sensor A is labeled day 2 minute 5 at +60 minutes and sensor B day 1 minute 1430 at offset zero. Day 1 starts at minute 0. The report puts B first.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc3339",
+      "https://www.rfc-editor.org/rfc/rfc9557"
+    ],
+    "nearest_id": "audit-subtitle-export-timestamp-rollover",
+    "delta": "The existing exercise converts an elapsed subtitle clock to seconds. This compares civil timestamp representations with documented signed offsets, which can reverse both local text and calendar order across midnight."
+  },
+  {
+    "id": "civil-time-fold-disambiguation",
+    "title": "Keep a repeated local clock time unresolved until disambiguated",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "One local reading in a documented repeated interval, its two admissible offsets, and evidence selecting an offset if available.",
+      "deliverable": "The two possible UTC minute indexes and the normalized result supported by a selected offset.",
+      "blocked_if": "the applicable offset candidates are unavailable or neither occurrence is supported by evidence."
+    },
+    "stages": [
+      {
+        "id": "prepare",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Establish the stated comparison contract and check the required evidence. One local reading in a documented repeated interval, its two admissible offsets, and evidence selecting an offset if available. Stop if the applicable offset candidates are unavailable or neither occurrence is supported by evidence.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "evaluate",
+        "role": "data-platform-engineer",
+        "depends_on": [
+          "prepare"
+        ],
+        "instruction": "Read the two possible offsets from the supplied transition rule. Calculate both possible normalized instants. Choose only the occurrence supported by the explicit selected offset. If none is supported, retain the interval or alternatives and request time provenance. Never choose one silently.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "personal-data",
+          "credentials"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "evaluate"
+        ],
+        "instruction": "Independently check that the selected offset is admissible and matches the evidence. Return a corrected normalized instant only when the occurrence is resolved. Otherwise record the hold.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A mock instrument reports local minute 90 in a documented repeat window with admissible offsets +120 and +60. Its signed log identifies offset +60 but an export used minute -30.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc9557",
+      "https://peps.python.org/pep-0495/"
+    ],
+    "nearest_id": "check-timesheet-daylight-transition",
+    "delta": "The existing exercise computes elapsed time when a known jump has already been supplied. This evaluates two possible normalized instants for a local time repeated at a backward transition and requires evidence selecting which occurrence was recorded."
+  },
+  {
+    "id": "timestamp-zone-offset-agreement",
+    "title": "Resolve inconsistent numeric offset and timezone field",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "A fictional timestamp's numeric offset, timezone field, reviewed offset possibilities from the pinned rule version for that local time, and the recorded consistency decision.",
+      "deliverable": "A consistency finding and explicit allowed offsets for the zone field, with a hold on incomplete rule evidence.",
+      "blocked_if": "the zone rule version, numeric offset or applicable offset candidates are missing."
+    },
+    "stages": [
+      {
+        "id": "prepare",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Establish the stated comparison contract and check the required evidence. A fictional timestamp's numeric offset, timezone field, reviewed offset possibilities from the pinned rule version for that local time, and the recorded consistency decision. Stop if the zone rule version, numeric offset or applicable offset candidates are missing.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "evaluate",
+        "role": "data-platform-engineer",
+        "depends_on": [
+          "prepare"
+        ],
+        "instruction": "Compare the recorded offset with the admissible values supplied by the verified rule version for the exact local reading. If absent from the supplied possibilities, preserve the timestamp and its zone field and return a discrepancy. Obtain corrected provenance before deciding which instant to use.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "personal-data",
+          "credentials"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "evaluate"
+        ],
+        "instruction": "A second reviewer verifies the rule version and relation between stated zone and numeric offset. Report consistency only, leaving instant selection to a reviewed repair when the fields conflict.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A fictional regional clock rule admits offset +60 or +120 at a particular reading. The timestamp contains explicit +180 and is labeled consistent.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc9557",
+      "https://www.rfc-editor.org/rfc/rfc3339"
+    ],
+    "nearest_id": "ai-series-clock-stretch",
+    "delta": "The nearest workflow calibrates a recorder against reference points. This examines redundant civil-time metadata in one parsed timestamp, where an explicit offset and a reviewed timezone rule may identify incompatible instants."
+  },
+  {
+    "id": "civil-date-bucket-ownership",
+    "title": "Assign recorded instants to the declared local-day reporting boundary",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Fictional UTC minute indexes, offset-at-instant per record from the reviewed reporting clock, day origin, minutes per calendar-day index and proposed bucket membership.",
+      "deliverable": "An observation-to-local-day ledger with individual misassigned records.",
+      "blocked_if": "reporting clock rule, offset evidence or day-origin definition is unavailable."
+    },
+    "stages": [
+      {
+        "id": "prepare",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Establish the stated comparison contract and check the required evidence. Fictional UTC minute indexes, offset-at-instant per record from the reviewed reporting clock, day origin, minutes per calendar-day index and proposed bucket membership. Stop if reporting clock rule, offset evidence or day-origin definition is unavailable.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "evaluate",
+        "role": "data-platform-engineer",
+        "depends_on": [
+          "prepare"
+        ],
+        "instruction": "Translate the UTC minute index into the reporting clock's local minute index by adding the recorded offset. Apply the declared day origin and floor division by 1,440 for this example's calendar index. Group points by day. Preserve original UTC indexes, offsets and resulting labels.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "personal-data",
+          "credentials"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "evaluate"
+        ],
+        "instruction": "Independently recompute points just before and at local midnight. Flag disagreements in the grouped reports. A bucket match describes the supplied timestamp membership and does not imply uniform exposure duration across civil dates.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A fictional public garden logger reports points P at UTC minute 1379 and Q at 1380, with reporting offset +60. The report assigns both to local day 0.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc3339",
+      "https://www.rfc-editor.org/rfc/rfc9557"
+    ],
+    "nearest_id": "rebuild-time-of-use-buckets",
+    "delta": "The existing task distributes a time interval among tariff buckets. This one groups timestamped point observations by a declared local calendar date, where midnight is a specific rule-defined instant and the local offset may change across days."
+  },
+  {
+    "id": "table-dialect-per-resource",
+    "title": "Apply the appropriate delimiter to each table in a tabular group",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Two staged fictional data records and each resource's complete delimiter and quote declaration.",
+      "deliverable": "Parsed field sequences with their dialects and any discrepancy.",
+      "blocked_if": "one resource's dialect or staged record is missing."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Confirm both records have their own explicitly declared dialect and preserve raw strings.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "data-platform-engineer",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Parse each independently with its own delimiter and quotation rule. Compare all parsed fields in their original sequence.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "personal-data",
+          "credentials"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Re-read both raw records with a second parser or hand trace, propose correcting the resource-specific parser configuration, and share the corrected sequence for review.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A fictional catalog has record \"pine;18,4\" using semicolon and another record \"sand|3\" using pipe. The draft parser produces one field from each.",
+    "references": [
+      "https://www.w3.org/TR/tabular-metadata/#dialect-descriptions"
+    ],
+    "nearest_id": "ai-sheet-local-name-shadow",
+    "delta": "The existing exercise resolves the scope of a shared worksheet name. Here the scope concerns each resource's parsing dialect, and the evidence is the decoded field sequence."
+  },
+  {
+    "id": "table-quoted-multiline-value",
+    "title": "Preserve embedded line endings and doubled quotation marks in a CSV field",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Complete RFC4180-style fictional text and draft decoded rows.",
+      "deliverable": "Exact logical rows and escaped field content.",
+      "blocked_if": "the complete quoted stream or dialect is unverified."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Confirm a complete staged comma-delimited text with CRLF record endings and standard doubled quotes.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "data-platform-engineer",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Parse using quote state: CRLF inside enclosing quotes is content, and doubled quotes inside the field decode to one quotation mark.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "personal-data",
+          "credentials"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Independently inspect the opening/closing quotes and both escaped characters. Correct the field and hand off the decoded record.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "The toy record contains two fields, K and a quoted note written as \"dry[CRLF]reads \"\"zero\"\"\". A converter reports the note as \"dry reads zero\".",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4180.html#section-2"
+    ],
+    "nearest_id": "ai-chunk-continuation-row",
+    "delta": "The existing task joins a visibly wrapped table row. Here the physical line ending and escaped quotation marks are part of a field according to a declared serialization grammar."
+  },
+  {
+    "id": "table-source-row-mapping",
+    "title": "Preserve source record numbers after skipping preamble, headers and blank records",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Complete source logical-record labels, skipRows, header count, skipBlankRows and reported original numbers.",
+      "deliverable": "Map of modeled data rows to one-based source records.",
+      "blocked_if": "skip declarations or complete logical-record sequence are unavailable."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Enumerate all staged logical records in source order, including preamble, header and empty records. Confirm the configured skip flags.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "data-platform-engineer",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Keep one-based source positions for data after preamble/header and exclude wholly empty records when skipBlankRows is true.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "personal-data",
+          "credentials"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Independently inspect the retained positions, correct the provenance numbers while preserving logical row order, and return the mapping.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A toy table has preamble, header, data, blank, data. skipRows=1, headerRowCount=1 and skipBlankRows=true. The two retained rows cite source records 1 and 2.",
+    "references": [
+      "https://www.w3.org/TR/tabular-data-model/#parsing"
+    ],
+    "nearest_id": "ai-sheet-hidden-row-policy",
+    "delta": "The existing worksheet problem concerns aggregation under visibility rules. This decision preserves source record provenance during a parser-defined transformation that removes some records."
+  },
+  {
+    "id": "table-header-flag-precedence",
+    "title": "Resolve a header flag that conflicts with an explicit header row count",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Complete dialect metadata, ordered record cells and explicit headerRowCount.",
+      "deliverable": "Data records following the authoritative header count, with the effective count.",
+      "blocked_if": "the header metadata is incomplete."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Inspect whether headerRowCount was supplied explicitly in the staged dialect along with header.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "data-platform-engineer",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Apply headerRowCount when provided. In this fixture use the specified count to separate header rows from data records.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "personal-data",
+          "credentials"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Reconstruct the data-body boundary independently, correct records consumed as headers, and hand off the parse note.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "An imaginary table declares header=false but headerRowCount=2. Records are [Sample,Class], [Identifier,Kind], [S4,Clay]. The parser reports all three as data rows.",
+    "references": [
+      "https://www.w3.org/TR/tabular-metadata/#dialect-header"
+    ],
+    "nearest_id": "table-header-paths",
+    "delta": "The existing task traces displayed group headings. Here the parsing metadata contains competing header flags and the outcome is the actual first data row."
+  },
+  {
+    "id": "table-trim-precedence",
+    "title": "Keep the exact whitespace required by the tabular trim declaration",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Decoded lexical string cells, explicit trim mode and skipInitialSpace flag.",
+      "deliverable": "Exact trimmed strings with preserved intentional whitespace.",
+      "blocked_if": "the complete dialect or trim direction is unverified."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Read the explicit trim declaration and confirm it takes precedence over skipInitialSpace in this fixture.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "data-platform-engineer",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Apply only the named trim direction: start removes leading whitespace, end removes trailing whitespace. Preserve other characters.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "personal-data",
+          "credentials"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Compare cells character by character, correct the parser setting and present the repaired strings with their spaces visibly represented.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A fictional table has trim=\"end\" and skipInitialSpace=true. Cells \"  A \" and \"B  \" are emitted as \"A\" and \"B\".",
+    "references": [
+      "https://www.w3.org/TR/tabular-metadata/#dialect-trim"
+    ],
+    "nearest_id": "ai-sheet-wildcard-keys",
+    "delta": "The existing exercise distinguishes literal worksheet lookup symbols from patterns. This verifies the parser's lexical normalization at a specific side of a staged string cell."
+  },
+  {
+    "id": "table-default-null-order",
+    "title": "Apply numeric defaults to empty cells without replacing explicit null markers",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Integer datatype, explicit default and null tokens, raw lexical cells and reported semantic values.",
+      "deliverable": "Decoded integer-or-null sequence with preserved source forms.",
+      "blocked_if": "the column default, missing-token list or datatype is unverified."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Confirm the supplied integer column metadata and retain original lexical values.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "data-platform-engineer",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Normalize whitespace. If the resulting string is empty use the declared default. Map strings matching the null-token list to null, then parse remaining integers.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "personal-data",
+          "credentials"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Independently trace each cell through substitution and typing, correct the derived sequence without supplying values for explicit missing tokens, and provide the review note.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A fictional instrument column has default 8 and null token NA. Raw cells are ['','NA','0','  ']. A parser maps all except 0 to 8.",
+    "references": [
+      "https://www.w3.org/TR/tabular-data-model/#parsing-cells"
+    ],
+    "nearest_id": "ai-sheet-chart-missing-month",
+    "delta": "The existing exercise distinguishes missing points from chart zeros. This parser decision uses default substitution only on a normalized empty lexical value and then evaluates explicit null markers before typing."
+  },
+  {
+    "id": "table-required-null",
+    "title": "Find required scalar fields whose decoded value is null",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Required string column declaration, default, null markers and lexical cells.",
+      "deliverable": "Row indexes with missing required semantic values.",
+      "blocked_if": "requiredness, null-marker configuration or default is unverified."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Confirm the column is required, scalar and string-valued. Identify the supplied marker and default declarations.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "data-platform-engineer",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Apply default for empty strings. Compare each resulting value with the null-marker list and flag row positions whose required value is null.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "personal-data",
+          "credentials"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Cross-check exceptions from the original rows and request authoritative source correction or an amended schema rationale. Send the finding for review without inventing values.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A toy material table requires a grade cell. Null markers include 'UNK' and ''. Rows contain A, UNK, and B, with an empty-string default. A report asserts every row meets requiredness.",
+    "references": [
+      "https://www.w3.org/TR/tabular-data-model/#parsing-cells"
+    ],
+    "nearest_id": "ai-sheet-missing-side",
+    "delta": "The existing reconciliation task distinguishes missing ledger rows from zero-valued matches. Here a schema constraint applies to a cell already understood as null, even when its source string is nonempty."
+  },
+  {
+    "id": "table-list-empty-null",
+    "title": "Preserve the distinction between empty lists, missing lists and populated lists in cells",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Integer-list datatype, explicit separator, empty default, missing markers and source strings.",
+      "deliverable": "List, empty list and null values in source order.",
+      "blocked_if": "the separator, datatype or null-marker list is unavailable."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Confirm the fictional column declares list separation and an empty default. Identify the whole-cell missing marker.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "data-platform-engineer",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Normalize each cell. An empty normalized cell with empty default yields an empty list. A whole-cell null token yields null. Otherwise split, trim tokens and parse each integer.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "personal-data",
+          "credentials"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Independently trace the three semantic forms. Correct the result while preserving empty versus missing states, and provide the parser review.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A toy specimen table declares separator '|', empty default and null marker 'NONE'. Raw cells are ['', 'NONE', '7| 9']. A parser reports [null,[],[7,9]].",
+    "references": [
+      "https://www.w3.org/TR/tabular-data-model/#parsing-cells"
+    ],
+    "nearest_id": "ai-nullable-empty-branch",
+    "delta": "The existing task handles an intentional empty value in code control flow. This one decodes CSVW list-annotated cells into three distinct semantic forms with a separator and a missing-list marker."
+  },
+  {
+    "id": "table-inherited-null-policy",
+    "title": "Resolve a column's effective null policy through inherited metadata",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Complete group, table, schema and column metadata for an explicitly defined null property.",
+      "deliverable": "Effective null markers and their source level.",
+      "blocked_if": "the inheritance chain is incomplete."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Confirm all four metadata levels have been staged and identify which define the null property.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "data-platform-engineer",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Look from column to schema to table to group and select the first defined null list as a whole.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "personal-data",
+          "credentials"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Verify the chain independently, correct the resolved annotation without combining overridden lists, and return the source-level rationale.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A fictitious group defines null=['G'], its table ['T'], schema ['S'], and column has no local definition. A draft claims all three are effective null tokens.",
+    "references": [
+      "https://www.w3.org/TR/tabular-metadata/#inherited-properties"
+    ],
+    "nearest_id": "ai-sheet-local-name-shadow",
+    "delta": "The existing task resolves local worksheet-name shadowing. Here a documented hierarchy determines a concrete CSVW annotation, and its value comes from one containing level."
+  },
+  {
+    "id": "table-virtual-column-position",
+    "title": "Flag a physical column placed after a virtual column in schema order",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Complete ordered column descriptions with explicit virtual flags.",
+      "deliverable": "List of physical columns occurring after the first virtual column.",
+      "blocked_if": "the schema column order or virtual flags are incomplete."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Identify every column's declared source-present or virtual status and preserve its schema position.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "data-platform-engineer",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Scan in order. After finding a virtual column, flag each subsequent nonvirtual column.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "personal-data",
+          "credentials"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Independently review the source and schema mapping. Propose moving virtual columns after physical definitions without changing source field association, then hand off.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A toy sample schema orders identifier (physical), label (virtual), and mass (physical). The parser accepts this order.",
+    "references": [
+      "https://www.w3.org/TR/tabular-metadata/#columns"
+    ],
+    "nearest_id": "ai-sheet-inserted-tail",
+    "delta": "The existing task detects an omitted appended worksheet row. This tests source-versus-derived column ordering in a schema, with the virtual designation driving structural validation before conversion."
+  },
+  {
+    "id": "table-typed-composite-primary-key",
+    "title": "Test a composite primary-key constraint after declared datatype parsing",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Complete fixture rows, declared composite string/integer primary-key types and nonkey payload.",
+      "deliverable": "Pair of conflicting row indexes, with normalized key evidence.",
+      "blocked_if": "key types, complete row set or key definition are unverified."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Confirm the composite key is the first string and integer fields of every fixture row and preserve nonkey values separately.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "data-platform-engineer",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Decode the integer key component according to its datatype, form tuple (string,integer), and find repeated tuples as row-position pairs.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "personal-data",
+          "credentials"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Independently recompute the composite keys. Request source-provided correction or an amended uniqueness specification. Preserve conflicting rows for review.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A toy test table has rows [A,'01','red'], [A,'1','blue'], [B,'1','red']. Its key is string plus integer. A draft reports unique keys because the raw strings differ.",
+    "references": [
+      "https://www.w3.org/TR/tabular-data-model/#validating-tables"
+    ],
+    "nearest_id": "ai-sheet-frequency-reconciliation",
+    "delta": "The existing exercise reconciles repeated line-item frequencies. This exercise checks uniqueness of a projected semantic key inside a single table, even where nonkey payload differs."
+  },
+  {
+    "id": "table-composite-foreign-key",
+    "title": "Validate complete foreign-key tuples against a unique target row",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Complete referencing and target tuple sets, matching string datatypes and ordered key fields.",
+      "deliverable": "Count of matched target rows per referring row and failing row positions.",
+      "blocked_if": "reference data completeness or composite key types are unavailable."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Confirm declared referencing and referenced columns align positionally, use the provided string values and have complete target data.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "data-platform-engineer",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Count exact occurrences of each whole referencing tuple in the target. A count of one meets the constraint. Zero or multiple matches requires review.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "personal-data",
+          "credentials"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Recompute the tuple lookup independently. Request missing target support or disambiguation of duplicate target keys, then preserve the findings for review.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A toy target declares keys (A,x), (B,y), (C,z), (C,z) and the references are (A,x), (A,y), (C,z). The draft reports all valid because each separate component is present.",
+    "references": [
+      "https://www.w3.org/TR/tabular-metadata/#schemas"
+    ],
+    "nearest_id": "ai-sheet-split-sort",
+    "delta": "The existing card detects data detached from a worksheet key. This decision is cross-table referential integrity where tuple membership and the uniqueness of the target row must both be established."
+  },
+  {
+    "id": "table-boolean-format",
+    "title": "Decode declared boolean lexical names and preserve invalid strings for validation",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Declared two-part boolean format, raw strings and candidate parsed values.",
+      "deliverable": "Semantic booleans plus invalid-value row indexes.",
+      "blocked_if": "the true/false lexical format is unverified."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Check the declared true-token and false-token order in the fictional boolean column format.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "data-platform-engineer",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Map the first token to true and the second to false. Retain unmatched strings as strings with a validation error, rather than coercing truthiness.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "personal-data",
+          "credentials"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Independently check the three raw cells and issue a corrected parse-and-error report. Any upstream change to an invalid lexical value requires source support.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A toy readiness table defines 'set|clear' with values ['set','clear','pending']. The parser reports [true,true,true].",
+    "references": [
+      "https://www.w3.org/TR/tabular-data-model/#formats-for-booleans"
+    ],
+    "nearest_id": "ai-map-categorical-resample",
+    "delta": "The existing exercise distinguishes categorical labels from numbers. Here an explicit boolean format determines the true/false lexemes, and an invalid lexeme must retain its string value with an error."
+  },
+  {
+    "id": "table-numeric-dialect",
+    "title": "Decode decimal and grouping characters under explicit numeric metadata",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Decimal datatype, decimal and grouping characters, staged lexical values and candidate exact decimal values.",
+      "deliverable": "Exact decoded decimal values with conversion rationale.",
+      "blocked_if": "numeric formatting metadata is unavailable or conflicts."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Confirm both punctuation characters and the decimal datatype in the fictional schema.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "data-platform-engineer",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Within the supported signed decimal fixtures remove the declared grouping characters from the whole-number part, replace decimalChar with '.', then parse exact decimal values.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "personal-data",
+          "credentials"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Independently recalculate from digits and declared punctuation, correct the decoded list, and return the numerical evidence.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A fictional measurement table uses decimalChar=',' and groupChar='.'. Raw values 2.350,75 and -0,50 are reported as 2.35075 and -50.",
+    "references": [
+      "https://www.w3.org/TR/tabular-data-model/#formats-for-numeric-types"
+    ],
+    "nearest_id": "ai-sheet-number-storage",
+    "delta": "The existing task detects numeric text excluded from a sum. This one resolves a declared numerical lexical grammar, independently of whether the parsed values will later be summed."
+  },
+  {
+    "id": "table-decimal-value-facets",
+    "title": "Validate inclusive and exclusive limits on decoded decimal cells",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Canonical decimals, inclusive lower bound and exclusive upper bound.",
+      "deliverable": "Rows failing the numeric range constraint.",
+      "blocked_if": "the endpoints or endpoint conventions are unresolved."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Confirm the decoded values and the explicit minInclusive and maxExclusive facets. Operate in exact decimal arithmetic.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "data-platform-engineer",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "For each value v apply lower<=v<upper. Record row numbers failing either comparison.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "personal-data",
+          "credentials"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Recalculate boundary values independently and propose correcting the invalid source value or the metadata specification with authoritative support.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A fictional material density variable requires minInclusive 0.10 and maxExclusive 0.80. Values 0.10, 0.79, 0.80 are all marked valid.",
+    "references": [
+      "https://www.w3.org/TR/tabular-data-model/#value-constraints"
+    ],
+    "nearest_id": "ai-sheet-lookup-bracket",
+    "delta": "The existing worksheet task selects the correct approximate rate tier. Here exact decimal values are tested for schema conformance under explicit endpoint inclusivity rules."
+  },
+  {
+    "id": "table-date-format",
+    "title": "Resolve ambiguous calendar text using the declared tabular date format",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Staged calendar date strings and explicit supported format.",
+      "deliverable": "ISO calendar dates with source lexical strings retained.",
+      "blocked_if": "the date-format metadata is unavailable."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Read the declared date parser pattern and retain each original string. Use calendar dates without timezone transformations.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "data-platform-engineer",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Decode the first two slash-delimited components as day and month or month and day according to the exact metadata. Validate the resulting calendar date.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "personal-data",
+          "credentials"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Independently reconstruct ISO dates from the components, correct the proposed dates, and provide the parse evidence.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A toy exhibition-object table uses dd/MM/yyyy for 04/07/2032. A draft decodes the date as 2032-04-07.",
+    "references": [
+      "https://www.w3.org/TR/tabular-data-model/#formats-for-dates-and-times"
+    ],
+    "nearest_id": "ai-sheet-date-origin",
+    "delta": "The existing exercise translates workbook serial-day origins. This decision interprets the field order of a calendar-date string directly according to its declared lexical format."
+  },
+  {
+    "id": "table-date-facet-lexical",
+    "title": "Interpret a date column's limit using the datatype representation rather than its display format",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Custom day-first source date format, canonical ISO minimum and reported below-minimum rows.",
+      "deliverable": "Validated below-minimum row list.",
+      "blocked_if": "the schema minimum or custom cell date format is missing."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Confirm the fixture's date column uses custom input dates, and its minimum uses the base date datatype representation.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "data-platform-engineer",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Parse cell strings with dd/MM/yyyy, parse the metadata minimum as yyyy-MM-dd, and compare the resulting calendar objects.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "personal-data",
+          "credentials"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Verify the comparison with a separate calendar ordering and correct the reported filter. Preserve the distinction between the two lexical conventions.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A toy sample table has cell format dd/MM/yyyy, minimum '2031-08-10', dates '09/08/2031' and '11/08/2031'. The report lists no values below minimum.",
+    "references": [
+      "https://www.w3.org/TR/tabular-metadata/#derived-datatypes"
+    ],
+    "nearest_id": "ai-sheet-date-origin",
+    "delta": "The existing worksheet task changes serial-date origins. Here the cells use a custom date format while the metadata minimum uses the base datatype's lexical representation."
+  },
+  {
+    "id": "table-schema-positional-compatibility",
+    "title": "Check the order of nonvirtual column identities in comparable table schemas",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Two complete schemas reduced to their ordered nonvirtual explicit names.",
+      "deliverable": "Positions where the names fail to match.",
+      "blocked_if": "schema order or the relevant nonvirtual definitions are incomplete."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Ensure both staged schema projections contain only nonvirtual columns, equal lengths, and explicit canonical names without title aliases.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "data-platform-engineer",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Compare corresponding names case-sensitively at each position. Record every disagreement.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "personal-data",
+          "credentials"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Independently confirm schema order and request either properly reordered data with matching metadata or a new compatible schema. Send the positional witness for review.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "Two toy name-only schemas use [sample,volume,color] and [sample,color,volume]. A processor treats them as compatible because the name sets match.",
+    "references": [
+      "https://www.w3.org/TR/tabular-metadata/#schema-compatibility"
+    ],
+    "nearest_id": "ai-sheet-split-sort",
+    "delta": "The existing exercise finds worksheet values detached from their keys. Here compatibility of two complete name-only schemas is evaluated at corresponding nonvirtual column positions."
+  },
+  {
+    "id": "table-column-canonical-reference",
+    "title": "Resolve an exact canonical column reference despite duplicate display titles",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Complete name/title descriptions, exact columnReference and candidate position.",
+      "deliverable": "Correct one-based schema position and identity witness.",
+      "blocked_if": "canonical names or the reference declaration are incomplete."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Verify explicit unique canonical names and separately preserve all display titles.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "data-platform-engineer",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Look up the exact columnReference by canonical name and compare its one-based schema position with the reported match.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "personal-data",
+          "credentials"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Independently verify the schema mapping and correct the reference binding for the review engine. Avoid guessing based on display titles.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A fictional table has net_mass and gross_mass as the first and second columns, both titled 'Mass'. A schema refers to net_mass but a processor selects the second column.",
+    "references": [
+      "https://www.w3.org/TR/tabular-metadata/#column-reference-properties"
+    ],
+    "nearest_id": "ai-chunk-table-header",
+    "delta": "The existing task restores column-unit headers for retrieval. This one resolves an explicit schema columnReference by unique canonical name, even when multiple columns have the same human-readable title."
+  },
+  {
+    "id": "table-unicode-codepoint-length",
+    "title": "Apply a string length constraint in Unicode code points",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "Fully decoded string values and exact length constraint.",
+      "deliverable": "Measured lengths and failing row positions.",
+      "blocked_if": "the datatype, length definition or decoded string is uncertain."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Confirm the fictional data column is a string and the values have already been decoded without further text changes.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "data-platform-engineer",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Count Unicode code points per string, including separate combining marks if present, and compare against the exact length.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "personal-data",
+          "credentials"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Independently enumerate the code points, record the length mismatch, and return a review proposal. Any source-text normalization requires a separate declared rule.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A fictional label column requires length 2. The decoded values are 'éA' (precomposed) and 'éA' (e plus a combining acute mark). An importer marks both valid.",
+    "references": [
+      "https://www.w3.org/TR/tabular-data-model/#length-constraints"
+    ],
+    "nearest_id": "ai-locale-font-coverage",
+    "delta": "The existing exercise tests availability of glyphs. This one verifies a datatype's declared string length against code points in the decoded fixture, rather than visual glyph count or encoded byte count."
+  },
+  {
+    "id": "table-list-member-length",
+    "title": "Apply a length facet to each member of a list-valued cell",
+    "department": "data",
+    "sop": "SOP-OPS-02",
+    "brief": {
+      "inputs": "List separator, string datatype, maxLength and lexical cells.",
+      "deliverable": "Exact row/member positions of length violations.",
+      "blocked_if": "separator, datatype or per-member length bound is unverified."
+    },
+    "stages": [
+      {
+        "id": "scope",
+        "role": "data-steward",
+        "depends_on": [],
+        "instruction": "Confirm the fictional schema declares a separator and a string maxLength for element values.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ]
+      },
+      {
+        "id": "calculate",
+        "role": "data-platform-engineer",
+        "depends_on": [
+          "scope"
+        ],
+        "instruction": "Split each cell on the separator, count the code points of each token, and report one-based (row,member) positions for tokens longer than maxLength.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "personal-data",
+          "credentials"
+        ]
+      },
+      {
+        "id": "review",
+        "role": "qa-eval-engineer",
+        "depends_on": [
+          "calculate"
+        ],
+        "instruction": "Recreate both token lists independently and correct the validation report. Any source corrections need review.",
+        "timeout_seconds": 600,
+        "approval_gates": [
+          "production-change",
+          "personal-data"
+        ]
+      }
+    ],
+    "completion_nodes": [
+      "review"
+    ],
+    "case": "A toy taxonomy code column permits maxLength=3 per member, separator '|', and has rows 'AX|B' and 'CAT|LONG'. A report flags whole row 1 due to combined length and misses the long token in row 2.",
+    "references": [
+      "https://www.w3.org/TR/tabular-data-model/#length-constraints"
+    ],
+    "nearest_id": "ai-sheet-range-alignment",
+    "delta": "The existing exercise aligns paired worksheet ranges. This one changes the unit at which datatype validation happens: a declared list cell's members are individually checked rather than measuring the entire serialized string."
+  }
+]

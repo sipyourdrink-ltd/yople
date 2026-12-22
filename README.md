@@ -7,7 +7,7 @@ Use the hosted procedures for a supervised walk-through and the catalog exercise
 
 **Your people. Human or otherwise.**
 
-An open library of **1405 workflows, 64 roles, 25 operating procedures and 1417 scenarios** across **32 departments**. Pick a task, see who owns each step, check what should stop the work and try a fictional case before giving it to a team. Use one file, keep a complete offline copy or connect an AI client.
+An open library of **1478 workflows, 64 roles, 25 operating procedures and 1490 scenarios** across **32 departments**. Pick a task, see who owns each step, check what should stop the work and try a fictional case before giving it to a team. Use one file, keep a complete offline copy or connect an AI client.
 
 [Browse Yople](https://yople.org/) · [Documentation](https://docs.yople.org/) · [Public API](https://api.yople.org/) · [Download ZIP](https://yople.org/yople.zip) · [API & MCP](https://yople.org/agents) · [Source and credits](ATTRIBUTION.md)
 
@@ -40,6 +40,8 @@ The [Atlas collection](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/
 The [small-team exercises](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/teamwork.md) cover 37 decisions with 111 fictional examples. Try a [shelf order check](https://yople.org/workflows/shelf-order-breaks), a [Jira dependency loop](https://yople.org/workflows/jira-ticket-blocker-cycle), a [source independence check](https://yople.org/workflows/syndicated-source-count) or [section sign-off](https://yople.org/workflows/section-review-expiry). Each ends with a human handoff.
 
 The [fieldwork collection](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/fieldwork.md) pairs each case with a corrected example and a reason to stop. Try a [photo crop](https://yople.org/workflows/reversible-photo-edit), a [storybook castle](https://yople.org/workflows/castle-concept-brief) or [Jira queue routing](https://yople.org/workflows/jira-intake-dry-run). Each works with fictional records offline.
+
+The [verification exercises](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/verification.md) cover 73 decisions in data export equivalence, exact tested distributions, offline replay, map representation, archive integrity, civil-time interpretation, aggregate measurement and tabular metadata. Each has fictional inputs, a corrected control and a stopping case. Try [counting repeated export rows](https://yople.org/workflows/export-row-multiplicity).
 
 ## Explore the API visually
 
@@ -77,6 +79,7 @@ python -B check_examples.py answers/controls.json
 python -B check_practice.py
 python -B check_fieldwork.py
 python -B check_teamwork.py
+python -B check_verification.py
 ```
 
 The browser editor supports compatible chains. Use `python -B compose.py custom-enterprise.json` to validate a downloaded plan. The offline composer also accepts branching handoffs with a single final result. The readiness checker accepts packaged graphs only. Its optional second argument is a local JSON file with arrays `available` (supplied external input labels), `completed` (accepted draft IDs) and `blocked` (stopped IDs). It lists work without executing anything. It rejects completion of human reviews. Keep all progress private.

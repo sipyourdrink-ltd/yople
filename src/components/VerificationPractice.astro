@@ -1,0 +1,151 @@
+---
+import {readFileSync} from "node:fs";
+import {createHash} from "node:crypto";
+
+const {id} = Astro.props;
+const packet = JSON.parse(readFileSync(`dist/verification/${id}.json`, "utf8"));
+if (packet.workflow !== id) throw new Error("Unexpected verification exercise");
+// Vary the order by task while keeping each worksheet reproducible.
+const variants = ["case", "control", "hold"].map(key => ({
+  key, raw: packet.examples[key],
+  order: createHash("sha256").update(id + "/" + key).digest("hex")
+})).sort((a, b) => a.order < b.order ? -1 : a.order > b.order ? 1 : 0);
+const fields = [...new Set(variants.flatMap(item => Object.keys(item.raw)))];
+const letters = ["A", "B", "C"];
+const render = (value: unknown) => value === undefined ? "Absent" : JSON.stringify(value);
+---
+
+<section class="comparison" id="compare" data-exercise={id} aria-labelledby="compare-heading">
+  <p class="eyebrow">Verification practice</p>
+  <h2 id="compare-heading">What changes your decision?</h2>
+  <p>Read across the three fictional records. Shading marks fields that vary.
+    Choose a match when the evidence checks out, review a discrepancy, or hold
+    when the evidence cannot settle the question.</p>
+  <div class="grid">
+    {fields.map(field => {
+      const values = variants.map(item => render(item.raw[field]));
+      return <div class:list={["field", {changed: new Set(values).size > 1}]}>
+        <h3>{field.replaceAll("_", " ")}</h3>
+        <div class="values">
+          {values.map((text, i) => <div><b>{letters[i]}</b><code>{text}</code></div>)}
+        </div>
+      </div>;
+    })}
+  </div>
+  <div class="controls" hidden>
+    <div class="picks">
+      {variants.map(({key}, i) => <label>Record {letters[i]}
+        <select data-variant={key} autocomplete="off">
+          <option value="">Choose…</option>
+          <option value="match">Match</option>
+          <option value="review">Review</option>
+          <option value="hold">Hold</option>
+        </select>
+      </label>)}
+    </div>
+    <div class="toolbar">
+      <button type="button" class="grade">Check decisions</button>
+      <button type="button" class="clear">Try again</button>
+    </div>
+    <p class="note">Checking loads a public answer file. Your choices stay on this page.</p>
+    <p role="status" aria-live="polite"></p>
+    <ol aria-label="Expected decisions" hidden></ol>
+  </div>
+  <noscript>Compare the fields on paper. Use the offline checker below to review your decisions.</noscript>
+</section>
+
+<script>
+  const labels = new Map([["match", "Match"], ["review", "Review"], ["hold", "Hold"]]);
+  for (const panel of document.querySelectorAll<HTMLElement>("[data-exercise]")) {
+    const picks = [...panel.querySelectorAll<HTMLSelectElement>("select[data-variant]")];
+    const results = panel.querySelector("ol")!;
+    const status = panel.querySelector<HTMLElement>('[role="status"]')!;
+    const button = panel.querySelector<HTMLButtonElement>(".grade")!;
+    let current = 0;
+    function clear() {
+      current++;
+      button.disabled = false;
+      results.replaceChildren();
+      results.hidden = true;
+      status.textContent = "";
+    }
+    picks.forEach(pick => pick.addEventListener("change", clear));
+    panel.querySelector(".clear")!.addEventListener("click", () => {
+      clear();
+      picks.forEach(p => p.value = "");
+      picks[0].focus();
+    });
+    button.addEventListener("click", async () => {
+      clear();
+      const missing = picks.find(p => !p.value);
+      if (missing) {
+        status.textContent = "Choose a decision for all three records.";
+        missing.focus();
+        return;
+      }
+      const attempt = current;
+      button.disabled = true;
+      status.textContent = "Checking the three records…";
+      try {
+        const response = await fetch("/answers/verification.json", {credentials: "omit"});
+        if (!response.ok) throw new Error();
+        const key = (await response.json())[panel.dataset.exercise!];
+        if (attempt !== current) return;
+        let correct = 0;
+        const rows = picks.map((pick, i) => {
+          const {status: expected, ...evidence} = key[pick.dataset.variant!];
+          if (!labels.has(expected)) throw new Error();
+          const item = document.createElement("li");
+          const matches = expected === pick.value;
+          if (matches) correct++;
+          item.textContent = "Record " + "ABC"[i] + " · " + labels.get(expected) +
+            (matches ? " · Agreed" : " · Recheck this record");
+          if (Object.keys(evidence).length) {
+            const detail = document.createElement("code");
+            detail.textContent = JSON.stringify(evidence);
+            item.append(detail);
+          }
+          return item;
+        });
+        results.replaceChildren(...rows);
+        results.hidden = false;
+        status.textContent = correct + " of 3 agree with the key. " +
+          "Use the case explanation above to review the evidence.";
+      } catch {
+        if (attempt === current) status.textContent = "Answer file unavailable. Retry or use the offline checker.";
+      } finally {
+        if (attempt === current) button.disabled = false;
+      }
+    });
+    panel.querySelector<HTMLElement>(".controls")!.hidden = false;
+  }
+</script>
+
+<style>
+  .comparison { margin-block:2.25rem; scroll-margin-top:2rem; overflow-wrap:anywhere }
+  h2 { font-size:clamp(1.7rem,3.4vw,2.05rem); margin:.4rem 0 .85rem }
+  h3 { margin:0 0 .35rem; font:620 .92rem/1.5 var(--sans); letter-spacing:0 }
+  .grid { margin:1rem 0; border-block:1px solid var(--line) }
+  .field { padding:.75rem 1rem }
+  .field + .field { border-top:1px solid var(--line) }
+  .changed { background:var(--wash); box-shadow:inset 3px 0 var(--accent) }
+  .values, .picks { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.9rem }
+  .values > div { display:flex; align-items:baseline; gap:.6rem; min-width:0 }
+  b { font-size:.8rem; color:var(--accent) }
+  code, ol :global(code) { font: .85rem/1.55 ui-monospace,monospace; display:block; min-width:0; white-space:pre-wrap; overflow-wrap:anywhere }
+  label { font:600 .92rem/1.45 var(--sans) }
+  select, button { min-height:44px; border:1px solid var(--field-border); border-radius:5px; background:var(--paper); padding:.55rem .8rem }
+  select { width:100%; display:block; margin-top:.35rem; font:400 1rem var(--sans) }
+  .toolbar { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:1.15rem }
+  .grade { background:var(--ink); color:white; border-color:var(--ink) }
+  .grade:disabled { opacity:.75; cursor:wait }
+  .note { font-size:.87rem; color:var(--muted); margin:.8rem 0 }
+  [role="status"] { font-weight:550 }
+  ol { list-style:none; padding:0 }
+  ol :global(li) { border-top:1px solid var(--line); padding:.6rem 0 }
+  @media(max-width:600px) {
+    .values,.picks { grid-template-columns:minmax(0,1fr); gap:.5rem }
+    label { display:grid; grid-template-columns:6rem minmax(0,1fr); align-items:center }
+    select { margin:0 }
+  }
+</style>
