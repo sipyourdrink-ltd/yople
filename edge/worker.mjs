@@ -96,11 +96,12 @@ async function boundedBody(message, max) {
 }
 
 // URLs are determined by catalog metadata, never by request URLs or free text.
-async function asset(base, path, max) {
+async function asset(base, path, max, optional = false) {
   const url = new URL(path, base);
   if (url.protocol !== "https:" || url.username || url.password) throw Error("Bad source");
   // This Workers compatibility date supports manual redirects. Reject any 3xx below.
   const response = await fetch(url.href, { redirect: "manual", signal: AbortSignal.timeout(6000), cf: { cacheTtlByStatus: { "200": 120, "400-599": -1 } } });
+  if (optional && response.status === 404) return null;
   if (!response.ok) throw Error("Unavailable");
   return boundedBody(response, max);
 }
@@ -155,9 +156,75 @@ function catalogLimit(path) {
   if (path === "summaries/catalog.search.json") return 1572864;
   return path === "index.json" ? 1048576 : 524288;
 }
+// The only paths sent to Pages are fixed names and checked content digests.
+// A pre-partition Pages deployment may still answer 404 for the manifest.
+const partDigest = value => typeof value === "string" && /^[a-f0-9]{64}$/.test(value);
+const inRange = (value, max) => Number.isSafeInteger(value) && value > 0 && value <= max;
+
+async function selectParts(manifest, sections, target) {
+  if (manifest?.version !== 1 || !partDigest(manifest.snapshot)) throw Error("Invalid snapshot");
+  const jobs = [];
+  let total = 0;
+  for (const section of ["records", "workflows"]) {
+    const table = manifest[section];
+    if (!Array.isArray(table?.parts) || !inRange(table.parts.length, 32)) throw Error("Bad part count");
+    let start = 0;
+    for (const part of table.parts) {
+      if (++total > 32 || !partDigest(part.sha256) || !inRange(part.bytes, 262144) ||
+          !inRange(part.count, part.bytes) || part.start !== start ||
+          !validID(part.lo) || !validID(part.hi) || part.lo > part.hi) throw Error("Bad part");
+      start += part.count;
+      if (sections.includes(section) && (!target || (part.lo <= target && target <= part.hi)))
+        jobs.push({section, part});
+    }
+    if (start !== table.count) throw Error("Incomplete catalog");
+  }
+  const {version, snapshot, records, workflows} = manifest;
+  const directory = encode.encode(JSON.stringify({version, snapshot, records, workflows}));
+  const sum = await crypto.subtle.digest("SHA-256", directory);
+  const digest = Array.from(new Uint8Array(sum), b => b.toString(16).padStart(2, "0")).join("");
+  if (digest !== manifest.directory_sha256) throw Error("Incomplete directory");
+  return jobs;
+}
+
+async function readCatalog(base, name, args) {
+  if (SNAPSHOT) return SNAPSHOT;
+  const raw = await asset(base, "summaries/parts.json", 16384, true);
+  const search = name === "search_library" || name === "search_workflows";
+  if (raw === null) {
+    const path = search ? "summaries/catalog.search.json" : name === "get_workflow" ? "index.json" : "library.json";
+    return JSON.parse(decode.decode(await asset(base, path, catalogLimit(path))));
+  }
+  const manifest = JSON.parse(decode.decode(raw));
+  const sections = name === "search_library" ? ["records", "workflows"] :
+    [name === "search_workflows" || name === "get_workflow" ? "workflows" : "records"];
+  const jobs = await selectParts(manifest, sections, search ? null : args.id.toLowerCase());
+  const result = {snapshot:manifest.snapshot, records:[], workflows:[]};
+  const ids = new Set();
+  for (let start = 0; start < jobs.length; start += 4) {
+    const batch = await Promise.all(jobs.slice(start, start + 4).map(async ({section, part}) => {
+      const bytes = await asset(base, "summaries/parts/" + part.sha256 + ".json", part.bytes);
+      const hash = await crypto.subtle.digest("SHA-256", bytes);
+      if (bytes.length !== part.bytes || Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2,"0")).join("") !== part.sha256)
+        throw Error("Changed catalog part");
+      const page = JSON.parse(decode.decode(bytes));
+      if (page.snapshot !== manifest.snapshot || page.section !== section || page.start !== part.start ||
+          !Array.isArray(page.rows) || page.rows.length !== part.count) throw Error("Mixed catalog");
+      for (const row of page.rows) {
+        const key = row.id.toLowerCase();
+        const token = section + "/" + row.kind + "/" + key;
+        if (!validID(key) || key < part.lo || key > part.hi || ids.has(token)) throw Error("Invalid catalog ID");
+        ids.add(token);
+      }
+      return page;
+    }));
+    for (const page of batch) for (const row of page.rows) result[page.section].push(row);
+  }
+  return result;
+}
+
 async function libraryRequest(base, name, args) {
-  const path = name === "search_library" ? "summaries/catalog.search.json" : "library.json";
-  const {records, snapshot, workflows} = SNAPSHOT ?? JSON.parse(decode.decode(await asset(base, path, catalogLimit(path))));
+  const {records, snapshot, workflows} = await readCatalog(base, name, args);
   if (name === "search_library") {
     const lookup = frozenLibrary || createSearch(records, validate(workflows));
     const {rows, fallback} = lookup(args.query ?? "", row => !args.kind || row.kind === args.kind);
@@ -196,8 +263,7 @@ function validArguments(tool, args) {
 
 async function invoke(base, name, args) {
   if (["search_library", "get_record", "export_record"].includes(name)) return libraryRequest(base, name, args);
-  const path = name === "search_workflows" ? "summaries/catalog.search.json" : "index.json";
-  const payload = SNAPSHOT ?? JSON.parse(decode.decode(await asset(base, path, catalogLimit(path))));
+  const payload = await readCatalog(base, name, args);
   const rows = SNAPSHOT ? payload.workflows : validate(payload.workflows);
   if (name === "search_workflows") {
     const matches = (frozen || workflowSearch(rows))(args.query, args.limit);

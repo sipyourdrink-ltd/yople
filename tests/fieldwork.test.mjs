@@ -37,7 +37,7 @@ test("Fieldwork search returns catalog records only. Evidence stays in the detai
   t.mock.method(globalThis, "fetch", async url => {
     assert(url.startsWith(origin));
     const path = url.slice(origin.length);
-    assert(["summaries/catalog.search.json", "library.json", ...Array.from(byId.values(), r => r.path)].includes(path));
+    assert(/^summaries\/parts(?:\/[a-f0-9]{64})?\.json$/.test(path) || Array.from(byId.values(), r => r.path).includes(path));
     return new Response(readFileSync("dist/" + path), {headers: {"Content-Type": "application/json"}});
   });
   const search = read("dist/summaries/catalog.search.json");
@@ -76,9 +76,10 @@ test("Fieldwork search returns catalog records only. Evidence stays in the detai
 });
 
 test("Agent exercise keywords reach REST and both MCP tools while topics remain departments", async t => {
-  const path = "summaries/catalog.search.json";
   t.mock.method(globalThis, "fetch", async url => {
+    const path = new URL(url).pathname.slice("/yople/".length);
     assert.equal(url, "https://sipyourdrink-ltd.github.io/yople/" + path);
+    assert.match(path, /^summaries\/parts(?:\/[a-f0-9]{64})?\.json$/);
     return new Response(readFileSync("dist/" + path));
   });
   for (const [id, terms] of [

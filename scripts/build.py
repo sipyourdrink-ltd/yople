@@ -117,7 +117,7 @@ def build(out):
         src = ROOT / folder
         if any(p.is_symlink() for p in src.rglob("*")):
             raise ValueError(f"Link in {folder}")
-        shutil.copytree(src, out, dirs_exist_ok=True, ignore=shutil.ignore_patterns("pilot.json", "practice.json", "fieldwork.json", "teamwork.json", "atlas.json", "community.json", "governance.json", "applied.json", "fieldguide.json", "studio.json", "workshop.json", "longform.json", "newsroom.json", "academic.json", "verification.json"))
+        shutil.copytree(src, out, dirs_exist_ok=True, ignore=shutil.ignore_patterns("pilot.json", "practice.json", "fieldwork.json", "teamwork.json", "atlas.json", "community.json", "governance.json", "applied.json", "fieldguide.json", "studio.json", "workshop.json", "longform.json", "newsroom.json", "academic.json", "verification.json", "inspection.json"))
     pilots = library.read(ROOT / "data/pilot.json")
     library.extend(out, pilots)
     examples = json.loads((ROOT / "docs/pilot.md").read_text(encoding="utf8").split("```json\n")[1].split("```")[0])
@@ -141,6 +141,13 @@ def build(out):
         (out / group).mkdir()
         shutil.copyfile(ROOT / group / "stdio.json", out / group / "stdio.json")
     add_practice(out, "verification")
+    inspection = library.read(ROOT / "data/inspection.json")
+    answers = library.read(ROOT / "inspection/keys.json")
+    library.require(answers.keys() == {row["id"] for row in inspection}, "Incomplete inspection keys")
+    library.require(all("answer" not in row for row in inspection), "Keep exercise answers separate")
+    library.extend(out, [dict(row, answer=answers[row["id"]]) for row in inspection], collection="inspection")
+    (out / "inspection").mkdir()
+    shutil.copyfile(ROOT / "inspection/stdio.json", out / "inspection/stdio.json")
     organizations.build(out)
     library.publish_library(out)
     portable.build(out)

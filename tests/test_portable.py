@@ -10,7 +10,7 @@ from zipfile import ZipFile
 
 import yaml
 
-from portable_record import envelope, parse_json, parse_markdown, serialize, validate
+from portable_record import read_export_index, envelope, parse_json, parse_markdown, serialize, validate
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
@@ -23,7 +23,8 @@ class PortableTests(unittest.TestCase):
         cls.context = parse_json((DIST / "exports/v1/context.json").read_bytes())
 
     def test_all_records_round_trip_and_archive(self):
-        exports = parse_json((DIST / "exports/v1/index.json").read_bytes())
+        exports = read_export_index(DIST, self.library["snapshot"])
+        self.assertEqual(exports, json.loads((DIST / "exports/v1/index.json").read_bytes()))
         self.assertEqual(exports["snapshot"], self.library["snapshot"])
         self.assertEqual([(r["kind"], r["id"]) for r in exports["records"]],
                          [(r["kind"], r["id"]) for r in self.library["records"]])

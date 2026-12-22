@@ -164,7 +164,8 @@ async function bundle(read) {
   const refs = records.map(r => r.kind === "workflow" ? positions.get(r.id) : r);
   const encoded = pack(JSON.stringify({ entries, digests, records:refs, snapshot, assets, context }));
   const source = mirror(encoded);
-  assert(Buffer.byteLength(source) < 1200000, "Review bundle size");
+  assert(Buffer.byteLength(source) < 2 ** 21, "Review mirror source size");
+  assert(gzipSync(source).length < 1200000, "Review compressed mirror size");
   const restored = restoreSnapshot(JSON.parse(await unpack(encoded)));
   assert.equal(JSON.stringify(restored), json, "Frozen snapshot must round-trip byte for byte");
   return { source, workflows, records };
@@ -214,6 +215,7 @@ globalThis.fetch = async (url, init) => {
   if (path === redirectPath) return new Response(files[path], {
     status: 302, headers: { Location: "https://example.org/redirected" }
   });
+  if (path === "summaries/parts.json" && !files[path]) return new Response(null,{status:404});
   return new Response(files[path]);
 };
 
@@ -262,10 +264,10 @@ assert.deepEqual(await search(worker, "xqxz"), []);
 assert.equal((await search(worker, "новости"))[0].id, id);
 assert.equal((await get(worker, "unknown")).result.isError, true);
 assert.equal((await get(worker, id, modern)).result.structuredContent.id, id);
-assert.equal(calls.length, 5);
+assert.equal(calls.length, 9);
 assert(!calls.some(url => url.includes("xqxz") || url.includes("unknown")));
 // Reject a redirect even with a valid JSON body and never follow its Location.
-for (const [path, expectedCalls] of [["index.json", 1], [row.path, 2]]) {
+for (const [path, expectedCalls] of [["summaries/parts.json",1], ["index.json", 2], [row.path, 3]]) {
   redirectPath = path;
   calls.length = 0;
   assert.equal((await get(worker, id)).result.isError, true);
@@ -305,6 +307,12 @@ assert.equal(calls.length, 0);
 if (dir) {
   for (const path of ["library.json", "summaries/catalog.search.json", "graphs/harvest-network.json", "exports/v1/context.json"])
     files[path] = readFileSync(join(dir, path), "utf8");
+  const manifest = JSON.parse(readFileSync(join(dir,"summaries/parts.json")));
+  files["summaries/parts.json"] = JSON.stringify(manifest);
+  for (const part of [...manifest.records.parts, ...manifest.workflows.parts]) {
+    const path = "summaries/parts/"+part.sha256+".json";
+    files[path] = readFileSync(join(dir,path),"utf8");
+  }
   const hit = await call(worker, "search_library", { query: "harvest", kind: "graph" });
   assert.equal(hit.result.structuredContent.rows[0].kind, "graph");
   for (const [query, kind] of [["virtual companies","company"], ["graphs","graph"], ["non-profit","company"]]) {
