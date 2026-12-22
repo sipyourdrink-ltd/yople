@@ -2,7 +2,7 @@
 
 ## Scope
 
-The upstream catalog is a pinned export. The local extensions in data/pilot.json, data/practice.json, practice/, data/fieldwork.json, fieldwork/, data/teamwork.json, teamwork/, data/atlas.json, atlas/, data/community.json, community/, data/verification.json, verification/, data/inspection.json, inspection/ and data/organizations.json are maintained separately. Preserve them during upstream refreshes. Review the data revision and converter in [the attribution file](../ATTRIBUTION.md) before updating. Replace the complete upstream snapshot together, preserve the original notices, check IDs and update counts, pilots and tests if the layout changes. Do not publish real user inputs, notes from reviews or local configuration.
+The upstream catalog is a pinned export. The local extensions in data/pilot.json, data/practice.json, practice/, data/fieldwork.json, fieldwork/, data/teamwork.json, teamwork/, data/atlas.json, atlas/, data/community.json, community/, data/verification.json, verification/, data/inspection.json, data/methods.json, inspection/ and data/organizations.json are maintained separately. Preserve them during upstream refreshes. Review the data revision and converter in [the attribution file](../ATTRIBUTION.md) before updating. Replace the complete upstream snapshot together, preserve the original notices, check IDs and update counts, pilots and tests if the layout changes. Do not publish real user inputs, notes from reviews or local configuration.
 
 ## Release path
 
@@ -51,5 +51,5 @@ bindings, verify the previous catalog, then ship the matching Pages and API
 snapshot. Confirm the digest-addressed files and all five MCP tools. When
 rolling back to a pre-partition deployment, restore the smaller catalog
 before reverting the origin Worker. The optional single-file frozen mirror
-uses no origin requests. Check both its compressed size (under 1,200,000
+uses no origin requests. Check both its compressed size (under 1,800,000
 bytes) and raw module size (under 2 MiB).

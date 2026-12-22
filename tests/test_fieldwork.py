@@ -84,7 +84,21 @@ class FieldworkTests(unittest.TestCase):
             for file in files | {"Yople/answers/fieldwork.json", "Yople/check_fieldwork.py"}:
                 self.assertEqual(z.read(file), (DIST / file.removeprefix("Yople/")).read_bytes())
             self.assertNotIn("Yople/fieldwork.json", z.namelist())
-            self.assertFalse(any("quarantine" in n or "benchmark" in n for n in z.namelist()))
+            # The statistical term occurs in two public workflow IDs.
+            # Permit only those cards and their standard generated formats.
+            public = {
+                f"Yople/{folder}/{key}.{extension}"
+                for key in ("aggregate-benchmarking-constraint-and-movement",
+                            "aggregate-nonresponse-bias-benchmark")
+                for folder, extensions in (
+                    ("answers", ("json",)),
+                    ("exports/howto-v1", ("jsonld", "report.json")),
+                    ("exports/v1/workflows", ("json", "md", "yaml")),
+                    ("workflows", ("html", "json", "md")),
+                ) for extension in extensions
+            }
+            self.assertEqual(public, {n for n in z.namelist()
+                                      if "quarantine" in n.lower() or "benchmark" in n.lower()})
 
     def run_fixture(self, inputs, expected=None, success=True):
         with tempfile.TemporaryDirectory() as temp:

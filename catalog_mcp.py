@@ -274,6 +274,9 @@ for term in _terms("bilingual multilingual"):
     RELATED[term] = frozenset(_terms("language languages"))
 RELATED["neural interface"] = frozenset({"bci"})
 RELATED["timed out"] = frozenset({"timeout"})
+RELATED["legal hold"] = frozenset(_terms("preservation disposal custodian"))
+RELATED["interview excerpts"] = frozenset(_terms("oral history transcript"))
+RELATED["manual correction"] = frozenset(_terms("revision revised documentation"))
 NOISE = _terms("any would actually each")
 
 # Only deliberately reviewed meaningful fragments of historical Han titles.
@@ -308,6 +311,12 @@ def search_workflows(query: str, limit: int = 3) -> dict[str, Any]:
         related.update(RELATED.get("timed out", frozenset()) - terms)
     if re.search(r"\bneural[ -]+interfaces?\b", query, re.IGNORECASE):
         related.update(RELATED.get("neural interface", frozenset()) - terms)
+    if re.search(r"\b(?:litigation|legal)[ -]+holds?\b", query, re.IGNORECASE):
+        related.update(RELATED.get("legal hold", frozenset()) - terms)
+    if {"manual", "manuals", "documentation"} & terms and {"correction", "corrections", "corrected"} & terms:
+        related.update(RELATED.get("manual correction", frozenset()) - terms)
+    if {"interview", "interviews"} & terms and {"excerpts", "excerpt", "embargo"} & terms:
+        related.update(RELATED.get("interview excerpts", frozenset()) - terms)
     return _rank(query, limit, terms, related)
 
 

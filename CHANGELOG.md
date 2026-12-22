@@ -1,5 +1,10 @@
 # What’s new in Yople
 
+## v1.10.0 · 22 December 2026
+
+- **Practise 721 new decisions.** [Distinguish sea ice area from extent](https://yople.org/workflows/ocean-ice-extent-area), [check a glTF transform](https://yople.org/workflows/gltf-world-transform-order) or [derive uncertainty for paired measurements](https://yople.org/workflows/stat-paired-difference-se). Write your result, proposed correction and reason to pause before opening the separate key. The library now contains 2,516 workflows.
+- **Find a procedure in the larger catalog.** Local MCP search now recognizes preservation terminology, manual revisions and interview excerpts. The hosted catalog, API and offline archive use the same identifiers.
+
 ## v1.9.0 · 22 December 2026
 
 - **Try 317 new manual reviews.** [Review a journal citation](https://yople.org/workflows/journal-electronic-locator), [verify an image profile](https://yople.org/workflows/png-embedded-profile-conformance) or [check a map legend](https://yople.org/workflows/science-map-scale-visibility). Each worked example has a separate review key, correction and reason to pause. The library now contains 1,795 workflows.
