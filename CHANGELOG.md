@@ -1,9 +1,5 @@
 # What’s new in Yople
 
-## Unreleased
-
-- [Academic Paper Lab](https://yople.org/graphs/academic-paper-lab) connects study design, evidence audit and manuscript review. Try 15 fictional decisions, walk through their procedures and [check a paired comparison](https://yople.org/automations#evidence-rerun). A missing pair holds the estimate. All three teams stop for human review.
-
 ## v1.7.0 · 18 December 2026
 
 - **Follow a job from intake to handoff.** [Browse 393 procedures](https://yople.org/procedures) with an expected result, exceptions and a human decision. Try [receiving a delivery](https://yople.org/procedures#receive) against a purchase order. These are guides for supervised use. Field validation is pending.
