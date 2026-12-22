@@ -147,24 +147,9 @@ This edition combines a pinned Bernstein org-kit snapshot with original Yople pi
 ## Projects we recommend
 
 <p>
-  <a href="https://trace.agentrust-io.com/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="static/assets/brand/recommendations/yople-recommends-trace-dark.svg?v=editorial-2">
-      <img alt="Yople recommends TRACE" src="static/assets/brand/recommendations/yople-recommends-trace-light.svg?v=editorial-2" height="20">
-    </picture>
-  </a>
-  <a href="https://agentrust-io.com/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="static/assets/brand/recommendations/yople-recommends-agentrust-dark.svg?v=editorial-2">
-      <img alt="Yople recommends AgenTrust" src="static/assets/brand/recommendations/yople-recommends-agentrust-light.svg?v=editorial-2" height="20">
-    </picture>
-  </a>
-  <a href="https://claude.com/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="static/assets/brand/recommendations/yople-recommends-claude-dark.svg?v=editorial-2">
-      <img alt="Yople recommends Claude" src="static/assets/brand/recommendations/yople-recommends-claude-light.svg?v=editorial-2" height="20">
-    </picture>
-  </a>
+  <a href="https://trace.agentrust-io.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="static/assets/brand/recommendations/yople-recommends-trace-dark.svg?v=editorial-2"><img alt="Yople recommends TRACE" src="static/assets/brand/recommendations/yople-recommends-trace-light.svg?v=editorial-2" height="20"></picture></a>
+  <a href="https://agentrust-io.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="static/assets/brand/recommendations/yople-recommends-agentrust-dark.svg?v=editorial-2"><img alt="Yople recommends AgenTrust" src="static/assets/brand/recommendations/yople-recommends-agentrust-light.svg?v=editorial-2" height="20"></picture></a>
+  <a href="https://claude.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="static/assets/brand/recommendations/yople-recommends-claude-dark.svg?v=editorial-2"><img alt="Yople recommends Claude" src="static/assets/brand/recommendations/yople-recommends-claude-light.svg?v=editorial-2" height="20"></picture></a>
 </p>
 
 ## License
