@@ -82,6 +82,8 @@ class ExtensionTests(unittest.TestCase):
         with ZipFile(DIST / "yople.zip") as z:
             self.assertNotIn("Yople/pilot.json", z.namelist())
             self.assertNotIn("Yople/practice.json", z.namelist())
+            self.assertNotIn("Yople/methods.json", z.namelist())
+            self.assertFalse((DIST / "methods.json").exists())
             for path in ("practice/inputs.json", "answers/practice.json", "check_practice.py",
                          "practice/README.md", "compose.py", "next_tasks.py", "check_examples.py", "library.json",
                          "graphs/harvest-network.json", "answers/controls.json", "yople-skill.zip"):
