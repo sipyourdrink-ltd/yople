@@ -8,6 +8,11 @@ These exercises use synthetic evidence. The checker does not install software, r
 
 ## Reporting aggregate values
 
+The offline checker rejects nonfinite numbers and decimal tokens whose value
+changes when read as binary64 and written back in its shortest decimal form.
+For example, `0.12500` is accepted. Both `1e-400` and `0.12500000000000001`
+stop the file check before an exercise can silently change their values.
+
 Aggregate exercises use exact fractions of the supplied decimal values until
 the final output. Report whole numbers as integers. For a non-integral result,
 compare the finite binary64 number shown in the answer, with no additional

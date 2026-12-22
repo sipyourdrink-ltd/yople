@@ -29,6 +29,17 @@ class VerificationCollection(unittest.TestCase):
         cls.transfer = read(GROUP / "transfer.json")
         cls.ids = {card["id"] for card in cls.cards}
 
+    def test_cli_does_not_silently_change_decimal_inputs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "numbers.json"
+            for token in ("1e-400", "0.12500000000000001", "1e-9999999999999999999999"):
+                with self.subTest(token=token):
+                    path.write_text('{"value":' + token + '}', encoding="utf8")
+                    with self.assertRaises(ValueError):
+                        read(path)
+            path.write_text('[0.12500, 1.00e-3, 8.333333333333334]', encoding="utf8")
+            self.assertEqual(read(path), [0.125, 0.001, 25/3])
+
     def test_admission_and_source_rosters(self):
         self.assertEqual(len(self.cards), len(self.ids))
         for register in (self.inputs, self.expected, self.keys, self.references, self.transfer):

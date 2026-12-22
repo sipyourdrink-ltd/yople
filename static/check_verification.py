@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from decimal import Decimal, InvalidOperation
 from math import isfinite
 from pathlib import Path
 
@@ -30,6 +31,13 @@ def finite_float(value):
     number = float(value)
     if not isfinite(number):
         reject_constant(value)
+    # The arithmetic checks read the shortest round-trip decimal spelling.
+    # Reject a token if converting it would change that decimal value.
+    try:
+        if Decimal(value) != Decimal(str(number)):
+            raise ValueError("JSON decimal loses precision")
+    except InvalidOperation:
+        raise ValueError("Unsupported JSON exponent") from None
     return number
 
 
