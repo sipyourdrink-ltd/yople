@@ -18,6 +18,14 @@ For a reader-facing change, add a short entry to [the changelog](../CHANGELOG.md
 
 The hosted footer displays the package version and the first eight characters of the GitHub Actions commit. Both links use the full commit. See [stable releases](releases.md) for packaging and publication. The catalog snapshot and protocol versions have separate lifecycles. To reproduce a Pages build from the exact source revision outside Actions, set `GITHUB_REPOSITORY=sipyourdrink-ltd/yople` and `GITHUB_SHA` to that commit’s full lowercase SHA for both build and test. Without this metadata, local builds omit the row. Check both links on the live homepage after publication.
 
+## Live check
+
+After each publication CI runs `python3 -B -m scripts.check_live`. It requests the named pages, the main downloads, the manual, hosted MCP and the API. It compares them with the build that was just published and waits up to 15 minutes for caches. A failed line gives the address and the reason.
+
+The API module is deployed separately. The check fails until the API has the same catalog as the site. Deploy the matching module, then rerun the failed job. A stable release needs a successful run.
+
+Run the same command by hand at any time. To check a local build, start `npm run preview` and add `--site http://127.0.0.1:4321`. This leaves out the manual and the API.
+
 ## Acceptance and recovery
 
 - Check the origin and apex separately. Verify HTTPS, the www redirect, the root, the directory, a workflow HTML page, its raw JSON digest, the sitemap, robots, agent guides and legal links. Request the API catalog with its linkset media type. Compare the ZIP to SHA256SUMS and check the extracted archive from its own directory.
