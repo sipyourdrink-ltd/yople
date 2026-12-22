@@ -8,25 +8,24 @@ const labels = {
 };
 const label = labels[lang] ?? labels.en;
 const recommendations = [
-  {id: "trace", name: "TRACE", href: "https://trace.agentrust-io.com/", width: 204},
-  {id: "agentrust", name: "AgenTrust", href: "https://agentrust-io.com/", width: 223},
-  {id: "claude", name: "Claude", href: "https://claude.com/", width: 204},
+  {name: "TRACE", href: "https://trace.agentrust-io.com/"},
+  {name: "AgenTrust", href: "https://agentrust-io.com/"},
+  {name: "Claude", href: "https://claude.com/"},
 ];
 ---
 <nav class="recommendations" aria-label={label.heading}>
   <span class="recommendations-label">{label.heading}</span>
-  <div class="recommendation-badges">
-    {recommendations.map(({id, name, href, width}) => <a href={href}>
-      <img src={`/assets/brand/recommendations/yople-recommends-${id}-light.svg`}
-        alt={label.item(name)} width={width} height="20" style={`--badge-width:${width * 1.4}px`}
-        loading="lazy" decoding="async"/>
-    </a>)}
-  </div>
+  <span class="recommendation-links">
+    {recommendations.map(({name, href}, index) => <Fragment>
+      {index > 0 && <span aria-hidden="true">/</span>}
+      <a href={href} aria-label={label.item(name)}>{name}</a>
+    </Fragment>)}
+  </span>
 </nav>
 <style>
-  .recommendations{width:100%;border-top:1px solid var(--line);padding-top:1rem}
-  .recommendations-label{font-weight:600;color:var(--muted)}
-  .recommendation-badges{display:flex;align-items:center;flex-wrap:wrap;gap:0 .625rem;max-width:100%}
-  .recommendation-badges a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;border-radius:4px}
-  .recommendation-badges img{display:block;width:var(--badge-width);max-width:100%;height:auto}
+  nav.recommendations{display:inline-flex;align-items:center;flex-wrap:wrap;gap:0 12px;max-width:100%;font-size:12px;line-height:1.5}
+  .recommendations-label{font-weight:400;color:var(--muted);white-space:nowrap}
+  .recommendation-links{display:inline-flex;align-items:center;flex-wrap:nowrap;gap:4px;white-space:nowrap;color:var(--muted)}
+  .recommendation-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;font-size:12px;font-weight:500;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  .recommendation-links a:hover{color:var(--accent);text-decoration-thickness:2px}
 </style>
