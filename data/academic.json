@@ -423,7 +423,7 @@
     "sop": "SOP-AUDIT-01",
     "brief": {
       "inputs": "Reviewed protocol, supplied observation package, expected unit-condition keys, source versions, run manifest and access constraints.",
-      "deliverable": "Frozen observation manifest with original digests, run and unit identifiers, eligible rows, expected keys, exceptions and permitted-access notes.",
+      "deliverable": "Frozen observation manifest with original digests, run and unit identifiers, eligible rows, expected keys, exceptions and permitted-access notes. Identify collections that share a producer, original measurements, or processing lineage.",
       "blocked_if": "A required source identity, provenance chain or expected observation is missing without a documented disposition."
     },
     "stages": [
@@ -465,7 +465,7 @@
         "depends_on": [
           "compare"
         ],
-        "instruction": "Bind each eligible row to its original artifact and run identity. Record reviewer access and unavailable originals. Freeze the manifest and exception table for recomputation.",
+        "instruction": "Bind each eligible row to its original artifact and run identity. Record reviewer access and unavailable originals. Freeze the manifest and exception table for recomputation. Record who produced each original and which later reports or runs reuse it; keep a shared-source group even when reviewers or filenames differ.",
         "timeout_seconds": 900,
         "approval_gates": [
           "personal-data",
@@ -583,7 +583,7 @@
     "sop": "SOP-AUDIT-01",
     "brief": {
       "inputs": "Recomputation report, protocol, exception table, run conditions and affected claim candidates.",
-      "deliverable": "Evidence assessment with anomaly-to-result links, competing explanations, sensitivity, permitted wording and necessary follow-up evidence.",
+      "deliverable": "Evidence assessment with anomaly-to-result links, competing explanations, sensitivity, permitted wording and necessary follow-up evidence. Include a target-to-task coverage check, actual measured configuration, limits of null findings, and held or withdrawn result status.",
       "blocked_if": "An unresolved design or environment confound is concealed, or a compromised comparison is used as causal proof."
     },
     "stages": [
@@ -591,7 +591,7 @@
         "id": "trace",
         "role": "methods-lead",
         "depends_on": [],
-        "instruction": "Map each anomaly to the unit IDs, conditions, affected estimates and candidate conclusions. Inspect shared state, order effects, timing, leakage, exclusions and configuration changes.",
+        "instruction": "Map each anomaly to the unit IDs, conditions, affected estimates and candidate conclusions. Inspect shared state, order effects, timing, leakage, exclusions and configuration changes. Compare the intended target behavior with what the observed workload actually exercises, and bind the comparison to the measured revision and configuration rather than an assumed default.",
         "timeout_seconds": 900,
         "approval_gates": [
           "personal-data",
@@ -608,7 +608,7 @@
         "depends_on": [
           "trace"
         ],
-        "instruction": "Test rival explanations with recorded permitted comparisons or explicit sensitivity calculations. Separate incompatible observations. Identify where the data cannot distinguish the intended treatment from a nuisance condition.",
+        "instruction": "Test rival explanations with recorded permitted comparisons or explicit sensitivity calculations. Separate incompatible observations. Identify where the data cannot distinguish the intended treatment from a nuisance condition. Trace corroboration to underlying sources and producers before counting independent support. For an apparent null, inspect the sample size and uncertainty against the smallest meaningful effect; a wide interval can leave both benefit and harm plausible.",
         "timeout_seconds": 900,
         "approval_gates": [
           "personal-data",
@@ -625,7 +625,7 @@
         "depends_on": [
           "challenge"
         ],
-        "instruction": "List the retained descriptions, unsupported interpretations, remaining uncertainties and an observation that could distinguish the competing explanations. Hold causal or confirmatory wording when essential conditions fail.",
+        "instruction": "List the retained descriptions, unsupported interpretations, remaining uncertainties and an observation that could distinguish the competing explanations. Hold causal or confirmatory wording when essential conditions fail. Distinguish a bounded finding from a result withdrawn or held pending evidence. Preserve blocked results in the exception record and exclude them from the accepted findings.",
         "timeout_seconds": 900,
         "approval_gates": [
           "personal-data",
@@ -640,7 +640,7 @@
     "completion_nodes": [
       "bound"
     ],
-    "case": "A fictional crop-image processing study compares two analysis pipelines on the same images. Pipeline A always runs first from a cold cache and pipeline B second using the shared warmed cache. B's mean processing time is lower. No independent cold-cache B run is retained. Which conclusion can be made?",
+    "case": "A fictional crop-image processing study compares two pipelines on the same images. Pipeline A always resizes images first from a cold cache and pipeline B resizes them second using the shared warmed cache. B's mean processing time is lower. No independent cold-cache B run is retained, and the workload contains no disease-detection task. A draft claims the new pipeline improves disease detection. Which conclusion can be made?",
     "nearest_id": "ai-fair-test-table",
     "delta": "The classroom exercise repairs a design with two changing factors. This workflow traces an observed confound through actual result rows and dependent claims, records sensitivity and specifies what evidence could resolve the competing explanation.",
     "search_topics": [
@@ -648,7 +648,9 @@
       "cache isolation",
       "sensitivity analysis",
       "rival explanation",
-      "causal wording"
+      "causal wording",
+      "workload validity",
+      "null result precision"
     ],
     "references": [
       "https://www.itl.nist.gov/div898/handbook/pri/section7/pri7.htm",
@@ -751,7 +753,7 @@
         "id": "split",
         "role": "study-editor",
         "depends_on": [],
-        "instruction": "Split candidate statements into independently testable clauses and assign claim IDs. Link evidence version, row or passage, comparator, formula and material qualification.",
+        "instruction": "Split candidate statements into independently testable clauses and assign claim IDs. Link evidence version, row or passage, comparator, formula and material qualification. Record which population, task, condition and comparison version each source actually covers.",
         "timeout_seconds": 900,
         "approval_gates": [
           "personal-data",
@@ -768,7 +770,7 @@
         "depends_on": [
           "split"
         ],
-        "instruction": "Label plans, observations, estimates, interpretations and conjectures. Record every occurrence, including title, abstract, tables, captions and metadata.",
+        "instruction": "Label plans, observations, estimates, interpretations and conjectures. Record every occurrence, including title, abstract, tables, captions and metadata. Mark any withdrawn or held result separately with its exclusion reason so it cannot enter the accepted findings or reappear as a highlight.",
         "timeout_seconds": 900,
         "approval_gates": [
           "personal-data",
@@ -785,7 +787,7 @@
         "depends_on": [
           "classify"
         ],
-        "instruction": "Read each underlying source and test whether it supports the clause at the proposed strength and scope. Narrow unsupported causal or novelty wording, and remove claims without adequate evidence.",
+        "instruction": "Read each underlying source and test whether it supports the clause at the proposed strength and scope. Narrow unsupported causal or novelty wording, and remove claims without adequate evidence. Test blanket wording against the least-supported subcase; restrict it to measured eligible cases. An imprecise estimate near zero supports uncertainty, rather than equivalence without the required precision and decision rule.",
         "timeout_seconds": 900,
         "approval_gates": [
           "personal-data",
@@ -800,7 +802,7 @@
     "completion_nodes": [
       "test"
     ],
-    "case": "A fictional transport paper reports mean delay of 10 minutes in recorded baseline journeys and 8 minutes in later pilot journeys. The accepted assessment flags different time-of-day distributions and permits the descriptive comparison only. The draft says the pilot reduced delay by 20% for all travellers. What may remain?",
+    "case": "A fictional transport paper reports mean delay of 10 minutes in recorded baseline journeys and 8 minutes in later pilot journeys. The accepted assessment flags different time-of-day distributions and permits the descriptive comparison only. The draft says the pilot reduced delay by 20% for all travellers. What may remain? The summary also highlights a withdrawn weekend estimate that has no verified source rows. May it remain as a result?",
     "nearest_id": "newsroom-claim-ledger",
     "delta": "The editorial ledger checks headline and copy claims against source passages. This workflow maps scientific claims to accepted estimate cells, methods, uncertainty and scope, and distinguishes inferred, proposed and observed statements.",
     "search_topics": [
@@ -865,7 +867,7 @@
         "depends_on": [
           "write"
         ],
-        "instruction": "Update title and abstract after the results. Regenerate affected figures, captions, bibliographic references, text mirror, compiled reading copy and metadata from the canonical source. Check all ledger occurrences.",
+        "instruction": "Update title and abstract after the results. Regenerate affected figures, captions, bibliographic references, text mirror, compiled reading copy and metadata from the canonical source. Check all ledger occurrences. After rebuilding, read the exported headline, abstract, figures and other dependent outputs and check both the claim strengths and the values against the accepted ledger; remove withdrawn results from highlights.",
         "timeout_seconds": 900,
         "approval_gates": [
           "personal-data",
@@ -882,7 +884,7 @@
         "depends_on": [
           "rebuild"
         ],
-        "instruction": "Freeze the manuscript and artifact manifest with source, supporting data access, dependency versions, build notes and cited materials. Record unavailable components and the candidate digest.",
+        "instruction": "Freeze the manuscript and artifact manifest with source, supporting data access, dependency versions, build notes and cited materials. Record unavailable components and the candidate digest. Include the reader entry point and each referenced file or stable access route; mark access conditions and intentionally unavailable materials so an unfamiliar reviewer can follow the intended path.",
         "timeout_seconds": 900,
         "approval_gates": [
           "personal-data",
@@ -919,8 +921,8 @@
     "department": "research",
     "sop": "SOP-REVIEW-01",
     "brief": {
-      "inputs": "Versioned paper draft bundle, permitted source references, claim ledger, review assignment and conflict declaration.",
-      "deliverable": "Independent text review with exact quotation and locations, issue severity, source evidence, implications, correction and retest.",
+      "inputs": "Versioned paper draft bundle, permitted source references, claim ledger, review assignment and conflict declaration. For an extended panel, also obtain a bounded round plan and distinct lens assignments from the editor and decision owner.",
+      "deliverable": "Independent text review with exact quotation and locations, issue severity, source evidence, implications, correction and retest. When the extended panel is used, include the four-pass evidence and disagreement records with reviewer and source lineage.",
       "blocked_if": "The reviewer contributed to the candidate, the reviewed text revision is unknown or a material claim issue is concealed."
     },
     "stages": [
@@ -928,7 +930,7 @@
         "id": "read",
         "role": "text-referee",
         "depends_on": [],
-        "instruction": "Read the exact candidate independently before reviewing author explanations or other referee reports. Identify plausible strong reader interpretations, including in the title and abstract.",
+        "instruction": "Read the exact candidate independently before reviewing author explanations or other referee reports. Identify plausible strong reader interpretations, including in the title and abstract. Ask the decision owner to commission the optional extended panel for consequential scope or evidence disputes, a material change in findings, or an expressly requested deeper challenge. Set its round limit and distinct lens assignments before review, following the Academic Paper Lab guide linked as the workflow source. A routine metadata-only edit with a verified narrow diff can use scoped independent review instead.",
         "timeout_seconds": 900,
         "approval_gates": [
           "personal-data",
@@ -945,7 +947,7 @@
         "depends_on": [
           "read"
         ],
-        "instruction": "Test each interpretation against the cited source, context, qualifications, population and units. Consolidate repeated defects into one issue with every affected location.",
+        "instruction": "Test each interpretation against the cited source, context, qualifications, population and units. Consolidate repeated defects into one issue with every affected location. Check whether claimed benefits cover only controlled subcases, the workload actually exercises the target behavior, sources share a producer, null estimates have sufficient precision, withdrawn results remain visible as findings, and measured settings match stated defaults. In the optional panel, first collect supporting and opposing evidence independently for each of the ten lenses, keeping both reports blind to each other until locked. In pass three attack the strongest argument on each side; in pass four record the likely cause of disagreement, evidence needed to decide, and a current qualified judgment for each lens.",
         "timeout_seconds": 900,
         "approval_gates": [
           "personal-data",
@@ -962,7 +964,7 @@
         "depends_on": [
           "check"
         ],
-        "instruction": "Record reviewer independence, candidate digest, quotation, source locator, severity, evidence consequence, smallest adequate change and retest. Route unverified implementation or numerical statements to independent artifact review.",
+        "instruction": "Record reviewer independence, candidate digest, quotation, source locator, severity, evidence consequence, smallest adequate change and retest. Route unverified implementation or numerical statements to independent artifact review. Keep unresolved dissent, common-source groups and missing lens evidence explicit; the number of matching verdicts supplies no independent evidence or authority to accept the candidate.",
         "timeout_seconds": 900,
         "approval_gates": [
           "personal-data",
@@ -977,7 +979,7 @@
     "completion_nodes": [
       "report"
     ],
-    "case": "A fictional classroom study's methods acknowledge unequal teaching time. The abstract says the new lesson caused a gain and its conclusion says the teacher's intervention produced the increase. Accepted results are descriptive. How should an independent referee report this?",
+    "case": "A fictional classroom study uses equal-time copying drills only. Its headline says the new lesson improves all writing skills. Two favorable reports reuse the same teacher's observations. A separate three-student composition exercise shows a small uncertain difference, with an interval wide enough to include important gain and loss; the abstract says the lesson has no effect on composition. The editor requests extended review. What should the referee raise, and what must the panel preserve?",
     "nearest_id": "newsroom-independent-review",
     "delta": "The newsroom reviewer checks exact factual copy and translation alignment. This referee tests scientific inference, qualification, citation support and implications independently of the manuscript producer and artifact review.",
     "search_topics": [
@@ -985,7 +987,9 @@
       "peer review",
       "citation audit",
       "scope",
-      "review findings"
+      "review findings",
+      "extended review panel",
+      "contrary evidence"
     ],
     "references": [
       "https://publicationethics.org/sites/default/files/cope-ethical-guidelines-peer-reviewers-v2_0.pdf",
@@ -1008,7 +1012,7 @@
         "id": "bind",
         "role": "reproduction-auditor",
         "depends_on": [],
-        "instruction": "Start with the precise reader-facing candidate and manifest in an isolated context without author caches. Confirm paper, code and data revisions, reviewer independence and permitted access.",
+        "instruction": "Start with the precise reader-facing candidate and manifest in an isolated context without author caches. Confirm paper, code and data revisions, reviewer independence and permitted access. Start at the entry point stated for a reader. Compare the actual rendered text, abstract and figures with the identified canonical source and manifest.",
         "timeout_seconds": 900,
         "approval_gates": [
           "personal-data",
@@ -1025,7 +1029,7 @@
         "depends_on": [
           "bind"
         ],
-        "instruction": "Resolve required artifact references, dependency pins, declared defaults and calculation steps. With supplied safe inputs and existing execution permission, recompute the reported comparison. Record commands, source keys and tolerances.",
+        "instruction": "Resolve required artifact references, dependency pins, declared defaults and calculation steps. With supplied safe inputs and existing execution permission, recompute the reported comparison. Record commands, source keys and tolerances. Follow each required reader path from the candidate rather than a producer's workspace. Distinguish documented or public defaults from the measured revision, settings and workload; verify the actual run record before attributing a result to a default. Group shared upstream observations and producers before asserting independent replication.",
         "timeout_seconds": 900,
         "approval_gates": [
           "personal-data",
@@ -1057,7 +1061,7 @@
     "completion_nodes": [
       "report"
     ],
-    "case": "A fictional auditor checks a release bundle claiming 18 correct results out of 20. The manuscript and analysis script are present, but the manifest's cited task-results table is absent. The repository contains an illustrative 5-row table. Can the auditor verify the reported count?",
+    "case": "A fictional auditor checks a release bundle claiming 18 correct results out of 20. The manuscript and analysis script are present, but the manifest's cited task-results table is absent. The repository contains an illustrative 5-row table. Can the auditor verify the reported count? The executable reader entry point also names a default scoring rule that differs from the rule in the measured run record, and the cited table link fails. Can the auditor attribute the reported count to the default?",
     "nearest_id": "data-story-reproducibility-pack",
     "delta": "A data story pack checks whether a draft number can be recomputed from a frozen input. This workflow independently starts from the exact published-candidate repository, verifies availability and environment, and treats missing artifacts as review findings.",
     "search_topics": [
@@ -1065,7 +1069,9 @@
       "repository audit",
       "reproducibility",
       "data availability",
-      "dependency pins"
+      "dependency pins",
+      "reader paths",
+      "measured configuration"
     ],
     "references": [
       "https://www.ncbi.nlm.nih.gov/books/NBK547535/",
@@ -1079,7 +1085,7 @@
     "department": "research",
     "sop": "SOP-PAPER-01",
     "brief": {
-      "inputs": "Paper draft bundle, independent text and repository reviews, accepted evidence and issue register.",
+      "inputs": "Paper draft bundle, independent text and repository reviews, accepted evidence and issue register. If the extended panel ran, include its locked lens records, source groups, dissent and round limit.",
       "deliverable": "Reconciled paper candidate with issue ledger, before/after evidence links, regenerated derivatives, current manifest and recheck outcomes.",
       "blocked_if": "A material issue is unresolved, or a changed claim or supporting artifact lacks an affected independent recheck."
     },
@@ -1088,7 +1094,7 @@
         "id": "map",
         "role": "study-editor",
         "depends_on": [],
-        "instruction": "Join the review reports to the exact candidate by stable issue and claim IDs, preserving reviewer and round identity. Verify every material quotation and artifact observation against its source.",
+        "instruction": "Join the review reports to the exact candidate by stable issue and claim IDs, preserving reviewer and round identity. Verify every material quotation and artifact observation against its source. When a panel ran, preserve every individual lens record while consolidating repeated evidence from the same producer; match criticisms and deciding tests to the affected claims.",
         "timeout_seconds": 900,
         "approval_gates": [
           "personal-data",
@@ -1105,7 +1111,7 @@
         "depends_on": [
           "map"
         ],
-        "instruction": "For each issue, record a correction, evidence-based rebuttal, explicit limitation or open blocker. Record affected claims, calculations, derivatives and review scopes. Keep disagreements visible.",
+        "instruction": "For each issue, record a correction, evidence-based rebuttal, explicit limitation or open blocker. Record affected claims, calculations, derivatives and review scopes. Keep disagreements visible. Treat a testable contradiction or missing material evidence as a blocker regardless of head count. Record who will carry out the deciding test, the required evidence, and which conclusion it could change.",
         "timeout_seconds": 900,
         "approval_gates": [
           "personal-data",
@@ -1122,7 +1128,7 @@
         "depends_on": [
           "dispose"
         ],
-        "instruction": "Regenerate affected outputs from the revised canonical source, record the diff and new manifest, and obtain affected independent rechecks. Hold unresolved material findings for human disposition.",
+        "instruction": "Regenerate affected outputs from the revised canonical source, record the diff and new manifest, and obtain affected independent rechecks. Hold unresolved material findings for human disposition. Have the manuscript author make the canonical changes and rebuild affected outputs; the editor verifies every affected occurrence, reader path and changed hash. Obtain fresh independent checks against the new digest, including affected panel lenses when used. Repeat only within the agreed round limit while a deciding test or concrete correction can materially change the result. If a required deciding test is unavailable or material findings remain unresolved at the agreed round limit, hold the candidate and hand the dissent and next deciding test to the human decision owner.",
         "timeout_seconds": 900,
         "approval_gates": [
           "personal-data",
@@ -1137,7 +1143,7 @@
     "completion_nodes": [
       "recheck"
     ],
-    "case": "A fictional text reviewer objects to a manuscript's 25% improvement wording as causal. The repository reviewer independently finds that a missing numerator revision changes the relative difference to 20% when the approved input is restored. The author edits the abstract to 20% but the table and conclusion still reflect the old value. What must the editor reconcile?",
+    "case": "A fictional text reviewer objects to a manuscript's 25% improvement wording as causal. The repository reviewer independently finds that a missing numerator revision changes the relative difference to 20% when the approved input is restored. The author edits the abstract to 20% but the table and conclusion still reflect the old value. What must the editor reconcile? Three further reports endorse the original value using the same obsolete source. Can their agreement close the issue?",
     "nearest_id": "newsroom-correction-triage",
     "delta": "A newsroom correction locates stale public copy and tracks the resolution. This workflow reconciles independent scientific text and repository findings on a pre-release candidate, maps changes to the evidence decisions and renews affected peer reviews.",
     "search_topics": [
@@ -1168,7 +1174,7 @@
         "id": "assemble",
         "role": "decision-owner",
         "depends_on": [],
-        "instruction": "Show the identified reader copy, canonical source, figures, references, metadata, disclosures, permitted-use statements and evidence and review manifests together. Highlight changes since the past review.",
+        "instruction": "Show the identified reader copy, canonical source, figures, references, metadata, disclosures, permitted-use statements and evidence and review manifests together. Highlight changes since the past review. Include the disposition and remaining dissent for all applicable panel lenses; when the extended panel was unnecessary, record why the verified scope permits ordinary review.",
         "timeout_seconds": 600,
         "approval_gates": [
           "personal-data",
@@ -1185,7 +1191,7 @@
         "depends_on": [
           "assemble"
         ],
-        "instruction": "Require the responsible human to examine dispositions and accept, return or hold the exact candidate digest. Record UTC time, scope, dissent, conditions and required outstanding decisions.",
+        "instruction": "Require the responsible human to examine dispositions and accept, return or hold the exact candidate digest. Record UTC time, scope, dissent, conditions and required outstanding decisions. For a metadata-only change, have an independent reader verify the narrow diff, reader access and absence of changes to claims, evidence, rights or other material content, then record a scoped decision on the new digest. Material objections remain blockers irrespective of panel head count.",
         "timeout_seconds": 600,
         "approval_gates": [
           "personal-data",
@@ -1217,7 +1223,7 @@
     "completion_nodes": [
       "handoff"
     ],
-    "case": "A fictional classroom-trial manuscript R4 had a signed human candidate decision. R5 is rebuilt with a corrected figure and fresh independent reviews; the owner has acknowledged receiving the bundle but has not accepted its new digest. Can R5 be labelled an accepted release candidate?",
+    "case": "A fictional classroom-trial manuscript R4 had a signed human candidate decision. R5 is rebuilt with a corrected figure and fresh independent reviews; the owner has acknowledged receiving the bundle but has not accepted its new digest. Can R5 be labelled an accepted release candidate? In another paper, accepted candidate S1 is updated to S2 to correct the format of a catalogue display date while preserving the actual date; an independent diff and reader check confirms that claims, evidence, access, credits and rights are unchanged. Must a ten-lens panel run again before the owner decides?",
     "nearest_id": "newsroom-edition-approval",
     "delta": "Both decisions bind an exact revision to a handoff. Academic candidate review additionally requires the evidence and independent text/artifact findings to be resolved and a human decision scoped separately from any publication action.",
     "search_topics": [

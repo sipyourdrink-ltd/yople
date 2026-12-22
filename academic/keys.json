@@ -20,7 +20,7 @@
     "gap": "Even a fully accepted protocol and documented rights provide no authorization to collect observations, spend resources or submit a registry record."
   },
   "evidence-freeze": {
-    "check": "Hash each supplied original and identify the four expected keys P1-A, P1-B, P2-A and P2-B. Preserve the extra retry as an additional located row and apply only the predeclared retry rule to eligibility; hold P2-B if that rule is unavailable. Keep the averages and analysis code in a separate derived or supporting inventory and retain the environment record.",
+    "check": "Hash each supplied original and identify the four expected keys P1-A, P1-B, P2-A and P2-B. Preserve the extra retry as an additional located row and apply only the predeclared retry rule to eligibility; hold P2-B if that rule is unavailable. Keep the averages and analysis code in a separate derived or supporting inventory and retain the environment record. Record producer and source identity for each derived report so multiple summaries of a shared measurement cannot be counted as independent observations.",
     "gap": "Matching digests prove the identity of archived material. The curator must separately check whether the recorded measurements are valid and whether a reviewer is permitted to obtain them."
   },
   "evidence-rerun": {
@@ -28,15 +28,15 @@
     "gap": "A one-pair example cannot establish the planned population contrast or its uncertainty. Missingness may be related to the condition."
   },
   "evidence-reconcile": {
-    "check": "Report the observed processing-time difference with order and cache state if the records support it. A pipeline effect cannot be separated from the warmed-cache effect. Mark both the intended contrast and affected rows; propose matched isolated cache conditions with randomized or counterbalanced order for a future authorized run.",
-    "gap": "The existing measurements cannot estimate how much of the difference is explained by the cache, and the proposed follow-up has not been executed."
+    "check": "Report the observed resizing-time difference with order and cache state if the records support it. The pipeline effect cannot be separated from the warmed-cache effect, and the workload provides no disease-detection outcome. Hold the detection claim. Mark both the intended contrast and affected rows; propose an authorized study with actual scored detection tasks, matched isolated cache conditions and randomized or counterbalanced order.",
+    "gap": "The existing measurements cannot estimate how much of the speed difference is explained by the cache or establish detection accuracy. The proposed follow-up has not been executed."
   },
   "evidence-review": {
     "check": "An independent human may accept the bounded observed score description with the group, matched count and timing difference prominent, if the assessment and source records support it. Hold the causal claim that the worksheet caused the gain. Bind any accepted description to the exact assessment and evidence digest.",
     "gap": "A scoped evidence decision does not settle the timing confound, establish a causal effect, approve a manuscript or authorize publication."
   },
   "paper-claims": {
-    "check": "The relative decrease in the observed mean is (10 - 8) / 10 = 20%, or 2 minutes. Use wording limited to the recorded baseline and pilot journeys, with counts and conditions from the accepted assessment and the time-of-day difference. Remove the causal and all-traveller claims.",
+    "check": "The relative decrease in the observed mean is (10 - 8) / 10 = 20%, or 2 minutes. Use wording limited to the recorded baseline and pilot journeys, with counts and conditions from the accepted assessment and the time-of-day difference. Remove the causal and all-traveller claims. Keep the withdrawn weekend estimate and its reason in the issue history; remove it from the summary and accepted findings.",
     "gap": "The observed means do not identify the pilot's causal effect or demonstrate the same percentage for other journeys."
   },
   "paper-draft": {
@@ -44,19 +44,19 @@
     "gap": "Matching the corrected numeric value across derivatives establishes consistency. It does not verify the original measurement or substitute for independent review."
   },
   "paper-text-review": {
-    "check": "Record the unsupported causal inference as one material issue with both locations, exact quotations and the unequal-time limitation as evidence. Request bounded descriptive wording in every affected occurrence and a new reading of the changed candidate.",
-    "gap": "A manuscript passage cannot confirm teaching-time records or the code's calculation. Those factual checks remain separate from the text verdict."
+    "check": "Flag the blanket headline, proxy copying task, common producer, and unsupported no-effect conclusion as material issues with exact locations. Limit any supported positive description to measured copying drills and describe composition as uncertain. For each assigned lens, preserve independent supporting and opposing records before comparison, attacks on both arguments, the reason for disagreement, the deciding test or missing evidence and the residual dissent. Group the two favorable reports by their shared source; do not count two independent studies. The author will need to revise the affected claims and obtain fresh review.",
+    "gap": "The manuscript cannot establish actual scores, source independence or implementation through prose alone. The panel needs independent source and artifact checks. An apparent majority or a wide null estimate cannot settle an unsupported claim."
   },
   "paper-repo-review": {
-    "check": "Record the absent task-results table by its manifest identifier and mark 18/20 unreproduced from the release. The illustrative 5-row table has a different identity and cannot support the result. Request a permitted equivalent input or narrower manuscript and artifact status wording, then recheck.",
+    "check": "Record the absent task-results table by its manifest identifier and mark 18/20 unreproduced from the release. The illustrative 5-row table has a different identity and cannot support the result. Request a permitted equivalent input or narrower manuscript and artifact status wording, then recheck. Record the broken reader link and the measured/default mismatch separately. Attribute any later reproduced count only to the identified measured settings unless an authorized comparable default run supports a default claim.",
     "gap": "A missing artifact establishes an audit gap. It does not determine whether 18/20 was measured accurately or whether the underlying scientific result replicates on new data."
   },
   "paper-reconcile": {
-    "check": "Retain both issue IDs. Correct dependent tables, captions and text to the supported 20% descriptive contrast with its baseline and limitation if accepted evidence permits that use. If the restored input changes the evidence decision, renew it first. Record before/after locators and have the affected numerical and text checks repeated on the resulting digest before human review.",
+    "check": "Retain both issue IDs. Correct dependent tables, captions and text to the supported 20% descriptive contrast with its baseline and limitation if accepted evidence permits that use. If the restored input changes the evidence decision, renew it first. Record before/after locators and have the affected numerical and text checks repeated on the resulting digest before human review. If a panel concurs on a side, preserve the individual reasoning and common sources; a deciding test or evidence-located resolution is still required. The manuscript author owns changes to the canonical source and derivatives, while the editor owns disposition and rechecks.",
     "gap": "Agreement between the two initial verdicts would not resolve the underlying source and wording issues. Any still unsupported numerical or causal claim remains blocked."
   },
   "paper-human-review": {
-    "check": "Keep R5 awaiting a human decision. The owner must explicitly accept the R5 manifest digest for its stated purpose after checking the figure revision and resolution records. Preserve R4's decision in the revision history. Candidate acceptance and any actual external submission are distinct.",
+    "check": "Keep R5 awaiting a human decision. The owner must explicitly accept the R5 manifest digest for its stated purpose after checking the figure revision and resolution records. Preserve R4's decision in the revision history. Candidate acceptance and any actual external submission are distinct. S2 can use the verified narrow metadata review and a new scoped human decision for its digest; no extended panel is required for that confirmed change. Any unexpected material difference returns to the affected full review scope.",
     "gap": "Neither receipt of R5 nor acceptance of R4 authorizes R5's external release. Even a new candidate decision would not itself authorize submission or publication."
   }
 }
