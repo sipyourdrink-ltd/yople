@@ -142,6 +142,29 @@ node edge/test.mjs
 
 This edition combines a pinned Bernstein org-kit snapshot with original Yople pilots and organizations. Upstream code and executable plugins stay in [bernstein-addons](https://github.com/sipyourdrink-ltd/bernstein-addons). The library packages reference material only. See [operations](https://github.com/sipyourdrink-ltd/yople/blob/main/docs/operations.md), [contributing](https://github.com/sipyourdrink-ltd/yople/blob/main/CONTRIBUTING.md), [private reporting](https://github.com/sipyourdrink-ltd/yople/blob/main/SECURITY.md) and [site terms](https://yople.org/terms).
 
+## Projects we recommend
+
+<p>
+  <a href="https://trace.agentrust-io.com/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="static/assets/brand/recommendations/yople-recommends-trace-dark.svg">
+      <img alt="Yople recommends TRACE" src="static/assets/brand/recommendations/yople-recommends-trace-light.svg" height="20">
+    </picture>
+  </a>
+  <a href="https://agentrust-io.com/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="static/assets/brand/recommendations/yople-recommends-agentrust-dark.svg">
+      <img alt="Yople recommends AgenTrust" src="static/assets/brand/recommendations/yople-recommends-agentrust-light.svg" height="20">
+    </picture>
+  </a>
+  <a href="https://claude.com/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="static/assets/brand/recommendations/yople-recommends-claude-dark.svg">
+      <img alt="Yople recommends Claude" src="static/assets/brand/recommendations/yople-recommends-claude-light.svg" height="20">
+    </picture>
+  </a>
+</p>
+
 ## License
 
 [Apache-2.0](LICENSE). Keep [NOTICE](NOTICE), [NOTICE-org-kit](NOTICE-org-kit) and [source attribution](ATTRIBUTION.md) with copies.
