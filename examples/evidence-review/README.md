@@ -1,15 +1,48 @@
 # Review a decision with incomplete evidence
 
-Four original, fictional examples for a reviewer working offline. Choose a
+Five original, fictional examples for a reviewer working offline. Choose a
 case, write the smallest claim the evidence supports, then change one fact
 and review it again. Each record ends at a human decision.
 
 | Portable Record v1 | First observation | Change one fact |
 | --- | --- | --- |
+| [Consolidated copies](consolidated-copy-review.json) | The school still prints from card A. Removing B would affect a shared copy outside the decision. Keep both. | The queue now reads H4 and a test print succeeds. Submit A alone for owner review. Keep B. |
 | [Pinned consumer](pinned-consumer-retirement.json) | A clean install fails on a nested dependency. Keep the source available. | Move every consumer to the verified replacement. Test installation with an empty cache and prove rollback. Submit the resulting inventory for review. |
 | [Contribution after a squash](patch-retention-review.json) | A later branch contains an unmatched change. Preserve that head. | Locate the change at a fixed upstream revision, verify all heads in a fresh restore and record which hosting settings would be lost. |
 | [Scope of a receipt](receipt-claim-scope.json) | The reader observed inclusion of a record. Correctness is still unknown. | Supply an independent replay on the same revision with a known result. The replay supports that one result. It cannot establish every policy claim. |
 | [Service window](service-window-reconciliation.json) | Seven confirmed minutes and five unobserved minutes give a range of 7–12. An allowance of eight lies inside it. | Complete the observation with no additional failure. Seven minutes fit the allowance. At a limit of six, the original evidence already proves an overrun. |
+
+## Check one original at a time
+
+A school coordinator can use the [lesson card case](consolidated-copy-review.json)
+to compare a reader's dependency with the scope of a decision. Assume the
+retention review is complete, the recovery copy is independent and the
+inventory lists every affected copy. A reference in an old meeting note
+is historical. A print queue fetching the same name is a live dependency.
+
+A theatre archivist faces a different problem. A prompt book reproduces
+cue C7 as printed text. The production needs its handwritten timing marks.
+An isolated restore from the combined volume loses those marks. Keep C7
+even if the director signed off on the printed edition. If the archivist
+recovers the exact annotated page from an independent collection, a second
+reader must verify that it opens with all marks visible. Check the live
+references and affected copies again before asking the owner to review C7.
+
+For each source, record the following in a separate row.
+
+| Original and version | Retained edition | Restore and readers | Effect of the proposed action | Finding and handoff |
+| --- | --- | --- | --- | --- |
+| A, revision 2 | H4 | Restored. Queue uses H4 after the test. | Local copy only | Send the local retirement proposal to the school coordinator. |
+| B, revision 1 | H4 | Restored. No remaining readers. | Local and shared copies | Keep B. The owner considered only the local copy. |
+| C7, annotated page | Prompt book 3 | Timing marks missing | Local copy only | Keep C7. Ask the archivist for the annotated page. |
+
+Suppose the coordinator approves retiring only local A revision 2 in favor
+of H4. Record that match for A alone. If H5 replaces H4 before review, ask
+for another comparison and decision.
+
+A reviewer may record that a decision matches only when the named original,
+version, surviving edition, action and full set of affected copies still
+agree. A changed edition reopens the review. No result authorizes removal.
 
 ## Read one case
 
@@ -25,7 +58,7 @@ approval gates. Publication stays disabled. The importer reads one local
 file and produces a review report. There is no automatic change to a service,
 a repository or an invoice.
 
-The four JSON files here are standalone envelopes. Their URL fields describe
+The five JSON files here are standalone envelopes. Their URL fields describe
 candidate IDs. They are outside the hosted catalog. The [raw records](workflows/)
 use compact sorted UTF-8 JSON with a final newline. Each `sha256` covers the
 raw file. The example snapshot hashes the compact, sorted JSON mapping from

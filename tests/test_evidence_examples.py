@@ -12,6 +12,7 @@ from scripts.library import encode
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "examples" / "evidence-review"
 CASES = {
+    "consolidated-copy-review",
     "patch-retention-review",
     "pinned-consumer-retirement",
     "receipt-claim-scope",
@@ -44,6 +45,17 @@ class EvidenceExercises(unittest.TestCase):
                 for fmt in ("md", "json"):
                     raw = serialize(record, fmt).encode()
                     self.assertEqual(convert(raw, f"portable-{fmt}@1")["record"], record)
+
+    def test_copy_review_requires_both_evidence_branches(self):
+        payload = (FOLDER / "consolidated-copy-review.json").read_bytes()
+        report = convert(payload, "portable-json@1")
+        stages = {s["id"]: s for s in report["record"]["data"]["stages"]}
+        self.assertEqual(stages["recover"]["depends_on"], ["map"])
+        self.assertEqual(stages["trace"]["depends_on"], ["map"])
+        self.assertEqual(set(stages["review"]["depends_on"]), {"recover", "trace"})
+        reviewers = {stages[s]["role"] for s in ("recover", "trace", "review")}
+        self.assertEqual(len(reviewers), 3)
+        self.assertEqual(report["publication"], "disabled")
 
     def test_local_roles_gates_and_plan(self):
         for key in sorted(CASES):
