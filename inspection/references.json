@@ -1,0 +1,2466 @@
+{
+  "programme-loudness-true-peak-headroom": [
+    {
+      "url": "https://tech.ebu.ch/publications/r128/",
+      "publisher": "European Broadcasting Union",
+      "supports": "R 128 establishes programme loudness and true peak as separate descriptors."
+    },
+    {
+      "url": "https://tech.ebu.ch/docs/tech/tech3343.pdf",
+      "publisher": "European Broadcasting Union",
+      "supports": "Tech 3343 gives the linear production true-peak limit and discusses uniform loudness normalization and distribution-dependent headroom."
+    }
+  ],
+  "audio-loudness-range-duration-receipt": [
+    {
+      "url": "https://tech.ebu.ch/docs/tech/tech3343.pdf",
+      "publisher": "European Broadcasting Union",
+      "supports": "Tech 3343 describes the role of LRA in production and limitations for very short material."
+    },
+    {
+      "url": "https://tech.ebu.ch/news/2016/08/ebu-loudness-changes",
+      "publisher": "European Broadcasting Union",
+      "supports": "The EBU describes meter instability indication during the first minute."
+    }
+  ],
+  "bwf-sample-origin-placement": [
+    {
+      "url": "https://tech.ebu.ch/files/live/sites/tech/files/shared/tech/tech3285.pdf",
+      "publisher": "European Broadcasting Union",
+      "supports": "Tech 3285 defines TimeReference as a sample count tied to the sample frequency."
+    }
+  ],
+  "bwf-loudness-metadata-readback": [
+    {
+      "url": "https://tech.ebu.ch/files/live/sites/tech/files/shared/tech/tech3285.pdf",
+      "publisher": "European Broadcasting Union",
+      "supports": "Tech 3285 defines the v2 signed loudness fields and their factor-of-100 encoding."
+    }
+  ],
+  "ogg-opus-playable-duration": [
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc7845.html",
+      "publisher": "IETF / RFC Editor",
+      "supports": "RFC 7845 sections 4 and 7 define pre-skip, granule timestamps and encoder end-trim calculations."
+    }
+  ],
+  "ogg-opus-seek-convergence": [
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc7845.html",
+      "publisher": "IETF / RFC Editor",
+      "supports": "RFC 7845 section 4.6 recommends 80 ms of preroll and distinguishes it from initial pre-skip."
+    }
+  ],
+  "flac-decoded-sample-integrity": [
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc9639.html",
+      "publisher": "IETF / RFC Editor",
+      "supports": "RFC 9639 sections 6, 8.2 and 9 distinguish frame checks and the optional decoded-audio MD5 field."
+    }
+  ],
+  "flac-sample-count-unknown": [
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc9639.html",
+      "publisher": "IETF / RFC Editor",
+      "supports": "RFC 9639 section 8.2 defines total interchannel samples and gives zero unknown-count semantics."
+    }
+  ],
+  "digitization-target-session-qualification": [
+    {
+      "url": "https://www.digitizationguidelines.gov/guidelines/FADGITechnicalGuidelinesforDigitizingCulturalHeritageMaterials_ThirdEdition_05092023.pdf",
+      "publisher": "Federal Agencies Digital Guidelines Initiative",
+      "supports": "Third Edition describes conformance measurement targets, monitoring and quality management. Interval and requalification policy in this case is a fictional local choice."
+    }
+  ],
+  "scan-lightness-uniformity-field": [
+    {
+      "url": "https://www.digitizationguidelines.gov/guidelines/FADGITechnicalGuidelinesforDigitizingCulturalHeritageMaterials_ThirdEdition_05092023.pdf",
+      "publisher": "Federal Agencies Digital Guidelines Initiative",
+      "supports": "Third Edition section 2.4.5 presents lightness uniformity relative to mean L*. The simplified grid and threshold are stipulated for this synthetic worksheet."
+    }
+  ],
+  "scan-spatial-frequency-sampling-efficiency": [
+    {
+      "url": "https://www.digitizationguidelines.gov/guidelines/FADGITechnicalGuidelinesforDigitizingCulturalHeritageMaterials_ThirdEdition_05092023.pdf",
+      "publisher": "Federal Agencies Digital Guidelines Initiative",
+      "supports": "Third Edition section 2.4.8 defines SFR10 sampling efficiency relative to half the sampling frequency."
+    }
+  ],
+  "scan-colour-channel-edge-coincidence": [
+    {
+      "url": "https://www.digitizationguidelines.gov/guidelines/FADGITechnicalGuidelinesforDigitizingCulturalHeritageMaterials_ThirdEdition_05092023.pdf",
+      "publisher": "Federal Agencies Digital Guidelines Initiative",
+      "supports": "Third Edition section 2.4.7 describes colour-channel misregistration and measurement in pixel units. The single-edge example is a simplified local inspection."
+    }
+  ],
+  "png-embedded-profile-conformance": [
+    {
+      "url": "https://www.w3.org/TR/png-3/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "PNG Third Edition section 11.3.2.3 specifies iCCP profile compatibility for RGB and greyscale colour types."
+    }
+  ],
+  "apng-fallback-still-meaning": [
+    {
+      "url": "https://www.w3.org/TR/png-3/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "PNG Third Edition section 4.9 describes the default image and animation frame relationship. It permits a distinct default image."
+    }
+  ],
+  "apng-frame-disposal-readback": [
+    {
+      "url": "https://www.w3.org/TR/png-3/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "PNG Third Edition sections 11.3.6.2 and 4.9 define APNG frame blending, disposal and output buffers."
+    }
+  ],
+  "hls-segment-independence-decode": [
+    {
+      "url": "https://www.rfc-editor.org/info/rfc8216/",
+      "publisher": "IETF / RFC Editor",
+      "supports": "RFC 8216 section 4.3.5.1 specifies the meaning and scope of EXT-X-INDEPENDENT-SEGMENTS."
+    }
+  ],
+  "webvtt-chapter-nesting-navigation": [
+    {
+      "url": "https://www.w3.org/TR/webvtt/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "WebVTT draft sections 3.5 and 4.5 define chapter intervals and nested-cue restrictions."
+    }
+  ],
+  "webvtt-language-span-readback": [
+    {
+      "url": "https://www.w3.org/TR/webvtt/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "WebVTT draft section 4.2.2 defines language spans and valid BCP 47 annotations."
+    },
+    {
+      "url": "https://www.w3.org/TR/WCAG22/#language-of-parts",
+      "publisher": "World Wide Web Consortium",
+      "supports": "WCAG 2.2 SC 3.1.2 addresses programmatically determinable language of passages, with defined exceptions."
+    }
+  ],
+  "webvtt-literal-cue-rendering": [
+    {
+      "url": "https://www.w3.org/TR/webvtt/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "WebVTT section 4.2.2 and cue-text parsing describe markup and character-reference handling."
+    }
+  ],
+  "ttml-sequential-container-clock": [
+    {
+      "url": "https://www.w3.org/TR/ttml2/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "TTML2 Appendix I.2.2 defines media-time relationship and sequential or parallel ancestor-dependent reference bases."
+    }
+  ],
+  "hls-local-to-media-cue-clock": [
+    {
+      "url": "https://www.rfc-editor.org/info/rfc8216/",
+      "publisher": "IETF / RFC Editor",
+      "supports": "RFC 8216 Section 3.5 defines WebVTT segment timestamp maps and mapping to MPEG-2 timestamps."
+    }
+  ],
+  "hls-caption-rendition-reachability": [
+    {
+      "url": "https://www.rfc-editor.org/info/rfc8216/",
+      "publisher": "IETF / RFC Editor",
+      "supports": "RFC 8216 section 4.3.4 describes alternative renditions, GROUP-ID matching and subtitle-selection links."
+    },
+    {
+      "url": "https://www.w3.org/TR/media-accessibility-reqs/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "Media Accessibility User Requirements discusses access to alternative content tracks through media controls."
+    }
+  ],
+  "html-media-text-track-purpose": [
+    {
+      "url": "https://html.spec.whatwg.org/multipage/media.html",
+      "publisher": "WHATWG",
+      "supports": "HTML Standard section 4.8.10 defines track kinds, source language, labels and default selection constraints."
+    },
+    {
+      "url": "https://www.w3.org/TR/media-accessibility-reqs/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "Media Accessibility User Requirements calls for selectable alternative content tracks."
+    }
+  ],
+  "descriptive-transcript-visual-information": [
+    {
+      "url": "https://www.w3.org/WAI/media/av/transcripts/",
+      "publisher": "World Wide Web Consortium / WAI",
+      "supports": "WAI guidance differentiates basic and descriptive transcripts and requires relevant visual information for descriptive access."
+    }
+  ],
+  "interactive-transcript-seek-revision": [
+    {
+      "url": "https://www.w3.org/WAI/media/av/transcripts/",
+      "publisher": "World Wide Web Consortium / WAI",
+      "supports": "WAI describes interactive transcript highlighting and choosing text to reach the corresponding video position."
+    },
+    {
+      "url": "https://www.w3.org/TR/media-accessibility-reqs/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "Media Accessibility User Requirements describes controllable, accessible media navigation."
+    }
+  ],
+  "extended-audio-description-pause-map": [
+    {
+      "url": "https://www.w3.org/TR/WCAG22/#extended-audio-description-prerecorded",
+      "publisher": "World Wide Web Consortium",
+      "supports": "WCAG 2.2 SC 1.2.7 addresses extended description where existing foreground pauses are insufficient."
+    },
+    {
+      "url": "https://www.w3.org/WAI/media/av/description/",
+      "publisher": "World Wide Web Consortium / WAI",
+      "supports": "WAI description guidance distinguishes production approaches and extended description."
+    }
+  ],
+  "media-autoplay-audio-control": [
+    {
+      "url": "https://www.w3.org/TR/WCAG22/#audio-control",
+      "publisher": "World Wide Web Consortium",
+      "supports": "WCAG 2.2 SC 1.4.2 defines the conditions and control alternatives for automatically playing audio."
+    }
+  ],
+  "media-flash-count-sliding-window": [
+    {
+      "url": "https://www.w3.org/TR/WCAG22/#three-flashes-or-below-threshold",
+      "publisher": "World Wide Web Consortium",
+      "supports": "WCAG 2.2 SC 2.3.1 specifies any-one-second count and alternate general/red flash thresholds."
+    }
+  ],
+  "speech-background-level-acceptance": [
+    {
+      "url": "https://www.w3.org/TR/WCAG22/#low-or-no-background-audio",
+      "publisher": "World Wide Web Consortium",
+      "supports": "WCAG 2.2 SC 1.4.7 defines applicable spoken audio-only content, alternative controls and the 20 dB condition with short occasional sound exceptions."
+    }
+  ],
+  "text-alternative-rendering": [
+    {
+      "url": "https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-choice.html",
+      "publisher": "TEI Consortium",
+      "supports": "Describes the representation of alternate encodings at a single textual position."
+    },
+    {
+      "url": "https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-abbr.html",
+      "publisher": "TEI Consortium",
+      "supports": "Defines the source abbreviation element."
+    },
+    {
+      "url": "https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-expan.html",
+      "publisher": "TEI Consortium",
+      "supports": "Defines the expansion element."
+    }
+  ],
+  "text-substitution-event-binding": [
+    {
+      "url": "https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-subst.html",
+      "publisher": "TEI Consortium",
+      "supports": "Defining a grouped textual intervention through linked additions and deletions."
+    }
+  ],
+  "catalog-imprint-function": [
+    {
+      "url": "https://www.loc.gov/marc/bibliographic/bd264.html",
+      "publisher": "Library of Congress",
+      "supports": "MARC 21 bibliographic field 264 assigns distinct indicators to different imprint functions."
+    }
+  ],
+  "catalog-content-media-carrier": [
+    {
+      "url": "https://www.loc.gov/marc/bibliographic/bd336.html",
+      "publisher": "Library of Congress",
+      "supports": "Defines the content-type field."
+    },
+    {
+      "url": "https://www.loc.gov/marc/bibliographic/bd337.html",
+      "publisher": "Library of Congress",
+      "supports": "Defines the media-type field."
+    },
+    {
+      "url": "https://www.loc.gov/marc/bibliographic/bd338.html",
+      "publisher": "Library of Congress",
+      "supports": "Defines the carrier-type field."
+    }
+  ],
+  "catalog-component-host-link": [
+    {
+      "url": "https://www.loc.gov/marc/bibliographic/bd773.html",
+      "publisher": "Library of Congress",
+      "supports": "Specifies the host-item linking entry, related parts and control-number fields."
+    }
+  ],
+  "catalog-serial-continuation-direction": [
+    {
+      "url": "https://www.loc.gov/marc/bibliographic/bd780.html",
+      "publisher": "Library of Congress",
+      "supports": "Defines preceding title relationships and indicator values."
+    },
+    {
+      "url": "https://www.loc.gov/marc/bibliographic/bd785.html",
+      "publisher": "Library of Congress",
+      "supports": "Defines succeeding title relationships and indicator values."
+    }
+  ],
+  "catalog-date-precision-edtf": [
+    {
+      "url": "https://www.loc.gov/standards/datetime/edtf.html",
+      "publisher": "Library of Congress",
+      "supports": "Defines EDTF levels, unspecified trailing digits and uncertainty qualifiers."
+    }
+  ],
+  "journal-electronic-locator": [
+    {
+      "url": "https://jats.nlm.nih.gov/publishing/tag-library/1.4/element/elocation-id.html",
+      "publisher": "NLM / NISO JATS",
+      "supports": "Defines electronic locators and distinguishes them from both page elements and internal IDs."
+    }
+  ],
+  "journal-publication-date-role": [
+    {
+      "url": "https://jats.nlm.nih.gov/publishing/tag-library/1.4/element/pub-date.html",
+      "publisher": "NLM / NISO JATS",
+      "supports": "Defines article publication dates and the repeatability and qualifiers for different publication events."
+    }
+  ],
+  "journal-supplement-role": [
+    {
+      "url": "https://jats.nlm.nih.gov/publishing/tag-library/1.4/element/supplementary-material.html",
+      "publisher": "NLM / NISO JATS",
+      "supports": "Distinguishes external supplemental metadata from ordinary taggable objects flagged as supplemental."
+    },
+    {
+      "url": "https://jats.nlm.nih.gov/publishing/tag-library/1.4/element/table-wrap.html",
+      "publisher": "NLM / NISO JATS",
+      "supports": "Specifies the wrapper for a complete table and supports the supplemental attribute."
+    },
+    {
+      "url": "https://jats.nlm.nih.gov/publishing/tag-library/1.4/attribute/supplemental.html",
+      "publisher": "NLM / NISO JATS",
+      "supports": "Defines the yes/no supplemental flag on the whole object."
+    }
+  ],
+  "vocabulary-preferred-label-language": [
+    {
+      "url": "https://www.w3.org/TR/skos-reference/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "SKOS integrity conditions S13 and S14 govern lexical-label roles and the one-per-language preferred-label rule."
+    }
+  ],
+  "vocabulary-traversal-direct-hierarchy": [
+    {
+      "url": "https://www.w3.org/TR/skos-reference/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "SKOS defines broader/narrower separately from transitive hierarchy properties and documents inference limits in section 8.6.6."
+    }
+  ],
+  "vocabulary-mapping-strength": [
+    {
+      "url": "https://www.w3.org/TR/skos-reference/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "SKOS mapping properties and sections 10.3–10.6 distinguish exactMatch and closeMatch transitivity."
+    }
+  ],
+  "dataset-distribution-grain": [
+    {
+      "url": "https://www.w3.org/TR/vocab-dcat-3/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "DCAT defines a distribution as an available representation associated with a dataset."
+    }
+  ],
+  "dataset-access-download-role": [
+    {
+      "url": "https://www.w3.org/TR/vocab-dcat-3/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "DCAT sections 6.8.9–6.8.11 distinguish routes that provide access and direct download locations."
+    }
+  ],
+  "dataset-record-date-attribution": [
+    {
+      "url": "https://www.w3.org/TR/vocab-dcat-3/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "DCAT section 6.5 differentiates catalog-entry metadata and resource-level metadata, including date meanings."
+    }
+  ],
+  "metadata-supplement-relation-direction": [
+    {
+      "url": "https://datacite-metadata-schema.readthedocs.io/en/4.6/appendices/appendix-1/relationType/",
+      "publisher": "DataCite Metadata Working Group",
+      "supports": "Controlled relationType definitions describe which direction each complementary supplement predicate expresses."
+    }
+  ],
+  "rdf-local-blank-node-scope": [
+    {
+      "url": "https://www.w3.org/TR/rdf11-concepts/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "RDF 1.1 Concepts section 3.4 describes locally scoped blank node identifiers, not portable object IDs."
+    }
+  ],
+  "rdf-literal-language-identity": [
+    {
+      "url": "https://www.w3.org/TR/rdf11-concepts/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "RDF Concepts section 3.3 defines literal components and term equality."
+    }
+  ],
+  "xml-namespace-field-mapping": [
+    {
+      "url": "https://www.w3.org/TR/xml-names/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "Namespaces in XML defines expanded names, prefix bindings and namespace scope."
+    }
+  ],
+  "shacl-focus-coverage": [
+    {
+      "url": "https://www.w3.org/TR/shacl/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "SHACL section 2.1.3 defines target selection, including targetClass."
+    }
+  ],
+  "catalog-language-scope": [
+    {
+      "url": "https://www.loc.gov/standards/mods/userguide/language.html",
+      "publisher": "Library of Congress",
+      "supports": "MODS language element describes content language and supports part-level scope."
+    },
+    {
+      "url": "https://www.loc.gov/standards/mods/userguide/recordinfo.html",
+      "publisher": "Library of Congress",
+      "supports": "The languageOfCataloging subelement identifies the metadata record language."
+    }
+  ],
+  "metadata-harvest-deletion-policy": [
+    {
+      "url": "https://www.openarchives.org/OAI/openarchivesprotocol.html",
+      "publisher": "Open Archives Initiative",
+      "supports": "Protocol version 2.0 section 2.5.1 distinguishes no, transient and persistent deleted-record policies and explains what incremental harvesting can discover."
+    }
+  ],
+  "dataset-series-version-edge": [
+    {
+      "url": "https://www.w3.org/TR/vocab-dcat-3/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "DCAT 3 sections 6.4.24 and 6.4.33 and the dataset series guidance distinguish previousVersion from prev."
+    }
+  ],
+  "archive-format-validity-evidence": [
+    {
+      "url": "https://jhove.openpreservation.org/documentation/",
+      "publisher": "Open Preservation Foundation / JHOVE",
+      "supports": "Separates format identification and validation, including well-formedness and semantic validity levels."
+    }
+  ],
+  "archive-format-identification-basis": [
+    {
+      "url": "https://www.nationalarchives.gov.uk/aboutapps/fileformat/pdf/automatic_format_identification.pdf#page=7",
+      "publisher": "The National Archives (UK)",
+      "supports": "Digital Preservation Technical Paper 1 section 2 distinguishes external and internal format signatures and explains their relative evidentiary weight."
+    },
+    {
+      "url": "https://cdn.nationalarchives.gov.uk/documents/information-management/droid-user-guide.pdf#page=4",
+      "publisher": "The National Archives (UK)",
+      "supports": "July 2024 DROID guide describes format identification independent of an incorrect or missing filename extension and signature-registry maintenance."
+    }
+  ],
+  "archive-event-outcome-output": [
+    {
+      "url": "https://www.loc.gov/standards/premis/v3/premis-3-0-final.pdf#page=26",
+      "publisher": "PREMIS Editorial Committee / Library of Congress",
+      "supports": "PREMIS introduction distinguishes event outcomes from outputs and records diagnostic detail."
+    },
+    {
+      "url": "https://www.loc.gov/standards/premis/v3/premis-3-0-final.pdf#page=147",
+      "publisher": "PREMIS Editorial Committee / Library of Congress",
+      "supports": "Defines Event identifiers, type, time, outcomes and associated object links."
+    }
+  ],
+  "archive-migration-significant-property": [
+    {
+      "url": "https://www.loc.gov/standards/premis/v3/premis-3-0-final.pdf#page=61",
+      "publisher": "PREMIS Editorial Committee / Library of Congress",
+      "supports": "Semantic unit 1.4 and its rationale provide for recording significant properties and evaluating whether they survive preservation methods."
+    }
+  ],
+  "archive-version-logical-state": [
+    {
+      "url": "https://ocfl.io/1.1/spec/",
+      "publisher": "Oxford Common File Layout contributors",
+      "supports": "Specification sections 3.5.2–3.5.3 distinguish physical content paths from digest-addressed logical state by version."
+    }
+  ],
+  "archive-optional-fixity-scope": [
+    {
+      "url": "https://ocfl.io/1.1/spec/",
+      "publisher": "Oxford Common File Layout contributors",
+      "supports": "Specification section 3.5.4 allows additional fixity information for a subset of object content paths, with agreement required for provided values."
+    }
+  ],
+  "annotation-repeated-quote-context": [
+    {
+      "url": "https://www.w3.org/TR/annotation-model/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "Web Annotation Data Model section 4.2.4 defines TextQuoteSelector exact text and contextual prefix and suffix. The local unique-target policy is specified separately."
+    }
+  ],
+  "science-band-specific-saturation": [
+    {
+      "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands",
+      "publisher": "USGS",
+      "supports": "QA_RADSAT provides saturation indicators for individual sensor bands."
+    }
+  ],
+  "science-spectral-ratio-denominator": [
+    {
+      "url": "https://www.usgs.gov/landsat-missions/landsat-normalized-difference-vegetation-index?qt-science_support_page_related_con=0",
+      "publisher": "USGS",
+      "supports": "Defines the normalized difference vegetation index using red and near-infrared reflectance."
+    }
+  ],
+  "science-reflectance-processing-level": [
+    {
+      "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2-level-2-science-products",
+      "publisher": "USGS",
+      "supports": "Distinguishes top-of-atmosphere products from atmospherically corrected surface reflectance."
+    }
+  ],
+  "science-thermal-retrieval-gap": [
+    {
+      "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature-data-gaps-due-missing-aster-ged",
+      "publisher": "USGS",
+      "supports": "Documents land-surface temperature gaps linked to absent or unusable emissivity inputs."
+    }
+  ],
+  "science-multisensor-harmonization-dossier": [
+    {
+      "url": "https://hls.gsfc.nasa.gov/algorithms/",
+      "publisher": "NASA",
+      "supports": "Describes atmosphere, masking, view geometry, bandpass and grid components of its multisensor harmonization process."
+    }
+  ],
+  "science-cf-ancillary-association": [
+    {
+      "url": "https://cfconventions.org/Data/cf-conventions/cf-conventions-1.12/cf-conventions.html",
+      "publisher": "CF Community",
+      "supports": "Section 3.4 defines ancillary-variable linkage for associated measurement and quality information."
+    }
+  ],
+  "science-cf-portion-denominator": [
+    {
+      "url": "https://cfconventions.org/Data/cf-conventions/cf-conventions-1.12/cf-conventions.html",
+      "publisher": "CF Community",
+      "supports": "Section 7.3.3 specifies cell methods that apply to a specified horizontal area type and allows different denominator semantics."
+    }
+  ],
+  "science-cf-ragged-profile-membership": [
+    {
+      "url": "https://cfconventions.org/Data/cf-conventions/cf-conventions-1.12/cf-conventions.html",
+      "publisher": "CF Community",
+      "supports": "Section 9.3.3 describes contiguous ragged feature grouping via integer sample counts."
+    }
+  ],
+  "science-cf-sigma-pressure-coordinate": [
+    {
+      "url": "https://cfconventions.org/Data/cf-conventions/cf-conventions-1.12/cf-conventions.html",
+      "publisher": "CF Community",
+      "supports": "Section 4.3.3 and Appendix D define the atmospheric sigma-pressure relation and formula-term associations."
+    }
+  ],
+  "science-cf-curvilinear-geolocation": [
+    {
+      "url": "https://cfconventions.org/Data/cf-conventions/cf-conventions-1.12/cf-conventions.html",
+      "publisher": "CF Community",
+      "supports": "Section 5.2 specifies two-dimensional latitude and longitude coordinates for grids without independent geographic axes."
+    }
+  ],
+  "science-field-blank-association": [
+    {
+      "url": "https://www.usgs.gov/publications/design-analysis-and-interpretation-field-quality-control-data-water-sampling-projects",
+      "publisher": "USGS",
+      "supports": "Explains blank evidence for contamination bias and its bounded inference space."
+    }
+  ],
+  "science-matrix-spike-recovery": [
+    {
+      "url": "https://www.usgs.gov/publications/design-analysis-and-interpretation-field-quality-control-data-water-sampling-projects",
+      "publisher": "USGS",
+      "supports": "Describes spike-based evaluation of matrix-dependent bias and analytical performance."
+    }
+  ],
+  "science-replicate-precision-qualification": [
+    {
+      "url": "https://www.usgs.gov/publications/design-analysis-and-interpretation-field-quality-control-data-water-sampling-projects",
+      "publisher": "USGS",
+      "supports": "Distinguishes replicate evidence for measurement-process variability from evidence about systematic bias."
+    }
+  ],
+  "science-sensor-period-label": [
+    {
+      "url": "https://www.epa.gov/air-sensor-toolbox/quality-assurance-air-sensors",
+      "publisher": "US EPA",
+      "supports": "Identifies beginning/end average timestamp semantics and matching time bases as data-quality checks."
+    }
+  ],
+  "science-sensor-sticking-flag": [
+    {
+      "url": "https://www.epa.gov/air-sensor-toolbox/quality-assurance-air-sensors",
+      "publisher": "US EPA",
+      "supports": "Describes a sticking check based on project-defined consecutive equal readings and notes limits of automated QC."
+    }
+  ],
+  "science-climate-normal-reference": [
+    {
+      "url": "https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals",
+      "publisher": "NOAA NCEI",
+      "supports": "Documents climate normals as reference-period statistics and discusses the impact of dataset and period differences on comparison."
+    }
+  ],
+  "science-map-reference-area-adjustment": [
+    {
+      "url": "https://doi.org/10.1016/j.rse.2014.02.015",
+      "publisher": "Remote Sensing of Environment, Olofsson et al. 2014",
+      "supports": "Section 4 gives the map-stratified area-proportion matrix and reference-class area estimator."
+    }
+  ],
+  "science-map-class-accuracy-direction": [
+    {
+      "url": "https://doi.org/10.1016/j.rse.2014.02.015",
+      "publisher": "Remote Sensing of Environment, Olofsson et al. 2014",
+      "supports": "Section 4.3 defines the directional class accuracies using distinct map and reference margins."
+    }
+  ],
+  "science-stac-asset-role-selection": [
+    {
+      "url": "https://docs.ogc.org/cs/25-004/25-004.html",
+      "publisher": "OGC and STAC Community",
+      "supports": "The Item asset model distinguishes descriptive roles, including preview and data assets."
+    }
+  ],
+  "science-stac-band-order-reconciliation": [
+    {
+      "url": "https://docs.ogc.org/cs/25-004/25-004.html",
+      "publisher": "OGC and STAC Community",
+      "supports": "The additional asset field model permits band descriptors ordered as the bands are stored in that asset."
+    }
+  ],
+  "science-stac-sensor-gsd-claim": [
+    {
+      "url": "https://docs.ogc.org/cs/25-004/25-004.html",
+      "publisher": "OGC and STAC Community",
+      "supports": "Its common imagery metadata distinguishes sensor GSD from pixel spacing after processing."
+    }
+  ],
+  "science-raster-mask-transfer": [
+    {
+      "url": "https://gdal.org/en/stable/development/rfc/rfc15_nodatabitmask.html",
+      "publisher": "GDAL",
+      "supports": "RFC 15 models raster validity through associated masks independently of the stored sample value."
+    }
+  ],
+  "science-cog-overview-linkage": [
+    {
+      "url": "https://docs.ogc.org/is/21-026/21-026.html",
+      "publisher": "OGC",
+      "supports": "Requirement 3 defines directory linkage and strictly decreasing dimensions for associated reduced-resolution subfiles."
+    }
+  ],
+  "science-raster-compression-error-budget": [
+    {
+      "url": "https://gdal.org/en/stable/drivers/raster/gtiff.html",
+      "publisher": "GDAL",
+      "supports": "Documents maximum permitted numerical error settings for LERC-family encoded raster data."
+    }
+  ],
+  "science-geopackage-srs-consistency": [
+    {
+      "url": "https://www.geopackage.org/spec140/",
+      "publisher": "OGC",
+      "supports": "Requirements 26, 146 and 33 specify registered SRS identity and agreement between feature-layer declarations and geometry contents."
+    }
+  ],
+  "science-map-choropleth-density": [
+    {
+      "url": "https://www.esri.com/arcgis-blog/products/arcgis-online/mapping/normalization-for-choropleth-maps",
+      "publisher": "Esri",
+      "supports": "Cartographic guidance explains area-normalization for meaningful choropleth comparisons."
+    }
+  ],
+  "science-map-scale-visibility": [
+    {
+      "url": "https://doc.qgis.org/3.44/en/docs/training_manual/basic_map/symbology.html",
+      "publisher": "QGIS Project",
+      "supports": "Describes scale-dependent rendering as intentionally hiding layers unsuitable for a given display scale."
+    }
+  ],
+  "science-map-layer-date-caption": [
+    {
+      "url": "https://pubs.usgs.gov/tm/tm11b2/downloads/TM11-B2.pdf#page=13",
+      "publisher": "USGS",
+      "supports": "The US Topo product standard distinguishes map generation date and each data layer’s source currency in the collar."
+    }
+  ],
+  "science-map-layer-accuracy-scope": [
+    {
+      "url": "https://pubs.usgs.gov/tm/tm11b2/downloads/TM11-B2.pdf#page=13",
+      "publisher": "USGS",
+      "supports": "The US Topo standard conditions an overall accuracy statement on the displayed layers’ quality-assurance status. The exercise generalizes that scope discipline."
+    }
+  ],
+  "pdf-custom-role-semantics": [
+    {
+      "url": "https://pdfa.org/wp-content/uploads/2023/07/Tagged-PDF-Best-Practice-Guide.pdf",
+      "publisher": "PDF Association, PDF/UA Technical Working Group",
+      "supports": "Sections 3.6 and 4 specify semantics of custom mapped types and standard structure types."
+    }
+  ],
+  "pdf-artifact-semantic-triage": [
+    {
+      "url": "https://www.w3.org/TR/WCAG-TECHS/pdf.html#PDF4",
+      "publisher": "World Wide Web Consortium",
+      "supports": "PDF4 describes hiding presentation-only images and decoration through Artifact marking."
+    },
+    {
+      "url": "https://pdfa.org/wp-content/uploads/2023/07/Tagged-PDF-Best-Practice-Guide.pdf",
+      "publisher": "PDF Association, PDF/UA Technical Working Group",
+      "supports": "Section 3.7 distinguishes real document content from artifacts and discourages semantic content inside artifact sequences."
+    }
+  ],
+  "pdf-actualtext-structure-preservation": [
+    {
+      "url": "https://pdfa.org/wp-content/uploads/2023/07/Tagged-PDF-Best-Practice-Guide.pdf",
+      "publisher": "PDF Association, PDF/UA Technical Working Group",
+      "supports": "Section 5.5.3 discusses ActualText placement and the risk of replacing a semantic table cell in common consumers."
+    }
+  ],
+  "pdf-table-span-grid-reconstruction": [
+    {
+      "url": "https://pdfa.org/wp-content/uploads/2023/07/Tagged-PDF-Best-Practice-Guide.pdf",
+      "publisher": "PDF Association, PDF/UA Technical Working Group",
+      "supports": "Section 4.2.6 defines table structure and calls for appropriate row and column span attributes."
+    }
+  ],
+  "pdf-multipage-table-logical-continuity": [
+    {
+      "url": "https://pdfa.org/wp-content/uploads/2023/07/Tagged-PDF-Best-Practice-Guide.pdf",
+      "publisher": "PDF Association, PDF/UA Technical Working Group",
+      "supports": "Section 4.2.6.2 describes single structures for tables spanning pages and artifact marking of repeated headers."
+    }
+  ],
+  "pdf-list-marker-body-binding": [
+    {
+      "url": "https://pdfa.org/wp-content/uploads/2023/07/Tagged-PDF-Best-Practice-Guide.pdf",
+      "publisher": "PDF Association, PDF/UA Technical Working Group",
+      "supports": "Section 4.2.5 explains List, List Item, Label and List Body semantics."
+    },
+    {
+      "url": "https://www.w3.org/TR/WCAG-TECHS/pdf.html#PDF21",
+      "publisher": "World Wide Web Consortium",
+      "supports": "PDF21 presents tagged list structure as an accessibility technique."
+    }
+  ],
+  "pdf-form-radio-widget-alignment": [
+    {
+      "url": "https://pdfa.org/wp-content/uploads/2023/07/Tagged-PDF-Best-Practice-Guide.pdf",
+      "publisher": "PDF Association, PDF/UA Technical Working Group",
+      "supports": "Sections 4.3.3.1–4.3.3.3 distinguish form fields and widgets, requiring a logical Form element per widget."
+    }
+  ],
+  "pdf-flattened-form-state-access": [
+    {
+      "url": "https://pdfa.org/wp-content/uploads/2023/07/Tagged-PDF-Best-Practice-Guide.pdf",
+      "publisher": "PDF Association, PDF/UA Technical Working Group",
+      "supports": "Sections 4.3.3.4–4.3.3.5 and 5.3 describe PrintField attributes for flattened, noninteractive PDF forms."
+    }
+  ],
+  "pdf-page-label-reader-alignment": [
+    {
+      "url": "https://www.w3.org/TR/WCAG-TECHS/pdf.html#PDF17",
+      "publisher": "World Wide Web Consortium",
+      "supports": "PDF17 describes the PDF PageLabels mechanism and consistency between visible page numbers and viewer controls."
+    },
+    {
+      "url": "https://pdfa.org/wp-content/uploads/2023/07/Tagged-PDF-Best-Practice-Guide.pdf",
+      "publisher": "PDF Association, PDF/UA Technical Working Group",
+      "supports": "Section 3.7.2 discusses using page labels for accessible page enumeration."
+    }
+  ],
+  "epub-sufficient-access-mode-claim": [
+    {
+      "url": "https://www.w3.org/TR/epub-a11y/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "EPUB Accessibility 1.1 section 2.2 distinguishes default accessMode from accessModeSufficient sets."
+    },
+    {
+      "url": "https://www.w3.org/TR/2025/NOTE-epub-a11y-tech-111-20250417/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "Technique 3.2 explains how to express single-mode and combined-mode sufficient sets."
+    }
+  ],
+  "epub-package-discovery-metadata-carriage": [
+    {
+      "url": "https://www.w3.org/TR/epub-a11y/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "EPUB Accessibility 1.1 sections 2.2–2.3 specify required package metadata and limitations of using linked records alone."
+    }
+  ],
+  "epub-static-pagination-source-match": [
+    {
+      "url": "https://www.w3.org/TR/epub-a11y/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "EPUB Accessibility 1.1 section 3.4.1.3 addresses pagination source identification and page marker/list links."
+    },
+    {
+      "url": "https://www.w3.org/TR/2025/NOTE-epub-a11y-tech-111-20250417/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "Section 5.1 provides implementation guidance for page break markers, page-list references and pagination source metadata."
+    }
+  ],
+  "epub-mixed-layout-override-review": [
+    {
+      "url": "https://www.w3.org/TR/epub-33/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "EPUB 3.3 section 8.2.2.1.1 defines local layout overrides."
+    },
+    {
+      "url": "https://www.w3.org/TR/epub-rs-33/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "EPUB Reading Systems 3.3 specifies layout interpretation and fixed-page rendering behavior."
+    }
+  ],
+  "epub-foreign-spine-fallback-equivalence": [
+    {
+      "url": "https://www.w3.org/TR/epub-33/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "EPUB 3.3 section 3.5.1 describes manifest fallback chains and required spine fallback documents."
+    },
+    {
+      "url": "https://www.w3.org/TR/epub-a11y/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "EPUB Accessibility 1.1 applies accessible-content obligations to the publication."
+    }
+  ],
+  "epub-fixed-spread-pairing": [
+    {
+      "url": "https://www.w3.org/TR/epub-33/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "EPUB 3.3 section 8.2.2.4 describes spread side properties on adjacent spine items and their role in true spreads."
+    },
+    {
+      "url": "https://www.w3.org/TR/epub-rs-33/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "EPUB Reading Systems 3.3 describes synthetic-spread rendering."
+    }
+  ],
+  "epub-structural-pagebreak-exposure": [
+    {
+      "url": "https://www.w3.org/TR/2025/NOTE-epub-a11y-tech-111-20250417/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "EPUB Accessibility Techniques section 5.1.1 distinguishes epub:type from the ARIA role and accessible marker name."
+    }
+  ],
+  "tactile-assessment-graphic-choice": [
+    {
+      "url": "https://www.brailleauthority.org/sites/default/files/tg/Tactile%20Graphics%20Standards%20and%20Guidelines%202022_a11y.pdf",
+      "publisher": "Braille Authority of North America",
+      "supports": "Unit 1 sections 1.5–1.7 discuss the teaching purpose and tactile representation when a description would give the answer away."
+    }
+  ],
+  "tactile-legend-key-physical-match": [
+    {
+      "url": "https://www.brailleauthority.org/sites/default/files/tg/Tactile%20Graphics%20Standards%20and%20Guidelines%202022_a11y.pdf",
+      "publisher": "Braille Authority of North America",
+      "supports": "Unit 5 sections 5.7.2–5.7.5 require matching key/graphic symbols and describe appropriate order and integration."
+    }
+  ],
+  "tactile-point-symbol-clearance-proof": [
+    {
+      "url": "https://www.brailleauthority.org/sites/default/files/tg/Tactile%20Graphics%20Standards%20and%20Guidelines%202022_a11y.pdf",
+      "publisher": "Braille Authority of North America",
+      "supports": "Unit 3 section 3.4.3.11 specifies minimum point-symbol dimensions and clearance for discrimination."
+    }
+  ],
+  "tactile-inequality-boundary-membership": [
+    {
+      "url": "https://www.brailleauthority.org/sites/default/files/tg/Tactile%20Graphics%20Standards%20and%20Guidelines%202022_a11y.pdf",
+      "publisher": "Braille Authority of North America",
+      "supports": "Unit 10 section 10.2.16 specifies preservation of dotted/solid inequality-graph line significance."
+    }
+  ],
+  "structured-chart-atomic-role-review": [
+    {
+      "url": "https://www.w3.org/TR/graphics-aria/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "Graphics ARIA module differentiates graphics-document, graphics-object and atomic graphics-symbol semantics."
+    }
+  ],
+  "chart-structured-description-navigation": [
+    {
+      "url": "https://www.w3.org/WAI/tutorials/images/complex/",
+      "publisher": "World Wide Web Consortium / WAI",
+      "supports": "Complex Images guidance explains that aria-describedby description output is flat and does not itself expose headings/table structure."
+    },
+    {
+      "url": "https://www.w3.org/WAI/tutorials/tables/caption-summary/",
+      "publisher": "World Wide Web Consortium / WAI",
+      "supports": "Table guidance describes the role of captions and orientation information for reading navigation."
+    }
+  ],
+  "mathml-script-base-grouping-review": [
+    {
+      "url": "https://www.w3.org/TR/MathML3/chapter3-d.html",
+      "publisher": "World Wide Web Consortium",
+      "supports": "MathML 3 Presentation Markup section 3.4 defines the full scripting base and msup argument order."
+    }
+  ],
+  "chart-filter-alternative-scope-parity": [
+    {
+      "url": "https://www.w3.org/WAI/tutorials/images/complex/",
+      "publisher": "World Wide Web Consortium / WAI",
+      "supports": "Complex Images guidance supports equivalent essential information in an alternative, including table-based alternatives."
+    },
+    {
+      "url": "https://www.w3.org/TR/WCAG22/#non-text-content",
+      "publisher": "World Wide Web Consortium",
+      "supports": "WCAG 2.2 SC 1.1.1 establishes the equivalent purpose of text alternatives."
+    }
+  ],
+  "svg-reused-label-reference-scope": [
+    {
+      "url": "https://www.w3.org/TR/svg-aam-1.0/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "SVG-AAM Working Draft section 7.5 describes use-element shadow-tree IDREF resolution. Behavior must be verified for the target implementation."
+    },
+    {
+      "url": "https://www.w3.org/TR/graphics-aria/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "Graphics ARIA defines semantic objects within graphics and accessible graphical structures."
+    }
+  ],
+  "pdf-multiline-link-annotation-unity": [
+    {
+      "url": "https://pdfa.org/wp-content/uploads/2023/07/Tagged-PDF-Best-Practice-Guide.pdf",
+      "publisher": "PDF Association, PDF/UA Technical Working Group",
+      "supports": "Section 4.2.12 describes Link structure elements and association with multiple link annotations, including wrapped links."
+    }
+  ],
+  "spreadsheet-formula-cache-receipt": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/working-with-formulas",
+      "publisher": "Microsoft",
+      "supports": "SpreadsheetML stores the formula definition and can separately store its last calculated cached value."
+    }
+  ],
+  "spreadsheet-string-index-readback": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/how-to-retrieve-the-values-of-cells-in-a-spreadsheet",
+      "publisher": "Microsoft",
+      "supports": "Documents shared-string lookup using the cell type, workbook string table and stored index."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/working-with-the-shared-string-table",
+      "publisher": "Microsoft",
+      "supports": "Describes SpreadsheetML shared text storage and indexed references."
+    }
+  ],
+  "spreadsheet-cell-error-preservation": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.spreadsheet.cellvalues?view=openxml-3.0.1",
+      "publisher": "Microsoft",
+      "supports": "Documents the spreadsheet error cell type alongside numeric and string cell types."
+    }
+  ],
+  "json-pointer-token-escaping": [
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc6901.html",
+      "publisher": "IETF",
+      "supports": "JSON Pointer syntax and evaluation, including escape translation order and exact member matching."
+    }
+  ],
+  "csvw-relation-projection": [
+    {
+      "url": "https://www.w3.org/TR/tabular-metadata/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "CSVW URI-template properties and their combination in section 5.6 for conversion into relationships."
+    }
+  ],
+  "columnar-validity-bitmap-interpretation": [
+    {
+      "url": "https://arrow.apache.org/docs/format/Columnar.html",
+      "publisher": "Apache Arrow",
+      "supports": "Documents array validity bitmaps and buffer layout, including undefined storage content for null slots."
+    },
+    {
+      "url": "https://arrow.apache.org/docs/format/CDataInterface.html",
+      "publisher": "Apache Arrow",
+      "supports": "Describes logical array length and offset when sharing sliced arrays."
+    }
+  ],
+  "parquet-decimal-logical-scale": [
+    {
+      "url": "https://parquet.apache.org/docs/file-format/types/logicaltypes/",
+      "publisher": "Apache Parquet",
+      "supports": "DECIMAL annotation defines unscaled signed integer, scale and precision."
+    }
+  ],
+  "jsonstat-cube-coordinate-order": [
+    {
+      "url": "https://json-stat.org/format/",
+      "publisher": "JSON-stat initiative",
+      "supports": "Defines dataset id/size, category index, row-major value array ordering and null observations."
+    }
+  ],
+  "unicode-normalization-contract": [
+    {
+      "url": "https://www.unicode.org/reports/tr15/",
+      "publisher": "Unicode Consortium",
+      "supports": "Defines NFC/NFD canonical and NFKC/NFKD compatibility normalization forms and their differences."
+    }
+  ],
+  "unicode-normalized-concatenation-boundary": [
+    {
+      "url": "https://www.unicode.org/reports/tr15/",
+      "publisher": "Unicode Consortium",
+      "supports": "Section 1.4 gives the concatenation limitation of Unicode normalization forms and resulting boundary normalization."
+    }
+  ],
+  "unicode-grapheme-preview-boundary": [
+    {
+      "url": "https://www.unicode.org/reports/tr29/",
+      "publisher": "Unicode Consortium",
+      "supports": "Defines extended grapheme clusters and their use as boundaries for user-perceived text selection."
+    }
+  ],
+  "unicode-decoder-replacement-audit": [
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc3629",
+      "publisher": "IETF",
+      "supports": "Defines valid UTF-8 octet sequences."
+    },
+    {
+      "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-23/",
+      "publisher": "Unicode Consortium",
+      "supports": "Describes U+FFFD as a substitute for unknown characters and as a possible encoding-conversion error marker."
+    }
+  ],
+  "unicode-bom-content-boundary": [
+    {
+      "url": "https://www.unicode.org/faq/utf_bom.html",
+      "publisher": "Unicode Consortium",
+      "supports": "Explains initial UTF-8 BOM behavior and separate treatment of U+FEFF inside a text stream."
+    }
+  ],
+  "locale-week-year-label": [
+    {
+      "url": "https://unicode.org/reports/tr35/tr35-dates.html",
+      "publisher": "Unicode Consortium",
+      "supports": "CLDR Part 4 Week Data and Week of Year rules define firstDay, minDays and the year-of-week formatting field."
+    }
+  ],
+  "language-range-filter-completeness": [
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc4647",
+      "publisher": "IETF",
+      "supports": "Sections 3.3 and 3.3.1 define set-valued language-tag filtering and basic subtag matching."
+    }
+  ],
+  "sdmx-attribute-scope-reconciliation": [
+    {
+      "url": "https://docs.sdmx.org/latest/information_model/information_model/4_Data_Structure_Definition_and_Dataset/",
+      "publisher": "SDMX initiative",
+      "supports": "Data Structure Definition information model describes DataAttribute relationships with observations, dimensions and groups."
+    }
+  ],
+  "statistics-observation-qualifier-combination": [
+    {
+      "url": "https://ec.europa.eu/eurostat/en/web/user-guides/data-browser/data-selection-display/tables",
+      "publisher": "Eurostat",
+      "supports": "Data browser guide explains compound flags, including the coexistence of estimate and provisional statuses."
+    }
+  ],
+  "statistics-adjustment-basis-comparison": [
+    {
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Short-term_business_statistics_-_seasonal_adjustment_methods",
+      "publisher": "Eurostat",
+      "supports": "Distinguishes unadjusted, calendar-adjusted and seasonally/calendar-adjusted short-term statistics."
+    }
+  ],
+  "statistics-chain-linked-total-nonadditivity": [
+    {
+      "url": "https://ec.europa.eu/eurostat/documents/24987/4253464/DE-QNA-Inventory-ESA2010-2024.pdf/fcb8aee6-6339-1c75-1459-ec16c47967d3?t=1750165956626#page=21",
+      "publisher": "German Federal Statistical Office / Eurostat",
+      "supports": "Methodology section 3.34 explains non-additivity of chain-linked volume results and recommends preserving published differences."
+    }
+  ],
+  "survey-universe-reference-intersection": [
+    {
+      "url": "https://docs.ddialliance.org/DDI-Lifecycle/3.2/model/item-types/Variable/",
+      "publisher": "DDI Alliance",
+      "supports": "Variable item type specifies the intersection of multiple referenced universe statements."
+    }
+  ],
+  "survey-skip-route-audit": [
+    {
+      "url": "https://www.census.gov/library/working-papers/1988/adrm/rr88-06.html",
+      "publisher": "U.S. Census Bureau",
+      "supports": "Explains questionnaire skip patterns and why questions omitted by route are not missing in the usual sense."
+    }
+  ],
+  "survey-imputation-origin-coverage": [
+    {
+      "url": "https://www150.statcan.gc.ca/n1/pub/12-539-x/2009001/imputation-eng.htm",
+      "publisher": "Statistics Canada",
+      "supports": "Data Quality Guidelines explain replacement of unavailable values and retaining imputation indicators for impact evaluation."
+    },
+    {
+      "url": "https://www150.statcan.gc.ca/n1/pub/12-539-x/steps-etapes/4058328-eng.htm",
+      "publisher": "Statistics Canada",
+      "supports": "Survey imputation guidance requires recorded flags, methods, sources and evaluation of imputed versus original data."
+    }
+  ],
+  "survey-multiple-response-base": [
+    {
+      "url": "https://public.dhe.ibm.com/software/analytics/spss/documentation/statistics/26.0/en/client/Manuals/IBM_SPSS_Statistics_Command_Syntax_Reference.pdf#page=1246",
+      "publisher": "IBM",
+      "supports": "Multiple response BASE instruction distinguishes percentages based on cases or responses."
+    }
+  ],
+  "statistics-pairwise-support-roster": [
+    {
+      "url": "https://usda-ree-ars.github.io/SEAStats/dealing_with_missing_data/dealing_with_missing_data_slides",
+      "publisher": "USDA Agricultural Research Service",
+      "supports": "Describes pairwise available-case analysis and complete-case requirements for multivariable methods."
+    }
+  ],
+  "survey-calibration-control-totals": [
+    {
+      "url": "https://www150.statcan.gc.ca/n1/pub/12-539-x/steps-etapes/4147790-eng.htm",
+      "publisher": "Statistics Canada",
+      "supports": "Estimation guidelines describe calibration against known auxiliary population totals."
+    }
+  ],
+  "survey-longitudinal-weight-role": [
+    {
+      "url": "https://www150.statcan.gc.ca/n1/pub/12-539-x/steps-etapes/4147790-eng.htm",
+      "publisher": "Statistics Canada",
+      "supports": "Estimation guidelines differentiate longitudinal weights adjusted for attrition and cross-sectional weights for each survey wave."
+    }
+  ],
+  "survey-component-subsample-weight": [
+    {
+      "url": "https://wwwn.cdc.gov/nchs/nhanes/tutorials/weighting.aspx",
+      "publisher": "CDC / National Center for Health Statistics",
+      "supports": "Survey weighting tutorial explains designated component subsample weights and their extra selection and response adjustments."
+    }
+  ],
+  "survey-replicate-variance-completeness": [
+    {
+      "url": "https://www2.census.gov/programs-surveys/demo/datasets/fhwar/2016/instructions-for-estimating-variances-using-replicate-weights.pdf#page=4",
+      "publisher": "U.S. Census Bureau",
+      "supports": "Describes full-sample-centered replicate variance with a specified multiplier and subsequent use across statistics."
+    }
+  ],
+  "survey-domain-variance-design-retention": [
+    {
+      "url": "https://wwwn.cdc.gov/nchs/nhanes/tutorials/VarianceEstimation.aspx",
+      "publisher": "CDC / National Center for Health Statistics",
+      "supports": "Variance estimation tutorial advises domain/subpopulation analysis through survey design procedures instead of subsetting raw records before the variance procedure."
+    }
+  ],
+  "publication-search-platform-method": [
+    {
+      "url": "https://link.springer.com/article/10.1186/s13643-020-01542-z",
+      "publisher": "Systematic Reviews (PRISMA-S group)",
+      "supports": "Items 1, 8, 9 and 13 request database/platform, complete executed searches, restrictions and dates."
+    }
+  ],
+  "publication-search-update-method": [
+    {
+      "url": "https://link.springer.com/article/10.1186/s13643-020-01542-z",
+      "publisher": "Systematic Reviews (PRISMA-S group)",
+      "supports": "Item 12 requests disclosure of source or syntax changes and both original and updated searches when syntax changes."
+    }
+  ],
+  "publication-unretrieved-report-flow": [
+    {
+      "url": "https://www.bmj.com/content/372/bmj.n160.full.pdf#page=19",
+      "publisher": "PRISMA 2020 explanation and elaboration, BMJ",
+      "supports": "Item 16a separates unretrievable reports from retrieved reports excluded after assessment."
+    }
+  ],
+  "publication-registered-report-stage-criteria": [
+    {
+      "url": "https://www.elsevier.com/researcher/author/policies-and-guidelines/registered-reports",
+      "publisher": "Elsevier",
+      "supports": "Its Registered Report policy conditions Stage 2 review on protocol and interpretation rather than direction of findings."
+    }
+  ],
+  "publication-artifact-badge-evidence": [
+    {
+      "url": "https://popl25.sigplan.org/track/POPL-2025-artifact-evaluation",
+      "publisher": "ACM SIGPLAN POPL 2025",
+      "supports": "The venue defines archival evidence and two alternative evaluator-based badge levels, with no simultaneous Functional and Reusable badge."
+    }
+  ],
+  "publication-artifact-reuse-demonstration": [
+    {
+      "url": "https://icfp25.sigplan.org/track/icfp-2025-artifacts",
+      "publisher": "ACM SIGPLAN ICFP 2025",
+      "supports": "Its reusable artifact criteria extend functional evaluation with documentation and exercise on inputs beyond the paper."
+    }
+  ],
+  "publication-reproduction-replication-label": [
+    {
+      "url": "https://www.nationalacademies.org/read/25303/chapter/3",
+      "publisher": "National Academies of Sciences, Engineering, and Medicine",
+      "supports": "Distinguishes computational reproducibility from replication with independently obtained data for the same scientific question."
+    }
+  ],
+  "publication-dynamic-query-citation-identity": [
+    {
+      "url": "https://www.rd-alliance.org/wp-content/uploads/2025/04/RDA-DC-Recommendations_250404_2p.pdf#page=1",
+      "publisher": "Research Data Alliance WGDC",
+      "supports": "2025 recommendation 4 defines when a new query PID is required, with supporting timestamp and result verification guidance."
+    }
+  ],
+  "publication-dataset-tombstone-availability": [
+    {
+      "url": "https://www.go-fair.org/fair-principles/",
+      "publisher": "GO FAIR Foundation",
+      "supports": "Principle A2 calls for persistent metadata availability even after the associated data cease to be available."
+    }
+  ],
+  "publication-correction-notice-targets": [
+    {
+      "url": "https://www.crossref.org/documentation/register-maintain-records/maintaining-your-metadata/registering-updates",
+      "publisher": "Crossref",
+      "supports": "Its separate update-notice schema includes examples of one notice correcting multiple documents and records targets on the notice."
+    }
+  ],
+  "publication-retraction-label-detached-copy": [
+    {
+      "url": "https://www.niso.org/publications/rp-45-2024-crec",
+      "publisher": "NISO",
+      "supports": "RP-45-2024 defines practices for communicating established retraction, removal and concern statuses across formats and metadata."
+    },
+    {
+      "url": "https://members.publicationethics.org/sites/default/files/retraction-guidelines-cope.pdf#page=2",
+      "publisher": "COPE",
+      "supports": "The 2019 guidance calls for linking notices to retracted articles across online versions."
+    }
+  ],
+  "publication-peer-review-information-dimensions": [
+    {
+      "url": "https://www.niso.org/publications/z39106-2023-peerreview",
+      "publisher": "NISO",
+      "supports": "Z39.106-2023 separates review information published from post-publication commenting in sections 2.3 and 2.4."
+    }
+  ],
+  "publication-software-reference-product-type": [
+    {
+      "url": "https://force11.org/info/software-citation-principles-published-2016/",
+      "publisher": "FORCE11",
+      "supports": "Software citation principles treat software as a citable research product with persistent, specific identification."
+    }
+  ],
+  "publication-figure-composite-source-boundaries": [
+    {
+      "url": "https://research-figure-guide.nature.com/figures/image-integrity/",
+      "publisher": "Nature research figure guide",
+      "supports": "Image integrity guidance requires distinct captures to be clearly marked and explained where permitted juxtaposition is necessary."
+    }
+  ],
+  "publication-figure-reused-control-disclosure": [
+    {
+      "url": "https://research-figure-guide.nature.com/figures/image-integrity/",
+      "publisher": "Nature research figure guide",
+      "supports": "Its image integrity guidance requires explicit labels for intentionally duplicated panels."
+    }
+  ],
+  "publication-figure-control-adjustment-comparability": [
+    {
+      "url": "https://research-figure-guide.nature.com/figures/image-integrity/",
+      "publisher": "Nature research figure guide",
+      "supports": "It describes applying whole-image adjustments consistently across corresponding controls."
+    }
+  ],
+  "publication-sedml-repeat-state-reset": [
+    {
+      "url": "https://sed-ml.org/documents/sed-ml-L1V3.pdf#page=44",
+      "publisher": "SED-ML Community",
+      "supports": "Level 1 Version 3 repeatedTask specifies initial-state reset before the iteration’s changes and subtask sequence."
+    }
+  ],
+  "publication-ode-completion-reason": [
+    {
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html?highlight=solve_ivp",
+      "publisher": "SciPy",
+      "supports": "The solve_ivp return contract distinguishes successful endpoint completion, terminal event and step failure."
+    }
+  ],
+  "publication-optimization-bound-claim": [
+    {
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html",
+      "publisher": "SciPy",
+      "supports": "The minimization solver distinguishes the returned objective from its lower-bound estimate. The exercise requires separate validation of the bound before use."
+    }
+  ],
+  "publication-system-residual-solution-accuracy": [
+    {
+      "url": "https://netlib.org/lapack/lug/node81.html",
+      "publisher": "LAPACK Users’ Guide",
+      "supports": "Explains equation residual, solution error and their relationship to conditioning."
+    }
+  ],
+  "publication-observed-grid-convergence-order": [
+    {
+      "url": "https://www.grc.nasa.gov/www/wind/valid/tutorial/spatconv.html",
+      "publisher": "NASA Glenn Research Center",
+      "supports": "Describes observed discretization order from numerical error versus grid size and the need to establish the asymptotic range."
+    }
+  ],
+  "publication-model-verification-validation": [
+    {
+      "url": "https://www.grc.nasa.gov/www/wind/valid/tutorial/verassess.html",
+      "publisher": "NASA Glenn Research Center",
+      "supports": "Distinguishes verification of model implementation and numerical calculation."
+    },
+    {
+      "url": "https://www.grc.nasa.gov/www/wind/valid/tutorial/valassess.html",
+      "publisher": "NASA Glenn Research Center",
+      "supports": "Describes validation through comparison of computational models with physical experimental evidence."
+    }
+  ],
+  "iiif-canvas-coordinate-remapping": [
+    {
+      "url": "https://iiif.io/api/cookbook/recipe/0004-canvas-size/",
+      "publisher": "International Image Interoperability Framework Consortium",
+      "supports": "The IIIF Cookbook documents stable Canvas coordinates with images of differing dimensions."
+    },
+    {
+      "url": "https://iiif.io/api/presentation/3.0/",
+      "publisher": "International Image Interoperability Framework Consortium",
+      "supports": "Presentation 3 defines Canvases and spatial annotation segments."
+    }
+  ],
+  "iiif-composite-painting-order": [
+    {
+      "url": "https://iiif.io/api/cookbook/recipe/0036-composition-from-multiple-images/",
+      "publisher": "International Image Interoperability Framework Consortium",
+      "supports": "IIIF Cookbook explains ordered composition, target region placement and viewer support differences."
+    }
+  ],
+  "iiif-choice-alternative-view-semantics": [
+    {
+      "url": "https://iiif.io/api/cookbook/recipe/0033-choice/",
+      "publisher": "International Image Interoperability Framework Consortium",
+      "supports": "IIIF Cookbook distinguishes selectable images of one Canvas from multiple jointly painted sources."
+    }
+  ],
+  "iiif-foldout-nonpaged-presentation": [
+    {
+      "url": "https://iiif.io/api/cookbook/recipe/0035-foldouts/",
+      "publisher": "International Image Interoperability Framework Consortium",
+      "supports": "IIIF Cookbook explains differing foldout extents, separate Canvases and non-paged behavior for supplemental views."
+    }
+  ],
+  "iiif-layer-specific-annotation": [
+    {
+      "url": "https://iiif.io/api/cookbook/recipe/0326-annotating-image-layer/",
+      "publisher": "International Image Interoperability Framework Consortium",
+      "supports": "IIIF Cookbook describes associating annotations with specific images or layers, including layer-dependent details."
+    }
+  ],
+  "iiif-transcription-annotation-role": [
+    {
+      "url": "https://iiif.io/api/presentation/3.0/",
+      "publisher": "International Image Interoperability Framework Consortium",
+      "supports": "Presentation 3 sections 3.5 and 5.3 distinguish painting representation from supplementing derived transcription and the related Canvas properties."
+    }
+  ],
+  "iiif-image-tile-edge-reconstruction": [
+    {
+      "url": "https://iiif.io/api/image/3.0/implementation/",
+      "publisher": "International Image Interoperability Framework Consortium",
+      "supports": "Image API 3 Implementation Notes section 3 explains tile-region clipping and gives a ceil-based edge-size calculation, with rounding implementation-dependent."
+    }
+  ],
+  "iiif-image-delivery-limit-review": [
+    {
+      "url": "https://iiif.io/api/image/3.0/",
+      "publisher": "International Image Interoperability Framework Consortium",
+      "supports": "Image API 3 section 5.2 defines independent maximum-width, maximum-height and maximum-area limits."
+    },
+    {
+      "url": "https://iiif.io/api/image/3.0/implementation/",
+      "publisher": "International Image Interoperability Framework Consortium",
+      "supports": "Implementation Notes section 4 discusses checking independent constraints without assuming one scaling algorithm."
+    }
+  ],
+  "iiif-article-range-segment-navigation": [
+    {
+      "url": "https://iiif.io/api/cookbook/recipe/0025-newspaper-article-index/",
+      "publisher": "International Image Interoperability Framework Consortium",
+      "supports": "IIIF Cookbook demonstrates Range references to noncontiguous Canvas regions for article navigation."
+    }
+  ],
+  "iiif-linked-representation-resource-role": [
+    {
+      "url": "https://iiif.io/api/cookbook/recipe/0046-rendering/",
+      "publisher": "International Image Interoperability Framework Consortium",
+      "supports": "IIIF Cookbook compares rendering, homepage and seeAlso links and their attachment scope."
+    },
+    {
+      "url": "https://iiif.io/api/cookbook/recipe/0053-seeAlso/",
+      "publisher": "International Image Interoperability Framework Consortium",
+      "supports": "IIIF Cookbook explains linking machine-readable structured descriptions via seeAlso."
+    }
+  ],
+  "tei-fragmentary-witness-reading-support": [
+    {
+      "url": "https://www.tei-c.org/release/doc/tei-p5-doc/en/html/TC.html",
+      "publisher": "Text Encoding Initiative Consortium",
+      "supports": "TEI P5 chapter 13.1.5 describes recording starts/ends of fragmentary witnesses and lacunae."
+    }
+  ],
+  "tei-apparatus-endpoint-reconstruction": [
+    {
+      "url": "https://www.tei-c.org/release/doc/tei-p5-doc/en/html/TC.html",
+      "publisher": "Text Encoding Initiative Consortium",
+      "supports": "TEI P5 chapter 13.2.2 defines exact from/to anchors under double-end-point attachment."
+    }
+  ],
+  "tei-witness-detail-target-scope": [
+    {
+      "url": "https://www.tei-c.org/release/doc/tei-p5-doc/en/html/TC.html",
+      "publisher": "Text Encoding Initiative Consortium",
+      "supports": "TEI P5 chapter 13.1.4.1 describes linking witness-detail information to a reading and specified witnesses."
+    },
+    {
+      "url": "https://www.tei-c.org/Vault/P5/4.12.0/doc/tei-p5-doc/en/html/ref-witDetail.html",
+      "publisher": "Text Encoding Initiative Consortium",
+      "supports": "The witDetail element reference defines the detail target and fallback association with a preceding reading."
+    }
+  ],
+  "tei-virtual-join-content-scope": [
+    {
+      "url": "https://www.tei-c.org/Vault/P5/4.12.0/doc/tei-p5-doc/en/html/ref-join.html",
+      "publisher": "Text Encoding Initiative Consortium",
+      "supports": "TEI join element defines aggregation, result and the distinct root versus branches scopes."
+    }
+  ],
+  "tei-parallel-edition-page-markers": [
+    {
+      "url": "https://www.tei-c.org/Vault/P5/4.12.0/doc/tei-p5-doc/en/html/ref-att.edition.html",
+      "publisher": "Text Encoding Initiative Consortium",
+      "supports": "TEI att.edition provides edition information for milestones."
+    },
+    {
+      "url": "https://www.tei-c.org/release/doc/tei-p5-doc/en/html/ref-pb.html",
+      "publisher": "Text Encoding Initiative Consortium",
+      "supports": "TEI pb records a page beginning and carries edition attributes."
+    }
+  ],
+  "tei-token-boundary-milestone-review": [
+    {
+      "url": "https://www.tei-c.org/Vault/P5/4.12.0/doc/tei-p5-doc/en/html/ref-att.breaking.html",
+      "publisher": "Text Encoding Initiative Consortium",
+      "supports": "TEI att.breaking defines whether a milestone marks an orthographic token boundary, including no and maybe."
+    }
+  ],
+  "tei-locus-image-transcription-link-role": [
+    {
+      "url": "https://www.tei-c.org/Vault/P5/4.12.0/doc/tei-p5-doc/en/html/ref-locus.html",
+      "publisher": "Text Encoding Initiative Consortium",
+      "supports": "TEI locus guidance distinguishes target pointing to transcription and facs pointing to the corresponding visual source."
+    }
+  ],
+  "tei-ms-part-versus-intellectual-item": [
+    {
+      "url": "https://www.tei-c.org/Vault/P5/4.12.0/doc/tei-p5-doc/en/html/ref-msPart.html",
+      "publisher": "Text Encoding Initiative Consortium",
+      "supports": "TEI msPart identifies an originally distinct manuscript or part now in a composite volume."
+    },
+    {
+      "url": "https://www.tei-c.org/Vault/P5/4.12.0/doc/tei-p5-doc/en/html/ref-msItem.html",
+      "publisher": "Text Encoding Initiative Consortium",
+      "supports": "TEI msItem describes an individual work or item within intellectual manuscript content."
+    }
+  ],
+  "tei-transposition-two-order-readback": [
+    {
+      "url": "https://www.tei-c.org/Vault/P5/4.12.0/doc/tei-p5-doc/en/html/ref-transpose.html",
+      "publisher": "Text Encoding Initiative Consortium",
+      "supports": "TEI transpose records an ordered list of pointers for textual recombination based on documentary marks."
+    }
+  ],
+  "ead-container-parent-request-resolution": [
+    {
+      "url": "https://www.loc.gov/ead/EAD3taglib/EAD3-TL-eng.html",
+      "publisher": "Society of American Archivists / Library of Congress, EAD3 Tag Library",
+      "supports": "The container entry describes nested parent links identifying the enclosing physical container."
+    }
+  ],
+  "ead-record-versus-material-identifiers": [
+    {
+      "url": "https://www.loc.gov/ead/EAD3taglib/EAD3-TL-eng.html",
+      "publisher": "Society of American Archivists / Library of Congress, EAD3 Tag Library",
+      "supports": "EAD3 otherrecordid and recordid are within control. Unitid identifies the described materials."
+    }
+  ],
+  "ead-digital-object-set-coverage": [
+    {
+      "url": "https://www.loc.gov/ead/EAD3taglib/EAD3-TL-eng.html",
+      "publisher": "Society of American Archivists / Library of Congress, EAD3 Tag Library",
+      "supports": "EAD3 dao/daoset entries describe grouped digital representations and part/whole coverage relative to described material."
+    }
+  ],
+  "ead-original-and-alternate-form-routing": [
+    {
+      "url": "https://www.loc.gov/ead/EAD3taglib/EAD3-TL-eng.html",
+      "publisher": "Society of American Archivists / Library of Congress, EAD3 Tag Library",
+      "supports": "EAD3 altformavail and originalsloc have distinct directional scope for copies and original materials."
+    }
+  ],
+  "ead-separated-versus-related-material": [
+    {
+      "url": "https://www.loc.gov/ead/EAD3taglib/EAD3-TL-eng.html",
+      "publisher": "Society of American Archivists / Library of Congress, EAD3 Tag Library",
+      "supports": "EAD3 separatedmaterial concerns physically separated provenance-related material. Relatedmaterial concerns otherwise associated materials outside the described aggregate."
+    }
+  ],
+  "ead-additional-finding-aid-content-boundary": [
+    {
+      "url": "https://www.loc.gov/ead/EAD3taglib/EAD3-TL-eng.html",
+      "publisher": "Society of American Archivists / Library of Congress, EAD3 Tag Library",
+      "supports": "The EAD3 otherfindaid entry distinguishes identifying an alternate guide from encoding its content as the archival unit."
+    }
+  ],
+  "rare-book-manifestation-imperfect-item-extent": [
+    {
+      "url": "https://bsc.rbms.info/DCRMR/general-rules/Data-provenance/",
+      "publisher": "RBMS Bibliographic Standards Committee",
+      "supports": "DCRMR 0.1.22 discusses basing a manifestation description on a verified complete exemplar and recording copy-specific imperfections."
+    },
+    {
+      "url": "https://bsc.rbms.info/DCRMR/additional-notes/Note-on-extent-of-item/",
+      "publisher": "RBMS Bibliographic Standards Committee",
+      "supports": "DCRMR 9.43.3.2 addresses item-specific imperfections affecting extent."
+    }
+  ],
+  "rare-book-bibliographic-format-evidence": [
+    {
+      "url": "https://bsc.rbms.info/DCRMR/phys-desc/Bibliographic-format/",
+      "publisher": "RBMS Bibliographic Standards Committee",
+      "supports": "DCRMR 6.29 defines bibliographic format using the relationship between original sheet and resulting leaf and allows mixed format terms."
+    }
+  ],
+  "rare-book-signature-gathering-mismatch": [
+    {
+      "url": "https://bsc.rbms.info/DCRMR/phys-desc/Note-on-extent-of-manifestation/",
+      "publisher": "RBMS Bibliographic Standards Committee",
+      "supports": "DCRMR 6.215.44.4 directs catalogers to note discrepancies between signatures and actual gatherings."
+    }
+  ],
+  "rare-book-folded-plate-attachment-count": [
+    {
+      "url": "https://bsc.rbms.info/DCRMR/phys-desc/Extent-of-manifestation/",
+      "publisher": "RBMS Bibliographic Standards Committee",
+      "supports": "DCRMR 6.21.427.1 distinguishes outer-attached folded plates and plates bound at their inner margin for extent."
+    }
+  ],
+  "rare-book-title-page-plate-classification": [
+    {
+      "url": "https://bsc.rbms.info/DCRMR/phys-desc/Extent-of-manifestation/",
+      "publisher": "RBMS Bibliographic Standards Committee",
+      "supports": "DCRMR 6.21.426.4 specifies when a non-letterpress title page outside letterpress gatherings is counted as a plate."
+    },
+    {
+      "url": "https://bsc.rbms.info/DCRMR/phys-desc/Note-on-extent-of-manifestation/",
+      "publisher": "RBMS Bibliographic Standards Committee",
+      "supports": "DCRMR 6.215.426.1 requires a note identifying a title page included as a plate."
+    }
+  ],
+  "rare-book-issued-with-versus-bound-with": [
+    {
+      "url": "https://bsc.rbms.info/DCRMR/additional-notes/Bound-with/",
+      "publisher": "RBMS Bibliographic Standards Committee",
+      "supports": "DCRMR 9.45 identifies items bound together subsequent to publication."
+    },
+    {
+      "url": "https://bsc.rbms.info/DCRMR/additional-notes/On-carrier-unit-with/",
+      "publisher": "RBMS Bibliographic Standards Committee",
+      "supports": "DCRMR 9.34 distinguishes separately described parts issued together on the same carrier."
+    }
+  ],
+  "rare-book-transcribed-and-corrected-publication-place": [
+    {
+      "url": "https://bsc.rbms.info/DCRMR/ppdm/Place-of-publication/",
+      "publisher": "RBMS Bibliographic Standards Committee",
+      "supports": "DCRMR 5.21.36 specifies transcription of incorrect place statements and supplied correction with explanatory evidence when supported."
+    }
+  ],
+  "ead-parallel-versus-disjoint-physical-extent": [
+    {
+      "url": "https://www.loc.gov/ead/EAD3taglib/EAD3-TL-eng.html",
+      "publisher": "Society of American Archivists / Library of Congress, EAD3 Tag Library",
+      "supports": "The physdescset entry defines parallel versus disparate-part statements, child coverage implications and whole/part parent coverage."
+    }
+  ],
+  "schema-default-validation-separation": [
+    {
+      "url": "https://json-schema.org/understanding-json-schema/reference/annotations",
+      "publisher": "JSON Schema project",
+      "supports": "Explains default as an annotation and distinguishes validation from filling in absent values."
+    }
+  ],
+  "schema-composed-property-closure": [
+    {
+      "url": "https://json-schema.org/draft/2020-12/json-schema-core",
+      "publisher": "JSON Schema project",
+      "supports": "Core sections 10.3.2 and 11.3 define additionalProperties and unevaluatedProperties evaluation scope."
+    }
+  ],
+  "schema-exclusive-alternative-overlap": [
+    {
+      "url": "https://json-schema.org/draft/2020-12/json-schema-core",
+      "publisher": "JSON Schema project",
+      "supports": "Core section 10.2.1.3 states the exact-one successful subschema requirement."
+    }
+  ],
+  "schema-format-vocabulary-assurance": [
+    {
+      "url": "https://json-schema.org/draft/2020-12/json-schema-validation",
+      "publisher": "JSON Schema project",
+      "supports": "Section 7 distinguishes Format-Annotation and Format-Assertion vocabularies and associated validator requirements."
+    }
+  ],
+  "schema-resource-reference-base": [
+    {
+      "url": "https://json-schema.org/draft/2020-12/json-schema-core",
+      "publisher": "JSON Schema project",
+      "supports": "Sections 8.2.1 and 9.2 define schema-resource identity and URI resolution against the applicable base."
+    }
+  ],
+  "avro-reader-field-default-direction": [
+    {
+      "url": "https://avro.apache.org/docs/1.12.0/specification/",
+      "publisher": "Apache Avro",
+      "supports": "Schema Resolution documents directional record field matching, reader defaults, ignored extra writer fields and required-field failure."
+    }
+  ],
+  "avro-enum-reader-unknown-symbol": [
+    {
+      "url": "https://avro.apache.org/docs/1.12.0/specification/",
+      "publisher": "Apache Avro",
+      "supports": "Enum resolution uses the reader’s enum default for an unrecognized writer symbol or signals a resolution error."
+    }
+  ],
+  "avro-union-branch-index-binding": [
+    {
+      "url": "https://avro.apache.org/docs/1.12.0/specification/",
+      "publisher": "Apache Avro",
+      "supports": "Binary union encoding uses the zero-based writer schema alternative. Schema resolution defines matching to reader alternatives."
+    }
+  ],
+  "avro-canonical-form-claim-scope": [
+    {
+      "url": "https://avro.apache.org/docs/1.12.0/specification/",
+      "publisher": "Apache Avro",
+      "supports": "Parsing Canonical Form transformations strip attributes outside the specified parsing-relevant set. Schema resolution separately uses reader defaults."
+    }
+  ],
+  "protobuf-retired-field-number-reservation": [
+    {
+      "url": "https://protobuf.dev/programming-guides/proto3/",
+      "publisher": "Protocol Buffers project",
+      "supports": "Language Guide describes the consequences of field-number reuse and reservation after field removal."
+    }
+  ],
+  "protojson-wire-name-compatibility": [
+    {
+      "url": "https://protobuf.dev/programming-guides/json/",
+      "publisher": "Protocol Buffers project",
+      "supports": "ProtoJSON field names are derived from protobuf field names or explicitly set through json_name. JSON compatibility has separate considerations."
+    }
+  ],
+  "protobuf-explicit-presence-roundtrip": [
+    {
+      "url": "https://protobuf.dev/programming-guides/field_presence/",
+      "publisher": "Protocol Buffers project",
+      "supports": "Field Presence application note distinguishes implicit and explicit presence during serialization, merge and change compatibility."
+    }
+  ],
+  "protojson-fieldmask-name-roundtrip": [
+    {
+      "url": "https://protobuf.dev/programming-guides/json/",
+      "publisher": "Protocol Buffers project",
+      "supports": "Non-Round Trippable FieldMasks section explains loss involving digits and underscores under JSON name conversion."
+    }
+  ],
+  "json-merge-patch-member-role": [
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc7396.html",
+      "publisher": "IETF",
+      "supports": "Defines JSON Merge Patch processing including null-as-removal and replacement of arrays."
+    }
+  ],
+  "json-patch-evolving-array-indices": [
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc6902.html",
+      "publisher": "IETF",
+      "supports": "Section 4 defines ordered patch operations, including removal and subsequent array index shifts."
+    }
+  ],
+  "yaml-block-scalar-linebreak-contract": [
+    {
+      "url": "https://yaml.org/spec/1.2.2/",
+      "publisher": "YAML Language Development Team",
+      "supports": "Sections 8.1.1.2, 8.1.2 and 8.1.3 define block chomping, literal and folded scalar styles."
+    }
+  ],
+  "openapi-array-parameter-serialization": [
+    {
+      "url": "https://spec.openapis.org/oas/v3.0.4.html",
+      "publisher": "OpenAPI Initiative",
+      "supports": "Parameter style/explode examples define repeated names for exploded form arrays and comma-separated values for non-exploded arrays."
+    }
+  ],
+  "openapi-directional-required-fields": [
+    {
+      "url": "https://spec.openapis.org/oas/v3.0.4.html",
+      "publisher": "OpenAPI Initiative",
+      "supports": "Schema Object readOnly and writeOnly definitions specify direction-dependent required semantics in version 3.0.4."
+    }
+  ],
+  "cloudevents-json-payload-representation": [
+    {
+      "url": "https://raw.githubusercontent.com/cloudevents/spec/v1.0.2/cloudevents/formats/json-format.md",
+      "publisher": "CloudEvents project",
+      "supports": "JSON format section 3.1 specifies mutual exclusivity of payload members and explicit null distinction."
+    }
+  ],
+  "json-canonicalization-object-array-order": [
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc8785.html",
+      "publisher": "RFC Editor",
+      "supports": "JSON Canonicalization Scheme sections 3.2.1 and 3.2.3 define whitespace removal, nested property sorting and retention of array order."
+    }
+  ],
+  "provenance-derivation-influence-evidence": [
+    {
+      "url": "https://www.w3.org/TR/prov-dm/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "PROV-DM sections 2.1.2 and 5.2.1 distinguish activity usage/generation from a specific influence-dependent derivation."
+    }
+  ],
+  "provenance-event-order-consistency": [
+    {
+      "url": "https://www.w3.org/TR/prov-constraints/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "Constraints 36–38 specify the required relative order of generation, usage and invalidation events."
+    }
+  ],
+  "provenance-bundle-source-attribution": [
+    {
+      "url": "https://www.w3.org/TR/prov-dm/",
+      "publisher": "World Wide Web Consortium",
+      "supports": "Section 5.4 defines bundles as named sets of provenance descriptions and their own entity-level provenance."
+    }
+  ],
+  "rocrate-metadata-root-binding": [
+    {
+      "url": "https://www.researchobject.org/ro-crate/specification/1.1/root-data-entity.html",
+      "publisher": "RO-Crate community",
+      "supports": "Version 1.1 defines the Root Data Entity and demonstrates its relationship to the metadata descriptor."
+    },
+    {
+      "url": "https://www.researchobject.org/ro-crate/specification/1.1/metadata.html",
+      "publisher": "RO-Crate community",
+      "supports": "Distinguishes the crate dataset, its data and contextual entities."
+    }
+  ],
+  "rocrate-described-versus-local-payload": [
+    {
+      "url": "https://www.researchobject.org/ro-crate/specification/1.1/data-entities.html",
+      "publisher": "RO-Crate community",
+      "supports": "Version 1.1 permits web-based Data Entities and does not require description of every local file or directory."
+    }
+  ],
+  "workflow-crate-parameter-realization": [
+    {
+      "url": "https://www.researchobject.org/workflow-run-crate/profiles/0.5/workflow_run_crate/",
+      "publisher": "Workflow Run RO-Crate working group",
+      "supports": "Profile 0.5 defines FormalParameter, exampleOfWork realizations and exclusion of auxiliary objects from invented formal-slot mappings."
+    }
+  ],
+  "spdx-build-runtime-dependency-roles": [
+    {
+      "url": "https://spdx.github.io/spdx-spec/v2.3.1/relationships-between-SPDX-elements/",
+      "publisher": "SPDX project",
+      "supports": "Clause 11 lists BUILD_DEPENDENCY_OF and RUNTIME_DEPENDENCY_OF with their direction and respective meaning."
+    }
+  ],
+  "cyclonedx-composition-coverage-claim": [
+    {
+      "url": "https://cyclonedx.org/docs/1.6/json/",
+      "publisher": "CycloneDX project",
+      "supports": "Version 1.6 composition aggregate statuses distinguish complete, incomplete and various partial relationship scopes."
+    }
+  ],
+  "build-provenance-requested-resolved-input": [
+    {
+      "url": "https://slsa.dev/spec/v1.1/provenance",
+      "publisher": "SLSA project",
+      "supports": "BuildDefinition guidance distinguishes actual externally supplied parameter values from resolved dependency descriptors and metadata."
+    }
+  ],
+  "python-wheel-target-compatibility": [
+    {
+      "url": "https://packaging.python.org/en/latest/specifications/platform-compatibility-tags/",
+      "publisher": "Python Packaging Authority",
+      "supports": "Compatibility tag specification describes interpreter, ABI and platform tags used for distribution compatibility."
+    },
+    {
+      "url": "https://packaging.python.org/en/latest/specifications/core-metadata/",
+      "publisher": "Python Packaging Authority",
+      "supports": "Core metadata Requires-Python field identifies compatible Python versions."
+    }
+  ],
+  "python-conditional-dependency-target": [
+    {
+      "url": "https://packaging.python.org/en/latest/specifications/dependency-specifiers/",
+      "publisher": "Python Packaging Authority",
+      "supports": "Defines dependency marker evaluation and environment fields."
+    },
+    {
+      "url": "https://packaging.python.org/en/latest/specifications/core-metadata/",
+      "publisher": "Python Packaging Authority",
+      "supports": "Defines Requires-Dist and conditional requirements associated with optional features."
+    }
+  ],
+  "semver-build-metadata-precedence": [
+    {
+      "url": "https://semver.org/spec/v2.0.0.html",
+      "publisher": "Semantic Versioning project",
+      "supports": "Rules 9–11 define pre-release ordering, numeric comparison and omission of build metadata from precedence."
+    }
+  ],
+  "reproducible-build-timestamp-clamp": [
+    {
+      "url": "https://reproducible-builds.org/specs/source-date-epoch/",
+      "publisher": "Reproducible Builds project",
+      "supports": "Defines the deterministic epoch, replacement of embedded current timestamps and clamping of other execution-specific timestamps."
+    }
+  ],
+  "oci-layer-overlay-view-reconciliation": [
+    {
+      "url": "https://github.com/opencontainers/image-spec/blob/v1.1.0/layer.md",
+      "publisher": "Open Container Initiative",
+      "supports": "Layer specification describes ordinary and opaque whiteout semantics and lower-layer scope."
+    }
+  ],
+  "field-qc-primary-flag": [
+    {
+      "url": "https://cdn.ioos.noaa.gov/media/2020/07/QARTOD-Data-Flags-Manual_version1.2final.pdf#page=8",
+      "publisher": "U.S. IOOS",
+      "supports": "The flags manual describes aggregation of detailed outcomes into a primary status according to worst applicable quality."
+    }
+  ],
+  "field-qc-stage-flag-provenance": [
+    {
+      "url": "https://cdn.ioos.noaa.gov/media/2020/03/QARTOD_TS_Manual_Update2_200324_final.pdf#page=23",
+      "publisher": "U.S. IOOS",
+      "supports": "The temperature/salinity manual section 3.1 describes preserving historical real-time flags and creating separate postprocessing flags."
+    }
+  ],
+  "field-qc-isolated-spike-test": [
+    {
+      "url": "https://cdn.ioos.noaa.gov/media/2020/03/QARTOD_TS_Manual_Update2_200324_final.pdf#page=28",
+      "publisher": "U.S. IOOS",
+      "supports": "Test 6 compares the middle observation with the mean of its neighbors using locally established thresholds."
+    }
+  ],
+  "field-qc-seasonal-range-vs-gross-range": [
+    {
+      "url": "https://cdn.ioos.noaa.gov/media/2020/03/QARTOD_TS_Manual_Update2_200324_final.pdf#page=27",
+      "publisher": "U.S. IOOS",
+      "supports": "The temperature/salinity manual defines gross-range and season-dependent climatology tests separately, with local bounds."
+    }
+  ],
+  "field-profile-density-inversion-review": [
+    {
+      "url": "https://cdn.ioos.noaa.gov/media/2020/03/QARTOD_TS_Manual_Update2_200324_final.pdf#page=32",
+      "publisher": "U.S. IOOS",
+      "supports": "Test 13 identifies possible density inversions by checking profile density ordering against increasing pressure."
+    }
+  ],
+  "field-argo-adjusted-parameter-selection": [
+    {
+      "url": "https://argo.ucsd.edu/data/how-to-use-argo-files/",
+      "publisher": "Argo Program",
+      "supports": "Core profile variable selection is based on DATA_MODE and quality metadata is specific to the raw or adjusted representation."
+    }
+  ],
+  "field-seawater-salinity-composition-term": [
+    {
+      "url": "https://teos-10.org/pubs/gsw/v3_04/pdf/TEOS-10_Manual.pdf#page=17",
+      "publisher": "IOC/SCOR/IAPSO TEOS-10",
+      "supports": "The manual describes deriving reference salinity and adding its composition anomaly to estimate Absolute Salinity."
+    }
+  ],
+  "field-wind-scalar-vs-resultant-speed": [
+    {
+      "url": "https://www.ndbc.noaa.gov/faq/wndav.shtml",
+      "publisher": "NOAA National Data Buoy Center",
+      "supports": "The measurement method description distinguishes scalar speed averages from true vector averaging of speed and direction."
+    },
+    {
+      "url": "https://cdn.ioos.noaa.gov/media/2017/12/ndbc_handbook_automated_data_quality_control_2009.pdf#page=18",
+      "publisher": "NOAA National Data Buoy Center",
+      "supports": "The handbook documents scalar averaging for the wind speed quantity in the specified product."
+    }
+  ],
+  "field-snowfall-versus-ground-depth": [
+    {
+      "url": "https://www.weather.gov/gsp/snow",
+      "publisher": "NOAA National Weather Service",
+      "supports": "The snowfall measurement guidance distinguishes accumulation over an observation period from the depth present at the observation time."
+    }
+  ],
+  "field-snow-water-equivalent-density": [
+    {
+      "url": "https://www.nrcs.usda.gov/resources/education-and-teaching-materials/climate-glossary",
+      "publisher": "USDA Natural Resources Conservation Service",
+      "supports": "The climate glossary describes snow-water equivalent and its relationship to snow depth and density."
+    }
+  ],
+  "field-station-metadata-discontinuity": [
+    {
+      "url": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-monthly",
+      "publisher": "NOAA National Centers for Environmental Information",
+      "supports": "GHCN-M documentation describes nonclimatic series inhomogeneities and reference-based comparison for identifying and assessing them."
+    }
+  ],
+  "field-stage-rating-version": [
+    {
+      "url": "https://pubs.usgs.gov/sir/2022/5083/sir20225083.pdf#page=11",
+      "publisher": "U.S. Geological Survey",
+      "supports": "The streamflow computation report describes stage-discharge ratings, changes in the relationship and time-varying rating shifts."
+    }
+  ],
+  "field-stage-rating-inapplicable": [
+    {
+      "url": "https://pubs.usgs.gov/sir/2022/5083/sir20225083.pdf#page=11",
+      "publisher": "U.S. Geological Survey",
+      "supports": "The streamflow computation report discusses invalid stage-to-discharge relationships under backwater and treatment of estimated discharge."
+    }
+  ],
+  "field-discharge-signed-section-sum": [
+    {
+      "url": "https://pubs.usgs.gov/tm/tm3-a8/tm3a8.pdf#page=18",
+      "publisher": "U.S. Geological Survey",
+      "supports": "The discharge-measurement manual describes computing section discharge through area-times-velocity subsections and summing their contributions."
+    }
+  ],
+  "field-composite-volume-weighted-quantity": [
+    {
+      "url": "https://pubs.usgs.gov/of/2007/1346/pdf/appendix10.pdf#page=24",
+      "publisher": "U.S. Geological Survey",
+      "supports": "USGS reporting terminology distinguishes time-weighted and discharge-weighted concentration, including how discharge-weighted averages are computed."
+    }
+  ],
+  "field-sample-holding-time-evidence": [
+    {
+      "url": "https://pubs.usgs.gov/sir/2026/5014/sir20265014.pdf#page=10",
+      "publisher": "U.S. Geological Survey",
+      "supports": "The report documents assessment of sample holding-time exceedances and result qualification in an environmental data quality review."
+    }
+  ],
+  "field-metrological-traceability-chain": [
+    {
+      "url": "https://www.nist.gov/metrology/metrological-traceability",
+      "publisher": "National Institute of Standards and Technology",
+      "supports": "NIST explains result-level metrological traceability through a documented unbroken chain of calibrations with uncertainty contributions."
+    }
+  ],
+  "field-calibration-versus-adjustment": [
+    {
+      "url": "https://jcgm.bipm.org/vim/en/2.39.html",
+      "publisher": "Joint Committee for Guides in Metrology",
+      "supports": "VIM defines calibration in terms of a documented measurement relationship under specified conditions and distinguishes it from adjustment and verification."
+    }
+  ],
+  "field-water-sample-fraction-label": [
+    {
+      "url": "https://pubs.usgs.gov/of/2007/1346/pdf/appendix10.pdf",
+      "publisher": "U.S. Geological Survey",
+      "supports": "USGS annual data report terminology distinguishes defined dissolved, suspended and whole-water results and documents comparability limitations."
+    }
+  ],
+  "field-metrology-guarded-acceptance": [
+    {
+      "url": "https://www.bipm.org/documents/20126/2071204/JCGM_106_2012_E.pdf",
+      "publisher": "Joint Committee for Guides in Metrology",
+      "supports": "JCGM 106 discusses tolerance intervals, acceptance intervals and guarded acceptance when measurement uncertainty is considered."
+    }
+  ],
+  "field-seasonal-status-onset-bracket": [
+    {
+      "url": "https://www.usanpn.org/files/npn/reports/USA-NPN-Phenology_Report_Guide.pdf#page=28",
+      "publisher": "USA National Phenology Network",
+      "supports": "The report guide discusses onset estimates and the uncertainty associated with the interval between a prior no observation and an observed yes."
+    }
+  ],
+  "ooxml-numbering-instance-restart": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.numberinginstance?view=openxml-3.0.1",
+      "publisher": "Microsoft Learn / ISO/IEC 29500",
+      "supports": "A numbering instance references an abstract definition and can override its levels."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.startoverridenumberingvalue?view=openxml-3.0.1",
+      "publisher": "Microsoft Learn / ISO/IEC 29500",
+      "supports": "The instance-level start override specifies the number at initial start and restart."
+    }
+  ],
+  "ooxml-section-end-owner": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.sectionproperties?view=openxml-3.0.1",
+      "publisher": "Microsoft Learn / ISO/IEC 29500",
+      "supports": "Nonfinal section settings are stored with that section’s terminating paragraph. Final section settings are body-level."
+    }
+  ],
+  "ooxml-first-page-header-selection": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.headerreference",
+      "publisher": "Microsoft Learn / ISO/IEC 29500",
+      "supports": "Header references identify first, even and odd page header parts in conjunction with section and document settings."
+    }
+  ],
+  "ooxml-outline-level-transfer": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.outlinelevel?view=openxml-3.0.1",
+      "publisher": "Microsoft Learn / ISO/IEC 29500",
+      "supports": "The outline property defines levels 0–8 independently of appearance. Value 9 denotes the absence of an outline level."
+    }
+  ],
+  "ooxml-deleted-paragraph-mark": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/how-to-accept-all-revisions-in-a-word-processing-document",
+      "publisher": "Microsoft Learn / ISO/IEC 29500",
+      "supports": "The Deleted Element section describes joining the paragraph contents after deletion of their boundary. The preceding content is retained."
+    }
+  ],
+  "ooxml-comment-anchor-closure": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.commentreference?view=openxml-3.0.1",
+      "publisher": "Microsoft Learn / ISO/IEC 29500",
+      "supports": "Matching IDs connect the comment to a range, a point when both markers are absent, or a nonconforming case when exactly one remains."
+    }
+  ],
+  "ooxml-slide-sequence-custom-show": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/presentation/working-with-presentations",
+      "publisher": "Microsoft Learn / ISO/IEC 29500",
+      "supports": "Custom shows define slide sequences independent of the presentation’s ordinary order."
+    }
+  ],
+  "ooxml-presentation-placeholder-index": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.presentation.placeholdershape?view=openxml-3.0.1",
+      "publisher": "Microsoft Learn / ISO/IEC 29500",
+      "supports": "The idx attribute supports matching placeholders when templates or layouts are changed."
+    }
+  ],
+  "ooxml-workbook-sheet-part-routing": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/structure-of-a-spreadsheetml-document",
+      "publisher": "Microsoft Learn / ECMA-376",
+      "supports": "The workbook sheet ID identifies the sheet while its relationship ID locates the corresponding worksheet definition."
+    }
+  ],
+  "odf-repeated-cell-expansion": [
+    {
+      "url": "https://docs.oasis-open.org/office/OpenDocument/v1.3/os/part3-schema/OpenDocument-v1.3-os-part3-schema.html",
+      "publisher": "OASIS Open",
+      "supports": "Sections 19.679 and 19.681 define repeated cell/column and row representations."
+    }
+  ],
+  "odf-explicit-whitespace-transfer": [
+    {
+      "url": "https://docs.oasis-open.org/office/OpenDocument/v1.3/os/part3-schema/OpenDocument-v1.3-os-part3-schema.html",
+      "publisher": "OASIS Open",
+      "supports": "Sections 6.1.2–6.1.5 define paragraph whitespace processing and explicit space, tab and line-break elements."
+    }
+  ],
+  "odf-package-media-type-placement": [
+    {
+      "url": "https://docs.oasis-open.org/office/OpenDocument/v1.3/os/part2-packages/OpenDocument-v1.3-os-part2-packages.html",
+      "publisher": "OASIS Open",
+      "supports": "Section 3.3 specifies the initial uncompressed mimetype entry, absence of an extra field and agreement with manifest root type."
+    }
+  ],
+  "zip-size-header-placeholder-resolution": [
+    {
+      "url": "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT",
+      "publisher": "PKWARE",
+      "supports": "APPNOTE sections 4.4.8–4.4.9 and 4.5.3 specify data-descriptor placeholders and corresponding extended sizes."
+    }
+  ],
+  "zip-language-flag-filename-decoding": [
+    {
+      "url": "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT",
+      "publisher": "PKWARE",
+      "supports": "Appendix D specifies the original ZIP character encoding and bit-11 UTF-8 convention. D.5 limits its scope."
+    }
+  ],
+  "gzip-concatenated-member-length-scope": [
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc1952.html",
+      "publisher": "RFC Editor",
+      "supports": "Sections 2.2 and 2.3 define concatenated gzip members and modulo-2^32 ISIZE."
+    }
+  ],
+  "tar-link-content-roster": [
+    {
+      "url": "https://www.gnu.org/software/tar/manual/tar.pdf#page=158",
+      "publisher": "GNU Project",
+      "supports": "GNU tar manual section 8.3.3 describes hard-link member records naming a target while content is stored once."
+    }
+  ],
+  "tar-sparse-logical-extent-accounting": [
+    {
+      "url": "https://www.gnu.org/software/tar/manual/tar.pdf#page=225",
+      "publisher": "GNU Project",
+      "supports": "GNU tar manual Appendix E defines sparse 1.0 realsize and the offset/length map stored ahead of condensed data."
+    }
+  ],
+  "zarr-uninitialized-chunk-readback": [
+    {
+      "url": "https://zarr-specs.readthedocs.io/en/latest/v2/v2.0.html",
+      "publisher": "Zarr specification",
+      "supports": "Version 2 chunk-storage rules treat absent chunks as uninitialized and define their content from fill_value. Null fill leaves contents undefined."
+    }
+  ],
+  "zarr-edge-chunk-logical-boundary": [
+    {
+      "url": "https://zarr-specs.readthedocs.io/en/latest/v2/v2.0.html",
+      "publisher": "Zarr specification",
+      "supports": "Version 2 chunk storage allows fixed-size chunks to overhang the array. Their out-of-bounds regions are undefined."
+    }
+  ],
+  "npy-numeric-byte-order-transfer": [
+    {
+      "url": "https://numpy.org/doc/stable/reference/generated/numpy.lib.format.html",
+      "publisher": "NumPy developers",
+      "supports": "NPY format defines descr, shape and contiguous numeric byte length."
+    },
+    {
+      "url": "https://numpy.org/doc/stable/reference/generated/numpy.dtype.byteorder.html",
+      "publisher": "NumPy developers",
+      "supports": "The dtype byte-order markers distinguish little-endian and big-endian representations."
+    }
+  ],
+  "parquet-statistics-bound-assurance": [
+    {
+      "url": "https://github.com/apache/parquet-format/blob/master/src/main/thrift/parquet.thrift",
+      "publisher": "Apache Parquet",
+      "supports": "The Statistics definition distinguishes column-order bounds, exactness flags and absent versus zero null_count."
+    }
+  ],
+  "hdf5-virtual-view-gap-semantics": [
+    {
+      "url": "https://support.hdfgroup.org/documentation/hdf5/latest/group___d_a_p_l.html",
+      "publisher": "The HDF Group",
+      "supports": "H5Pset_virtual_view defines FIRST_MISSING and LAST_AVAILABLE and fill treatment for missing mapped elements."
+    }
+  ],
+  "fits-hdu-block-boundary": [
+    {
+      "url": "https://fits.gsfc.nasa.gov/standard40/fits_standard40aa-le.pdf",
+      "publisher": "International Astronomical Union FITS Working Group",
+      "supports": "Sections 3.2–3.3 describe 2880-byte blocks, 80-character keyword cards and header/data organization."
+    }
+  ],
+  "fits-extension-version-disambiguation": [
+    {
+      "url": "https://fits.gsfc.nasa.gov/standard40/fits_standard40aa-le.pdf",
+      "publisher": "International Astronomical Union FITS Working Group",
+      "supports": "Section 4.4.2 defines EXTNAME and EXTVER, with absent EXTVER treated as 1."
+    }
+  ],
+  "sqlite-outer-join-predicate-placement": [
+    {
+      "url": "https://sqlite.org/lang_select.html",
+      "publisher": "SQLite documentation",
+      "supports": "Section 2.3 explains null-extension timing after ON and before WHERE, with false or NULL WHERE results excluded."
+    }
+  ],
+  "sqlite-window-peer-frame": [
+    {
+      "url": "https://sqlite.org/windowfunctions.html",
+      "publisher": "SQLite documentation",
+      "supports": "Sections 2.2 and 2.2.1 define the default RANGE frame and peer semantics versus individual ROWS."
+    }
+  ],
+  "sqlite-check-null-admissibility": [
+    {
+      "url": "https://sqlite.org/lang_createtable.html",
+      "publisher": "SQLite documentation",
+      "supports": "Sections 3.7–3.8 distinguish a CHECK result of NULL from a constraint violation and describe NOT NULL."
+    }
+  ],
+  "sqlite-generated-column-inventory": [
+    {
+      "url": "https://sqlite.org/pragma.html",
+      "publisher": "SQLite documentation",
+      "supports": "The table_xinfo and table_info entries document generated and hidden column coverage and indicator meanings."
+    }
+  ],
+  "sqlite-partial-index-membership": [
+    {
+      "url": "https://sqlite.org/partialindex.html",
+      "publisher": "SQLite documentation",
+      "supports": "Section 2 says only true predicate rows appear in a partial index and false or NULL rows are omitted."
+    }
+  ],
+  "sqlite-primary-key-rowid-alias": [
+    {
+      "url": "https://sqlite.org/lang_createtable.html",
+      "publisher": "SQLite documentation",
+      "supports": "Section 5 distinguishes the exact INTEGER PRIMARY KEY alias from other integer type names and specifies rowid-table behavior."
+    }
+  ],
+  "transit-service-day-after-midnight": [
+    {
+      "url": "https://gtfs.org/documentation/schedule/reference/",
+      "publisher": "GTFS",
+      "supports": "The schedule reference defines service-day time values beyond 24:00 to encode service after civil midnight."
+    }
+  ],
+  "transit-stop-time-agency-zone": [
+    {
+      "url": "https://gtfs.org/documentation/schedule/reference/",
+      "publisher": "GTFS",
+      "supports": "Arrival and departure time fields use the agency timezone independently of the stop timezone."
+    }
+  ],
+  "transit-frequency-schedule-assurance": [
+    {
+      "url": "https://gtfs.org/documentation/schedule/reference/",
+      "publisher": "GTFS",
+      "supports": "The frequency reference defines distinct frequency-based and compressed schedule-based service according to exact_times."
+    }
+  ],
+  "transit-frequency-template-relative-times": [
+    {
+      "url": "https://gtfs.org/documentation/schedule/schedule-best-practices/",
+      "publisher": "GTFS",
+      "supports": "GTFS Best Practices state that actual template times are ignored for frequency-based trips and relative intervals are significant."
+    }
+  ],
+  "transit-loop-stop-occurrence": [
+    {
+      "url": "https://gtfs.org/documentation/schedule/reference/",
+      "publisher": "GTFS",
+      "supports": "Stop time identity is trip_id with stop_sequence, enabling repeated stop IDs at different occurrences."
+    }
+  ],
+  "transit-stop-headsign-local-override": [
+    {
+      "url": "https://gtfs.org/documentation/schedule/reference/",
+      "publisher": "GTFS",
+      "supports": "Stop-level headsign overrides are occurrence-specific and do not persist to subsequent records."
+    }
+  ],
+  "transit-location-hierarchy-role": [
+    {
+      "url": "https://gtfs.org/documentation/schedule/reference/",
+      "publisher": "GTFS",
+      "supports": "The location reference specifies distinct immediate parent roles for stations, stops/platforms, entrances, nodes and boarding areas."
+    }
+  ],
+  "transit-boarding-alighting-endpoint-eligibility": [
+    {
+      "url": "https://gtfs.org/documentation/schedule/reference/",
+      "publisher": "GTFS",
+      "supports": "Pickup and dropoff enums independently describe stop-time access roles, including explicit unavailability."
+    }
+  ],
+  "transit-flex-window-versus-fixed-time": [
+    {
+      "url": "https://gtfs.org/documentation/schedule/reference/",
+      "publisher": "GTFS",
+      "supports": "Window start/end fields are paired and incompatible with fixed arrival/departure fields for the same occurrence."
+    }
+  ],
+  "transit-continuous-segment-override": [
+    {
+      "url": "https://gtfs.org/documentation/schedule/reference/",
+      "publisher": "GTFS",
+      "supports": "Continuous pickup overrides apply to the shape segment from the referenced stop occurrence to its successor."
+    }
+  ],
+  "transit-transfer-specificity-precedence": [
+    {
+      "url": "https://gtfs.org/documentation/schedule/reference/",
+      "publisher": "GTFS",
+      "supports": "Transfers are selected using the greatest applicable specificity for an arriving/departing trip pair."
+    }
+  ],
+  "transit-link-versus-block-continuation": [
+    {
+      "url": "https://gtfs.org/documentation/schedule/reference/",
+      "publisher": "GTFS",
+      "supports": "Linked-trip transfer rules take precedence over conflicting block_id information, and transfer types 4 and 5 encode different in-seat semantics."
+    }
+  ],
+  "transit-block-service-day-instances": [
+    {
+      "url": "https://gtfs.org/documentation/schedule/reference/",
+      "publisher": "GTFS",
+      "supports": "A block is scoped by common block ID and service days, allowing different block instances for different applicable service dates."
+    }
+  ],
+  "transit-schedule-timepoint-precision": [
+    {
+      "url": "https://gtfs.org/documentation/schedule/reference/",
+      "publisher": "GTFS",
+      "supports": "The timepoint field distinguishes estimated or interpolated schedule times from exact schedule times."
+    }
+  ],
+  "transit-fare-model-isolation": [
+    {
+      "url": "https://gtfs.org/documentation/schedule/reference/",
+      "publisher": "GTFS",
+      "supports": "V1 and V2 fare representations may coexist but only one model should be used for a given dataset, with V2 recommended when both exist."
+    }
+  ],
+  "transit-fare-leg-join-chain": [
+    {
+      "url": "https://gtfs.org/documentation/schedule/reference/",
+      "publisher": "GTFS",
+      "supports": "Consecutive transfers matching join rules cause the full related sub-journey to be considered one effective fare leg."
+    }
+  ],
+  "transit-trip-template-versus-instance": [
+    {
+      "url": "https://gtfs.org/documentation/realtime/reference/",
+      "publisher": "GTFS",
+      "supports": "Frequency-based trip descriptors require trip_id, start_date, and start_time sufficient to identify a single trip instance."
+    }
+  ],
+  "transit-update-gap-versus-skipped-stop": [
+    {
+      "url": "https://gtfs.org/documentation/realtime/reference/",
+      "publisher": "GTFS",
+      "supports": "The stop-time update schedule-relationship definition specifies distinct propagation behavior of SKIPPED and NO_DATA."
+    }
+  ],
+  "transit-absolute-update-time-precedence": [
+    {
+      "url": "https://gtfs.org/documentation/realtime/reference/",
+      "publisher": "GTFS",
+      "supports": "When time and delay are both supplied, the absolute time takes precedence, although consistency is expected for a scheduled trip."
+    }
+  ],
+  "transit-update-snapshot-replacement": [
+    {
+      "url": "https://gtfs.org/documentation/realtime/reference/",
+      "publisher": "GTFS",
+      "supports": "FULL_DATASET replaces preceding update information. DIFFERENTIAL currently lacks defined supported behavior in this reference."
+    }
+  ],
+  "transit-duplicated-trip-source-preservation": [
+    {
+      "url": "https://gtfs.org/documentation/realtime/reference/",
+      "publisher": "GTFS",
+      "supports": "DUPLICATED identifies a separate new trip and does not modify or cancel the existing source trip."
+    }
+  ],
+  "transit-gbfs-eligible-rental-stock": [
+    {
+      "url": "https://gbfs.org/documentation/reference/",
+      "publisher": "GBFS",
+      "supports": "The station status specification defines positive functional counts even when is_renting is false and requires the flag to interpret rental availability."
+    }
+  ],
+  "transit-gbfs-dock-compatibility-sharing": [
+    {
+      "url": "https://gbfs.org/documentation/reference/",
+      "publisher": "GBFS",
+      "supports": "Dock-capacity groups specify a count of physical docking points with an array of accepted vehicle types, and group counts reconcile with the station capacity."
+    }
+  ],
+  "transit-gbfs-virtual-capacity-not-physical-docks": [
+    {
+      "url": "https://gbfs.org/documentation/reference/",
+      "publisher": "GBFS",
+      "supports": "The station information reference defines the capacity of a physical docked station and how the same field represents parking capacity for virtual stations."
+    }
+  ],
+  "transit-gbfs-seasonal-status-representation": [
+    {
+      "url": "https://gbfs.org/documentation/reference/",
+      "publisher": "GBFS",
+      "supports": "The specification recommends continued publication during temporary or seasonal closures, describes closed-status fields, and distinguishes permanent termination metadata."
+    }
+  ],
+  "transit-ntd-boardings-versus-linked-journeys": [
+    {
+      "url": "https://www.transit.dot.gov/ntd/national-transit-database-ntd-glossary",
+      "publisher": "U.S. Federal Transit Administration",
+      "supports": "NTD defines an unlinked passenger trip as each boarding, including those made during multi-vehicle journeys."
+    }
+  ],
+  "transit-ntd-service-actual-vs-scheduled": [
+    {
+      "url": "https://www.transit.dot.gov/ntd/ntd-data-products-frequently-asked-questions",
+      "publisher": "U.S. Federal Transit Administration",
+      "supports": "NTD data-product guidance distinguishes scheduled service, actual service, interruptions and special additional service."
+    }
+  ],
+  "transit-ntd-revenue-mileage-scope": [
+    {
+      "url": "https://www.transit.dot.gov/ntd/national-transit-database-ntd-glossary",
+      "publisher": "U.S. Federal Transit Administration",
+      "supports": "NTD actual vehicle miles include revenue service and deadhead, while revenue miles exclude deadhead and training."
+    }
+  ],
+  "transit-ntd-train-miles-versus-car-miles": [
+    {
+      "url": "https://www.transit.dot.gov/sites/fta.dot.gov/files/2026-06/2026-NTD-Full-Policy-Manual_0.pdf#page=147",
+      "publisher": "U.S. Federal Transit Administration",
+      "supports": "The NTD Full Reporting Policy Manual distinguishes a train’s miles from the corresponding mileage accumulated by its passenger cars."
+    }
+  ],
+  "transit-ntd-directional-network-mileage": [
+    {
+      "url": "https://www.transit.dot.gov/ntd/national-transit-database-ntd-glossary",
+      "publisher": "U.S. Federal Transit Administration",
+      "supports": "The NTD glossary distinguishes directional route miles as a facility path measure from the number of routes, vehicles, or vehicle revenue miles."
+    }
+  ],
+  "transit-ntd-maximum-service-exclusion": [
+    {
+      "url": "https://www.transit.dot.gov/ntd/national-transit-database-ntd-glossary",
+      "publisher": "U.S. Federal Transit Administration",
+      "supports": "NTD VOMS excludes atypical days and one-time special events from the count operated during annual maximum service."
+    }
+  ],
+  "transit-ntd-available-fleet-vs-operated": [
+    {
+      "url": "https://www.transit.dot.gov/ntd/national-transit-database-ntd-glossary",
+      "publisher": "U.S. Federal Transit Administration",
+      "supports": "The Vehicles Available for Annual Maximum Service definition includes spares and maintenance/out-of-service vehicles and excludes awaiting-sale and emergency-contingency vehicles."
+    }
+  ],
+  "transit-ghg-scope2-parallel-methods": [
+    {
+      "url": "https://ghgprotocol.org/sites/default/files/standards/Scope%202%20Guidance_Final_Sept26.pdf#page=10",
+      "publisher": "GHG Protocol",
+      "supports": "Scope 2 Guidance describes dual reporting under applicable circumstances and labels location- and market-based results by method."
+    }
+  ]
+}

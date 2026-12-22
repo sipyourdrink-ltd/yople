@@ -268,3 +268,60 @@ def load_record(root: Path, kind, key):
     if context["snapshot"] != library["snapshot"]:
         raise ValueError("Export context snapshot mismatch")
     return envelope(row, parse_json(raw), context)
+
+
+def read_export_index(root: Path, snapshot: str):
+    """Read the local export index in bounded parts pinned to a known catalog."""
+    def load(name, limit):
+        path = root.resolve() / name
+        if path.resolve() != path or not path.is_file():
+            raise ValueError("Expected a regular export index file")
+        with path.open("rb") as stream:
+            raw = stream.read(limit + 1)
+        if len(raw) > limit:
+            raise ValueError("Export index page too large")
+        return raw
+
+    manifest = parse_json(load("exports/v1/parts.json", 16384))
+    if not isinstance(manifest, dict) or type(manifest.get("schema_version")) is not int:
+        raise ValueError("Unexpected export manifest")
+    parts = manifest.get("parts")
+    if (not isinstance(snapshot, str) or not HEX.fullmatch(snapshot)
+            or manifest.get("snapshot") != snapshot or manifest.get("schema_version") != 1
+            or not isinstance(parts, list) or not 1 <= len(parts) <= 32):
+        raise ValueError("Unexpected export index")
+    rows = []
+    for desc in parts:
+        if not isinstance(desc, dict) or type(desc.get("bytes")) is not int:
+            raise ValueError("Invalid export index descriptor")
+        digest = desc.get("sha256")
+        if not isinstance(digest, str) or not HEX.fullmatch(digest):
+            raise ValueError("Invalid export index digest")
+        raw = load(f"exports/v1/parts/{digest}.json", 262144)
+        if hashlib.sha256(raw).hexdigest() != digest or len(raw) != desc["bytes"]:
+            raise ValueError("Export index digest mismatch")
+        page = parse_json(raw)
+        if (not isinstance(page, dict) or page.get("snapshot") != snapshot or page.get("section") != "exports"
+                or type(page.get("start")) is not int or page["start"] != len(rows)
+                or type(desc.get("start")) is not int or desc["start"] != len(rows)
+                or not isinstance(page.get("rows"), list) or not page["rows"]
+                or type(desc.get("count")) is not int or len(page["rows"]) != desc["count"]):
+            raise ValueError("Inconsistent export index")
+        rows.extend(page["rows"])
+    if type(manifest.get("count")) is not int or len(rows) != manifest["count"]:
+        raise ValueError("Incomplete export index")
+    # A self-consistent prefix of the manifest still has valid page digests.
+    # Bind every record in order to the independently pinned library snapshot.
+    library = parse_json(load("library.json", MAX_BYTES))
+    if (not isinstance(library, dict) or library.get("snapshot") != snapshot
+            or not isinstance(library.get("records"), list)):
+        raise ValueError("Invalid library snapshot")
+    expected = library["records"]
+    raw = json.dumps(expected, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+    if hashlib.sha256(raw).hexdigest() != snapshot or len(expected) != len(rows):
+        raise ValueError("Incomplete or mismatched export library")
+    for item, row in zip(expected, rows):
+        if (not isinstance(item, dict) or not isinstance(row, dict)
+                or any(key not in item or item[key] != row.get(key) for key in ("kind", "id"))):
+            raise ValueError("Export index order differs from library")
+    return {"schema_version": 1, "snapshot": snapshot, "records": rows}

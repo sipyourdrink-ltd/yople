@@ -49,6 +49,7 @@
 
     <h2>Public search through an AI client</h2>
     <p>When you connect a Model Context Protocol (MCP) client to <code>https://yople.org/mcp</code>, the client sends requests to a Cloudflare Worker. A request can contain your search text, record type or catalog ID, protocol details and client metadata. The Worker processes each request to search or retrieve public catalog entries and return the result.</p>
+    <p>For hosted search, the Worker reads a public catalog manifest and fixed groups of files from GitHub Pages. A lookup by ID can select a smaller group before reading the public record. Search terms and client headers stay out of these file requests.</p>
     <p>The public MCP search service is stateless. It does not save your queries, results or a conversation history between calls. Infrastructure providers and the client can keep separate records, as described below.</p>
     <p><strong>Do not send secrets, personal information or confidential material.</strong> Try a phrase like “invoice mismatch” in place of an actual invoice. The public endpoint is optional. You can use the browser without connecting a client.</p>
 

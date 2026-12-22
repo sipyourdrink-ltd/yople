@@ -1,0 +1,1270 @@
+{
+  "programme-loudness-true-peak-headroom": {
+    "check": "Review. Predicted peak is +0.8 dBTP, 1.8 dB above the ceiling. A revised mix independently measured at -23.2 LUFS and -1.3 dBTP meets these two limits. Hold if the second meter reports only sample peak or measured an excerpt.",
+    "gap": "A programme may pass a loudness target while failing a true-peak limit. The two checked values alone do not establish mix quality."
+  },
+  "audio-loudness-range-duration-receipt": {
+    "check": "Review. The excerpt is below 60 seconds and cannot support the proposed LRA conclusion. For a separate corrected 180-second feature with a stable LRA meter receipt, include the measured 4 LU as a descriptor without judging quality from it alone. Hold if the measured duration is absent.",
+    "gap": "A displayed loudness-range number from a brief clip does not establish programme-level dynamics."
+  },
+  "bwf-sample-origin-placement": {
+    "check": "Review. It signals second 10, ten seconds early. A corrected 96 kHz file with TimeReference 1,920,000 signals second 20. Hold if the timeline origin differs or is unknown.",
+    "gap": "Same duration and unchanged reference digits do not guarantee the same placement after a change in sample rate."
+  },
+  "bwf-loudness-metadata-readback": {
+    "check": "Review. Integrated loudness must encode -2340 for this receipt, while 520 and -150 match. A corrected table -2340, 520, -150 matches the receipt. Hold if the field version or meter-to-master binding cannot be established.",
+    "gap": "Embedded loudness metadata is a measurement claim about the represented audio, so old values may survive an otherwise valid edit."
+  },
+  "ogg-opus-playable-duration": {
+    "check": "Review. It yields 48,480 playable samples, or 1.01 s. A corrected final granule of 48,312 yields 48,000 samples or 1.00 s, provided the actual decode agrees. Hold when the initial PCM origin or pre-skip is unknown.",
+    "gap": "Packet durations alone include codec padding and cannot establish the exact playable length."
+  },
+  "ogg-opus-seek-convergence": {
+    "check": "Review. It decoded 40 ms of preroll instead of the method’s 80 ms baseline. A corrected test starts at 44,160, discards 3,840 samples and meets the declared post-target tolerance. Hold if neither the actual decode-start nor benchmark is captured.",
+    "gap": "Timestamp-accurate seeks can still produce wrong initial audio when codec history is insufficient."
+  },
+  "flac-decoded-sample-integrity": {
+    "check": "Review. Internal sample checksum disagrees even though the decoded samples match the supplied source receipt. A corrected FLAC with stored Q and decoded Q under the same representation matches the two receipts. Hold the internal-checksum claim when the field is all-zero. It is then unavailable.",
+    "gap": "A decodable file does not prove its declared decoded checksum or source-equivalence history."
+  },
+  "flac-sample-count-unknown": {
+    "check": "Review. The observed total is 48,000 interchannel positions, equivalent to 1.0 s, not 96,000 positions for stereo. A file declaring 48,000 with matching decode has an agreed duration. Hold when the last block cannot be decoded or the rate is absent.",
+    "gap": "The unknown header count is a metadata state, not evidence of absent audio."
+  },
+  "digitization-target-session-qualification": {
+    "check": "Review. B is unqualified. A has a current qualifying record in the stated ledger. In the control, a passing target after the adjustment at 09:07 precedes B and supplies evidence for its recorded configuration. Hold when the lamp configuration or earlier target result is unknown.",
+    "gap": "Current test success supplies evidence about the tested apparatus state. It cannot establish the quality of captures made during an earlier unqualified state."
+  },
+  "scan-lightness-uniformity-field": {
+    "check": "Review. Mean is 50 L*, standard deviation 4 L*, and relative spread 8%. Corrected readings 49 and 51 give mean 50, deviation 1, and 2%, matching the stated exercise limit. Hold without a calibrated uniform target or dispersion convention.",
+    "gap": "A correctly exposed central patch alone does not demonstrate even illumination across the capture field."
+  },
+  "scan-spatial-frequency-sampling-efficiency": {
+    "check": "Review. Nyquist is 300 cycles/inch, so efficiency is 70%. A new target with SFR10 at 255 cycles/inch gives 85% and meets the stated floor. Hold if the measurement is in unknown units.",
+    "gap": "The selected pixel density alone does not establish physically resolved detail."
+  },
+  "scan-colour-channel-edge-coincidence": {
+    "check": "Review. Largest separation is 0.75 pixel between red and blue. A revised position B=100.45 gives 0.35 pixel maximum and matches. Hold if the channels were independently rescaled or the edge correspondence cannot be confirmed.",
+    "gap": "An aligned combined image can mask channel misregistration. The local edge result alone says nothing about untested field positions."
+  },
+  "png-embedded-profile-conformance": {
+    "check": "Review. The iCCP RGB space is incompatible with that colour type. A corrected file with a suitable greyscale ICC profile matching the actual samples and reference rendering satisfies this check. Hold if the conversion history or profile is unknown.",
+    "gap": "Byte-level sample checks alone cannot establish how consumers should interpret colours."
+  },
+  "apng-fallback-still-meaning": {
+    "check": "Review. A reader without animation displays only the empty grid. A corrected default with arrows labeled 10 cm and 4 cm preserves the required information. Compare the animation again too. Hold if the reader’s actual fallback output is unavailable.",
+    "gap": "An informative final animation frame may coexist with an unusable static default image."
+  },
+  "apng-frame-disposal-readback": {
+    "check": "Review. Blue persists under NONE. Frame 2 shows blue and green. If frame 1 uses BACKGROUND disposal, its rectangle clears and frame 2 can display transparent then green. Hold if the disposal value or decoded output is absent.",
+    "gap": "A frame may look correct in isolation yet display stale pixels when composited under the recorded animation controls."
+  },
+  "hls-segment-independence-decode": {
+    "check": "Review. The declaration covers both variants and 720p segment 2 contradicts it. A corrected 720p segment 2 with matched isolated decode and unchanged passing neighbors supports the declaration in this fictional set. Hold if the required initialization data is absent.",
+    "gap": "Success playing a complete sequence does not establish that each declared independent segment can start correctly on its own."
+  },
+  "webvtt-chapter-nesting-navigation": {
+    "check": "Review. The child crosses the end of A and enters B. If its approved content is [15,20), that corrected interval fits A and can be checked as a child seek target. Hold when the chapter roles are undocumented.",
+    "gap": "Individually valid cue times do not guarantee a valid chapter tree or correct navigation."
+  },
+  "webvtt-language-span-readback": {
+    "check": "Review. Only the approved French phrase belongs in the fr span. The surrounding English remains English. In the control, valid fr tagging encloses only that phrase and the player exposes the correct language properties. Hold if the phrase language or tested playback mode is unknown.",
+    "gap": "Correct visible words alone do not preserve machine-readable language-of-parts information or pronunciation behaviour."
+  },
+  "webvtt-literal-cue-rendering": {
+    "check": "Review. Visible `<b>` is lost. With payload `&lt;b&gt; means bold`, the literal text should appear. Confirm the rendered result in the actual reader. Hold when the required visible string or the parse/render receipt is unavailable.",
+    "gap": "Reading the raw VTT text can miss display defects introduced by its cue grammar."
+  },
+  "ttml-sequential-container-clock": {
+    "check": "Review. Child one is [11,14). Child two uses 14 as base and is [16,20). A corrected flattened export with those two intervals matches the declared sequence. Hold if the first duration or parent start cannot be resolved.",
+    "gap": "A cue’s relative offset does not by itself identify the corresponding absolute media time."
+  },
+  "hls-local-to-media-cue-clock": {
+    "check": "Review. Offset 1.5 s is 135,000 ticks. Adding 900,000 yields 1,035,000. Corrected mapping/readback at 1,035,000 aligns the cue. Hold if the media presentation anchor or a counter wrap remains unresolved.",
+    "gap": "Local subtitle timestamps can look correct while the corresponding media-clock positions are wrong."
+  },
+  "hls-caption-rendition-reachability": {
+    "check": "Review. French is not reachable through the 720p variant. Correct group membership or references, then verify both languages are selectable and show their known cues on both variants. Hold if a promised variant or local player result is missing.",
+    "gap": "Track-file existence alone does not demonstrate its availability from every intended playback variant."
+  },
+  "html-media-text-track-purpose": {
+    "check": "Review. The English full captions need captions kind and an accurate English label/language. The Spanish dialogue subtitles keep subtitles kind with Spanish attributes and a distinguishing label. Corrected selector playback must show each approved cue set. Hold if actual track coverage or purpose is unclear.",
+    "gap": "Accurate caption text does not ensure the player exposes it to users with the intended accessibility preferences."
+  },
+  "descriptive-transcript-visual-information": {
+    "check": "Review. The transcript lacks the necessary ordering information. Correct text to describe red opening before blue, supported by the visual record, then the reader can answer red without video. Hold if the colour or time order cannot be established.",
+    "gap": "A speech-accurate transcript may still omit information conveyed solely in the images."
+  },
+  "interactive-transcript-seek-revision": {
+    "check": "Review. The selected phrase is mapped to the wrong occurrence although highlighting works. Correct the second choice to seek to 46 and verify the first still seeks to 8. Hold if cue identity or current media revision is unknown.",
+    "gap": "A transcript can appear correctly ordered while navigation chooses a different identical utterance."
+  },
+  "extended-audio-description-pause-map": {
+    "check": "Review. The approved insertion is a full 4-second pause, so expected duration is 34 seconds if nothing else changes, with original content resumed afterward. A 34-second corrected file containing all four seconds and every original utterance satisfies this check. Hold if pause point or narration timing is uncertain.",
+    "gap": "Extended description needs enough actual inserted playback time, plus verified preservation of the original content."
+  },
+  "media-autoplay-audio-control": {
+    "check": "Review. The sound exceeds three seconds and no qualifying independent mechanism was demonstrated. A corrected player with a keyboard-operable pause that stops the local sound satisfies this observed criterion. Hold if the sound duration or control behavior is unverified.",
+    "gap": "A visible system volume control alone does not provide the independent web-audio control required in this case."
+  },
+  "media-flash-count-sliding-window": {
+    "check": "Review. A one-second interval from 0.8 includes all four events. A revised event ledger of 0.1, 0.6, 1.2 and 1.7 seconds never groups four in one second, satisfying this count branch if classification and coverage are established. Hold if classification or complete timing is missing.",
+    "gap": "Fixed one-second buckets can miss a clustered flash sequence at their boundary."
+  },
+  "speech-background-level-acceptance": {
+    "check": "Review. The difference is 14 dB, below 20 dB. Corrected continuous background at -40 dB for the same speech yields 22 dB and meets the selected difference under the stated comparable level method. Recheck playback. Hold if the measurement cannot separate the two readings or the applicable scope is unknown.",
+    "gap": "A quieter soundtrack by ear does not establish the selected numerical accessibility path."
+  },
+  "text-alternative-rendering": {
+    "check": "Review: the line duplicates one source span. The diplomatic view reads “Qty. 6”, and the reading view reads “Quantity 6”. A grouped abbr/expan pair yielding these separate outputs is a match. Hold if the identity of the original abbreviated span is unavailable.",
+    "gap": "Concatenating two alternative encodings invents extra attested text and breaks the mapping from reading copy back to the witness."
+  },
+  "text-substitution-event-binding": {
+    "check": "Review: “three” to “four” is the supported substitution. “cool first” is a separate addition. A revised encoding grouping only the linked pair is a match. Hold when evidence does not establish which deleted text an insertion was intended to replace.",
+    "gap": "An observed addition and an observed deletion do not by themselves establish a single editing act."
+  },
+  "catalog-imprint-function": {
+    "check": "Review: the publication statement supports 2003. Retain 2005 as manufacture and 2001 as copyright date. A record with these three roles and publicationYear=2003 matches the supplied evidence. Hold if only an unlabelled year survives.",
+    "gap": "Later manufacture and earlier copyright information can coexist with a different publication date."
+  },
+  "catalog-content-media-carrier": {
+    "check": "Review: only the carrier matches. Replace content with text and media with unmediated. The corrected triple is a match for the named profile. Hold if the item description omits its carrier or term lists cannot be recovered.",
+    "gap": "A single “format” category can conflate the expression, equipment needed for use and physical embodiment."
+  },
+  "catalog-component-host-link": {
+    "check": "Review: retain the essay identifier and change its host link to the documented volume 2 issue 1, with pages 41–48. The same link and locator in a revised record match. Hold if the volume/issue cannot be determined from the supplied metadata.",
+    "gap": "Matching a host title without checking identifying publication details can attach a component to an unrelated container."
+  },
+  "catalog-serial-continuation-direction": {
+    "check": "Review: reverse the draft direction. The old record’s 785 should say continued by Rail Bulletin, and the new record’s 780 should say continues Morning Tram (second indicator 0 in each case). This pair matches the evidence. Hold if the announcement is absent or describes an unclear split.",
+    "gap": "An inverted transition makes reading a publication history in either direction misleading."
+  },
+  "catalog-date-precision-edtf": {
+    "check": "Review: 198X preserves the unspecified final year digit. The precise month and day have no evidence. An export using 198X with the original date note is a match. Hold if the source does not establish even the decade or the target has no partial-date representation.",
+    "gap": "Invented precision can place an item incorrectly in year or day filters."
+  },
+  "journal-electronic-locator": {
+    "check": "Review: encode e052 as the electronic locator and retain a7 solely as its internal identifier. A citation carrying e052 without an invented page range matches. Hold if the publisher field meaning is unavailable.",
+    "gap": "An internal document link or coerced numeric page can change the cited bibliographic location."
+  },
+  "journal-publication-date-role": {
+    "check": "Review: the chosen year should be 2022. Preserve all three qualified dates. A record showing 2022-01-15 as electronic publication and the other events under their stated types is a match. Hold if the 2021 date has no identifiable event type or the profile is unspecified.",
+    "gap": "Earliest available source date is not necessarily the date for the citation’s selected publication event."
+  },
+  "journal-supplement-role": {
+    "check": "Review: preserve T1 in an ordinary table-wrap and S1 in a table-wrap with supplemental=yes. Describe external supplemental workbook W with suitable external supplemental metadata. The revised three-way classification matches. Hold if S1’s placement or editorial role is unclear.",
+    "gap": "Representing included structured objects as undifferentiated external supplements discards meaningful article structure."
+  },
+  "vocabulary-preferred-label-language": {
+    "check": "Review: C has two English preferred labels. Keep river reed@en preferred, water reed@en alternate and roseau@fr preferred. That corrected record is a match. Hold if the authoritative preference among the English labels is unknown.",
+    "gap": "A vocabulary can preserve synonyms while maintaining a stable display label in each supplied language."
+  },
+  "vocabulary-traversal-direct-hierarchy": {
+    "check": "Review: kitchen vessel is the only documented immediate parent. Household object is an inferred ancestor. An export showing one direct link plus the separate inferred ancestor is a match. Hold when only an undifferentiated edge list is available.",
+    "gap": "The transitive closure of a concept graph can overstate immediate-parent relationships."
+  },
+  "vocabulary-mapping-strength": {
+    "check": "Review: do not infer A exactMatch C or closeMatch C merely from that chain. The two documented links remain and the A–C relation awaits direct evidence. A corrected export without the unsupported third link is a match. Hold if either link predicate is unspecified.",
+    "gap": "A close mapping is not an equivalence chain supporting transitive exact identity."
+  },
+  "dataset-distribution-grain": {
+    "check": "Review: there are two datasets and three distributions. A display reading “2 datasets, 3 distributions” matches the identified links. Hold the report if one of the three distributions lacks an established parent.",
+    "gap": "Available representations multiply collection listings without necessarily increasing the count of described datasets."
+  },
+  "dataset-access-download-role": {
+    "check": "Review: the landing page can be represented as the dataset landing page and as distribution accessURL where applicable. Omit downloadURL absent a known direct link. A corrected record with the access URL and no claimed direct URL is a match. Hold a proposed direct-download classification if its behavior evidence is absent.",
+    "gap": "A landing or access page can be a valid reader path while failing a direct-file retrieval assumption."
+  },
+  "dataset-record-date-attribution": {
+    "check": "Review: retain 2024-06-12 as the CatalogRecord listing date and withhold the unsupported dataset publication date. A corrected display reading “Catalogued 2024-06-12. Dataset publication date unknown” matches the supplied evidence. Hold if the event to which the date belongs cannot be established.",
+    "gap": "A new catalog entry can describe an older dataset and does not establish a new underlying release."
+  },
+  "metadata-supplement-relation-direction": {
+    "check": "Review: D IsSupplementTo A and A IsSupplementedBy D express the documented directions. A pair with these predicates and correct identifiers is a match. Hold if the editorial note only says the resources are related without identifying the role.",
+    "gap": "An inverse relationship error gives readers an incorrect account of which resource supplies supporting material."
+  },
+  "rdf-local-blank-node-scope": {
+    "check": "Review: there must be two separate anonymous nodes without independent identity evidence. A merged representation using different local labels for the two original nodes is a match. Hold if the source serialization boundaries were discarded.",
+    "gap": "Equal anonymous labels in separate documents do not identify the same RDF subject."
+  },
+  "rdf-literal-language-identity": {
+    "check": "Review: there are two distinct terms, one tagged en and one es. A set containing those two terms is a match. Hold if the original language tags are unavailable.",
+    "gap": "Lexical identity of visible text can conceal different language-qualified literal terms."
+  },
+  "xml-namespace-field-mapping": {
+    "check": "Review: select only “Seed tray”. A mapping that resolves d:title to the specified expanded name and excludes t:title is a match. Renaming d to q while retaining its URI does not change the match. Hold if the d binding is absent.",
+    "gap": "Local-name or prefix matching can import values with different defined meanings."
+  },
+  "shacl-focus-coverage": {
+    "check": "Review: T1 was the only focus node. T2 escaped validation. If T2 is properly typed as ex:Tool, the label constraint then fails. A corrected graph with the verified type and reviewed label for T2, showing both focus nodes and both passing, matches the intended check. Hold if the intended roster or target shape cannot be obtained.",
+    "gap": "Conformance alone does not prove that every intended record was actually selected for validation."
+  },
+  "catalog-language-scope": {
+    "check": "Review: resource language is French and cataloging language is English. An export preserving these separate fields and finding the work under the French resource facet is a match. Hold when the item language is undocumented.",
+    "gap": "The language of a discovery interface’s metadata is independent of the language of the described object."
+  },
+  "metadata-harvest-deletion-policy": {
+    "check": "Review: absence in the changed-record window cannot establish B was withdrawn. Keep B’s status unresolved as to withdrawal. A is the changed record. A revised ledger with these outcomes matches the fixtures. An explicit deletion header under a declared supporting policy could establish withdrawal status for that metadata record. Hold if the policy or scope is unavailable.",
+    "gap": "Missing records in an incremental harvest can reflect unchanged records or undiscoverable deletions."
+  },
+  "dataset-series-version-edge": {
+    "check": "Review: the sequence edge relates distinct series members while J2 previousVersion J1 describes a revision. With J2 and F documented as the ordered member records, F prev J2 and J2 previousVersion J1 are supported in the proposal. A corrected graph preserving both roles matches. Hold if it is unclear whether F and J are independently published members or updates to one resource.",
+    "gap": "Chronological ordering alone does not imply a version relation."
+  },
+  "archive-format-validity-evidence": {
+    "check": "Review: XML is identified and structurally well formed, but the required profile validation failed. Correct the status note accordingly. A candidate version with successful covered identification and validation receipts matches the profile’s positive case. Hold the validity claim if profile validation was never performed.",
+    "gap": "Recognition and syntactic readability do not certify conformance to an intended document profile."
+  },
+  "archive-format-identification-basis": {
+    "check": "Review: under an internal-signature-preference rule, record PDF 1.4 as the supported identified format and retain the original filename notes.txt. The corrected identification note matches. Hold if internal-signature evidence is conflicting or cannot be tied to this version.",
+    "gap": "Filenames are routinely changeable metadata and can contradict evidence from the object’s format signature."
+  },
+  "archive-event-outcome-output": {
+    "check": "Review: M has an output B and a failed outcome with the recorded diagnostic. A corrected ledger can show both. For a separate event whose complete success criteria pass and output is correctly linked, a reported successful outcome matches the supplied evidence. Hold the outcome claim if the source event report is missing.",
+    "gap": "An emitted object can be a failed or partial output, and recording its existence cannot certify a preservation action."
+  },
+  "archive-migration-significant-property": {
+    "check": "Review: wording matches, editability fails, and the candidate is unsuitable under this objective. An otherwise supported candidate retaining exact wording and editable fields passes the stated property checks. Hold if field behavior was never tested or the essential-property policy is missing.",
+    "gap": "Format conformance does not establish preservation of document features selected as essential for a particular use."
+  },
+  "archive-version-logical-state": {
+    "check": "Review: the logical v2 output contains both notes.txt and spare/copy.txt with digest A. A plan listing those two logical paths and the manifest reference matches the v2 state. Hold if A is absent from the manifest or its content cannot be established.",
+    "gap": "Counting stored payload paths can undercount the logical files required by a particular archived version."
+  },
+  "archive-optional-fixity-scope": {
+    "check": "Review: two of three content paths have verified SHA-256 evidence and c is outside that additional coverage. A scoped two-of-three claim matches the supplied report. Full SHA-256 coverage would require a supported record and successful comparison for c. Hold if the manifest roster or algorithm of a receipt cannot be established.",
+    "gap": "An allowed optional fixity subset cannot support a stronger whole-object claim for that optional algorithm."
+  },
+  "annotation-repeated-quote-context": {
+    "check": "Review: the second phrase matches the specified prefix. The revised target at that second occurrence is a match. With exact text alone, the local unique-target contract is unresolved and the review should hold rather than choose one arbitrarily.",
+    "gap": "Repetition makes an exact text match alone insufficient for selecting one intended occurrence."
+  },
+  "science-band-specific-saturation": {
+    "check": "Review the blanket suppression. Retain only the red/near-infrared quantity, assuming its other declared checks pass. The blue/red quantity is excluded. A sheet with those two distinct outcomes matches. Hold if the near-infrared flag is unknown.",
+    "gap": "A band-qualified output still requires its own domain and denominator checks. It does not establish a condition across the scene."
+  },
+  "science-spectral-ratio-denominator": {
+    "check": "A matches 0.5. B has denominator 0.005, below 0.01. Review its inclusion even though its arithmetic is finite. A corrected table reports A and marks B undefined under this predeclared policy. Hold if the threshold is missing.",
+    "gap": "The threshold is project-defined. A mathematically valid ratio does not by itself quantify vegetation or any larger-area condition."
+  },
+  "science-reflectance-processing-level": {
+    "check": "The comparison fails its measurand prerequisite. A corrected comparison uses two qualified surface-reflectance products for the same defined band and yields an eligible numerical difference, subject to remaining comparison checks. Hold if a card says only reflectance.",
+    "gap": "Atmospheric correction documentation establishes the quantity definition, and does not prove that any observed difference is environmental change."
+  },
+  "science-thermal-retrieval-gap": {
+    "check": "Review the description of A. A has an observation but an unsupported temperature retrieval. A corrected product-availability note distinguishes the two and lists the missing emissivity. Hold if there is no retrieval-dependency description.",
+    "gap": "The evidence cannot determine the temperature of A or prove that every missing result has this cause."
+  },
+  "science-multisensor-harmonization-dossier": {
+    "check": "Review the claim and list the two unverified components. A corrected comparison with receipts for every required component matches the declared eligibility protocol. If sensor revisions are unknown, hold the entire dossier.",
+    "gap": "Completeness of processing documentation supports a comparison setup. Empirical equivalence and uncertainty remain separate questions."
+  },
+  "science-cf-ancillary-association": {
+    "check": "Flag the misassociation. The corrected declaration links salinity to salinity_error as documented by the producer. A matching shape alone does not justify reassignment. Hold if the custodian mapping is absent.",
+    "gap": "A valid link establishes which companion applies, but it does not independently validate the uncertainty model."
+  },
+  "science-cf-portion-denominator": {
+    "check": "Review the 2, which uses the whole area. Under the stated conditional definition, 40/5 = 8 mass units/m² matches. A separate whole-cell-normalized value would be 2 under its own label. Hold without the water fraction or normalization declaration.",
+    "gap": "The corrected denominator identifies the statistic measured by the supplied total. It does not assign a value to the other cell portions."
+  },
+  "science-cf-ragged-profile-membership": {
+    "check": "A contains 10,11. B contains 20. C contains 30,31,32. The corrected groups use all six values in order and match the counters. Hold if feature order is undocumented or a claimed complete array has inconsistent counters.",
+    "gap": "A structural membership match does not validate the physical observations or the quality of any profile."
+  },
+  "science-cf-sigma-pressure-coordinate": {
+    "check": "A yields 500 hPa and B yields 400 hPa. Correct the B label. The corrected pair matches the disclosed formula. Hold if the file supplies no surface-pressure cell mapping.",
+    "gap": "The result establishes the formula-derived pressure only. It does not guarantee pressure observations or a valid atmospheric simulation."
+  },
+  "science-cf-curvilinear-geolocation": {
+    "check": "The second-row first-column pair is (12,32). Review the claimed 30. The corrected pair matches the declared arrays. Hold if row/column ordering or the coordinate linkage is missing.",
+    "gap": "This checks a declared coordinate association. It does not establish real-world geolocation accuracy or geodetic uncertainty."
+  },
+  "science-field-blank-association": {
+    "check": "Review P as possibly affected and do not impose the blank correction on P or Q. A corrected receipt flags P values unchanged and leaves Q to its own QC evidence. Hold without the group linkage or limit.",
+    "gap": "A failed blank supports a potential contamination finding in its represented process. It neither quantifies the contamination in each result nor establishes the cause."
+  },
+  "science-matrix-spike-recovery": {
+    "check": "Recovery is 60%, so review the matrix evidence. If the paired spiked reading were 8 mg/L under the same contract, recovery would be 100% and match. Hold if the verified addition or correction is missing.",
+    "gap": "Spike recovery supports method performance for the represented matrix at the stated range. It does not independently establish an exact correction for all results."
+  },
+  "science-replicate-precision-qualification": {
+    "check": "Pair mean 10, difference 2, RPD 20%. Review the precision result. A control pair 9.5 and 10.5 gives 10% and matches. Hold if the replicate relationship or reporting-limit rule is missing.",
+    "gap": "Close replicates support precision under the tested conditions and do not establish accuracy or representativeness of the sampled environment."
+  },
+  "science-sensor-period-label": {
+    "check": "A describes [10:00,10:30). B [09:30,10:00). Review the proposed pairing. B at 10:30 would represent A’s period and matches the temporal requirement. Hold if either timestamp convention is missing.",
+    "gap": "Matching intervals establish temporal alignment for averaging. They do not establish instrument comparability or equivalent sampling."
+  },
+  "science-sensor-sticking-flag": {
+    "check": "Flag the first four readings for review. The control 4,4,4,5,7 avoids this trigger and matches the rule. Hold if the interval or run threshold is unavailable. A flag must not be treated as proof of instrument failure.",
+    "gap": "Stable real conditions or limited resolution could produce repetitions. The check supports a candidate quality issue only."
+  },
+  "science-climate-normal-reference": {
+    "check": "A is +10 mm relative to R1. B is +15 mm relative to R2. A common R1 calculation gives B +5 mm. Corrected common-baseline comparison matches, showing the larger departure in A. Hold if the normal period or common-reference value is missing.",
+    "gap": "The comparison is between deviations defined by the chosen baseline. It does not establish a trend or a physical explanation."
+  },
+  "science-map-reference-area-adjustment": {
+    "check": "Weighted moss share 0.8×0.8 + 0.2×0.4 = 0.72, giving 72 ha. A corrected point-estimate worksheet matches. It still needs a documented uncertainty estimate for any final statistical claim. Hold if row sampling was not as declared.",
+    "gap": "Neither the 72-ha estimate nor a raw map label establishes the exact true class area. Sampling uncertainty and reference errors remain relevant."
+  },
+  "science-map-class-accuracy-direction": {
+    "check": "User’s accuracy is 0.30/0.50=60%, commission error 40%. Producer’s accuracy is 0.30/0.40=75%, omission error 25%. Corrected labels match. Hold when rows and columns have no documented orientation.",
+    "gap": "These are point estimates under the supplied matrix. Individual cell correctness and confidence intervals require independent evidence."
+  },
+  "science-stac-asset-role-selection": {
+    "check": "Review the draft selection. The calibrated data-bearing file is the eligible input under the stated contract. The corrected selector uses that asset. If neither asset has documented quantity and role, hold.",
+    "gap": "The correct asset role and quantity identify a candidate for analysis. Pixel-level scientific validity still requires separate checks."
+  },
+  "science-stac-band-order-reconciliation": {
+    "check": "Plane 1 is red under the supplied producer inventory. Review the descriptor order. A corrected array [red, near-infrared, green] matches. Hold if plane order is only inferred from visible colors.",
+    "gap": "Matching ordinal metadata binds quantities to stored planes, and does not validate their numerical calibration."
+  },
+  "science-stac-sensor-gsd-claim": {
+    "check": "Review the 10 m acquisition claim. The corrected description records sensor GSD 40 m and delivered grid spacing 10 m. Hold if the only evidence is output dimensions or a rendered map.",
+    "gap": "The stated acquisition spacing concerns sampling. Neither spacing alone establishes effective resolving power or independent observations at every output pixel."
+  },
+  "science-raster-mask-transfer": {
+    "check": "Review the changed second validity flag. A corrected conversion with the original three validity states matches. Keep the first zero valid. Hold if no authoritative source-mask information is available.",
+    "gap": "A successful window comparison establishes those checked mask states. The rest of the raster requires its own coverage evidence."
+  },
+  "science-cog-overview-linkage": {
+    "check": "Review the increasing dimensions at the second reduced directory. A corrected chain 1000×1000 → 500×500 → 250×250 satisfies the checked ordering and marking requirement. Hold if chain association or marker is unknown.",
+    "gap": "This is a partial structural check of one conformance class. Broader COG conformance, data fidelity and scientific accuracy require independent evidence."
+  },
+  "science-raster-compression-error-budget": {
+    "check": "Absolute errors are 0.1,0.3,0.1 m. Review because 0.3 exceeds 0.20. A corrected window [3.1,4.9,7.1] has maximum 0.1 and matches. Hold if units or the ceiling is unknown.",
+    "gap": "A sampled error bound does not establish error bounds elsewhere or certify any compression algorithm implementation."
+  },
+  "science-geopackage-srs-consistency": {
+    "check": "Review the header mismatch. A corrected, verified encoding under the authoritative 1001 definition with all three IDs 1001 matches. Hold if the intended CRS or header proof is absent. The majority ID is insufficient.",
+    "gap": "Consistent identifiers do not independently prove the coordinate values were generated in the declared reference system."
+  },
+  "science-map-choropleth-density": {
+    "check": "Correct densities are 6 and 12 mass units/km². Review the raw-total ranking implied by stronger first-region color. A map showing the stronger density for the second under a monotonic style matches. Hold if the area definition or coverage is unclear.",
+    "gap": "Density of an aggregate does not locate mineral observations within any region or establish uniformity."
+  },
+  "science-map-scale-visibility": {
+    "check": "The out-of-range absence matches the rendering rule but is not evidence about rock units. Correct the caption to say the detail layer is hidden at that scale. Hold if the source presence or visibility interval is unknown.",
+    "gap": "Display visibility indicates whether the layer should be rendered at the specified scale. Survey completeness and feature absence need independent evidence."
+  },
+  "science-map-layer-date-caption": {
+    "check": "Review the blanket survey year. A corrected collar states issue 2031, relief source 2028, mineral-type source 2030, with the date meanings preserved. If overlay currency is unavailable, hold that claim and explicitly mark it unresolved.",
+    "gap": "Layer dates describe the documented sources. They do not confirm continuous accuracy through the map’s publication date."
+  },
+  "science-map-layer-accuracy-scope": {
+    "check": "Review the map-wide claim. A corrected caption attributes RMSE 3 m to the relief layer alone and records the rock-layer accuracy as unassessed. Hold if the included layer list or statistic definition is missing.",
+    "gap": "The tested accuracy statistic remains a statement about the layer and validation scope from which it derives, and does not guarantee individual feature positions."
+  },
+  "pdf-custom-role-semantics": {
+    "check": "Review. MeasurementMatrix resolves to a heading. The intended role is a table. Correct the mapping to Table for the table structure and check its children and available table navigation. Preserve SectionBanner as H2. Hold if the original semantic intent or RoleMap is unavailable.",
+    "gap": "A tag name that looks meaningful to its creator can resolve to a different assistive technology role."
+  },
+  "pdf-artifact-semantic-triage": {
+    "check": "Review. The essential dimensional qualification must appear in the logical content, with appropriate tag and position. Border ornament can remain an artifact. In a corrected reading, both the dimension and qualification are available. Hold if the footer’s editorial purpose is unclear.",
+    "gap": "Visual placement in a header, footer or decorative area does not alone justify classifying a content object as an artifact."
+  },
+  "pdf-actualtext-structure-preservation": {
+    "check": "Review. Nest a narrowly scoped replacement span inside the TD and verify the µm text and cell role survive together. A corrected readback with the unchanged table and accessible µm characters meets the local check. Hold if the expected glyph text or actual API output is unavailable.",
+    "gap": "Correct replacement characters can coexist with damaged table or figure semantics in a particular consumer."
+  },
+  "pdf-table-span-grid-reconstruction": {
+    "check": "Review. Group occupies only column 1 and Unit falls in column 2, leaving the intended third slot unused. Correct Group ColSpan to 2, Unit remains 1, and all first-row positions match the approved grid. Hold if the original merged-cell layout is unknown.",
+    "gap": "Valid tag names and header labels do not establish the correct logical coordinates when a span is wrong."
+  },
+  "pdf-multipage-table-logical-continuity": {
+    "check": "Review. Use one logical table with four data rows and the meaningful header. Mark repeated pagination header as artifact according to the stated PDF 1.7 tagging best practice. A revised AT walk across the page boundary retains Day/Count context. Hold if the two pages may represent different tables.",
+    "gap": "Correct visual pagination and data counts do not demonstrate that a reader can traverse the complete semantic table."
+  },
+  "pdf-list-marker-body-binding": {
+    "check": "Review. The outer list contains two items. A and b belong within the body of item 1 as a nested list. The corrected tree and tested reader expose two outer items and two nested entries. Hold when the intended hierarchy is unspecified.",
+    "gap": "Visible indenting and numbers can look correct while logical grouping and reader item count are wrong."
+  },
+  "pdf-form-radio-widget-alignment": {
+    "check": "Review. Each widget requires its corresponding Form structure element. Digital must point to W2. Correct both mappings, then choosing each option yields its intended field value and observed selected state. Hold if the widget dictionary or field model is unavailable.",
+    "gap": "Visible radio buttons and a valid field name do not establish correct per-option accessibility bindings."
+  },
+  "pdf-flattened-form-state-access": {
+    "check": "Review. Supply an accessible noninteractive state representation for both boxes, such as suitable PrintField attributes in the stated PDF version, verified in the reader. A readback Tape checked, Labels unchecked matches the approved state. Hold if the original check states are unknown.",
+    "gap": "Flattening a form into visible marks can remove the programmatically conveyed state needed to understand a static record."
+  },
+  "pdf-page-label-reader-alignment": {
+    "check": "Review. The control identifies physical position 1 as page 1, but the printed page 1 is physical position 4. A corrected PageLabels scheme renders i, ii, iii, 1, 2, and the reader’s label jump 1 reaches position 4. Hold if source folios or actual seek behavior are unverified.",
+    "gap": "Identical physical order and page count do not guarantee that printed references resolve correctly through reader page controls."
+  },
+  "epub-sufficient-access-mode-claim": {
+    "check": "Review. Textual alone misses the third schematic and visual alone misses the text. The combined textual,visual set can be supported by the described complete default content. If all three complete text alternatives are added, textual alone becomes supportable after the assessment. Hold when the essential inventory is incomplete.",
+    "gap": "Listing the default access modes individually as sufficient can wrongly promise complete alternate access."
+  },
+  "epub-package-discovery-metadata-carriage": {
+    "check": "Review. Accessibility mode, feature and hazard metadata must be included in the package for this specification. Linked records alone do not meet its discoverability requirement. A corrected offline package containing the approved values passes this carriage check. Hold if the hazard assessment or feature evidence is missing.",
+    "gap": "A catalogue can accurately describe a book while the transferred book itself lacks the metadata needed by readers and downstream libraries."
+  },
+  "epub-static-pagination-source-match": {
+    "check": "Review. Current markers support P, so the H pagination claim is incorrect. Correct metadata to the verified P identifier or rebuild matching H boundaries if H is the required edition. Afterward local page jumps must reach the corresponding boundary. Hold if the actual source pagination is undocumented.",
+    "gap": "A working page link and a correct-looking page number cannot establish compatibility with a different printed edition."
+  },
+  "epub-mixed-layout-override-review": {
+    "check": "Review. On the introduction spine item specify the reflowable layout override, preserving pre-paginated artwork. A corrected reader can resize and reflow the introduction without clipping in the tested conditions. Hold if the intended per-item plan or reader support is unknown.",
+    "gap": "An EPUB’s global layout setting can override an author’s practical intent for a local section unless item-specific metadata expresses it."
+  },
+  "epub-foreign-spine-fallback-equivalence": {
+    "check": "Hold the two-reader claim. The first reader uses B and misses the step-free route even though C is complete. Correct B and replay each selection, recording the chosen item and both routes. A cycle or missing item must be resolved before comparing content.",
+    "gap": "Without a manifest revision and observations of the selected item on each reader, a complete C proves only what C contains."
+  },
+  "epub-fixed-spread-pairing": {
+    "check": "Review. Give L the left and R the right spread property under the enabled two-up profile. The corrected reader should show the intended continuous panel as a pair in the tested condition. Hold if the approved pairing or reader spread behavior is unverified.",
+    "gap": "Spine adjacency by itself does not establish the required physical placement of paired EPUB illustrations."
+  },
+  "epub-structural-pagebreak-exposure": {
+    "check": "Review. The fix should expose doc-pagebreak and the approved label 14 for the specified assistive environment while preserving the destination. A corrected readback announces the boundary and then continues the surrounding text. Hold when the tested reader’s output or expected label is unknown.",
+    "gap": "Page-list link success does not establish that readers encounter a usable page-boundary cue during sequential reading."
+  },
+  "tactile-assessment-graphic-choice": {
+    "check": "Review. The alternative supplies the conclusion. A corrected tactile graphic that lets the learner compare both regions, with their labels and required shape information, can preserve the assessment. Hold when the assessed skill or qualified proof reading is unknown.",
+    "gap": "An informative text description may remove the reasoning that an assessment is designed to elicit."
+  },
+  "tactile-legend-key-physical-match": {
+    "check": "Review. Replace the workshop key sample with the same stripe texture used in the graphic and verify the two samples and regions can be distinguished by touch. A corrected proof supports a reader locating both. Hold if the final raised key or meanings are unavailable.",
+    "gap": "A correct visual source key does not guarantee usable correspondence between physically produced tactile samples and their graphic."
+  },
+  "tactile-point-symbol-clearance-proof": {
+    "check": "Review. The 2 mm clearance is below the stated 3 mm guidance. Corrected 6 mm marks with 4 mm minimum clearance meet the geometry check. The physical discrimination and intended placement still require confirmation. Hold if only screen measurements are available.",
+    "gap": "An adequate on-screen symbol design may become ambiguous once embossed or placed near another raised component."
+  },
+  "tactile-inequality-boundary-membership": {
+    "check": "Review. The solid line contradicts the strict comparison’s excluded boundary. Restore a discriminable dotted boundary as in the source. The expected answer remains exclusion of (2,1). For a separate x ≥ 2 boundary, a solid line indicates inclusion. Hold if reference convention or physical proof is unknown.",
+    "gap": "Line style may be an essential mathematical operator cue rather than an expendable visual decoration."
+  },
+  "structured-chart-atomic-role-review": {
+    "check": "Review. The composite needs structured graphic semantics and observable child objects, or an approved equivalent structured route where support is lacking. A revised tested tree with a named graphics-document and the three navigable branch objects supports the plan. Hold if the hierarchy or assistive output is unknown.",
+    "gap": "A named graphic can fail a structured reading task when meaningful children are collapsed into one atomic representation."
+  },
+  "chart-structured-description-navigation": {
+    "check": "Review. Provide a reachable structured description path in which its real headings and table can be navigated. A corrected visible or linked description permits the reader to find Monday/North by headers and recover the intended value. Hold if the chart task or actual reader behavior is unknown.",
+    "gap": "The presence of all words in one accessible string does not demonstrate that their underlying relationships and navigation remain available."
+  },
+  "mathml-script-base-grouping-review": {
+    "check": "Review. The defective hierarchy means 1+9=10. The intended grouped base yields (1+3)²=16. A corrected msup with the complete grouped sum as its first child yields 16 and supports a nonvisual read of that scope. Hold if the intended grouping or reader result is unknown.",
+    "gap": "Identical tokens can denote different mathematics when their structural grouping changes."
+  },
+  "chart-filter-alternative-scope-parity": {
+    "check": "Review. The table claims the displayed scope while representing all records. A corrected following table includes A and B, total 9, identifies the filter, and restores all three on reset. Verify the actual reader result. Hold if the intended alternate scope or interaction evidence is unavailable.",
+    "gap": "An accurate full-data table can yield an incorrect answer about a filtered chart when their represented scopes are mislabeled."
+  },
+  "svg-reused-label-reference-scope": {
+    "check": "Review. The reused components expose indistinguishable or wrongly scoped labels. A corrected markup/name arrangement produces Station A and Station B respectively in the tested tree and reader. Hold if the instance-label intent or actual target output is unavailable.",
+    "gap": "Correct visual instances and local reference strings do not establish distinct accessible names after SVG reuse in a particular user agent."
+  },
+  "pdf-multiline-link-annotation-unity": {
+    "check": "Review. Both annotations should implement the one authored checklist link. Correct B to the Checklist destination and verify both physical regions and the reader link activate it. Hold if the intended target or an annotation reference is missing.",
+    "gap": "A link that appears visually continuous can have inconsistent actionable regions even when its displayed text is correct."
+  },
+  "spreadsheet-formula-cache-receipt": {
+    "check": "Review: current inputs imply 12, so the saved result 10 is stale. A new readback showing formula A2+B2, current inputs 7 and 5, and verified result 12 is a match. Hold if the formula inputs are unavailable.",
+    "gap": "A workbook can retain earlier calculated outputs even when the current formula inputs have changed."
+  },
+  "spreadsheet-string-index-readback": {
+    "check": "Review: A2 resolves to text \"007\" at index 1. B2 remains numeric 1. An import preserving those types and values is a match. Hold if the shared-string list or type marker for A2 is missing.",
+    "gap": "Identical stored integers may represent fundamentally different logical cell content."
+  },
+  "spreadsheet-cell-error-preservation": {
+    "check": "Review: retain the first zero, represent the second under the declared missing-value policy, and record the third as a calculation error. A supported export with those three different states is a match. Hold if the exporter stripped cell and error metadata before review.",
+    "gap": "A typed calculation failure can disappear in summaries if it is treated as a legitimate zero or ordinary absence."
+  },
+  "json-pointer-token-escaping": {
+    "check": "Review: the decoded token is the single key part/size, so the referenced value is 12. The same pointer returning 12 is a match. A literal key part~1size instead requires /part~01size. Hold if the named document or target is unavailable.",
+    "gap": "Interpreting escaped key characters as structural delimiters or decoding escapes out of order changes the referenced value."
+  },
+  "csvw-relation-projection": {
+    "check": "Review: the supported statement has subject https://example.invalid/table.csv#item-M1, predicate urn:demo:classifiedAs, and URI object https://example.invalid/table.csv#cat-C2. The corrected projection is a match. Hold if the required template or base is unavailable.",
+    "gap": "A tabular cell can describe a reference to a resource through a template. Its literal text alone does not establish the intended graph object."
+  },
+  "columnar-validity-bitmap-interpretation": {
+    "check": "Review: positions 1 and 2 are null and valid zero, yielding [null, 0]. A corrected readback of [null, 0] is a match. Hold if the slice offset or validity mapping was lost.",
+    "gap": "The content of an invalid array slot cannot serve as a measurement. A valid zero remains a numeric value."
+  },
+  "parquet-decimal-logical-scale": {
+    "check": "Review: logical values are 12.50 and −0.07. Their exact projection is a match under the schema. Hold if scale is missing or unscaled values exceed supported precision.",
+    "gap": "The stored primitive integer and logical decimal are different quantities until the scale is applied."
+  },
+  "jsonstat-cube-coordinate-order": {
+    "check": "Review: wood/P2=5, wood/P1=null, metal/P2=8, metal/P1=7. A table shown in another sort order with these same associations is a match. Hold if the category order or cube size cannot be determined.",
+    "gap": "Reordering category names before decoding the flattened cube can silently assign values to different coordinates."
+  },
+  "unicode-normalization-contract": {
+    "check": "Review: the two accented-letter representations are canonically equivalent and normalize to U+00E9. U+FF21 and U+0041 remain distinct under NFC. A corrected NFC comparison giving exactly those groups is a match. Hold if the field’s chosen equivalence policy is unavailable.",
+    "gap": "Canonical and compatibility normalization embody different equivalences. A wider transformation may exceed the permitted field policy."
+  },
+  "unicode-normalized-concatenation-boundary": {
+    "check": "Review: final NFC composes the two points to U+00F6. A stored sequence U+00F6 is a match for the joined NFC contract. Hold if the join includes an unknown delimiter or the source segment order is unclear.",
+    "gap": "Normalization of separate segments does not establish normalization of their concatenation."
+  },
+  "unicode-grapheme-preview-boundary": {
+    "check": "Review: the two clusters are R and e plus combining acute. The correct preview is U+0052 U+0065 U+0301. A preview of those three code points matches the two-cluster contract. Hold if the requested limit is unspecified as clusters or code points.",
+    "gap": "Cutting by code points can remove a combining mark from a selected writing unit and alter the displayed label."
+  },
+  "unicode-decoder-replacement-audit": {
+    "check": "Review: A encodes literal U+FFFD, while B contains an invalid UTF-8 byte replaced on conversion. A corrected report retaining this distinction is a match. Hold if only the rendered character remains and the original bytes or diagnostics are unavailable.",
+    "gap": "The same output replacement glyph can have different verified origins, so a text-only comparison cannot certify source decoding quality."
+  },
+  "unicode-bom-content-boundary": {
+    "check": "Review: consume the permitted initial signature but retain X U+FEFF Y in the logical field. A projection with header CODE and the intact three-point field is a match. Hold if the stream boundary or content policy is missing.",
+    "gap": "An encoding signature at an initial boundary and an in-content code point require different treatment."
+  },
+  "locale-week-year-label": {
+    "check": "Review: those dates belong to 2020-W53, and 2021-W01 begins Monday January 4. A table grouping January 1–3 as 2020-W53 and January 4 as 2021-W01 is a match. Hold if the first-week convention is unknown.",
+    "gap": "The calendar year of a date can differ from the year of its week under a declared week numbering convention."
+  },
+  "language-range-filter-completeness": {
+    "check": "Review: R1, R2 and R3 match the basic filter. R4 does not. A roster returning exactly those three is a match. Hold if the contract instead requests a single selected language and no lookup policy is provided.",
+    "gap": "Basic filtering can return multiple qualifying tagged resources, independently of any policy for choosing one resource for use."
+  },
+  "sdmx-attribute-scope-reconciliation": {
+    "check": "Review: both A observations retain kg, but only time 1 carries p. The time 2 status remains unreported rather than inherited. A flattened table preserving these exact scopes is a match. Hold if the structure definition does not identify attachment relationships.",
+    "gap": "Flattening a statistical cube can expand correctly scoped attributes or incorrectly propagate a one-observation qualifier."
+  },
+  "statistics-observation-qualifier-combination": {
+    "check": "Review: the source provides both estimated and provisional qualifiers, so retain both with 24. A display reading “24 (estimated, provisional)” matches the stated flags. Hold if ep does not have an established meaning under the applicable code list.",
+    "gap": "A reported observation value can legitimately carry several concurrent qualifiers, none of which can be inferred from the value alone."
+  },
+  "statistics-adjustment-basis-comparison": {
+    "check": "Review: seasonally adjusted growth is 100×(115−110)/110 ≈4.55%. Raw growth is 20% in this fixture. A headline using the documented adjusted series and 4.55% matches at two decimals. Hold if the adjusted March endpoint is unavailable.",
+    "gap": "Using one adjusted value and one raw value confounds observed movement with differing treatments of seasonal/calendar effects."
+  },
+  "statistics-chain-linked-total-nonadditivity": {
+    "check": "Review: the component sum is 107, but this supplied chain-linked measure is non-additive for the period. Retain the independently reported total 105 and explain the two-unit difference. A display preserving 105 and both separately published components is a match. Hold the reconciliation if the measurement basis or additivity exception is unspecified.",
+    "gap": "For a non-additive chain-linked volume measure, summing components can create an unsupported replacement aggregate."
+  },
+  "survey-universe-reference-intersection": {
+    "check": "Review: only B and C are established members of both universes. A corrected scope of B,C is a match. Hold if a relevant roster or universe definition is missing. Do not treat uncertain membership as confirmed exclusion.",
+    "gap": "Union membership would expand the variable beyond the population described by its metadata."
+  },
+  "survey-skip-route-audit": {
+    "check": "Review: A answered an applicable item. B is an intended skip. C has an unanswered applicable item. D has an unresolved route. A ledger with these four distinct statuses is a match. Hold if the filter logic or questionnaire version is unknown.",
+    "gap": "Blank cells can reflect designated skips, missing answers within scope or uncertainty about the intended route."
+  },
+  "survey-imputation-origin-coverage": {
+    "check": "Review: observed coverage is 6/10=60% and completed coverage is 9/10=90%, including three imputed values. A report with those distinguishable counts is a match. Hold if the source flag mapping or denominator is missing.",
+    "gap": "Imputed values can contribute to a completed dataset without adding new direct measurements."
+  },
+  "survey-multiple-response-base": {
+    "check": "Review: A has 75% of valid cases and 50% of selections. B has 50% and 33.33%, C has 25% and 16.67%. Case shares total 150%. Response shares total 100% up to rounding. A table reporting both accurately is a match. Hold if valid case count or selection total is unknown.",
+    "gap": "The proportion of units selecting an option and the proportion of all selections attributable to it are different estimands."
+  },
+  "statistics-pairwise-support-roster": {
+    "check": "Review: XY uses A,B. YZ uses A,C. XZ uses A,D. Each pair has n=2 but the full complete-case set is only A (n=1). A roster preserving those distinct supports is a match. Hold if missing-value codes or record alignment are unresolved. The exercise does not claim correlations are estimable or reliable from these small counts.",
+    "gap": "Equal pairwise counts can describe different source units and need not equal the complete multivariable support."
+  },
+  "survey-calibration-control-totals": {
+    "check": "Review: East and West each sum to 50, but A sums to 60 (+15) and B to 40 (−15). The claimed full calibration fails. A proposed checked set 20,30,25,25 meets East=50, West=50, A=45, B=55 exactly and matches these controls. Hold if any control is unavailable.",
+    "gap": "Passing the overall weighted total and one set of margins does not establish agreement on other calibration constraints."
+  },
+  "survey-longitudinal-weight-role": {
+    "check": "Review: the documented W12_long matches the original-panel change estimand. A current wave 2 population estimate would use its documented W2_cross. A corrected original-panel analysis specification naming W12_long is a match. Hold if the original cohort or weight documentation is unavailable.",
+    "gap": "Both weight columns can be valid and still correspond to different populations and analysis questions."
+  },
+  "survey-component-subsample-weight": {
+    "check": "Review: the capacity statistic uses the 10-site component and its documented CAP_W, assuming no additional incompatible component is required. An analysis specification matching those conditions is a match. Hold if CAP_W is missing or the load test’s component cannot be established.",
+    "gap": "A full-sample weight may omit the additional selection and response adjustments needed for a nested component."
+  },
+  "survey-replicate-variance-completeness": {
+    "check": "Review: squared deviations sum to 4+1+1+4=10. The declared k=1 gives variance 10 and SE=sqrt(10)≈3.162. The analyst used 2.5 for variance. A receipt with all four replicates and the corrected values is a match. Hold if a replicate or declared factor is unavailable.",
+    "gap": "Replication methods supply the variance multiplier and required replicate roster. Averaging squared deviations by default can produce a wrong standard error."
+  },
+  "survey-domain-variance-design-retention": {
+    "check": "Review: raw prefiltering removes B and C design information. Under the documented domain-variance method retain S1/S2 and A,B,C,D in the design and apply the domain indicator to target observations. A reviewed design-aware domain receipt using that full roster is a match to the input-scope requirement. Hold if required design data or the method receipt is missing. The exercise does not compute or certify any numeric variance.",
+    "gap": "A domain can exclude observations from its estimating target while still requiring information about their sampled design units for variance estimation."
+  },
+  "publication-search-platform-method": {
+    "check": "Review the platform, search field and date-limit mismatches. A corrected methods appendix reproduces the archived Alpha search, its syntax, date and limits. Hold if the original as-run query or platform record is missing.",
+    "gap": "An exact transcription describes the performed search. Search completeness and appropriateness need separate evidence."
+  },
+  "publication-search-update-method": {
+    "check": "Review the retrospective misstatement. A corrected report includes the original A-title method and the later A/B expanded method under their actual dates plus the documented reason. Hold if the initial query is missing.",
+    "gap": "The search-method chronology does not establish retrieval coverage or the effect of the change on the review conclusion."
+  },
+  "publication-unretrieved-report-flow": {
+    "check": "Review. Sought 5, unretrieved 2, assessed 3, eligibility exclusions 1, eligible reports 2. The corrected flow matches. Hold if retrieval status is unspecified for a report counted as assessed.",
+    "gap": "Unretrieved reports have unassessed full-text eligibility and may affect completeness of the review."
+  },
+  "publication-registered-report-stage-criteria": {
+    "check": "Review the rationale against the outcome-neutral policy. A corrected review treats the negative finding as eligible for the same substantive review criteria and retains the need for the final independent decision. Hold if quality-check outcomes or the Stage 1 acceptance receipt are unknown.",
+    "gap": "The worksheet evaluates stated policy criteria and leaves the end editorial decision to the authorized process."
+  },
+  "publication-artifact-badge-evidence": {
+    "check": "Review the unsupported Reusable label and the contradictory display of both evaluation levels. The supplied Functional and Available awards are the supported labels for R3. A corrected proof with those two documented badges matches the venue policy. Hold if the venue’s badge rules or award identity is missing.",
+    "gap": "Archival and evaluation claims are scoped to the supplied artifact and award. A venue decision still governs actual badging."
+  },
+  "publication-artifact-reuse-demonstration": {
+    "check": "Review the reuse claim. A control dossier with the declared grammar and an independent permitted alternate-input result matching its expected interpretation satisfies the checked reuse prerequisite. Hold if the grammar or independent receipt is missing.",
+    "gap": "Evidence for one new supported input extends the assessed reuse scope. Full badge determination and wider input coverage require the applicable venue review."
+  },
+  "publication-reproduction-replication-label": {
+    "check": "Review the statement. The evidence supports computational reproduction under the stated convention. A corrected label identifies the shared observations. A separately designed follow-up meeting the consistency criterion with its own measurements can support replication. Hold if data origin is unknown.",
+    "gap": "A reproduced computation does not independently verify the original observations or establish generalizability."
+  },
+  "publication-dynamic-query-citation-identity": {
+    "check": "Review both assignments. T2 retains P. T3 needs a distinct identifier bound to its changed result and timestamp. The corrected mapping matches the declared dynamic-citation policy. Hold if the earlier result or query identity is missing.",
+    "gap": "An identified query result supports citation and a future verification target. It does not independently establish scientific validity."
+  },
+  "publication-dataset-tombstone-availability": {
+    "check": "Review the availability claim. A corrected statement preserves the citation, says the descriptive record is available and reports the payload as unavailable under the supplied notice. Hold if payload availability is unknown.",
+    "gap": "Persistent metadata supports identification and contextual interpretation. Recomputing reported results requires the actual authorized observations or other sufficient evidence."
+  },
+  "publication-correction-notice-targets": {
+    "check": "Review the omitted target B. A corrected record for N links both A and B as correction targets. An unrelated article C remains outside the notice. Hold if the notice body or an article identity is ambiguous.",
+    "gap": "The linked target roster communicates notice scope. It does not establish that corrected text or dependent findings have been rechecked."
+  },
+  "publication-retraction-label-detached-copy": {
+    "check": "Review the downloadable copy. A corrected reader-facing copy clearly labels the established retraction status and identifies the notice under the venue policy. The article remains separately identifiable. Hold if the copy revision or status receipt is missing.",
+    "gap": "This checks communication of an established editorial decision. Its evidence does not infer misconduct or reassess the original research."
+  },
+  "publication-peer-review-information-dimensions": {
+    "check": "Review the report-availability claim. A corrected catalog description records open post-publication commenting and no published earlier reports, as documented. Hold if only the journal homepage was available and the article’s report status is unknown.",
+    "gap": "The documented information dimensions describe the review process. They do not establish the scientific quality of the received review."
+  },
+  "publication-software-reference-product-type": {
+    "check": "Review the omitted software citation. A corrected bibliography cites the documented release record for the tool used and preserves the method article for its separate role. Hold if the software release record or identity is ambiguous.",
+    "gap": "The reference entry identifies a research artifact and facilitates its evaluation. It does not establish the correctness of the implementation or findings."
+  },
+  "publication-figure-composite-source-boundaries": {
+    "check": "Review the undisclosed join. A corrected assembly labels X and Y with their distinct source groups, marks the permitted boundary and explains the juxtaposition in its caption. Hold if source-image associations are missing.",
+    "gap": "The disclosure establishes the recorded composition. Scientific representativeness and comparison validity require their own evidence."
+  },
+  "publication-figure-reused-control-disclosure": {
+    "check": "Review the independence claim. A corrected figure explicitly identifies C as the same shared control across both panels and preserves its documented relationship. Hold if the source or reason for reuse is unknown.",
+    "gap": "A disclosed common image contributes one source observation. The review does not determine whether the experimental design supports broader statistical claims."
+  },
+  "publication-figure-control-adjustment-comparability": {
+    "check": "Review. Equal original values under the permitted common ×2 transform should both display 40, assuming the documented numeric range permits it. That corrected rendition matches the checked policy. Hold if the transform or original values are unknown.",
+    "gap": "A common display transformation preserves the stated display-comparison prerequisite. Scientific quantitative conclusions remain tied to the underlying measurements."
+  },
+  "publication-sedml-repeat-state-reset": {
+    "check": "Review the carried-state results. Resetting to 10 each time yields [12,14,11], which matches the declared experiment. If resetModel=false were explicitly used, the supplied [12,16,17] would be consistent with that different experiment. Hold when resetModel is missing.",
+    "gap": "Matching the repeated-task semantics establishes the toy execution relationship. It does not validate the scientific model equations."
+  },
+  "publication-ode-completion-reason": {
+    "check": "Review the unsupported endpoint. The recorded success concerns event termination and covers the computed domain through time 8. A corrected statement reports that stopping point. A separate run with status 0 and documented endpoint at 12 would satisfy the checked endpoint requirement. Hold if status definitions are missing.",
+    "gap": "The solver’s declared completion reason describes the computed interval and does not certify numerical accuracy within it."
+  },
+  "publication-optimization-bound-claim": {
+    "check": "Review. The gap is 5 units and supports an optimum enclosed in [100,105] under the supplied evidence. A verified feasible objective of 101 with the same bound yields a gap of 1 and matches the stated tolerance. Hold if no valid bound is available.",
+    "gap": "An objective enclosure quantifies the demonstrated gap. It does not establish uniqueness, model realism or generalization beyond the specified optimization problem."
+  },
+  "publication-system-residual-solution-accuracy": {
+    "check": "Residual r=[0,0.001] has norm 0.001 and passes its limit. Solution error [0,−1] has norm 1 and fails. The corrected claim distinguishes the two. Candidate [1,1] gives both norms zero and matches both criteria. Hold if the independent benchmark is unknown.",
+    "gap": "The checked benchmark demonstrates the discrepancy in this system. Without an independent reference or supported error analysis, a residual alone cannot establish forward accuracy."
+  },
+  "publication-observed-grid-convergence-order": {
+    "check": "Errors are 0.4 and 0.2, whose ratio is 2 for grid ratio 2, giving p=1. Review the observed-order claim. If the fine result were 10.1, error ratio 4 would give p=2 and match the pairwise claim. Hold if the reference or matched settings are undocumented.",
+    "gap": "Two matched grid levels provide a pairwise order estimate. They cannot by themselves establish an asymptotic convergence regime or guarantee accuracy elsewhere."
+  },
+  "publication-model-verification-validation": {
+    "check": "Review the physical-validation claim. The supplied evidence supports the bounded numerical verification statement. Corrected wording retains the numerical benchmark and states physical validation remains unassessed. A matching independently documented experimental comparison meeting its separately defined criterion would supply validation evidence. Hold if benchmark provenance or validation target is unclear.",
+    "gap": "Solver verification and physical-model validation are separate claims. Both remain limited to the conditions actually examined."
+  },
+  "iiif-canvas-coordinate-remapping": {
+    "check": "Review. The correct Canvas rectangle is (200,300,100,200). It locates the same motif in both aligned images and corresponds to (200,300,100,200) pixels in the replacement. Hold when painting placement or aspect-ratio correspondence is unknown.",
+    "gap": "Image pixel coordinates and Canvas units may have the same-looking numeric form yet designate different regions."
+  },
+  "iiif-composite-painting-order": {
+    "check": "Review. Paint the full facsimile first and the insert second at its documented target. The corrected local view shows the intended insert over the page. Hold if assembly instructions or relevant viewer behavior are unverified.",
+    "gap": "Having both images in the manifest does not establish that the reader sees the complete documented assembly."
+  },
+  "iiif-choice-alternative-view-semantics": {
+    "check": "Review. The model describes a composition, so one opaque view can conceal the other. Represent the alternatives as a Choice with distinct labels and verify the reader can select each aligned view. Hold if registration or whether they are alternatives cannot be established.",
+    "gap": "Two reproductions of one object can have distinct presentation purposes even when their dimensions and geometry match."
+  },
+  "iiif-foldout-nonpaged-presentation": {
+    "check": "Review. The unfolded extent is a separate supplementary Canvas intended outside the regular spread sequence. Mark it non-paged and verify regular 6/7 and 8/9 spreads plus standalone unfolded view. Hold if the actual geometry or approved paging behavior is unknown.",
+    "gap": "Adding a valid extra view can alter the page-pairing experience if the model treats it as an ordinary page."
+  },
+  "iiif-layer-specific-annotation": {
+    "check": "Review. Associate the observation with the side-light image and relevant region, qualifying the claim about that rendition. A corrected note displays or identifies its supporting layer in the tested interface. Hold if the detail’s observation record or resource identifier cannot be established.",
+    "gap": "A Canvas-level note may exceed the evidence when a recorded feature is available only in a particular image layer."
+  },
+  "iiif-transcription-annotation-role": {
+    "check": "Review. Keep the source painting and place the derived transcription in a separate annotations page using supplementing with the proper target. Corrected local playback or reading displays the source and linked text according to the approved interface. Hold when the text origin or intended presentation cannot be established.",
+    "gap": "Correct transcription content alone does not establish that the viewer distinguishes it from the represented source surface."
+  },
+  "iiif-image-tile-edge-reconstruction": {
+    "check": "Review. The region is x=512,y=512,width=488,height=188. Output size is 244×94 with the stated rounding. A corrected local receipt of region 512,512,488,188 and size 244,94 matches. Hold if dimensions or scale are unavailable.",
+    "gap": "A regular interior tile size cannot be applied at clipped source boundaries without checking the remaining width and height."
+  },
+  "iiif-image-delivery-limit-review": {
+    "check": "Review. Area is 4,320,000 pixels, exceeding maxArea. A 2000×1500 output has area 3,000,000, with both side lengths within the limits. Confirm any other profile and actual-delivery conditions separately. Hold when the service receipt or expected size is missing.",
+    "gap": "Full underlying image dimensions and acceptable side lengths alone do not establish a deliverable rendition size."
+  },
+  "iiif-article-range-segment-navigation": {
+    "check": "Review. Use precisely the approved three article-region targets in the stated logical order. A corrected local article navigation omits unrelated P2 and unrelated columns and includes the closing segment. Hold if the segment boundaries or read order are uncertain.",
+    "gap": "Page membership does not alone identify an article when content is shared with other text on each page."
+  },
+  "iiif-linked-representation-resource-role": {
+    "check": "Review. Put MODS XML under seeAlso, the full PDF under Manifest rendering, and the one-page PDF under the corresponding Canvas rendering with an accurate label. Corrected local distinction exposes each resource in the intended route. Hold when target content or scope is unverified.",
+    "gap": "Every link may resolve while its metadata, reading and representational roles still mislead discovery or offline access."
+  },
+  "tei-fragmentary-witness-reading-support": {
+    "check": "Review. Line 10 has two attesting witnesses, while C is unavailable at that locus. A corrected apparatus reports A and B and C’s lacuna separately. C may be included at line 12 only according to its preserved reading. Hold if C’s coverage transitions are unclear.",
+    "gap": "An absent physical witness cannot be interpreted as confirming or intentionally omitting text within its unsupported interval."
+  },
+  "tei-apparatus-endpoint-reconstruction": {
+    "check": "Review. A through C selects Green reed rather than reed alone. Correct to B through C. The reconstructed witness is Green grass bends. Hold if anchor positions, base edition or intended variant target cannot be established.",
+    "gap": "Accurate alternative wording is insufficient when its replacement boundary consumes words that were not varied."
+  },
+  "tei-witness-detail-target-scope": {
+    "check": "Review. Keep the shared lexical reading, but restrict its physical-detail annotation to B and R1. A corrected rendering says B alone supplies the detail. Hold if the target reading or witness of the observation is unknown.",
+    "gap": "Witnesses with the same lexical reading need not share the same material or editorial history at that locus."
+  },
+  "tei-virtual-join-content-scope": {
+    "check": "Review. The result contains two list wrappers as children, whereas the intended virtual list should contain the three item elements. Use branches scope with the same ordered targets and confirm the virtual result exposes A, B, C in one list. Hold if target lists or intended aggregate are unknown.",
+    "gap": "Correct join target identities do not alone determine whether enclosing structure or its content is combined."
+  },
+  "tei-parallel-edition-page-markers": {
+    "check": "Review. Ash is still on A page 8, and B page 9 under the separate numbering. Correct edition-specific milestone selection and verify both citations. Hold if marker-to-edition binding or the exact page source is unclear.",
+    "gap": "An interleaved page marker may apply to a different edition even when its displayed number looks plausible."
+  },
+  "tei-token-boundary-milestone-review": {
+    "check": "Review. Mark the documented continuing token with break=no and retain the visible source line break. The normalized text joins waterwheel and the local word search finds it. For a true two-word source break, break=yes preserves distinct tokens. Hold if the orthographic interpretation is uncertain.",
+    "gap": "The physical line boundary does not automatically establish a word boundary in a scholarly text."
+  },
+  "tei-locus-image-transcription-link-role": {
+    "check": "Review. Swap the role assignments: target to T4r and facs to S4r, then verify each local reading route reaches folio 4r through the intended representation. Hold if the resource identities or folio correspondence are unavailable.",
+    "gap": "Working links can still lead readers to the wrong kind of representation of a manuscript locus."
+  },
+  "tei-ms-part-versus-intellectual-item": {
+    "check": "Review. Current evidence supports two msParts, with two msItems under P and one under Q according to their contents. In the corrected hierarchy all three works retain their loci and the composite volume identity remains. Hold if the two material units were not actually established.",
+    "gap": "An intellectual division between texts does not prove the existence of separate originally independent manuscript parts."
+  },
+  "tei-transposition-two-order-readback": {
+    "check": "Review. Preserve A, B, C as the physical transcription, and a transpose list with pointers C, A, B for the recombined reading. A corrected display can reproduce both sequences without changing the source markup. Hold if the ordering marks are unclear.",
+    "gap": "An intended textual rearrangement does not erase the evidential importance of the order in which source segments occur."
+  },
+  "ead-container-parent-request-resolution": {
+    "check": "Review. F34 resolves to Box 3 Folder 4. Correct the display and compare with the approved storage inventory. In the corrected output both boxes retain distinct Folder 4 locators. Hold if the parent reference or requested component cannot be resolved.",
+    "gap": "Repeated container labels may be locally meaningful while being ambiguous without their parent storage context."
+  },
+  "ead-record-versus-material-identifiers": {
+    "check": "Review. A50 identifies an earlier control record, while the requested component has material unitid C17-3. Correct the request field and retain both aid-record identifiers in the discovery crosswalk. Hold if the intended component or ID registry cannot be established.",
+    "gap": "An identifier can resolve in the catalogue while referring to the finding aid rather than the collection or component being requested."
+  },
+  "ead-digital-object-set-coverage": {
+    "check": "Review. The four links represent only P1 and P2. The set has partial coverage of the file. A corrected part declaration and explicit remaining P3/P4 gap match the supplied inventory. If all four components are documented as represented, a whole claim can be reviewed. Hold if the material or link scope is incomplete.",
+    "gap": "Counting digital links cannot establish source-unit coverage because multiple links may represent one component."
+  },
+  "ead-original-and-alternate-form-routing": {
+    "check": "Review. The described unit is the microfilm. Encode the documented location of its original under originalsloc. A corrected reader can distinguish the locally described copy from the documented original at Library B. Hold if original status/location evidence is unavailable.",
+    "gap": "A reference to another carrier may be directionally reversed even when the listed repository and object titles are correct."
+  },
+  "ead-separated-versus-related-material": {
+    "check": "Review. D has documented separation. C is independently related material. In the corrected finding aid both references remain discoverable with the distinct relationship meanings and current collection scope. Hold if supposed prior membership or separation cannot be established.",
+    "gap": "Topical similarity alone cannot establish that independently described material was once part of an archival aggregation."
+  },
+  "ead-additional-finding-aid-content-boundary": {
+    "check": "Review. The current inventory supports 12 folders. The 30 guide entries are alternate descriptions, not verified additional materials. A corrected discovery index offers the guide as a separate reference and preserves the 12-folder material count. Hold if the guide identity or coverage is unclear.",
+    "gap": "An additional finding aid can offer another discovery path without adding physical components to the aggregate."
+  },
+  "rare-book-manifestation-imperfect-item-extent": {
+    "check": "Review. The supported manifestation extent is 24 leaves. Record the specific local missing final two in the item’s extent note. Cite the verified complete exemplar. A corrected record preserves both observations. Hold the 24-leaf claim if complete-extent evidence is unavailable and use the qualified incomplete description.",
+    "gap": "An imperfect exemplar’s currently present extent does not establish what the manifestation originally contained."
+  },
+  "rare-book-bibliographic-format-evidence": {
+    "check": "Review. The documented four-leaf sheet relation supports quarto (4to), with height recorded separately. A corrected 4to field and unchanged measured leaf dimensions match the evidence. Hold if original sheet relationships cannot be established.",
+    "gap": "Physical size of a leaf depends on paper size and later trimming, so it cannot establish bibliographic format by itself."
+  },
+  "rare-book-signature-gathering-mismatch": {
+    "check": "Review. Preserve the recorded A and B signing positions and state that they fall inside one eight-leaf physical gathering. A corrected note records both the signing and the verified actual gathering. Hold when the gathering boundaries are unavailable.",
+    "gap": "Printed signature boundaries can differ from physical gathering boundaries and should not be assumed identical."
+  },
+  "rare-book-folded-plate-attachment-count": {
+    "check": "Review. Under the documented convention the first contributes one folded leaf of plates and the second contributes two leaves of plates, total three plate leaves. Correct the physical extent and keep the six image views in the reproduction inventory. Hold if the attachment descriptions or issued status are unknown.",
+    "gap": "Photographic views and unfolded geometry do not determine how a plate is counted in the issued book’s physical description."
+  },
+  "rare-book-title-page-plate-classification": {
+    "check": "Review. Record 80 pages of text and one unnumbered leaf of plates, with a note describing the engraved title leaf and blank verso. A corrected record counts the title leaf once as a plate. Hold if its technique or non-integral status is unknown.",
+    "gap": "A title-page function does not by itself determine whether the physical leaf is part of the letterpress text extent."
+  },
+  "rare-book-issued-with-versus-bound-with": {
+    "check": "Review. The supplied history supports bound with at item level. A control case with separately titled, paginated and signed parts documented as issued together supports issued with under the stated profile. Hold if the original issuance or later binding relationship is uncertain.",
+    "gap": "Current physical combination does not establish that the parts were jointly issued by the publisher."
+  },
+  "rare-book-transcribed-and-corrected-publication-place": {
+    "check": "Review. Retain the transcribed Harbour A and record the documented supplied correction, for the stated profile using [that is, River B], together with the correction’s source note. A corrected field and explanatory note preserve both facts. Hold if the supplied bibliography is not bound to this manifestation.",
+    "gap": "An established bibliographic correction can be accurate while a silent substitution loses evidence of what the source actually states."
+  },
+  "ead-parallel-versus-disjoint-physical-extent": {
+    "check": "Review. The two measurements describe the same whole material using different units and should be parallel=true with consistent whole coverage. Preserve 10 boxes and 1.5 linear metres separately. If distinct boxes contain documented nonoverlapping parts, a nonparallel set of part-covered child statements may be appropriate. Hold if the measured subset relationship is unknown.",
+    "gap": "Different units or overlapping descriptions can quantify the same archive without representing distinct material components."
+  },
+  "schema-default-validation-separation": {
+    "check": "Review: the original instance lacks required count and fails. A separately documented completion candidate {\"item\":\"tile\",\"count\":0} meets the illustrated required/type assertions and is a match if its completion is authorized by the fixture contract. Hold if the actual validator transformation policy or original instance is unknown.",
+    "gap": "A schema default can describe a meaningful conventional value without adding that member to the instance being validated."
+  },
+  "schema-composed-property-closure": {
+    "check": "Review: the first branch rejects material because it is additional at that location. A revised 2020-12 schema with each field declared in its own branch, no branch-level closure, and unevaluatedProperties:false at the combined schema level accepts this object while rejecting an undeclared color. That behavior matches the intended contract. Hold if the dialect or branches are missing.",
+    "gap": "Closing each independent subschema can unintentionally reject legitimate extensions introduced through composition."
+  },
+  "schema-exclusive-alternative-overlap": {
+    "check": "Review: two branches match and oneOf fails. For a documented exclusive-choice policy, corrected fixture {\"length\":4} matches branch A only. A branch constraint requiring an explicit type discriminator could also be reviewed. Hold if branch constraints or the applicability policy are missing.",
+    "gap": "Success for multiple alternatives contradicts the exactly-one condition of oneOf."
+  },
+  "schema-format-vocabulary-assurance": {
+    "check": "Review: the receipt supports the structural string result and annotation only. A supported assertion run should reject the invalid date, and a corrected date \"2025-02-28\" passing the documented date assertion is a match. Hold the date-validity claim if validator vocabulary support is unknown.",
+    "gap": "Format annotation does not establish that the validating implementation tested the value’s declared format."
+  },
+  "schema-resource-reference-base": {
+    "check": "Review: the subschema base is https://example.invalid/main/nested/item.json and the referenced resource is https://example.invalid/main/nested/limits.json. Selecting that supplied definition is a match. Hold if it is not present in the authorized offline registry.",
+    "gap": "The nearest enclosing schema resource identifier controls relative reference resolution independently of the outer document directory."
+  },
+  "avro-reader-field-default-direction": {
+    "check": "Review: old-writer/new-reader resolution fails for quantity. With a documented valid default 0 on the new reader field, an old code-only record resolves with quantity=0 under that stated contract. That corrected case is a match. In the reverse direction an old reader ignores a new writer-only quantity. Hold if either schema is absent.",
+    "gap": "A named record match alone does not guarantee the reader can fill a required newly introduced field."
+  },
+  "avro-enum-reader-unknown-symbol": {
+    "check": "Review: the older reader yields UNSET, not the original REVIEW status. A report showing a successful fallback with acknowledged loss is accurate. If the application requires preservation, a candidate reader recognizing REVIEW and returning REVIEW is a match. Hold if the old reader enum or documented fallback rule is unavailable.",
+    "gap": "A schema-compatible fallback may intentionally map a novel enum symbol to a broader existing category."
+  },
+  "avro-union-branch-index-binding": {
+    "check": "Review: writer index 1 denotes string, then the reader matches its string branch at index 0. A target value of string \"check\" is a match. Hold if the original writer union order was discarded.",
+    "gap": "A union’s stored branch index belongs to the schema used for writing the payload."
+  },
+  "avro-canonical-form-claim-scope": {
+    "check": "Review: parsing-form equality is supported, but an older applicable record lacking grade acquires different reader defaults. A revised comparison stating both facts is a match. Hold if the original schema attributes are unavailable.",
+    "gap": "Canonical parsing equality can erase attributes that matter to a downstream reader’s schema-resolution behavior."
+  },
+  "protobuf-retired-field-number-reservation": {
+    "check": "Review: field number 4 is being reused for a different meaning. A revised message reserving 4 and assigning glaze_code an unused field number 6 matches the historical numbering policy. Hold if earlier released field assignments are incomplete.",
+    "gap": "A removed field number can still occur in previously serialized messages, making future assignment of that number ambiguous."
+  },
+  "protojson-wire-name-compatibility": {
+    "check": "Review: the unchanged binary field number/type supports that part of the contract, but default ProtoJSON emits rackCode. If the documented compatibility target requires shelfCode, a candidate with json_name=\"shelfCode\" and verified output is a match for that named output case. Hold if legacy JSON names or encoder rules are unavailable.",
+    "gap": "An unchanged binary number can coexist with a changed property name in a text encoding."
+  },
+  "protobuf-explicit-presence-roundtrip": {
+    "check": "Review: numeric value agrees while explicit presence was lost. A candidate route where the final target reads 0 with contains=true for the present fixture and contains=false for the unset fixture is a match. Hold if the original presence state or intermediary schema is unknown.",
+    "gap": "Wire-compatible schemas can still lose metadata about whether a default-valued scalar was deliberately present."
+  },
+  "protojson-fieldmask-name-roundtrip": {
+    "check": "Review: the underscore preceding the digit was lost. The captured path round trip fails the exact path contract. A separate fixture unit_code → unitCode → unit_code matches the supported conversion. Hold if the original field path or readback was not preserved.",
+    "gap": "A standalone FieldMask JSON conversion cannot reconstruct all legal protobuf field spellings."
+  },
+  "json-merge-patch-member-role": {
+    "check": "Review: simulated result is {\"label\":\"pot\",\"tags\":[\"c\"]}. A corrected preview of that object is a match for the declared Merge Patch semantics. If a stored explicit note:null is required, this patch cannot establish it. Hold if the patch type or original object is missing.",
+    "gap": "Merge Patch has explicit removal and replacement semantics that differ from ordinary merging of application values."
+  },
+  "json-patch-evolving-array-indices": {
+    "check": "Review: the first removal gives A,C,D and the second removes current index 1, C, yielding A,D. A preview of [\"A\",\"D\"] matches this patch. To produce the reported intended A,C, a corrected candidate can remove original index 3 first and then index 1. Hold if the order or initial array is missing.",
+    "gap": "An earlier operation changes list positions before later JSON Patch references are resolved."
+  },
+  "yaml-block-scalar-linebreak-contract": {
+    "check": "Review: the literal style retains the internal line break and strip chomping excludes the final break and trailing blank line. The logical scalar \"coil\\nspring\" is a match. Hold if the fixture omits final line boundary evidence.",
+    "gap": "The source line layout and the decoded string can differ because the scalar header explicitly controls final line breaks."
+  },
+  "openapi-array-parameter-serialization": {
+    "check": "Review: the exploded representation is category=wood&category=metal. That representation is a match for the stated fixture. With explode=false the single comma-separated form would apply instead. Hold if the serialization setting is absent or ambiguous.",
+    "gap": "Encoded array parameters can carry the same values in different representations depending on the declared parameter contract."
+  },
+  "openapi-directional-required-fields": {
+    "check": "Review: both fixtures satisfy the directional required-member checks for this OpenAPI 3.0.4 schema. A checker accepting these required members separately is a match. Hold if the version or message direction is missing.",
+    "gap": "A property may be included in a shared required list while its requirement applies to only one message direction under the specified contract."
+  },
+  "cloudevents-json-payload-representation": {
+    "check": "Review: the two payload members may not coexist. For the documented explicit JSON null use data:null only, which is a match. A separately specified absent payload omits both members. Hold if the producer’s actual payload type or presence contract is unclear.",
+    "gap": "Structured event envelopes distinguish a JSON null from absence and provide exclusive alternatives for different payload representations."
+  },
+  "json-canonicalization-object-array-order": {
+    "check": "Review: canonical text for the supplied fixture is {\"a\":{\"x\":1,\"y\":2},\"z\":[3,1]}. The corrected text is a match. Array order must be preserved. Hold if the source has duplicate names or unsupported values under the specified canonicalization domain.",
+    "gap": "Canonical object-member ordering does not authorize changing the order of array elements."
+  },
+  "provenance-derivation-influence-evidence": {
+    "check": "Review: C wasDerivedFrom A is supported by the supplied contribution statement. The use of B by X may be retained, but deriving C from B is unsupported here. A graph reflecting those statements is a match. Hold B→C if the contribution log is unavailable.",
+    "gap": "An activity’s use and generation relations alone do not prove that every generated entity was derived from every used entity."
+  },
+  "provenance-event-order-consistency": {
+    "check": "Review: the documented usage precedes its asserted generation and violates the generation-before-usage constraint. A corrected source receipt showing usage at time 25, with generation 20 and invalidation 40, matches the order rules. Hold if the usage time or entity version is disputed.",
+    "gap": "A provenance record can describe plausible individual events while its recorded order violates the entity’s stated lifecycle constraints."
+  },
+  "provenance-bundle-source-attribution": {
+    "check": "Review: B2’s attribution belongs to the metadata office and its derivation from B1 is supported. The retained D attribution remains Workshop W. A graph carrying these separate entity and bundle roles is a match. Hold if the origin or attribution of B1 is unestablished.",
+    "gap": "A producer of a provenance description is not necessarily the producer of the artifact that description concerns."
+  },
+  "rocrate-metadata-root-binding": {
+    "check": "Review: for the supplied crate, the descriptor about target should identify ./, the root Dataset. A corrected about link to ./ and separate result.csv description is a match. Hold if the root dataset is missing or its identity ambiguous.",
+    "gap": "The descriptor for a compound research package needs a stable association with the compound root."
+  },
+  "rocrate-described-versus-local-payload": {
+    "check": "Review: data/result.csv is verified locally by the roster, ref.txt is externally referenced, and the unlisted note still occurs physically. A corrected report describing these roles is a match. Hold any local-inclusion or complete-inventory claim if the roster is unavailable.",
+    "gap": "An RO-Crate description can include external data entities and can omit descriptive records for some local files."
+  },
+  "workflow-crate-parameter-realization": {
+    "check": "Review: A realizes sample, the recorded value 7 realizes limit, and C remains a documented auxiliary input without a false formal-slot link. The corrected mapping is a match. Hold if the actual run parameter record is unavailable.",
+    "gap": "A planned input interface and the realized parameter values of a particular execution require distinct and traceable metadata."
+  },
+  "spdx-build-runtime-dependency-roles": {
+    "check": "Review: the supplied evidence supports G BUILD_DEPENDENCY_OF P and R RUNTIME_DEPENDENCY_OF P. That role-specific graph is a match. Hold if dependency purpose cannot be established from the supplied declarations.",
+    "gap": "Dependency membership alone does not establish whether a component is needed for construction, execution, or both."
+  },
+  "cyclonedx-composition-coverage-claim": {
+    "check": "Review: the recorded composition is incomplete and represents only first-party relationships under the stated status. A summary preserving this qualified scope is a match. Hold the wider completeness assertion if no supporting composition or roster is supplied.",
+    "gap": "A structured inventory can look internally consistent while explicitly describing a bounded relationship subset."
+  },
+  "build-provenance-requested-resolved-input": {
+    "check": "Review: preserve branch-demo as the actual supplied external parameter and record its documented resolved source revision R12 in resolvedDependencies under the appropriate resource reference. A structured report preserving both roles is a match. Hold if the resolution receipt or build-type mapping is missing.",
+    "gap": "A requested reference and the revision actually selected by the fixture describe different aspects of a build input."
+  },
+  "python-wheel-target-compatibility": {
+    "check": "Review: the tags match, but Python 3.11 fails Requires-Python >=3.12. With a corresponding Python 3.12 target supporting the same tag, the candidate matches both static eligibility checks. Hold if the actual Requires-Python field or target tag set is unavailable.",
+    "gap": "A matching interpreter/ABI/platform tag alone does not establish satisfaction of a Python-version requirement."
+  },
+  "python-conditional-dependency-target": {
+    "check": "Review: target membership includes base-lib and plot-helper, while win-adapter is inapplicable for this supplied linux context. That corrected subset is a match. Hold if target marker values or requested extras are unknown.",
+    "gap": "Published dependency declarations may conditionally apply, so unqualified requirement lists can misstate the intended target dependency set."
+  },
+  "semver-build-metadata-precedence": {
+    "check": "Review: precedence is rc.2 < rc.10 < 2.1.0 normal versions. The two normal labels have equal precedence because build metadata is ignored. A comparison grouping them as tied is a match. Hold an exact-artifact selection if no tie-break rule is documented.",
+    "gap": "Version precedence and the identity of a particular build can require separate evidence when build metadata differs."
+  },
+  "reproducible-build-timestamp-clamp": {
+    "check": "Review: built-at timestamp must become 1000000000. X matches the profile’s clamp already and Y should become 1000000000. A receipt with those three corrected values is a match for the stated timestamp contract. Hold if a field’s meaning or epoch is missing. Independent artifact equivalence still requires complete evidence.",
+    "gap": "A reproducible timestamp contract can require an exact common time for current-time fields and only an upper bound or explicit clamp for other execution-specific fields."
+  },
+  "oci-layer-overlay-view-reconciliation": {
+    "check": "Review: the marker hides lower-layer a.txt and does not itself appear. docs/b.txt and docs/c.txt remain visible. A final roster containing those two file paths is a match. Hold if layer order or whiteout interpretation is unavailable.",
+    "gap": "Physical members in layered archives can differ from the logical visible filesystem represented by their ordered overlay."
+  },
+  "field-qc-primary-flag": {
+    "check": "Review the summary. Under the supplied rule the failed critical test determines primary flag 4. A corrected summary of 4 with all three detailed flags retained matches. Hold if the applicable test roster or flag mapping is unknown.",
+    "gap": "The primary flag summarizes recorded tests. Resolving the cause of a failed test and assessing scientific fitness require separate review."
+  },
+  "field-qc-stage-flag-provenance": {
+    "check": "Review the incorrect history. A corrected record retains initial flag 3 and records later flag 1 with its assessment identity. Hold when the later result cannot be bound to the same observation.",
+    "gap": "A later assessment changes the reported quality judgment within its documented scope. It does not establish that the initial review was erroneous at the time."
+  },
+  "field-qc-isolated-spike-test": {
+    "check": "The adjacent reference is 11°C and the middle deviation is 5°C, making it suspect under the stated limits. A control sequence [10,13,12] has deviation 2°C and passes. Hold if either neighbor was unavailable.",
+    "gap": "An isolated spike threshold supports a review flag. It does not establish an instrument failure or justify replacing the observed reading."
+  },
+  "field-qc-seasonal-range-vs-gross-range": {
+    "check": "Review the classification. It passes the gross range and falls outside seasonal expectations, giving the configured suspect seasonal status. A control reading of 14°C passes both. Hold if the applicable season or threshold table is unknown.",
+    "gap": "A seasonal quality flag identifies a deviation from configured expectations. It does not establish error or a cause for the unusual value."
+  },
+  "field-profile-density-inversion-review": {
+    "check": "Adjacent changes are +0.2 and −0.2 kg/m³. Review the final deeper pair. A control with last density 1025.3 gives changes +0.2 and +0.1 and matches this test. Hold if the densities use incompatible reference pressures.",
+    "gap": "An inversion flag indicates an unusual ordering under the declared profile check. It does not prove the observation is invalid or establish a physical process."
+  },
+  "field-argo-adjusted-parameter-selection": {
+    "check": "Review the mismatched value and flag. Under the stated QC policy the selected adjusted value is 10.1°C with adjusted QC 1 and associated error. A corrected export matches. Hold if mode or the selected field’s QC is unavailable.",
+    "gap": "Mode-correct selection and quality flags define the supplied input evidence. They do not establish fitness for every precision-sensitive analysis."
+  },
+  "field-seawater-salinity-composition-term": {
+    "check": "Review the omitted composition term. Absolute Salinity is 35.14 g/kg under the supplied conversion record. A corrected label and value match. Hold if the anomaly is unknown and no qualified conversion evidence exists.",
+    "gap": "The arithmetic checks this documented conversion. It does not verify the measured conductivity or the accuracy of the composition-anomaly method."
+  },
+  "field-wind-scalar-vs-resultant-speed": {
+    "check": "Review the mislabeled statistic. Scalar mean speed is 6 m/s, while magnitude of the vector mean is 0 m/s. The corrected record labels 6 m/s as scalar mean. Hold if the averaging convention is missing.",
+    "gap": "A zero mean vector can result from cancellation. The checked scalar and vector measurements describe different aspects of the recorded samples."
+  },
+  "field-snowfall-versus-ground-depth": {
+    "check": "Correct daily snowfall to 6 cm while retaining final depth 0 cm. Hold when a snowfall increment is missing or the provided observation periods overlap.",
+    "gap": "The difference does not quantify melting, compaction, redistribution or sublimation individually."
+  },
+  "field-snow-water-equivalent-density": {
+    "check": "The supported equivalent liquid depth is 7.5 cm. Hold when the density belongs to a separate sample or density units have not been identified.",
+    "gap": "This calculation supports the equivalent water depth represented by the supplied sample parameters only."
+  },
+  "field-station-metadata-discontinuity": {
+    "check": "The target-minus-reference difference changes from 2 to 4 °C, a 2 °C shift. Flag possible discontinuity for review. Hold the comparison if the reference period is absent.",
+    "gap": "An observed relative break coinciding with a metadata event supports investigation, without establishing a cause or numerical homogenization correction."
+  },
+  "field-stage-rating-version": {
+    "check": "The applicable July 1 estimate is 11 m³/s using revision B. Hold if the effective periods overlap without an ordering rule or the supplied table lacks the stage.",
+    "gap": "The result checks correspondence to a supplied, stated usable rating. It does not establish that the rating describes actual flow outside these documented conditions."
+  },
+  "field-stage-rating-inapplicable": {
+    "check": "Retain the stage and mark ordinary discharge unsupported for the record. If an independently documented alternate estimate of 9 m³/s is supplied under the archive rules, label 9 m³/s as that alternate estimate. Hold if its provenance or applicability interval is missing.",
+    "gap": "Rating inapplicability does not invalidate all independently quality-checked stage observations. No actual discharge is inferred from the flag itself."
+  },
+  "field-discharge-signed-section-sum": {
+    "check": "Contributions are +2 and -1.5 m³/s. Correct net flow to +0.5 m³/s. The sum of magnitudes is 3.5 m³/s, a different quantity. Hold if sign convention or pairing is absent.",
+    "gap": "The evidence checks a signed section total under supplied representative velocities. It does not establish how well those values describe the complete physical cross-section."
+  },
+  "field-composite-volume-weighted-quantity": {
+    "check": "The volume-weighted concentration is (1×3+5×1)/4=2 mg/L. The equal-duration time mean is 3 mg/L. Hold the composite value if volume association or product definition is missing.",
+    "gap": "The calculation assumes the supplied concentrations represent their associated volumes under the declared record convention. It does not establish sample collection adequacy."
+  },
+  "field-sample-holding-time-evidence": {
+    "check": "Elapsed duration is 26 hours, exceeding the supplied limit by 2 hours. Correct its holding-time qualification. Hold if only a different processing timestamp is available or the endpoint identity is uncertain.",
+    "gap": "The card checks a supplied fictional rule against supplied records. It does not prescribe method-specific times, physical procedures or whether a qualified result remains suitable for a particular use."
+  },
+  "field-metrological-traceability-chain": {
+    "check": "The record chain reaches R by name, but one required uncertainty contribution is unresolved, so complete traceability evidence is held. A C2 record with an identified comparison, uncertainty and reference R closes that documented gap.",
+    "gap": "A documented chain supports the stated traceability claim for the corresponding result. Suitability of its uncertainty for a specific purpose requires separate assessment."
+  },
+  "field-calibration-versus-adjustment": {
+    "check": "The supplied relationship supports a calibration claim within the stated record. The adjustment and successful-verification claims are unsupported. Hold those claims pending their respective evidence. A separate verification record with an identified rule and supported passing result could justify that specific claim.",
+    "gap": "A calibration relation applies within its stated conditions. Adjustment and conformity require the evidence corresponding to their respective claims."
+  },
+  "field-water-sample-fraction-label": {
+    "check": "Select the supplied F=3 mg/L result under the archive’s dissolved-fraction definition. Keep W=5 mg/L separately. Hold the selection if the fraction code or associated method is not established.",
+    "gap": "The association checks an operationally defined measurement fraction. It does not infer chemical species, sample preparation quality or any use-specific interpretation."
+  },
+  "field-metrology-guarded-acceptance": {
+    "check": "The acceptance interval is [−0.8,+0.8]. The +0.9 result is outside the acceptance interval, so it is held from acceptance under this rule. A +0.7 result is accepted. Hold if the guard-band rule or uncertainty definition is missing.",
+    "gap": "The disposition gives acceptance status under the stated rule. A physical nonconformity finding or numerical decision probability would require its own evidentiary basis."
+  },
+  "field-seasonal-status-onset-bracket": {
+    "check": "The first observed yes is day 15 and the supported onset interval is (day 10, day 15]. Day 12 supplies no endpoint. If the preceding confirmed no record is absent, hold the bounded onset interval.",
+    "gap": "The record check establishes time support for an already assigned categorical status under supplied assumptions. It provides no interpolation, biological classification or causal account of the transition."
+  },
+  "ooxml-numbering-instance-restart": {
+    "check": "Review: the corrected sequence 1, 2, 5, 6 is a match. Hold if the second instance’s level or override is unavailable.",
+    "gap": "Matching list appearance does not establish shared continuation."
+  },
+  "ooxml-section-end-owner": {
+    "check": "Review: P1–P2 landscape and P3–P4 portrait is a match. Hold if a section boundary or property block is unavailable.",
+    "gap": "Page setup is an interval property. A boundary marker alone cannot establish which subsequent paragraphs change orientation."
+  },
+  "ooxml-first-page-header-selection": {
+    "check": "Review: the corrected first-page header Guide is a match. Hold if titlePg or R2 resolution is unavailable.",
+    "gap": "An existing header part need not be active for a given page."
+  },
+  "ooxml-outline-level-transfer": {
+    "check": "Review: bold paragraph body text and small paragraph heading level 2 is a match. Hold if either effective outline value is unknown.",
+    "gap": "Appearance alone does not prove that text participates in the document outline."
+  },
+  "ooxml-deleted-paragraph-mark": {
+    "check": "Review: “Blue sand.” in a single paragraph is a match. Hold if accompanying text deletion markers have not been reviewed.",
+    "gap": "Deletion metadata on a paragraph boundary does not establish deletion of that paragraph’s textual content."
+  },
+  "ooxml-comment-anchor-closure": {
+    "check": "Review: 27 range, 31 point and 44 unresolved/nonconforming is a match. Hold any correction to 44 until the intended anchor is evidenced.",
+    "gap": "Presence of corresponding comment content alone cannot establish a valid range."
+  },
+  "ooxml-slide-sequence-custom-show": {
+    "check": "Review: D, B, A is a match for Short tour. Hold if its selected show or any relationship is unavailable.",
+    "gap": "A correct slide set can still be the wrong show if its sequence changes."
+  },
+  "ooxml-presentation-placeholder-index": {
+    "check": "Review: Methods stays idx 4 and Results stays idx 6, a match. Hold if the target indices are duplicated or absent.",
+    "gap": "Shape ordering or identical placeholder types cannot by themselves establish the correct template correspondence."
+  },
+  "ooxml-workbook-sheet-part-routing": {
+    "check": "Review: North → sheet2.xml, South → sheet1.xml is a match. Hold if either relationship or target is unresolved.",
+    "gap": "A worksheet part’s filename need not encode the workbook’s sheet ID."
+  },
+  "odf-repeated-cell-expansion": {
+    "check": "Review: A1:C2 contains A and D1:D2 contains B, two rows each four cells, a match. Hold if the repeated region includes unresolved merge semantics.",
+    "gap": "XML node counts do not equal logical spreadsheet cell or row counts."
+  },
+  "odf-explicit-whitespace-transfer": {
+    "check": "Review: A followed by three spaces, B, one tab, C, one line break and D is a match. Hold if explicit whitespace markers are missing.",
+    "gap": "A paragraph’s visible XML text nodes alone do not give its full logical text."
+  },
+  "odf-package-media-type-placement": {
+    "check": "Review: hold the original because placement and compression fail. A proposed first stored mimetype entry with no extra field and matching manifest type is a match.",
+    "gap": "Correct member names and matching type text alone do not prove the package has the required recognizable declaration."
+  },
+  "zip-size-header-placeholder-resolution": {
+    "check": "Review: A compressed 37, uncompressed 81 and B uncompressed 5,000,000,000 are a match. Hold if requisite size records disagree or are unavailable.",
+    "gap": "Local zero and sentinel integers have format-specific meanings and cannot always be treated as literal sizes."
+  },
+  "zip-language-flag-filename-decoding": {
+    "check": "Review: “café.txt” under UTF-8 is a match. Hold if the bit or name bytes cannot be established.",
+    "gap": "The flag supports a filename/comment decoding decision. It does not specify the encoding of the file content."
+  },
+  "gzip-concatenated-member-length-scope": {
+    "check": "Review: both trailers agree modulo 2^32. Exact total 4,294,967,406 is a match when both independent counts are supplied. Hold an exact-length claim if only ISIZE is present.",
+    "gap": "ISIZE is a modulo length of one member. It does not alone establish the full stream length."
+  },
+  "tar-link-content-roster": {
+    "check": "Review: three names and two regular content records, one explicit hard-link entry, is a match. Hold on a missing or ambiguous link target.",
+    "gap": "The zero length of a hard-link record does not imply that its associated logical file is empty."
+  },
+  "tar-sparse-logical-extent-accounting": {
+    "check": "Review: logical length 1,000, 30 mapped bytes and 970 uncovered logical bytes is a match. Hold if map lengths or declared size disagree.",
+    "gap": "Condensed stored data length is not the reconstructed logical length. Archive overhead requires separate accounting."
+  },
+  "zarr-uninitialized-chunk-readback": {
+    "check": "Review: [8,9,-1,-1] with final two marked format-defined fill is a match. Hold if absence was not established or fill_value is unknown.",
+    "gap": "A missing storage object is not necessarily an unknown logical value, and a fill value is not measured data."
+  },
+  "zarr-edge-chunk-logical-boundary": {
+    "check": "Review: logical positions 3 and 4 contain 7 and 8, and local position 2 is outside shape. A match. Hold if the array shape is unavailable.",
+    "gap": "A physically present edge-chunk value outside the declared extent has undefined logical content."
+  },
+  "npy-numeric-byte-order-transfer": {
+    "check": "Review: [258,3] is a match using big-endian unsigned 16-bit values. Hold if the descriptor is missing.",
+    "gap": "File bytes and host-native numeric interpretation alone cannot establish the source value."
+  },
+  "parquet-statistics-bound-assurance": {
+    "check": "Review: lower bound ca, observed maximum cobalt and null count unknown is a match. Hold the actual minimum and null-free claims without additional evidence.",
+    "gap": "Published statistics may be compact bounds rather than existing values. Missing metadata cannot prove zero."
+  },
+  "hdf5-virtual-view-gap-semantics": {
+    "check": "Review: extent 6 with positions 2–3 filled -5 and 0–1, 4–5 source-mapped is a match. Hold if the view or availability receipt is unknown. Under FIRST_MISSING the extent would stop at 2.",
+    "gap": "Identical available source sets can produce distinct virtual view extents under different declared settings."
+  },
+  "fits-hdu-block-boundary": {
+    "check": "Review: header 2,880 bytes, padded data 5,760 bytes, next HDU offset 8,640 is a match. Hold if unpadded size is unresolved.",
+    "gap": "Logical END and data-size boundaries differ from physical block boundaries."
+  },
+  "fits-extension-version-disambiguation": {
+    "check": "Review: extension 2 is a match. Extension 1 has effective version 1. Hold if the intended type or version is unspecified and several candidates remain.",
+    "gap": "Shared EXTNAME alone does not identify a unique data extension."
+  },
+  "sqlite-outer-join-predicate-placement": {
+    "check": "Review: shifting the approval predicate into ON gives A with approved review and B with NULL review, a match. Hold if intended cohort or full predicates are unknown.",
+    "gap": "An outer join syntax alone does not establish retention of unmatched left rows."
+  },
+  "sqlite-window-peer-frame": {
+    "check": "Review: explicit ORDER BY day,id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW yields 2,5,9, a match. Hold if row ordering among ties is unspecified.",
+    "gap": "A cumulative aggregate label does not specify its treatment of tied ordering keys."
+  },
+  "sqlite-check-null-admissibility": {
+    "check": "Review: NULL and 3 satisfy the current CHECK, 0 violates it. Adding NOT NULL to the proposed declaration meets the required-value rule for the candidates. A match. Hold if full DDL is unavailable.",
+    "gap": "A range constraint is insufficient evidence that a value is mandatory. The worksheet does not certify existing row validity."
+  },
+  "sqlite-generated-column-inventory": {
+    "check": "Review: three declared columns including virtual generated area is a match. Hold removal claims if comparable full receipt is missing.",
+    "gap": "An interface’s intentionally reduced schema projection is not evidence that a column was removed."
+  },
+  "sqlite-partial-index-membership": {
+    "check": "Review: only A belongs to the partial index. B and C are excluded, a match. Hold if the index predicate or a row’s needed field is unavailable.",
+    "gap": "A partial index is a predicate-scoped representation rather than evidence of all table rows."
+  },
+  "sqlite-primary-key-rowid-alias": {
+    "check": "Review: A.id aliases rowid and B.id is an ordinary distinct key column, a match. Hold if complete DDL or table kind is unknown.",
+    "gap": "Integer affinity alone does not establish rowid identity."
+  },
+  "transit-service-day-after-midnight": {
+    "check": "Retain the July 10 service-day record and annotate its civil time as July 11 01:15. Hold if the agency timezone or service-date row is absent.",
+    "gap": "The service-day association checks a scheduled occurrence, without establishing that the trip ran."
+  },
+  "transit-stop-time-agency-zone": {
+    "check": "The equivalent agency time is 14:00. Correct the encoded row and retain 15:00 as a local-display value. Hold if the supplied local time has no established zone.",
+    "gap": "A consistent encoding establishes timetable semantics. It does not measure realized elapsed travel time."
+  },
+  "transit-frequency-schedule-assurance": {
+    "check": "Correct the description to frequency-based service with a nominal 10-minute headway. A separate exact_times=1 row with supported boundaries can encode an exact repeating schedule. Hold if the row type is unknown.",
+    "gap": "The published frequency pattern supplies the stated service model. It does not guarantee event-level adherence."
+  },
+  "transit-frequency-template-relative-times": {
+    "check": "Relative travel time is 12 minutes and the illustrative second-stop time is 08:12. The absolute template time is a pattern reference. Hold if the template’s first departure is missing.",
+    "gap": "Offset reconstruction supports the modeled relative pattern only. No actual rider or trip movement is observed."
+  },
+  "transit-loop-stop-occurrence": {
+    "check": "The trip has three stop occurrences and two distinct stop IDs. Retain both A visits. Hold if sequence identity is absent or duplicate occurrence keys are unresolved.",
+    "gap": "The checked row count describes public timetable structure. It cannot estimate passengers or station activity."
+  },
+  "transit-stop-headsign-local-override": {
+    "check": "The corrected preview is Harbor, Museum, Harbor. Hold if the default headsign is unspecified for an unoverridden row.",
+    "gap": "The preview verifies label scope in a public schedule artifact. It does not establish signage seen on a particular vehicle."
+  },
+  "transit-location-hierarchy-role": {
+    "check": "B requires platform parent P. Correct its parent while retaining P→S. Hold if several candidate platforms remain and no association is supplied.",
+    "gap": "The result validates the published hierarchy. It does not establish actual physical accessibility or suitability of any path."
+  },
+  "transit-boarding-alighting-endpoint-eligibility": {
+    "check": "Correct B’s role to no pickup with regular drop-off under the supplied values. An example ending at B may satisfy this endpoint check, while a regular boarding leg beginning there does not. Hold if the applicable pickup code is unresolved.",
+    "gap": "The check establishes encoded timetable permissions only, without offering itinerary or physical service assurances."
+  },
+  "transit-flex-window-versus-fixed-time": {
+    "check": "The corrected occurrence retains availability 09:00–11:00 without a fixed arrival/departure value. Hold when the window end or intended semantics are unknown.",
+    "gap": "The representation documents availability in the schedule. It does not promise an individual pickup or describe a booking operation."
+  },
+  "transit-continuous-segment-override": {
+    "check": "The supplied override corresponds to A→B only. B→C retains the default. Correct the segment ledger and hold if the source path or sequence association is missing.",
+    "gap": "This review checks public static service representation. It does not advise where anyone should board or determine safe stopping conditions."
+  },
+  "transit-transfer-specificity-precedence": {
+    "check": "Use the matching trip-pair rule requiring 300 seconds. Retain the generic rule for eligible pairs without a more specific match. Hold when two equally maximal applicable rules conflict.",
+    "gap": "The selected rule is a publication metadata constraint. It establishes no realized connection feasibility."
+  },
+  "transit-link-versus-block-continuation": {
+    "check": "Correct the representation to no in-seat continuation for U→V. A transfer_type=4 record would encode in-seat continuation under the supplied same-vehicle premise. Hold if the pair identity or rule applicability is unknown.",
+    "gap": "The decision concerns published relation semantics. It does not establish an actual transfer or give travel advice."
+  },
+  "transit-block-service-day-instances": {
+    "check": "The Sunday block instance contains T1 and T3, without T2. A weekday instance contains T1 and T2. Hold if service eligibility for T1 or either alternative is unknown.",
+    "gap": "The result describes the dated schedule grouping, without inferring fleet demand or real vehicle movement."
+  },
+  "transit-schedule-timepoint-precision": {
+    "check": "Retain 08:07 as an approximate scheduled time while A and C remain exact scheduled timepoints. Match after correcting the label. Hold if B’s original timepoint status or row association is absent.",
+    "gap": "Neither precision flag establishes an observed event or service punctuality."
+  },
+  "transit-fare-model-isolation": {
+    "check": "Correct the preview to use only the selected V2 model records. The legacy branch may remain independently in the distribution. Hold if rule-version provenance has been lost.",
+    "gap": "The preview checks representation isolation and does not calculate prices, recommend fare policy or establish eligibility."
+  },
+  "transit-fare-leg-join-chain": {
+    "check": "Correct the effective grouping to [A,B,C]. With a verified nonmatching B→C boundary, groups [A,B] and [C] would match. Hold if a boundary’s applicability is undetermined.",
+    "gap": "The effective group exists for applying the supplied data model. It supplies no fare amount, person-specific journey or ticketing action."
+  },
+  "transit-trip-template-versus-instance": {
+    "check": "Two candidates remain and the descriptor is incomplete. A descriptor with supplied start_time=09:20 selects only that instance. Hold the association with missing start time.",
+    "gap": "The example tests artificial message identity within a frozen file. It does not link actual vehicles, devices or passenger records."
+  },
+  "transit-update-gap-versus-skipped-stop": {
+    "check": "B alone is skipped. C retains the propagated +60 s prediction. D and E have no supported realtime timing. Correct the ledger. Hold if the sequence or status definitions are unavailable.",
+    "gap": "The exercise reviews supplied synthetic message semantics, not actual movement, status or delay."
+  },
+  "transit-absolute-update-time-precedence": {
+    "check": "The relative representation yields 1040, disagreeing with the absolute value 1060. Use 1060 under the precedence rule and flag the mismatch. Delay +60 is a consistent control. Hold if association or scale is absent.",
+    "gap": "The checked prediction represents the supplied fictional message. It does not establish an actual event time."
+  },
+  "transit-update-snapshot-replacement": {
+    "check": "Current update set contains only B. A’s prior update has been superseded, but its static record has no cancellation evidence in this example. Hold if the later snapshot mode is not established.",
+    "gap": "This checks mock snapshot replacement. Missing update information establishes neither actual operation nor cancellation."
+  },
+  "transit-duplicated-trip-source-preservation": {
+    "check": "Correct membership to retain A and A2. A separate valid cancellation for A would change A’s displayed service status independently. Hold if duplicate identity or source applicability is unverified.",
+    "gap": "The checked result concerns fictitious timetable membership. It neither establishes scheduled events occurred nor creates records on a real system."
+  },
+  "transit-gbfs-eligible-rental-stock": {
+    "check": "Functional stock is 7, but rental-eligible stock under the supplied flags is 3. Correct both labels. Hold the complete rental-eligible total if a station’s flag is missing.",
+    "gap": "The figures describe a fabricated aggregate status snapshot. They provide no availability advice about real systems."
+  },
+  "transit-gbfs-dock-compatibility-sharing": {
+    "check": "The physical total is 8. Type X compatibility capacity is 5 and type Y is 8, overlapping in 5 docks. Correct the physical figure. Hold if group disjointness or identity is ambiguous.",
+    "gap": "Per-type eligibility projections cannot establish simultaneous independent capacity for every type."
+  },
+  "transit-gbfs-virtual-capacity-not-physical-docks": {
+    "check": "The supported installed dock count is 12 and virtual parking capacity is 20. Correct the categories, with a combined 32 only if labeled as heterogeneous nominal places. Hold if the station type is missing.",
+    "gap": "Capacity is a published planned or installed quantity and does not establish availability at any particular moment."
+  },
+  "transit-gbfs-seasonal-status-representation": {
+    "check": "Correct the catalog to temporary closed status over the supplied interval. A separately documented permanent termination date would support a distinct conclusion. Hold if the closure classification is missing.",
+    "gap": "An offline record check supports the represented system lifecycle, without determining actual current availability."
+  },
+  "transit-ntd-boardings-versus-linked-journeys": {
+    "check": "Linked journey count is 100 and boardings/UPT total 120. Correct the UPT label/value. Hold if transfer-boarding multiplicity or category completeness is unknown.",
+    "gap": "These are fictional aggregate reporting units only. They neither count unique individuals nor reconstruct any person’s travel."
+  },
+  "transit-ntd-service-actual-vs-scheduled": {
+    "check": "Actual revenue mileage is 950 under those complete supplied changes. The scheduled figure remains 1000. Hold if the additional category includes a missed or nonrevenue row or if categories are incomplete.",
+    "gap": "The bridge checks the fabricated accounting of service quantities. It does not evaluate causes, reliability or current operations."
+  },
+  "transit-ntd-revenue-mileage-scope": {
+    "check": "Actual vehicle miles are 150 and VRM are 120. Training miles are excluded under the given definition. Correct both entries and hold if category scope overlaps or is unknown.",
+    "gap": "The review checks aggregate reporting definitions without advising how to operate any transit service."
+  },
+  "transit-ntd-train-miles-versus-car-miles": {
+    "check": "Train revenue mileage is 15. Passenger-car revenue mileage is 50. Correct the quantity label and value. Hold if the number of cars corresponding to either group is unknown.",
+    "gap": "The calculations represent supplied aggregate category totals and do not imply any actual consist operation or passenger load."
+  },
+  "transit-ntd-directional-network-mileage": {
+    "check": "There are two distinct direction groups of 3 miles each, so directional route mileage is 6. Correct the total. Hold if shared segment identities or direction scope cannot be established.",
+    "gap": "The metric describes a supplied network-extent model only. It does not measure service frequency, accessibility or passenger use."
+  },
+  "transit-ntd-maximum-service-exclusion": {
+    "check": "The eligible maximum is 32. Retain the event count 41 separately. Hold if regular peak coverage or the event classification is unknown.",
+    "gap": "The checked aggregate is a historical reporting measure under supplied definitions, without a fleet-sizing or operational recommendation."
+  },
+  "transit-ntd-available-fleet-vs-operated": {
+    "check": "VAMS under the supplied categories is 27. Total across the five category records is 30. Correct the VAMS count. Hold if a category’s classification or overlap cannot be determined.",
+    "gap": "The review checks the accounting scope of the historical inventory and does not establish readiness or dispatch eligibility."
+  },
+  "transit-ghg-scope2-parallel-methods": {
+    "check": "The separately reported values are 40 kg CO₂e location-based and 20 kg CO₂e market-based. Correct the dual representation. Hold either estimate when its corresponding factor evidence or common consumption scope is missing.",
+    "gap": "The exercise checks supplied fictional inventory representation, without determining factor eligibility, contractual rights or actual environmental impact."
+  }
+}

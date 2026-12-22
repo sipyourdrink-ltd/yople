@@ -21,6 +21,8 @@ function tags(html, names) {
   });
 }
 
+// Catalog strings are literal text. Only strip tags from rendered HTML.
+const literal = s => s.replace(/[^\p{L}\p{N}]+/gu, "").toLowerCase();
 function plain(s) {
   return s.replace(/<[^>]*>/g, " ").replace(/&(?:amp|apos|quot|lt|gt|nbsp|#\d+|#x[\da-f]+);/gi, " ")
     .replace(/[^\p{L}\p{N}]+/gu, "").toLowerCase();
@@ -66,7 +68,7 @@ test("Hosted pages, legacy URLs and referenced files via the production Worker",
   const sitemap = all.replace(/<loc>([^<]+)<\/loc>/g, (tag, url) =>
     translated.has(new URL(url).pathname) ? "" : tag);
   const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]);
-  assert.equal(urls.length, 1654);
+  assert.equal(urls.length, index.workflows.length + 176);
   assert.deepEqual(urls.sort(), [...pages.keys()].filter(path=>path!=="/playground").map(path => host + path).sort());
   for (const route of translated.keys()) if (!route.endsWith("/playground")) assert(all.includes("<loc>" + host + route + "</loc>"));
   const links = new Map();
@@ -156,7 +158,7 @@ test("Hosted pages, legacy URLs and referenced files via the production Worker",
       const markdown = await md.text();
       assert.equal(markdown, bytes(url.slice(1) + ".md").toString(), id);
       assert(markdown.includes(host + url + ")"), id);
-      assert(markdown.includes(card.case) && text.includes(plain(card.case)), id + " missing case");
+      assert(markdown.includes(card.case) && text.includes(literal(card.case)), id + " missing case");
       const rows = [...html.matchAll(/<li\b([^>]*)>([\s\S]*?)<\/li>/gi)]
         .filter(m => /\bid=["']?stage-/.test(m[1]));
       assert.equal(rows.length, card.stages.length, id);
@@ -166,7 +168,7 @@ test("Hosted pages, legacy URLs and referenced files via the production Worker",
         const refs = tags(row, "a").map(a => a.href);
         assert(refs.includes("/roles/" + stage.role), id);
         assert.deepEqual(refs.filter(a => a.startsWith("#stage-")), stage.depends_on.map(d => "#stage-" + d), id);
-        if (stage.instruction) assert(plain(row).includes(plain(stage.instruction)), id + "/" + stage.id);
+        if (stage.instruction) assert(plain(row).includes(literal(stage.instruction)), id + "/" + stage.id);
         assert(markdown.includes((i + 1) + ". " + stage.id + " · [" + stage.role + "]"), id);
       }
       const payload = plain(html.replaceAll("&quot;", '"')) + plain(markdown);

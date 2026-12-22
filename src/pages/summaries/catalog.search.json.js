@@ -1,6 +1,6 @@
 import { index, items, manifest } from "../../lib/catalog.js";
 
-// One fixed origin read per search. Publish records and their vocabulary together,
+// The bulk download also feeds the content-addressed pages. Publish all search terms together,
 // never a per-query URL or the fictional answer keys.
 export function GET() {
   // Search uses the title and department of each scenario. The complete

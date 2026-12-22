@@ -2,7 +2,7 @@
 
 ## Scope
 
-The upstream catalog is a pinned export. The local extensions in data/pilot.json, data/practice.json, practice/, data/fieldwork.json, fieldwork/, data/teamwork.json, teamwork/, data/atlas.json, atlas/, data/community.json, community/, data/verification.json, verification/ and data/organizations.json are maintained separately. Preserve them during upstream refreshes. Review the data revision and converter in [the attribution file](../ATTRIBUTION.md) before updating. Replace the complete upstream snapshot together, preserve the original notices, check IDs and update counts, pilots and tests if the layout changes. Do not publish real user inputs, notes from reviews or local configuration.
+The upstream catalog is a pinned export. The local extensions in data/pilot.json, data/practice.json, practice/, data/fieldwork.json, fieldwork/, data/teamwork.json, teamwork/, data/atlas.json, atlas/, data/community.json, community/, data/verification.json, verification/, data/inspection.json, inspection/ and data/organizations.json are maintained separately. Preserve them during upstream refreshes. Review the data revision and converter in [the attribution file](../ATTRIBUTION.md) before updating. Replace the complete upstream snapshot together, preserve the original notices, check IDs and update counts, pilots and tests if the layout changes. Do not publish real user inputs, notes from reviews or local configuration.
 
 ## Release path
 
@@ -25,3 +25,31 @@ The hosted footer displays the package version and the first eight characters of
 - If a deploy fails, check the matching Actions run and Pages deployment. Retry a transient failed job. Revert a broken source change through a reviewed pull request and rerun the gates. For an edge regression roll back the Worker version independently, then verify both hosts and the API again. The static origin can supply the downloadable copy during edge maintenance. Use the Worker for extensionless links. Verify both the static and Worker layers on every route change.
 - If the custom host fails, check the authoritative name servers, zone activation, Worker bindings and certificate status. Avoid changing the registrar or reassigning an existing DNS record during application recovery.
 - Record the source SHA, Actions URL, artifact digest, endpoints tested, timestamp, remaining limitations and recovery steps in the deployment log. A successful build alone does not establish public availability.
+
+## Partitioned MCP catalog
+
+The hosted build derives `summaries/parts.json` and its content-addressed
+files from the same records and search terms as the bulk downloads.
+The build and distribution verifier independently regenerate the layout.
+The root is capped at 16 KiB. Each part, including its snapshot and position,
+is capped at 256 KiB. At most 32 parts are allowed in total.
+
+Hosted search reads complete tables in their original order and ranks
+once. An exact lookup reads only parts whose ID bounds include the key.
+The Worker computes paths from validated digests. It checks sizes, SHA-256,
+snapshot, section, position and row counts before returning any result.
+A directory checksum covers the ordered part descriptors, including their
+ranges and counts. A missing part or invalid manifest stops the lookup.
+The fixed Pages origin is trusted to serve the approved manifest. Its
+checksum detects accidental truncation. It cannot authenticate a replacement
+manifest and checksum supplied by a compromised origin. Verify releases
+against the independent CI artifact and its attestation. Only a missing manifest
+on the previous site revision uses the original bounded bulk reader.
+
+For transition, first deploy the reviewed origin Worker with the current
+bindings, verify the previous catalog, then ship the matching Pages and API
+snapshot. Confirm the digest-addressed files and all five MCP tools. When
+rolling back to a pre-partition deployment, restore the smaller catalog
+before reverting the origin Worker. The optional single-file frozen mirror
+uses no origin requests. Check both its compressed size (under 1,200,000
+bytes) and raw module size (under 2 MiB).

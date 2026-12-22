@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { gzipSync } from "node:zlib";
 import api from "../build/api.mjs";
 import { createSearch } from "../shared/search.mjs";
 import { items, snapshot } from "../src/lib/catalog.js";
@@ -135,13 +136,19 @@ for (const mode of ["--origin", "frozen"]) {
   test("Homepage, REST and hosted MCP search parity · " + mode, async t => {
     const bytes = execFileSync(process.execPath, ["edge/bundle.mjs", ...(mode === "frozen" ? [] : [mode])],
       {maxBuffer:2 ** 21, stdio:["ignore","pipe","pipe"]});
-    assert(bytes.length < 1200000);
+    assert(bytes.length < 2 ** 21);
+    assert(gzipSync(bytes).length < 1200000);
     const server = (await import("data:text/javascript;base64," + bytes.toString("base64"))).default;
     const requests = [];
+    const origin = "https://sipyourdrink-ltd.github.io/yople/";
+    const master = JSON.parse(readFileSync("dist/summaries/parts.json"));
+    const paths = list => list.parts.map(p => "summaries/parts/"+p.sha256+".json");
+    const flow = ["summaries/parts.json", ...paths(master.workflows)];
+    const both = ["summaries/parts.json", ...paths(master.records), ...paths(master.workflows)];
     t.mock.method(globalThis, "fetch", async url => {
-      const file = "summaries/catalog.search.json";
-      requests.push(url);
-      if (!url.endsWith("/"+file)) return new Response(null,{status:404});
+      const file = url.slice(origin.length);
+      requests.push(file);
+      assert(url.startsWith(origin) && both.includes(file));
       return new Response(readFileSync("dist/" + file));
     });
     assert.equal(snapshot, library.snapshot);
@@ -178,8 +185,11 @@ for (const mode of ["--origin", "frozen"]) {
       secondary++;
     }
     assert(secondary > 0);
-    assert.equal(requests.length, mode === "frozen" ? 0 : 3 * examples.length + 2 * secondary);
-    assert(requests.every(url => url === "https://sipyourdrink-ltd.github.io/yople/summaries/catalog.search.json"));
+    const expected = [
+      ...examples.flatMap(() => [...both,...both,...flow]),
+      ...Array.from({length:secondary}, () => [...flow,...both]).flat(),
+    ];
+    assert.deepEqual(requests, mode === "frozen" ? [] : expected);
   });
 }
 

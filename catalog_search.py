@@ -14,7 +14,7 @@ from collections import Counter
 _ALIASES = {}
 for _group in (
     "ai ии एआई 人工智能 בינה מלאכותית",
-    "news समाचार 新闻 article новости новость статья статью статьи חדשות כתבה",
+    "news समाचार 新闻 новости новость חדשות", "article articles статья статью статьи כתבה",
     "agent agents agentic multiagent multiagents агент агенты агентов мультиагенты סוכן סוכנים",
     "governance oversight управление надзор ממשל פיקוח", "draft черновик טיוטה",
     "review reviews проверка проверить בדיקה", "legal law право юристы юридический משפטי משפט",

@@ -1,5 +1,11 @@
 # What’s new in Yople
 
+## v1.9.0 · 22 December 2026
+
+- **Try 317 new manual reviews.** [Review a journal citation](https://yople.org/workflows/journal-electronic-locator), [verify an image profile](https://yople.org/workflows/png-embedded-profile-conformance) or [check a map legend](https://yople.org/workflows/science-map-scale-visibility). Each worked example has a separate review key, correction and reason to pause. The library now contains 1,795 workflows.
+- **Read a larger catalog in parts.** Hosted MCP reads bounded, digest-checked pages. Existing bulk download URLs, offline formats and workflow IDs remain available.
+- **Search journal articles and news separately.** An article locator and a news draft now have distinct search terms.
+
 ## v1.8.0 · 22 December 2026
 
 - **Compare three records in each of 73 new workflows.** [Check two unordered exports](https://yople.org/workflows/export-row-multiplicity#compare). Pick a decision for each variant, see what changed and compare your choices with the key. Your choices stay on the page.
