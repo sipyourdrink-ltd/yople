@@ -1,9 +1,5 @@
 # What’s new in Yople
 
-## Unreleased
-
-- [Check whether a scheduled job recovered](https://yople.org/workflows/scheduled-run-recovery) after a manual rerun restored a ferry departures board. Trace the next board to its own launch with the offline checker.
-
 ## v1.10.0 · 22 December 2026
 
 - **Practise 721 new decisions.** [Distinguish sea ice area from extent](https://yople.org/workflows/ocean-ice-extent-area), [check a glTF transform](https://yople.org/workflows/gltf-world-transform-order) or [derive uncertainty for paired measurements](https://yople.org/workflows/stat-paired-difference-se). Write your result, proposed correction and reason to pause before opening the separate key. The library now contains 2,516 workflows.
