@@ -79,3 +79,36 @@ class EvidenceExercises(unittest.TestCase):
                     self.assertTrue(required <= set(stage["approval_gates"]))
                 self.assertEqual(seen - parents, {"review"})
                 self.assertEqual(plan["completion_nodes"], ["review"])
+
+
+class LinkedAllocation(unittest.TestCase):
+    def setUp(self):
+        import runpy
+
+        self.estimate = runpy.run_path(str(FOLDER / "reclaim.py"))["estimate"]
+
+    def test_worked_example_and_retained_name(self):
+        table = (FOLDER / "README.md").read_text().splitlines()
+        rows = []
+        for line in table:
+            if line.startswith("| lessons/"):
+                name, *numbers = (s.strip() for s in line.strip("|").split("|"))
+                rows.append((name, *map(int, numbers)))
+        self.assertEqual(sum(r[-1] for r in rows), 132)
+        self.assertEqual(self.estimate(rows), 20)
+        self.assertEqual(self.estimate(reversed(rows)), 20)
+        self.assertEqual(self.estimate([r for r in rows if r[0] != "lessons/chart-copy"]), 4)
+
+    def test_same_inode_number_on_different_devices(self):
+        self.assertEqual(self.estimate([("one", 1, 9, 1, 7), ("two", 2, 9, 1, 3)]), 10)
+
+    def test_partial_counts_and_bad_inputs(self):
+        first = ("one", 1, 11, 2, 16)
+        self.assertEqual(self.estimate([first]), 0)
+        self.assertEqual(self.estimate([]), 0)
+        for row in [first, ("two", 1, 11, 3, 16), ("two", 1, 11, 2, 17),
+                    ("two", 1, 12, 0, 4), ("two", 1, 12, 1, -4), ("two", 1, 12, True, 4)]:
+            with self.subTest(row=row), self.assertRaises(ValueError):
+                self.estimate([first, row])
+        with self.assertRaises(ValueError):
+            self.estimate([first, ("two", 1, 11, 2, 16), ("three", 1, 11, 2, 16)])

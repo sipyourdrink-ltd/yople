@@ -44,6 +44,33 @@ A reviewer may record that a decision matches only when the named original,
 version, surviving edition, action and full set of affected copies still
 agree. A changed edition reopens the review. No result authorizes removal.
 
+## How much space could the school recover?
+
+The school needs 50 MiB. A reviewer adds up four entries in the lesson
+folder and gets 132 MiB. Use this inventory to check the proposal. Each row
+names a regular file on a conventional filesystem. The last column gives
+the allocated space for the underlying file, in MiB.
+
+| Proposed name | Device | Inode | Total hard links | Allocated MiB |
+| --- | --- | --- | --- | --- |
+| lessons/audio | 1 | 11 | 2 | 96 |
+| lessons/chart | 1 | 12 | 2 | 16 |
+| lessons/chart-copy | 1 | 12 | 2 | 16 |
+| lessons/index | 1 | 13 | 1 | 4 |
+
+Group entries by device and inode. The audio has another name outside
+the folder. Both names for the chart appear here, so count its 16 MiB
+once. With the index, the estimate is **20 MiB**, short of the target.
+Keep the proposal on hold. If the second chart name must stay, only
+**4 MiB** qualify.
+
+Run `python3 -B examples/evidence-review/reclaim.py` to check the first
+calculation. The [calculator](reclaim.py) uses only the sample rows.
+Assume a complete inventory of distinct entries with stable link counts.
+Open files, retained snapshots and shared extents can delay or reduce
+the actual gain. Check available space separately after any approved
+action. Verify recovery separately by restoring the required copy.
+
 ## Read one case
 
 From the checkout root, use the normal import command.
