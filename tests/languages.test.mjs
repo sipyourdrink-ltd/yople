@@ -122,7 +122,9 @@ test("The English search example resolves to the same workflow over REST and MCP
   const requests = [];
   t.mock.method(globalThis, "fetch", async url => {
     requests.push(url);
-    return new Response(read("summaries/catalog.search.json"));
+    const path = new URL(url).pathname.slice("/yople/".length);
+    assert.match(path, /^summaries\/parts(?:\/[a-f0-9]{64})?\.json$/);
+    return new Response(read(path));
   });
   const query = "news draft";
   const id = "seed-to-news-draft";
@@ -139,6 +141,8 @@ test("The English search example resolves to the same workflow over REST and MCP
       params:{name:"search_library", arguments:{query}}})
   }));
   assert.equal(mcp.status, 200);
-  assert.deepEqual(requests, ["https://sipyourdrink-ltd.github.io/yople/summaries/catalog.search.json"]);
+  const root = "https://sipyourdrink-ltd.github.io/yople/summaries/parts";
+  const manifest = JSON.parse(read("summaries/parts.json"));
+  assert.deepEqual(requests,[root+".json", ...[...manifest.records.parts, ...manifest.workflows.parts].map(p => root+"/"+p.sha256+".json")]);
   assert.equal((await mcp.json()).result.structuredContent.rows[0].id, id);
 });

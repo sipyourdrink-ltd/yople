@@ -56,6 +56,7 @@ test("hosted export schema covers every existing kind and format on both MCP wir
     const url = new URL(address);
     assert.equal(url.origin, "https://fixtures.invalid");
     const path = url.pathname.slice(1);
+    if (path === "summaries/parts.json") return new Response(null,{status:404});
     assert(files.has(path), path);
     fetches.push(path);
     return new Response(files.get(path));

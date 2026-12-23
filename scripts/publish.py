@@ -5,6 +5,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import catalog_parts
 from build import ROOT, manifest
 from exchange_api import description
 
@@ -66,5 +67,6 @@ for name, src in sources.items():
     shutil.copyfile(src, dest)
 subprocess.run(["node", "scripts/notices.mjs"], check=True, cwd=ROOT)
 subprocess.run([sys.executable, "-B", "docs-site/build.py", str(dist / "manual")], check=True, cwd=ROOT)
+catalog_parts.publish(dist)
 manifest(dist)
 print(f"Published {len(actual)} pages alongside the offline ZIP")

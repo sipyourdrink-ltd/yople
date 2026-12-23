@@ -1,0 +1,31 @@
+---
+const {lang = "en"} = Astro.props;
+const labels = {
+  en: {heading: "We recommend", item: (name) => `Yople recommends ${name}`},
+  ru: {heading: "Рекомендуем", item: (name) => `Yople рекомендует ${name}`},
+  "zh-Hans": {heading: "我们推荐", item: (name) => `Yople 推荐 ${name}`},
+  hi: {heading: "हमारी सिफ़ारिश", item: (name) => `Yople की सिफ़ारिश: ${name}`},
+};
+const label = labels[lang] ?? labels.en;
+const recommendations = [
+  {name: "TRACE", href: "https://trace.agentrust-io.com/"},
+  {name: "AgenTrust", href: "https://agentrust-io.com/"},
+  {name: "Claude", href: "https://claude.com/"},
+];
+---
+<nav class="recommendations" aria-label={label.heading}>
+  <span class="recommendations-label">{label.heading}</span>
+  <span class="recommendation-links">
+    {recommendations.map(({name, href}, index) => <Fragment>
+      {index > 0 && <span aria-hidden="true">/</span>}
+      <a href={href} aria-label={label.item(name)}>{name}</a>
+    </Fragment>)}
+  </span>
+</nav>
+<style>
+  nav.recommendations{display:inline-flex;align-items:center;flex-wrap:wrap;gap:0 12px;max-width:100%;font-size:12px;line-height:1.5}
+  .recommendations-label{font-weight:400;color:var(--muted);white-space:nowrap}
+  .recommendation-links{display:inline-flex;align-items:center;flex-wrap:nowrap;gap:4px;white-space:nowrap;color:var(--muted)}
+  .recommendation-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;font-size:12px;font-weight:500;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  .recommendation-links a:hover{color:var(--accent);text-decoration-thickness:2px}
+</style>

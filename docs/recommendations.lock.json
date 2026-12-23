@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "repository": "sipyourdrink-ltd/design",
+  "ref": "2c1077076b49f99725dc12b20b42d53fc8614aab",
+  "files": {
+    "static/assets/brand/recommendations/yople-recommends-agentrust-dark.svg": {
+      "upstream": "v1/recommendations/yople-recommends-agentrust-dark.svg",
+      "sha256": "6c05bc97ed1c98a0a8e7c6e8cad8a788bfa0beb24e738a9734b139fe61bc3838"
+    },
+    "static/assets/brand/recommendations/yople-recommends-agentrust-light.svg": {
+      "upstream": "v1/recommendations/yople-recommends-agentrust-light.svg",
+      "sha256": "f9a7db408068559ca25f85b0b99593dd8b213bb936839a17764c88918abf0f77"
+    },
+    "static/assets/brand/recommendations/yople-recommends-claude-dark.svg": {
+      "upstream": "v1/recommendations/yople-recommends-claude-dark.svg",
+      "sha256": "21aa704c60e1a0e0be4c57686f9edfea432fc6c04e5bcb27c06c2bbe28dbd74f"
+    },
+    "static/assets/brand/recommendations/yople-recommends-claude-light.svg": {
+      "upstream": "v1/recommendations/yople-recommends-claude-light.svg",
+      "sha256": "d8adfe415895ea08f22d330a21500106e200419fa5c3d366b7c31dffe5336c99"
+    },
+    "static/assets/brand/recommendations/yople-recommends-trace-dark.svg": {
+      "upstream": "v1/recommendations/yople-recommends-trace-dark.svg",
+      "sha256": "bb1b7e043f2fef907f56effa619d975ee77be825904395469f19f240209de469"
+    },
+    "static/assets/brand/recommendations/yople-recommends-trace-light.svg": {
+      "upstream": "v1/recommendations/yople-recommends-trace-light.svg",
+      "sha256": "3e0adaf7d9aad907c72b6457ea50ba6aba0fc71ca8aa100dc78b3a1769bade76"
+    }
+  }
+}

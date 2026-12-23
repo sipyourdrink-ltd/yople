@@ -1,8 +1,27 @@
 # What’s new in Yople
 
-**Since v1.7.0**
+## Unreleased
 
 - [Check whether a scheduled job recovered](https://yople.org/workflows/scheduled-run-recovery) after a manual rerun restored a ferry departures board. Trace the next board to its own launch with the offline checker.
+
+## v1.10.0 · 22 December 2026
+
+- **Practise 721 new decisions.** [Distinguish sea ice area from extent](https://yople.org/workflows/ocean-ice-extent-area), [check a glTF transform](https://yople.org/workflows/gltf-world-transform-order) or [derive uncertainty for paired measurements](https://yople.org/workflows/stat-paired-difference-se). Write your result, proposed correction and reason to pause before opening the separate key. The library now contains 2,516 workflows.
+- **Find a procedure in the larger catalog.** Local MCP search now recognizes preservation terminology, manual revisions and interview excerpts. The hosted catalog, API and offline archive use the same identifiers.
+
+## v1.9.0 · 22 December 2026
+
+- **Try 317 new manual reviews.** [Review a journal citation](https://yople.org/workflows/journal-electronic-locator), [verify an image profile](https://yople.org/workflows/png-embedded-profile-conformance) or [check a map legend](https://yople.org/workflows/science-map-scale-visibility). Each worked example has a separate review key, correction and reason to pause. The library now contains 1,795 workflows.
+- **Read a larger catalog in parts.** Hosted MCP reads bounded, digest-checked pages. Existing bulk download URLs, offline formats and workflow IDs remain available.
+- **Search journal articles and news separately.** An article locator and a news draft now have distinct search terms.
+
+## v1.8.0 · 22 December 2026
+
+- **Compare three records in each of 73 new workflows.** [Check two unordered exports](https://yople.org/workflows/export-row-multiplicity#compare). Pick a decision for each variant, see what changed and compare your choices with the key. Your choices stay on the page.
+- **Replay 219 fictional outcomes.** [Review a map envelope](https://yople.org/workflows/geometry-geojson-envelope-completeness) or [recalculate an aggregate](https://yople.org/workflows/aggregate-batch-mean). Each exercise has a discrepancy, a corrected example and a reason to stop. Replay the checks in the downloaded library with `python3 check_verification.py`.
+- **Review a research claim.** The [Academic Paper Lab](https://yople.org/graphs/academic-paper-lab) brings 15 workflows and a calculation kit for incomplete pairs. The library now contains 1,478 workflows in total.
+- **Draft a contribution in your browser.** [Yople Exchange](https://yople.org/exchange/) lets you prepare a card locally. Submission is optional and depends on intake availability. Markdown exports now include fictional cases for workflows without a brief.
+- **Use a smaller search index and offline mirror.** Search summaries keep scenario titles and departments. Use `index.json` or the individual workflow files for complete scenario details. Workflow identifiers and the library record format are unchanged.
 
 ## v1.7.0 · 18 December 2026
 

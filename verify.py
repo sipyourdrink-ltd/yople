@@ -42,7 +42,7 @@ def verify():
             if group == "workflows":
                 ensure(record["id"] == row["id"], "Workflow ID mismatch")
                 cards[row["id"]] = record
-    ensure(len(found) == 2935 and len(cards) == 1406, "Wrong snapshot size")
+    ensure(len(found) == 5157 and len(cards) == 2517, "Wrong snapshot size")
     library = read("library.json")
     records = library["records"]
     encoded = json.dumps(records, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
@@ -90,11 +90,21 @@ async def client_test(cards):
             workshop = read("workshop/stdio.json")[pilot]
             longform = read("longform/stdio.json")[pilot]
             newsroom = read("newsroom/stdio.json")[pilot]
-            ranking = read("academic/stdio.json")[pilot]
+            academic = read("academic/stdio.json")[pilot]
+            prior_verification = read("verification/stdio.json")[pilot]
+            prior_inspection = read("inspection/stdio.json")[pilot]
+            ranking = read("methods/stdio.json")[pilot]
+            ensure(len(prior_inspection) == len(ranking) and all(
+                x["id"] not in old or x["id"] in new
+                for x, old, new in zip(rows, prior_inspection, ranking)), "Lost inspection hit")
+            ensure(len(prior_verification) == len(ranking) and all(
+                x["id"] not in old or x["id"] in new
+                for x, old, new in zip(rows, prior_verification, ranking)), "Lost verification hit")
             ensure(len(rows) == len(ranking) == len(previous) == len(applied) == len(guide) == len(studio)
-                   == len(workshop) == len(longform) == len(newsroom) == 24, "Incomplete pilot")
-            for x, expected, old, prior, prior_guide, prior_studio, prior_workshop, prior_longform, prior_desk in zip(
-                    rows, ranking, previous, applied, guide, studio, workshop, longform, newsroom):
+                   == len(workshop) == len(longform) == len(newsroom) == len(academic) == 24, "Incomplete pilot")
+            for x, expected, old, prior, prior_guide, prior_studio, prior_workshop, prior_longform, prior_desk, prior_academic in zip(
+                    rows, ranking, previous, applied, guide, studio, workshop, longform, newsroom, academic):
+                ensure(x["id"] not in prior_academic or x["id"] in expected, "Lost academic hit")
                 ensure(x["id"] not in prior_desk or x["id"] in expected, "Lost newsroom hit")
                 ensure(x["id"] not in prior_longform or x["id"] in expected, "Lost longform hit")
                 ensure(x["id"] not in prior_workshop or x["id"] in expected, "Lost workshop hit")

@@ -1,7 +1,7 @@
 // Index the same public metadata in the browser and both hosted Workers.
 const aliases = new Map();
 for (const group of [
-  "ai ии एआई 人工智能 בינה מלאכותית", "news समाचार 新闻 article новости новость статья статью статьи חדשות כתבה",
+  "ai ии एआई 人工智能 בינה מלאכותית", "news समाचार 新闻 новости новость חדשות", "article articles статья статью статьи כתבה",
   "agent agents agentic multiagent multiagents агент агенты агентов мультиагенты סוכן סוכנים",
   "governance oversight управление надзор ממשל פיקוח", "draft черновик טיוטה",
   "review reviews проверка проверить בדיקה", "legal law право юристы юридический משפטי משפט",

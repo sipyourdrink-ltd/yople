@@ -49,7 +49,9 @@ jobs:
         with:
           node-version: "24.24.0"
       - name: Build the offline catalog without optional dependencies
-        run: python -B scripts/build.py
+        run: |
+          python -B scripts/build.py
+          python -B scripts/verify_dist.py
       - name: Install Python test dependencies
         run: |
           python -m pip install -r requirements-test.txt -r requirements-import.txt -r requirements-howto-test.txt
@@ -69,6 +71,12 @@ jobs:
           npm run build
           npm test
           test -n "$(find dist/_astro -type f -name '*.js' -print -quit)"
+      - name: Try the live check on the local build
+        run: |
+          node scripts/preview.mjs &
+          preview=$!
+          python -B -m scripts.check_live --site http://127.0.0.1:4321 --wait 30
+          kill "$preview"
       - name: Install the browser verification runtime
         run: |
           python -m pip install playwright==1.62.0
@@ -80,6 +88,7 @@ jobs:
           python -B tests/browser_ecosystem.py
           python -B tests/browser_playground.py
           python -B tests/browser_exports.py
+          python -B tests/browser_verification.py
           BROWSERS=chromium python -B tests/browser_search.py --preview
       - name: Check the exported data over MCP stdio
         run: |
@@ -211,3 +220,20 @@ jobs:
       - name: Deploy the verified archive
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  live:
+    name: Check the live site
+    needs: [test, pages]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Compare the public site, MCP and API with the tested build
+        env:
+          TESTED: ${{ needs.test.outputs.tested-manifest }}
+        run: python -B -m scripts.check_live --build "$TESTED" --wait 900

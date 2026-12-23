@@ -83,3 +83,14 @@ node --test tests/portable-clients.test.mjs
 Without the documentation dependencies, the Python suite reports a skipped
 rendering test. Markdown record import still works. These checks cover file
 consumption and rendering only.
+
+For large export catalogs, read the [manifest](https://yople.org/exports/v1/parts.json)
+and the files under `exports/v1/parts/` in manifest order. Each filename
+is the part’s SHA-256 plus `.json`. Pin the expected catalog snapshot first.
+In an extracted offline copy, call `portable_record.read_export_index(root,
+snapshot)` with the Yople directory as a Path. The result has the same shape
+as the bulk download. The 1 MiB per-document import cap remains in force.
+
+The offline reader recomputes the library snapshot and checks all export
+identities in order. Verify the archive against the release checksums
+before trusting individual format hashes.

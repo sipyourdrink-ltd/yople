@@ -1,0 +1,1270 @@
+{
+  "programme-loudness-true-peak-headroom": {
+    "context_a": "A public broadcaster finishing a fictional orchestral segment uses -24.5 LUFS and -2 dBTP under a -23 LUFS and -1 dBTP profile. +1.5 dB gives -0.5 dBTP, so it needs a new mix and full-programme receipt.",
+    "context_b": "An independent audiobook studio uses its own approved -20 LUFS +/-1 LU and -2 dBTP profile. A -22 LUFS and -5 dBTP master predicts -3 dBTP at +2 dB, acceptable for a corrected measurement. An unknown meter mode prevents approval."
+  },
+  "audio-loudness-range-duration-receipt": {
+    "context_a": "A radio producer suppresses a 15-second sponsor-sting LRA judgment and checks the house short-form descriptors. A measured duration receipt is required.",
+    "context_b": "A museum audio guide engineer keeps a stable 110-second item LRA reading but withholds the LRA column for a 32-second label, retaining its applicable peak and programme readings."
+  },
+  "bwf-sample-origin-placement": {
+    "context_a": "A film sound editor receives a 48 kHz clip referencing sample 144,000 and a 24 kHz proxy with 72,000. Both signal second 3 under the documented common origin.",
+    "context_b": "A theatre archivist receives a 96 kHz effect with reference 2,880,000 and a 48 kHz derivative with unchanged digits. Fix the resulting 60-second position to the approved 30 seconds or hold if the shoot date is uncertain."
+  },
+  "bwf-loudness-metadata-readback": {
+    "context_a": "A broadcaster checks a new mix at -22.9 LUFS against a stale -2400 field and requests -2290 after confirming the exact file.",
+    "context_b": "A preservation vendor measures a 2.6 LU loudness range but receives 26 as the field value. The expected 260 differs from the receipt. A missing version leads to a stop."
+  },
+  "ogg-opus-playable-duration": {
+    "context_a": "A music distributor checks a 96,000-sample two-second cue with pre-skip 480 and final granule 96,480. Count matches, subject to the zero-origin and decoder receipts.",
+    "context_b": "A language-learning producer finds 24,240 samples in a planned 24,000-sample word cue by subtracting 120 from 24,360. Request correction and recheck the end sound."
+  },
+  "ogg-opus-seek-convergence": {
+    "context_a": "A language tutor’s offline player seeks at 96,000 samples and starts at 94,080, which gives only 40 ms. Start by 92,160 and verify the emitted segment.",
+    "context_b": "A public-domain music archive player seeks at sample 960 near the beginning. It must start decoding at origin and discard up to the target. Merely demanding a negative start position is invalid."
+  },
+  "flac-decoded-sample-integrity": {
+    "context_a": "A sound archive ingests a fictional bell recording and finds declared checksum B, decoded B, source A. Internal integrity passes, source agreement fails.",
+    "context_b": "A music-label QC operator receives an old FLAC with zero checksum and matching decoded/source PCM receipts. Report source sample comparison only and record internal checksum unavailable."
+  },
+  "flac-sample-count-unknown": {
+    "context_a": "A speech training studio receives a mono zero-count 44.1 kHz FLAC with a validated 88,200-position decode and reports 2 seconds from decode.",
+    "context_b": "A preservation contractor receives a four-channel stream declaring 4,800 positions at 48 kHz. Decode counts 4,700 positions, so report the mismatch and stop rather than multiply by four channels."
+  },
+  "digitization-target-session-qualification": {
+    "context_a": "A library overhead-scanning operator changes the lens at noon. Prior batches retain their test receipts and the new lens needs its own recorded qualification before afternoon captures.",
+    "context_b": "A commercial art-copy studio uses daily checks and configuration-triggered retests. A target after changing lamps but before the print run supports that run. An undated target remains held."
+  },
+  "scan-lightness-uniformity-field": {
+    "context_a": "A rare-book imaging technician checks an exercise of four equal positions reading 48, 48, 52 and 52. Relative population spread is 4%. Revise illumination for the 3% exercise limit.",
+    "context_b": "A reproduction studio measures two sides at 59 and 61 under its agreed two-zone test. Relative spread is about 1.67%. A missing target qualification still blocks the claim."
+  },
+  "scan-spatial-frequency-sampling-efficiency": {
+    "context_a": "A map imaging contractor uses 400 pixels/inch and SFR10 150 cycles/inch. It obtains 75%, below a chosen 80% threshold, and checks focus.",
+    "context_b": "A print illustration studio tests a 300-pixel/inch acquisition at 135 cycles/inch and gets 90% against its 85% floor. An unqualified test edge would prevent acceptance."
+  },
+  "scan-colour-channel-edge-coincidence": {
+    "context_a": "A photo scanning vendor compares R=300.00, G=300.20 and B=300.40 pixels and meets its 0.50-pixel local limit. Other required edges are still examined.",
+    "context_b": "A technical illustration archive observes channel positions 79.1, 79.3 and 80.0 pixels, maximum 0.9 pixels. It requests a new setup check against its 0.5-pixel limit."
+  },
+  "png-embedded-profile-conformance": {
+    "context_a": "An illustration publisher receives a colour-type 2 PNG with a grayscale profile. Request a verified RGB export and compare its colour swatches.",
+    "context_b": "A lab preparing a chart converts an RGB illustration to grayscale and exports type 4 with a grayscale profile. Confirm intended conversion and correct preview or stop if source colour management is undocumented."
+  },
+  "apng-fallback-still-meaning": {
+    "context_a": "A school learning platform uses an APNG showing three states of a circuit. The default schematic must include its labels. An unlabeled placeholder fails the brief.",
+    "context_b": "A museum kiosk uses a spinning model cross-section. The fallback includes the named section and orientation marker and matches the separately supplied static brief."
+  },
+  "apng-frame-disposal-readback": {
+    "context_a": "A mobile educational publisher animates one coloured square moving across three positions. Clearing old rectangles avoids a growing trail.",
+    "context_b": "A museum exhibition designer adds an opaque label for one frame, then restores an underlying map with PREVIOUS disposal after a valid prior frame. Compare the later composed frame, not just its patch."
+  },
+  "hls-segment-independence-decode": {
+    "context_a": "An offline university media packager tests independent segments across two bandwidth renditions and isolates one failing item before release.",
+    "context_b": "A conference archive’s mobile variant declares independence alone. Its three segments match in isolation. Another undeclared variant is separately recorded outside this assertion."
+  },
+  "webvtt-chapter-nesting-navigation": {
+    "context_a": "A university course has a parent lecture section [40,80) and exercise child [70,90). Verify the exercise ends at 80 or obtain the approved hierarchy.",
+    "context_b": "A museum’s audio tour chapter [100,140) includes stops [100,115) and [115,140). Both are contained and disjoint. Local seeks confirm the declared starts."
+  },
+  "webvtt-language-span-readback": {
+    "context_a": "A science museum captions a fictional Spanish greeting inside an English introduction. Only the Spanish clause receives its es tag and the intended output is verified.",
+    "context_b": "A localization studio reviews a German-to-Japanese language course in which a Japanese example was tagged as de. Correct the language span and record unsupported output if the test player cannot expose it."
+  },
+  "webvtt-literal-cue-rendering": {
+    "context_a": "A mathematics course expects `a < b & b < c` in a cue. The corrected serializer represents the literal symbols through character references, verified visually.",
+    "context_b": "A library video teaches markup with literal `<i>` versus an intentionally emphasized word. The subtitle editor distinguishes markup from visible text and checks the parsed output for both."
+  },
+  "ttml-sequential-container-clock": {
+    "context_a": "A theatre caption exporter resolves a sequence starting at 30 with children begin 0/duration 4, then begin 1/duration 2, yielding [30,34) and [35,37).",
+    "context_b": "A training portal reads a parallel container beginning at 8 with two children offsets 1 and 2. They start at 9 and 10, not after the preceding child. Missing par/seq context blocks flattening."
+  },
+  "hls-local-to-media-cue-clock": {
+    "context_a": "A synthetic sports instruction replay uses LOCAL 0 and MPEGTS 450,000. Cue at local 2 s maps to tick 630,000. Confirm against the event receipt.",
+    "context_b": "A university packager crosses a discontinuity and must use a documented new anchor for the following captions. Hold the case if the continuity mapping cannot be established."
+  },
+  "hls-caption-rendition-reachability": {
+    "context_a": "A museum kiosk packages low and high bandwidth clips with required captions. High bandwidth has a broken subtitle group and must be corrected before acceptance.",
+    "context_b": "A course publisher specifies Spanish captions only for a Spanish variant and bilingual captions for another. The reachability test compares each variant against its own approved availability matrix."
+  },
+  "html-media-text-track-purpose": {
+    "context_a": "A training website accidentally labels its full same-language captions as subtitles. Correct the kind and independently test access with audio unavailable.",
+    "context_b": "A community film catalogue offers French captions and French dialogue subtitles. Distinguish their labels and roles before testing that both selectors load the correct content."
+  },
+  "descriptive-transcript-visual-information": {
+    "context_a": "A museum demonstration shows three pottery forms grouped by base shape. A standalone descriptive transcript must preserve the classification shown in the image.",
+    "context_b": "A university graph lesson narrates a general trend while displaying the values 12 and 18. A textual learner must recover both values and their comparison. Unclear axes require a hold."
+  },
+  "interactive-transcript-seek-revision": {
+    "context_a": "A language-learning player repeats Again at seconds 2, 6 and 10. Each item needs its own cue binding and actual observed position.",
+    "context_b": "A museum lecture transcript repeats Step two at seconds 25 and 125 after an introduction is edited. Verify the revised selection and active phrase for both. Stale cue revisions block the test."
+  },
+  "extended-audio-description-pause-map": {
+    "context_a": "A fictional science video needs 3 seconds to describe a colour-key reveal while dialogue continues. An approved extended 20-second source becomes 23 seconds when the specified pause is inserted.",
+    "context_b": "A cultural exhibition video needs two 2-second visual descriptions in its extended version. The local timeline expands by 4 seconds and the reviewer confirms the original sound after both pauses."
+  },
+  "media-autoplay-audio-control": {
+    "context_a": "A virtual gallery plays a 12-second introduction automatically. A reachable Stop control interrupts local playback and its behavior is captured.",
+    "context_b": "A municipal information prototype plays an automatic chime for two seconds. The more-than-three-second condition is absent in this test. A repeat loop would require renewed time measurement."
+  },
+  "media-flash-count-sliding-window": {
+    "context_a": "A school animation team receives a synthetic ledger at 4.7, 4.9, 5.1 and 5.3 seconds and flags the overlapping time window without showing it to a viewer.",
+    "context_b": "A public exhibition animator receives only an approximate statement that a sequence flashes several times. Obtain a qualified event/threshold report before claiming count-based acceptance."
+  },
+  "speech-background-level-acceptance": {
+    "context_a": "An independent audiobook producer has an effective background-only off setting and verified unchanged speech. That is an alternate path regardless of measured level difference.",
+    "context_b": "A language-school speech recording has foreground -16 dB and continuous ambience -33 dB on the same receipt. Their 17 dB difference fails the level alternative until corrected."
+  },
+  "text-alternative-rendering": {
+    "context_a": "Edition editor: an agricultural ledger records “wk.” and the approved reading expands it to “week”. A duplicated “wk. week” fails the reading-view comparison. Grouped alternatives pass. Hold before changing an unidentified span.",
+    "context_b": "Technical museum cataloguer: a printed inventory uses “Vol.”, expanded to “Volume”. Review both views of the same anchor and retain original punctuation. Request the span mapping if absent."
+  },
+  "text-substitution-event-binding": {
+    "context_a": "Scholarly text editor: “red” replaced by “blue” while an unrelated annotation “check” remains independent. Separate the latter and hold if the original linking mark is unavailable.",
+    "context_b": "Engineering history archive: a corrected material grade “A” to “B” and an independent added heading have different anchors. Group the verified grade change only. Retain the heading as an addition."
+  },
+  "catalog-imprint-function": {
+    "context_a": "Library cataloguer: a festival programme published 2011 and reprinted 2013 is misdated 2013. Map the named publication function and preserve the printing note.",
+    "context_b": "Technical archive metadata editor: an issued catalogue dated 1998 has a manufacture date 1999. Keep 1998 for issuance if supported and leave the publication field unresolved if the statement lacks a function."
+  },
+  "catalog-content-media-carrier": {
+    "context_a": "Circulation cataloguer: the profile classifies a printed map as cartographic image, unmediated, sheet. A “sheet” in all fields fails. Resolve all dimensions from the profile.",
+    "context_b": "Digital publishing metadata editor: a text-only online book is text, computer, online resource under its adopted profile. Confirm each separately and stop if the carrier is undocumented."
+  },
+  "catalog-component-host-link": {
+    "context_a": "Academic repository editor: a chapter on alloys belongs to volume II, pages 12–30, although volume I also contains an essay with the same title. Correct the host and keep the chapter ID.",
+    "context_b": "Museum librarian: a bulletin contribution belongs to issue 7, page 18, and had been assigned the bulletin’s issue 8. Check issue and locator together. Leave unresolved if one is absent."
+  },
+  "catalog-serial-continuation-direction": {
+    "context_a": "Public library serials editor: a newsletter changes from Garden Notes to Seed Notes under a stated continuation. Verify both directions. A name similarity alone is insufficient to create a relationship.",
+    "context_b": "Research institute librarian: Annual Instrument Digest replaces its first title with a stated continuation. Correct old-to-new and new-to-old links, preserving the transition date evidence."
+  },
+  "catalog-date-precision-edtf": {
+    "context_a": "Municipal museum archivist: “1910s” is encoded 191X under level 1. January 1, 1910 is rejected as invented precision.",
+    "context_b": "Publisher retrospective cataloguer: a source says a primer appeared during the 1970s. Store 197X under the defined profile and request review if only “late twentieth century” is supported."
+  },
+  "journal-electronic-locator": {
+    "context_a": "Journal production editor: article E008 has no pages. A citation ending in E008 matches the supplied locator. A range 8–8 does not.",
+    "context_b": "Institutional bibliography curator: article code P17 and local link art4 serve distinct functions. Retain P17 for citation, with the declared citation convention. Hold if the source does not identify the code role."
+  },
+  "journal-publication-date-role": {
+    "context_a": "Bibliographic service editor: an accepted manuscript date in November 2024 and a documented electronic publication in February 2025 cannot be exchanged under a profile requiring electronic publication.",
+    "context_b": "Journal repository curator: online release 2020-12-20 and print release 2021-02-03 both survive. A print-based citation should use its 2021 event under the stated profile."
+  },
+  "journal-supplement-role": {
+    "context_a": "Journal production team: a main figure and an included supplemental figure remain classified as their respective normal objects with appropriate flags under the profile. Use external metadata only for the separately supplied supporting resource.",
+    "context_b": "Proceedings metadata editor: appendix table A is integral and a separate example workbook is supplemental. Preserve the table’s normal structure and classify external material independently."
+  },
+  "vocabulary-preferred-label-language": {
+    "context_a": "Botanical education editor: approved term “seed coat” and synonym “testa” both appear as English preferred labels. Assign one approved preferred role. Hold without the vocabulary editor’s decision.",
+    "context_b": "Museum subject cataloger: Spanish and English preferred labels for an object type coexist, but two Spanish preferred labels require adjudication and possibly an alternative role."
+  },
+  "vocabulary-traversal-direct-hierarchy": {
+    "context_a": "Library thesaurus editor: direct broader chain clay cup → pottery → craft. Expanded ancestor search can include craft. Direct-parent navigation should show pottery.",
+    "context_b": "Public asset taxonomy maintainer: wheel hub → wheel component → transport equipment. Distinguish adjacency from ancestry so the browse view and ancestor filter both match their contracts."
+  },
+  "vocabulary-mapping-strength": {
+    "context_a": "Collections vocabulary curator: narrower local definitions of workshop object and a neighboring scheme’s tool category have closeMatch followed by exactMatch. Retain only supported relationships unless the third relationship is separately reviewed.",
+    "context_b": "Agricultural terminology editor: two exactMatch concepts for a standardized soil term support a transitive exact-match inference, while a related closeMatch term does not inherit that equivalence."
+  },
+  "dataset-distribution-grain": {
+    "context_a": "Open-data librarian: one annual instrument dataset has JSON, CSV and text distributions. Report one dataset and three distributions when all links are established.",
+    "context_b": "Teaching repository editor: a single lesson-data set has two access representations and a second set has one. Keep dataset and download-option counts separate and flag an unbound record."
+  },
+  "dataset-access-download-role": {
+    "context_a": "University catalog editor: a repository item offers a format selection screen, so the described direct-download field remains empty until the actual file location is known.",
+    "context_b": "City data catalog editor: a page and a documented CSV file locator are separate. Keep the page as an access route and the documented file as downloadURL. Stop if the file association is unknown."
+  },
+  "dataset-record-date-attribution": {
+    "context_a": "Open engineering-data cataloguer: a reference set was registered on 2025-03-04 while its issue date is unknown. Label the date as registration, and leave publication unresolved.",
+    "context_b": "Museum discovery editor: a dataset received a catalog description on 2021-02-20. Its original issue evidence is absent. Draft a registration-date field for review, with the publication date unclaimed."
+  },
+  "metadata-supplement-relation-direction": {
+    "context_a": "Reproducibility repository curator: a result-table dataset supports a report as its declared supplement. Mark the dataset’s relation toward the report as IsSupplementTo.",
+    "context_b": "Publisher metadata editor: a supporting worksheet supplements a methods article. The article record uses IsSupplementedBy toward that worksheet and the worksheet record uses the complementary direction."
+  },
+  "rdf-local-blank-node-scope": {
+    "context_a": "Public heritage graph editor: two independent catalog descriptions use the local label _:part1 for distinct unlabelled components. Preserve each node’s facts in the merge.",
+    "context_b": "Materials vocabulary curator: separate Turtle exports each use _:x for a measurement-description node. Retain both scope-specific nodes. Stop if their source document assignment is lost."
+  },
+  "rdf-literal-language-identity": {
+    "context_a": "Multilingual education editor: “radio”@en and “radio”@es look the same but retain separate tagged labels. A text-only deduplication loses a term.",
+    "context_b": "Public data graph steward: a lexical “5” typed as a string and the same lexical form typed as an integer are different terms. Preserve both under exact-term policy and hold if a type was stripped."
+  },
+  "xml-namespace-field-mapping": {
+    "context_a": "Publishing exchange editor: a subject record’s title and a transport wrapper’s title share a local name but have different namespace URIs. Map only the declared subject vocabulary.",
+    "context_b": "Scientific catalog maintainer: one exporter changes prefix m to md but binds both to the same metadata namespace. A URI-based mapping continues to select its field and does not conflate another namespace."
+  },
+  "shacl-focus-coverage": {
+    "context_a": "Catalog-maintenance engineer: a newly added display-category record is omitted by a shape targeting the normal category class because its type was dropped. Restore the verified type and validate coverage and fields.",
+    "context_b": "Museum graph editor: a collection object has a broader declared category through a subclass path. Verify its membership among actual focus nodes and correct a missed case only against established schema evidence."
+  },
+  "catalog-language-scope": {
+    "context_a": "Library metadata editor: an Italian book has a German catalog description. Its item-language and cataloging-language fields stay separate and the book appears under Italian.",
+    "context_b": "Heritage finding-aid editor: a Spanish pamphlet is described in Dutch. Correct the resource facet to Spanish. Leave the resource language unresolved if only the Dutch description is available."
+  },
+  "metadata-harvest-deletion-policy": {
+    "context_a": "Public exhibit portal catalog maintainer: a changed title record appears in an incremental window and a previously indexed brochure does not. With deletedRecord=no, absence alone is insufficient to call the brochure withdrawn.",
+    "context_b": "University publications indexer: a persistent-policy fixture includes a status=deleted header for item X and no mention of item Y. Mark X’s reported metadata withdrawal and retain Y without an absence-based withdrawal assertion."
+  },
+  "dataset-series-version-edge": {
+    "context_a": "Public transport archive curator: separately issued quarter 1 and quarter 2 datasets have an ordered-member relation. A corrected quarter 1 edition belongs to the version history of quarter 1.",
+    "context_b": "Research-data cataloguer: separately published annual sediment sample summaries keep series-order edges, while release B of 2022 revises release A of that year. Review both edge roles."
+  },
+  "archive-format-validity-evidence": {
+    "context_a": "Digital librarian: an EPUB identification receipt is available, but a supplied profile validator reports a required structure violation. Record recognized format and failed validity. A supported successful receipt can satisfy the validation review.",
+    "context_b": "Records-preservation specialist: a document identified as PDF requires a specified preservation profile. A normal PDF identification alone leaves profile validity unresolved. Request covered evidence tied to the same object version."
+  },
+  "archive-format-identification-basis": {
+    "context_a": "University archive analyst: a file named report.doc has a documented unique signature for a different format/version. Use the supported signature result for metadata and keep the original name.",
+    "context_b": "Publishing records technician: a file has no extension yet an authorized format-identification receipt gives a unique internal match. Review the match, but hold if the registry or receipt is unavailable."
+  },
+  "archive-event-outcome-output": {
+    "context_a": "Municipal publications archive: a batch conversion writes a document but reports a missing required appendix. Preserve the output link and failure outcome and request a new separately recorded review.",
+    "context_b": "University preservation technician: a normalization event creates its candidate file and reports pass under its declared criteria. Record the independently evidenced successful event and the linked product."
+  },
+  "archive-migration-significant-property": {
+    "context_a": "Education repository conservator: a worksheet archive requires editable fill-in controls plus exact instructions. A static rendition can fail the first property while matching the second.",
+    "context_b": "Technical history library: section heading text and editable table formulas are declared essential in a workbook archive. A candidate that retains display values but loses the formulas must be reviewed as a property failure."
+  },
+  "archive-version-logical-state": {
+    "context_a": "Digital-library preservation engineer: two catalog filenames in a target version refer to one stored text bitstream. The reconstruction includes both logical names using the documented manifest.",
+    "context_b": "Local publishing archive curator: an older edition includes a file absent in the latest logical state. A request for that edition requires the older version’s state, not the newest listing."
+  },
+  "archive-optional-fixity-scope": {
+    "context_a": "Preservation officer: three reports all have SHA-512 manifest entries but only one has the optional SHA-256 entry and comparison. Report exactly that secondary coverage.",
+    "context_b": "Repository QA reviewer: two additional-algorithm entries match and one mismatches. Report all three checked paths, two matches and one adverse outcome independently of main-manifest coverage."
+  },
+  "annotation-repeated-quote-context": {
+    "context_a": "Manual editor: two sections contain “close the lid”, but only one is immediately preceded by the specified section context. Attach the review note to that occurrence or record ambiguity.",
+    "context_b": "Curriculum editor: a worksheet repeats “compare the answers”. Resolve the intended criticism through the supplied surrounding-text selector, and hold if identical contexts leave two candidates."
+  },
+  "science-band-specific-saturation": {
+    "context_a": "A wetland research team uses the three-band case. Only the derivation without blue remains eligible. Absent saturation documentation requires review.",
+    "context_b": "A laboratory mineral teaching collection marks its green channel saturated but its two infrared channels valid. The infrared-only ratio remains eligible. The green-dependent display quantity is excluded. Unknown green status holds that latter decision."
+  },
+  "science-spectral-ratio-denominator": {
+    "context_a": "A botanical imaging class reviews A and B. B remains undefined under the supplied stability policy. Unknown packed versus decoded state halts both.",
+    "context_b": "A crop science teaching laboratory has a separate fictional normalized difference exercise with threshold 0.02. Samples 0.3/0.1 and 0.001/0.002 yield 0.5 and an excluded denominator 0.003. An unspecified stability rule stops review."
+  },
+  "science-reflectance-processing-level": {
+    "context_a": "A soil optics researcher reviews the two fictional products and withholds a surface difference until comparable processing exists. Unknown atmospheric-processing level blocks the comparison.",
+    "context_b": "A university ocean optics teaching team compares 0.22 top-of-atmosphere with 0.19 surface reflectance. Same underlying quantity must first be established. An unlabeled processing level stops review."
+  },
+  "science-thermal-retrieval-gap": {
+    "context_a": "A terrestrial energy-budget class distinguishes the two statuses in A. Unknown emissivity requirements stop the diagnosis.",
+    "context_b": "An independent remote thermal research team uses four mock pixels. Pixels 2 and 4 contain radiance but lack the mandatory ancillary layer. Two holes remain qualified as unsupported retrievals, while missing provenance holds the cause statement."
+  },
+  "science-multisensor-harmonization-dossier": {
+    "context_a": "A lake-color archive receives two aligned 30 m products. The inter-sensor adjustment was tested on dry soil only. Keep the lake series separate until the adjustment has applicable support.",
+    "context_b": "A snow optics research group has a different pair with documented bandpass adjustment but no required angular normalization for one product. Report only the missing component, then hand back for correction. Unknown spectral roles halt assessment."
+  },
+  "science-cf-ancillary-association": {
+    "context_a": "An oceanography data curator checks a salinity companion and requires an explicit repaired declaration. Unknown uncertainty provenance stops the mapping.",
+    "context_b": "A laboratory soil-moisture archive mistakenly links a soil variable to an air-humidity standard error. It requires the documented soil-specific companion. If two candidates have indistinguishable names without mapping, hold."
+  },
+  "science-cf-portion-denominator": {
+    "context_a": "An ice shelf occupies 6 m² of a 24 m² cell and contributes 18 mass units. Its portion mean is 3 units/m². Label a whole-cell mean of 0.75 separately. Withhold the portion mean if its area is missing.",
+    "context_b": "A snow-model archive has 30 m² of total cell area, 10 m² snow and 90 mass units in snow. Snow-conditional mean is 9, full-cell mean is 3. The normalization ambiguity stops interpretation until the producer resolves it."
+  },
+  "science-cf-ragged-profile-membership": {
+    "context_a": "An ocean section stores counts [1, 0, 2] and values [8, 5, 7]. Preserve the empty middle profile and assign both final values to the third. Stop if counts fail to span all samples.",
+    "context_b": "An atmospheric archive stores two synthetic soundings with counts [1,4] and values [8,15,16,17,18]. The first receives 8 only and the second receives the last four. Missing representation metadata stops grouping."
+  },
+  "science-cf-sigma-pressure-coordinate": {
+    "context_a": "An atmospheric model archive reviews the A/B example and preserves separate pressures beneath the same sigma index. An unresolved surface-pressure variable holds both computed levels.",
+    "context_b": "A separate meteorology teaching model has sigma 0.25, top 200 hPa, and surface values 1000 and 800 hPa. Correct labels are 400 and 350 hPa. Unknown top-pressure units hold both."
+  },
+  "science-cf-curvilinear-geolocation": {
+    "context_a": "A lake grid lists latitude [8, 9] and longitude [30, 32] across its first row. Its second column is at 9, 32. Reject an independent-axis lookup of 8, 32 and request coordinate associations if absent.",
+    "context_b": "An independent climate-grid archive supplies lat rows [50,51],[53,54] and lon rows [4,6],[5,7]. Cell (1,1) is (54,7), even if a proposed regular axis gives 6. Ambiguous index basis stops the lookup."
+  },
+  "science-field-blank-association": {
+    "context_a": "A salt survey has one failed equipment blank linked to stations A and B. C used a different documented kit. Retain reported values, flag A and B for review and avoid extending the finding to C. Hold the scope if kit assignments are missing.",
+    "context_b": "A separate sediment-extract archive has a 0.08-unit transport blank against a 0.05-unit limit for cohort R. A passing unrelated cohort S is assessed separately. Unknown process membership prevents a scoped finding."
+  },
+  "science-matrix-spike-recovery": {
+    "context_a": "A water-quality study reproduces the 60% result and annotates the affected matrix pending laboratory review. Missing verified spike addition holds recovery.",
+    "context_b": "A university soil-extract laboratory compares 1.5 before and 5.5 after a declared 4-unit addition. 100% matches an agreed 85–115% range. A missing addition blocks assessment."
+  },
+  "science-replicate-precision-qualification": {
+    "context_a": "A limnology laboratory uses the two supplied pairs and flags the 20% precision discrepancy. Missing low-value handling instructions hold the precision decision.",
+    "context_b": "A materials testing archive records independently prepared wet mineral extracts of 45 and 55 units. RPD 20% exceeds its agreed 12% threshold. If aliquot preparation history is missing, it holds the qualification."
+  },
+  "science-sensor-period-label": {
+    "context_a": "Hourly reservoir totals use start times. A comparison feed marks interval ends. Pair 09:00 with 10:00 on the same clock, and withhold the join when the timestamp convention is unknown.",
+    "context_b": "A glacier-model archive aligns two 15-minute temperature averages: A marked 08:15 start and B 08:30 end both denote [08:15,08:30). A B label of 08:15 end would mismatch. Missing duration holds the pairing."
+  },
+  "science-sensor-sticking-flag": {
+    "context_a": "A teaching air-quality series marks its four-hour run for independent diagnosis, preserving every original observation. Missing cadence or threshold holds the quality flag.",
+    "context_b": "An independent greenhouse humidity archive has six 10-minute equal readings with a five-reading flag threshold. The run triggers the flag. A missing interval interrupts the declared contiguous-run rule and unknown sampling cadence holds review."
+  },
+  "science-climate-normal-reference": {
+    "context_a": "A rainfall climatology class re-expresses its fictional April pair on R1 and keeps the original reference labels. Missing common-reference normal holds the between-anomaly comparison.",
+    "context_b": "A marine climate study uses temperature observations 17 and 18°C. Its old normal is 15°C and its newer normal is 17°C. On a shared old baseline the anomalies are +2 and +3°C. Missing old-baseline values block that comparison."
+  },
+  "science-map-reference-area-adjustment": {
+    "context_a": "A bryophyte survey class adjusts its moss area using the supplied independent validation matrix. Missing map-stratum shares hold the area estimate.",
+    "context_b": "An independent laboratory sediment map spans 50 cm² with two map strata of shares 0.6 and 0.4. Reference sand fractions within them are 0.5 and 0.25. Estimated sand area is 50×(0.3+0.1)=20 cm². Unknown sampling design stops the estimate."
+  },
+  "science-map-class-accuracy-direction": {
+    "context_a": "An algae mapping research group checks map label reliability at 60% and reference-class recovery at 75%. A report swapping those values enters correction review. Missing row/column meanings hold both.",
+    "context_b": "A forestry teaching atlas has diagonal 0.24, map marginal 0.30 and reference marginal 0.40 for a fictional tree-cover class. User’s accuracy is 80% and producer’s accuracy is 60%. Missing weighting provenance holds the conditional claims."
+  },
+  "science-stac-asset-role-selection": {
+    "context_a": "A botanical imagery archive uses the calibrated teaching file and keeps the RGB preview solely as context. Missing measured quantity metadata holds the file selection.",
+    "context_b": "An astronomy museum catalog has a false-color thumbnail and a separately declared calibrated spectral array. Only the array meets the supplied numeric input contract. Absent roles and quantity metadata stop selection."
+  },
+  "science-stac-band-order-reconciliation": {
+    "context_a": "A field spectroscopy archive corrects its descriptor order before any calculation uses plane positions. Unknown actual plane order holds re-assignment.",
+    "context_b": "An independent sea-ice teaching catalog stores [ice_fraction, quality, thickness] but lists quality before ice_fraction. Reconcile the documented ordering, and hold without the actual plane inventory."
+  },
+  "science-stac-sensor-gsd-claim": {
+    "context_a": "An Earth science imagery class reviews the 40 m and 10 m pair and retains both quantities. Missing acquisition spacing holds the GSD claim.",
+    "context_b": "An independent coastal mapping archive produces a 5 m grid from a synthetic 20 m acquisition. GSD remains the documented 20 m. An unknown sensor quantity blocks a numeric acquisition claim."
+  },
+  "science-raster-mask-transfer": {
+    "context_a": "A soil-class archive tests all three fictional samples after conversion and retains the explicit mask. Missing validity-state semantics holds comparison.",
+    "context_b": "A microscopy lab converts a toy raster [8,0,255] with mask [invalid,valid,valid]. The destination must preserve the invalid first sample even though its value is otherwise valid. Unknown mask interpretation holds."
+  },
+  "science-cog-overview-linkage": {
+    "context_a": "A terrain raster lists square image directories with sides of 2048, 512 and 1024 pixels. Check the intended decreasing overview order, request a corrected copy and defer judgment if the directory list is incomplete.",
+    "context_b": "A laboratory remote-imaging archive supplies one full 800×600 directory followed by 400×300 then 220×160. This ordering matches if reduced markers are documented. Unknown directory association holds the test."
+  },
+  "science-raster-compression-error-budget": {
+    "context_a": "An elevation archive reviews the three-cell sample and sends a discrepancy for re-encoding. Missing declared error budget holds the acceptance judgement.",
+    "context_b": "An independent materials imaging laboratory stores concentrations: originals [12,15] units, decoded [12.1,14.6], limit 0.25. Maximum 0.4 fails the contract. Unknown invalid-cell correspondence stops comparison."
+  },
+  "science-geopackage-srs-consistency": {
+    "context_a": "A geological education archive checks the fictional terrain layer before ingest. A header mismatch requires producer resolution. Missing registered CRS definitions hold the consistency decision.",
+    "context_b": "An independent botanical atlas has contents 2001 and column/header 2002 for a mock polygon layer. It requests authoritative CRS confirmation and consistent re-encoding or annotation. Unverified definitions cause a hold."
+  },
+  "science-map-choropleth-density": {
+    "context_a": "A geology exhibit uses the sample regions and expects the denser second region to have the higher class. Missing denominator units holds the density comparison.",
+    "context_b": "An ecology teaching atlas maps complete toy shell counts of 60 over 15 and 30 over 5 square units. Densities are 4 and 6, reversing the total-count order. Unknown eligible area prevents the ranking."
+  },
+  "science-map-scale-visibility": {
+    "context_a": "A geological atlas class corrects its caption using the source inventory and rendering range. Missing scale convention holds the reason for an omitted layer.",
+    "context_b": "A separate botanical exhibit shows a synthetic fine texture layer between 1:200 and 1:800 inclusive. It is expected at 1:400 and hidden at 1:1,000. If the scale convention is ambiguous, do not attribute an omission."
+  },
+  "science-map-layer-date-caption": {
+    "context_a": "A geology library uses the fictional map dates and repairs the global survey-date caption. Missing source currency holds the corresponding date claim.",
+    "context_b": "An independent watershed teaching atlas is issued in 2034 with a 2032 terrain surface and a 2033 water mask. It lists both currencies rather than attributing the issue year to every layer. An unknown mask date is held."
+  },
+  "science-map-layer-accuracy-scope": {
+    "context_a": "A geology exhibit restricts the 3 m statement to its relief layer and leaves the other layer unassessed. Missing the exact layer inventory holds a map-wide claim.",
+    "context_b": "An independent museum bathymetry atlas has a verified vertical error statistic for a depth layer and an overlay of unassessed sediment classes. It assigns the statistic solely to depth. Unknown statistic meaning prevents its use."
+  },
+  "pdf-custom-role-semantics": {
+    "context_a": "A university report generator uses MethodTitle and ResultGrid for heading and table. Only its type mapping to standard Table is wrong. Reader and structure checks verify the corrected roles.",
+    "context_b": "A small independent handbook publisher has a custom Steps tag used for both lists and plain paragraphs. Separate the types and give each a suitable mapping. Hold if the intended list grouping cannot be established."
+  },
+  "pdf-artifact-semantic-triage": {
+    "context_a": "A botanical catalogue repeats a decorative leaf motif, while a page-edge note specifies millimetres. Preserve the metric note and suppress the motif in the logical sequence.",
+    "context_b": "A literacy workbook carries a decorative page number and a unique task label at its bottom. Only the pagination decoration is excluded from the authored reading flow. The label must remain."
+  },
+  "pdf-actualtext-structure-preservation": {
+    "context_a": "A science publisher has a custom ligature in a row-heading TH. Text extraction is correct but a reader loses its header role. The revised file keeps both header role and characters.",
+    "context_b": "A theatre programme PDF uses an isolated stylized initial inside a paragraph. Place its replacement at the smallest needed text span and confirm that the paragraph remains an accessible paragraph."
+  },
+  "pdf-table-span-grid-reconstruction": {
+    "context_a": "A museum inventory has a category cell spanning rows 1 and 2. Without RowSpan 2, the next-row numeric value shifts into column 1. Correct the occupancy and verify both row navigations.",
+    "context_b": "An educational statistics worksheet joins columns 2–3 under a distribution heading. Confirm the two-column span and next unmerged header. Missing grid dimensions block the check."
+  },
+  "pdf-multipage-table-logical-continuity": {
+    "context_a": "A plant catalogue places one species-measurement table over three pages. Reader movement between pages must not appear as entry into a new unrelated table.",
+    "context_b": "A vocational handbook has distinct tool-size tables with identical headers on consecutive pages. The approved structure names separate datasets, so retain two tables rather than merging on appearance alone."
+  },
+  "pdf-list-marker-body-binding": {
+    "context_a": "A fictional workshop supply guide has three categories, each with small nested choice lists. Verify each category remains one outer item.",
+    "context_b": "A poetry study handout has a long second item wrapping across columns. The second item’s body should include both paragraphs before the reader advances to item 3."
+  },
+  "pdf-form-radio-widget-alignment": {
+    "context_a": "A training registration mock has a WorkshopTime radio field with three slots. A duplicated reference to the morning widget leaves the noon slot inaccessible.",
+    "context_b": "A museum print-order prototype has two radio options with distinct export values. Confirm each widget exposes the correct label and updates the one group value locally."
+  },
+  "pdf-flattened-form-state-access": {
+    "context_a": "A fictional rehearsal checklist records Curtains checked and Props unchecked. The accessible static output states both values without implying editable controls.",
+    "context_b": "A museum inspection worksheet produces a fixed record from an interactive checklist. Header and check states are preserved in the static reader. An undocumented original value prevents comparison."
+  },
+  "pdf-page-label-reader-alignment": {
+    "context_a": "A literary journal uses appendix labels A-1 and A-2 after the main pagination. Verify the reader displays the prefix and reaches the intended appendix pages.",
+    "context_b": "A university proceedings PDF has roman-numbered introductory material. The reader must distinguish folio iii from Arabic page 3 and both jumps are tested."
+  },
+  "epub-sufficient-access-mode-claim": {
+    "context_a": "A textbook publisher has accessible text and two complex tables supplied only as images. It withholds the one-mode textual claim until equivalent table alternatives are checked.",
+    "context_b": "A museum book contains photographs with essential visual comparisons and descriptive prose. Independent review confirms all comparisons are conveyed in the text alternative, supporting textual alone alongside its default combined mode."
+  },
+  "epub-package-discovery-metadata-carriage": {
+    "context_a": "An independent publisher exports a file-distribution feed and EPUB separately. Feature and mode values are in both, but package hazard metadata is absent. Obtain the verified hazard value before correction.",
+    "context_b": "A library checks an EPUB supplied with a linked assessment and conflicting package feature values. The exact-edition assessment supports corrected embedded metadata, which is rechecked offline."
+  },
+  "epub-static-pagination-source-match": {
+    "context_a": "An accessible anthology has hardcover and classroom printings with different page boundaries. Verify the stated classroom source before checking every listed marker.",
+    "context_b": "A digital-only manual defines page anchors for study groups. It must identify their digital origin under the profile and expose page-list links. Invented print-source attribution is held."
+  },
+  "epub-mixed-layout-override-review": {
+    "context_a": "A photographic catalogue has fixed plates and a reflowable essay whose override was lost during export. Restore the per-item mode and test font resizing in the essay.",
+    "context_b": "A mathematics book is globally reflowable but contains an approved fixed-layout foldout. Verify the foldout’s override, reading transition and continued access to adjacent reflowable text."
+  },
+  "epub-foreign-spine-fallback-equivalence": {
+    "context_a": "A teaching publisher provides an uncommon interactive format with an XHTML exercise alternative. Confirm the alternative preserves the approved question and answer instructions.",
+    "context_b": "A book of industrial diagrams uses a foreign vector resource in its spine and an accessible XHTML explanation. When the reader chooses the latter, users can obtain the key labels and relationships."
+  },
+  "epub-fixed-spread-pairing": {
+    "context_a": "A visual poetry publisher requires facing pages in one plate with labels across the join. Verify left/right placement and a separately approved single-page alternative.",
+    "context_b": "A right-to-left art catalogue starts a spread with the approved right half in reading order and then its left partner. Test the declared progression and actual physical positions rather than reversing halves informally."
+  },
+  "epub-structural-pagebreak-exposure": {
+    "context_a": "A literature course has correctly linked roman page vii but the screen reader exposes an unlabeled marker. Give it the approved label and retest sequential reading.",
+    "context_b": "A municipal accessible handbook has digital static marker A-5 with both epub:type and labeled doc-pagebreak. Confirm the local reader exposes the name and resumes the paragraph at the exact boundary."
+  },
+  "tactile-assessment-graphic-choice": {
+    "context_a": "A geography exercise asks which depicted island is farthest east. Tactile positions with orientation and labels preserve the comparison while naming the island in the description would disclose the result.",
+    "context_b": "A music-shape lesson asks a learner to identify a pattern from three raised forms. Provide the meaningful tactile differences and neutral labels rather than a text declaration of the matching pattern."
+  },
+  "tactile-legend-key-physical-match": {
+    "context_a": "A tactile museum chart uses two distinct line textures. Verify the key is embossed with the actual line samples and the reader can follow each series.",
+    "context_b": "A vocational drawing uses letter abbreviations to fit part labels. Verify the abbreviation-to-part mapping, ordered key and usable tactile identification of the intended parts."
+  },
+  "tactile-point-symbol-clearance-proof": {
+    "context_a": "A statistics workbook tactile scatterplot has clustered point shapes. The 6 mm diameter symbols with 1 mm edge gap need a revised representation tested against the source relationships.",
+    "context_b": "A small exhibition tactile map has 7 mm symbols and 4 mm measured clearance from nearby elements. A physically read proof confirms the symbols and key, whereas an absent raised proof blocks judgment."
+  },
+  "tactile-inequality-boundary-membership": {
+    "context_a": "A school algebra sheet has y < 3 with a discontinuous line, and tests membership of (0,3). Preserve exclusion through an identifiable tactile texture.",
+    "context_b": "A university bridge-course graph marks y ≥ −1 with a solid line. Touch-based reading must preserve inclusion of a boundary point and distinguish it from adjacent grid texture."
+  },
+  "structured-chart-atomic-role-review": {
+    "context_a": "A weather education graphic contains three independently interpretable panel regions. Preserve a structured accessible hierarchy rather than applying an atomic root.",
+    "context_b": "A library infographic contains one simple arrow symbol with decorative geometry. Its single meaning can be atomic, while an enclosing structured chart keeps independently meaningful series objects."
+  },
+  "chart-structured-description-navigation": {
+    "context_a": "A journal chart’s complex description includes a named panel heading and a table by treatment category. Make both separately navigable and verify the specified lookup.",
+    "context_b": "A geography lesson uses a table and headings as a diagram alternative. The visual chart can retain a short identifier, while the linked description is reachable for heading movement and table lookup."
+  },
+  "mathml-script-base-grouping-review": {
+    "context_a": "A publisher encodes (a−b) cubed but attaches the exponent only to b. For a=4,b=2 the intended result is 8, while the faulty expression gives −4. Scope reading must distinguish them.",
+    "context_b": "A mathematics tutor prepares a nonvisual formula (2u+1)². At u=2 the expected 25 distinguishes intended grouping from 2u+1²=5. Verify the base exposed by the actual reader."
+  },
+  "chart-filter-alternative-scope-parity": {
+    "context_a": "A science education dashboard filters observations to spring. Verify the screen reader’s displayed-data table uses the spring rows and label rather than the annual total.",
+    "context_b": "A library circulation visualization includes an intentionally separate full-data export. Its accessible filtered summary and full table are explicitly labeled and readers can obtain the current filtered total without confusing the scopes."
+  },
+  "svg-reused-label-reference-scope": {
+    "context_a": "A scientific chart uses a reused marker shape for multiple named sites. Distinct site labels remain independently exposed even though the shape geometry is shared.",
+    "context_b": "A museum diagram uses repeated neutral symbols for identical components under different section headings. Shared naming may be suitable when context disambiguates the object. Test the actual announced context before accepting."
+  },
+  "pdf-multiline-link-annotation-unity": {
+    "context_a": "A handbook link to an internal appendix crosses a page break. Inspect both annotation regions and the complete logical name before verifying each goes to the appendix.",
+    "context_b": "A fictional research guide has a two-line bibliography link whose lower half opens a glossary. Repair the annotation target without splitting a single authored link into unrelated reader actions."
+  },
+  "spreadsheet-formula-cache-receipt": {
+    "context_a": "Research tables editor: a workbook formula 6 × 4 has cached 20. Recompute 24 from the pinned inputs and ask for a reviewed export.",
+    "context_b": "Inventory analyst: a formula sum 9+3 with saved 9 must be refreshed for a current reader. A correct cache of 12 matches, and missing input definitions trigger a hold."
+  },
+  "spreadsheet-string-index-readback": {
+    "context_a": "Collection tabulator: a cell with type s and value 0 refers to the string \"B-04\". A neighboring 0 is a numeric count. Preserve the different logical values.",
+    "context_b": "Workshop dataset reviewer: index 2 points to text \"0092\" in the supplied string table while a numeric cell contains 2. A missing table makes the textual output unresolved."
+  },
+  "spreadsheet-cell-error-preservation": {
+    "context_a": "Equipment survey editor: a source cell says #VALUE! under an error type while neighboring numeric 0 is valid. Store a reviewed error status independent of the neighboring value.",
+    "context_b": "Quality worksheet reviewer: a missing denominator led to a formula error next to a blank input. Keep both distinct and hold the completed metric pending verified recalculation."
+  },
+  "json-pointer-token-escaping": {
+    "context_a": "Data-platform steward: /units~1day refers to the key units/day even when a nested units.day exists. Review the literal field and reject invented path changes.",
+    "context_b": "Deduplicated fixture editor: /key~01 refers to literal key~1 rather than key/. Check the token transformations in order and hold an invalid escape."
+  },
+  "csvw-relation-projection": {
+    "context_a": "Public inventory graph editor: an item row with maker code X7 uses a documented object URI template. Expand it to the resource reference, preserving a separate maker-label literal.",
+    "context_b": "Catalog schema maintainer: a fictional lesson row supplies a course code under a valueUrl relationship. Review the expanded subject, predicate and object, and hold if the base URI is unknown."
+  },
+  "columnar-validity-bitmap-interpretation": {
+    "context_a": "Public dataset QA: slots [3, 77, 5] with valid bits [1,0,1] logically contain [3,null,5]. Do not export 77 as observed.",
+    "context_b": "Workbook exchange engineer: a sliced nullable column starts at a known buffer offset. Map the corresponding bitmap positions, preserving actual zeros and excluding null slot contents."
+  },
+  "parquet-decimal-logical-scale": {
+    "context_a": "Engineering measurements editor: DECIMAL(6,3) with primitive 12345 is 12.345 after scale application. A raw integer output fails.",
+    "context_b": "Public resource statistics steward: DECIMAL(4,1) and primitive −25 yield −2.5. Require the declared annotation before interpreting any unscaled number."
+  },
+  "jsonstat-cube-coordinate-order": {
+    "context_a": "Public industry catalog maintainer: a two-category two-period cube declares periods Q4,Q3. Read by that explicit order first and only then choose a display sort.",
+    "context_b": "School statistics publisher: subjects and collection waves form a cube. Decode the rightmost wave fastest and keep missing values in their original subject/wave cells."
+  },
+  "unicode-normalization-contract": {
+    "context_a": "Localized technical catalog: canonical order of an accented field is normalized for comparison while fullwidth test-code labels remain distinction-bearing under the specified policy.",
+    "context_b": "Editorial reference-table custodian: a composed letter and its canonically equivalent decomposed letter match under NFC. A superscript numeral and ordinary numeral retain separate meanings for this field. Confirm the intended policy before grouping."
+  },
+  "unicode-normalized-concatenation-boundary": {
+    "context_a": "Glossary-entry maintainer: a base letter e and an appended acute combining mark each pass separately. The final NFC field should contain U+00E9.",
+    "context_b": "Public metadata importer: a base letter n joined to a combining tilde normalizes to U+00F1 under the declared final NFC rule. Preserve both original segment anchors."
+  },
+  "unicode-grapheme-preview-boundary": {
+    "context_a": "Vocabulary editor: display only one cluster of a decomposed accented initial followed by other text. Include the base and its combining mark together.",
+    "context_b": "Multilingual table maintainer: a stored decomposed Hangul syllable occupies multiple code points. A declared cluster-level preview preserves the whole first syllable, or holds if a tailoring is unspecified."
+  },
+  "unicode-decoder-replacement-audit": {
+    "context_a": "Public catalogue importer: a fixture explicitly includes U+FFFD as content in one record and an invalid encoded sequence in another. Separate the valid content from the introduced substitution using the paired receipt.",
+    "context_b": "Language resource editor: a conversion error replaces a character in a source token while another token intentionally includes the replacement symbol. Review each location using decoder evidence and hold when that evidence was discarded."
+  },
+  "unicode-bom-content-boundary": {
+    "context_a": "Archive tabulation technician: a UTF-8 CSV has permitted initial BOM and a legacy internal no-break marker in an inventory label. Keep the marker and omit the framing signature.",
+    "context_b": "Editorial exchange reviewer: under a profile that forbids internal U+FEFF, the same internal code point becomes a specific validation finding, while a permitted initial signature is consumed."
+  },
+  "locale-week-year-label": {
+    "context_a": "Public transport statistics editor: Monday December 31, 2018 starts week 2019-W01 under the four-day Monday convention. Use a week-year label and preserve the civil date.",
+    "context_b": "School-resource reporting analyst: a declared Sunday first day/minDays=1 puts January 1 within the first week of its new year. Verify the actual configured convention before comparing reports."
+  },
+  "language-range-filter-completeness": {
+    "context_a": "Localized documentation catalog: range pt yields records tagged pt and pt-BR, while es stays excluded. Review all matching catalog IDs.",
+    "context_b": "Education repository maintainer: range de collects de, de-AT and de-DE in a synthetic roster. Choosing one regional edition requires its own explicit lookup decision."
+  },
+  "sdmx-attribute-scope-reconciliation": {
+    "context_a": "Materials statistics catalog: unit is specified for an entire production series, while an unusual-value marker applies to one month. Preserve each at its rightful observation.",
+    "context_b": "Public research data editor: period-level low-reliability notices vary between rows within the same attributed series. Do not copy one notice to all periods."
+  },
+  "statistics-observation-qualifier-combination": {
+    "context_a": "Production-statistics editor: a numeric indicator is flagged as preliminary and estimated by the supplied documentation. Keep both qualifiers for the stated period.",
+    "context_b": "Resource dashboard reviewer: values marked estimated or provisional remain readable but the two attributes must be preserved if both apply. Stop if the code list is unavailable."
+  },
+  "statistics-adjustment-basis-comparison": {
+    "context_a": "Factory association report editor: compare month two adjusted index 102 with adjusted month one 100 for 2%, separately from raw index values.",
+    "context_b": "Public library activity analyst: separately published raw and seasonally adjusted series are reviewed against the declared adjustment method. If matching adjusted endpoints are absent, withhold the adjusted growth claim."
+  },
+  "statistics-chain-linked-total-nonadditivity": {
+    "context_a": "Public manufacturing statistics reviewer: separate volume components sum to 210 while the official chain-linked aggregate is 204 for an explicitly non-additive period. Preserve the reported aggregate.",
+    "context_b": "Statistical textbook editor: an example of chain-linked output values differs from a reported total. Contrast with a separately documented additive previous-year-price basis only if that is the task’s intended measure."
+  },
+  "survey-universe-reference-intersection": {
+    "context_a": "Museum catalog statistician: a measured property applies to both restored and wooden objects. Verify which fictional catalog objects satisfy both conditions and preserve uncertainty where restoration status is absent.",
+    "context_b": "Workshop research editor: a test variable applies to assembled units with certified fixtures. A unit satisfying only one condition does not enter the variable’s documented universe."
+  },
+  "survey-skip-route-audit": {
+    "context_a": "Library equipment questionnaire: ask maintenance interval only of devices marked powered. Distinguish a valid skip for an unpowered device from a missing applicable answer.",
+    "context_b": "Public inventory collection: ask replacement frequency only for recyclable containers. An unanswered upstream category yields unresolved applicability, while a verified inapplicable skip stays separate."
+  },
+  "survey-imputation-origin-coverage": {
+    "context_a": "Public library facilities inventory: 17 direct measurements and two flagged imputed values among 20 eligible rooms support observed coverage 85% and completed coverage 95%.",
+    "context_b": "Equipment data quality editor: an instrument worksheet has three directly recorded values, one flagged imputed and one genuinely missing. Report 3/5 observed and 4/5 completed when the method permits."
+  },
+  "survey-multiple-response-base": {
+    "context_a": "Museum education supplies survey: 10 valid stations select cards 8 and clips 6. Card selection covers 80% of cases but approximately 57.14% of selections.",
+    "context_b": "Public transport facilities survey: 12 valid depots may select multiple equipment types, with 9 choosing racks and 3 choosing baskets. Here both bases happen to total 12. Retain the named base rather than assuming they are always equal."
+  },
+  "statistics-pairwise-support-roster": {
+    "context_a": "Materials lab report editor: pairwise moisture/thickness and thickness/strength may each use three pieces but only two complete all three measures. Identify support before assembling a multivariable result.",
+    "context_b": "Public dataset analyst: a presence ledger for three survey fields has different missing patterns. Attach the actual roster and N to each correlation calculation and hold any unsupported common-sample assertion."
+  },
+  "survey-calibration-control-totals": {
+    "context_a": "Public project sample auditor: weighted totals meet the facility-type controls but miss the documented regional totals. Record each residual and request the correct weight receipt.",
+    "context_b": "Library inventory statistician: weights are said to satisfy two declared item-type margins and a collection margin. Compare every target, and hold if one target total is absent."
+  },
+  "survey-longitudinal-weight-role": {
+    "context_a": "Equipment register survey: estimate total equipment use among the current year’s active units using the documented current-wave weight. For change within the original panel, use its documented longitudinal weight.",
+    "context_b": "Public archive service survey: a recurring panel includes new branches at wave 2. Choose the separate panel weight for change among original units, and hold any population claim if weight roles are unclear."
+  },
+  "survey-component-subsample-weight": {
+    "context_a": "Fictional agricultural equipment study: all sampled implements get a catalog check, but a smaller nested bench-test sample gets precision measurements and its own weight. Use the latter for precision statistics according to the supplied design.",
+    "context_b": "Public facilities survey: a nested inspection module records an additional property at selected locations. Choose its designated analysis weight for the property and stop if component overlap lacks a defined joint weight."
+  },
+  "survey-replicate-variance-completeness": {
+    "context_a": "Public survey-methods trainer: a synthetic two-replicate receipt uses full estimate 5, replicas 4 and 6, and documented k=2. Variance is 4 and SE=2.",
+    "context_b": "Research report QA: a declared replication set contains six required estimates, but one is missing. Hold the variance and preserve the five obtained values without inventing a new multiplier."
+  },
+  "survey-domain-variance-design-retention": {
+    "context_a": "Environmental site survey statistician: a test-material domain occurs in only two of four sampled primary units. Maintain the full design description while applying the domain flag, and check the variance procedure receipt.",
+    "context_b": "Municipal facilities analyst: a facility-type domain has no member in one sampled cluster. Record that cluster’s role in the survey design and avoid treating the filtered domain as a simple random sample."
+  },
+  "publication-search-platform-method": {
+    "context_a": "A pedagogy review searches a title field on a vendor interface on 1 June 2024. The report claims a full-text search. Restore the field syntax and date from the saved history, or mark the query unreproducible if the history is missing.",
+    "context_b": "An independent mineral science review used a fictional geological index through Gamma with an abstract-only quartz search and no date restriction. A published title-only description mismatches. The archived query and platform restore the report. An unknown platform holds the transcription."
+  },
+  "publication-search-update-method": {
+    "context_a": "A paleontology review corrects the A/B update history and holds if the earlier strategy was not retained.",
+    "context_b": "A separate atmospheric science review originally used two indexes and later switched one due to a documented coverage change. It reports both dated source sets and why. An unsupported explanation is held."
+  },
+  "publication-unretrieved-report-flow": {
+    "context_a": "A spectroscopy review resolves the 5/2/3/1/2 report flow from its fictional records. Missing retrieval status holds the affected report.",
+    "context_b": "An independent soil science review sought six reports, retrieved four, included three and excluded one after assessment. Two are unretrieved. A corrected flow gives 6,2,4,1,3. Missing report identity holds reconciliation."
+  },
+  "publication-registered-report-stage-criteria": {
+    "context_a": "A materials journal simulation applies the fictional Stage 1 policy even though the improvement was not confirmed. Unknown adherence evidence keeps the work open.",
+    "context_b": "An independent botany journal exercise has accepted Stage 1 and a predefined positive-control failure despite a favorable headline result. Stage 2 quality remains unresolved under the stated criteria. Missing control evidence holds the finding."
+  },
+  "publication-artifact-badge-evidence": {
+    "context_a": "A toy programming research paper with R3 uses its documented Functional and Available badges only. Missing artifact-revision evidence holds the display claim.",
+    "context_b": "An independent formal-methods workshop has a documented Functional award for an artifact but no Reusable award or archive receipt. The printed badges match the functional award alone. Unknown venue rules hold review."
+  },
+  "publication-artifact-reuse-demonstration": {
+    "context_a": "A programming-language research archive identifies the missing alternate-input receipt and obtains a corrected reusable-input dossier for review.",
+    "context_b": "An independent mathematical proof tool has verified examples in its paper but no documented alternate theorem format. A documented toy theorem with a matching independent exercise would meet the checked reuse prerequisite. Unknown expected result holds assessment."
+  },
+  "publication-reproduction-replication-label": {
+    "context_a": "A mineral science research archive corrects the shared-data rerun description. Unknown input origin holds the label.",
+    "context_b": "An independent plant-model study supplies a new sample dataset measured independently, applies its stated consistency rule, and reports compatible results for the same question. This supports the replication label under the convention. Missing provenance holds it."
+  },
+  "publication-dynamic-query-citation-identity": {
+    "context_a": "A sediment dataset curator retains P after the unrelated change and separates T3 under a new identity. Missing historic result evidence holds the decision.",
+    "context_b": "An independent chemistry archive query returns [X=7] at two revisions and is unchanged, then a value changes to X=8. The original PID remains applicable to the unchanged query result but a distinct identity is needed for X=8. An ambiguous normalization mapping holds it."
+  },
+  "publication-dataset-tombstone-availability": {
+    "context_a": "A mineral research library keeps the cited tombstone and corrects the false download statement. Missing repository disposition holds the access claim.",
+    "context_b": "An independent botanical archive retains the metadata record for an expired fictional specimen-image set but documents payload unavailability. Its catalog and associated publication retain the identity. Unknown payload disposition holds the data access statement."
+  },
+  "publication-correction-notice-targets": {
+    "context_a": "A mineral journal’s fictional notice N corrects articles A and B. It verifies both links, and holds if B’s article identifier is uncertain.",
+    "context_b": "A laboratory methods bulletin has a separate notice correcting three synthetic article records P,Q,R, while its metadata lists P and R. The omission of Q is reviewed. A complete three-target notice record matches, while missing notice scope holds review."
+  },
+  "publication-retraction-label-detached-copy": {
+    "context_a": "A geological journal exercises the A/N case and records the missing copy label for correction. Unverified article revision holds the display finding.",
+    "context_b": "An independent mathematics bulletin has a confirmed fictional retraction notice and marked downloadable PDF but an unlabeled article-page record. The missing page status is the discrepancy. Unknown authoritative status holds the labeling review."
+  },
+  "publication-peer-review-information-dimensions": {
+    "context_a": "The atmospheric journal example distinguishes the two attributes and holds when only the generic journal model is supplied.",
+    "context_b": "A mathematics journal publishes its formal review reports but offers no commenting feature under its supplied article policy. A corrected description records the published review reports and absence of commenting. Unknown article-level evidence holds the relevant attribute."
+  },
+  "publication-software-reference-product-type": {
+    "context_a": "A materials research archive checks the M artifact and its method article separately. Unknown identity of the used release holds the citation.",
+    "context_b": "An independent mathematical modeling paper cites a numerical-methods article while its exact solver release has a separate reference record. Adding the verified direct software reference repairs the omission. An uncertain solver identity holds the mapping."
+  },
+  "publication-figure-composite-source-boundaries": {
+    "context_a": "A crystal-science article reviews the fictional X/Y assembly. The source ledger identifies the join and missing boundary. Unknown capture grouping holds the review.",
+    "context_b": "An independent plant microscopy article arranges two supplied toy snapshots taken on different dates. It uses distinct labeled panels and explains both dates. A merged undemarcated caption would be discrepant. Missing provenance holds assessment."
+  },
+  "publication-figure-reused-control-disclosure": {
+    "context_a": "A crystal-growth paper verifies that C is shared and corrects its caption. Missing control provenance holds the case.",
+    "context_b": "An independent sediment microscopy paper has panels D and E referencing shared fictional baseline image B0. A caption that expressly identifies the one common baseline matches the supplied policy. An unexplained source association holds the reuse judgment."
+  },
+  "publication-figure-control-adjustment-comparability": {
+    "context_a": "An imaging class uses two equal-intensity reference tiles. One export doubles a single tile’s brightness. Retain the originals, apply a common documented mapping and pause the comparison if the original values are unavailable.",
+    "context_b": "An independent laboratory imaging report has synthetic original values 10 and 15 with a common ×3 display rule. Correct values 30 and 45 satisfy that rule, while displaying the control as 15 would fail. Missing transformation settings hold comparison."
+  },
+  "publication-sedml-repeat-state-reset": {
+    "context_a": "A kinetic-modeling research archive replays the fictional increments and repairs the state table. Missing resetModel holds the reconstruction.",
+    "context_b": "An independent dye diffusion teaching simulation uses initial 5 and increments [3,6], with resetModel=false. Reported [8,14] matches. [8,11] would indicate inappropriate resetting. Unknown parameter order holds the result."
+  },
+  "publication-ode-completion-reason": {
+    "context_a": "A fictional decay-model paper uses the time-8 case and limits its result statement to the recorded interval. Unknown status semantics hold it.",
+    "context_b": "An independent cooling-model archive targets [0,20], records status 0 and an end time of 20. The endpoint claim matches this receipt. A terminal event at 16 would make a time-20 claim unsupported. Missing covered interval holds review."
+  },
+  "publication-optimization-bound-claim": {
+    "context_a": "A materials-layout study retains the 105-unit feasible result but qualifies the five-unit gap. Missing bound validation holds the optimality claim.",
+    "context_b": "An independent mathematics experiment has verified upper objective 52 and lower bound 50 under a three-unit criterion. The two-unit gap matches. A reported bound belonging to a different problem holds the decision."
+  },
+  "publication-system-residual-solution-accuracy": {
+    "context_a": "A numerical linear algebra class diagnoses the toy diagonal-system example. Missing benchmark identity holds its solution-error verdict.",
+    "context_b": "An independent finite-element teaching fixture uses A=diag(2,0.01), b=[4,0.02], reference [2,2] and candidate [2,1]. Its residual norm is 0.01 and solution error norm is 1. If limits are 0.02 each, only residual passes. Missing norm semantics holds review."
+  },
+  "publication-observed-grid-convergence-order": {
+    "context_a": "A numerical heat-equation teaching paper corrects the observed order from two to one for its fictional benchmark. An unknown reference value holds.",
+    "context_b": "An independent toy optical model has spacing 0.4 then 0.2 and absolute errors 0.08 then 0.02. Pairwise order 2 matches, but the estimate is limited to the two levels. A changed boundary setting holds the matched-refinement claim."
+  },
+  "publication-model-verification-validation": {
+    "context_a": "A computational fluid mechanics teaching paper classifies the manufactured solution as numerical verification. Missing observation provenance holds the separate validation finding.",
+    "context_b": "An independent toy thermal model agrees with a supplied analytic temperature field but has no physical measurements. The numerical claim can be reviewed while physical validation remains unassessed. A qualifying independent experimental benchmark meeting its criterion changes the validation evidence. Missing benchmark type holds classification."
+  },
+  "iiif-canvas-coordinate-remapping": {
+    "context_a": "A library digitizes a sketch at 400×500 and replaces it with 800×1000 on an 800×1000 Canvas. A former 20-pixel offset corresponds to 40 Canvas units.",
+    "context_b": "A museum labels an engraving using a 300×200 proxy filling a 900×600 Canvas. Verify the 3× coordinate transform and retest the motif after replacement."
+  },
+  "iiif-composite-painting-order": {
+    "context_a": "A museum composes a fictional accessible replica of a labelled illustration from a base and title strip. Only the approved top strip may overlay its intended region.",
+    "context_b": "A historical printing demonstration combines a plate outline and a separate illustrative insert. Correct stacking and disclosure preserve the intended synthetic teaching view."
+  },
+  "iiif-choice-alternative-view-semantics": {
+    "context_a": "A manuscript collection offers a normal and contrast-adjusted scholarly reproduction with the same coordinate registration. Distinct labels allow the viewer to switch without creating a second folio.",
+    "context_b": "A printmaking collection publishes two complete registered views of a fictional plate under different lighting. The viewer selects one at a time instead of painting both into an opaque assembly."
+  },
+  "iiif-foldout-nonpaged-presentation": {
+    "context_a": "A library’s chart booklet shows a rolled diagram folded within a page and separately expanded. The latter is accessible without breaking the surrounding regular spreads.",
+    "context_b": "A museum teaches a paper engineering pop-up with a supplemental opened image. Confirm whether its spatial extent needs a separate view and test pagination behavior under the actual reader."
+  },
+  "iiif-layer-specific-annotation": {
+    "context_a": "A teaching print collection records an ink texture observable only in one permitted experimental illumination rendition. Preserve that exact view association and avoid claiming visibility from the others.",
+    "context_b": "A studio preservation presentation has supplied base and overlay views of a fictional design. An overlay-only drawn test marker is described as such. The base rendition is not used as evidence for it."
+  },
+  "iiif-transcription-annotation-role": {
+    "context_a": "A library provides a typed transcription of a fictional print caption beside the scan. The correct supplementary annotation lets readers distinguish transcription from the original graphical representation.",
+    "context_b": "A historical-language classroom presents the original hand-written exercise and normalized transcription side by side. Verify correct source versus derivative annotation role before local reading."
+  },
+  "iiif-image-tile-edge-reconstruction": {
+    "context_a": "A museum browser draws a 900×600 synthetic image at scale factor 2 with 256-pixel tiles. Tile (1,1) occupies source width 388 and height 88, so output is 194×44.",
+    "context_b": "A public library packages a local 1300×800 teaching scan with 256-pixel tiles at factor 2. Tile (2,0) occupies source width 276 and full source tile height 512, producing 138×256 pixels."
+  },
+  "iiif-image-delivery-limit-review": {
+    "context_a": "A rare-book browser expects 1200×1200 from a 1500-pixel maximum side and 1,000,000-pixel area limit. Report the 1,440,000-pixel violation and request an appropriate local fixture for a permitted size.",
+    "context_b": "A teaching archive receives a supplied synthetic level-0 service receipt with only specific full-image sizes. A proposed size within maxima is still unsupported unless the declared profile or available sizes justify it."
+  },
+  "iiif-article-range-segment-navigation": {
+    "context_a": "A historical trade bulletin has a fictional recipe split between a front-page side column and a later continuation column. Its article Range selects those two rectangles without altering issue page order.",
+    "context_b": "A museum exhibition brochure has a discussion interrupted by a large illustration and resumes in a different column. Verify the logical article regions and direction independently of physical page sequence."
+  },
+  "iiif-linked-representation-resource-role": {
+    "context_a": "A university collection offers a catalogue XML export and a readable PDF for an illustrated textbook. Verify the different link roles and full-volume scope in the local package.",
+    "context_b": "A museum supplies a one-image PNG for an individual Canvas and a human-readable page about the overall object. The first is a Canvas representation and the latter is a Manifest homepage under the approved model."
+  },
+  "tei-fragmentary-witness-reading-support": {
+    "context_a": "A university edition compares fictional witnesses P, Q and R where R lacks one leaf. A reading on that leaf is supported by P and Q only. A preserved later variant by R is evaluated separately.",
+    "context_b": "A library edits a fragmentary workshop song. Witness K begins at verse 3, so verses 1–2 cannot count K as supporting an unrecorded reading."
+  },
+  "tei-apparatus-endpoint-reconstruction": {
+    "context_a": "A philology project encodes an alternative middle word in a fictional recipe but anchors the entire sentence. Correct the bounded span and reconstruct surrounding unchanged text.",
+    "context_b": "A poetry archive has a variant replacing two words across a line break. Use the documented endpoints to preserve preceding and following text in the reconstructed witness."
+  },
+  "tei-witness-detail-target-scope": {
+    "context_a": "A fictional book collation groups two printed witnesses with the same phrase. A tipped-in correction occurs in just witness X. Record that detail for X only.",
+    "context_b": "A manuscript edition has one shared reading and separate margin-placement notes for two witnesses. Inspect each note’s reading ID and witness siglum before rendering."
+  },
+  "tei-virtual-join-content-scope": {
+    "context_a": "A recipe edition groups two separately laid out lists of ingredients into one virtual list for study while preserving the source segmentation. Branches scope gives the intended list items.",
+    "context_b": "A poetry edition groups two fully tagged lines into a stanza. Root scope preserves each line element, whereas joining their branches would discard the line wrappers."
+  },
+  "tei-parallel-edition-page-markers": {
+    "context_a": "A university reading edition combines a 1901 fictional printing’s page labels with a later reprint’s labels. The phrase after a second-printing page break keeps its earlier-printing reference until that edition’s own break.",
+    "context_b": "A digital archive aligns two independently paginated neutral pamphlet editions. Its citations display an explicitly selected edition and the correct preceding boundary, holding missing edition mappings."
+  },
+  "tei-token-boundary-milestone-review": {
+    "context_a": "A library transcription has a line ending sun and next line flower, documented as sunflower. Preserve physical line markers while emitting the verified single search token.",
+    "context_b": "A fictional playbill line ends blue and the next sky. Where the approved phrase uses two words, keep the explicit boundary and verify neither output fuses them."
+  },
+  "tei-locus-image-transcription-link-role": {
+    "context_a": "A digital song collection encodes the opening verse on folio 2v with a transcription block and surface. Keep both resource roles and verify the same folio scope.",
+    "context_b": "A library describes an anonymous fictional manual with a discontinuous locus and a two-surface facsimile. The selected textual and visual routes should reflect the approved interval map."
+  },
+  "tei-ms-part-versus-intellectual-item": {
+    "context_a": "A university manuscript collection has a fictional formerly separate schedule and index now bound together, each with several intellectual entries. Describe the two documented material units and their contents.",
+    "context_b": "A library describes a single original exercise notebook containing four compositions. Its contents can be four msItems. A physical part division requires separate codicological evidence."
+  },
+  "tei-transposition-two-order-readback": {
+    "context_a": "A fictional poetry notebook has three stanzas with arrows specifying the third as first. Preserve the page order and show the documented reading order separately.",
+    "context_b": "A draft technical manual has insertion arrows requesting paragraph Y precede X while physically X comes first. Keep the physical transcript with marks and independently verify the reading view."
+  },
+  "ead-container-parent-request-resolution": {
+    "context_a": "A university map archive has rolls numbered 1 in two different cases. Resolve the roll ID through its case reference before preparing a local staff worksheet.",
+    "context_b": "A municipal archive identifies folder 7 in a nested carton/box hierarchy. Follow the documented parent chain and compare the final locator with its current inventory."
+  },
+  "ead-record-versus-material-identifiers": {
+    "context_a": "A local ceramics archive has finding-aid ID F09 and group unit identifier V4. A staff request worksheet uses the unit ID while a link to the finding-aid description uses F09.",
+    "context_b": "A community archive migrates its description from record D12 to A33, keeping material unit G5 unchanged. Preserve record aliases separately from the material reference."
+  },
+  "ead-digital-object-set-coverage": {
+    "context_a": "A museum’s object file contains six sketches but its digital links are thumbnails and large renditions of three. Report three covered components and partial coverage.",
+    "context_b": "A library file of two fictional charts has one image and one text rendition for each. Four links cover both charts under the documented inventory, supporting the proposed whole-file coverage check."
+  },
+  "ead-original-and-alternate-form-routing": {
+    "context_a": "A library describes original engravings and provides documented microfilm alternatives. Report the microfilm under altformavail and preserve the original-unit description.",
+    "context_b": "A museum describes photocopies of a fictional poster series. An original-location note records the supplied separate institution without implying current access until confirmed."
+  },
+  "ead-separated-versus-related-material": {
+    "context_a": "A library archive transferred a documented oversize foldout from its file to flat storage and also references unrelated sheet music on the same topic. Classify the two relationships distinctly.",
+    "context_b": "A museum describes a toolkit collection and a thematically similar separately donated booklet. A prior transfer record supports a removed blueprint only. The booklet is related, not separated."
+  },
+  "ead-additional-finding-aid-content-boundary": {
+    "context_a": "A university collection offers a topical card index and a current container list. Search can expose both reference routes while retaining the verified container-list count.",
+    "context_b": "A library uses a separate historical checklist for an art-prints collection. The checklist may help discovery, but its entries cannot replace current holdings verification."
+  },
+  "rare-book-manifestation-imperfect-item-extent": {
+    "context_a": "A university copy of a fictional mathematics pamphlet lacks pages 41–48. A verified complete exemplar provides 48 pages, while the copy note records the missing portion.",
+    "context_b": "A public library holds a damaged illustration booklet whose ending and complete manifestation extent are uncertain. Describe the observed incomplete scope and refrain from supplying an assumed final leaf number."
+  },
+  "rare-book-bibliographic-format-evidence": {
+    "context_a": "A library’s fictional small leaf folio is confirmed by an original sheet folded once into two leaves. Physical dimensions alone would suggest a smaller-format booklet but the documented sheet relation controls.",
+    "context_b": "A special collection records a mixed quarto and octavo volume with verified distinct sheet structures in different sections. Retain both and note locations. A single size estimate is insufficient."
+  },
+  "rare-book-signature-gathering-mismatch": {
+    "context_a": "A museum’s sample book has one documented 12-leaf gathering with three four-leaf signature groups. Record the printed grouping and actual physical gathering separately.",
+    "context_b": "A rare-book library has a fictional booklet whose marks imply gatherings of six, but conservation evidence supports two gatherings of twelve. Preserve the discrepancy instead of deriving physical structure from printed symbols."
+  },
+  "rare-book-folded-plate-attachment-count": {
+    "context_a": "A fictional atlas has three outer-margin-attached folded plates and two inner-bound folded plates. Their stated contributions total seven leaves of plates.",
+    "context_b": "A special collection studies a fragile foldout whose attachment cannot be inspected safely. Use a supplied trustworthy material report if available and withhold the plate count conclusion otherwise."
+  },
+  "rare-book-title-page-plate-classification": {
+    "context_a": "A library describes a fictional illustrated flora booklet with a lithographed, independently inserted title leaf. Record its supported plate classification alongside the text pagination.",
+    "context_b": "A museum’s title leaf contains a small engraved ornament but is integral to the letterpress gathering and otherwise letterpress. It stays in the textual extent under the stated facts."
+  },
+  "rare-book-issued-with-versus-bound-with": {
+    "context_a": "A special collection describes a fictional paired workshop handbook and price list documented as originally issued together with separate title, paging and signature sequences. The manifestation relationship reflects the issue evidence.",
+    "context_b": "A library has a miscellany with separately published fictional craft pamphlets joined later. The catalogue retains individual descriptions and local bound-with references."
+  },
+  "rare-book-transcribed-and-corrected-publication-place": {
+    "context_a": "A fictional print collection identifies a place statement already documented as erroneous by a supplied bibliographic reference. Preserve the original wording and cite the appropriate cataloging correction.",
+    "context_b": "A library receives only an assertion that a fictional imprint place is inaccurate, with no bound corrective evidence. Retain the transcribed source wording, mark the correction unresolved and leave any new attribution held."
+  },
+  "ead-parallel-versus-disjoint-physical-extent": {
+    "context_a": "A university archive reports 5 cartons and 0.75 linear metres of the very same material. Both claims remain parallel whole-coverage observations with different units.",
+    "context_b": "A museum archive holds two documented disjoint formats, 4 map folders and 7 sketch folders forming all holdings. A nonparallel set with part coverage for each child and whole coverage for the parent supports 11 folders if the unit definitions agree."
+  },
+  "schema-default-validation-separation": {
+    "context_a": "Public metadata maintainer: a required count field has default 1 but the original resource omits it. Report the validation failure separately from a proposed completed record.",
+    "context_b": "Teaching fixture editor: a missing required theme with a documented default cannot pass the original-instance check. A separately produced themed object can then be checked."
+  },
+  "schema-composed-property-closure": {
+    "context_a": "Catalog schema editor: a base description contributes name and an extension contributes material. Review combined closure with both members and a third unknown member.",
+    "context_b": "Data-exchange maintainer: two required extensions declare source and units. Ensure the closed composed object includes both while rejecting a surplus field."
+  },
+  "schema-exclusive-alternative-overlap": {
+    "context_a": "Data steward: a record declares both length and height under two exclusive branch schemas. Check both and reject overlap under oneOf.",
+    "context_b": "Document-layout schema maintainer: alternatives for plain text and structured text can both pass an unconstrained object. Add a restriction supported by the intended contract and repeat the branch evaluation."
+  },
+  "schema-format-vocabulary-assurance": {
+    "context_a": "Publication date metadata QA: an invalid Gregorian date passes annotation-only validation as a string. Require covered calendar validation before a format-conformance claim.",
+    "context_b": "Catalog record editor: a URI-valued field passes a string schema with a format hint. Distinguish that receipt from a configured URI-format assertion and leave uncovered semantics unresolved."
+  },
+  "schema-resource-reference-base": {
+    "context_a": "Scientific archive schema maintainer: a nested definition declares units/check.json with a relative reference shared.json. Resolve to units/shared.json within the appropriate containing URI.",
+    "context_b": "Public dataset contract reviewer: two schema directories contain a shape.json definition. Use the closest resource ID for the reference and hold a registry omission."
+  },
+  "avro-reader-field-default-direction": {
+    "context_a": "Scientific archive maintainer: a reader adds an instrument-category string with default \"unspecified\". Verify old writer records receive that declared reader fallback only after resolution.",
+    "context_b": "Public data interchange engineer: a reader adds qualityScore without a default. Flag older records until the reader contract or migration plan explicitly handles the field."
+  },
+  "avro-enum-reader-unknown-symbol": {
+    "context_a": "Equipment catalog exchange: a newer source adds status ADJUSTED and an old reader maps unknown symbols to OTHER. Record the actual fallback, withhold a claim of preserved precision.",
+    "context_b": "Study archive: an old enum lacks the newly introduced category TEST. A schema retaining TEST satisfies the fixture only if its reader yields the same symbol."
+  },
+  "avro-union-branch-index-binding": {
+    "context_a": "Metadata stream archivist: source union [string,null] index 0 holds text while a target reorders alternatives. Keep the source string semantics through reader matching.",
+    "context_b": "Data conversion reviewer: a recorded union index denotes a boolean in the writer schema. Inspect that original order instead of treating the same index as a newer reader’s text branch."
+  },
+  "avro-canonical-form-claim-scope": {
+    "context_a": "Data publishing engineer: two schemas differ only in field documentation and match in parsing form. Review whether the requested equality concerns parsing or documentation.",
+    "context_b": "Scientific schema librarian: a changed reader default leaves parsing form unchanged. Test actual old-record resolution before claiming semantic equivalence."
+  },
+  "protobuf-retired-field-number-reservation": {
+    "context_a": "Scientific instrument fixture owner: retired temperature field 8 is reserved instead of reassigning 8 to a new integer property. Assign a documented unused number.",
+    "context_b": "Archive message editor: an old label field is removed while other fields keep their existing numbers. Review reservations and stop any proposal that reuses an old tag."
+  },
+  "protojson-wire-name-compatibility": {
+    "context_a": "Archive exchange owner: old field tray_id is renamed cart_id under unchanged tag and type. Review old emitted trayId separately from the binary form.",
+    "context_b": "Application data maintainer: a documented explicit JSON name is retained after an internal field-name refactor. Compare the generated property with the prior fixture before accepting compatibility."
+  },
+  "protobuf-explicit-presence-roundtrip": {
+    "context_a": "Public instrument fixture: explicitly recorded zero counts have meaning distinct from an unreported counter. Test whether an implicit-presence reader erases the distinction.",
+    "context_b": "Structured learning-data archive: a deliberately supplied empty string and an absent string both display empty. Verify preservation of field presence during an exchange round trip."
+  },
+  "protojson-fieldmask-name-roundtrip": {
+    "context_a": "Document schema maintainer: field label_4 cannot be reconstructed from mask label4. Check a documented reversible path instead of assuming a conventional inverse.",
+    "context_b": "Fixture export reviewer: a nested field material_code serializes and reverses to the same spelling. Compare every path segment, particularly those with embedded numeric suffixes."
+  },
+  "json-merge-patch-member-role": {
+    "context_a": "Fictional catalogue editor: patching an optional field to null requests omission under Merge Patch, while listing an array of categories replaces the prior list. Review the local preview.",
+    "context_b": "Data-exchange fixture author: changing one property leaves unstated properties in the original document. Inspect the simulated result before accepting the patch contract."
+  },
+  "json-patch-evolving-array-indices": {
+    "context_a": "Synthetic data-fixture editor: remove index 0 then replace index 1. Verify the replacement targets the shifted array position.",
+    "context_b": "Content-schema reviewer: a patch removes one list item and inserts another at a current index. Review the intermediate lists and compare the final list against the documented desired state."
+  },
+  "yaml-block-scalar-linebreak-contract": {
+    "context_a": "Publishing fixture editor: a two-line literal note with default clip should retain one ending line break where the source has one or more. Check logical text.",
+    "context_b": "Public metadata importer: a field with keep chomping and documented final blank lines must retain them. A strip-chomped field should omit them. Stop if the fixture was copied without line ending evidence."
+  },
+  "openapi-array-parameter-serialization": {
+    "context_a": "Research catalog API fixture reviewer: a form-style tag array with explode=true should list tag labels as repeated parameters within the local test sample.",
+    "context_b": "Warehouse demonstration API maintainer: a non-exploded category array is expected as one comma-separated parameter. Compare its static expected encoding with the schema version."
+  },
+  "openapi-directional-required-fields": {
+    "context_a": "Public collection record schema: a server-produced accession reference is required in a response but absent from an accepted creation request. Check the direction rules.",
+    "context_b": "Research form exchange: a submission-only source label and response-only normalized label share a common schema. Validate each requirement in its declared direction and hold unknown annotation semantics."
+  },
+  "cloudevents-json-payload-representation": {
+    "context_a": "Local catalog-event fixture: a synthetic JSON object payload belongs in data. An alternate binary fixture with documented bytes uses data_base64 alone.",
+    "context_b": "Data teaching example: two records differ between intentional null payload and no payload supplied. Review member presence so the format does not conflate those documented states."
+  },
+  "json-canonicalization-object-array-order": {
+    "context_a": "Public metadata snapshot reviewer: object field names are reordered for stable text while an ordered route-point list retains its original sequence.",
+    "context_b": "Documentation fixture maintainer: nested objects within an array have canonical key order but the two example rows remain in their supplied order."
+  },
+  "provenance-derivation-influence-evidence": {
+    "context_a": "Scientific archive provenance curator: a report activity reads one results file and an unrelated template example. Assert result derivation only where the supplied transformation notes establish contribution.",
+    "context_b": "Publishing metadata steward: a conversion produces separate text and summary outputs. Inspect the per-output source links instead of connecting every opened document to both outputs."
+  },
+  "provenance-event-order-consistency": {
+    "context_a": "Research artifact auditor: an archived result’s usage receipt is timestamped before its documented production. Review both exact version and common time basis.",
+    "context_b": "Data lineage catalog editor: an obsolete report entity records usage after its invalidation. Flag the order conflict and ask for corrected event evidence before making a temporal-consistency statement."
+  },
+  "provenance-bundle-source-attribution": {
+    "context_a": "Museum digitization coordinator: an archival consortium aggregates two descriptive bundles. Keep contributors’ source assertions and aggregate metadata attribution distinct.",
+    "context_b": "Open-report catalog steward: a distributor republishes a supplied provenance record for a laboratory table. Describe the republished bundle lineage without reassigning the table’s original institutional attribution."
+  },
+  "rocrate-metadata-root-binding": {
+    "context_a": "Institutional archive metadata reviewer: a crate contains a data table and explanatory manual. Bind the metadata descriptor to the documented crate root rather than the first payload.",
+    "context_b": "Research repository editor: one compound software-and-data crate carries several local files. Check that its metadata descriptor addresses the whole dataset object."
+  },
+  "rocrate-described-versus-local-payload": {
+    "context_a": "University research archive: one reference dataset is named by an external URI while the analysis script occurs in the supplied local package. Report the two inclusion states separately.",
+    "context_b": "Museum digital collection curator: a crate graph describes a catalogue file and a directory of other content. An independently listed un-described README remains part of the physical payload."
+  },
+  "workflow-crate-parameter-realization": {
+    "context_a": "Research computing archivist: a simulation has declared resolution slot and actual value 32, distinct from the example default. Link the runtime value to its formal slot.",
+    "context_b": "Educational reproducibility pack maintainer: a script consumes one supplied seed list and one implicit fixture configuration. Record actual parameter bindings and list the separate auxiliary object."
+  },
+  "spdx-build-runtime-dependency-roles": {
+    "context_a": "Research toolkit metadata editor: a code generator is needed at build time while a parser library is required during execution. Review both relation roles.",
+    "context_b": "Public application archive maintainer: a component is documented for both compilation and runtime use. Preserve both supported typed relations or hold if its role evidence is incomplete."
+  },
+  "cyclonedx-composition-coverage-claim": {
+    "context_a": "Public release metadata editor: an inventory lists only components maintained by the fictional product team. Keep the first-party-only qualification attached to the report.",
+    "context_b": "Software research archive: a BOM composition explicitly indicates unknown coverage. Report the listed records and leave dependency completeness unresolved until separately supported."
+  },
+  "build-provenance-requested-resolved-input": {
+    "context_a": "Research software archivist: a builder receives a named edition parameter and records a uniquely resolved synthetic revision. Keep both in their documented fields.",
+    "context_b": "Public package catalog engineer: a fixture references a moving source tag and the run receipt names a fixed revision. Preserve both roles to support review of the documented build definition."
+  },
+  "python-wheel-target-compatibility": {
+    "context_a": "Research software catalog steward: a platform-specific wheel has a supported platform/ABI tag but its minimum Python version exceeds the declared target. Keep both eligibility conditions distinct.",
+    "context_b": "Workshop software release reviewer: a pure Python wheel has matching tags but restrictive Python-version metadata. Select a known compatible target in the supplied matrix and retain behavior-test requirements separately."
+  },
+  "python-conditional-dependency-target": {
+    "context_a": "Public scientific package metadata reviewer: a charting extra is requested on the declared platform. Include its relevant dependencies and exclude documented inapplicable platform-specific ones.",
+    "context_b": "Documentation tooling maintainer: test extras and docs extras differ. Compute only the requested extra’s applicable dependencies together with unconditional requirements."
+  },
+  "semver-build-metadata-precedence": {
+    "context_a": "Release catalogue editor: 1.3.0-beta.9 precedes beta.12. Use numeric pre-release comparison and preserve the exact labels.",
+    "context_b": "Research tool archive: two 1.0.0 builds have different build metadata. Report equal precedence before using a separately documented artifact-selection policy."
+  },
+  "reproducible-build-timestamp-clamp": {
+    "context_a": "Software archive QA: a fixed source epoch is supplied and a generated metadata field uses a later wall-clock value. Request corrected field evidence under the defined profile.",
+    "context_b": "Publication tooling maintainer: a supplied earlier source-derived file timestamp is permitted by the clamp while an execution-specific timestamp later than the epoch must be clamped. Verify per-field semantics."
+  },
+  "oci-layer-overlay-view-reconciliation": {
+    "context_a": "Research container archive auditor: a lower layer contains fixture a and fixture b. A documented normal whiteout targets a and an upper layer introduces c. Review the resulting logical roster without starting the image.",
+    "context_b": "Documentation image metadata editor: an opaque marker hides earlier children of a fictional examples directory while two same-layer new children remain visible. Review the paper roster under the manifest order."
+  },
+  "field-qc-primary-flag": {
+    "context_a": "An instrument archive reports a failed critical range test and a passed continuity test. Its rule carries critical failures into the summary. Retain both details and reject a pass summary. If criticality is absent, leave the summary open.",
+    "context_b": "An independent water-chemistry teaching archive has completed range and consistency tests of pass 1 and suspect 3. Under the same explicit rule primary 3 matches. A primary 1 is a discrepancy, and a missing required test holds aggregation."
+  },
+  "field-qc-stage-flag-provenance": {
+    "context_a": "A wave-height archive flags a reading as suspect until a manual inspection clears it. Store both dated decisions and preserve the original assessment date. Defer the change if the later note lacks a record reference.",
+    "context_b": "An independent weather data archive has an initial pass flag and a later bad-data finding after receipt of new quality evidence. The release preserves both and attributes them to their stages. Missing original flag evidence holds the history statement."
+  },
+  "field-qc-isolated-spike-test": {
+    "context_a": "A coastal temperature archive evaluates the 5°C deviation and preserves the middle 16°C reading. Missing either neighbor holds the test.",
+    "context_b": "An independent ice-melt teaching archive uses readings [6,8,6] with suspect threshold above 1 and fail above 4. Deviation 2 is suspect. Unknown units or interval spacing holds this flag."
+  },
+  "field-qc-seasonal-range-vs-gross-range": {
+    "context_a": "An ocean-temperature archive retains the 19°C value and both distinct test outcomes. Unknown seasonal bounds hold that QC result.",
+    "context_b": "An independent freshwater temperature archive uses gross bounds 0 to 40°C and a seasonal band 2 to 8°C. A 9°C reading passes the gross test and triggers seasonal review. No season label holds the second test."
+  },
+  "field-profile-density-inversion-review": {
+    "context_a": "A physical oceanography teaching archive examines the 20–30 dbar pair. Missing common reference density definition holds the review.",
+    "context_b": "An independent lake-profile archive has compatible potential densities 999.1 and 998.9 at successively deeper records. With a declared 0.1 limit, the 0.2 decrease triggers review. Unknown depth orientation holds the check."
+  },
+  "field-argo-adjusted-parameter-selection": {
+    "context_a": "A delayed-mode teaching profile contains raw salinity and a missing adjustment. The export contract requests adjusted data only. Mark that field unavailable until an adjusted result and its matching flag are supplied.",
+    "context_b": "An independent ocean physics teaching archive has a core R-mode profile with raw pressure 100 dbar, raw QC 1 and absent adjusted values. Its declared policy permits raw QC 1. Using the raw pair matches. Unknown mode holds selection."
+  },
+  "field-seawater-salinity-composition-term": {
+    "context_a": "An ocean archive checks the 35.10 and 0.04 quantity pair and keeps the original measured label. Missing anomaly evidence holds the derived value.",
+    "context_b": "An independent marine chemistry course supplies Reference Salinity 33.2 and anomaly −0.03 g/kg. Absolute Salinity 33.17 g/kg matches. Unknown anomaly units hold the calculation."
+  },
+  "field-wind-scalar-vs-resultant-speed": {
+    "context_a": "A coastal educational dataset reports 6 m/s scalar mean and zero vector magnitude for the supplied pair. Unknown direction association holds the vector calculation.",
+    "context_b": "An independent atmospheric lab has equal-duration speeds 2 and 8 m/s in opposite directions. Scalar mean is 5 m/s, vector magnitude is 3 m/s. A field named scalar must use 5. Missing unit or weighting convention holds the decision."
+  },
+  "field-snowfall-versus-ground-depth": {
+    "context_a": "An invented teaching weather station has 6 cm of new snowfall over two disjoint intervals and 0 cm final depth. A depth-only source cannot establish its snowfall total.",
+    "context_b": "An independent public climate exercise gives snowfall increments 3 cm and 1 cm and final depth 7 cm. Total snowfall is 4 cm. Hold the snowfall total if either interval is absent."
+  },
+  "field-snow-water-equivalent-density": {
+    "context_a": "A synthetic station provides 30 cm depth with relative density 0.25 for the same sample. The corrected equivalent is 7.5 cm. Missing bulk density holds the calculation.",
+    "context_b": "An independent fictional library of measurements has 20 cm depth, snow density 350 kg/m³ and reference water density 1000 kg/m³. Equivalent depth is 7 cm, rather than 20 cm or 7000 cm. A density from another observation holds the decision."
+  },
+  "field-station-metadata-discontinuity": {
+    "context_a": "A fictional station migration note falls between the two summaries and the relative shift exceeds the 1 °C rule. Correct the continuity status to possible discontinuity. Unknown event date holds attribution of temporal coincidence.",
+    "context_b": "An independent archive gives target changes 14→15 °C and reference changes 11→12 °C. Both target-reference differences are 3 °C. Record no relative shift under this specific screen. Hold if period coverage differs."
+  },
+  "field-stage-rating-version": {
+    "context_a": "A university exercise supplies an A-only May record and a B-only July record at the same stage. Correct their estimates to 8 and 11 m³/s. An overlapping revision interval with no precedence holds.",
+    "context_b": "An independent fictional channel archive gives old rating at stage 0.5 m as 2 m³/s and new rating as 3 m³/s. The observation is within the new rating period. The estimate is 3 m³/s. Missing applicability evidence holds it."
+  },
+  "field-stage-rating-inapplicable": {
+    "context_a": "A fictional stage remains checked during an interval explicitly excluded from its rating. With no separate estimate, no supported discharge accompanies it. An unclear applicability interval holds the disposition.",
+    "context_b": "An independent archive has stage 0.5 m, ordinary rating 3 m³/s and a documented exclusion. A separately validated alternate record gives 2.4 m³/s. Correct the discharge provenance to estimated 2.4 m³/s, holding it if its source record is absent."
+  },
+  "field-discharge-signed-section-sum": {
+    "context_a": "A numerical teaching example corrects the net flow to +0.5 m³/s from contributions +2 and -1.5. Unknown section coverage holds a claim about the complete cross-section.",
+    "context_b": "An independent fictional test provides areas 1 and 2 m² with normal velocities -2 and +0.5 m/s. Net flow is -1 m³/s rather than 3 m³/s. Hold when the second signed velocity is missing."
+  },
+  "field-composite-volume-weighted-quantity": {
+    "context_a": "A toy watershed dataset corrects its flow-weighted result from 3 to 2 mg/L. If the second represented volume is unavailable, the flow-weighted result holds.",
+    "context_b": "An independent closed-vessel archive gives equal-duration concentrations 4 and 10 mg/L with represented volumes 1 and 3 L. Volume-weighted concentration is 8.5 mg/L and time mean is 7 mg/L. Hold if product metadata do not say which statistic is intended."
+  },
+  "field-sample-holding-time-evidence": {
+    "context_a": "The 26-hour fictional record exceeds the declared 24-hour limit. An otherwise identical record ending at 07:00 the next day is 23 hours and within the limit. Missing endpoint evidence holds.",
+    "context_b": "In an independent synthetic archive the supplied limit is 12 hours inclusive. Recorded start 09:00 and designated endpoint 21:00 are within the limit exactly. Endpoint 21:30 exceeds it. An unidentified clock convention holds."
+  },
+  "field-metrological-traceability-chain": {
+    "context_a": "A synthetic temperature certificate chain is held at missing C2 uncertainty. Supplying the dated linked comparison and uncertainty closes that gap. A certificate with the wrong instrument association does not close it.",
+    "context_b": "An independent fictional dimensional-measurement result has two uncertainty-bearing comparison records leading to the named reference. Accept chain completeness under the stated evidence rule. Hold if either comparison identity is missing."
+  },
+  "field-calibration-versus-adjustment": {
+    "context_a": "A fictional calibration certificate records a measured relation, but no adjustment evidence. The corrected release statement describes calibration only. A certificate lacking the measured relation is held.",
+    "context_b": "An independent teaching archive includes an adjustment report, a subsequent calibration record and a verification decision under a named requirement. The three claims each have separate evidence. A missing verification rule holds conformance."
+  },
+  "field-water-sample-fraction-label": {
+    "context_a": "A synthetic archive links F=3 and W=5 mg/L to their defined fractions. The corrected filtered extract uses 3 mg/L. A missing fraction dictionary holds.",
+    "context_b": "An independent fictional sensor-comparison library has filtered 2 and whole-water 7 mg/L for the same defined constituent. Its whole-water extract must use 7 mg/L. A label reading total without an accompanying operational definition holds."
+  },
+  "field-metrology-guarded-acceptance": {
+    "context_a": "A fictional thermometer review narrows [−1,+1] by 0.2 to [−0.8,+0.8]. A displayed +0.9 holds from acceptance and +0.7 is accepted. Missing uncertainty provenance holds the evaluation.",
+    "context_b": "An independent fictional dimensional review uses tolerance [−2,+2] mm and a declared guard of 0.5 mm. With inclusive boundaries, −1.5 mm is accepted and −1.6 mm holds from acceptance under that policy. A boundary rule that has not been specified holds the exact-boundary decision."
+  },
+  "field-seasonal-status-onset-bracket": {
+    "context_a": "A coded volunteer-data teaching table retains day 15 as first observed yes and (10,15] as the onset interval, preserving unknown on day 12. If the preceding no belongs to another status code, the bounded interval is held.",
+    "context_b": "An independent fictional lake ice-cover status archive has no on day 3 and yes on day 8 under a declared single-transition model. The supported interval is (3,8], with first observed yes day 8. If repeated transitions may have occurred, hold that onset interpretation."
+  },
+  "ooxml-numbering-instance-restart": {
+    "context_a": "A parts manual with separate numId 7 and 19 each starts at 1. The second section must restart independently.",
+    "context_b": "A workbook of exercises restarts its last list at 12 even though the first ends at 3. Preserve 12 in the converted outline."
+  },
+  "ooxml-section-end-owner": {
+    "context_a": "A field guide has two columns on P1–P6 and one column from P7. The section property at P6 belongs to the first interval.",
+    "context_b": "A typesetting proof changes margins after paragraph 9. Body-level values apply only to the final interval."
+  },
+  "ooxml-first-page-header-selection": {
+    "context_a": "A sample training guide enables titlePg and labels R1 Opening. Its first page takes Opening.",
+    "context_b": "A fictional handbook disables titlePg and stores a stale cover header R7. First page uses the ordinary header R8."
+  },
+  "ooxml-outline-level-transfer": {
+    "context_a": "A reflowable instruction page has an effective outlineLvl 2 on a plain subsection title. Map it to level 3.",
+    "context_b": "A formatted callout has effective level 9 despite large text. Exclude it from the structural outline."
+  },
+  "ooxml-deleted-paragraph-mark": {
+    "context_a": "A two-line specimen description joins “Smooth ” to “stone” when the first mark is accepted.",
+    "context_b": "A glossary entry joins “Cream ” to “paper.” when the intervening tracked boundary is removed."
+  },
+  "ooxml-comment-anchor-closure": {
+    "context_a": "A markup file for a fictional exercise contains a point note on a symbol and must retain it without inventing a span.",
+    "context_b": "A proofing transfer retains a start for note 9 but drops its end. The range remains unresolved."
+  },
+  "ooxml-slide-sequence-custom-show": {
+    "context_a": "A short workshop sequence uses slides 5, 2 and 6 in that order, as recorded by the custom show.",
+    "context_b": "A self-study show lists exercises C, A, B. Retain that sequence instead of the main-deck order."
+  },
+  "ooxml-presentation-placeholder-index": {
+    "context_a": "A sample lecture reverses two caption slots indexed 8 and 9. Retain index alignment.",
+    "context_b": "A design proof moves text slots 10 and 11 to opposite columns. Their content correspondence stays with the indices."
+  },
+  "ooxml-workbook-sheet-part-routing": {
+    "context_a": "An instructional workbook renames tab “Sample” but retains relation R5 to sheet7.xml. Use R5.",
+    "context_b": "A synthetic report removes earlier tabs. SheetId 15 still resolves through R12 to sheet3.xml."
+  },
+  "odf-repeated-cell-expansion": {
+    "context_a": "A stock teaching table has one blank cell repeated four times before a value at E1. Recover the gap.",
+    "context_b": "A synthetic test table repeats one row three times before a summary row. The summary starts at row 4."
+  },
+  "odf-explicit-whitespace-transfer": {
+    "context_a": "A synthetic alignment sample preserves two explicit spaces before a symbol.",
+    "context_b": "A copied dialogue example preserves its explicit line-break element between two phrases."
+  },
+  "odf-package-media-type-placement": {
+    "context_a": "A fictitious ODS has the marker first but a nonzero extra length. Flag that defect.",
+    "context_b": "A fictional ODP is correctly stored but declares the ODT MIME type in its manifest. Flag the disagreement."
+  },
+  "zip-size-header-placeholder-resolution": {
+    "context_a": "A document bundle stores bit 3 and an uncompressed length of 240 in the descriptor. Report 240.",
+    "context_b": "A fictional large scientific bundle stores its exact uncompressed size in a ZIP64 extended field. Preserve the full integer."
+  },
+  "zip-language-flag-filename-decoding": {
+    "context_a": "A toy ZIP contains UTF-8 “naïve.txt” with bit 11. Preserve that exact name in the manifest.",
+    "context_b": "A conforming no-alternate-field legacy ZIP uses CP437 byte 0x82 (130 decimal) for é. Retain its declared legacy decoding."
+  },
+  "gzip-concatenated-member-length-scope": {
+    "context_a": "A toy text stream consists of two 80-byte and 25-byte members, total 105 rather than first-member 80.",
+    "context_b": "A fictional scientific stream includes one member whose exact size exceeds 2^32. Retain the exact independent count."
+  },
+  "tar-link-content-roster": {
+    "context_a": "A fictional transfer has two aliases for one sample, each a named member, with only one regular source record.",
+    "context_b": "A teaching archive contains an actual empty regular file alongside a hard link to a nonempty file. Distinguish them in its catalog."
+  },
+  "tar-sparse-logical-extent-accounting": {
+    "context_a": "A fixture represents a 100-byte logical array with only a ten-byte extent at offset 40. Preserve logical length 100.",
+    "context_b": "A simulated archive declares 5,000 bytes, with a trailing hole after position 2,000. Retain the trailing logical extent."
+  },
+  "zarr-uninitialized-chunk-readback": {
+    "context_a": "A sample lattice uses fill_value 0 and one intentionally absent chunk. Reconstruct logical zeros as fill.",
+    "context_b": "A toy array has fill_value null for an absent chunk. Retain undefined rather than inventing zeros."
+  },
+  "zarr-edge-chunk-logical-boundary": {
+    "context_a": "A synthetic 2×5 array with 2×3 chunks has only two valid columns in the final chunk.",
+    "context_b": "A grade-school volume array of shape 7 uses chunks of 4. Final chunk contributes three logical values."
+  },
+  "npy-numeric-byte-order-transfer": {
+    "context_a": "A teaching NPY little-endian u2 fixture stores 02 01 for 258. Verify the conversion.",
+    "context_b": "A toy lab instrument array uses big-endian u2 00 80 for 128. Retain its numeric value on a different destination system."
+  },
+  "parquet-statistics-bound-assurance": {
+    "context_a": "A synthetic row group has two explicit exact numeric extrema but no null_count. Report extrema with unknown null count.",
+    "context_b": "A test string group stores an upper bound “z” flagged nonexact. Avoid presenting z as an observed value."
+  },
+  "hdf5-virtual-view-gap-semantics": {
+    "context_a": "A fixture has two contiguous sources then one missing and another present. Distinguish truncated and full views.",
+    "context_b": "A synthetic mosaic uses a two-position interior unavailable mapping with fill 0 in the LAST_AVAILABLE view. Record the gap."
+  },
+  "fits-hdu-block-boundary": {
+    "context_a": "A toy header ends on card 37. It occupies two blocks before data begins.",
+    "context_b": "A sample HDU has zero data bytes. Its next header begins after its own padded header only."
+  },
+  "fits-extension-version-disambiguation": {
+    "context_a": "A fixture requests GRID version 1 and selects the single matching extension whose version is omitted.",
+    "context_b": "A teaching file has named extension META at noncontiguous versions 2 and 7. Select 7 exactly rather than using ordinal."
+  },
+  "sqlite-outer-join-predicate-placement": {
+    "context_a": "A teaching inventory joins all specimens to optional annual measurements selected by the right-side year predicate.",
+    "context_b": "A synthetic event roster retains all sessions even if no completed report matches the right-side status."
+  },
+  "sqlite-window-peer-frame": {
+    "context_a": "A synthetic sequence of two same-day measurements needs identical daily accumulated totals. Preserve RANGE.",
+    "context_b": "A toy inventory ledger with two transactions on one date calls for row order by unique transaction number. Use explicit ROWS."
+  },
+  "sqlite-check-null-admissibility": {
+    "context_a": "A toy measurement table declares CHECK(value <= 10) but policy allows missing values. Mark the null permitted by CHECK.",
+    "context_b": "A fabricated inventory count must be present and nonnegative. Require both CHECK and NOT NULL in the reviewed declaration."
+  },
+  "sqlite-generated-column-inventory": {
+    "context_a": "A synthetic schema receipt excludes a stored generated subtotal with hidden=3 from table_info. Retain it in the inventory.",
+    "context_b": "A fictional virtual-table metadata receipt adds one hidden field with hidden=1. Classify it separately rather than claiming a schema change."
+  },
+  "sqlite-partial-index-membership": {
+    "context_a": "A sample stock index uses WHERE quantity>0. Zero and NULL rows stay outside the membership table.",
+    "context_b": "A fictional paper catalog indexes WHERE edition IS NOT NULL. Only rows with supplied edition are represented."
+  },
+  "sqlite-primary-key-rowid-alias": {
+    "context_a": "A fictional table with BIGINT PRIMARY KEY has a key separate from rowid. Retain that distinction.",
+    "context_b": "A tiny fixture declares seq INTEGER PRIMARY KEY in an ordinary rowid table. The declared key is the rowid alias."
+  },
+  "transit-service-day-after-midnight": {
+    "context_a": "A fictional rail timetable corrects the service date for 25:15 while preserving the following civil day. Withhold the service-date claim if the calendar row is absent.",
+    "context_b": "An independent ferry timetable has service day October 4 and 24:20 on a date without a clock change. The civil time is October 5 00:20. Changing the service date to October 5 is a discrepancy, and unknown agency timezone holds conversion."
+  },
+  "transit-stop-time-agency-zone": {
+    "context_a": "A synthetic cross-zone rail table corrects 15:00 stop-local to 14:00 agency time. Unknown agency zone holds.",
+    "context_b": "An unrelated ferry example uses agency offset UTC−4 and local offset UTC−5. Source local 08:30 corresponds to agency 09:30. Hold if offsets are not tied to the service date."
+  },
+  "transit-frequency-schedule-assurance": {
+    "context_a": "A fictional bus data exhibit labels its 10-minute window as frequency-based and removes unsupported exact times. An unknown version-dependent row type holds.",
+    "context_b": "An independent shuttle archive gives 12:00–12:46 at 900-second intervals with exact_times=1. Its encoded schedule includes 12:00, 12:15, 12:30, 12:45. With 0 the exact-time claim is unsupported. Missing type evidence holds."
+  },
+  "transit-frequency-template-relative-times": {
+    "context_a": "A synthetic bus archive displays the pattern as +12 minutes after the nominal start. Missing initial departure holds the offset.",
+    "context_b": "An independent campus shuttle template starts 03:05 and reaches the terminal 03:32. A nominal start at 10:10 implies illustrative arrival 10:37. An output that copies 03:32 is discrepant, and unknown first stop departure holds."
+  },
+  "transit-loop-stop-occurrence": {
+    "context_a": "A fictional loop archive corrects its occurrence count from two to three and preserves two distinct stops. Missing sequence holds.",
+    "context_b": "An independent tram template has C at sequence 1, D at 8, E at 9, C at 20. It contains four occurrences and three distinct stops. Dropping final C is a discrepancy. Missing trip identity holds."
+  },
+  "transit-stop-headsign-local-override": {
+    "context_a": "A fictional bus schedule corrects the final label to Harbor. Missing trip default holds the unoverridden row.",
+    "context_b": "An unrelated loop timetable defaults to Park with overrides Market, empty, Library. Correct preview is Market, Park, Library. Retaining Market for the middle row is a discrepancy. Hold on a missing trip-default association."
+  },
+  "transit-location-hierarchy-role": {
+    "context_a": "A fictional station model corrects boarding area B’s parent to P. An unresolved platform identity holds.",
+    "context_b": "An independent ferry terminal file lists entrance E type 2 with parent P type 0 although documented station S is type 1. Correct parent to S. Hold if its station association is absent."
+  },
+  "transit-boarding-alighting-endpoint-eligibility": {
+    "context_a": "A fictional tram stop has no pickup but ordinary dropoff. A general stop marker remains valid while boarding eligibility is corrected. Unknown code holds.",
+    "context_b": "An independent shuttle table has ordinary pickup at X and drop_off_type=1 at Y. The example X→Y fails the ordinary alighting criterion despite Y’s scheduled row. Drop_off_type=0 yields a supported endpoint under the same table. Unknown occurrence holds."
+  },
+  "transit-flex-window-versus-fixed-time": {
+    "context_a": "A synthetic community transit data set corrects its fixed 10:00 claim to the stated window and removes the incompatible field. Missing window end holds.",
+    "context_b": "An independent teaching feed has zone availability 14:00–16:00. A fixed departure 14:30 is incompatible with that representation. A window-only record matches the stated design, and an unknown service type holds."
+  },
+  "transit-continuous-segment-override": {
+    "context_a": "A fictional schedule documentation panel represents A→B as continuous pickup and B→C as default no. Missing shape information holds.",
+    "context_b": "An unrelated toy route defaults to continuous pickup with a no-continuous-pickup override at Q on P→Q→R. The override governs Q→R, not P→Q. An unknown code holds."
+  },
+  "transit-transfer-specificity-precedence": {
+    "context_a": "A fictional train metadata extract corrects the pair’s selected constraint from 120 to 300 seconds. A missing trip-route association holds rule selection.",
+    "context_b": "An independent bus test contains a station rule of 180 seconds and an applicable route-pair rule of 240 seconds, with no more specific trip rule. Select 240 seconds. Two conflicting rules at the same highest rank hold."
+  },
+  "transit-link-versus-block-continuation": {
+    "context_a": "A fictional rail archive corrects its in-seat label for a type-5 link. Missing rule-pair binding holds.",
+    "context_b": "An independent ferry teaching dataset documents sequential trips K and L with a valid type-4 link and supplied same-vehicle relation. The continuation label is supported. A type-5 rule would contradict the label. Unknown link scope holds."
+  },
+  "transit-block-service-day-instances": {
+    "context_a": "A synthetic bus archive corrects Sunday block Q to T1/T3. Missing service-date information holds.",
+    "context_b": "An independent rail data set groups A daily, B Saturday-only, and C Monday-only under block R. The Saturday instance includes A and B only. A ledger containing C is discrepant and an absent Saturday calendar holds."
+  },
+  "transit-schedule-timepoint-precision": {
+    "context_a": "A fictional timetable correctly displays the intermediate 08:07 as approximate. Missing flag semantics holds that precision claim.",
+    "context_b": "An independent transit textbook example has exact 10:10 and approximate 10:18 rows. A preview asserting both exact is discrepant. Correct the latter, and hold if interpolation provenance cannot be tied to the row."
+  },
+  "transit-fare-model-isolation": {
+    "context_a": "A fictional data exhibit keeps legacy rule L outside its V2-preview relationship graph. Missing version provenance holds.",
+    "context_b": "An independent teaching package contains legacy A and current X/Y, with a documented V2 selection. Cross-linking A to Y is discrepant. A V2-only rule inventory matches. Unknown model classification holds."
+  },
+  "transit-fare-leg-join-chain": {
+    "context_a": "A fictional archived data sample has two successive matching boundaries. Correct group to [A,B,C]. Unknown intermediate boundary evidence holds.",
+    "context_b": "An independent curriculum row lists K,L,M,N, with match, nonmatch, match at consecutive boundaries. Groups are [K,L] and [M,N]. Combining all four is discrepant. Unknown matching evidence holds."
+  },
+  "transit-trip-template-versus-instance": {
+    "context_a": "A synthetic bus schema test holds the date-only update and matches the supplied 09:20 instance after correction. Missing template identity holds.",
+    "context_b": "An independent offline fixture provides instances F at 12:10 and 12:30. A complete descriptor selecting the latter is unique. Missing its start_time holds rather than duplicating the update."
+  },
+  "transit-update-gap-versus-skipped-stop": {
+    "context_a": "A synthetic timetable exercise preserves C as nonskipped with inherited delay and labels E timing unavailable. Missing sequence association holds.",
+    "context_b": "An independent two-part static replay has K delay −30 s, L NO_DATA, M no update, N new delay +10 s. K and N have supported predictions. L/M do not. Extending −30 through M is discrepant. Unknown status holds."
+  },
+  "transit-absolute-update-time-precedence": {
+    "context_a": "A synthetic parser exercise selects 1060 and retains the mismatch. Missing scheduled-event association holds the consistency comparison.",
+    "context_b": "An independent offline example gives schedule 2000, relative delay −20 and absolute prediction 1970. The preview should use 1970 while flagging the discrepancy. Relative delay −30 is consistent. Unknown absolute-time scale holds."
+  },
+  "transit-update-snapshot-replacement": {
+    "context_a": "A fictional offline archive removes A’s stale update and keeps its static status independent. Missing mode holds.",
+    "context_b": "An unrelated mock alert table has full snapshot 1 containing alerts X and Y, and full snapshot 2 containing Y only. X is no longer in the current update set. Retaining X is discrepant. Uncertain mode holds replacement."
+  },
+  "transit-duplicated-trip-source-preservation": {
+    "context_a": "A toy fixed-schedule archive retains both A and A2. Unknown duplication relationship holds.",
+    "context_b": "An independent synthetic template Q at 15:00 has a qualified duplicate Q2 at 15:10. A report that rewrites Q’s start to 15:10 loses a distinct entry. Keep both. Missing Q2 identity holds."
+  },
+  "transit-gbfs-eligible-rental-stock": {
+    "context_a": "A fictitious aggregate exhibit displays 7 functional and 3 rental-eligible. A missing flag holds the complete rental-eligible total.",
+    "context_b": "An independent teaching example has two closed station rows with counts 2 and 5 and one open row with count 1. Functional total 8 and rental-eligible total 1 are supported. Including closed stock in the latter is discrepant. Missing inclusion scope holds."
+  },
+  "transit-gbfs-dock-compatibility-sharing": {
+    "context_a": "A fabricated station table retains total 8 and separate eligible capacities 5 and 8. Missing group scope holds.",
+    "context_b": "An independent toy station has 2 docks compatible with A/B/C and 4 docks only with C. Total capacity is 6, projected eligible capacities are A=2, B=2, C=6. Adding those projections gives an unsupported 10. Unknown compatibility mapping holds."
+  },
+  "transit-gbfs-virtual-capacity-not-physical-docks": {
+    "context_a": "A fictional shared mobility exhibit separates 12 physical docks from 20 virtual parking places. Missing station designation holds its contribution.",
+    "context_b": "An independent aggregate records two physical stations with 7 and 9 docks, plus one virtual station with 10 places. Installed docks total 16. Reporting 26 physical docks is discrepant. An unclassified station holds completeness."
+  },
+  "transit-gbfs-seasonal-status-representation": {
+    "context_a": "A fictional seasonal snapshot corrects its status from discontinued to temporarily closed. Unclear lifecycle statement holds.",
+    "context_b": "An independent museum exhibit contains a closure from month 1 to month 2 with fabricated closed flags and subsequent stated reopening. The temporary classification matches. Permanent is discrepant. Missing closure-end evidence holds the claimed period."
+  },
+  "transit-ntd-boardings-versus-linked-journeys": {
+    "context_a": "A fictional aggregate report corrects 100 linked journeys and 120 boardings. Unknown multiplicity holds the UPT reconstruction.",
+    "context_b": "An independent fabricated dataset has 10 one-leg, 4 two-leg and 2 three-leg journeys. Linked total is 16 and UPT is 24. Reporting 16 as UPT is discrepant. Overlapping groups hold."
+  },
+  "transit-ntd-service-actual-vs-scheduled": {
+    "context_a": "A fictitious transit yearbook corrects actual revenue miles to 950 while retaining planned 1000. Missing additional-service coverage holds.",
+    "context_b": "An independent exercise has planned 200, missed 10 and qualifying additional service 25. The actual value is 215, and copying 200 is discrepant. Unknown basis holds."
+  },
+  "transit-ntd-revenue-mileage-scope": {
+    "context_a": "A fabricated monthly table corrects total actual mileage to 150 and VRM to 120. Missing deadhead coverage holds the actual total.",
+    "context_b": "An unrelated exercise has 40 revenue miles, 12 deadhead and 4 excluded training miles. Actual vehicle miles 52 and VRM 40 match. Reporting 56 actual is discrepant, and unknown category definitions hold."
+  },
+  "transit-ntd-train-miles-versus-car-miles": {
+    "context_a": "A synthetic rail yearbook corrects its passenger-car miles to 50 and train miles to 15. Missing consist-size association holds.",
+    "context_b": "An independent exercise supplies 6 train miles with three passenger cars and 4 train miles with one passenger car. Train total 10 and car total 22 match. Reporting 10 car-miles is discrepant. Unknown car count for a group holds."
+  },
+  "transit-ntd-directional-network-mileage": {
+    "context_a": "A synthetic map report corrects shared corridor mileage from 12 to 6. Missing segment overlap evidence holds.",
+    "context_b": "An independent abstract corridor has 4 miles with bidirectional service and a disjoint 2-mile one-way branch. Directional route mileage is 10. Adding a repeated route on the 4-mile segment cannot add physical directional extent. Unknown overlap holds."
+  },
+  "transit-ntd-maximum-service-exclusion": {
+    "context_a": "A synthetic annual table corrects VOMS to 32. Missing classification of the 41 count holds.",
+    "context_b": "An independent mock table shows regular 14 and 17, and a one-time 22. Eligible maximum is 17. Treating 22 as regular is discrepant, and missing annual coverage holds."
+  },
+  "transit-ntd-available-fleet-vs-operated": {
+    "context_a": "A fabricated fleet ledger corrects VAMS to 27 and leaves the 30 category total separately labeled. Missing category status holds.",
+    "context_b": "An independent toy fleet has operating 8, spare 2, maintenance 1, awaiting sale 1 and contingency 2. VAMS is 11 rather than 14. Unknown disjointness holds."
+  },
+  "transit-ghg-scope2-parallel-methods": {
+    "context_a": "A fictional energy publication corrects its combined 60 to separate 40 and 20 kg CO₂e. An unqualified factor holds its corresponding estimate.",
+    "context_b": "An independent data exercise uses 200 kWh with qualified factors 0.3 and 0.1. Method totals are 60 and 20 kg CO₂e. Combined 80 is unsupported. Unknown factor provenance holds its result."
+  }
+}

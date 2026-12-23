@@ -115,3 +115,32 @@ class ArchiveTests(unittest.TestCase):
         self.rehash()
         with self.assertRaisesRegex(ValueError, "Links"):
             verify(self.root)
+
+
+    def test_large_offline_catalog_requires_consistent_portable_parts(self):
+        from scripts.catalog_parts import encode, export_plan
+        folder = self.root / "exports/v1"
+        (folder / "parts").mkdir(parents=True)
+        rows = [{"kind": "workflow", "id": "fixture"}]
+        snapshot = "e" * 64
+        data = dict(schema_version=1, snapshot=snapshot, records=rows)
+        (self.root / "library.json").write_bytes(encode(data).ljust(524289))
+        index = folder / "index.json"
+        index.write_bytes(encode(data))
+        for name, raw in export_plan(snapshot, rows):
+            (folder / name).write_bytes(raw)
+        self.rehash()
+        verify(self.root)
+        index.write_bytes(encode(dict(data, snapshot="f" * 64)))
+        self.rehash()
+        with self.assertRaisesRegex(ValueError, "snapshots differ"):
+            verify(self.root)
+        index.write_bytes(encode(dict(data, records=[])))
+        self.rehash()
+        with self.assertRaisesRegex(ValueError, "record order"):
+            verify(self.root)
+        index.write_bytes(encode(data))
+        (folder / "parts.json").write_bytes(b"{}")
+        self.rehash()
+        with self.assertRaisesRegex(ValueError, "Export part mismatch"):
+            verify(self.root)

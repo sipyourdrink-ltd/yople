@@ -1,0 +1,294 @@
+{
+  "export-row-multiplicity": {
+    "check": "Missing from export Two is one A=4. The reordered three-row control matches. If one count has no declared type, hold before normalizing.",
+    "gap": "Set equality erases multiplicity and conflates one appearance with two legitimate appearances."
+  },
+  "export-selection-boundary": {
+    "check": "The start and end differ, so the selections are incompatible even at 40 rows each. Re-export [0,10) for the control. Missing cutoff is a hold.",
+    "gap": "Equal counts or equal duration cannot prove the selections cover identical source data."
+  },
+  "distribution-test-binding": {
+    "check": "The tar is unsupported even though its name and build revision agree. Test its b…b bytes independently for a control with both artifacts supported. Hold when a required digest is missing.",
+    "gap": "A passing source run or same-name test can leave an exact submitted archive entirely untested."
+  },
+  "package-install-origin-isolation": {
+    "check": "Only the source archive has the recorded install-origin evidence. Isolate and rerun the binary test. Hold if an origin cannot be established.",
+    "gap": "A successful test run can exercise an editable checkout instead of the distributable artifact."
+  },
+  "offline-run-input-closure": {
+    "check": "C is an undeclared read. The replay evidence fails dependency closure. A fresh run reading only the two exact required files matches. An incomplete read trace means hold.",
+    "gap": "A matching plot can be produced using an unrecorded local dependency."
+  },
+  "analysis-member-tolerance": {
+    "check": "A is within tolerance, C identical and B missing, so the output fails. A replay including B=21 matches. A missing tolerance is a hold.",
+    "gap": "Applying tolerance to shared keys alone can hide a failed or missing output member."
+  },
+  "image-acquisition-precision": {
+    "check": "The hour claim is unsupported. The day interval is the control and is fully supported. Hold when the capture interval or its time basis is unknown.",
+    "gap": "A precise digitization time cannot narrow an imprecise acquisition date."
+  },
+  "mosaic-acquisition-window": {
+    "check": "A and B qualify. C is too old and D obstructed. A fully qualified replacement for C and D is the control, and a missing quality flag requires hold.",
+    "gap": "A visually seamless mosaic can combine dates and conditions that fail the requested acquisition window."
+  },
+  "qualified-zero-observation": {
+    "check": "A is a qualified zero, C is positive, B unsupported. The control qualifies B with a clear 10-minute observation. Missing readiness information requires hold.",
+    "gap": "An explicit zero reading from a failed or unqualified instrument cannot count as a valid negative observation."
+  },
+  "snapshot-resource-closure": {
+    "check": "font.woff is a missing transitive dependency. Adding the intended font to the manifest and verifying its bytes gives the control. An incomplete dependency map means hold.",
+    "gap": "A manifest can validate all present bytes while omitting a necessary linked asset."
+  },
+  "source-correction-descendants": {
+    "check": "A and B require review. C and D are outside the recorded pollen correction chain. The revised control has A and B attached to the new revision, leaving no old-version reachability. Hold on incomplete dependency evidence.",
+    "gap": "Independent-source counting alone cannot identify which derived artifacts depend on the exact field that changed."
+  },
+  "geometry-geojson-envelope-completeness": {
+    "check": "The east edge must be 4. The correct tight bbox is [1,1,4,5]. The claimed east edge excludes one point. Hold if the nonwrapping premise is missing.",
+    "gap": "An unchecked bounding box may omit valid data in downstream filtering."
+  },
+  "geometry-geojson-ring-winding": {
+    "check": "Both are counterclockwise. Reverse ring 1, the hole. A reversed hole with the unchanged shell matches the export convention. Missing topology evidence requires hold.",
+    "gap": "An export can require canonical orientation even when the geometry is accepted by a compatibility reader."
+  },
+  "geometry-coordinate-uncertainty-declaration": {
+    "check": "No. The supported bound is 0.04 units. The six printed decimals do not justify a tighter bound. A claim of at most 0.04 matches this fixture.",
+    "gap": "Decimal places alone establish no measurement uncertainty."
+  },
+  "geometry-geotiff-point-area-domain": {
+    "check": "The point sample domain is [0,0,4,2]. The [0,0,5,3] form belongs to an area raster. Hold without a pixel-type designation.",
+    "gap": "Point ordering and area support cannot be interchanged because they happen to render into identical image dimensions."
+  },
+  "geometry-raster-affine-cell-area": {
+    "check": "The determinant is 4*3-2*1=10, so the cell area is 10 m². Correct 12 to 10. A singular transform or unknown metric plane blocks the computation.",
+    "gap": "Cell area derived from diagonal spacing alone can be wrong on an oblique grid."
+  },
+  "geometry-geotiff-affine-tag-conflict": {
+    "check": "The two transform encodings conflict. Preserve the general matrix for the sheared-grid encoding and remove the scale tag. Without a full inventory, hold.",
+    "gap": "Valid-looking individual tags do not establish a compatible representation when they coexist."
+  },
+  "geometry-affine-heldout-residual": {
+    "check": "Squared residuals are 0 and 25. Mean 12.5 m² exceeds 9 m². Review. Using predictions (1,1),(5,1) gives 0 m². Unknown independence blocks either conclusion.",
+    "gap": "A model that fits its construction controls may still fail its independent error criterion."
+  },
+  "geometry-cf-packed-validity": {
+    "check": "Valid values decode to 4 and 8. Both 999 and 40 are invalid in raw units and yield missing, so [4,null,8,null]. Hold if the raw range is unknown.",
+    "gap": "Applying the transform before validity checks can manufacture plausible-looking values out of invalid entries."
+  },
+  "geometry-cf-actual-range": {
+    "check": "The actual range is exactly [3,12]. Match the corrected extrema. Hold if only a partial decoded sample is available.",
+    "gap": "An advertised actual range can remain inaccurate after processing even if broad valid bounds are plausible."
+  },
+  "geometry-cf-flag-mask-meaning": {
+    "check": "9 & 1=1 and 9 & 8=8. 9 & 6=0. The meanings are saturated and corrected. Hold with incomplete definitions.",
+    "gap": "Treating a bit field as an exclusive class erases simultaneous quality conditions."
+  },
+  "geometry-cf-cell-method-order": {
+    "check": "The time-slice maxima are 8 and 6. Their mean is 7. The opposite order produces 4, which cannot stand in for the declared statistic. Hold without the method order.",
+    "gap": "Two individually valid operations can produce different values when their order changes."
+  },
+  "geometry-cf-gathered-grid-index": {
+    "check": "Indices 0,2,4 occupy (0,0),(0,2),(1,1). Grid is [[5,null,8],[null,3,null]]. Missing dimension order blocks scattering.",
+    "gap": "Reading gathered indexes under the wrong dimension ordering shifts the represented field."
+  },
+  "geometry-cf-temperature-difference": {
+    "check": "A 2.5 degC difference equals 2.5 K because the absolute offset cancels. The on-scale conversion would be 275.65 K only if the metadata described an absolute temperature. Unknown kind holds.",
+    "gap": "A unit conversion that ignores the variable's quantity kind can invent a very large anomaly."
+  },
+  "geometry-ugrid-connectivity-index": {
+    "check": "The zero-based indices are [1,3,4]. The padding is removed and never interpreted as a node. Unknown start_index in this explicit fixture prevents normalization.",
+    "gap": "A mistaken base index can produce valid-looking geometry with different connectivity."
+  },
+  "geometry-ugrid-value-domain": {
+    "check": "Face values must use F in this mesh. The fact both N and F have length four supplies no evidence for interchangeability. Hold if the location attribute is unavailable.",
+    "gap": "Equal numbers of mesh nodes and faces cannot establish a semantic correspondence."
+  },
+  "geometry-tile-matrix-limit-membership": {
+    "check": "Only [2,1] and [5,3] meet the inclusive limits. Hold if the limits are missing.",
+    "gap": "A tile index valid within a matrix may still lie outside the declared dataset subset."
+  },
+  "geometry-tile-nominal-resolution": {
+    "check": "25000*0.00028/1=7 units. A definition of 7 agrees with the standard convention. The 6.6 value does not.",
+    "gap": "Display-specific pixel dimensions should not silently change a standard tile matrix definition."
+  },
+  "geometry-cf-bounds-dimension-order": {
+    "check": "The CF-oriented layout in the exercise is [r,c,v]. Repair storage and metadata consistently. Without a verified vertex dimension, hold.",
+    "gap": "Incorrect dimension layout can attach vertices to the wrong cells even if the array contains the expected number of entries."
+  },
+  "geometry-cf-interpolation-discontinuity": {
+    "check": "The fourth-index tie point is 12 exactly. Hold if the continuity mapping is unavailable.",
+    "gap": "A smooth-looking coordinate reconstruction can erase a legitimate gap or jump."
+  },
+  "aggregate-reference-mix": {
+    "check": "The reference-weighted rates are (90+30)/2=60% and (100+40)/2=70%. The change is +10 percentage points. The crude mix-dependent change from 84% to 46% is -38 points.",
+    "gap": "The standardized improvement is descriptive for the specified reference mix. It has no causal interpretation."
+  },
+  "aggregate-batch-mean": {
+    "check": "The combined total is 2*4 + 6*12 = 80 over eight pieces, for mean 10 units. A missing group size or unclear overlap prevents the calculation.",
+    "gap": "The combined mean says nothing about the within-batch spread or each piece."
+  },
+  "aggregate-overall-variance": {
+    "check": "Grand mean 4. Within squared deviations 16, between 24. Total 40 divided by 5 gives sample variance 8. Stop if the sample/population variance convention is not documented.",
+    "gap": "Separated group centers contribute to the overall spread even when group variances coincide."
+  },
+  "aggregate-exposure-rate": {
+    "check": "There are four interruptions across 200 operating hours, which is 2 per 100. The rate for these observed runs does not predict future interruption frequency without further evidence.",
+    "gap": "Calendar duration and running-unit exposure can differ when benches start or stop at different times."
+  },
+  "aggregate-chained-percent": {
+    "check": "The index goes 100 to 125 to 100, so the net percent change is zero. Hold if the movements are not confirmed to refer to the same series.",
+    "gap": "Signed percentage movements can cancel differently when their reference values differ."
+  },
+  "aggregate-annual-window": {
+    "check": "Year means are 100 and 110, so annual-average growth is 10%. December growth is 120%. Stop if any required month or common basis is unconfirmed.",
+    "gap": "A single end-of-year step can have much less effect on a year-wide average than on its December endpoint."
+  },
+  "aggregate-score-direction": {
+    "check": "Both changes are improvements under the declared convention: +20 and +20. Their average is +20. Unknown direction or an incompatible baseline requires a hold.",
+    "gap": "The composite is a constructed summary under the supplied rule. Improvement in it does not establish other outcomes."
+  },
+  "aggregate-converted-precision": {
+    "check": "850*0.001 = 0.850 m. Show three decimal places, including the final zero. Four decimal places suggest an unsupported finer display increment. Uncertain increment means hold.",
+    "gap": "The reported decimal precision describes the recording rule, and does not certify the instrument accuracy."
+  },
+  "aggregate-withheld-cells": {
+    "check": "The three numeric cells give a subtotal of 7. One cell of each nonnumeric type remains. The complete total is unsupported. Hold if the legend is absent.",
+    "gap": "Identical display glyphs may carry different underlying measurement or publication semantics."
+  },
+  "aggregate-frame-gaps": {
+    "check": "Only A,B,D are covered, so eligible count is 3. C is omitted, E is extra and the second A is one surplus row. A missing alias mapping stops the review.",
+    "gap": "A frame can have as many rows as the target or more and still leave eligible units unrepresented."
+  },
+  "aggregate-collection-response": {
+    "check": "The numerator is 8 and the denominator is 10 after excluding the three confirmed out-of-scope units. Response is 80%. Unknown pending or partial treatment requires review to stop.",
+    "gap": "A response percentage describes data return under a convention, not measurement quality or representativeness."
+  },
+  "aggregate-finite-population": {
+    "check": "Sampling fraction is 4/8 = 0.5. Estimated variance is (1-0.5)*16/4 = 2. Stop if the design is not confirmed.",
+    "gap": "The correction concerns sampling variability under the given design. It does not resolve measurement or frame error."
+  },
+  "aggregate-combined-median": {
+    "check": "The ordered joint set has eight entries. Positions four and five are 8 and 9, giving combined median 8.5. Hold when only group summaries are available for this calculation.",
+    "gap": "Group medians do not preserve the ranks needed for a joint median."
+  },
+  "aggregate-scaled-variance": {
+    "check": "Subtracting transformed mean cancels 10 and doubles each deviation. Squaring multiplies by 4, so variance becomes 36. If the affine transform is uncertain, stop.",
+    "gap": "An affine unit transformation changes the numerical variance but does not establish a change in physical variability."
+  },
+  "aggregate-design-total": {
+    "check": "Contributions are 3/0.25=12 and 4/0.5=8. Estimate 20. A missing or zero inclusion probability prevents using the specified estimator.",
+    "gap": "A probability-design estimate is not an exact count and does not by itself quantify sampling uncertainty."
+  },
+  "archive-replica-fixity": {
+    "check": "Only R3 matches. Agreement between R1 and R2 cannot override the independent approved record. The control has all three matching. Missing reference fixity or no matching replica requires hold.",
+    "gap": "Replica consensus alone can accept two copies of the same damaged content."
+  },
+  "archive-container-payload-parity": {
+    "check": "Payload matches, while container digest equality is false, so withdraw the identical-wrapper claim. The control narrows the declared comparison to payload equality and records that the outer digests differ. Missing a member inventory blocks the comparison.",
+    "gap": "Equal member digests can be consistent with different container bytes and metadata."
+  },
+  "archive-composite-capture-spread": {
+    "check": "Spread is 38 minutes and exceeds the limit. Capturing the chart at minute 20 in the control yields an eight-minute spread. An undocumented capture time requires hold.",
+    "gap": "Complete archived resource coverage alone cannot establish that components represent one contemporaneous state."
+  },
+  "normalized-instant-order": {
+    "check": "A is normalized to 1385 and B to 1430, so A precedes B. The corrected order matches. Hold if either offset is not known.",
+    "gap": "Sorting displayed local dates or times can reverse the represented UTC instant order."
+  },
+  "civil-time-fold-disambiguation": {
+    "check": "Possible normalized instants are -30 and +30. The signed offset selects +30. The export should be corrected. If the offset evidence is absent, hold.",
+    "gap": "The same displayed local clock value can refer to two distinct instants."
+  },
+  "timestamp-zone-offset-agreement": {
+    "check": "The timezone field is inconsistent because +180 is not admissible. Correcting the offset to +120 in the supplied control produces consistency. Unknown rule version requires hold.",
+    "gap": "An explicit offset and a zone name may conflict even when each is individually parseable."
+  },
+  "civil-date-bucket-ownership": {
+    "check": "P becomes local minute 1439 on day 0, Q minute 1440 on day 1. Correct Q. Missing offset evidence requires hold.",
+    "gap": "Grouping on the source UTC date can misassign observations to the declared local-day reporting period."
+  },
+  "table-dialect-per-resource": {
+    "check": "The records have two fields each: [\"pine\",\"18,4\"] and [\"sand\",\"3\"]. A parser configuration shared across different resources would require review. Missing a delimiter requires hold.",
+    "gap": "Assuming a global delimiter can break fields whose punctuation is data."
+  },
+  "table-quoted-multiline-value": {
+    "check": "The note contains a literal CRLF and quotation marks around zero. The decoded row is [\"K\",\"dry\\r\\nreads \\\"zero\\\"\"] where the escaped representation denotes those characters.",
+    "gap": "A parser that normalizes line endings inside values can silently modify the data itself."
+  },
+  "table-source-row-mapping": {
+    "check": "The retained rows occur at source records 3 and 5. Model row numbers remain 1 and 2. Hold if the complete logical sequence is unavailable.",
+    "gap": "Filtered row numbers can lead a reviewer to the wrong source record."
+  },
+  "table-header-flag-precedence": {
+    "check": "The explicit count is 2, so only [S4,Clay] is a data record. The two flags do not justify discarding the explicit count. Hold if metadata availability is uncertain.",
+    "gap": "A boolean header flag can conflict with a more specific count declaration."
+  },
+  "table-trim-precedence": {
+    "check": "End-only trimming produces \"  A\" and \"B\". The leading spaces in the first string are retained. Hold without the explicit mode.",
+    "gap": "Trimming both ends may change the meaning of deliberately padded strings."
+  },
+  "table-default-null-order": {
+    "check": "The values are [8,null,0,8]. Only normalized empty strings use the default. NA remains null. Hold without the null-token list.",
+    "gap": "Applying a default to every missing indicator can create unwarranted measurements."
+  },
+  "table-required-null": {
+    "check": "Row 2 violates the required constraint because its semantic value is null. An example containing A, C, B has no violation. Missing requiredness metadata prevents judgment.",
+    "gap": "A nonempty lexical marker can still be a missing required value."
+  },
+  "table-list-empty-null": {
+    "check": "The correct values are [[],null,[7,9]]. Hold if the separator or null list is unknown.",
+    "gap": "An empty collection and an unknown collection support different interpretations."
+  },
+  "table-inherited-null-policy": {
+    "check": "The schema list ['S'] is the effective value. Hold without the complete chain since unseen local metadata could override it.",
+    "gap": "Combining overridden meanings can silently reinterpret valid strings as missing."
+  },
+  "table-virtual-column-position": {
+    "check": "Mass is incorrectly positioned after a virtual column. Schema order identifier, mass, label removes the violation. Unknown flags require hold.",
+    "gap": "Virtual columns are not original source fields and need their declared ordering."
+  },
+  "table-typed-composite-primary-key": {
+    "check": "Rows 1 and 2 share semantic key (A,1), even though their payload differs. A corrected authorized example changes row 2's integer component to '2'.",
+    "gap": "Different lexical representations can denote equal keys after declared typing."
+  },
+  "table-composite-foreign-key": {
+    "check": "(A,x) has one match, (A,y) zero, and (C,z) two. Rows 2 and 3 fail. A corrected example adds (A,y) and has only one (C,z).",
+    "gap": "Individual component membership cannot prove a composite foreign-key reference."
+  },
+  "table-boolean-format": {
+    "check": "The values should be [true,false,'pending'] with validation error at row 3. A matching report still documents the row error.",
+    "gap": "Coercing all nonempty strings to true destroys the declared false and invalid lexical meanings."
+  },
+  "table-numeric-dialect": {
+    "check": "The exact decoded decimal values are 2350.75 and -0.50. Hold without the punctuation convention.",
+    "gap": "Swapping decimal and grouping punctuation can change magnitude by orders of ten."
+  },
+  "table-decimal-value-facets": {
+    "check": "Only row 3 fails because 0.80 equals the excluded upper bound. A control with 0.799 meets the stated constraint.",
+    "gap": "A closed-end interpretation can accept values excluded by an explicit facet."
+  },
+  "table-date-format": {
+    "check": "Day 04 and month 07 give 2032-07-04. Without the format evidence, this ambiguous source string requires hold.",
+    "gap": "Month-first and day-first conventions can both produce valid but different calendar dates."
+  },
+  "table-date-facet-lexical": {
+    "check": "Only row 1, 9 August, is before 10 August. Row 2 is after the minimum. Missing minimum or date format blocks the comparison.",
+    "gap": "A custom cell format does not change how schema facet values are interpreted."
+  },
+  "table-schema-positional-compatibility": {
+    "check": "Positions 2 and 3 disagree. Matching name order in the second schema clears this test. Hold if either projection is incomplete.",
+    "gap": "Equal column-name sets do not establish compatible positional schema correspondence."
+  },
+  "table-column-canonical-reference": {
+    "check": "net_mass is position 1. The shared display title supplies no basis for choosing the second column. Hold without exact canonical names.",
+    "gap": "Human-readable labels can be ambiguous even when machine references are unique."
+  },
+  "table-unicode-codepoint-length": {
+    "check": "The first has two code points, the second three, so row 2 fails. A corrected control has the authorized precomposed version twice. Unknown length requires hold.",
+    "gap": "Visually equivalent strings can have different code-point lengths in the staged representation."
+  },
+  "table-list-member-length": {
+    "check": "AX and B meet the limit, as does CAT. LONG at (row 2,member 2) fails. The total serialized length of a list is not the facet.",
+    "gap": "Whole-cell validation can reject valid members and hide the particular invalid token."
+  }
+}
