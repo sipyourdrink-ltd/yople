@@ -71,8 +71,16 @@ class CalculationDownloads(unittest.TestCase):
                 self.assertTrue(kit.read("job-briefs/" + key + ".md"))
                 for member in kit.namelist():
                     self.assertFalse(member.startswith("/") or ".." in Path(member).parts)
-                for name in ("n8n.json", "zapier.json", "yople-" + key + ".recipe.json"):
+                recipe_name = f"yople-{key}.recipe.json"
+                for name in ("n8n.json", "zapier.json", recipe_name):
                     self.assertEqual(kit.read(name), (assets / key / name).read_bytes())
+                self.assertEqual(
+                    [member for member in kit.namelist() if member.endswith(".recipe.json")],
+                    [recipe_name],
+                )
+                recipe = json.loads(kit.read(recipe_name))
+                self.assertIs(recipe["private"], True)
+                self.assertEqual(recipe["name"], f"yople-{key}")
                 results = json.loads(kit.read("results.json"))
                 self.assertEqual([r["route"] for r in results], ["review", "hold", "hold"])
                 self.assertTrue(all(r["task"] == key and r["approved"] is False for r in results))
