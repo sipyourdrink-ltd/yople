@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "examples" / "evidence-review"
 CASES = {
     "consolidated-copy-review",
+    "interrupted-import-review",
     "patch-retention-review",
     "pinned-consumer-retirement",
     "receipt-claim-scope",
@@ -55,6 +56,16 @@ class EvidenceExercises(unittest.TestCase):
         self.assertEqual(set(stages["review"]["depends_on"]), {"recover", "trace"})
         reviewers = {stages[s]["role"] for s in ("recover", "trace", "review")}
         self.assertEqual(len(reviewers), 3)
+        self.assertEqual(report["publication"], "disabled")
+
+    def test_interrupted_import_requires_page_and_ownership_checks(self):
+        raw = (FOLDER / "interrupted-import-review.json").read_bytes()
+        report = convert(raw, "portable-json@1")
+        stages = {s["id"]: s for s in report["record"]["data"]["stages"]}
+        for step in ("replay", "ownership"):
+            self.assertEqual(stages[step]["depends_on"], ["scope"])
+        self.assertEqual(set(stages["review"]["depends_on"]), {"replay", "ownership"})
+        self.assertEqual(len({stage["role"] for stage in stages.values()}), 4)
         self.assertEqual(report["publication"], "disabled")
 
     def test_local_roles_gates_and_plan(self):

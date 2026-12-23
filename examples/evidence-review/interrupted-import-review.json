@@ -1,0 +1,126 @@
+{
+  "data": {
+    "brief": {
+      "blocked_if": "Hold the affected page if identity or ownership is unclear or a receipt changes. Keep the prior checkpoint until the current attempt verifies the whole batch.",
+      "deliverable": "A page ledger for the import owner showing accepted rows, repeats, conflicts, the current attempt and the next safe checkpoint.",
+      "inputs": "Fictional pages with source and local receipt IDs, the identity rule, saved rows, a checkpoint, an attempt history with ownership revisions, and the rule for completing a batch."
+    },
+    "case": "A depot saves slips North 7 and South 7 on page one. Each says one crate. Page two adds North 8 and changes North 7 to two crates. Attempt B takes over from A without changing the displayed time or checkpoint. A late result from A reports success. Which slips survive and whose result can move the checkpoint?",
+    "completion_nodes": [
+      "review"
+    ],
+    "delta": "Decide which pages survive an interrupted import and which attempt may advance the checkpoint when two attempts show the same time and position.",
+    "id": "interrupted-import-review",
+    "kind": "brief",
+    "locale": "en",
+    "mode": "reference-only",
+    "nearest_id": "duplicate-event-reconciliation",
+    "plan_hash": "a2a49fa57e13adeda80f3d26ecaabdc301f45dfe4fce61459e62d60e6bd7d39e",
+    "references": [
+      "https://github.com/sipyourdrink-ltd/yople/blob/main/data/workflows/duplicate-event-reconciliation.json"
+    ],
+    "scenarios": [
+      {
+        "department": "data",
+        "id": "evidence-interrupted-import-review",
+        "sop": "SOP-OPS-02",
+        "title": "Can a second reader safely finish a partially saved import?",
+        "workflow": "interrupted-import-review"
+      }
+    ],
+    "search_topics": [
+      "partial import",
+      "page replay",
+      "checkpoint",
+      "concurrent updates",
+      "source identity"
+    ],
+    "source": "https://github.com/sipyourdrink-ltd/yople/blob/main/examples/evidence-review/README.md",
+    "stages": [
+      {
+        "approval_gates": [
+          "personal-data",
+          "deletion",
+          "production-change",
+          "external-send"
+        ],
+        "depends_on": [],
+        "id": "scope",
+        "instruction": "Write down the last complete batch, the current attempt and its ownership revision. For this exercise each page saves as a unit and the checkpoint moves only after the final page. Identify a slip by issuing depot and local number. Keep the two depots separate even if their slips have identical contents.",
+        "role": "data-steward",
+        "timeout_seconds": 600
+      },
+      {
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "personal-data",
+          "credentials",
+          "external-send"
+        ],
+        "depends_on": [
+          "scope"
+        ],
+        "id": "replay",
+        "instruction": "Replay one page at a time on paper. Compare each slip with previously saved slips and earlier rows on its page. Count an exact repeat once. If an identity has two different contents, hold the entire page, including its new slips. Keep earlier committed pages. Ask the source owner for a corrected page.",
+        "role": "data-platform-engineer",
+        "timeout_seconds": 600
+      },
+      {
+        "approval_gates": [
+          "production-change",
+          "deletion",
+          "credentials",
+          "external-send"
+        ],
+        "depends_on": [
+          "scope"
+        ],
+        "id": "ownership",
+        "instruction": "Trace each handoff. At every proposed save, compare the expected attempt and revision with the current pair as part of the same decision. Reject stale results, including failures, without changing rows, checkpoint or current status. A matching clock time or starting position cannot prove ownership.",
+        "role": "runtime-reliability-engineer",
+        "timeout_seconds": 600
+      },
+      {
+        "approval_gates": [
+          "production-change",
+          "personal-data",
+          "deletion",
+          "external-send"
+        ],
+        "depends_on": [
+          "replay",
+          "ownership"
+        ],
+        "id": "review",
+        "instruction": "An independent reader checks the page ledger against the ownership history. Accept changes only from the current attempt. Rehearse a corrected replay from the prior checkpoint and repeat it to verify stable totals. Propose advancing only after all pages reconcile and the end is confirmed. Return the ledger and unresolved cases to the import owner. Leave live records untouched.",
+        "role": "qa-eval-engineer",
+        "timeout_seconds": 600
+      }
+    ],
+    "version": 1
+  },
+  "id": "interrupted-import-review",
+  "kind": "workflow",
+  "locale": "en",
+  "mode": "reference-only",
+  "provenance": {
+    "hash_basis": "raw-file",
+    "license": "Apache-2.0",
+    "notices": [
+      "https://yople.org/NOTICE",
+      "https://yople.org/ATTRIBUTION.md"
+    ],
+    "record_path": "workflows/interrupted-import-review.json",
+    "references": [
+      "https://github.com/sipyourdrink-ltd/yople/blob/main/data/workflows/duplicate-event-reconciliation.json"
+    ],
+    "source": "https://github.com/sipyourdrink-ltd/yople/blob/main/examples/evidence-review/README.md",
+    "source_revision": null,
+    "source_verified": null
+  },
+  "schema_version": 1,
+  "sha256": "56c5c557fe87a12c88060da5dfb57c750cdf0c13b5dad2f63edffa8e0f7c6194",
+  "snapshot": "ae2003c4de9260e47d38eb051b3bfa5f415adcdff8facb4ae7a5b7bda4afeb2f",
+  "url": "https://yople.org/workflows/interrupted-import-review"
+}

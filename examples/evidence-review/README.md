@@ -1,12 +1,13 @@
 # Review a decision with incomplete evidence
 
-Five original, fictional examples for a reviewer working offline. Choose a
+Use these fictional examples to practice reviewing evidence offline. Choose a
 case, write the smallest claim the evidence supports, then change one fact
 and review it again. Each record ends at a human decision.
 
 | Portable Record v1 | First observation | Change one fact |
 | --- | --- | --- |
 | [Consolidated copies](consolidated-copy-review.json) | The school still prints from card A. Removing B would affect a shared copy outside the decision. Keep both. | The queue now reads H4 and a test print succeeds. Submit A alone for owner review. Keep B. |
+| [Interrupted import](interrupted-import-review.json) | Page two conflicts with a saved slip. Keep the first page and the previous checkpoint. | The current reader replays the corrected batch. Three distinct slips survive. |
 | [Pinned consumer](pinned-consumer-retirement.json) | A clean install fails on a nested dependency. Keep the source available. | Move every consumer to the verified replacement. Test installation with an empty cache and prove rollback. Submit the resulting inventory for review. |
 | [Contribution after a squash](patch-retention-review.json) | A later branch contains an unmatched change. Preserve that head. | Locate the change at a fixed upstream revision, verify all heads in a fresh restore and record which hosting settings would be lost. |
 | [Scope of a receipt](receipt-claim-scope.json) | The reader observed inclusion of a record. Correctness is still unknown. | Supply an independent replay on the same revision with a known result. The replay supports that one result. It cannot establish every policy claim. |
@@ -98,6 +99,34 @@ Open files, retained snapshots and shared extents can delay or reduce
 the actual gain. Check available space separately after any approved
 action. Verify recovery separately by restoring the required copy.
 
+## Which slips survive an interrupted import?
+
+Use the [depot case](interrupted-import-review.json) with two sheets of
+paper. On one, list the slips saved so far. On the other, record who owns
+the import. Each handoff gives the new reader a fresh revision number.
+The checkpoint marks the last **complete batch**, even when individual
+pages from the next batch have already been saved.
+
+Start with an empty ledger and checkpoint C0. Each depot numbers its own
+slips. A page must pass every check before any of its rows can be added.
+
+| Observation | Ledger after review | Checkpoint |
+| --- | --- | --- |
+| A, revision 4, saves North 7 and South 7 for one crate each. | Two slips, two crates. The numbers are local to each depot. | C0 |
+| Page two lists North 8 for one crate, then North 7 for two. | Still two. Hold the whole page and ask North to resolve the conflict. | C0 |
+| B takes revision 5 at the same displayed time. A sends a late success. | Keep both slips. Ignore A's result. A late failure also leaves B's status alone. | C0 |
+| B replays page one. North corrects page two to North 8 and North 7 for one crate each. B confirms this is the last page. | Three slips, three crates. Only North 8 is new. | Propose C1 for review. |
+
+A second reader should obtain the same three slips after replaying both
+corrected pages again. If the handoff sheet lacks the current revision,
+keep C0 and ask the import owner to establish who can finish the batch.
+
+A gallery can use the same procedure for a paper loan register. Two
+lenders each send a box labelled 7. Keep both lender names with their
+box numbers. If a replacement registrar takes the ledger, a tally from
+the previous registrar cannot close it. Check the signed handoff and
+every sheet before the current registrar proposes a final count.
+
 ## Read one case
 
 From the checkout root, use the normal import command.
@@ -112,7 +141,7 @@ approval gates. Publication stays disabled. The importer reads one local
 file and produces a review report. There is no automatic change to a service,
 a repository or an invoice.
 
-The five JSON files here are standalone envelopes. Their URL fields describe
+The JSON files here are standalone envelopes. Their URL fields describe
 candidate IDs. They are outside the hosted catalog. The [raw records](workflows/)
 use compact sorted UTF-8 JSON with a final newline. Each `sha256` covers the
 raw file. The example snapshot hashes the compact, sorted JSON mapping from
