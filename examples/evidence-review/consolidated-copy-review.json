@@ -1,9 +1,9 @@
 {
   "data": {
     "brief": {
-      "blocked_if": "Keep the source if recovery fails, a required feature is missing, retention is unresolved, a reader still needs the old location or the effect on other copies is uncertain.",
+      "blocked_if": "Keep the source if recovery fails, a required feature is missing, retention is unresolved, a reader needs the old location, a scheduled dependency is untested or the effect on other copies is uncertain.",
       "deliverable": "A row per source with the surviving version, recovery test, remaining readers and copies affected, review status, reason and next owner.",
-      "inputs": "Fictional source IDs and versions, an exact consolidation map, an independent recovery copy, retention instructions, link and sync inventories, and any owner decision."
+      "inputs": "Fictional source IDs and versions, an exact consolidation map, independent recovery copies, retention instructions, link and sync inventories, schedules and run records, and any owner decision."
     },
     "case": "A school combines two lesson cards into handbook H4. An independent restore reproduces both cards and all required features. The print queue still reads card A. Card B has no readers, but retiring its local name would also remove the shared copy. The owner named only the local copy. What should the coordinator report for each card?",
     "completion_nodes": [
@@ -15,7 +15,7 @@
     "locale": "en",
     "mode": "reference-only",
     "nearest_id": "preservation-transfer-check",
-    "plan_hash": "db1be837ab5a6c24692d45d3d756be8b0548baa949205fc0de6a1a5740fa32d2",
+    "plan_hash": "69878848415c5a397cc1dd66b570d6d984c5c40966d3bfcde5ad7a57d0187cf7",
     "references": [
       "https://github.com/sipyourdrink-ltd/yople/blob/main/data/workflows/preservation-transfer-check.json"
     ],
@@ -77,7 +77,7 @@
           "map"
         ],
         "id": "trace",
-        "instruction": "Trace incoming links, shortcuts, scheduled readers and shared names. Distinguish historical citations from live dependencies. Ask the intended reader to try the replacement in isolation. Check where a removal would propagate, including synced folders and the recovery copy. Record the limits of discovery.",
+        "instruction": "Trace incoming links, shortcuts, shared names and scheduled readers. Separate historical citations from live dependencies. An idle job may still have an active schedule. Match each trigger to its job, owner, next run and inputs. Ask readers to try the replacement in isolation without the old location. For a scheduled backup, rehearse the saved rule and restore the required revision from the resulting recovery point, including any base and increments. A successful run can skip a missing input. Record gaps and check where removal would propagate, including synced folders and the recovery copy.",
         "role": "tech-automations",
         "timeout_seconds": 600
       },
@@ -120,7 +120,7 @@
     "source_verified": null
   },
   "schema_version": 1,
-  "sha256": "f63dda3d506b1b77a56c3aa3eccdaafdf321d34bcda233d91684a6d9d4bacf1b",
-  "snapshot": "22e6adb06655e3f2e689ac840d83baadff5571e03a15f2385f48da8d6e1e7fbf",
+  "sha256": "fb7a9a80dbb244e7694eaf181331a0632ab7ca8fb5faf63696a03d7b0c1c4600",
+  "snapshot": "b106ed17cfc467ba5832249f19bee1560ff9edfd0b34adce54f5e173843ba97d",
   "url": "https://yople.org/workflows/consolidated-copy-review"
 }

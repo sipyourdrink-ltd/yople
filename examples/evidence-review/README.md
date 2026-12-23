@@ -44,6 +44,33 @@ A reviewer may record that a decision matches only when the named original,
 version, surviving edition, action and full set of affected copies still
 agree. A changed edition reopens the review. No result authorizes removal.
 
+## What will the next backup contain?
+
+Change one fact in the [school case](consolidated-copy-review.json).
+The queue prints from H4, but a second reader exists. The school office
+backs up the lesson cards every Friday. On Tuesday the job is idle. Its
+timer is waiting for Friday and the saved job still selects loose cards.
+Last Friday's backup restores A revision 2. Will next Friday's?
+
+Ask the job owner to rehearse the scheduled configuration on a fictional
+copy with H4 present and loose A absent. Record the trigger, input rule,
+run ID and recovery point. For an incremental backup, include the base
+and every required increment. Have a second reader recover A revision 2
+from that point and compare it with the frozen inventory.
+
+| Observation | Finding for A |
+| --- | --- |
+| The job succeeds but the recovered folder contains only B. | Keep A. The job skipped it without failing. |
+| An earlier recovery point contains A. The new point lacks a required increment. | Keep A. Ask the job owner for the complete chain. |
+| The scheduled rule now includes H4. An isolated replay of that rule restores A revision 2 from H4 with all required features. | Send A alone for owner review if the other checks still pass. |
+
+The same test works on paper. A theatre's weekly packing list still
+names the loose cue sheet C7. Have the touring crew pack a rehearsal kit
+using the list without access to C7. If the kit lacks the handwritten
+marks, keep C7 even when the archive holds an exact copy. Once the list
+names the annotated volume and a second reader finds every mark in the
+packed kit, give the result to the archivist for review.
+
 ## How much space could the school recover?
 
 The school needs 50 MiB. A reviewer adds up four entries in the lesson
