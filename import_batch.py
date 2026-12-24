@@ -8,6 +8,7 @@ import hashlib
 from pathlib import Path, PurePosixPath
 import re
 import sys
+from urllib.parse import urlsplit
 
 from import_record import ADAPTERS, convert, stage
 from portable_record import MAX_BYTES, canonical, https_link, parse_json
@@ -65,6 +66,34 @@ def validate_manifest(doc):
     return rows
 
 
+def _evidence_host(url):
+    """Compare declared hostnames locally. A match says nothing about rights."""
+    try:
+        parts = urlsplit(url)
+        if parts.username is not None or not parts.hostname or "\\" in parts.netloc:
+            return None
+        _ = parts.port
+        return parts.hostname.encode("idna").decode("ascii").lower()
+    except (UnicodeError, ValueError):
+        return None
+
+
+def duplicate_review(first, current):
+    """Keep the first staged copy and flag distinct declarations on later rows."""
+    result = {"status": "duplicate", "first_path": first["path"]}
+    fields = ("adapter", "canonical_url", "revision", "license", "rights_evidence")
+    differences = [key for key in fields if first[key] != current[key]]
+    if differences:
+        result["review_differences"] = differences
+    if "rights_evidence" in differences:
+        a = _evidence_host(first["rights_evidence"])
+        b = _evidence_host(current["rights_evidence"])
+        result["evidence_host_comparison"] = (
+            "unknown" if not a or not b else "same" if a == b else "different"
+        )
+    return result
+
+
 def run(manifest, root, staging):
     rows = validate_manifest(manifest)
     root = Path(root).absolute()
@@ -88,14 +117,14 @@ def run(manifest, root, staging):
             if hashlib.sha256(raw).hexdigest() != row["sha256"]:
                 raise ValueError("Source digest mismatch")
             if row["sha256"] in digests:
-                results.append({**item, "status": "duplicate", "first_path": digests[row["sha256"]]})
+                results.append({**item, **duplicate_review(digests[row["sha256"]], row)})
                 continue
             report = convert(raw, row["adapter"])
             report["declared_rights"] = {key: row[key] for key in ("canonical_url", "revision", "license", "rights_decision", "rights_evidence")}
             report["manual_review"].append("Independently verify the manifest's declared rights and all third-party material. The declaration is not clearance.")
             parse_json(canonical(report))
             output = stage(report, staging)
-            digests[row["sha256"]] = row["path"]
+            digests[row["sha256"]] = row
             results.append({**item, "status": "staged", "report": output.name,
                             "valid_envelope": report["validation"]["valid"], "losses": len(report["losses"]),
                             "catalog_admission": "not-run"})

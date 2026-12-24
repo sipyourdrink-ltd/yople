@@ -9,6 +9,37 @@ from import_batch import run, validate_manifest
 
 
 class BatchImport(unittest.TestCase):
+    def test_identical_text_keeps_different_declarations_visible(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            raw = b"# Read me\n## First\nFollow this example.\n"
+            def row(i, evidence, **changes):
+                name = f"source-{i}.md"
+                (root / name).write_bytes(raw)
+                return dict({"path": name, "adapter": "markdown-headings@1",
+                             "sha256": hashlib.sha256(raw).hexdigest(),
+                             "canonical_url": "https://example.invalid/guide",
+                             "revision": "a", "license": "MIT", "rights_decision": "adapt",
+                             "rights_evidence": "https://" + evidence}, **changes)
+            rows = [row(0, "books.invalid/terms"),
+                    row(1, "books.invalid/terms"),
+                    row(2, "BOOKS.invalid/license", license="unknown"),
+                    row(3, "other.invalid/terms", revision="b"),
+                    row(4, "books.invalid:bad/terms"),
+                    row(5, "books.invalid/terms", rights_decision="hold")]
+            with patch("urllib.request.urlopen", side_effect=AssertionError("Offline only")):
+                results = run({"version": 1, "items": rows}, root, root / "staging")["results"]
+            self.assertEqual([r["status"] for r in results], ["staged"] + ["duplicate"] * 4 + ["held"])
+            self.assertNotIn("review_differences", results[1])
+            self.assertEqual(results[2]["review_differences"], ["license", "rights_evidence"])
+            self.assertEqual(results[2]["evidence_host_comparison"], "same")
+            self.assertEqual(results[3]["evidence_host_comparison"], "different")
+            self.assertEqual(results[3]["review_differences"], ["revision", "rights_evidence"])
+            self.assertEqual(results[4]["evidence_host_comparison"], "unknown")
+            self.assertNotIn("review_differences", results[5])
+            self.assertEqual(len(list((root / "staging").iterdir())), 1)
+            self.assertNotIn("books.invalid", str(results[2:]))
+
     def test_actual_inputs_hash_duplicates_holds_losses_and_repeat(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp).resolve()

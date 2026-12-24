@@ -146,6 +146,12 @@ or downloads repositories. `hold`, `link-only` and `original-ideas` entries rema
 held; only entries declared `adapt` reach conversion. That declaration still
 requires independent rights review and is not catalog admission.
 
+When two inputs have identical bytes, only the first successful copy is staged.
+A duplicate lists any changed source, adapter or rights fields in
+`review_differences`. If the evidence URL changed, `evidence_host_comparison`
+reports `same`, `different` or `unknown` locally. Check both declarations in
+the original manifest even when the host matches. Neither URL is fetched.
+
 ```sh
 python3 import_batch.py sources.json --source-root ./private-sources --staging ./private-review > batch-report.json
 ```
