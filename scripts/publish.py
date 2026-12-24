@@ -55,8 +55,8 @@ with (dist / "llms.txt").open("a", encoding="utf8") as guide:
     guide.write("[farm-yople](https://yople.org/farm-yople/SKILL.md) · [Exchange OpenAPI](https://yople.org/exchange-openapi.json)\n")
     guide.write("\n[Browse role profiles](https://yople.org/roles)\n")
     guide.write("\n## Procedures and calculation kits\n\n")
-    guide.write(f"- [Procedures](https://yople.org/procedures): {len(procedures)} step-by-step guides with checks and human decisions\n")
-    guide.write(f"- [Calculation kits](https://yople.org/automations): {len(kits)} kits with n8n, Zapier and Workato files\n")
+    guide.write(f"- [Step-by-step procedures](https://yople.org/procedures): Browse step-by-step instructions for completing a task. {len(procedures)} available.\n")
+    guide.write(f"- [Calculation kits](https://yople.org/automations): Find a reusable calculation kit for your workflow. {len(kits)} available, with n8n, Zapier and Workato files.\n")
 actual = {pages.get(p, p) for p in sources if p.endswith(".html")}
 if actual != expected:
     raise ValueError(f"Page set mismatch: {sorted(actual ^ expected)[:12]}")

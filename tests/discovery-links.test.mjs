@@ -6,7 +6,7 @@ import test from "node:test";
 import {translationsByLanguage} from "../src/i18n/text.js";
 
 const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
-const targets = {"/procedures":"Procedures", "/automations":"Calculation kits"};
+const targets = {"/procedures":"Step-by-step procedures", "/automations":"Calculation kits"};
 
 test("English and translated footers link to procedures and calculation kits", () => {
   for (const [lang, pages] of Object.entries({en:["index", "about", "sops/index"], ru:["ru/index", "ru/agents"],
@@ -36,8 +36,12 @@ test("Hosted llms.txt lists both pages with source totals; the offline copy is u
   const guide = read("dist/llms.txt");
   const procedures = JSON.parse(read("src/lib/procedures.json")).length;
   const kits = Object.keys(JSON.parse(read("src/lib/automations.json")).items).length;
-  assert(guide.includes("- [Procedures](https://yople.org/procedures): " + procedures + " "));
-  assert(guide.includes("- [Calculation kits](https://yople.org/automations): " + kits + " "));
+  for (const [href, total] of [["/procedures", procedures], ["/automations", kits]]) {
+    const entries = guide.split("\n").filter(line => line.includes("(https://yople.org" + href + ")"));
+    assert.equal(entries.length, 1, href);
+    assert(entries[0].startsWith("- [" + targets[href] + "]("), href);
+    assert(entries[0].includes(" " + total + " available"), href);
+  }
   const offline = execFileSync("python3", ["-c",
     "import sys, zipfile; sys.stdout.buffer.write(zipfile.ZipFile('dist/yople.zip').read('Yople/llms.txt'))"],
     {encoding:"utf8", maxBuffer:8*2**20});
