@@ -123,7 +123,7 @@ assert.equal((await visit("/missing")).status, 404);
 const browser = "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8";
 const missing = (path, accept, method = "GET") => visit(path, { method, headers: accept ? { accept } : {} });
 const bodies = new Set();
-for (const path of ["/procedure", "/workflows/wcag-release-gat", "/gone.html", "/procedures.",
+for (const path of ["/procedure", "/ru/agent", "/workflows/wcag-release-gat", "/gone.html", "/procedures.",
   "/%3Cscript%3Ealert(1)%3C/script%3E", "/workflows/" + "a".repeat(240)]) {
   const page = await missing(path, browser);
   assert.equal(page.status, 404, path);
@@ -135,6 +135,10 @@ for (const path of ["/procedure", "/workflows/wcag-release-gat", "/gone.html", "
   assert.match(page.headers.get("content-security-policy"), /^default-src 'none'/, path);
   const body = await page.text();
   for (const href of ["/", "/departments", "/procedures"]) assert(body.includes('<li><a href="' + href + '">'), href);
+  for (const href of ["/ru/", "/zh-hans/", "/hi/"]) {
+    assert(body.includes('<a href="' + href + '" lang='), href);
+    assert.equal((await visit(href)).status, 404, "The stub origin has no pages, so " + href + " must not redirect");
+  }
   bodies.add(body);
   const head = await missing(path, browser, "HEAD");
   assert.equal(head.status, 404, path);

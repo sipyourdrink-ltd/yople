@@ -84,7 +84,12 @@ const missingPage = `<!doctype html>
   <link rel="stylesheet" href="/legal/legal.css">
 </head>
 <body>
-  <header><a class="brand" href="/" aria-label="Yople home">Yople<span aria-hidden="true">.</span></a></header>
+  <header><a class="brand" href="/" aria-label="Yople home">Yople<span aria-hidden="true">.</span></a>
+    <nav aria-label="Other languages">
+      <a href="/ru/" lang="ru" hreflang="ru">Русский</a>
+      <a href="/zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="/hi/" lang="hi" hreflang="hi">हिन्दी</a>
+    </nav></header>
   <main>
     <h1>Page not found</h1>
     <p class="lead">There is no page at this address. Check it for a typing mistake, or start from one of these pages.</p>
