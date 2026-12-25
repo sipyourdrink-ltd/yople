@@ -32,7 +32,7 @@
   "devDependencies": {
     "axe-core": "4.14.1",
     "orval": "8.53.0",
-    "rolldown": "1.4.0"
+    "rolldown": "1.5.0"
   },
   "overrides": {
     "svgo": {
