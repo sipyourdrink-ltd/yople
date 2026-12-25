@@ -104,6 +104,6 @@
   },
   "schema_version": 1,
   "sha256": "ef2c10cacdef50da255139043d125ca81cfdaba87309a0fa6b26145de0fedfec",
-  "snapshot": "70093b2c0ad163479ef17f431e1eff7123b39659aef30ae2b1336ee1189b4d64",
+  "snapshot": "ae2003c4de9260e47d38eb051b3bfa5f415adcdff8facb4ae7a5b7bda4afeb2f",
   "url": "https://yople.org/workflows/service-window-reconciliation"
 }
