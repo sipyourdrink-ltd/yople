@@ -118,4 +118,49 @@ assert.equal((await visit("/yople.zip", {method:"HEAD"})).body, null);
 assert.match((await visit("/llms.txt")).headers.get("x-robots-tag"), /noindex/);
 globalThis.fetch = async () => new Response(null, { status: 404 });
 assert.equal((await visit("/missing")).status, 404);
-console.log("PASS site routing, redirects, HTML and Markdown negotiation, assets and MCP");
+
+// A missing address offers browsers a way back. Every other client keeps the text reply.
+const browser = "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8";
+const missing = (path, accept, method = "GET") => visit(path, { method, headers: accept ? { accept } : {} });
+const bodies = new Set();
+for (const path of ["/procedure", "/ru/agent", "/workflows/wcag-release-gat", "/gone.html", "/procedures.",
+  "/%3Cscript%3Ealert(1)%3C/script%3E", "/workflows/" + "a".repeat(240)]) {
+  const page = await missing(path, browser);
+  assert.equal(page.status, 404, path);
+  assert.equal(page.headers.get("content-type"), "text/html; charset=utf-8", path);
+  assert.equal(page.headers.get("cache-control"), "no-store", path);
+  assert.equal(page.headers.get("vary"), "Accept", path);
+  assert.equal(page.headers.get("x-content-type-options"), "nosniff", path);
+  assert.equal(page.headers.get("referrer-policy"), "no-referrer", path);
+  assert.match(page.headers.get("content-security-policy"), /^default-src 'none'/, path);
+  const body = await page.text();
+  for (const href of ["/", "/departments", "/procedures"]) assert(body.includes('<li><a href="' + href + '">'), href);
+  for (const href of ["/ru/", "/zh-hans/", "/hi/"]) {
+    assert(body.includes('<a href="' + href + '" lang='), href);
+    assert.equal((await visit(href)).status, 404, "The stub origin has no pages, so " + href + " must not redirect");
+  }
+  bodies.add(body);
+  const head = await missing(path, browser, "HEAD");
+  assert.equal(head.status, 404, path);
+  assert.equal(head.body, null, path);
+  assert.deepEqual([...head.headers], [...page.headers], path);
+}
+assert.equal(bodies.size, 1, "The page must not depend on the requested path");
+async function expectText(path, accept, message, method) {
+  const reply = await missing(path, accept, method);
+  assert.equal(reply.status, 404, path);
+  assert.match(reply.headers.get("content-type"), /^text\/plain/, path + " " + accept);
+  assert.equal(reply.headers.get("cache-control"), "no-store", path);
+  assert.equal(await reply.text(), message, path);
+  return reply;
+}
+for (const accept of [undefined, "*/*", "text/*", "application/json", "text/markdown", "text/html;q=0",
+  "text/markdown, text/html, */*", "application/json, text/html;q=0.5"]) {
+  const reply = await expectText("/workflows/gone", accept, "No such record");
+  assert.equal(reply.headers.get("vary"), "Accept", accept);
+}
+for (const path of ["/workflows/gone.json", "/workflows/gone.md", "/gone.txt", "/gone.zip", "/.well-known/gone"])
+  assert.equal((await expectText(path, browser, "No such record")).headers.get("vary"), null, path);
+await expectText("/a..b", "*/*", "Unknown path");
+await expectText("/a//b", browser, "Unknown path", "POST");
+console.log("PASS site routing, redirects, HTML and Markdown negotiation, missing pages, assets and MCP");

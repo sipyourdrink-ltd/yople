@@ -46,17 +46,73 @@ function pageFor(path) {
   return [path, path.slice(1)];
 }
 
-// Wildcards retain the browser default. Markdown requires an explicit preference.
-function prefersMarkdown(accept) {
-  let html = 0, markdown = 0;
+// Highest usable quality for each media type the client names.
+function namedTypes(accept) {
+  const types = new Map();
   for (const range of (accept || "").toLowerCase().split(",")) {
     const [mime, ...params] = range.trim().split(/\s*;\s*/);
     const q = Number(params.find(s => s.startsWith("q="))?.slice(2) ?? "1");
-    if (!(q > 0 && q <= 1)) continue;
-    if (mime === "text/markdown") markdown = Math.max(markdown, q);
-    if (mime === "text/html") html = Math.max(html, q);
+    if (q > 0 && q <= 1) types.set(mime, Math.max(types.get(mime) ?? 0, q));
   }
-  return markdown > 0 && markdown >= html;
+  return types;
+}
+
+// Wildcards retain the browser default. Markdown requires an explicit preference.
+function prefersMarkdown(accept) {
+  const types = namedTypes(accept);
+  const markdown = types.get("text/markdown") ?? 0;
+  return markdown > 0 && markdown >= (types.get("text/html") ?? 0);
+}
+
+// Wildcards keep the text reply here. A page requires text/html by name, with no
+// other named type ranked above it.
+function prefersPage(accept) {
+  const types = namedTypes(accept);
+  const html = types.get("text/html") ?? 0;
+  return html > 0 && !prefersMarkdown(accept) &&
+    [...types].every(([mime, q]) => mime.includes("*") || q <= html);
+}
+
+// Fixed markup: never add the requested path to it.
+const missingPage = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found · Yople</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/legal/legal.css">
+</head>
+<body>
+  <header><a class="brand" href="/" aria-label="Yople home">Yople<span aria-hidden="true">.</span></a>
+    <nav aria-label="Other languages">
+      <a href="/ru/" lang="ru" hreflang="ru">Русский</a>
+      <a href="/zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="/hi/" lang="hi" hreflang="hi">हिन्दी</a>
+    </nav></header>
+  <main>
+    <h1>Page not found</h1>
+    <p class="lead">There is no page at this address. Check it for a typing mistake, or start from one of these pages.</p>
+    <ul>
+      <li><a href="/">Home and search</a></li>
+      <li><a href="/departments">Departments</a></li>
+      <li><a href="/procedures">Procedures</a></li>
+    </ul>
+  </main>
+</body>
+</html>
+`;
+
+function notFound(request, path, message) {
+  // Data files, downloads and well-known addresses have no page to offer.
+  if (/^\/\.|\.(?!html$)[a-z0-9]+$/i.test(path) || !["GET", "HEAD"].includes(request.method))
+    return short(404, message);
+  if (!prefersPage(request.headers.get("Accept"))) return short(404, message, { "Vary": "Accept" });
+  return short(404, request.method === "HEAD" ? null : missingPage, {
+    "Vary": "Accept", "Content-Type": "text/html; charset=utf-8",
+    "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer",
+    "Content-Security-Policy": "default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+  });
 }
 
 export default {
@@ -65,7 +121,7 @@ export default {
     const path = url.pathname;
     if (path === "/__usage") return usageRequest(request,env,ctx,canonical);
     if (path.length > 240 || !/^\/[a-zA-Z0-9._/-]*$/.test(path) || path.includes("//") ||
-        path.includes("..")) return short(404, "Unknown path");
+        path.includes("..")) return notFound(request, path, "Unknown path");
     const [clean, file] = pageFor(path);
     if (url.hostname === "www.yople.org" || url.protocol !== "https:" || clean !== path)
       return Response.redirect(canonical + clean + url.search, 308);
@@ -89,7 +145,7 @@ export default {
     } catch {
       return short(503, "Library temporarily unavailable", { "Retry-After": "60" });
     }
-    if (upstream.status === 404) return short(404, "No such record");
+    if (upstream.status === 404) return notFound(request, path, "No such record");
     if (!upstream.ok) return short(502, "Origin unavailable");
     const headers = new Headers({
       "Access-Control-Allow-Origin": "*", "X-Content-Type-Options": "nosniff",
