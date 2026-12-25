@@ -27,7 +27,19 @@ class ControlTests(unittest.TestCase):
     def test_documented_pairs(self):
         result = self.run_checker()
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn("11 discrepancies and 11 corrected fixtures", result.stdout)
+        self.assertIn("12 discrepancies and 12 corrected fixtures", result.stdout)
+
+    def test_scheduled_recovery_requires_one_verified_automatic_run(self):
+        row = next(r for r in self.rows if r["id"] == "scheduled-run-recovery")
+        correction = row["replace"]
+        for change in ({"launch_slot": "06:00"}, {"trigger": "manual"}, {"completed_id": "F2"},
+                       {"succeeded": False}, {"output_checked": False},
+                       {"launch_id": "", "completed_id": "", "output_id": ""}):
+            with self.subTest(change=change):
+                row["replace"] = correction | change
+                result = self.run_checker()
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(row["id"], result.stderr)
 
     def test_missing_and_duplicate(self):
         self.rows[-1] = self.rows[0]

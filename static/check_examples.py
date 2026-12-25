@@ -21,7 +21,19 @@ def radio_connections(d):
     )
 
 
+def scheduled_run(d):
+    # One job, one day and one clock. Each ID must refer to the same attempt.
+    return (
+        all(isinstance(d[k], str) and d[k].strip() for k in ("expected_slot", "launch_id"))
+        and d["launch_slot"] == d["expected_slot"]
+        and d["trigger"] == "scheduled"
+        and d["launch_id"] == d["completed_id"] == d["output_id"]
+        and d["succeeded"] is True and d["output_checked"] is True
+    )
+
+
 CHECKS = {
+    "scheduled-run-recovery": scheduled_run,
     "radio-listener-disconnects": radio_connections,
     "ai-use-case-risk-intake": lambda d: sorted(d["paths"]) == sorted(d["review_owners"]),
     "ai-tender-requirement-matrix": lambda d: d["required"] == d["demonstrated"],
